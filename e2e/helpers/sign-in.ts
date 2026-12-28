@@ -1,0 +1,39 @@
+import { randomUUID } from "node:crypto";
+import { expect, type Page } from "@playwright/test";
+
+// The local mail inbox that catches everything the local Supabase sends.
+const INBOX = "http://127.0.0.1:54324/api/v1";
+
+export const newEmail = () => `e2e-${randomUUID()}@example.test`;
+
+/** Asks for a link on the sign-in page. Retries, because a second link for one address must wait a few seconds. */
+export async function requestLink(page: Page, email: string, next?: string): Promise<void> {
+  await page.goto(next === undefined ? "/sign-in" : `/sign-in?next=${encodeURIComponent(next)}`);
+  await expect(async () => {
+    await page.getByLabel("Email").fill(email);
+    await page.getByRole("button", { name: "Email me a sign-in link" }).click();
+    await expect(page.getByRole("heading", { name: "Check your email" })).toBeVisible({ timeout: 3_000 });
+  }).toPass({ timeout: 20_000 });
+}
+
+/** The sign-in link in the newest mail to this address. */
+export async function emailedLink(page: Page, email: string): Promise<string> {
+  let id = "";
+  await expect
+    .poll(async () => {
+      const response = await page.request.get(`${INBOX}/search`, { params: { query: `to:${email}` } });
+      id = (await response.json()).messages[0]?.ID ?? "";
+      return id;
+    })
+    .not.toBe("");
+  const message = await (await page.request.get(`${INBOX}/message/${id}`)).json();
+  const href = /href="([^"]+)"/.exec(message.HTML)?.[1];
+  if (!href) throw new Error("The sign-in mail has no link");
+  return href.replaceAll("&amp;", "&");
+}
+
+export async function signIn(page: Page, email: string, next?: string): Promise<void> {
+  await requestLink(page, email, next);
+  await page.goto(await emailedLink(page, email));
+  await expect(page).not.toHaveURL(/\/(sign-in|auth)/);
+}
