@@ -1,6 +1,7 @@
 import "server-only";
 import { examContent, type ExamContent } from "@/content/schema";
 import raw from "@/content/tcf-canada.json";
+import type { Paper } from "@/lib/exam/types";
 
 export const content: ExamContent = examContent.parse(raw);
 
@@ -12,6 +13,6 @@ function byId(items: Item[]) {
 
 const papers = { L: byId(content.listening), R: byId(content.reading) };
 
-export function getItem(paper: "L" | "R", id: string): Item | undefined {
+export function getItem(paper: Paper, id: string): Item | undefined {
   return papers[paper].get(id);
 }
