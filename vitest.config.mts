@@ -3,6 +3,9 @@ import { configDefaults, defineConfig } from "vitest/config";
 
 const path = (relative: string) => fileURLToPath(new URL(relative, import.meta.url));
 
+// These need the local Supabase: npm run test:db
+const needsDatabase = ["lib/attempts/service.test.ts"];
+
 export default defineConfig({
   resolve: {
     alias: {
@@ -11,5 +14,10 @@ export default defineConfig({
       "server-only": path("./node_modules/server-only/empty.js"),
     },
   },
-  test: { exclude: [...configDefaults.exclude, "reference/**", "e2e/**"] },
+  test: {
+    projects: [
+      { extends: true, test: { name: "unit", exclude: [...configDefaults.exclude, "reference/**", "e2e/**", ...needsDatabase] } },
+      { extends: true, test: { name: "db", include: needsDatabase, testTimeout: 30_000 } },
+    ],
+  },
 });

@@ -1,0 +1,286 @@
+import "server-only";
+import { z } from "zod";
+import { content, getItem } from "@/lib/content";
+import { deal } from "@/lib/exam/deal";
+import { estimateShort } from "@/lib/exam/score";
+import { durationSeconds, itemIds } from "@/lib/exam/sets";
+import type { Paper, SetKind } from "@/lib/exam/types";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { AttemptError } from "./errors";
+import type { AnswerInput, AttemptResult, AttemptView } from "./types";
+
+// The admin client skips row level security, so every query and function call names the user.
+// `now` is when the request was received; tests pass their own.
+
+const LATE_ANSWERS_MS = 24 * 60 * 60 * 1000;
+
+/** Original option index per question id. */
+type Choices = Record<string, number>;
+type Row = {
+  id: string;
+  paper: Paper;
+  set_kind: SetKind;
+  item_ids: string[];
+  option_order: Record<string, number[]>;
+  heard: string[];
+  current_index: number;
+  deadline_at: string;
+  finished_at: string | null;
+  points: number | null;
+  nclc: number | null;
+  responses: { item_id: string; choice: number | null; correct: boolean }[];
+};
+const COLUMNS =
+  "id, paper, set_kind, item_ids, option_order, heard, current_index, deadline_at, finished_at, points, nclc, responses(item_id, choice, correct)";
+
+/** Carries only the code: the database's own message can quote a learner's answers. */
+class DatabaseError extends Error {
+  readonly code: string;
+  constructor({ code }: { code: string }) {
+    super(`Database error ${code || "(no answer)"}`);
+    this.code = code || "NO_ANSWER";
+  }
+}
+
+async function load(userId: string, id: string): Promise<Row | null> {
+  if (!z.uuid().safeParse(id).success) return null;
+  // One statement, so the attempt and its answers always belong together.
+  const { data, error } = await createAdminClient()
+    .from("attempts")
+    .select(COLUMNS)
+    .eq("id", id)
+    .eq("user_id", userId)
+    .maybeSingle<Row>();
+  if (error) throw new DatabaseError(error);
+  return data;
+}
+
+async function loadOrThrow(userId: string, id: string): Promise<Row> {
+  const row = await load(userId, id);
+  if (!row) throw new AttemptError("NOT_FOUND");
+  return row;
+}
+
+async function call(name: string, args: Record<string, unknown>) {
+  const { data, error } = await createAdminClient().rpc(name, args);
+  if (error) throw new DatabaseError(error);
+  return data;
+}
+
+function refuseUnlessOk(outcome: "ok" | "finished" | "missing") {
+  if (outcome === "missing") throw new AttemptError("NOT_FOUND");
+  if (outcome === "finished") throw new AttemptError("ALREADY_FINISHED");
+}
+
+function itemOf(row: Row, id: string) {
+  const item = getItem(row.paper, id);
+  if (!item) throw new Error(`Question ${id} is no longer in the content`);
+  return item;
+}
+
+function choicesOf(row: Row): Choices {
+  return Object.fromEntries(row.responses.flatMap(({ item_id, choice }) => (choice === null ? [] : [[item_id, choice]])));
+}
+
+/** Where the learner's choice was displayed, or null for a blank. */
+function displayed(row: Row, choices: Choices, id: string): number | null {
+  return id in choices ? row.option_order[id].indexOf(choices[id]) : null;
+}
+
+const displayedOptions = (row: Row, id: string) => row.option_order[id].map((original) => itemOf(row, id).options[original]);
+
+function audioOf(row: Row, id: string): string {
+  const item = itemOf(row, id);
+  return "audio" in item ? `/${item.audio}` : "";
+}
+
+/** The transcript, one line per turn, with the speaker named when there is more than one turn. */
+function scriptOf(row: Row, id: string): string {
+  const item = itemOf(row, id);
+  if (!("script" in item)) return "";
+  const speaker = { F: "Elle : ", M: "Lui : " };
+  return item.script.map(({ voice, text }) => (item.script.length > 1 ? speaker[voice] : "") + text).join("\n");
+}
+
+function toView(row: Row, now: Date): AttemptView {
+  const choices = choicesOf(row);
+  return {
+    status: "running",
+    id: row.id,
+    paper: row.paper,
+    setKind: row.set_kind,
+    deadlineAt: new Date(row.deadline_at).toISOString(),
+    serverNow: now.toISOString(),
+    currentIndex: row.current_index,
+    questions: row.item_ids.map((id) => ({
+      id,
+      audio: audioOf(row, id),
+      question: itemOf(row, id).question,
+      options: displayedOptions(row, id),
+      heard: row.heard.includes(id),
+      position: displayed(row, choices, id),
+    })),
+  };
+}
+
+type FinishedRow = Pick<Row, "id" | "paper" | "set_kind" | "item_ids" | "finished_at" | "points" | "nclc"> & {
+  responses: { correct: boolean }[];
+};
+function toSummary(row: FinishedRow): Omit<AttemptResult, "review"> {
+  return {
+    status: "finished",
+    id: row.id,
+    paper: row.paper,
+    setKind: row.set_kind,
+    finishedAt: new Date(row.finished_at!).toISOString(),
+    correct: row.responses.filter(({ correct }) => correct).length,
+    total: row.item_ids.length,
+    points: row.points,
+    nclc: row.nclc!,
+  };
+}
+
+function toResult(row: Row): AttemptResult {
+  const choices = choicesOf(row);
+  return {
+    ...toSummary(row),
+    review: row.item_ids.map((id) => ({
+      id,
+      question: itemOf(row, id).question,
+      options: displayedOptions(row, id),
+      chosen: displayed(row, choices, id),
+      right: row.option_order[id].indexOf(0),
+      why: itemOf(row, id).why,
+      script: scriptOf(row, id),
+    })),
+  };
+}
+
+/** The answers that count, as the database functions take them: original option indexes and checked times. */
+function toStore(row: Row, answers: AnswerInput[], now: Date) {
+  if (answers.some(({ itemId }) => !row.item_ids.includes(itemId))) throw new AttemptError("INVALID");
+  const received = now.getTime();
+  const deadline = Date.parse(row.deadline_at);
+  if (received > deadline + LATE_ANSWERS_MS) return [];
+  return answers.flatMap(({ itemId, position, answeredAt }) => {
+    const sent = Math.max(Date.parse(answeredAt), 0); // the database has no year 0
+    const answered = Math.min(sent, received);
+    if (answered > deadline) return [];
+    return {
+      item_id: itemId,
+      choice: position === null ? null : row.option_order[itemId][position],
+      answered_at: new Date(answered).toISOString(),
+      sent_at: new Date(sent).toISOString(),
+    };
+  });
+}
+
+/** Safe to repeat: a second call with the same id returns the attempt the first one made. */
+export async function startAttempt(
+  userId: string,
+  { id, paper, setKind }: { id: string; paper: "L"; setKind: "short" },
+  now = new Date(),
+): Promise<AttemptView> {
+  const ids = itemIds(paper, setKind);
+  const { error } = await createAdminClient()
+    .from("attempts")
+    .upsert(
+      {
+        id,
+        user_id: userId,
+        paper,
+        set_kind: setKind,
+        mode: "exam",
+        content_version: content.version,
+        item_ids: ids,
+        option_order: deal(ids),
+        started_at: now.toISOString(),
+        deadline_at: new Date(now.getTime() + durationSeconds(paper, setKind) * 1000).toISOString(),
+      },
+      { onConflict: "id", ignoreDuplicates: true },
+    );
+  if (error) throw new DatabaseError(error);
+  const row = await loadOrThrow(userId, id);
+  if (row.finished_at) throw new AttemptError("ALREADY_FINISHED");
+  return toView(row, now);
+}
+
+/** Null when the attempt doesn't exist or belongs to someone else. Never closes an expired attempt. */
+export async function getAttempt(userId: string, id: string, now = new Date()): Promise<AttemptView | AttemptResult | null> {
+  const row = await load(userId, id);
+  if (!row) return null;
+  return row.finished_at ? toResult(row) : toView(row, now);
+}
+
+/** Answers that come too late are dropped without an error, so the browser can stop sending them. */
+export async function saveAnswers(
+  userId: string,
+  id: string,
+  answers: AnswerInput[],
+  currentIndex: number,
+  now = new Date(),
+): Promise<void> {
+  const row = await loadOrThrow(userId, id);
+  if (currentIndex >= row.item_ids.length) throw new AttemptError("INVALID");
+  refuseUnlessOk(
+    await call("save_answers", {
+      p_user: userId,
+      p_attempt: id,
+      p_answers: toStore(row, answers, now),
+      p_index: currentIndex,
+    }),
+  );
+}
+
+/** Marks a recording as played. When it failed to play, returns its transcript instead. */
+export async function markHeard(userId: string, id: string, itemId: string, failed: boolean): Promise<{ script?: string }> {
+  const row = await loadOrThrow(userId, id);
+  if (!row.item_ids.includes(itemId)) throw new AttemptError("INVALID");
+  refuseUnlessOk(await call("mark_heard", { p_user: userId, p_attempt: id, p_item: itemId }));
+  return failed ? { script: scriptOf(row, itemId) } : {};
+}
+
+/** Safe to repeat: once finished, every call returns the first result. */
+export async function finishAttempt(
+  userId: string,
+  id: string,
+  answers: AnswerInput[],
+  now = new Date(),
+): Promise<AttemptResult> {
+  const row = await loadOrThrow(userId, id);
+  if (row.finished_at) return toResult(row);
+
+  const lastAnswers = toStore(row, answers, now);
+  // The score is worked out here but the answers are merged there, so the database closes the
+  // attempt only when the score belongs to exactly what it holds. If not, score that and ask again.
+  // More than two rounds are needed only when other requests change answers in between.
+  let choices = choicesOf(row);
+  for (let round = 0; round < 10; round++) {
+    const marked = row.item_ids.map((itemId) => ({ level: itemOf(row, itemId).level, correct: choices[itemId] === 0 }));
+    const outcome: { closed: true } | { closed: false; choices: Choices } | null = await call("finish_attempt", {
+      p_user: userId,
+      p_attempt: id,
+      p_answers: lastAnswers,
+      p_now: now.toISOString(),
+      p_scored: choices,
+      p_nclc: estimateShort(marked),
+    });
+    if (!outcome) throw new AttemptError("NOT_FOUND");
+    if (outcome.closed) return toResult(await loadOrThrow(userId, id));
+    choices = outcome.choices;
+  }
+  throw new Error("The answers kept changing while finishing");
+}
+
+/** Finished attempts, newest first. */
+export async function listResults(userId: string): Promise<Omit<AttemptResult, "review">[]> {
+  const { data, error } = await createAdminClient()
+    .from("attempts")
+    .select("id, paper, set_kind, item_ids, finished_at, points, nclc, responses(correct)")
+    .eq("user_id", userId)
+    .not("finished_at", "is", null)
+    .order("finished_at", { ascending: false })
+    .overrideTypes<FinishedRow[], { merge: false }>();
+  if (error) throw new DatabaseError(error);
+  return data.map(toSummary);
+}

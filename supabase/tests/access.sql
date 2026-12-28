@@ -39,6 +39,10 @@ do $$ begin
   assert chk.fails($q$update attempts set finished_at = now() where id = '10000000-0000-0000-0000-000000000001'$q$), 'cannot finish an attempt';
   assert chk.fails($q$insert into responses (attempt_id,item_id,choice,correct) values ('10000000-0000-0000-0000-000000000002','l2',0,true)$q$), 'cannot insert an answer';
   assert chk.fails($q$update responses set correct = true$q$), 'cannot change an answer';
+  assert chk.fails($q$select save_answers('00000000-0000-0000-0000-00000000000b','10000000-0000-0000-0000-000000000001','[]',0)$q$), 'the owner cannot call save_answers';
+  assert chk.fails($q$select mark_heard('00000000-0000-0000-0000-00000000000b','10000000-0000-0000-0000-000000000001','l1')$q$), 'the owner cannot call mark_heard';
+  assert chk.fails($q$select finish_attempt('00000000-0000-0000-0000-00000000000b','10000000-0000-0000-0000-000000000001','[]',now(),'{}',10)$q$), 'the owner cannot call finish_attempt';
+  assert chk.fails($q$select merge_answers('10000000-0000-0000-0000-000000000001','[]')$q$), 'the owner cannot call merge_answers';
 end $$;
 
 -- A, who must see nothing of B's.
@@ -70,6 +74,10 @@ do $$ declare t text; begin
   for t in select tablename from pg_tables where schemaname = 'public' loop
     assert chk.fails(format('select * from public.%I', t)), 'signed-out visitors read nothing: ' || t;
   end loop;
+  assert chk.fails($q$select save_answers('00000000-0000-0000-0000-00000000000b','10000000-0000-0000-0000-000000000001','[]',0)$q$), 'a signed-out visitor cannot call save_answers';
+  assert chk.fails($q$select mark_heard('00000000-0000-0000-0000-00000000000b','10000000-0000-0000-0000-000000000001','l1')$q$), 'a signed-out visitor cannot call mark_heard';
+  assert chk.fails($q$select finish_attempt('00000000-0000-0000-0000-00000000000b','10000000-0000-0000-0000-000000000001','[]',now(),'{}',10)$q$), 'a signed-out visitor cannot call finish_attempt';
+  assert chk.fails($q$select merge_answers('10000000-0000-0000-0000-000000000001','[]')$q$), 'a signed-out visitor cannot call merge_answers';
 end $$;
 
 -- The schema as a whole.
