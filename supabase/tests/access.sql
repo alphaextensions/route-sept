@@ -1,0 +1,83 @@
+-- Checks the access rules on the local Supabase database (npm run db:test).
+-- Everything runs in one transaction that rolls back. The first failed check stops psql with an error.
+begin;
+
+-- Learner A is ...0a, learner B is ...0b.
+insert into auth.users (id) values ('00000000-0000-0000-0000-00000000000a'), ('00000000-0000-0000-0000-00000000000b');
+create schema chk; grant usage on schema chk to public;
+create function chk.fails(q text) returns boolean language plpgsql as $$ begin execute q; return false; exception when insufficient_privilege then return true; end $$;
+
+-- B has a running attempt (...01) and a finished one (...02), each with one answer.
+set local role service_role;
+insert into attempts (id,user_id,paper,set_kind,mode,content_version,item_ids,option_order) values ('10000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-00000000000b','L','full','exam',1,'{l1}','{"l1":[2,0,3,1]}');
+insert into attempts (id,user_id,paper,set_kind,mode,content_version,item_ids,option_order,finished_at,points,nclc) values ('10000000-0000-0000-0000-000000000002','00000000-0000-0000-0000-00000000000b','L','full','exam',1,'{l1}','{"l1":[2,0,3,1]}',now(),458,7);
+insert into responses (attempt_id,item_id,choice,correct) values ('10000000-0000-0000-0000-000000000001','l1',0,true), ('10000000-0000-0000-0000-000000000002','l1',0,true);
+insert into submissions values ('20000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-00000000000b','W','A1','Salut',null,1);
+insert into feedback (submission_id,model,prompt_version) values ('20000000-0000-0000-0000-000000000001','m','v1');
+insert into entitlements (user_id,product,expires_at,stripe_session_id) values ('00000000-0000-0000-0000-00000000000b','course',now()+interval '1 year','cs_access_test');
+do $$ begin
+  assert (select count(*) from profiles where id in ('00000000-0000-0000-0000-00000000000a','00000000-0000-0000-0000-00000000000b')) = 2, 'a profile is made for each new user';
+  assert use_quota('00000000-0000-0000-0000-00000000000a','writing',2) and use_quota('00000000-0000-0000-0000-00000000000a','writing',2), 'two uses allowed';
+  assert not use_quota('00000000-0000-0000-0000-00000000000a','writing',2), 'third use refused';
+  assert (select used from usage_daily where user_id = '00000000-0000-0000-0000-00000000000a') = 2, 'a refused use is not counted';
+  assert (select set_id = '1' and heard = '{}' and current_index = 0 from attempts where id = '10000000-0000-0000-0000-000000000001'), 'new attempt defaults';
+end $$;
+
+-- B, who owns both attempts.
+reset role; set local role authenticated; set local request.jwt.claims = '{"sub":"00000000-0000-0000-0000-00000000000b","role":"authenticated"}';
+do $$ begin
+  assert (select count(*) from attempts where id = '10000000-0000-0000-0000-000000000001') = 0, 'running attempt hidden from its owner';
+  assert (select count(*) from responses where attempt_id = '10000000-0000-0000-0000-000000000001') = 0, 'running answers hidden from their owner';
+  assert (select count(*) from attempts where id = '10000000-0000-0000-0000-000000000002') = 1, 'finished attempt visible';
+  assert (select count(*) from responses where attempt_id = '10000000-0000-0000-0000-000000000002') = 1, 'finished answers visible';
+  assert (select count(*) from attempts) = 1 and (select count(*) from responses) = 1 and (select count(*) from submissions) = 1 and (select count(*) from feedback) = 1 and (select count(*) from entitlements) = 1, 'owner sees own rows';
+  assert chk.fails($q$insert into attempts (id,user_id,paper,set_kind,mode,content_version,item_ids,option_order) values ('10000000-0000-0000-0000-000000000003','00000000-0000-0000-0000-00000000000b','L','full','exam',1,'{l1}','{}')$q$), 'cannot insert an attempt';
+  assert chk.fails($q$update attempts set finished_at = now() where id = '10000000-0000-0000-0000-000000000001'$q$), 'cannot finish an attempt';
+  assert chk.fails($q$insert into responses (attempt_id,item_id,choice,correct) values ('10000000-0000-0000-0000-000000000002','l2',0,true)$q$), 'cannot insert an answer';
+  assert chk.fails($q$update responses set correct = true$q$), 'cannot change an answer';
+end $$;
+
+-- A, who must see nothing of B's.
+set local request.jwt.claims = '{"sub":"00000000-0000-0000-0000-00000000000a","role":"authenticated"}';
+do $$ begin
+  assert (select count(*) from profiles) = 1, 'sees only own profile';
+  assert (select count(*) from attempts where id = '10000000-0000-0000-0000-000000000002') = 0, 'cannot see another user''s finished attempt';
+  assert (select count(*) from responses where attempt_id = '10000000-0000-0000-0000-000000000002') = 0, 'cannot see another user''s answers';
+  assert (select count(*) from attempts) + (select count(*) from responses) + (select count(*) from submissions) + (select count(*) from feedback) + (select count(*) from entitlements) = 0, 'sees nothing of another user';
+  update profiles set test_date = '2027-03-01'; insert into drafts (task_id, body) values ('A1','Bonjour');
+  assert chk.fails($q$insert into entitlements (user_id,product,expires_at) values ('00000000-0000-0000-0000-00000000000a','course',now())$q$), 'cannot grant own access';
+  assert chk.fails($q$update attempts set points = 699$q$), 'cannot change a score';
+  assert chk.fails($q$update usage_daily set used = 0$q$), 'cannot reset quota';
+  assert chk.fails($q$select use_quota('00000000-0000-0000-0000-00000000000a','writing',99)$q$), 'cannot call quota function';
+  assert chk.fails($q$insert into drafts (user_id,task_id,body) values ('00000000-0000-0000-0000-00000000000b','A1','x')$q$), 'cannot write another user''s draft';
+end $$;
+
+-- Signed-out visitors.
+reset role; set local role anon; set local request.jwt.claims = '{"role":"anon"}';
+do $$ declare t text; begin
+  for t in select tablename from pg_tables where schemaname = 'public' loop
+    assert chk.fails(format('select * from public.%I', t)), 'signed-out visitors read nothing: ' || t;
+  end loop;
+end $$;
+
+-- The schema as a whole.
+reset role;
+do $$ declare found text; begin
+  select string_agg(relname, ', ') into found from pg_class where relnamespace = 'public'::regnamespace and relkind in ('r','p') and not relrowsecurity;
+  assert found is null, 'row level security is off on: ' || found;
+  select string_agg(distinct p.oid::regprocedure::text, ', ') into found from pg_proc p, unnest(array['anon','authenticated']) r where p.pronamespace = 'public'::regnamespace and has_function_privilege(r, p.oid, 'execute');
+  assert found is null, 'browser roles can call: ' || found;
+end $$;
+
+delete from auth.users where id = '00000000-0000-0000-0000-00000000000b';
+do $$ begin
+  assert not exists (select 1 from attempts where user_id = '00000000-0000-0000-0000-00000000000b')
+    and not exists (select 1 from responses where attempt_id in ('10000000-0000-0000-0000-000000000001','10000000-0000-0000-0000-000000000002'))
+    and not exists (select 1 from submissions where user_id = '00000000-0000-0000-0000-00000000000b')
+    and not exists (select 1 from feedback where submission_id = '20000000-0000-0000-0000-000000000001')
+    and not exists (select 1 from entitlements where user_id = '00000000-0000-0000-0000-00000000000b'),
+    'deleting the account deletes its data';
+end $$;
+
+rollback;
+\echo ALL DATABASE CHECKS PASS

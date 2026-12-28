@@ -10,7 +10,11 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
-    "content:check": "node scripts/check-content.ts"
+    "content:check": "node scripts/check-content.ts",
+    "db:start": "supabase start -x studio,imgproxy,realtime,storage-api,edge-runtime,logflare,vector,postgres-meta,supavisor",
+    "db:stop": "supabase stop",
+    "db:reset": "supabase db reset",
+    "db:test": "docker exec -i supabase_db_route-sept psql -X -q -U postgres -v ON_ERROR_STOP=1 < supabase/tests/access.sql"
   },
   "dependencies": {
     "next": "16.5.3",
@@ -26,6 +30,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.5.3",
+    "supabase": "3.8.0",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
     "vitest": "^5.1.2"

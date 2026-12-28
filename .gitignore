@@ -20,3 +20,7 @@ coverage/
 .vercel
 *.pem
 npm-debug.log*
+
+# local Supabase
+supabase/.temp/
+supabase/.branches/
