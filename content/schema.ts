@@ -24,6 +24,14 @@ export const examContent = z.object({
     opinions: z.array(z.object({ id: text, voice, audio: text, question: text, for: text, against: text }).strict()),
   }).strict(),
   phrases: z.array(z.object({ title: text, items: z.array(z.object({ fr: text, en: text }).strict()) }).strict()),
-}).strict();
+}).strict().superRefine((content, ctx) => {
+  const seen = new Set<string>();
+  for (const paper of ["listening", "reading"] as const) {
+    content[paper].forEach(({ id }, i) => {
+      if (seen.has(id)) ctx.addIssue({ code: "custom", path: [paper, i, "id"], message: `Duplicate question id "${id}"` });
+      seen.add(id);
+    });
+  }
+});
 
 export type ExamContent = z.infer<typeof examContent>;
