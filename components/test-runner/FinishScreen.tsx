@@ -36,9 +36,11 @@ export function FinishScreen({ state, result, onRetry }: { state: SessionState; 
       )}
       {state.notice && (
         <div className="flex flex-wrap gap-3">
-          <button type="button" onClick={onRetry} className="btn">
-            Try again now
-          </button>
+          {state.notice !== "missing" && (
+            <button type="button" onClick={onRetry} className="btn">
+              Try again now
+            </button>
+          )}
           <Link href="/" className="btn btn-quiet">
             Go to the home page
           </Link>

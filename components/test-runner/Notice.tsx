@@ -16,11 +16,12 @@ const messages: Record<Reason, string> = {
   rejected: FAULT,
   unreachable: "No connection right now. Your answers are safe on this device and will be sent when it returns.",
   "signed-out": "You are signed out. Your answers are safe on this device.",
+  missing: "We can’t find this test any more. The answers you gave are still on this device, but they can’t be scored.",
   "other-account": "Another account is signed in now. Your answers are safe on this device: sign in with the account you started with.",
 };
 export const noticeText = (notice: Reason | null) => (notice ? messages[notice] : "");
 
-/** Says why the server doesn't have the answers yet, and offers sign-in when that is the reason. */
+/** Says why the server doesn't have the answers yet, and offers the way on when there is one. */
 export function Notice({ notice, children }: { notice: Reason | null; children?: string }) {
   if (!notice) return null;
   return (
@@ -36,6 +37,12 @@ export function Notice({ notice, children }: { notice: Reason | null; children?:
             </a>
           )}
         </div>
+      )}
+      {/* A full load, which finds no running test and offers to start one. */}
+      {notice === "missing" && (
+        <a href="/practice/listening" className="link">
+          Start a new test
+        </a>
       )}
     </div>
   );

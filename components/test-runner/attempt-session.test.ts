@@ -53,7 +53,7 @@ beforeEach(() => {
   storage.setItem("attempt", "t1");
   clock = START + 5_000;
   api.save.mockReset().mockResolvedValue(undefined);
-  api.heard.mockReset().mockResolvedValue(undefined);
+  api.heard.mockReset().mockImplementation(async (_id, _itemId, failed) => (failed ? "Bonjour" : undefined));
   api.finish.mockReset().mockResolvedValue({ status: "finished" } as AttemptResult);
 });
 afterEach(() => {
@@ -246,6 +246,22 @@ test("when another account is signed in, the answers stay and are not sent again
   expect(storage.getItem("answers:t1")).toContain('"l1"');
 });
 
+test("when the server has no such test, the answers stay and it isn't blamed on another account", async () => {
+  for (const call of [api.save, api.finish]) call.mockRejectedValue(new ApiError("missing"));
+  const session = open(withFirst({ heard: true }));
+  session.answer(2);
+  await settle();
+  await vi.advanceTimersByTimeAsync(300_000);
+  expect(api.save).toHaveBeenCalledOnce();
+  expect(session.getState().notice).toBe("missing");
+  session.finish("done");
+  await settle();
+  await vi.advanceTimersByTimeAsync(300_000);
+  expect(api.finish).toHaveBeenCalledOnce();
+  expect(session.getState()).toMatchObject({ finished: false, notice: "missing" });
+  expect(storage.getItem("answers:t1")).toContain('"l1"');
+});
+
 test("a leftover tab that finishes late doesn't touch the test started since", async () => {
   const session = open();
   storage.setItem("attempt", "t2");
@@ -294,6 +310,32 @@ test("a failed recording stays failed, whichever tab writes last", async () => {
   one.recordingEnded();
   one.refresh();
   expect(one.getState().heard.l1).toBe("failed");
+});
+
+test("a recording that failed in another tab gets its transcript in this one too", async () => {
+  const [here, other] = [open(), open()];
+  other.recordingFailed();
+  await settle();
+  other.stop();
+  api.heard.mockClear();
+  here.refresh();
+  await settle();
+  expect(api.heard).toHaveBeenCalledWith("t1", "l1", true);
+  expect(here.getState()).toMatchObject({ heard: { l1: "failed" }, transcripts: { l1: "Bonjour" } });
+});
+
+test("no transcript is asked for once another tab is finishing the test", async () => {
+  api.finish.mockRejectedValue(unreachable());
+  const [here, other] = [open(), open()];
+  other.recordingFailed();
+  await settle();
+  other.finish("done");
+  other.stop();
+  api.heard.mockClear();
+  here.refresh();
+  await settle();
+  expect(here.getState().finishing).toBe("done");
+  expect(api.heard).not.toHaveBeenCalled();
 });
 
 test("calls still on their way when the test closes write nothing back", async () => {

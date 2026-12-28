@@ -5,8 +5,7 @@ import { readObject, type KeyValue } from "./learner-storage";
 import { createRetrier } from "./retrier";
 
 export type FinishReason = "done" | "time";
-/** `missing` can only mean that this learner isn't the one who began the attempt. */
-export type Notice = Exclude<FailureReason, "finished" | "missing">;
+export type Notice = Exclude<FailureReason, "finished">;
 export type SessionState = {
   index: number;
   /** Chosen option position per question. */
@@ -117,7 +116,10 @@ export function createAttemptSession({
     progress = merge(progress, readProgress());
     update({ index: progress.index, answers: answersNow(), heard: heardNow(state.heard) });
     if (progress.finishing && !state.finishing) beginFinishing(progress.finishing);
+    // A recording that failed in the other tab needs its transcript here too.
+    if (!state.finishing) heards.run();
   }
+  /** Stores the changes, and sends any about recordings. */
   function keep(changes: Partial<Progress>) {
     if (state.finished) return;
     progress = merge(progress, changes);
@@ -133,9 +135,8 @@ export function createAttemptSession({
       close();
       return true;
     }
-    const notice = reason === "missing" ? "other-account" : reason;
-    update({ notice });
-    return notice === "other-account" || notice === "rejected";
+    update({ notice: reason });
+    return reason === "other-account" || reason === "missing" || reason === "rejected";
   }
 
   function close() {
@@ -175,7 +176,7 @@ export function createAttemptSession({
     try {
       for (const [id, { failed }] of unsentHeard()) {
         const transcript = await api.heard(view.id, id, failed);
-        // It may have broken off meanwhile; then the run that `spend` asked for sends that.
+        // It may have broken off meanwhile; then the run that `keep` asked for sends that.
         if (state.finished || progress.heard[id].failed !== failed) continue;
         keep({ heard: { [id]: { failed, sent: true } } });
         update({ notice: null, ...(transcript !== undefined && { transcripts: { ...state.transcripts, [id]: transcript } }) });
@@ -230,7 +231,6 @@ export function createAttemptSession({
     const { id } = current();
     if (outcome === "playing") update({ heard: { ...state.heard, [id]: "playing" } });
     keep({ heard: { [id]: { failed: outcome === "failed", sent: false } } });
-    heards.run();
   }
 
   return {

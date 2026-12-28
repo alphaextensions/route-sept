@@ -494,6 +494,23 @@ test.describe("on a phone", () => {
     await expect(page).toHaveURL(/\/results\//);
   });
 
+  test("a test the server no longer has is said plainly, and a new one can be started", async ({ page }) => {
+    await startTest(page);
+    await hear(page);
+    await page.route(/\/api\/attempts\/.+/, (route) => route.fulfill({ status: 404, json: { error: "NOT_FOUND" } }));
+    await options(page).nth(1).check();
+    await expect(page.getByText("We can’t find this test any more.").first()).toBeVisible();
+    await expect(page.getByText("Another account")).toHaveCount(0);
+    const answers = () =>
+      page.evaluate(() => Object.entries(localStorage).filter(([key]) => key.includes(":answers:")));
+    const before = await answers();
+    expect(before).toHaveLength(1);
+    await page.getByRole("link", { name: "Start a new test" }).click();
+    await page.getByRole("button", { name: "Start the test" }).click();
+    await expect(playButton(page)).toBeVisible();
+    expect(await answers()).toEqual(before);
+  });
+
   test("the result can be reached when the move to it stalls", async ({ page }) => {
     await startTest(page);
     await skipTo(page, 12);

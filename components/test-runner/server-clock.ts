@@ -3,9 +3,12 @@ import { createRetrier } from "./retrier";
 /** The server's time in milliseconds, at the moment `performance.now()` said `at`. */
 export type ServerTime = { server: number; at: number };
 
+/** On a slow, uneven connection "halfway" can be seconds off, and too much would end the test early. */
+const MOST_ADDED_MS = 1_000;
+
 /** The server read its clock about halfway between sending the request and receiving the response. */
 export const timing = (serverNow: string, sentAt: number, receivedAt: number): ServerTime => ({
-  server: Date.parse(serverNow) + (receivedAt - sentAt) / 2,
+  server: Date.parse(serverNow) + Math.min((receivedAt - sentAt) / 2, MOST_ADDED_MS),
   at: receivedAt,
 });
 

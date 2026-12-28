@@ -28,8 +28,11 @@ const pass = async (ms: number) => {
 /** What the server says at this moment, over a connection with no delay. */
 const says = (server: number) => ({ server, at: monotonic });
 
-test("half the round trip is added to what the server said", () => {
-  expect(timing(new Date(SERVER).toISOString(), 1_000, 5_000)).toEqual({ server: SERVER + 2_000, at: 5_000 });
+test("half the round trip is added to what the server said, but never more than a second", () => {
+  const said = new Date(SERVER).toISOString();
+  expect(timing(said, 1_000, 1_600)).toEqual({ server: SERVER + 300, at: 1_600 });
+  // Nobody knows which half was slow, and a guess that is too high ends the test early.
+  expect(timing(said, 1_000, 13_000)).toEqual({ server: SERVER + 1_000, at: 13_000 });
 });
 
 test("the time runs on, whatever is done to the device's clock", async () => {
