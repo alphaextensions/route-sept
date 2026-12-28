@@ -1,4 +1,7 @@
+import { randomUUID } from "node:crypto";
 import { expect, type Page } from "@playwright/test";
+import type { AttemptResult, AttemptView } from "@/lib/attempts/types";
+import content from "../../content/tcf-canada.json" with { type: "json" };
 import { newEmail, signIn } from "./sign-in";
 
 /** Plays every recording 16 times faster, and without sound. Call before the page is opened. */
@@ -42,4 +45,32 @@ export async function skipTo(page: Page, number: number): Promise<void> {
 export async function hear(page: Page): Promise<void> {
   await playButton(page).click();
   await expect(options(page)).toHaveCount(4);
+}
+
+export type Outcome = "right" | "wrong" | "blank";
+
+/** The displayed position to choose for this outcome, or null to leave the question blank. */
+export function positionFor({ id, options }: AttemptView["questions"][number], outcome: Outcome): number | null {
+  if (outcome === "blank") return null;
+  const item = content.listening.find((candidate) => candidate.id === id)!;
+  const right = options.indexOf(item.options[item.answer]);
+  return outcome === "right" ? right : (right + 1) % 4;
+}
+
+/** Takes a whole test through the API, for the learner signed in on this page. `shown`: the questions as dealt. */
+export async function finishByApi(
+  page: Page,
+  outcomes: Outcome[],
+): Promise<{ result: AttemptResult; shown: AttemptView["questions"] }> {
+  const call = async (path: string, body: object) => {
+    const response = await page.request.post(`/api/attempts${path}`, { data: body });
+    if (!response.ok()) throw new Error(`Could not take the test: ${response.status()}`);
+    return response.json();
+  };
+  const attempt: AttemptView = await call("", { id: randomUUID(), paper: "L", setKind: "short" });
+  const answers = attempt.questions.flatMap((question, i) => {
+    const position = positionFor(question, outcomes[i]);
+    return position === null ? [] : { itemId: question.id, position, answeredAt: attempt.serverNow, rev: 1 };
+  });
+  return { result: await call(`/${attempt.id}/finish`, { answers }), shown: attempt.questions };
 }

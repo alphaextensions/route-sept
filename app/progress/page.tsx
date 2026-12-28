@@ -1,20 +1,74 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { Level } from "@/components/results/Level";
+import { listResults } from "@/lib/attempts/service";
 import { requireUser } from "@/lib/auth";
+import { formatDate } from "@/lib/format-date";
 import { signOut } from "./actions";
+import { LocalDate } from "./LocalDate";
 
 export const metadata: Metadata = { title: "Your progress · Route Sept" };
 
 export default async function ProgressPage() {
   const user = await requireUser();
+  const results = await listResults(user.id);
   return (
-    <main className="card-page">
-      <h1>Your progress</h1>
-      <p className="break-words">Signed in as {user.email}</p>
-      <form action={signOut}>
-        <button type="submit" className="btn btn-quiet">
-          Sign out
-        </button>
-      </form>
+    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-10 px-5 py-10">
+      <div className="flex flex-col gap-5">
+        <h1>Your progress</h1>
+        {results.length ? (
+          <>
+            <p className="text-muted">
+              Your finished listening tests, newest first. Each level is an estimate, not an official score.
+            </p>
+            <ul className="grid gap-3">
+              {results.map(({ id, correct, total, nclc, finishedAt }) => (
+                <li key={id}>
+                  <Link
+                    href={`/results/${id}`}
+                    className="grid gap-x-4 rounded-xl border-2 border-line px-4 py-3 hover:border-spruce hover:bg-soft sm:grid-cols-[1fr_auto] sm:items-center"
+                  >
+                    <span className="flex flex-wrap items-baseline gap-x-4">
+                      <span className="font-display text-2xl font-extrabold">
+                        {correct} of {total}
+                      </span>
+                      <span className="font-bold">
+                        <Level nclc={nclc} />
+                      </span>
+                      <span className="w-full text-sm text-muted">
+                        <LocalDate iso={finishedAt} utc={`${formatDate(finishedAt, "UTC")} UTC`} />
+                      </span>
+                    </span>
+                    <span className="font-bold text-spruce underline underline-offset-4">See the result</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Link href="/practice/listening" className="btn sm:self-start">
+              Take another test
+            </Link>
+          </>
+        ) : (
+          <>
+            <p>You haven’t finished a test yet.</p>
+            <p className="text-muted">
+              Start with a short listening test: 12 questions, then an estimate of your level. Your results are kept here,
+              on every device where you sign in.
+            </p>
+            <Link href="/practice/listening" className="btn sm:self-start">
+              Take the listening test
+            </Link>
+          </>
+        )}
+      </div>
+      <div className="flex flex-col gap-4 border-t border-line pt-6">
+        <p className="break-words">Signed in as {user.email}</p>
+        <form action={signOut}>
+          <button type="submit" className="btn btn-quiet">
+            Sign out
+          </button>
+        </form>
+      </div>
     </main>
   );
 }

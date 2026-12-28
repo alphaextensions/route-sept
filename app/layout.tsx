@@ -17,6 +17,8 @@ const text = localFont({
 export const metadata: Metadata = {
   title: "Route Sept",
   description: "Preparation for TCF Canada.",
+  // Until launch, like app/robots.ts.
+  robots: { index: false, follow: false },
 };
 
 export const viewport: Viewport = {

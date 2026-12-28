@@ -1,5 +1,5 @@
-import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { checkAccessibility } from "./helpers/accessibility";
 import { heading, hear, options, playButton, skipTo, speedUpRecordings, startTest } from "./helpers/listening";
 import { newEmail, signIn } from "./helpers/sign-in";
 
@@ -150,15 +150,7 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 900 
 
     test("no accessibility violations in light and dark mode", async ({ page }) => {
       test.slow();
-      const check = async (state: string) => {
-        for (const colorScheme of ["light", "dark"] as const) {
-          await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
-          const { violations } = await new AxeBuilder({ page }).analyze();
-          expect(violations.map(({ id, nodes }) => [id, nodes.map(({ html }) => html)]), `${state}, ${colorScheme}`).toEqual([]);
-          const width = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-          expect(width, `${state} scrolls sideways`).toBe(0);
-        }
-      };
+      const check = (state: string) => checkAccessibility(page, state);
       await page.goto("/");
       await check("home");
       await page.goto("/sign-in");
@@ -217,7 +209,7 @@ test.describe("on a phone", () => {
     }
     await expect(page).toHaveURL(/\/results\//);
     await expect(page.getByRole("heading", { name: / of 12$/ })).toBeVisible();
-    await expect(page.getByText(/^Roughly NCLC/)).toBeVisible();
+    await expect(page.getByText(/^(Below NCLC 4|Roughly NCLC \d|NCLC 10 or higher)$/)).toBeVisible();
 
     // The next test is a new one.
     await page.goto("/practice/listening");
