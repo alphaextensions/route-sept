@@ -172,10 +172,10 @@ assert (select count(*) from responses where attempt_id = :finished) = 1, 'finis
 **Interfaces — Consumes:** Tasks 2–4. **Produces:**
 
 ```ts
-type AttemptQuestion = { id: string; audio: string; question: string; options: string[]; heard: boolean; position: number | null };
-type AttemptView = { id: string; paper: Paper; setKind: SetKind; deadlineAt: string; serverNow: string; currentIndex: number; questions: AttemptQuestion[] };
-type AnswerInput = { itemId: string; position: 0 | 1 | 2 | 3 | null; answeredAt: string };
-type AttemptResult = { id: string; paper: Paper; setKind: SetKind; finishedAt: string; correct: number; total: number; points: number | null; nclc: number;
+type AttemptQuestion = { id: string; audio: string; question: string; options: string[]; heard: boolean; position: number | null; rev: number };
+type AttemptView = { status: 'running'; id: string; paper: Paper; setKind: SetKind; deadlineAt: string; serverNow: string; currentIndex: number; questions: AttemptQuestion[] };
+type AnswerInput = { itemId: string; position: 0 | 1 | 2 | 3 | null; answeredAt: string; rev: number };
+type AttemptResult = { status: 'finished'; id: string; paper: Paper; setKind: SetKind; finishedAt: string; correct: number; total: number; points: number | null; nclc: number;
   review: { id: string; question: string; options: string[]; chosen: number | null; right: number; why: string; script: string }[] };
 
 startAttempt(userId, { id: string, paper: 'L', setKind: 'short' }): Promise<AttemptView>
@@ -218,7 +218,7 @@ test('another user gets nothing', async () => {
 Also: `an answer made before the deadline but received 5 minutes after it counts`; `an answer made after the deadline is ignored`; `an answer received more than 24 hours after the deadline is ignored`; `answeredAt in the future is treated as the time received`; `blank questions are stored with a null choice and marked wrong`; `an item outside the attempt is rejected`; `script is returned only when failed is true`; `all right gives 12 of 12, points null, NCLC 10`.
 
 - [ ] **Step 2:** Run `npx vitest run lib/attempts`. Expected: FAIL.
-- [ ] **Step 3:** Implement with the admin client, filtering by `user_id` in every query. Insert with "on conflict do nothing", then re-read. Finishing locks the row in one database function, so two requests can't both score. An older `answeredAt` never overwrites a newer one. An expired attempt is not closed by reading it; only `finish` closes it.
+- [ ] **Step 3:** Implement with the admin client, filtering by `user_id` in every query. Insert with "on conflict do nothing", then re-read. Finishing locks the row in one database function, so two requests can't both score. Within a question the highest `rev` wins, so ordering never depends on device clocks; `answeredAt` is used only for the deadline. An expired attempt is not closed by reading it; only `finish` closes it.
 - [ ] **Step 4:** Run the tests. Expected: PASS. Add the thin routes with Zod-checked bodies, plus route tests for 400, 401, 404 and 409. Commit.
 
 ### Task 6: Listening test screen
