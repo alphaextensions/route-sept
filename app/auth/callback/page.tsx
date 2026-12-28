@@ -16,18 +16,18 @@ export default async function CallbackPage({ searchParams }: PageProps<"/auth/ca
   }
 
   return (
-    <main className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center gap-4 p-6">
-      <h1 className="text-2xl font-semibold">Almost there</h1>
+    <main className="card-page">
+      <h1>Almost there</h1>
       {retry === undefined ? (
         <p>Press the button to finish signing in.</p>
       ) : (
-        <p role="alert">We couldn’t sign you in just now. Please try again in a moment.</p>
+        <p role="alert" className="warning">We couldn’t sign you in just now. Please try again in a moment.</p>
       )}
       {/* A plain form, so that it works without JavaScript. */}
       <form method="post" action="/auth/confirm" className="flex flex-col">
         <input type="hidden" name="token_hash" value={tokenHash} />
         <input type="hidden" name="from" value={link} />
-        <button type="submit" className="min-h-11 rounded border border-current px-4 font-semibold">
+        <button type="submit" className="btn">
           Continue to Route Sept
         </button>
       </form>

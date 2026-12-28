@@ -1,5 +1,133 @@
 @import "tailwindcss";
 
+/* Snow and spruce. Maple red is only for NCLC 7 and warnings. */
 :root {
   color-scheme: light dark;
+  --background: #ffffff;
+  --soft: #e9f1ee;
+  --line: #cbd9d5;
+  --control: #7c918d;
+  --text: #0e2326;
+  --muted: #45605f;
+  --spruce: #134e4a;
+  --on-spruce: #ffffff;
+  --maple: #c42a22;
+  --maple-soft: #fbe6e3;
+  --listening: #0b7477;
+  --reading: #46711b;
+  --writing: #9a5306;
+  --speaking: #2456b8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a1719;
+    --soft: #12262a;
+    --line: #28434a;
+    --control: #6b8a88;
+    --text: #e8f1ef;
+    --muted: #a5bbb8;
+    --spruce: #6fd6c3;
+    --on-spruce: #06201c;
+    --maple: #ff7a6d;
+    --maple-soft: #3a1a18;
+    --listening: #4fd1c5;
+    --reading: #a2cf62;
+    --writing: #f2b544;
+    --speaking: #8fbaff;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-control: var(--control);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-spruce: var(--spruce);
+  --color-on-spruce: var(--on-spruce);
+  --color-maple: var(--maple);
+  --color-maple-soft: var(--maple-soft);
+  --color-listening: var(--listening);
+  --color-reading: var(--reading);
+  --color-writing: var(--writing);
+  --color-speaking: var(--speaking);
+  --font-sans: var(--font-atkinson), system-ui, sans-serif;
+  --font-display: var(--font-schibsted), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    /* 17 px, or larger for a reader whose browser is set to larger text. */
+    font-size: 106.25%;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    background: var(--background);
+    color: var(--text);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  h1 {
+    font-size: 1.875rem;
+  }
+  h2 {
+    font-size: 1.25rem;
+  }
+  :focus-visible {
+    outline: 3px solid var(--spruce);
+    outline-offset: 2px;
+  }
+  /* Focused only to move a screen reader there. */
+  [tabindex="-1"]:focus {
+    outline: none;
+  }
+}
+
+@layer components {
+  /* The narrow column of the sign-in, progress and error pages. */
+  .card-page {
+    @apply mx-auto flex w-full max-w-md flex-1 flex-col justify-center gap-4 px-5 py-10;
+  }
+  .btn {
+    @apply inline-flex min-h-12 cursor-pointer items-center justify-center rounded-xl border-2 border-spruce bg-spruce px-5 py-2 text-center font-bold text-on-spruce;
+    @apply hover:brightness-110 disabled:cursor-default disabled:opacity-60;
+  }
+  .btn-quiet {
+    @apply bg-transparent text-spruce hover:bg-soft hover:brightness-100;
+  }
+  .link {
+    @apply inline-flex min-h-11 items-center font-bold text-spruce underline underline-offset-4;
+  }
+  .field {
+    @apply min-h-12 rounded-xl border-2 border-control bg-background px-3 aria-invalid:border-maple;
+  }
+  .warning {
+    @apply rounded-xl bg-maple-soft px-4 py-3;
+  }
+  .note {
+    @apply rounded-xl bg-soft px-4 py-3;
+  }
+}
+
+/* During a test there is no way out but "Leave", which asks first. */
+body:has([data-in-test]) .site-header {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }

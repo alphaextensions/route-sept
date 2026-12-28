@@ -10,7 +10,7 @@ export async function generateMetadata({ searchParams }: PageProps<"/sign-in">):
 export default async function SignInPage({ searchParams }: PageProps<"/sign-in">) {
   const { next, expired } = await searchParams;
   return (
-    <main className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center gap-4 p-6">
+    <main className="card-page">
       <SignInForm next={safeNext(typeof next === "string" ? next : null)} expired={expired !== undefined} />
     </main>
   );

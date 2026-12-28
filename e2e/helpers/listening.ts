@@ -1,0 +1,45 @@
+import { expect, type Page } from "@playwright/test";
+import { newEmail, signIn } from "./sign-in";
+
+/** Plays every recording 16 times faster, and without sound. Call before the page is opened. */
+export async function speedUpRecordings(page: Page): Promise<void> {
+  await page.addInitScript(() => {
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () {
+      this.muted = true;
+      this.defaultPlaybackRate = this.playbackRate = 16;
+      return play.call(this);
+    };
+  });
+}
+
+export const heading = (page: Page, number: number) => page.getByRole("heading", { name: `Question ${number} of 12` });
+export const playButton = (page: Page) => page.getByRole("button", { name: "Play the recording" });
+export const options = (page: Page) => page.getByRole("radio");
+
+/** Signs in a new learner and starts a test. */
+export async function startTest(page: Page): Promise<void> {
+  await signIn(page, newEmail(), "/practice/listening");
+  await page.getByRole("button", { name: "Start the test" }).click();
+  await expect(heading(page, 1)).toBeVisible();
+}
+
+/** Tells the server that the learner got as far as this question, then loads the page again. */
+export async function skipTo(page: Page, number: number): Promise<void> {
+  await page.evaluate(async (currentIndex) => {
+    const key = Object.keys(localStorage).find((name) => /^route-sept:[^:]+:attempt$/.test(name))!;
+    const response = await fetch(`/api/attempts/${localStorage.getItem(key)}/answers`, {
+      method: "PUT",
+      body: JSON.stringify({ answers: [], currentIndex }),
+    });
+    if (response.status !== 204) throw new Error(`Could not skip: ${response.status}`);
+  }, number - 1);
+  await page.reload();
+  await expect(heading(page, number)).toBeVisible();
+}
+
+/** Plays the recording and waits for the question. */
+export async function hear(page: Page): Promise<void> {
+  await playButton(page).click();
+  await expect(options(page)).toHaveCount(4);
+}
