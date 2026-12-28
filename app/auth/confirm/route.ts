@@ -17,7 +17,11 @@ function fromThisSite(headers: Headers): boolean {
 
 /** Spends the one-time token from the emailed link, when the learner presses the button. */
 export async function POST(request: Request) {
-  if (!fromThisSite(request.headers)) return sendTo("/sign-in");
+  if (!fromThisSite(request.headers)) {
+    // A wrong SITE_URL would refuse every sign-in, so leave a trace.
+    console.error("Sign-in refused: the post's origin does not match SITE_URL");
+    return sendTo("/sign-in");
+  }
 
   const form = await request.formData();
   const tokenHash = String(form.get("token_hash") ?? "");

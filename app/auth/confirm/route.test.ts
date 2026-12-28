@@ -59,6 +59,7 @@ test.each([
 ] as [string, Record<string, string>][])("does not verify a post with %s", async (_, headers) => {
   expect(await location(post(headers))).toBe("/sign-in");
   expect(verifyOtp).not.toHaveBeenCalled();
+  expect(logged.mock.calls).toEqual([["Sign-in refused: the post's origin does not match SITE_URL"]]);
 });
 
 test("accepts no named origin when the site address is not configured", async () => {
