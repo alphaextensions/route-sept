@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import type { AttemptResult, AttemptView } from "@/lib/attempts/types";
 import { ApiError, type AttemptApi } from "./api";
-import { createAttemptSession, forgetAttempt } from "./attempt-session";
+import { createAttemptSession, forgetAttempt, holdsAttempt } from "./attempt-session";
 import type { KeyValue } from "./learner-storage";
 import { memoryStorage } from "./test-storage";
 
@@ -272,6 +272,16 @@ test("a leftover tab that finishes late doesn't touch the test started since", a
   expect([storage.getItem("attempt"), storage.getItem("answers:t2")]).toEqual(["t2", "{}"]);
   forgetAttempt(storage, "t2");
   expect(storage.getItem("attempt")).toBeNull();
+});
+
+test("a device holds an attempt that it remembers, or whose answers it still has", async () => {
+  expect([holdsAttempt(storage, "t1"), holdsAttempt(storage, "t2")]).toEqual([true, false]);
+  api.save.mockRejectedValue(unreachable());
+  open(withFirst({ heard: true })).answer(2);
+  storage.setItem("attempt", "t2");
+  expect([holdsAttempt(storage, "t1"), holdsAttempt(storage, "t2")]).toEqual([true, true]);
+  forgetAttempt(storage, "t1");
+  expect(holdsAttempt(storage, "t1")).toBe(false);
 });
 
 test("a tab left behind takes over what another tab did, instead of undoing it", async () => {

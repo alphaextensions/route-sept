@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { expect, test, type Page } from "@playwright/test";
 import type { AttemptResult, AttemptView } from "@/lib/attempts/types";
 import { checkAccessibility } from "./helpers/accessibility";
-import { finishByApi, heading, hear, options, positionFor, speedUpRecordings, type Outcome } from "./helpers/listening";
+import { finishByApi, heading, hear, options, positionFor, skipTo, speedUpRecordings, type Outcome } from "./helpers/listening";
 import { shiftBack } from "./helpers/database";
 import { askForLink, emailedLink, newEmail, openLink, signIn } from "./helpers/sign-in";
 
@@ -211,6 +211,117 @@ test("the front page and the header lead to saved results", async ({ page }) => 
 });
 
 const DAY = 24 * 60 * 60;
+const FINAL = "This is final: answers that haven’t been sent, from this device or another, won’t count.";
+const scoreNow = (page: Page) => page.getByRole("button", { name: "Score it now" });
+const openTest = (page: Page) => page.getByRole("link", { name: "Open the listening test" });
+
+/** Makes a test an hour older, with the answers this browser still holds. */
+async function anHourAgo(page: Page, id: string) {
+  shiftBack(id, 3600);
+  await page.evaluate((id) => {
+    const key = Object.keys(localStorage).find((name) => name.endsWith(`:answers:${id}`))!;
+    const stored: Record<string, { answer: { answeredAt: string } }> = JSON.parse(localStorage.getItem(key)!);
+    for (const { answer } of Object.values(stored)) {
+      answer.answeredAt = new Date(Date.parse(answer.answeredAt) - 3_600_000).toISOString();
+    }
+    localStorage.setItem(key, JSON.stringify(stored));
+  }, id);
+}
+
+/** Presses the start button and gives the attempt. */
+async function begin(page: Page): Promise<AttemptView> {
+  const started = page.waitForResponse((response) => response.url().endsWith("/api/attempts"));
+  await page.getByRole("button", { name: "Start the test" }).click();
+  return (await started).json();
+}
+
+test("answers left on this device when time ran out offline are sent, not scored away", async ({ page, context }) => {
+  // Notes any "Score it now" that shows up, however briefly.
+  await page.addInitScript(() => {
+    new MutationObserver(() => {
+      if ([...document.querySelectorAll("button")].some((button) => button.textContent === "Score it now")) {
+        (window as unknown as { flashed: boolean }).flashed = true;
+      }
+    }).observe(document, { childList: true, subtree: true });
+  });
+  await page.clock.install();
+  await speedUpRecordings(page);
+  await signIn(page, newEmail(), "/practice/listening");
+  const { id, questions } = await begin(page);
+  await skipTo(page, 12);
+  await hear(page);
+  await context.setOffline(true);
+  await options(page).nth(positionFor(questions[11], "right")!).check();
+  await page.clock.fastForward("11:00");
+  await expect(page.getByRole("heading", { name: "Time is up" })).toBeVisible();
+  await expect(page.getByText("Your answers are safe on this device.").first()).toBeVisible();
+  // The connection is good enough again to leave, but the answers still don't get through.
+  await page.route("**/api/**", (route) => route.abort());
+  await context.setOffline(false);
+  await page.getByRole("link", { name: "Go to the home page" }).click();
+  await expect(page.getByRole("heading", { name: "Your road to NCLC 7" })).toBeVisible();
+  await page.unrouteAll();
+  await anHourAgo(page, id);
+
+  await page.getByRole("banner").getByRole("link", { name: "Your progress" }).click();
+  await expect(tests(page)).toContainText("Time is up, not scored yet");
+  await expect(openTest(page)).toBeVisible();
+  await page.reload();
+  await expect(openTest(page)).toBeVisible();
+  await expect(scoreNow(page)).toHaveCount(0);
+  expect(await page.evaluate(() => (window as unknown as { flashed?: boolean }).flashed)).toBeUndefined();
+  await openTest(page).click();
+  await expect(page).toHaveURL(new RegExp(`/results/${id}`));
+  await expect(page.getByRole("heading", { name: "1 of 12" })).toBeVisible();
+  await expect(items(page).nth(11).locator("summary")).toContainText("Right");
+});
+
+test("a test this device no longer remembers is still sent when its answers are here, beside a running one", async ({ page }) => {
+  await speedUpRecordings(page);
+  await signIn(page, newEmail(), "/practice/listening");
+  const old = await begin(page);
+  await hear(page);
+  await page.route("**/answers", (route) => route.abort());
+  await options(page).nth(positionFor(old.questions[0], "right")!).check();
+  await expect(page.getByText("No connection right now.").first()).toBeVisible();
+  await page.evaluate(() => {
+    localStorage.removeItem(Object.keys(localStorage).find((key) => key.endsWith(":attempt"))!);
+    sessionStorage.clear();
+  });
+  await page.goto("/practice/listening");
+  const running = await begin(page);
+  await expect(heading(page, 1)).toBeVisible();
+  await page.unrouteAll();
+  await anHourAgo(page, old.id);
+
+  await page.goto("/progress");
+  await expect(tests(page)).toHaveCount(2);
+  await expect(openTest(page)).toHaveCount(2);
+  await expect(scoreNow(page)).toHaveCount(0);
+  await tests(page).filter({ hasText: "Time is up" }).getByRole("link").click();
+  await expect(page).toHaveURL(new RegExp(`/results/${old.id}`));
+  await expect(page.getByRole("heading", { name: "1 of 12" })).toBeVisible();
+
+  await page.goto("/progress");
+  await tests(page).filter({ hasText: "Still running" }).getByRole("link").click();
+  await expect(heading(page, 1).or(page.getByRole("button", { name: "Resume the test" }))).toBeVisible();
+  expect(await page.evaluate((id) => Object.values(localStorage).includes(id), running.id)).toBe(true);
+});
+
+test("without JavaScript a waiting test can be scored, with the full warning", async ({ page, browser }) => {
+  await signIn(page, newEmail(), "/practice/listening");
+  const { id } = await begin(page);
+  shiftBack(id, 3600);
+  const context = await browser.newContext({ javaScriptEnabled: false, storageState: await page.context().storageState() });
+  const plain = await context.newPage();
+  await plain.goto("/progress");
+  // What is on screen: the plain text match skips everything in <noscript>.
+  await expect(tests(plain)).toContainText(FINAL, { useInnerText: true });
+  await expect(openTest(plain)).toBeVisible();
+  await scoreNow(plain).click();
+  await expect(plain.getByRole("heading", { name: "0 of 12" })).toBeVisible();
+  await context.close();
+});
 
 test("a test whose time ran out elsewhere can be scored on a second device, and the first one finds the result", async ({
   page,
@@ -240,7 +351,8 @@ test("a test whose time ran out elsewhere can be scored on a second device, and 
   await phone.goto(`/results/${id}`);
   await expect(phone).toHaveURL("/progress");
   await expect(tests(phone)).toContainText("Answers may still be on the device you used");
-  await expect(tests(phone)).toContainText("This is final");
+  await expect(tests(phone)).toContainText(FINAL);
+  await expect(phone.getByRole("link", { name: "Open the listening test" })).toHaveCount(0);
   await checkAccessibility(phone, "progress with a waiting test");
   await phone.getByRole("button", { name: "Score it now" }).click();
   await expect(phone).toHaveURL(`/results/${id}?time=up`);

@@ -23,7 +23,7 @@ export default async function ProgressPage() {
         {unfinished.length > 0 && (
           <ul className="grid gap-3">
             {unfinished.map((attempt) => (
-              <Unfinished key={attempt.id} attempt={attempt} />
+              <Unfinished key={attempt.id} attempt={attempt} userId={user.id} />
             ))}
           </ul>
         )}

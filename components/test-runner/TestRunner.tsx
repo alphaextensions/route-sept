@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { AttemptView } from "@/lib/attempts/types";
 import { ApiError, createAttemptApi } from "./api";
-import { ATTEMPT_KEY, forgetAttempt, hasWork, type Notice as Reason } from "./attempt-session";
+import { ATTEMPT_KEY, forgetAttempt, hasWork, holdsAttempt, type Notice as Reason } from "./attempt-session";
 import { learnerStorage, type KeyValue } from "./learner-storage";
 import { Notice, SignInAgain } from "./Notice";
 import { createRetrier } from "./retrier";
@@ -37,7 +37,18 @@ function onOtherAccount(storage: KeyValue, id: string, setPhase: (phase: Phase) 
 }
 
 /** The short listening test in exam mode, from the start button to the result page. */
-export function TestRunner({ userId, questions, minutes }: { userId: string; questions: number; minutes: number }) {
+export function TestRunner({
+  userId,
+  wanted,
+  questions,
+  minutes,
+}: {
+  userId: string;
+  /** The test to open if this device holds it, instead of the one it remembers. */
+  wanted: string | null;
+  questions: number;
+  minutes: number;
+}) {
   const router = useRouter();
   const [api] = useState(() => createAttemptApi(userId));
   const [storage] = useState(() => learnerStorage(userId));
@@ -46,7 +57,7 @@ export function TestRunner({ userId, questions, minutes }: { userId: string; que
 
   useEffect(() => {
     const check = createRetrier(async () => {
-      const id = storage.getItem(ATTEMPT_KEY);
+      const id = wanted && holdsAttempt(storage, wanted) ? wanted : storage.getItem(ATTEMPT_KEY);
       if (!id) {
         setPhase({ name: "ready", busy: false, notice: null });
         return true;
@@ -66,7 +77,7 @@ export function TestRunner({ userId, questions, minutes }: { userId: string; que
         } else if (reason === "missing") {
           // The start never reached the server: the next one uses the same id. If there is work all the
           // same, the server lost the attempt: that work stays, and the next start is a new one.
-          if (hasWork(storage, id)) storage.removeItem(ATTEMPT_KEY);
+          if (hasWork(storage, id) && storage.getItem(ATTEMPT_KEY) === id) storage.removeItem(ATTEMPT_KEY);
           setPhase({ name: "ready", busy: false, notice: null });
         } else {
           setPhase({ name: "checking", notice: reason });
@@ -78,7 +89,7 @@ export function TestRunner({ userId, questions, minutes }: { userId: string; que
     check.start();
     check.run();
     return check.stop;
-  }, [api, router, storage]);
+  }, [api, router, storage, wanted]);
 
   async function start() {
     setPhase({ name: "ready", busy: true, notice: null });

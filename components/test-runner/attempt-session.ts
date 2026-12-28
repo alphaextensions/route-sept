@@ -51,6 +51,9 @@ export function forgetAttempt(storage: KeyValue, id: string) {
 export const hasWork = (storage: KeyValue, id: string) =>
   [answersKey(id), progressKey(id)].some((key) => storage.getItem(key) !== null);
 
+/** Whether this device may know more of the attempt than the server does. */
+export const holdsAttempt = (storage: KeyValue, id: string) => storage.getItem(ATTEMPT_KEY) === id || hasWork(storage, id);
+
 /**
  * One running test: what the learner did is stored on the device first, then sent in the background
  * until the server has it. `now` is server time in milliseconds.
