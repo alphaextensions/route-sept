@@ -15,6 +15,9 @@ insert into responses (attempt_id,item_id,choice,correct) values ('10000000-0000
 insert into submissions values ('20000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-00000000000b','W','A1','Salut',null,1);
 insert into feedback (submission_id,model,prompt_version) values ('20000000-0000-0000-0000-000000000001','m','v1');
 insert into entitlements (user_id,product,expires_at,stripe_session_id) values ('00000000-0000-0000-0000-00000000000b','course',now()+interval '1 year','cs_access_test');
+insert into drafts (user_id,task_id,body) values ('00000000-0000-0000-0000-00000000000b','A2','Brouillon');
+insert into usage_daily (user_id,kind,used) values ('00000000-0000-0000-0000-00000000000b','speaking',1);
+insert into official_results (user_id,taken_on,listening,reading,writing,speaking) values ('00000000-0000-0000-0000-00000000000b','2026-01-15',458,453,10,10);
 do $$ begin
   assert (select count(*) from profiles where id in ('00000000-0000-0000-0000-00000000000a','00000000-0000-0000-0000-00000000000b')) = 2, 'a profile is made for each new user';
   assert use_quota('00000000-0000-0000-0000-00000000000a','writing',2) and use_quota('00000000-0000-0000-0000-00000000000a','writing',2), 'two uses allowed';
@@ -31,6 +34,7 @@ do $$ begin
   assert (select count(*) from attempts where id = '10000000-0000-0000-0000-000000000002') = 1, 'finished attempt visible';
   assert (select count(*) from responses where attempt_id = '10000000-0000-0000-0000-000000000002') = 1, 'finished answers visible';
   assert (select count(*) from attempts) = 1 and (select count(*) from responses) = 1 and (select count(*) from submissions) = 1 and (select count(*) from feedback) = 1 and (select count(*) from entitlements) = 1, 'owner sees own rows';
+  assert (select count(*) from drafts) = 1 and (select count(*) from usage_daily) = 1 and (select count(*) from official_results) = 1, 'owner sees own drafts, usage and official results';
   assert chk.fails($q$insert into attempts (id,user_id,paper,set_kind,mode,content_version,item_ids,option_order) values ('10000000-0000-0000-0000-000000000003','00000000-0000-0000-0000-00000000000b','L','full','exam',1,'{l1}','{}')$q$), 'cannot insert an attempt';
   assert chk.fails($q$update attempts set finished_at = now() where id = '10000000-0000-0000-0000-000000000001'$q$), 'cannot finish an attempt';
   assert chk.fails($q$insert into responses (attempt_id,item_id,choice,correct) values ('10000000-0000-0000-0000-000000000002','l2',0,true)$q$), 'cannot insert an answer';
@@ -39,12 +43,20 @@ end $$;
 
 -- A, who must see nothing of B's.
 set local request.jwt.claims = '{"sub":"00000000-0000-0000-0000-00000000000a","role":"authenticated"}';
-do $$ begin
+do $$ declare n bigint; begin
   assert (select count(*) from profiles) = 1, 'sees only own profile';
   assert (select count(*) from attempts where id = '10000000-0000-0000-0000-000000000002') = 0, 'cannot see another user''s finished attempt';
   assert (select count(*) from responses where attempt_id = '10000000-0000-0000-0000-000000000002') = 0, 'cannot see another user''s answers';
   assert (select count(*) from attempts) + (select count(*) from responses) + (select count(*) from submissions) + (select count(*) from feedback) + (select count(*) from entitlements) = 0, 'sees nothing of another user';
-  update profiles set test_date = '2027-03-01'; insert into drafts (task_id, body) values ('A1','Bonjour');
+  assert (select count(*) from drafts) = 0, 'cannot read another user''s drafts';
+  assert (select count(*) from official_results) = 0, 'cannot read another user''s official results';
+  assert (select count(*) from usage_daily where user_id <> '00000000-0000-0000-0000-00000000000a') = 0, 'cannot read another user''s usage';
+  update profiles set test_date = '2027-03-01';
+  get diagnostics n = row_count;
+  assert n = 1, 'can change exactly their own profile';
+  assert chk.fails($q$update profiles set created_at = now()$q$), 'cannot change a profile column outside the granted five';
+  assert chk.fails($q$update profiles set id = '00000000-0000-0000-0000-00000000000b'$q$), 'cannot change a profile id';
+  insert into drafts (task_id, body) values ('A1','Bonjour');
   assert chk.fails($q$insert into entitlements (user_id,product,expires_at) values ('00000000-0000-0000-0000-00000000000a','course',now())$q$), 'cannot grant own access';
   assert chk.fails($q$update attempts set points = 699$q$), 'cannot change a score';
   assert chk.fails($q$update usage_daily set used = 0$q$), 'cannot reset quota';
@@ -67,6 +79,29 @@ do $$ declare found text; begin
   assert found is null, 'row level security is off on: ' || found;
   select string_agg(distinct p.oid::regprocedure::text, ', ') into found from pg_proc p, unnest(array['anon','authenticated']) r where p.pronamespace = 'public'::regnamespace and has_function_privilege(r, p.oid, 'execute');
   assert found is null, 'browser roles can call: ' || found;
+  -- A view runs as its owner, past row level security, unless it is security_invoker. A materialized view cannot be.
+  select string_agg(distinct c.relname, ', ') into found from pg_class c, unnest(array['anon','authenticated']) r
+    where c.relnamespace = 'public'::regnamespace and c.relkind in ('v','m')
+      and (has_table_privilege(r, c.oid, 'select') or has_any_column_privilege(r, c.oid, 'select'))
+      and not coalesce((select o.option_value::boolean from pg_options_to_table(c.reloptions) o where o.option_name = 'security_invoker'), false);
+  assert found is null, 'browser roles can read views that skip row level security: ' || found;
+  -- Everything signed-in learners may do, whether granted to them or to everyone.
+  select string_agg(g, ' ' order by g collate "C") into found from (
+    select c.relname || ':' || a.privilege_type as g from pg_class c, aclexplode(c.relacl) a
+      where c.relnamespace = 'public'::regnamespace and a.grantee in (0, 'authenticated'::regrole)
+    union all
+    select c.relname || '.' || t.attname || ':' || a.privilege_type from pg_class c join pg_attribute t on t.attrelid = c.oid, aclexplode(t.attacl) a
+      where c.relnamespace = 'public'::regnamespace and a.grantee in (0, 'authenticated'::regrole)
+  ) grants;
+  assert found = 'attempts:SELECT drafts:DELETE drafts:INSERT drafts:SELECT drafts:UPDATE entitlements:SELECT feedback:SELECT official_results:DELETE official_results:INSERT official_results:SELECT profiles.display_name:UPDATE profiles.exam:UPDATE profiles.target_nclc:UPDATE profiles.test_date:UPDATE profiles.ui_lang:UPDATE profiles:SELECT responses:SELECT submissions:SELECT usage_daily:SELECT',
+    'grants of authenticated differ from the expected list: ' || found;
+end $$;
+
+-- A table added later starts closed to browser roles.
+create table public.chk_later (id int);
+do $$ begin
+  assert not has_table_privilege('anon', 'public.chk_later', 'select,insert,update,delete,truncate,references,trigger'), 'new tables are closed to anon';
+  assert not has_table_privilege('authenticated', 'public.chk_later', 'select,insert,update,delete,truncate,references,trigger'), 'new tables are closed to authenticated';
 end $$;
 
 delete from auth.users where id = '00000000-0000-0000-0000-00000000000b';
@@ -75,7 +110,10 @@ do $$ begin
     and not exists (select 1 from responses where attempt_id in ('10000000-0000-0000-0000-000000000001','10000000-0000-0000-0000-000000000002'))
     and not exists (select 1 from submissions where user_id = '00000000-0000-0000-0000-00000000000b')
     and not exists (select 1 from feedback where submission_id = '20000000-0000-0000-0000-000000000001')
-    and not exists (select 1 from entitlements where user_id = '00000000-0000-0000-0000-00000000000b'),
+    and not exists (select 1 from entitlements where user_id = '00000000-0000-0000-0000-00000000000b')
+    and not exists (select 1 from drafts where user_id = '00000000-0000-0000-0000-00000000000b')
+    and not exists (select 1 from usage_daily where user_id = '00000000-0000-0000-0000-00000000000b')
+    and not exists (select 1 from official_results where user_id = '00000000-0000-0000-0000-00000000000b'),
     'deleting the account deletes its data';
 end $$;
 

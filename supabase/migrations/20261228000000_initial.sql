@@ -146,6 +146,8 @@ grant update (display_name, ui_lang, exam, test_date, target_nclc) on public.pro
 grant insert, update, delete on public.drafts to authenticated;
 grant insert, delete on public.official_results to authenticated;
 grant all on all tables in schema public to service_role;
+-- Supabase opens new tables to browser roles by default. Start them closed instead.
+alter default privileges in schema public revoke all on tables from anon, authenticated;
 
 create policy own_read on public.profiles for select to authenticated using (id = (select auth.uid()));
 create policy own_edit on public.profiles for update to authenticated using (id = (select auth.uid())) with check (id = (select auth.uid()));
