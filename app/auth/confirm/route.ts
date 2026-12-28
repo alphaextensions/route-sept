@@ -1,3 +1,4 @@
+import { env } from "@/lib/env";
 import { nextFromLink } from "@/lib/next-path";
 import { createClient } from "@/lib/supabase/server";
 
@@ -12,7 +13,7 @@ const sendTo = (path: string) =>
 function fromThisSite(headers: Headers): boolean {
   const origin = headers.get("origin");
   if (origin === null) return headers.get("sec-fetch-site") === "same-origin";
-  return origin === URL.parse(process.env.SITE_URL ?? "")?.origin;
+  return origin === URL.parse(env("SITE_URL"))?.origin;
 }
 
 /** Spends the one-time token from the emailed link, when the learner presses the button. */

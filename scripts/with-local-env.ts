@@ -28,8 +28,8 @@ const result = spawnSync(command, args, {
   env: {
     ...process.env,
     NEXT_PUBLIC_SUPABASE_URL: read("API_URL"),
-    NEXT_PUBLIC_SUPABASE_ANON_KEY: read("ANON_KEY"),
-    SUPABASE_SERVICE_ROLE_KEY: read("SERVICE_ROLE_KEY"),
+    NEXT_PUBLIC_SUPABASE_ANON_KEY: read("PUBLISHABLE_KEY"),
+    SUPABASE_SERVICE_ROLE_KEY: read("SECRET_KEY"),
     // Must match auth.site_url in supabase/config.toml.
     SITE_URL: "http://localhost:3100",
   },

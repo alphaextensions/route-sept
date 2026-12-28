@@ -62,9 +62,9 @@ test.each([
   expect(logged.mock.calls).toEqual([["Sign-in refused: the post's origin does not match SITE_URL"]]);
 });
 
-test("accepts no named origin when the site address is not configured", async () => {
+test("accepts nothing when the site address is not configured, and says so", async () => {
   vi.stubEnv("SITE_URL", "");
-  expect(await location(post({ origin: site }))).toBe("/sign-in");
+  await expect(post({ origin: site })).rejects.toThrow("Missing SITE_URL");
   expect(verifyOtp).not.toHaveBeenCalled();
 });
 

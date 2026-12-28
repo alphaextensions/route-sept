@@ -55,7 +55,7 @@ Decide the site's address first (called `https://ADDRESS` here). Sign-in works a
 
 ### 1. Supabase
 
-1. **Create the project in Canada (Central).** The region is hard to change later.
+1. **Create the project in Canada (Central)**, with **Postgres 17**, the version used here. Both are hard to change later.
 2. **Apply the migrations** from this folder. `--remote` matters: without it the command goes to the local database.
 
    ```sh
@@ -82,11 +82,14 @@ Decide the site's address first (called `https://ADDRESS` here). Sign-in works a
    | Name | Value | Secret? |
    |---|---|---|
    | `NEXT_PUBLIC_SUPABASE_URL` | The Supabase project's URL | No, it reaches the browser |
-   | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Its `anon` key | No, it reaches the browser |
-   | `SUPABASE_SERVICE_ROLE_KEY` | Its `service_role` key | **Yes.** It skips every access rule. Mark it sensitive |
+   | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Its publishable key, `sb_publishable_…` | No, it reaches the browser |
+   | `SUPABASE_SERVICE_ROLE_KEY` | Its secret key, `sb_secret_…` | **Yes.** It skips every access rule. Mark it sensitive |
    | `SITE_URL` | `https://ADDRESS` of that environment, the same as Supabase's site URL | No |
 
+   The two key variables have the names of Supabase's older `anon` and `service_role` keys. Don't use those: they are being retired in early 2027.
 4. Deploy. The two `NEXT_PUBLIC_` values are built into the site, so deploy again after changing them.
+
+If every page fails after a deploy, look in the server log: it names any variable that is missing.
 
 If the button in the emailed link leads back to the sign-in page, `SITE_URL` isn't the address in the browser. Preview deployments with a new address each time can't be signed in to for that reason; give the one you want to test a fixed address.
 
@@ -100,7 +103,7 @@ Use a real iPhone (Safari), a real Android phone (Chrome) and a laptop. Deployme
 2. While a recording plays, lock the phone. Try pause, play, back and skip on the lock screen. Pausing and carrying on is fine; the recording must never go back or start again.
 3. Unlock it. The clock must show the real time left, and the question must appear once the recording ends.
 4. Finish the test and note the result.
-5. On the laptop, sign in with the same email and open `/progress`. The test must be there, with the same result and the same answers.
+5. On the laptop, open the site, choose "Your progress" and sign in with the same email. The test must be there, with the same result and the same answers.
 6. Do steps 1 to 5 again on the Android phone.
 7. Sign in with another email and open the address of that result. It must say that the page can't be found.
 
