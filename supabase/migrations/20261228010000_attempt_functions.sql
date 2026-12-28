@@ -6,14 +6,15 @@
 alter table public.responses add column rev int not null default 0;
 
 -- p_answers: [{"item_id", "choice", "answered_at", "rev"}]. The highest rev wins; an equal or lower one
--- changes nothing. The caller must hold the attempt's lock.
+-- changes nothing. Of two with the same rev in one request, the first wins. The caller must hold the attempt's lock.
 create function public.merge_answers(p_attempt uuid, p_answers jsonb) returns void
 language sql set search_path = public, pg_temp as $$
   insert into responses as r (attempt_id, item_id, choice, correct, answered_at, rev)
   select distinct on (a.item_id)
     p_attempt, a.item_id, a.choice, coalesce(a.choice = 0, false), a.answered_at, a.rev -- option 0 is the right one
-  from jsonb_to_recordset(p_answers) as a (item_id text, choice smallint, answered_at timestamptz, rev int)
-  order by a.item_id, a.rev desc
+  from rows from (jsonb_to_recordset(p_answers) as (item_id text, choice smallint, answered_at timestamptz, rev int))
+    with ordinality as a (item_id, choice, answered_at, rev, place)
+  order by a.item_id, a.rev desc, a.place
   on conflict (attempt_id, item_id) do update
     set choice = excluded.choice, correct = excluded.correct, answered_at = excluded.answered_at, rev = excluded.rev
     where excluded.rev > r.rev

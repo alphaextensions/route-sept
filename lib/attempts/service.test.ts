@@ -188,6 +188,18 @@ test("of two answers to one question in a request the higher rev wins, in either
   }
 });
 
+test("of two answers to one question with the same rev in a request the first wins", async () => {
+  const pair = [answer("l1", 1, 10), answer("l1", 2, 10)];
+  for (const [first, second] of [pair, pair.toReversed()]) {
+    const [one, two] = [await start(), await start()];
+    // A full request, because the database sorts a long list differently from a short one.
+    const answers = [...one.questions.slice(1).map(({ id }) => answer(id, 0, 10)), first, second];
+    await saveAnswers(a, one.id, answers, 0, at(20));
+    expect(await saved(one.id)).toEqual({ position: first.position, rev: 1 });
+    expect(chosen(await finishAttempt(a, two.id, answers, at(20)), "l1")).toBe(first.position);
+  }
+});
+
 test("sending the same answers again changes nothing", async () => {
   const { id } = await start();
   // The second one claims a time in the future.
@@ -386,7 +398,8 @@ async function duringFinish(id: string, work: () => Promise<unknown>) {
       (error: Error) => error.message,
     );
     await vi.waitUntil(
-      async () => (await session.run("select count(*) from pg_stat_activity where pg_backend_pid() = any (pg_blocking_pids(pid));")) === "1",
+      // Inside a transaction the list of sessions is read once and kept, so ask for a fresh one each time.
+      async () => (await session.run("select from pg_stat_clear_snapshot(); select count(*) from pg_stat_activity where pg_backend_pid() = any (pg_blocking_pids(pid));")) === "1",
       { timeout: 10_000 },
     );
     await session.run(`select finish_attempt('${a}', '${id}', '[]', '${at(60).toISOString()}', '{}', 3); commit;`);
