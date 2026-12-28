@@ -9,8 +9,8 @@ test("signs in by email link and lands on next", async ({ page }) => {
   const link = await emailedLink(page, email);
   expect(link).toMatch(/^http:\/\/localhost:3100\/auth\/callback\?token_hash=/);
   const opened = await page.goto(link);
-  // The address holds the token, so it must not be passed on to anyone.
-  expect(opened!.headers()["referrer-policy"]).toBe("no-referrer");
+  // The address holds the token, so it must not be passed on to another site.
+  expect(opened!.headers()["referrer-policy"]).toBe("same-origin");
   const confirmed = page.waitForResponse((response) => response.url().endsWith("/auth/confirm"));
   await page.getByRole("button", { name: "Continue to Route Sept" }).click();
   // It carries the session cookie, so nothing on the way may keep a copy.

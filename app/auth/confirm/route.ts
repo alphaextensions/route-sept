@@ -7,11 +7,12 @@ const sendTo = (path: string) =>
 
 /**
  * Whether our own page sent this, so that another site can't sign a visitor in to an account
- * of its choosing. Older browsers send no Sec-Fetch-Site, only Origin.
+ * of its choosing. A browser that names no origin must say "same-origin" in Sec-Fetch-Site.
  */
 function fromThisSite(headers: Headers): boolean {
-  const site = headers.get("sec-fetch-site");
-  return site ? site === "same-origin" : headers.get("origin") === URL.parse(process.env.SITE_URL ?? "")?.origin;
+  const origin = headers.get("origin");
+  if (origin === null) return headers.get("sec-fetch-site") === "same-origin";
+  return origin === URL.parse(process.env.SITE_URL ?? "")?.origin;
 }
 
 /** Spends the one-time token from the emailed link, when the learner presses the button. */

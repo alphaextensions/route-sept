@@ -35,20 +35,36 @@ test("verifies the token and goes to next, uncached", async () => {
   expect(response.headers.get("cache-control")).toContain("no-store");
 });
 
+const site = "http://localhost:3100";
+
 test.each([
-  { "sec-fetch-site": "cross-site" },
-  { "sec-fetch-site": "same-site" },
-  { "sec-fetch-site": "cross-site", origin: "http://localhost:3100" },
-  { origin: "https://evil.example" },
-  { origin: "null" },
-  {},
-] as Record<string, string>[])("does not verify a post from elsewhere %j", async (headers) => {
+  ["this site as origin", { origin: site, "sec-fetch-site": "same-origin" }],
+  ["this site as origin and no Sec-Fetch-Site, as older Safari sends", { origin: site }],
+  ["no origin, but Sec-Fetch-Site same-origin", { "sec-fetch-site": "same-origin" }],
+] as [string, Record<string, string>][])("accepts a post with %s", async (_, headers) => {
+  expect(await location(post(headers))).toBe("/progress?tab=2");
+  expect(verifyOtp).toHaveBeenCalledOnce();
+});
+
+test.each([
+  ["another origin", { origin: "https://evil.example" }],
+  ["another origin that claims same-origin", { origin: "https://evil.example", "sec-fetch-site": "same-origin" }],
+  ["a null origin", { origin: "null" }],
+  ["a null origin that claims same-origin", { origin: "null", "sec-fetch-site": "same-origin" }],
+  ["another port on this host", { origin: "http://localhost:3000" }],
+  ["no origin, cross-site", { "sec-fetch-site": "cross-site" }],
+  ["no origin, same-site", { "sec-fetch-site": "same-site" }],
+  ["no origin, typed in by hand", { "sec-fetch-site": "none" }],
+  ["neither header", {}],
+] as [string, Record<string, string>][])("does not verify a post with %s", async (_, headers) => {
   expect(await location(post(headers))).toBe("/sign-in");
   expect(verifyOtp).not.toHaveBeenCalled();
 });
 
-test("accepts an older browser that names this site as origin", async () => {
-  expect(await location(post({ origin: "http://localhost:3100" }))).toBe("/progress?tab=2");
+test("accepts no named origin when the site address is not configured", async () => {
+  vi.stubEnv("SITE_URL", "");
+  expect(await location(post({ origin: site }))).toBe("/sign-in");
+  expect(verifyOtp).not.toHaveBeenCalled();
 });
 
 test("an invalid or expired token shows the expired page", async () => {
