@@ -10,12 +10,17 @@ const BASE = "http://internal.invalid";
  */
 export function safeNext(value: string | null | undefined): string {
   // Control characters, spaces and backslashes: browsers drop or rewrite these.
-  if (!value?.startsWith("/") || /[\u0000-\u0020\u007f\\]/.test(value)) return DEFAULT_PATH;
+  if (!value?.startsWith("/") || value.startsWith("//") || /[\u0000-\u0020\u007f\\]/.test(value)) return DEFAULT_PATH;
   // The same, or a slash, percent-encoded in the path (%25 would hide a second layer).
   const path = value.split(/[?#]/, 1)[0];
   if (/%([01][0-9a-f]|2[05f]|5c|7f)/i.test(path)) return DEFAULT_PATH;
   // Resolve dot segments first: "/.//host" becomes "//host", which names another site.
-  const { origin, pathname, search, hash } = new URL(value, BASE);
-  if (origin !== BASE || pathname.startsWith("//")) return DEFAULT_PATH;
-  return pathname + search + hash;
+  const url = URL.parse(value, BASE);
+  if (url?.origin !== BASE || url.pathname.startsWith("//")) return DEFAULT_PATH;
+  return url.pathname + url.search + url.hash;
+}
+
+/** `next` out of the address a sign-in link was asked for, which the mail carries as `from`. */
+export function nextFromLink(from: string): string {
+  return safeNext(URL.parse(from)?.searchParams.get("next"));
 }

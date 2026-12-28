@@ -32,8 +32,14 @@ export async function emailedLink(page: Page, email: string): Promise<string> {
   return href.replaceAll("&amp;", "&");
 }
 
+/** Opens an emailed link and presses the button that signs in. */
+export async function openLink(page: Page, link: string): Promise<void> {
+  await page.goto(link);
+  await page.getByRole("button", { name: "Continue to Route Sept" }).click();
+}
+
 export async function signIn(page: Page, email: string, next?: string): Promise<void> {
   await requestLink(page, email, next);
-  await page.goto(await emailedLink(page, email));
+  await openLink(page, await emailedLink(page, email));
   await expect(page).not.toHaveURL(/\/(sign-in|auth)/);
 }

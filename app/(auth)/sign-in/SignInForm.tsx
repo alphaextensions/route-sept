@@ -42,6 +42,7 @@ export function SignInForm({ next, expired }: { next: string; expired: boolean }
           autoComplete="email"
           required
           defaultValue={state.email}
+          aria-invalid={state.invalid}
           aria-describedby={state.error ? "email-error" : undefined}
           className="min-h-11 rounded border border-current px-3"
         />

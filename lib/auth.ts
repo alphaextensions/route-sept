@@ -7,7 +7,12 @@ import { createClient } from "./supabase/server";
 /** The signed-in user as confirmed by the auth server; a cookie alone is not trusted. */
 async function verifiedUser() {
   const supabase = await createClient();
-  const { data } = await supabase.auth.getUser();
+  const { data, error } = await supabase.auth.getUser();
+  // A 4xx means there is no session, or not a good one. Anything else (no answer, a server
+  // fault, a rate limit) means we couldn't find out, which must not look like signed out.
+  if (error && !(error.status && error.status >= 400 && error.status < 500 && error.status !== 429)) {
+    throw new Error(`Couldn't check who is signed in (${error.code ?? error.status ?? error.name})`);
+  }
   return data.user;
 }
 

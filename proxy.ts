@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { PATH_HEADER } from "@/lib/next-path";
+import { cookieOptions } from "@/lib/supabase/cookie-options";
 
 /** Refreshes an expiring session, which pages can't do themselves, and tells them their own address. */
 export async function proxy(request: NextRequest) {
@@ -15,6 +16,7 @@ export async function proxy(request: NextRequest) {
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
     {
+      cookieOptions,
       cookies: {
         getAll: () => request.cookies.getAll(),
         setAll: (list, cacheHeaders) => {
