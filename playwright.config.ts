@@ -6,6 +6,8 @@ export default defineConfig({
   testDir: "e2e",
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
+  // CI keeps the report when a test fails.
+  reporter: process.env.CI ? [["list"], ["html", { open: "never" }]] : "list",
   use: { baseURL: url },
   projects: [{ name: "chromium", use: devices["Desktop Chrome"] }],
   // A production build, so the tests see what learners get.
