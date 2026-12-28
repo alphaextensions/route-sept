@@ -22,12 +22,12 @@ test("a learner takes a test through the API, and nobody else can reach it", asy
 
   await signIn(page, newEmail());
   expect(await api(page, "POST", "", start)).toMatchObject({ status: 200, json: { status: "running", id } });
-  const answers = [{ itemId: "l1", position: 2, answeredAt: new Date().toISOString() }];
+  const answers = [{ itemId: "l1", position: 2, answeredAt: new Date().toISOString(), rev: 1 }];
   expect((await api(page, "PUT", `/${id}/answers`, { answers, currentIndex: 1 })).status).toBe(204);
   expect(await api(page, "POST", `/${id}/heard`, { itemId: "l2", failed: false })).toMatchObject({ status: 200, json: {} });
 
   const running = await api(page, "GET", `/${id}`);
-  expect(running.json).toMatchObject({ currentIndex: 1, questions: [{ position: 2 }, { heard: true }, ...Array(10).fill({})] });
+  expect(running.json).toMatchObject({ currentIndex: 1, questions: [{ position: 2, rev: 1 }, { heard: true }, ...Array(10).fill({})] });
   expect(running.cache).toContain("no-store");
   expect(running.text).not.toMatch(/"(answer|why|script|level|option_?order|correct|choice)"/i);
 

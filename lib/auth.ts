@@ -11,7 +11,7 @@ async function verifiedUser() {
   // A 4xx means there is no session, or not a good one. Anything else (no answer, a server
   // fault, a rate limit) means we couldn't find out, which must not look like signed out.
   if (error && !(error.status && error.status >= 400 && error.status < 500 && error.status !== 429)) {
-    throw new Error(`Couldn't check who is signed in (${error.code ?? error.status ?? error.name})`);
+    throw Object.assign(new Error("Couldn't check who is signed in"), { code: error.code ?? error.status ?? error.name });
   }
   return data.user;
 }

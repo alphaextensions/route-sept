@@ -25,14 +25,14 @@ test.each([
 });
 
 test.each([
-  ["a network failure", new AuthRetryableFetchError("fetch failed", 0)],
-  ["a server error", new AuthApiError("boom", 500, "unexpected_failure")],
-  ["a gateway error", new AuthRetryableFetchError("bad gateway", 502)],
-  ["a rate limit", new AuthApiError("slow down", 429, "over_request_rate_limit")],
-  ["an unreadable answer", new AuthUnknownError("not JSON", null)],
-])("%s is an error, not signed out", async (_, error) => {
+  ["a network failure", new AuthRetryableFetchError("fetch failed", 0), 0],
+  ["a server error", new AuthApiError("boom", 500, "unexpected_failure"), "unexpected_failure"],
+  ["a gateway error", new AuthRetryableFetchError("bad gateway", 502), 502],
+  ["a rate limit", new AuthApiError("slow down", 429, "over_request_rate_limit"), "over_request_rate_limit"],
+  ["an unreadable answer", new AuthUnknownError("not JSON", null), "AuthUnknownError"],
+])("%s is an error, not signed out", async (_, error, code) => {
   answers(error);
-  await expect(apiUser()).rejects.toThrow("Couldn't check who is signed in");
+  await expect(apiUser()).rejects.toMatchObject({ message: "Couldn't check who is signed in", code });
   await expect(requireUser()).rejects.toThrow("Couldn't check who is signed in");
 });
 

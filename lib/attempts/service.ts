@@ -6,7 +6,7 @@ import { estimateShort } from "@/lib/exam/score";
 import { durationSeconds, itemIds } from "@/lib/exam/sets";
 import type { Paper, SetKind } from "@/lib/exam/types";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { AttemptError } from "./errors";
+import { AttemptError, ServerFault } from "./errors";
 import type { AnswerInput, AttemptResult, AttemptView } from "./types";
 
 // The admin client skips row level security, so every query and function call names the user.
@@ -28,19 +28,13 @@ type Row = {
   finished_at: string | null;
   points: number | null;
   nclc: number | null;
-  responses: { item_id: string; choice: number | null; correct: boolean }[];
+  responses: { item_id: string; choice: number | null; correct: boolean; rev: number }[];
 };
 const COLUMNS =
-  "id, paper, set_kind, item_ids, option_order, heard, current_index, deadline_at, finished_at, points, nclc, responses(item_id, choice, correct)";
+  "id, paper, set_kind, item_ids, option_order, heard, current_index, deadline_at, finished_at, points, nclc, responses(item_id, choice, correct, rev)";
 
-/** Carries only the code: the database's own message can quote a learner's answers. */
-class DatabaseError extends Error {
-  readonly code: string;
-  constructor({ code }: { code: string }) {
-    super(`Database error ${code || "(no answer)"}`);
-    this.code = code || "NO_ANSWER";
-  }
-}
+/** Keeps only the code: the database's own message can quote a learner's answers. */
+const databaseFault = ({ code }: { code: string }) => new ServerFault(code || "NO_ANSWER");
 
 async function load(userId: string, id: string): Promise<Row | null> {
   if (!z.uuid().safeParse(id).success) return null;
@@ -51,7 +45,7 @@ async function load(userId: string, id: string): Promise<Row | null> {
     .eq("id", id)
     .eq("user_id", userId)
     .maybeSingle<Row>();
-  if (error) throw new DatabaseError(error);
+  if (error) throw databaseFault(error);
   return data;
 }
 
@@ -63,7 +57,7 @@ async function loadOrThrow(userId: string, id: string): Promise<Row> {
 
 async function call(name: string, args: Record<string, unknown>) {
   const { data, error } = await createAdminClient().rpc(name, args);
-  if (error) throw new DatabaseError(error);
+  if (error) throw databaseFault(error);
   return data;
 }
 
@@ -74,7 +68,7 @@ function refuseUnlessOk(outcome: "ok" | "finished" | "missing") {
 
 function itemOf(row: Row, id: string) {
   const item = getItem(row.paper, id);
-  if (!item) throw new Error(`Question ${id} is no longer in the content`);
+  if (!item) throw new ServerFault("ITEM_NOT_IN_CONTENT");
   return item;
 }
 
@@ -119,6 +113,7 @@ function toView(row: Row, now: Date): AttemptView {
       options: displayedOptions(row, id),
       heard: row.heard.includes(id),
       position: displayed(row, choices, id),
+      rev: row.responses.find(({ item_id }) => item_id === id)?.rev ?? 0,
     })),
   };
 }
@@ -156,21 +151,20 @@ function toResult(row: Row): AttemptResult {
   };
 }
 
-/** The answers that count, as the database functions take them: original option indexes and checked times. */
+/** The answers that count, as the database functions take them: original option indexes and capped times. */
 function toStore(row: Row, answers: AnswerInput[], now: Date) {
   if (answers.some(({ itemId }) => !row.item_ids.includes(itemId))) throw new AttemptError("INVALID");
   const received = now.getTime();
   const deadline = Date.parse(row.deadline_at);
   if (received > deadline + LATE_ANSWERS_MS) return [];
-  return answers.flatMap(({ itemId, position, answeredAt }) => {
-    const sent = Math.max(Date.parse(answeredAt), 0); // the database has no year 0
-    const answered = Math.min(sent, received);
+  return answers.flatMap(({ itemId, position, answeredAt, rev }) => {
+    const answered = Math.min(Math.max(Date.parse(answeredAt), 0), received); // the database has no year 0
     if (answered > deadline) return [];
     return {
       item_id: itemId,
       choice: position === null ? null : row.option_order[itemId][position],
       answered_at: new Date(answered).toISOString(),
-      sent_at: new Date(sent).toISOString(),
+      rev,
     };
   });
 }
@@ -199,7 +193,7 @@ export async function startAttempt(
       },
       { onConflict: "id", ignoreDuplicates: true },
     );
-  if (error) throw new DatabaseError(error);
+  if (error) throw databaseFault(error);
   const row = await loadOrThrow(userId, id);
   if (row.finished_at) throw new AttemptError("ALREADY_FINISHED");
   return toView(row, now);
@@ -237,7 +231,9 @@ export async function markHeard(userId: string, id: string, itemId: string, fail
   const row = await loadOrThrow(userId, id);
   if (!row.item_ids.includes(itemId)) throw new AttemptError("INVALID");
   refuseUnlessOk(await call("mark_heard", { p_user: userId, p_attempt: id, p_item: itemId }));
-  return failed ? { script: scriptOf(row, itemId) } : {};
+  if (!failed) return {};
+  console.warn("Recording failed to play:", row.id, itemId);
+  return { script: scriptOf(row, itemId) };
 }
 
 /** Safe to repeat: once finished, every call returns the first result. */
@@ -269,7 +265,7 @@ export async function finishAttempt(
     if (outcome.closed) return toResult(await loadOrThrow(userId, id));
     choices = outcome.choices;
   }
-  throw new Error("The answers kept changing while finishing");
+  throw new ServerFault("ANSWERS_KEPT_CHANGING");
 }
 
 /** Finished attempts, newest first. */
@@ -281,6 +277,6 @@ export async function listResults(userId: string): Promise<Omit<AttemptResult, "
     .not("finished_at", "is", null)
     .order("finished_at", { ascending: false })
     .overrideTypes<FinishedRow[], { merge: false }>();
-  if (error) throw new DatabaseError(error);
+  if (error) throw databaseFault(error);
   return data.map(toSummary);
 }

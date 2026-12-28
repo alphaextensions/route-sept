@@ -6,3 +6,10 @@ export class AttemptError extends Error {
     super(code);
   }
 }
+
+/** A failure on our side. It holds only a fixed or database code, which is safe to log. */
+export class ServerFault extends Error {
+  constructor(readonly code: string) {
+    super(code);
+  }
+}

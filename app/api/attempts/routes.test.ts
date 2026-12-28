@@ -18,7 +18,7 @@ vi.mock("@/lib/auth", () => ({ apiUser }));
 vi.mock("@/lib/attempts/service", () => service);
 
 const id = "3f0c8f0e-5a55-4d0e-9f0a-2c1f7f6f1a11";
-const answer = { itemId: "l1", position: 2, answeredAt: "2026-03-01T10:00:10.000Z" };
+const answer = { itemId: "l1", position: 2, answeredAt: "2026-03-01T10:00:10.000Z", rev: 1 };
 const start = { id, paper: "L", setKind: "short" };
 const context = { params: Promise.resolve({ id }) };
 const request = (body: unknown) =>
@@ -79,8 +79,9 @@ test.each(names)("%s: 401 when signed out", async (name) => {
 });
 
 test.each(names)("%s: 503 when sign-in can't be checked", async (name) => {
-  apiUser.mockRejectedValue(new Error("Couldn't check who is signed in (500)"));
+  apiUser.mockRejectedValue(Object.assign(new Error("secret"), { code: "unexpected_failure" }));
   await expectError(await routes[name].call(), 503, "SIGN_IN_UNAVAILABLE");
+  expect(logged.mock.calls).toEqual([["Attempt request refused, sign-in could not be checked:", "unexpected_failure"]]);
   expect(routes[name].service).not.toHaveBeenCalled();
 });
 
@@ -122,6 +123,10 @@ test.each([
   ["answers", { answers: [{ ...answer, position: 4 }], currentIndex: 1 }],
   ["answers", { answers: [{ ...answer, position: "2" }], currentIndex: 1 }],
   ["answers", { answers: [{ ...answer, answeredAt: "yesterday" }], currentIndex: 1 }],
+  ["answers", { answers: [{ ...answer, rev: undefined }], currentIndex: 1 }],
+  ["answers", { answers: [{ ...answer, rev: 0 }], currentIndex: 1 }],
+  ["answers", { answers: [{ ...answer, rev: 1.5 }], currentIndex: 1 }],
+  ["answers", { answers: [{ ...answer, rev: 1_000_001 }], currentIndex: 1 }],
   ["heard", { itemId: "l1" }],
   ["heard", { itemId: "l1", failed: "true" }],
   ["finish", {}],

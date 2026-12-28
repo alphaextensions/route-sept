@@ -2,25 +2,21 @@
 -- overlapping requests run one after another and a finished attempt never changes.
 -- Only the server may call them: they trust the user id and the original option numbers they get.
 
--- When the learner's device says it answered. answered_at is the same, but never later than arrival.
-alter table public.responses add column sent_at timestamptz;
+-- How often the learner had changed this answer. It orders answers, because device clocks can't.
+alter table public.responses add column rev int not null default 0;
 
--- p_answers: [{"item_id", "choice", "answered_at", "sent_at"}]. The caller must hold the attempt's lock.
+-- p_answers: [{"item_id", "choice", "answered_at", "rev"}]. The highest rev wins; an equal or lower one
+-- changes nothing. The caller must hold the attempt's lock.
 create function public.merge_answers(p_attempt uuid, p_answers jsonb) returns void
 language sql set search_path = public, pg_temp as $$
-  insert into responses as r (attempt_id, item_id, choice, correct, answered_at, sent_at)
+  insert into responses as r (attempt_id, item_id, choice, correct, answered_at, rev)
   select distinct on (a.item_id)
-    p_attempt, a.item_id, a.choice, coalesce(a.choice = 0, false), a.answered_at, a.sent_at -- option 0 is the right one
-  from rows from (jsonb_to_recordset(p_answers)
-    as (item_id text, choice smallint, answered_at timestamptz, sent_at timestamptz)) with ordinality
-    as a (item_id, choice, answered_at, sent_at, n)
-  order by a.item_id, a.answered_at desc, a.sent_at desc, a.n desc
+    p_attempt, a.item_id, a.choice, coalesce(a.choice = 0, false), a.answered_at, a.rev -- option 0 is the right one
+  from jsonb_to_recordset(p_answers) as a (item_id text, choice smallint, answered_at timestamptz, rev int)
+  order by a.item_id, a.rev desc
   on conflict (attempt_id, item_id) do update
-    set choice = excluded.choice, correct = excluded.correct, answered_at = excluded.answered_at, sent_at = excluded.sent_at
-    where excluded.sent_at <> r.sent_at -- the same answer again
-      -- Two answers from a fast clock both count as made on arrival, so compare what the clock said.
-      and case when excluded.sent_at > excluded.answered_at and r.sent_at > r.answered_at
-        then excluded.sent_at > r.sent_at else excluded.answered_at > r.answered_at end
+    set choice = excluded.choice, correct = excluded.correct, answered_at = excluded.answered_at, rev = excluded.rev
+    where excluded.rev > r.rev
 $$;
 
 -- Returns 'ok', 'finished' or 'missing' (also when the attempt is another user's).

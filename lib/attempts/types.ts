@@ -8,6 +8,8 @@ export type AttemptQuestion = {
   options: string[];
   heard: boolean;
   position: number | null;
+  /** The revision of the saved answer, 0 when there is none. The next change sends a higher one. */
+  rev: number;
 };
 export type AttemptView = {
   status: "running";
@@ -19,8 +21,11 @@ export type AttemptView = {
   currentIndex: number;
   questions: AttemptQuestion[];
 };
-/** position null clears the answer. */
-export type AnswerInput = { itemId: string; position: 0 | 1 | 2 | 3 | null; answeredAt: string };
+/**
+ * `position` null clears the answer. `rev` goes up each time the answer to that question changes, and the
+ * highest wins. `answeredAt` only decides whether the answer was made in time.
+ */
+export type AnswerInput = { itemId: string; position: 0 | 1 | 2 | 3 | null; answeredAt: string; rev: number };
 export type AttemptResult = {
   status: "finished";
   id: string;

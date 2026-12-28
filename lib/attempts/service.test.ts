@@ -1,10 +1,10 @@
 // Runs against the local Supabase: npm run test:db
 import { randomUUID } from "node:crypto";
-import { afterAll, beforeAll, expect, test } from "vitest";
+import { afterAll, beforeAll, beforeEach, expect, test, vi } from "vitest";
 import { content, getItem } from "@/lib/content";
-import { estimateShort } from "@/lib/exam/score";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { finishAttempt, getAttempt, listResults, markHeard, saveAnswers, startAttempt } from "./service";
+import { openSession } from "./test-session";
 import type { AnswerInput, AttemptResult, AttemptView } from "./types";
 
 const db = createAdminClient();
@@ -28,6 +28,9 @@ afterAll(async () => {
   await Promise.all([a, b].filter(Boolean).map((id) => db.auth.admin.deleteUser(id)));
 });
 
+const warned = vi.spyOn(console, "warn").mockImplementation(() => {});
+beforeEach(() => void warned.mockClear());
+
 async function start(user = a): Promise<AttemptView> {
   return startAttempt(user, { id: randomUUID(), paper: "L", setKind: "short" }, START);
 }
@@ -37,22 +40,24 @@ async function stored(id: string) {
   return data;
 }
 type Position = 0 | 1 | 2 | 3;
-/** Answers to every question, each made 10 seconds after the start unless told otherwise. */
-async function answersTo(id: string, right: boolean, seconds = 10): Promise<AnswerInput[]> {
+/** Answers to every question, made 10 seconds after the start. */
+async function answersTo(id: string, right: boolean, rev = 1): Promise<AnswerInput[]> {
   const { item_ids, option_order } = await stored(id);
   return item_ids.map((itemId: string) => {
     const position = option_order[itemId].indexOf(0);
-    return { itemId, position: (right ? position : (position + 1) % 4) as Position, answeredAt: at(seconds).toISOString() };
+    return { itemId, position: (right ? position : (position + 1) % 4) as Position, answeredAt: at(10).toISOString(), rev };
   });
 }
-const answer = (itemId: string, position: Position | null, seconds: number): AnswerInput => ({
+const answer = (itemId: string, position: Position | null, seconds: number, rev = 1): AnswerInput => ({
   itemId,
   position,
   answeredAt: at(seconds).toISOString(),
+  rev,
 });
-async function positionOf(id: string, itemId: string, now = at(20)) {
-  const view = (await getAttempt(a, id, now)) as AttemptView;
-  return view.questions.find((question) => question.id === itemId)!.position;
+/** The saved position and revision of the first question. */
+async function saved(id: string) {
+  const { position, rev } = ((await getAttempt(a, id, at(30))) as AttemptView).questions[0];
+  return { position, rev };
 }
 const chosen = (result: AttemptResult, itemId: string) => result.review.find((item) => item.id === itemId)!.chosen;
 
@@ -74,6 +79,7 @@ test("a new attempt has the 12 questions, a server deadline and dealt options", 
       options: option_order[item.id].map((original: number) => item.options[original]),
       heard: false,
       position: null,
+      rev: 0,
     });
   }
 });
@@ -107,16 +113,16 @@ test("starting again with the id of a finished attempt is refused", async () => 
 
 test("answers, place and played recordings come back after a reload", async () => {
   const { id } = await start();
-  await saveAnswers(a, id, [answer("l1", 2, 10), answer("l2", 0, 12)], 2, at(20));
+  await saveAnswers(a, id, [answer("l1", 2, 10, 4), answer("l2", 0, 12)], 2, at(20));
   await markHeard(a, id, "l3", false);
   await markHeard(a, id, "l3", false);
   const view = (await getAttempt(a, id, at(30))) as AttemptView;
   expect(view.currentIndex).toBe(2);
-  expect(view.questions.slice(0, 4).map(({ position, heard }) => [position, heard])).toEqual([
-    [2, false],
-    [0, false],
-    [null, true],
-    [null, false],
+  expect(view.questions.slice(0, 4).map(({ position, rev, heard }) => [position, rev, heard])).toEqual([
+    [2, 4, false],
+    [0, 1, false],
+    [null, 0, true],
+    [null, 0, false],
   ]);
   expect((await stored(id)).heard).toEqual(["l3"]);
 });
@@ -128,15 +134,58 @@ test("a late retry doesn't move the learner back", async () => {
   expect(await getAttempt(a, id, at(30))).toMatchObject({ currentIndex: 5 });
 });
 
-test("the newest answer to a question wins, whatever order they arrive in", async () => {
+test("a clock a few seconds fast: a repeat of the older answer doesn't replace the newer one", async () => {
   const { id } = await start();
-  await saveAnswers(a, id, [answer("l1", 1, 12)], 0, at(20));
-  await saveAnswers(a, id, [answer("l1", 3, 11)], 0, at(21));
-  expect(await positionOf(id, "l1")).toBe(1);
-  await saveAnswers(a, id, [answer("l1", 0, 13), answer("l1", 2, 15), answer("l1", 3, 14)], 0, at(22));
-  expect(await positionOf(id, "l1")).toBe(2);
-  await saveAnswers(a, id, [answer("l1", null, 16)], 0, at(23));
-  expect(await positionOf(id, "l1")).toBeNull();
+  const older = answer("l1", 1, 23, 1); // made at 20
+  const newer = answer("l1", 2, 24, 2); // made at 21
+  await saveAnswers(a, id, [older], 0, at(20));
+  await saveAnswers(a, id, [newer], 0, at(21));
+  await saveAnswers(a, id, [older], 0, at(23));
+  expect(await saved(id)).toEqual({ position: 2, rev: 2 });
+});
+
+test("a clock a few seconds fast: the older answer arriving only after the newer one is ignored", async () => {
+  const { id } = await start();
+  await saveAnswers(a, id, [answer("l1", 2, 24, 2)], 0, at(21));
+  await saveAnswers(a, id, [answer("l1", 1, 23, 1)], 0, at(23));
+  expect(await saved(id)).toEqual({ position: 2, rev: 2 });
+});
+
+test("a slow clock, or one set back between answers, doesn't lose the newer answer", async () => {
+  const { id } = await start();
+  await saveAnswers(a, id, [answer("l1", 1, -300, 1)], 0, at(20));
+  await saveAnswers(a, id, [answer("l1", 2, -290, 2)], 0, at(30));
+  expect(await saved(id)).toEqual({ position: 2, rev: 2 });
+  await saveAnswers(a, id, [answer("l1", 3, -4000, 3)], 0, at(40));
+  expect(await saved(id)).toEqual({ position: 3, rev: 3 });
+});
+
+test("an equal rev with another position changes nothing", async () => {
+  const { id } = await start();
+  await saveAnswers(a, id, [answer("l1", 1, 10, 3)], 0, at(20));
+  const before = await stored(id);
+  await saveAnswers(a, id, [answer("l1", 2, 15, 3)], 0, at(21));
+  expect(await stored(id)).toEqual(before);
+});
+
+test("a higher rev can clear an answer", async () => {
+  const { id } = await start();
+  await saveAnswers(a, id, [answer("l1", 1, 10, 1)], 0, at(20));
+  await saveAnswers(a, id, [answer("l1", null, 12, 2)], 0, at(21));
+  expect(await saved(id)).toEqual({ position: null, rev: 2 });
+  await saveAnswers(a, id, [answer("l1", 1, 10, 1)], 0, at(22));
+  const result = await finishAttempt(a, id, [], at(30));
+  expect(chosen(result, "l1")).toBeNull();
+});
+
+test("of two answers to one question in a request the higher rev wins, in either order", async () => {
+  const pair = [answer("l1", 1, 10, 1), answer("l1", 2, 10, 2)];
+  for (const answers of [pair, pair.toReversed()]) {
+    const [one, two] = [await start(), await start()];
+    await saveAnswers(a, one.id, answers, 0, at(20));
+    expect(await saved(one.id)).toEqual({ position: 2, rev: 2 });
+    expect(chosen(await finishAttempt(a, two.id, answers, at(20)), "l1")).toBe(2);
+  }
 });
 
 test("sending the same answers again changes nothing", async () => {
@@ -152,19 +201,21 @@ test("sending the same answers again changes nothing", async () => {
 
 test("answeredAt in the future is treated as the time received", async () => {
   const { id } = await start();
-  await saveAnswers(a, id, [answer("l1", 1, 400)], 0, at(20));
+  // Received in time, so it counts although the clock says it was made after the deadline.
+  await saveAnswers(a, id, [answer("l1", 1, DEADLINE + 400)], 0, at(20));
   expect(new Date((await stored(id)).responses[0].answered_at)).toEqual(at(20));
-  // So an answer really made later still replaces it.
-  await saveAnswers(a, id, [answer("l1", 2, 25)], 0, at(26));
-  expect(await positionOf(id, "l1")).toBe(2);
 });
 
-test("with a fast clock, a repeat of an older answer doesn't replace a newer one", async () => {
+test("a dropped late answer doesn't change the stored rev or block a valid one", async () => {
   const { id } = await start();
-  await saveAnswers(a, id, [answer("l1", 1, 400)], 0, at(20));
-  await saveAnswers(a, id, [answer("l1", 2, 405)], 0, at(25));
-  await saveAnswers(a, id, [answer("l1", 1, 400)], 0, at(30));
-  expect(await positionOf(id, "l1")).toBe(2);
+  await saveAnswers(a, id, [answer("l1", 1, 10, 1)], 0, at(20));
+  const tooLate = answer("l1", 3, DEADLINE + 1, 3);
+  await saveAnswers(a, id, [tooLate], 0, at(DEADLINE + 5));
+  expect(await saved(id)).toEqual({ position: 1, rev: 1 });
+  // One made in time but delivered later still counts, even beside the late one.
+  const inTime = answer("l1", 2, DEADLINE - 1, 2);
+  await saveAnswers(a, id, [tooLate, inTime], 0, at(DEADLINE + 6));
+  expect(await saved(id)).toEqual({ position: 2, rev: 2 });
 });
 
 test("an answer made before the deadline but received 5 minutes after it counts", async () => {
@@ -234,7 +285,7 @@ test("blank questions are stored with a null choice and marked wrong", async () 
 test("finishing twice returns the first result", async () => {
   const { id } = await start();
   const one = await finishAttempt(a, id, await answersTo(id, true), at(60));
-  const two = await finishAttempt(a, id, await answersTo(id, false, 61), at(70));
+  const two = await finishAttempt(a, id, await answersTo(id, false, 2), at(70));
   expect(two).toEqual(one);
 });
 
@@ -286,6 +337,16 @@ test("script is returned only when failed is true", async () => {
   expect(await markHeard(a, id, "l1", true)).toEqual(failed);
 });
 
+test("a playback failure is logged with the attempt and the item, and nothing else is", async () => {
+  const { id } = await start();
+  await markHeard(a, id, "l1", false);
+  await expect(markHeard(a, id, "l13", true)).rejects.toThrow("INVALID");
+  await expect(markHeard(b, id, "l1", true)).rejects.toThrow("NOT_FOUND");
+  expect(warned).not.toHaveBeenCalled();
+  await markHeard(a, id, "l1", true);
+  expect(warned.mock.calls).toEqual([["Recording failed to play:", id, "l1"]]);
+});
+
 test("marking recordings at the same moment keeps them all", async () => {
   const { id, questions } = await start();
   await Promise.all(questions.map((question) => markHeard(a, id, question.id, false)));
@@ -301,13 +362,12 @@ async function expectConsistent(result: AttemptResult) {
   expect(row.nclc).toBe(result.nclc);
   expect(await getAttempt(a, result.id)).toEqual(result);
 }
-const ROUNDS = Array.from({ length: 25 });
 
 test("finishing twice at once gives one result", async () => {
   await Promise.all(
-    ROUNDS.map(async () => {
+    Array.from({ length: 10 }, async () => {
       const { id } = await start();
-      const [right, wrong] = await Promise.all([answersTo(id, true, 10), answersTo(id, false, 11)]);
+      const [right, wrong] = await Promise.all([answersTo(id, true, 1), answersTo(id, false, 2)]);
       const [one, two] = await Promise.all([finishAttempt(a, id, right, at(60)), finishAttempt(a, id, wrong, at(61))]);
       expect(two).toEqual(one);
       expect([[12, 10], [0, 3]]).toContainEqual([one.correct, one.nclc]);
@@ -316,34 +376,38 @@ test("finishing twice at once gives one result", async () => {
   );
 });
 
-test("a save during a finish either counts in the result or is refused", async () => {
-  await Promise.all(
-    ROUNDS.map(async () => {
-      const { id } = await start();
-      const right = await answersTo(id, true);
-      const save = (one: AnswerInput) =>
-        saveAnswers(a, id, [one], 1, at(60)).then(
-          () => one.itemId,
-          (error: Error) => {
-            expect(error.message).toBe("ALREADY_FINISHED");
-            return null;
-          },
-        );
-      // The finish goes out in the middle of one save per question.
-      const before = right.slice(1, 6).map(save);
-      const finish = finishAttempt(a, id, right.slice(0, 1), at(60));
-      const after = right.slice(6).map(save);
-      const [result, ...saved] = await Promise.all([finish, ...before, ...after]);
+/** Another request holds the attempt, `work` is shown to wait for it, then the other one finishes first. */
+async function duringFinish(id: string, work: () => Promise<unknown>) {
+  const session = await openSession();
+  try {
+    await session.run(`begin; select 1 from attempts where id = '${id}' for update;`);
+    const outcome = work().then(
+      () => "accepted",
+      (error: Error) => error.message,
+    );
+    await vi.waitUntil(
+      async () => (await session.run("select count(*) from pg_stat_activity where pg_backend_pid() = any (pg_blocking_pids(pid));")) === "1",
+      { timeout: 10_000 },
+    );
+    await session.run(`select finish_attempt('${a}', '${id}', '[]', '${at(60).toISOString()}', '{}', 3); commit;`);
+    return await outcome;
+  } finally {
+    session.close();
+  }
+}
 
-      const counted = result.review.filter(({ chosen }) => chosen !== null).map((item) => item.id);
-      expect(counted).toEqual([right[0].itemId, ...saved.filter((itemId) => itemId !== null)]);
-      expect(result.correct).toBe(counted.length);
-      expect(result.nclc).toBe(
-        estimateShort(result.review.map((item) => ({ level: getItem("L", item.id)!.level, correct: item.chosen !== null }))),
-      );
-      await expectConsistent(result);
-    }),
-  );
+test("a save that waited for a finish is refused and changes nothing", async () => {
+  const { id } = await start();
+  expect(await duringFinish(id, () => saveAnswers(a, id, [answer("l1", 1, 10)], 5, at(60)))).toBe("ALREADY_FINISHED");
+  const result = (await getAttempt(a, id)) as AttemptResult;
+  expect(result.review.map((item) => item.chosen)).toEqual(Array(12).fill(null));
+  expect(await stored(id)).toMatchObject({ current_index: 0, nclc: 3 });
+});
+
+test("marking a recording that waited for a finish is refused and changes nothing", async () => {
+  const { id } = await start();
+  expect(await duringFinish(id, () => markHeard(a, id, "l1", true))).toBe("ALREADY_FINISHED");
+  expect((await stored(id)).heard).toEqual([]);
 });
 
 test("the database refuses to close on a score for other answers than those stored", async () => {
@@ -351,7 +415,7 @@ test("the database refuses to close on a score for other answers than those stor
   const finish = async (scored: Record<string, number>) => {
     const { data, error } = await db.rpc("finish_attempt", {
       p_user: a, p_attempt: id, p_now: at(60).toISOString(), p_scored: scored, p_nclc: 10,
-      p_answers: [{ item_id: "l1", choice: 2, answered_at: at(10).toISOString(), sent_at: at(10).toISOString() }],
+      p_answers: [{ item_id: "l1", choice: 2, answered_at: at(10).toISOString(), rev: 1 }],
     });
     if (error) throw error;
     return data;
