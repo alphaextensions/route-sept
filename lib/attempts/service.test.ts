@@ -3,7 +3,9 @@ import { randomUUID } from "node:crypto";
 import { afterAll, beforeAll, beforeEach, expect, test, vi } from "vitest";
 import { content, getItem } from "@/lib/content";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { finishAttempt, getAttempt, listResults, markHeard, saveAnswers, startAttempt } from "./service";
+import {
+  finishAttempt, getAttempt, listResults, markHeard, saveAnswers, scoreExpired, settleUnfinished, startAttempt,
+} from "./service";
 import { openSession } from "./test-session";
 import type { AnswerInput, AttemptResult, AttemptView } from "./types";
 
@@ -455,4 +457,64 @@ test("results are listed newest first, without running attempts or other learner
   } finally {
     await db.auth.admin.deleteUser(user);
   }
+});
+
+/** Runs the test as a new learner, who is then removed. */
+async function asNewUser(work: (user: string) => Promise<void>) {
+  const user = await newUser();
+  try {
+    await work(user);
+  } finally {
+    await db.auth.admin.deleteUser(user);
+  }
+}
+
+test("an unfinished attempt is running until its deadline, then waits 24 hours for the learner's device", () =>
+  asNewUser(async (user) => {
+    const { id } = await start(user);
+    const times = { startedAt: START.toISOString(), deadlineAt: at(DEADLINE).toISOString(), scoredAfter: at(DEADLINE + DAY).toISOString() };
+    expect(await settleUnfinished(user, at(DEADLINE))).toEqual([{ id, ...times, state: "running" }]);
+    expect(await settleUnfinished(user, at(DEADLINE + 1))).toEqual([{ id, ...times, state: "waiting" }]);
+    expect(await settleUnfinished(user, at(DEADLINE + DAY))).toEqual([{ id, ...times, state: "waiting" }]);
+    expect((await stored(id)).finished_at).toBeNull();
+  }));
+
+test("after 24 hours it is scored with the saved answers, for this learner only", () =>
+  asNewUser(async (user) => {
+    const [{ id }, other] = [await start(user), await start(b)];
+    const [first] = await answersTo(id, true);
+    await saveAnswers(user, id, [first], 1, at(20));
+    const late = at(DEADLINE + DAY + 1);
+    const [one, two] = await Promise.all([settleUnfinished(user, late), settleUnfinished(user, late)]);
+    expect([one, two]).toEqual([[], []]);
+    // Dated by the end of the test, not by the visit that scored it.
+    expect(await listResults(user)).toMatchObject([{ id, correct: 1, total: 12, nclc: 3, finishedAt: at(DEADLINE).toISOString() }]);
+    expect((await stored(other.id)).finished_at).toBeNull();
+  }));
+
+test("one attempt that can't be scored doesn't stop the others", () =>
+  asNewUser(async (user) => {
+    const logged = vi.spyOn(console, "error").mockImplementation(() => {});
+    const [broken, good] = [await start(user), await start(user)];
+    const { error } = await db.from("attempts").update({ item_ids: ["gone"] }).eq("id", broken.id);
+    expect(error).toBeNull();
+    expect(await settleUnfinished(user, at(DEADLINE + DAY + 1))).toMatchObject([{ id: broken.id, state: "failed" }]);
+    expect((await listResults(user)).map(({ id }) => id)).toEqual([good.id]);
+    expect(logged.mock.calls).toEqual([["Attempt could not be scored:", broken.id, "ITEM_NOT_IN_CONTENT"]]);
+    logged.mockRestore();
+  }));
+
+test("an expired attempt can be scored at once, and that is final", async () => {
+  const { id } = await start();
+  const answers = await answersTo(id, true, 2);
+  await saveAnswers(a, id, [answers[0]], 1, at(20));
+  await expect(scoreExpired(a, id, at(DEADLINE))).rejects.toThrow("INVALID");
+  await expect(scoreExpired(b, id, at(DEADLINE + 1))).rejects.toThrow("NOT_FOUND");
+  expect((await stored(id)).finished_at).toBeNull();
+  await scoreExpired(a, id, at(DEADLINE + 1));
+  const result = await getAttempt(a, id);
+  expect(result).toMatchObject({ status: "finished", correct: 1 });
+  await scoreExpired(a, id, at(DEADLINE + 2));
+  // The device they used comes back with the rest: too late, but it gets the result.
+  expect(await finishAttempt(a, id, answers, at(DEADLINE + 60))).toEqual(result);
 });

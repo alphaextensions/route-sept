@@ -10,9 +10,14 @@ export default function Home() {
       <p className="text-muted">
         Start with a short listening test: 12 questions at the pace of the real exam, then an estimate of your level.
       </p>
-      <Link href="/practice/listening" className="btn sm:self-start">
-        Take the listening test
-      </Link>
+      <div className="flex gap-3 max-sm:flex-col">
+        <Link href="/practice/listening" className="btn">
+          Take the listening test
+        </Link>
+        <Link href="/progress" className="btn btn-quiet">
+          Your progress
+        </Link>
+      </div>
     </main>
   );
 }

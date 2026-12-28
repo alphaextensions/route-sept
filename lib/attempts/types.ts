@@ -21,6 +21,15 @@ export type AttemptView = {
   currentIndex: number;
   questions: AttemptQuestion[];
 };
+/** A test without a result. `waiting`: its time is up, but answers may still arrive. `failed`: it couldn't be scored. */
+export type UnfinishedAttempt = {
+  id: string;
+  startedAt: string;
+  deadlineAt: string;
+  /** From then on no more answers are taken, and it is scored with the saved ones. */
+  scoredAfter: string;
+  state: "running" | "waiting" | "failed";
+};
 /**
  * `position` null clears the answer. `rev` goes up each time the answer to that question changes, and the
  * highest wins. `answeredAt` only decides whether the answer was made in time.

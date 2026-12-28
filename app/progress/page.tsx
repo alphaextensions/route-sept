@@ -1,25 +1,37 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Level } from "@/components/results/Level";
-import { listResults } from "@/lib/attempts/service";
+import { RepeatTest } from "@/components/results/RepeatTest";
+import { listResults, settleUnfinished } from "@/lib/attempts/service";
 import { requireUser } from "@/lib/auth";
 import { formatDate } from "@/lib/format-date";
 import { signOut } from "./actions";
 import { LocalDate } from "./LocalDate";
+import { Unfinished } from "./Unfinished";
 
 export const metadata: Metadata = { title: "Your progress · Route Sept" };
 
 export default async function ProgressPage() {
   const user = await requireUser();
+  // First, because it may turn an old test into a result.
+  const unfinished = await settleUnfinished(user.id);
   const results = await listResults(user.id);
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-10 px-5 py-10">
       <div className="flex flex-col gap-5">
         <h1>Your progress</h1>
+        {unfinished.length > 0 && (
+          <ul className="grid gap-3">
+            {unfinished.map((attempt) => (
+              <Unfinished key={attempt.id} attempt={attempt} />
+            ))}
+          </ul>
+        )}
         {results.length ? (
           <>
             <p className="text-muted">
-              Your finished listening tests, newest first. Each level is an estimate, not an official score.
+              Your finished listening tests, newest first. Each level is an estimate, not an official score. Harder
+              questions count for more, so equal results can have different levels.
             </p>
             <ul className="grid gap-3">
               {results.map(({ id, correct, total, nclc, finishedAt }) => (
@@ -44,9 +56,7 @@ export default async function ProgressPage() {
                 </li>
               ))}
             </ul>
-            <Link href="/practice/listening" className="btn sm:self-start">
-              Take another test
-            </Link>
+            <RepeatTest />
           </>
         ) : (
           <>

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import Link from "next/link";
+import { Disclaimer } from "@/components/Disclaimer";
 import "./globals.css";
 
 const heading = localFont({
@@ -32,7 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${heading.variable} ${text.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
-        <header className="site-header border-b border-line px-5">
+        <header className="site-header flex items-center justify-between gap-4 border-b border-line px-5">
           <Link href="/" className="inline-flex min-h-16 items-center gap-2.5 font-display text-xl font-extrabold">
             {/* A compass whose north is NCLC 7. */}
             <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
@@ -42,12 +43,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </svg>
             Route Sept
           </Link>
+          <Link href="/progress" className="link">
+            Your progress
+          </Link>
         </header>
         {children}
-        <footer className="border-t border-line px-5 py-5 text-center text-sm text-muted">
-          Independent. Not affiliated with France Éducation international or the Government of Canada. Not immigration
-          advice.
-        </footer>
+        <Disclaimer />
       </body>
     </html>
   );

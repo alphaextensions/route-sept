@@ -57,8 +57,8 @@ export function QuestionReview({ number, item }: { number: number; item: Reviewe
                 <span lang="fr">{unbroken(option)}</span>
                 {(right || chosen) && (
                   <span className="col-start-2 flex flex-wrap gap-x-4 text-sm font-bold">
-                    {right && <span className="text-spruce">✓ Right answer</span>}
-                    {chosen && <span>{right ? "" : "✗ "}Your answer</span>}
+                    {right && <span className="text-spruce"><span aria-hidden="true">✓ </span>Right answer</span>}
+                    {chosen && <span>{!right && <span aria-hidden="true">✗ </span>}Your answer</span>}
                   </span>
                 )}
               </li>

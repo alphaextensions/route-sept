@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Level } from "@/components/results/Level";
+import { OpenQuestion } from "@/components/results/OpenQuestion";
 import { QuestionReview } from "@/components/results/QuestionReview";
+import { RepeatTest } from "@/components/results/RepeatTest";
 import { getAttempt } from "@/lib/attempts/service";
 import { requireUser } from "@/lib/auth";
 
@@ -12,7 +14,8 @@ export default async function ResultPage({ params, searchParams }: PageProps<"/r
   const user = await requireUser();
   const attempt = await getAttempt(user.id, (await params).id);
   if (!attempt) notFound();
-  if (attempt.status === "running") redirect("/practice/listening");
+  // Once the time is up, a new test is no use, and the list of tests says what happens to this one.
+  if (attempt.status === "running") redirect(attempt.serverNow > attempt.deadlineAt ? "/progress" : "/practice/listening");
   const mistakes = attempt.review.flatMap(({ chosen, right }, i) => (chosen === right ? [] : [i + 1]));
 
   return (
@@ -31,16 +34,14 @@ export default async function ResultPage({ params, searchParams }: PageProps<"/r
           <Level nclc={attempt.nclc} />
         </p>
         <p className="text-muted">
-          This is an estimate, not an official score. Twelve questions give only a hint of your level.
+          This is an estimate, not an official score. Twelve questions give only a hint of your level. Harder
+          questions count for more.
         </p>
-        <div className="flex flex-wrap gap-3">
-          <Link href="/practice/listening" className="btn">
-            Take another test
-          </Link>
+        <RepeatTest>
           <Link href="/progress" className="btn btn-quiet">
             Your progress
           </Link>
-        </div>
+        </RepeatTest>
       </div>
       <section aria-labelledby="questions" className="flex flex-col gap-4">
         <h2 id="questions">Every question, explained</h2>
@@ -49,13 +50,7 @@ export default async function ResultPage({ params, searchParams }: PageProps<"/r
             <p id="mistakes">Questions to look at again</p>
             <div className="flex flex-wrap gap-2">
               {mistakes.map((number) => (
-                <a
-                  key={number}
-                  href={`#question-${number}`}
-                  className="grid size-11 place-items-center rounded-xl border-2 border-control font-bold text-spruce hover:bg-soft"
-                >
-                  {number}
-                </a>
+                <OpenQuestion key={number} number={number} />
               ))}
             </div>
           </nav>

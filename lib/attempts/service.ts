@@ -7,7 +7,7 @@ import { durationSeconds, itemIds } from "@/lib/exam/sets";
 import type { Paper, SetKind } from "@/lib/exam/types";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { AttemptError, ServerFault } from "./errors";
-import type { AnswerInput, AttemptResult, AttemptView } from "./types";
+import type { AnswerInput, AttemptResult, AttemptView, UnfinishedAttempt } from "./types";
 
 // The admin client skips row level security, so every query and function call names the user.
 // `now` is when the request was received; tests pass their own.
@@ -279,4 +279,50 @@ export async function listResults(userId: string): Promise<Omit<AttemptResult, "
     .overrideTypes<FinishedRow[], { merge: false }>();
   if (error) throw databaseFault(error);
   return data.map(toSummary);
+}
+
+/** Closes an attempt with the saved answers. It is dated by its deadline, because that is when the test ended. */
+const scoreSaved = (userId: string, id: string, deadline: string) => finishAttempt(userId, id, [], new Date(deadline));
+
+/** Scores an attempt whose time is up without waiting for more answers. Safe to repeat. */
+export async function scoreExpired(userId: string, id: string, now = new Date()): Promise<void> {
+  const row = await loadOrThrow(userId, id);
+  if (now.getTime() <= Date.parse(row.deadline_at)) throw new AttemptError("INVALID");
+  await scoreSaved(userId, id, row.deadline_at);
+}
+
+/**
+ * Attempts without a result, newest first. Those too old to take answers are scored on the way, so they
+ * are left out, unless that fails: then the others still go on.
+ */
+export async function settleUnfinished(userId: string, now = new Date()): Promise<UnfinishedAttempt[]> {
+  const { data, error } = await createAdminClient()
+    .from("attempts")
+    .select("id, started_at, deadline_at")
+    .eq("user_id", userId)
+    .is("finished_at", null)
+    .order("started_at", { ascending: false })
+    .overrideTypes<{ id: string; started_at: string; deadline_at: string }[], { merge: false }>();
+  if (error) throw databaseFault(error);
+  const attempts = await Promise.all(
+    data.map(async ({ id, started_at, deadline_at }): Promise<UnfinishedAttempt | null> => {
+      const deadline = Date.parse(deadline_at);
+      const attempt = {
+        id,
+        startedAt: new Date(started_at).toISOString(),
+        deadlineAt: new Date(deadline).toISOString(),
+        scoredAfter: new Date(deadline + LATE_ANSWERS_MS).toISOString(),
+      };
+      if (now.getTime() <= deadline) return { ...attempt, state: "running" };
+      if (now.getTime() <= deadline + LATE_ANSWERS_MS) return { ...attempt, state: "waiting" };
+      try {
+        await scoreSaved(userId, id, deadline_at);
+        return null;
+      } catch (error) {
+        console.error("Attempt could not be scored:", id, error instanceof ServerFault ? error.code : (error as Error).name);
+        return { ...attempt, state: "failed" };
+      }
+    }),
+  );
+  return attempts.filter((attempt) => attempt !== null);
 }

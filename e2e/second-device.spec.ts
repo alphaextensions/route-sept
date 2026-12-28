@@ -3,7 +3,8 @@ import { expect, test, type Page } from "@playwright/test";
 import type { AttemptResult, AttemptView } from "@/lib/attempts/types";
 import { checkAccessibility } from "./helpers/accessibility";
 import { finishByApi, heading, hear, options, positionFor, speedUpRecordings, type Outcome } from "./helpers/listening";
-import { newEmail, signIn } from "./helpers/sign-in";
+import { shiftBack } from "./helpers/database";
+import { askForLink, emailedLink, newEmail, openLink, signIn } from "./helpers/sign-in";
 
 /** 7 right, 4 wrong and 1 blank. */
 const MIXED: Outcome[] = [
@@ -66,8 +67,12 @@ test("a result finished in one browser appears in /progress in a second browser 
 
   const second = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const phone = await second.newPage();
-  await signIn(phone, email);
-  await expect(phone).toHaveURL("/progress");
+  // From the front door, without knowing any address.
+  await phone.goto("/");
+  await phone.getByRole("banner").getByRole("link", { name: "Your progress" }).click();
+  await askForLink(phone, email);
+  await openLink(phone, await emailedLink(phone, email));
+  await expect(phone.getByRole("heading", { name: "Your progress" })).toBeVisible();
   await expect(tests(phone)).toHaveCount(1);
   await expect(tests(phone)).toContainText("7 of 12");
   await tests(phone).getByRole("link").click();
@@ -85,12 +90,18 @@ test('the result says "estimate" and lists all 12 questions with the options in 
   await expect(page.getByText(`Roughly NCLC ${result.nclc}`, { exact: true })).toBeVisible();
   await expect(page.getByRole("main")).toContainText("estimate");
   await expect(page.getByRole("main")).toContainText("Twelve questions give only a hint");
+  await expect(page.getByRole("main")).toContainText("Harder questions count for more");
+  await expect(page.getByRole("link", { name: "Take the same test again" })).toBeVisible();
+  await expect(page.getByRole("main")).toContainText("a repeat will look better than your real level");
   await expectReview(page, shown, result);
 
   // The mistakes can be reached from the top.
   const mistakes = page.getByRole("navigation", { name: "Questions to look at again" }).getByRole("link");
-  await expect(mistakes).toHaveText(["3", "5", "7", "10", "12"]);
-  await mistakes.nth(3).click();
+  await expect(mistakes).toHaveText([3, 5, 7, 10, 12].map((number) => `Question ${number}`));
+  await expect(page.getByRole("link", { name: "Question 10", exact: true })).toHaveAttribute("href", "#question-10");
+  await page.reload();
+  await page.getByRole("link", { name: "Question 10", exact: true }).click();
+  await expect(items(page).nth(9)).toHaveAttribute("open");
   await expect(items(page).nth(9)).toBeInViewport();
 });
 
@@ -152,7 +163,10 @@ test("/progress lists finished tests newest first, and is friendly when there ar
   }
   await expect(tests(page).first()).toContainText("NCLC 10 or higher");
   await expect(tests(page).last()).toContainText("Below NCLC 4");
-  await expect(page.getByRole("main")).toContainText("estimate");
+  for (const text of ["estimate", "Harder questions count for more", "a repeat will look better than your real level"]) {
+    await expect(page.getByRole("main")).toContainText(text);
+  }
+  await expect(page.getByRole("link", { name: "Take the same test again" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Sign out" })).toBeVisible();
 
   // The date is the learner's own, or says that it is UTC until the browser can tell.
@@ -180,6 +194,82 @@ test("search engines are kept out of every page", async ({ page }) => {
   for (const path of ["/", "/sign-in", "/auth/callback"]) {
     await page.goto(path);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, nofollow");
+  }
+});
+
+test("the front page and the header lead to saved results", async ({ page }) => {
+  await signIn(page, newEmail());
+  await page.goto("/");
+  const links = page.getByRole("link", { name: "Your progress" });
+  await expect(links).toHaveCount(2);
+  await page.getByRole("main").getByRole("link", { name: "Your progress" }).click();
+  await expect(page).toHaveURL("/progress");
+  await page.goto("/practice/listening");
+  await page.getByRole("button", { name: "Start the test" }).click();
+  await expect(heading(page, 1)).toBeVisible();
+  await expect(links).toBeHidden();
+});
+
+const DAY = 24 * 60 * 60;
+
+test("a test whose time ran out elsewhere can be scored on a second device, and the first one finds the result", async ({
+  page,
+  browser,
+}) => {
+  const email = newEmail();
+  await speedUpRecordings(page);
+  await signIn(page, email, "/practice/listening");
+  const started = page.waitForResponse((response) => response.url().endsWith("/api/attempts"));
+  await page.getByRole("button", { name: "Start the test" }).click();
+  const { id, questions }: AttemptView = await (await started).json();
+  await hear(page);
+  const saved = page.waitForResponse((response) => response.url().endsWith("/answers") && response.status() === 204);
+  await options(page).nth(positionFor(questions[0], "right")!).check();
+  await saved;
+  await page.goto("/");
+
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const phone = await context.newPage();
+  await signIn(phone, email);
+  await expect(tests(phone)).toContainText("Still running");
+  await expect(phone.getByRole("button", { name: "Score it now" })).toHaveCount(0);
+  await phone.goto(`/results/${id}`);
+  await expect(phone).toHaveURL("/practice/listening");
+
+  shiftBack(id, 3600);
+  await phone.goto(`/results/${id}`);
+  await expect(phone).toHaveURL("/progress");
+  await expect(tests(phone)).toContainText("Answers may still be on the device you used");
+  await expect(tests(phone)).toContainText("This is final");
+  await checkAccessibility(phone, "progress with a waiting test");
+  await phone.getByRole("button", { name: "Score it now" }).click();
+  await expect(phone).toHaveURL(`/results/${id}?time=up`);
+  await expect(phone.getByRole("heading", { name: "1 of 12" })).toBeVisible();
+  await context.close();
+
+  await page.getByRole("link", { name: "Take the listening test" }).click();
+  await expect(page).toHaveURL(`/results/${id}`);
+});
+
+test("a test more than a day past its time is scored when /progress is opened", async ({ page }) => {
+  await signIn(page, newEmail(), "/practice/listening");
+  const started = page.waitForResponse((response) => response.url().endsWith("/api/attempts"));
+  await page.getByRole("button", { name: "Start the test" }).click();
+  const { id } = await (await started).json();
+  await page.goto("/");
+  shiftBack(id, DAY + 3600);
+  await page.goto("/progress");
+  await expect(tests(page)).toHaveCount(1);
+  await expect(tests(page)).toContainText("0 of 12");
+  await expect(tests(page).getByRole("link")).toHaveAttribute("href", `/results/${id}`);
+});
+
+test("no other site can show a page in a frame, and types are never guessed", async ({ page }) => {
+  for (const path of ["/", "/sign-in", "/auth/callback?token_hash=x&type=email", "/nowhere", "/api/attempts/x"]) {
+    const headers = (await page.request.get(path)).headers();
+    expect(headers["content-security-policy"], path).toBe("frame-ancestors 'none'");
+    expect(headers["x-content-type-options"], path).toBe("nosniff");
+    if (path.startsWith("/auth/")) expect(headers["referrer-policy"]).toBe("same-origin");
   }
 });
 

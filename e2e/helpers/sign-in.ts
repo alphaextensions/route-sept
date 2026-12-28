@@ -9,6 +9,11 @@ export const newEmail = () => `e2e-${randomUUID()}@example.test`;
 /** Asks for a link on the sign-in page. Retries, because a second link for one address must wait a few seconds. */
 export async function requestLink(page: Page, email: string, next?: string): Promise<void> {
   await page.goto(next === undefined ? "/sign-in" : `/sign-in?next=${encodeURIComponent(next)}`);
+  await askForLink(page, email);
+}
+
+/** The same, on the sign-in page that is already open. */
+export async function askForLink(page: Page, email: string): Promise<void> {
   const sent = page.getByRole("heading", { name: "Check your email" });
   await expect(async () => {
     // An answer slower than the last try waited for: the form is gone by now.
