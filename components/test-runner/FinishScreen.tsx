@@ -1,11 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 import type { SessionState } from "./attempt-session";
 import { Notice } from "./Notice";
 
 /** Shown from the end of the test until the server has given the result. */
-export function FinishScreen({ state }: { state: SessionState }) {
+export function FinishScreen({ state, result, onRetry }: { state: SessionState; result: string; onRetry: () => void }) {
   const title = useRef<HTMLHeadingElement>(null);
   useEffect(() => title.current!.focus(), []);
 
@@ -15,7 +16,15 @@ export function FinishScreen({ state }: { state: SessionState }) {
         {state.finishing === "time" ? "Time is up" : "That was the last question"}
       </h1>
       {state.finishing === "time" && <p>Unanswered questions count as wrong, as in the exam.</p>}
-      {state.notice === "unreachable" ? (
+      {state.finished ? (
+        // A plain link, for when the move there by itself stalls.
+        <p>
+          Your result is ready.{" "}
+          <a href={result} className="link">
+            See your result
+          </a>
+        </p>
+      ) : state.notice === "unreachable" ? (
         <Notice notice="unreachable">
           Your answers are safe on this device. The test will finish when the connection returns. Keep this page open, or
           come back to it within a day.
@@ -24,6 +33,16 @@ export function FinishScreen({ state }: { state: SessionState }) {
         <Notice notice={state.notice} />
       ) : (
         <p>Working out your result…</p>
+      )}
+      {state.notice && (
+        <div className="flex flex-wrap gap-3">
+          <button type="button" onClick={onRetry} className="btn">
+            Try again now
+          </button>
+          <Link href="/" className="btn btn-quiet">
+            Go to the home page
+          </Link>
+        </div>
       )}
     </div>
   );

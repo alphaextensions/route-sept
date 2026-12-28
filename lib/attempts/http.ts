@@ -2,6 +2,7 @@ import "server-only";
 import { z } from "zod";
 import { apiUser } from "@/lib/auth";
 import { AttemptError } from "./errors";
+import { LEARNER_HEADER } from "./learner-header";
 
 const statusOf = { NOT_FOUND: 404, ALREADY_FINISHED: 409, INVALID: 400 } as const;
 
@@ -16,8 +17,11 @@ function codeOf(error: unknown) {
   return code ?? name;
 }
 
-/** Runs `work` for the signed-in user and sends what it returns, or `{ error: code }`. */
-export async function respond(work: (userId: string) => Promise<unknown>): Promise<Response> {
+/**
+ * Runs `work` for the signed-in user and sends what it returns, or `{ error: code }`. A page says which
+ * learner it was made for: someone else may have signed in since, in another tab.
+ */
+export async function respond(request: Request, work: (userId: string) => Promise<unknown>): Promise<Response> {
   let user;
   try {
     user = await apiUser();
@@ -26,6 +30,8 @@ export async function respond(work: (userId: string) => Promise<unknown>): Promi
     return send(503, { error: "SIGN_IN_UNAVAILABLE" });
   }
   if (!user) return send(401, { error: "SIGNED_OUT" });
+  const madeFor = request.headers.get(LEARNER_HEADER);
+  if (madeFor !== null && madeFor !== user.id) return send(403, { error: "OTHER_ACCOUNT" });
 
   try {
     return send(200, await work(user.id));

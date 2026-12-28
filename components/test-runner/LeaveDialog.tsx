@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-export function LeaveDialog({ onStay, onLeave }: { onStay: () => void; onLeave: () => void }) {
+export function LeaveDialog({ recording, onStay, onLeave }: { recording: boolean; onStay: () => void; onLeave: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const element = dialog.current!;
@@ -24,6 +24,7 @@ export function LeaveDialog({ onStay, onLeave }: { onStay: () => void; onLeave: 
       <p className="mt-3">
         The clock keeps running while you are away. Your answers are kept, and you can come back until the time is up.
       </p>
+      {recording && <p className="mt-3 font-bold">Leaving ends the recording, and it can’t be played again.</p>}
       <div className="mt-5 flex flex-wrap gap-3">
         <button type="button" onClick={onStay} className="btn grow">
           Stay

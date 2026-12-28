@@ -72,6 +72,18 @@ test("remembers the last answer after it was sent, so that the next rev can foll
   expect(createAnswerQueue("t1", storage, accept()).latest("l1")).toMatchObject({ position: 2, rev: 4 });
 });
 
+test("a send that ends after the attempt was removed from the device writes nothing back", async () => {
+  let arrive = () => {};
+  const storage = memoryStorage();
+  const queue = createAnswerQueue("t1", storage, () => new Promise((resolve) => (arrive = resolve)));
+  queue.push(answer("l1", 2));
+  const sent = queue.flush();
+  storage.removeItem("answers:t1");
+  arrive();
+  await sent;
+  expect(storage.getItem("answers:t1")).toBeNull();
+});
+
 test("two tabs with the same test don't lose each other's answers", () => {
   const storage = memoryStorage();
   const [one, two] = [createAnswerQueue("t1", storage, accept()), createAnswerQueue("t1", storage, accept())];

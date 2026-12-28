@@ -78,6 +78,14 @@ test.each(names)("%s: 401 when signed out", async (name) => {
   expect(routes[name].service).not.toHaveBeenCalled();
 });
 
+test("a page made for another learner is refused, whoever is signed in now", async () => {
+  const call = (learner: string) =>
+    START(new Request("http://localhost:3100/api/attempts", { method: "POST", body: JSON.stringify(start), headers: { "X-Learner": learner } }));
+  await expectError(await call("user-2"), 403, "OTHER_ACCOUNT");
+  expect(service.startAttempt).not.toHaveBeenCalled();
+  expect((await call("user-1")).status).toBe(200);
+});
+
 test.each(names)("%s: 503 when sign-in can't be checked", async (name) => {
   apiUser.mockRejectedValue(Object.assign(new Error("secret"), { code: "unexpected_failure" }));
   await expectError(await routes[name].call(), 503, "SIGN_IN_UNAVAILABLE");

@@ -1,9 +1,9 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import type { AttemptView } from "@/lib/attempts/types";
-import { attemptApi } from "./api";
+import { ApiError, type AttemptApi } from "./api";
 import { createAttemptSession } from "./attempt-session";
 import { Clock } from "./Clock";
 import { FinishScreen } from "./FinishScreen";
@@ -12,27 +12,40 @@ import type { KeyValue } from "./learner-storage";
 import { Notice, noticeText } from "./Notice";
 import { QuestionScreen } from "./QuestionScreen";
 import { createRecordings } from "./recordings";
+import { createServerClock, type ServerTime } from "./server-clock";
 
 /** Remembers, for this tab, that the test was on screen: a reload then goes straight back to it. */
 const OPEN_KEY = "open";
 
-/** `offset` is the server's clock minus this device's, in milliseconds. */
 export function RunningTest({
   view,
-  offset,
+  time,
+  api,
   justStarted,
   storage,
   tabStorage,
 }: {
   view: AttemptView;
-  offset: number;
+  /** The server's time when it sent `view`. */
+  time: ServerTime;
+  api: AttemptApi;
   justStarted: boolean;
   storage: KeyValue;
   tabStorage: KeyValue;
 }) {
   const router = useRouter();
-  const now = useCallback(() => Date.now() + offset, [offset]);
-  const [session] = useState(() => createAttemptSession({ view, storage, api: attemptApi, now }));
+  const [{ clock, session }] = useState(() => {
+    const clock = createServerClock(time, async () => {
+      try {
+        return (await api.load(view.id)).time;
+      } catch (error) {
+        if (error instanceof ApiError && error.reason === "finished") session.close();
+        throw error;
+      }
+    });
+    const session = createAttemptSession({ view, storage, api, now: clock.now });
+    return { clock, session };
+  });
   const [recordings] = useState(() => createRecordings(view.questions.slice(session.getState().index)));
   const state = useSyncExternalStore(session.subscribe, session.getState, session.getState);
   const [open, setOpen] = useState(() => justStarted || tabStorage.getItem(OPEN_KEY) === view.id);
@@ -42,12 +55,19 @@ export function RunningTest({
   const { finishing, finished, notice, index } = state;
   const question = view.questions[index];
   const playing = state.heard[question.id] === "playing";
-  const testing = open && !finishing && !finished;
+  const over = !!finishing || finished;
+  const testing = open && !over;
+  const result = `/results/${view.id}${finishing === "time" ? "?time=up" : ""}`;
 
   useEffect(() => {
     session.start();
     return session.stop;
   }, [session]);
+  useEffect(() => {
+    if (over) return;
+    clock.start();
+    return clock.stop;
+  }, [clock, over]);
   useEffect(() => {
     if (!testing) return;
     recordings.start();
@@ -57,8 +77,8 @@ export function RunningTest({
   useEffect(() => {
     if (!finished) return;
     tabStorage.removeItem(OPEN_KEY);
-    router.replace(`/results/${view.id}${finishing === "time" ? "?time=up" : ""}`);
-  }, [finished, finishing, router, tabStorage, view.id]);
+    router.replace(result);
+  }, [finished, result, router, tabStorage]);
   useEffect(() => {
     if (testing) tabStorage.setItem(OPEN_KEY, view.id);
   }, [testing, tabStorage, view.id]);
@@ -90,16 +110,16 @@ export function RunningTest({
     setOpen(false);
   }
 
-  if (finishing || finished) {
+  if (over) {
     return (
       <main data-in-test className="mx-auto flex w-full max-w-2xl flex-1 flex-col px-5 py-10">
-        <FinishScreen state={state} />
+        <FinishScreen state={state} result={result} onRetry={session.retryFinish} />
       </main>
     );
   }
 
-  const clock = (
-    <Clock key={String(open)} deadline={Date.parse(view.deadlineAt)} now={now} onWarning={setWarning} onEnd={() => session.finish("time")} />
+  const countdown = (
+    <Clock key={String(open)} deadline={Date.parse(view.deadlineAt)} now={clock.now} onWarning={setWarning} onEnd={() => session.finish("time")} />
   );
   if (!open) {
     return (
@@ -109,11 +129,18 @@ export function RunningTest({
           <p>
             Question {index + 1} of {view.questions.length}
           </p>
-          {clock}
+          {countdown}
         </div>
         <p className="text-muted">The clock doesn’t stop while you are away. Your answers so far are kept.</p>
         <Notice notice={notice} />
-        <button type="button" onClick={() => setOpen(true)} className="btn">
+        <button
+          type="button"
+          onClick={() => {
+            session.refresh();
+            setOpen(true);
+          }}
+          className="btn"
+        >
           Resume the test
         </button>
       </main>
@@ -126,7 +153,7 @@ export function RunningTest({
           <button type="button" onClick={() => setLeaving(true)} className="link cursor-pointer">
             Leave
           </button>
-          {clock}
+          {countdown}
         </div>
       </div>
       <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-5 px-5 py-6">
@@ -144,7 +171,7 @@ export function RunningTest({
       <p role="status" className="sr-only">
         {playing ? "" : [warning, noticeText(notice)].filter(Boolean).join(" ")}
       </p>
-      {leaving && <LeaveDialog onStay={() => setLeaving(false)} onLeave={leave} />}
+      {leaving && <LeaveDialog recording={playing} onStay={() => setLeaving(false)} onLeave={leave} />}
     </main>
   );
 }

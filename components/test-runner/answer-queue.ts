@@ -19,10 +19,10 @@ export function createAnswerQueue(attemptId: string, storage: KeyValue, send: (a
 
   function markSent(answers: AnswerInput[]) {
     const stored = read();
-    for (const { itemId, rev } of answers) {
-      // It may have been changed on the way.
-      if (stored[itemId]?.answer.rev === rev) stored[itemId].sent = true;
-    }
+    // One may have been changed on the way, or the attempt may be over and gone from the device.
+    const unchanged = answers.filter(({ itemId, rev }) => stored[itemId]?.answer.rev === rev);
+    if (!unchanged.length) return;
+    unchanged.forEach(({ itemId }) => (stored[itemId].sent = true));
     write(stored);
   }
 

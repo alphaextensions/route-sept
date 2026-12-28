@@ -78,6 +78,7 @@ export function QuestionScreen({
 
       {!spent && (
         <AudioPlayer
+          mayPlay={() => session.mayPlay(question.id)}
           address={address}
           onStart={session.recordingStarted}
           onEnd={session.recordingEnded}

@@ -10,16 +10,31 @@ const messages = {
   paused: "Paused. Press play to carry on.",
 };
 
+/** What lock screens, headsets and the browser's own media controls can ask for. */
+const MEDIA_ACTIONS: MediaSessionAction[] = [
+  "play", "pause", "stop", "seekbackward", "seekforward", "seekto", "previoustrack", "nexttrack",
+];
+function onMediaAction(action: MediaSessionAction, handler: (() => void) | null) {
+  try {
+    navigator.mediaSession?.setActionHandler(action, handler);
+  } catch {
+    // This browser doesn't know the action.
+  }
+}
+
 /**
- * Plays a recording once. The browser may pause it (a phone call, unplugged headphones), and then it
- * can be carried on but never restarted. Nothing here is read out: a voice would cover the recording.
+ * Plays a recording once. The system may pause it (a phone call, unplugged headphones), and then it can
+ * be carried on from the same point, but never wound back or restarted, by whatever control. Nothing here is read out: a voice would cover the recording.
  */
 export function AudioPlayer({
+  mayPlay,
   address,
   onStart,
   onEnd,
   onFail,
 }: {
+  /** Asked before the first start. When false, the parent shows what comes next instead. */
+  mayPlay: () => boolean;
   address: () => string;
   onStart: () => void;
   onEnd: () => void;
@@ -28,13 +43,27 @@ export function AudioPlayer({
   const audio = useRef<HTMLAudioElement>(null);
   const bar = useRef<HTMLDivElement>(null);
   const started = useRef(false);
-  const failed = useRef(false);
+  /** Ended or failed: from now on it stays silent. */
+  const over = useRef(false);
+  /** The point reached so far, in seconds. */
+  const reached = useRef(0);
   const [status, setStatus] = useState<keyof typeof messages>("ready");
   const [slow, setSlow] = useState(false);
 
   useEffect(() => {
-    const element = audio.current;
-    return () => element?.pause();
+    const element = audio.current!;
+    for (const action of MEDIA_ACTIONS) onMediaAction(action, () => {});
+    onMediaAction("play", () => {
+      if (started.current && !over.current) element.play().catch(() => {});
+    });
+    for (const action of ["pause", "stop"] as const) onMediaAction(action, () => element.pause());
+    return () => {
+      for (const action of MEDIA_ACTIONS) onMediaAction(action, null);
+      // Without an address, nothing can start it again.
+      element.pause();
+      element.removeAttribute("src");
+      element.load();
+    };
   }, []);
   useEffect(() => {
     if (status !== "loading") return;
@@ -46,13 +75,14 @@ export function AudioPlayer({
   }, [status]);
 
   function fail() {
-    if (failed.current) return;
-    failed.current = true;
+    if (over.current) return;
+    over.current = true;
     audio.current?.pause();
     onFail();
   }
   function play() {
     if (status === "loading" || status === "playing") return;
+    if (!started.current && !mayPlay()) return;
     const element = audio.current!;
     if (!element.src) element.src = address();
     setStatus("loading");
@@ -68,7 +98,11 @@ export function AudioPlayer({
       <audio
         ref={audio}
         preload="none"
+        onPlay={({ currentTarget }) => {
+          if (over.current) currentTarget.pause();
+        }}
         onPlaying={() => {
+          if (over.current) return;
           setStatus("playing");
           if (started.current) return;
           started.current = true;
@@ -76,12 +110,22 @@ export function AudioPlayer({
         }}
         onWaiting={() => setStatus("loading")}
         onPause={({ currentTarget }) => {
-          if (!currentTarget.ended && !failed.current) setStatus("paused");
+          if (!currentTarget.ended && !over.current) setStatus("paused");
         }}
-        onTimeUpdate={({ currentTarget: { currentTime, duration } }) => {
+        onSeeking={({ currentTarget }) => {
+          // No jumps, back or ahead.
+          if (Math.abs(currentTarget.currentTime - reached.current) > 0.05) currentTarget.currentTime = reached.current;
+        }}
+        onTimeUpdate={({ currentTarget: { currentTime, duration, seeking } }) => {
+          if (seeking || currentTime < reached.current) return;
+          reached.current = currentTime;
           if (duration) bar.current!.style.width = `${(currentTime / duration) * 100}%`;
         }}
-        onEnded={onEnd}
+        onEnded={() => {
+          if (over.current) return;
+          over.current = true;
+          onEnd();
+        }}
         onError={fail}
       />
       {/* Not `disabled` while it plays, which would drop the keyboard focus. */}

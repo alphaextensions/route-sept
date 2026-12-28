@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import type { AttemptResult, AttemptView } from "@/lib/attempts/types";
 import { ApiError, type AttemptApi } from "./api";
-import { createAttemptSession } from "./attempt-session";
+import { createAttemptSession, forgetAttempt } from "./attempt-session";
 import type { KeyValue } from "./learner-storage";
 import { memoryStorage } from "./test-storage";
 
@@ -236,12 +236,106 @@ test("signed out: the answers stay and the learner is told", async () => {
 });
 
 test("when another account is signed in, the answers stay and are not sent again and again", async () => {
-  api.save.mockRejectedValue(new ApiError("missing"));
+  api.save.mockRejectedValue(new ApiError("other-account"));
   const session = open(withFirst({ heard: true }));
   session.answer(2);
   await settle();
   await vi.advanceTimersByTimeAsync(300_000);
   expect(api.save).toHaveBeenCalledOnce();
-  expect(session.getState().notice).toBe("missing");
+  expect(session.getState().notice).toBe("other-account");
   expect(storage.getItem("answers:t1")).toContain('"l1"');
+});
+
+test("a leftover tab that finishes late doesn't touch the test started since", async () => {
+  const session = open();
+  storage.setItem("attempt", "t2");
+  storage.setItem("answers:t2", "{}");
+  session.finish("done");
+  await settle();
+  expect(session.getState().finished).toBe(true);
+  expect([storage.getItem("attempt"), storage.getItem("answers:t2")]).toEqual(["t2", "{}"]);
+  forgetAttempt(storage, "t2");
+  expect(storage.getItem("attempt")).toBeNull();
+});
+
+test("a tab left behind takes over what another tab did, instead of undoing it", async () => {
+  const [stale, other] = [open(), open()];
+  other.recordingStarted();
+  other.recordingEnded();
+  other.answer(2);
+  // The recording was heard in the other tab.
+  expect(stale.mayPlay("l1")).toBe(false);
+  expect(stale.getState()).toMatchObject({ heard: { l1: "played" }, answers: { l1: 2 } });
+  other.next();
+  other.recordingStarted();
+  other.recordingEnded();
+  other.next();
+  stale.answer(3);
+  stale.next();
+  expect(stale.getState()).toMatchObject({ index: 2, heard: { l1: "played", l2: "played" } });
+  expect([stale.mayPlay("l2"), stale.mayPlay("l3")]).toEqual([false, true]);
+  stale.stop();
+  other.stop();
+  expect(open().getState()).toMatchObject({ index: 2, heard: { l1: "played", l2: "played" } });
+});
+
+test("coming back to a tab finds a test that another tab is finishing", async () => {
+  api.finish.mockRejectedValue(unreachable());
+  const [stale, other] = [open(), open()];
+  other.finish("done");
+  stale.refresh();
+  expect(stale.getState().finishing).toBe("done");
+});
+
+test("a failed recording stays failed, whichever tab writes last", async () => {
+  const [one, two] = [open(), open()];
+  one.recordingStarted();
+  two.recordingFailed();
+  one.recordingEnded();
+  one.refresh();
+  expect(one.getState().heard.l1).toBe("failed");
+});
+
+test("calls still on their way when the test closes write nothing back", async () => {
+  const arrivals: (() => void)[] = [];
+  const later = () => new Promise<undefined>((resolve) => arrivals.push(() => resolve(undefined)));
+  api.save.mockImplementation(later);
+  api.heard.mockImplementation(later);
+  const session = open();
+  await settle();
+  session.recordingStarted();
+  session.recordingEnded();
+  session.answer(2);
+  await settle();
+  expect(arrivals).toHaveLength(2);
+  session.finish("done");
+  await settle();
+  arrivals.forEach((arrive) => arrive());
+  await settle();
+  session.answer(3);
+  session.recordingFailed();
+  await settle();
+  for (const key of ["attempt", "answers:t1", "progress:t1"]) expect(storage.getItem(key)).toBeNull();
+  expect(session.getState()).toMatchObject({ finished: true, notice: null });
+});
+
+test("a fault on our side is repeated, a rejected request only when asked", async () => {
+  api.finish.mockRejectedValue(new ApiError("server"));
+  const session = open(withFirst({ heard: true }));
+  session.answer(2);
+  session.finish("done");
+  await settle();
+  expect(session.getState().notice).toBe("server");
+  await vi.advanceTimersByTimeAsync(1_000);
+  expect(api.finish).toHaveBeenCalledTimes(2);
+  api.finish.mockRejectedValue(new ApiError("rejected"));
+  await vi.advanceTimersByTimeAsync(2_000);
+  expect(session.getState().notice).toBe("rejected");
+  await vi.advanceTimersByTimeAsync(300_000);
+  expect(api.finish).toHaveBeenCalledTimes(3);
+  expect(storage.getItem("answers:t1")).toContain('"l1"');
+  api.finish.mockResolvedValue({ status: "finished" } as AttemptResult);
+  session.retryFinish();
+  await settle();
+  expect(session.getState().finished).toBe(true);
 });

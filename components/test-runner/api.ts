@@ -1,7 +1,19 @@
+import { LEARNER_HEADER } from "@/lib/attempts/learner-header";
 import type { AnswerInput, AttemptResult, AttemptView } from "@/lib/attempts/types";
+import { timing, type ServerTime } from "./server-clock";
 
-/** `missing`: no such attempt for the account that is signed in now. */
-export type FailureReason = "unreachable" | "signed-out" | "missing" | "finished";
+export type FailureReason =
+  | "unreachable"
+  /** A fault on our side, which may pass. */
+  | "server"
+  /** Our server refuses this request, and would again. */
+  | "rejected"
+  | "signed-out"
+  /** Someone else is signed in than when the page was made. */
+  | "other-account"
+  /** No such attempt for this learner. */
+  | "missing"
+  | "finished";
 
 export class ApiError extends Error {
   constructor(readonly reason: FailureReason) {
@@ -11,50 +23,65 @@ export class ApiError extends Error {
 
 const reasons: Record<string, FailureReason> = {
   SIGNED_OUT: "signed-out",
+  OTHER_ACCOUNT: "other-account",
   NOT_FOUND: "missing",
   ALREADY_FINISHED: "finished",
+  INVALID: "rejected",
 };
 const TIMEOUT_MS = 15_000;
 
-/** Anything that isn't clearly from our API (no connection, a Wi-Fi login page) is "unreachable". */
-async function request(method: string, path: string, body?: unknown): Promise<{ status: number; json: Record<string, unknown> }> {
-  let response: Response;
-  let json: Record<string, unknown>;
-  try {
-    response = await fetch(`/api/attempts${path}`, {
-      method,
-      body: body === undefined ? undefined : JSON.stringify(body),
-      signal: AbortSignal.timeout(TIMEOUT_MS),
-      // Lets a save finish when the learner closes the page right after answering.
-      keepalive: method === "PUT",
-    });
-    json = response.status === 204 ? {} : await response.json();
-  } catch {
-    throw new ApiError("unreachable");
+/** The API for one learner: the server refuses the calls when another one is signed in by now. */
+export function createAttemptApi(userId: string) {
+  /** An answer that isn't clearly from our server (a Wi-Fi login page) counts as no connection. */
+  async function request(method: string, path: string, body?: unknown) {
+    const sentAt = performance.now();
+    let response: Response;
+    let json: Record<string, unknown> | null;
+    try {
+      response = await fetch(`/api/attempts${path}`, {
+        method,
+        body: body === undefined ? undefined : JSON.stringify(body),
+        headers: { [LEARNER_HEADER]: userId },
+        signal: AbortSignal.timeout(TIMEOUT_MS),
+        // Lets a save finish when the learner closes the page right after answering.
+        keepalive: method === "PUT",
+      });
+      json = response.status === 204 || response.status >= 500 ? {} : await response.json();
+    } catch {
+      throw new ApiError("unreachable");
+    }
+    if (response.status >= 500) throw new ApiError("server");
+    if (!response.ok) throw new ApiError(reasons[String(json?.error)] ?? "unreachable");
+    return { status: response.status, json: json ?? {}, sentAt, receivedAt: performance.now() };
   }
-  if (!response.ok) throw new ApiError(reasons[String(json?.error)] ?? "unreachable");
-  return { status: response.status, json };
-}
 
-async function requestAttempt<T extends AttemptView | AttemptResult>(statuses: T["status"][], ...args: Parameters<typeof request>) {
-  const { json } = await request(...args);
-  if (!statuses.some((status) => status === json?.status)) throw new ApiError("unreachable");
-  return json as T;
-}
+  async function requestRunning(...args: Parameters<typeof request>): Promise<{ attempt: AttemptView; time: ServerTime }> {
+    const { json, sentAt, receivedAt } = await request(...args);
+    if (json.status === "finished") throw new ApiError("finished");
+    if (json.status !== "running") throw new ApiError("unreachable");
+    const attempt = json as unknown as AttemptView;
+    return { attempt, time: timing(attempt.serverNow, sentAt, receivedAt) };
+  }
 
-export const attemptApi = {
-  start: (id: string) => requestAttempt<AttemptView>(["running"], "POST", "", { id, paper: "L", setKind: "short" }),
-  load: (id: string) => requestAttempt<AttemptView | AttemptResult>(["running", "finished"], "GET", `/${id}`),
-  async save(id: string, answers: AnswerInput[], currentIndex: number): Promise<void> {
-    const { status } = await request("PUT", `/${id}/answers`, { answers, currentIndex });
-    if (status !== 204) throw new ApiError("unreachable");
-  },
-  /** Returns the transcript when the recording failed. */
-  async heard(id: string, itemId: string, failed: boolean): Promise<string | undefined> {
-    const { json } = await request("POST", `/${id}/heard`, { itemId, failed });
-    if (failed && typeof json?.script !== "string") throw new ApiError("unreachable");
-    return json.script as string | undefined;
-  },
-  finish: (id: string, answers: AnswerInput[]) => requestAttempt<AttemptResult>(["finished"], "POST", `/${id}/finish`, { answers }),
-};
-export type AttemptApi = typeof attemptApi;
+  return {
+    start: (id: string) => requestRunning("POST", "", { id, paper: "L", setKind: "short" }),
+    /** The running attempt; a finished one is an error, like for every other call. */
+    load: (id: string) => requestRunning("GET", `/${id}`),
+    async save(id: string, answers: AnswerInput[], currentIndex: number): Promise<void> {
+      const { status } = await request("PUT", `/${id}/answers`, { answers, currentIndex });
+      if (status !== 204) throw new ApiError("unreachable");
+    },
+    /** Returns the transcript when the recording failed. */
+    async heard(id: string, itemId: string, failed: boolean): Promise<string | undefined> {
+      const { json } = await request("POST", `/${id}/heard`, { itemId, failed });
+      if (failed && typeof json.script !== "string") throw new ApiError("unreachable");
+      return json.script as string | undefined;
+    },
+    async finish(id: string, answers: AnswerInput[]): Promise<AttemptResult> {
+      const { json } = await request("POST", `/${id}/finish`, { answers });
+      if (json.status !== "finished") throw new ApiError("unreachable");
+      return json as unknown as AttemptResult;
+    },
+  };
+}
+export type AttemptApi = ReturnType<typeof createAttemptApi>;

@@ -3,30 +3,43 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { AttemptView } from "@/lib/attempts/types";
-import { ApiError, attemptApi } from "./api";
-import { ATTEMPT_KEY, forgetAttempt, type SessionState } from "./attempt-session";
-import { learnerStorage } from "./learner-storage";
-import { SignInAgain } from "./Notice";
+import { ApiError, createAttemptApi } from "./api";
+import { ATTEMPT_KEY, forgetAttempt, hasWork, type Notice as Reason } from "./attempt-session";
+import { learnerStorage, type KeyValue } from "./learner-storage";
+import { Notice, SignInAgain } from "./Notice";
 import { createRetrier } from "./retrier";
 import { RunningTest } from "./RunningTest";
+import type { ServerTime } from "./server-clock";
 
 type Phase =
   /** Asking the server about the attempt this device remembers. */
-  | { name: "checking"; notice: SessionState["notice"] }
-  | { name: "ready"; busy: boolean; notice: SessionState["notice"] }
-  | { name: "running"; view: AttemptView; offset: number; justStarted: boolean };
+  | { name: "checking"; notice: Reason | null }
+  | { name: "ready"; busy: boolean; notice: Reason | null }
+  | { name: "running"; view: AttemptView; time: ServerTime; justStarted: boolean };
 
 const reasonOf = (error: unknown) => (error instanceof ApiError ? error.reason : "unreachable");
-const running = (view: AttemptView, justStarted: boolean): Phase => ({
-  name: "running",
-  view,
-  offset: Date.parse(view.serverNow) - Date.now(),
-  justStarted,
-});
+const checkMessages: Partial<Record<Reason, string>> = {
+  unreachable: "We couldn’t reach your test. We’ll keep trying; any answers you gave are safe on this device.",
+};
+const startMessages: Partial<Record<Reason, string>> = {
+  unreachable: "We couldn’t start the test. Check your connection, then press the button again.",
+  "signed-out": "You are signed out. Sign in again to start the test.",
+};
+
+/**
+ * Someone else has signed in since this page was made, so nothing may be stored or sent under its learner.
+ * What that learner did here is never removed, only pointed out. With nothing to lose, the page is loaded
+ * again, and the server says who is signed in.
+ */
+function onOtherAccount(storage: KeyValue, id: string, setPhase: (phase: Phase) => void) {
+  if (hasWork(storage, id)) return setPhase({ name: "checking", notice: "other-account" });
+  location.reload();
+}
 
 /** The short listening test in exam mode, from the start button to the result page. */
 export function TestRunner({ userId, questions, minutes }: { userId: string; questions: number; minutes: number }) {
   const router = useRouter();
+  const [api] = useState(() => createAttemptApi(userId));
   const [storage] = useState(() => learnerStorage(userId));
   const [tabStorage] = useState(() => learnerStorage(userId, () => sessionStorage));
   const [phase, setPhase] = useState<Phase>({ name: "checking", notice: null });
@@ -39,27 +52,33 @@ export function TestRunner({ userId, questions, minutes }: { userId: string; que
         return true;
       }
       try {
-        const attempt = await attemptApi.load(id);
-        if (attempt.status === "running") {
-          setPhase(running(attempt, false));
-        } else {
-          // It finished, but this device never heard back.
-          forgetAttempt(storage, id);
-          router.replace(`/results/${id}`);
-        }
+        const { attempt, time } = await api.load(id);
+        setPhase({ name: "running", view: attempt, time, justStarted: false });
         return true;
       } catch (error) {
         const reason = reasonOf(error);
-        // The start never reached the server: the next one uses the same id.
-        if (reason === "missing") setPhase({ name: "ready", busy: false, notice: null });
-        else setPhase({ name: "checking", notice: reason === "finished" ? "unreachable" : reason });
-        return reason === "missing";
+        if (reason === "finished") {
+          // This device never heard back.
+          forgetAttempt(storage, id);
+          router.replace(`/results/${id}`);
+        } else if (reason === "other-account") {
+          onOtherAccount(storage, id, setPhase);
+        } else if (reason === "missing") {
+          // The start never reached the server: the next one uses the same id. If there is work all the
+          // same, the server lost the attempt: that work stays, and the next start is a new one.
+          if (hasWork(storage, id)) storage.removeItem(ATTEMPT_KEY);
+          setPhase({ name: "ready", busy: false, notice: null });
+        } else {
+          setPhase({ name: "checking", notice: reason });
+          return reason === "rejected";
+        }
+        return true;
       }
     });
     check.start();
     check.run();
     return check.stop;
-  }, [router, storage]);
+  }, [api, router, storage]);
 
   async function start() {
     setPhase({ name: "ready", busy: true, notice: null });
@@ -68,32 +87,35 @@ export function TestRunner({ userId, questions, minutes }: { userId: string; que
     const id = remembered ?? crypto.randomUUID();
     if (!remembered) storage.setItem(ATTEMPT_KEY, id);
     try {
-      setPhase(running(await attemptApi.start(id), true));
+      const { attempt, time } = await api.start(id);
+      setPhase({ name: "running", view: attempt, time, justStarted: true });
     } catch (error) {
       const reason = reasonOf(error);
+      if (reason === "other-account") return onOtherAccount(storage, id, setPhase);
       if (reason === "finished" || reason === "missing") {
-        // The remembered attempt is over, or not this learner's: begin a new one.
-        forgetAttempt(storage, id);
+        // The remembered attempt is over, or its id isn't this learner's: begin a new one.
+        if (reason === "finished") forgetAttempt(storage, id);
+        else storage.removeItem(ATTEMPT_KEY);
         if (remembered) return start();
+        return setPhase({ name: "ready", busy: false, notice: "server" });
       }
-      setPhase({ name: "ready", busy: false, notice: reason === "signed-out" ? reason : "unreachable" });
+      setPhase({ name: "ready", busy: false, notice: reason });
     }
   }
 
   if (phase.name === "running") {
-    const { view, offset, justStarted } = phase;
-    return <RunningTest view={view} offset={offset} justStarted={justStarted} storage={storage} tabStorage={tabStorage} />;
+    const { view, time, justStarted } = phase;
+    return (
+      <RunningTest view={view} time={time} justStarted={justStarted} api={api} storage={storage} tabStorage={tabStorage} />
+    );
   }
   if (phase.name === "checking" && phase.notice) {
     return (
       <main className="card-page">
         <h1>Listening test</h1>
-        <p role="alert" className="note">
-          {phase.notice === "unreachable"
-            ? "We couldn’t reach your test. We’ll keep trying; any answers you gave are safe on this device."
-            : "You are signed out. Any answers you gave are safe on this device."}
-        </p>
-        {phase.notice === "signed-out" && <SignInAgain />}
+        <div role="alert">
+          <Notice notice={phase.notice}>{checkMessages[phase.notice]}</Notice>
+        </div>
       </main>
     );
   }
@@ -123,21 +145,18 @@ export function TestRunner({ userId, questions, minutes }: { userId: string; que
       </ul>
       {phase.notice && (
         <p role="alert" className="note">
-          {phase.notice === "signed-out"
-            ? "You are signed out. Sign in again to start the test."
-            : "We couldn’t start the test. Check your connection, then press the button again."}
+          {startMessages[phase.notice] ?? "Something went wrong on our side. Please press the button again in a moment."}
         </p>
       )}
-      {phase.notice === "signed-out" ? (
+      {phase.name === "checking" ? (
+        <p role="status" className="note">
+          Checking for a running test…
+        </p>
+      ) : phase.notice === "signed-out" ? (
         <SignInAgain />
       ) : (
-        <button
-          type="button"
-          onClick={start}
-          disabled={phase.name === "checking" || phase.busy}
-          className="btn disabled:opacity-100 sm:self-start"
-        >
-          {phase.name === "ready" && phase.busy ? "Starting…" : "Start the test"}
+        <button type="button" onClick={start} disabled={phase.busy} className="btn disabled:opacity-100 sm:self-start">
+          {phase.busy ? "Starting…" : "Start the test"}
         </button>
       )}
     </main>
