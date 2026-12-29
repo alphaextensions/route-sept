@@ -3,7 +3,7 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 import type { AttemptResult, AttemptView } from "@/lib/attempts/types";
 import { checkAccessibility } from "./helpers/accessibility";
 import { finishByApi, heading, hear, options, positionFor, skipTo, speedUpRecordings, type Outcome } from "./helpers/listening";
-import { shiftBack } from "./helpers/database";
+import { copyResult, shiftBack } from "./helpers/database";
 import { askForLink, emailedLink, newEmail, openLink, signIn } from "./helpers/sign-in";
 
 /** 7 right, 4 wrong and 1 blank. */
@@ -223,6 +223,32 @@ test("/progress lists finished tests newest first, and is friendly when there ar
     expect(errors).toEqual([]);
     await context.close();
   }
+});
+
+test("/progress shows 20 results at a time, and after 20 tests in a day a new one has to wait", async ({ page }) => {
+  await signIn(page, newEmail());
+  const { result } = await finishByApi(page, all("right"));
+  copyResult(result.id, 24);
+  await page.goto("/progress");
+  await expect(tests(page)).toHaveCount(20);
+  await expect(page.getByRole("link", { name: "Newer results" })).toHaveCount(0);
+  await page.getByRole("link", { name: "Older results" }).click();
+  await expect(page).toHaveURL("/progress?page=2");
+  await expect(tests(page)).toHaveCount(5);
+  await checkAccessibility(page, "older results");
+  await expect(page.getByRole("link", { name: "Older results" })).toHaveCount(0);
+  await page.getByRole("link", { name: "Newer results" }).click();
+  await expect(page).toHaveURL("/progress");
+  await expect(tests(page)).toHaveCount(20);
+  for (const beyond of ["99", "0", "-1", "x"]) {
+    await page.goto(`/progress?page=${beyond}`);
+    await expect(tests(page)).toHaveCount(20);
+  }
+
+  await page.goto("/practice/listening");
+  await page.getByRole("button", { name: "Start the test" }).click();
+  await expect(page.getByRole("main").getByRole("alert")).toContainText("You have started 20 tests in the last 24 hours");
+  await expect(page.getByRole("button", { name: "Start the test" })).toBeEnabled();
 });
 
 test("search engines are kept out of every page", async ({ page }) => {

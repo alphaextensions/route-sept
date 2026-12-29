@@ -15,6 +15,7 @@ const messages: Record<Reason, string> = {
   server: FAULT,
   rejected: FAULT,
   unreachable: "No connection right now. Your answers are safe on this device and will be sent when it returns.",
+  "too-many": "You have started 20 tests in the last 24 hours, which is the most we allow. Please come back later. Your results are kept under “Your progress”.",
   "signed-out": "You are signed out. Your answers are safe on this device.",
   missing: "We can’t find this test any more. The answers you gave are still on this device, but they can’t be scored.",
   "other-account": "Another account is signed in now. Your answers are safe on this device: sign in with the account you started with.",

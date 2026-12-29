@@ -4,7 +4,7 @@ import { apiUser } from "@/lib/auth";
 import { AttemptError } from "./errors";
 import { LEARNER_HEADER } from "./learner-header";
 
-const statusOf = { NOT_FOUND: 404, ALREADY_FINISHED: 409, INVALID: 400 } as const;
+const statusOf = { NOT_FOUND: 404, ALREADY_FINISHED: 409, INVALID: 400, TOO_MANY_TESTS: 429 } as const;
 
 function send(status: number, body?: unknown): Response {
   const headers = { "Cache-Control": "private, no-store" };

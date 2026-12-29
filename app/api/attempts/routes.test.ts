@@ -105,6 +105,11 @@ test.each(["start", "answers", "heard"] as const)("%s: 409 when already finished
   await expectError(await routes[name].call(), 409, "ALREADY_FINISHED");
 });
 
+test("start: 429 when the learner has started too many tests", async () => {
+  service.startAttempt.mockRejectedValue(new AttemptError("TOO_MANY_TESTS"));
+  await expectError(await routes.start.call(), 429, "TOO_MANY_TESTS");
+});
+
 test.each(["answers", "heard", "finish"] as const)("%s: 400 when the service rejects the content", async (name) => {
   routes[name].service.mockRejectedValue(new AttemptError("INVALID"));
   await expectError(await routes[name].call(), 400, "INVALID");

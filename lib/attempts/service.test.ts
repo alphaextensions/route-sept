@@ -31,7 +31,12 @@ afterAll(async () => {
 });
 
 const warned = vi.spyOn(console, "warn").mockImplementation(() => {});
-beforeEach(() => void warned.mockClear());
+beforeEach(async () => {
+  warned.mockClear();
+  // The tests share two learners, who may start only so many tests a day.
+  const { error } = await db.from("attempts").delete().in("user_id", [a, b]);
+  if (error) throw error;
+});
 
 async function start(user = a): Promise<AttemptView> {
   return startAttempt(user, { id: randomUUID(), paper: "L", setKind: "short" }, START);
@@ -444,13 +449,14 @@ test("the database refuses to close on a score for other answers than those stor
 test("results are listed newest first, without running attempts or other learners' results", async () => {
   const user = await newUser();
   try {
-    expect(await listResults(user)).toEqual([]);
+    expect(await listResults(user)).toEqual({ results: [], more: false });
     const [older, newer] = [await start(user), await start(user)];
     await start(user);
     await finishAttempt(user, newer.id, await answersTo(newer.id, true), at(200));
     const { review, ...summary } = await finishAttempt(user, older.id, [], at(100));
     expect(review).toHaveLength(12);
-    const list = await listResults(user);
+    const { results: list, more } = await listResults(user);
+    expect(more).toBe(false);
     expect(list.map(({ id }) => id)).toEqual([newer.id, older.id]);
     expect(list[1]).toEqual(summary);
     expect(list[0]).toMatchObject({ correct: 12, total: 12, nclc: 10 });
@@ -488,7 +494,7 @@ test("after 24 hours it is scored with the saved answers, for this learner only"
     const [one, two] = await Promise.all([settleUnfinished(user, late), settleUnfinished(user, late)]);
     expect([one, two]).toEqual([[], []]);
     // Dated by the end of the test, not by the visit that scored it.
-    expect(await listResults(user)).toMatchObject([{ id, correct: 1, total: 12, nclc: 3, finishedAt: at(DEADLINE).toISOString() }]);
+    expect((await listResults(user)).results).toMatchObject([{ id, correct: 1, total: 12, nclc: 3, finishedAt: at(DEADLINE).toISOString() }]);
     expect((await stored(other.id)).finished_at).toBeNull();
   }));
 
@@ -499,7 +505,7 @@ test("one attempt that can't be scored doesn't stop the others", () =>
     const { error } = await db.from("attempts").update({ item_ids: ["gone"] }).eq("id", broken.id);
     expect(error).toBeNull();
     expect(await settleUnfinished(user, at(DEADLINE + DAY + 1))).toMatchObject([{ id: broken.id, state: "failed" }]);
-    expect((await listResults(user)).map(({ id }) => id)).toEqual([good.id]);
+    expect((await listResults(user)).results.map(({ id }) => id)).toEqual([good.id]);
     expect(logged.mock.calls).toEqual([["Attempt could not be scored:", broken.id, "ITEM_NOT_IN_CONTENT"]]);
     logged.mockRestore();
   }));
@@ -518,3 +524,46 @@ test("an expired attempt can be scored at once, and that is final", async () => 
   // The device they used comes back with the rest: too late, but it gets the result.
   expect(await finishAttempt(a, id, answers, at(DEADLINE + 60))).toEqual(result);
 });
+
+/** Tests that ended one minute apart, oldest first. */
+async function addFinished(user: string, count: number): Promise<string[]> {
+  const rows = Array.from({ length: count }, (_, i) => ({
+    id: randomUUID(), user_id: user, paper: "L", set_kind: "short", mode: "exam", content_version: content.version,
+    item_ids: ["l1"], option_order: { l1: [0, 1, 2, 3] }, started_at: at(i * 60).toISOString(),
+    deadline_at: at(i * 60 + DEADLINE).toISOString(), finished_at: at(i * 60 + 30).toISOString(), nclc: 5,
+  }));
+  const { error } = await db.from("attempts").insert(rows);
+  if (error) throw error;
+  return rows.map(({ id }) => id);
+}
+
+test("results come 20 to a page, each once, and say whether there are older ones", () =>
+  asNewUser(async (user) => {
+    const newestFirst = (await addFinished(user, 45)).reverse();
+    const pages = await Promise.all([1, 2, 3, 4].map((page) => listResults(user, page)));
+    expect(pages.map(({ results }) => results.length)).toEqual([20, 20, 5, 0]);
+    expect(pages.map(({ more }) => more)).toEqual([true, true, false, false]);
+    expect(pages.flatMap(({ results }) => results.map(({ id }) => id))).toEqual(newestFirst);
+  }));
+
+test("a full last page says that nothing is older", () =>
+  asNewUser(async (user) => {
+    await addFinished(user, 20);
+    expect(await listResults(user)).toMatchObject({ results: { length: 20 }, more: false });
+  }));
+
+test("a learner can start 20 tests in 24 hours, even when they are all asked for at once", () =>
+  asNewUser(async (user) => {
+    const ids = Array.from({ length: 30 }, () => randomUUID());
+    const begin = (id: string, now = START) => startAttempt(user, { id, paper: "L", setKind: "short" }, now);
+    const outcomes = await Promise.allSettled(ids.map((id) => begin(id)));
+    const started = ids.filter((_, i) => outcomes[i].status === "fulfilled");
+    expect(started).toHaveLength(20);
+    for (const outcome of outcomes) if (outcome.status === "rejected") expect(outcome.reason.code).toBe("TOO_MANY_TESTS");
+
+    // A repeat of one that began is no new start, and other learners aren't held back.
+    expect(await begin(started[0])).toMatchObject({ status: "running", id: started[0] });
+    expect(await start(b)).toMatchObject({ status: "running" });
+    await expect(begin(randomUUID(), at(DAY - 1))).rejects.toThrow("TOO_MANY_TESTS");
+    expect(await begin(randomUUID(), at(DAY))).toMatchObject({ status: "running" });
+  }));

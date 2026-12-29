@@ -13,6 +13,9 @@ import type { AnswerInput, AttemptResult, AttemptView, UnfinishedAttempt } from 
 // `now` is when the request was received; tests pass their own.
 
 const LATE_ANSWERS_MS = 24 * 60 * 60 * 1000;
+/** Far more than anyone can learn from in a day. It keeps one account from filling the database. */
+const STARTS_PER_DAY = 20;
+const RESULTS_PER_PAGE = 20;
 
 /** Original option index per question id. */
 type Choices = Record<string, number>;
@@ -178,24 +181,19 @@ export async function startAttempt(
   now = new Date(),
 ): Promise<AttemptView> {
   const ids = itemIds(paper, setKind);
-  const { error } = await createAdminClient()
-    .from("attempts")
-    .upsert(
-      {
-        id,
-        user_id: userId,
-        paper,
-        set_kind: setKind,
-        mode: "exam",
-        content_version: content.version,
-        item_ids: ids,
-        option_order: deal(ids),
-        started_at: now.toISOString(),
-        deadline_at: new Date(now.getTime() + durationSeconds(paper, setKind) * 1000).toISOString(),
-      },
-      { onConflict: "id", ignoreDuplicates: true },
-    );
-  if (error) throw databaseFault(error);
+  const outcome: "ok" | "too many" = await call("start_attempt", {
+    p_user: userId,
+    p_attempt: id,
+    p_paper: paper,
+    p_set_kind: setKind,
+    p_content_version: content.version,
+    p_item_ids: ids,
+    p_option_order: deal(ids),
+    p_now: now.toISOString(),
+    p_deadline: new Date(now.getTime() + durationSeconds(paper, setKind) * 1000).toISOString(),
+    p_limit: STARTS_PER_DAY,
+  });
+  if (outcome === "too many") throw new AttemptError("TOO_MANY_TESTS");
   const row = await loadOrThrow(userId, id);
   if (row.finished_at) throw new AttemptError("ALREADY_FINISHED");
   return toView(row, now);
@@ -270,17 +268,20 @@ export async function finishAttempt(
   throw new ServerFault("ANSWERS_KEPT_CHANGING");
 }
 
-/** Finished attempts, newest first. */
-export async function listResults(userId: string): Promise<Omit<AttemptResult, "review">[]> {
+/** One page of finished attempts, newest first. `more`: whether there are older ones. */
+export async function listResults(userId: string, page = 1): Promise<{ results: Omit<AttemptResult, "review">[]; more: boolean }> {
+  const from = (page - 1) * RESULTS_PER_PAGE;
   const { data, error } = await createAdminClient()
     .from("attempts")
     .select("id, paper, set_kind, item_ids, finished_at, points, nclc, responses(correct)")
     .eq("user_id", userId)
     .not("finished_at", "is", null)
     .order("finished_at", { ascending: false })
+    .order("id") // so that two of the same moment keep their places from page to page
+    .range(from, from + RESULTS_PER_PAGE) // one too many, to know whether there are more
     .overrideTypes<FinishedRow[], { merge: false }>();
   if (error) throw databaseFault(error);
-  return data.map(toSummary);
+  return { results: data.slice(0, RESULTS_PER_PAGE).map(toSummary), more: data.length > RESULTS_PER_PAGE };
 }
 
 /** Closes an attempt with the saved answers. It is dated by its deadline, because that is when the test ended. */

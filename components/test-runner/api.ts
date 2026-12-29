@@ -13,6 +13,8 @@ export type FailureReason =
   | "other-account"
   /** No such attempt for this learner. */
   | "missing"
+  /** No more tests today. Only a start is refused for this. */
+  | "too-many"
   | "finished";
 
 export class ApiError extends Error {
@@ -27,6 +29,7 @@ const reasons: Record<string, FailureReason> = {
   NOT_FOUND: "missing",
   ALREADY_FINISHED: "finished",
   INVALID: "rejected",
+  TOO_MANY_TESTS: "too-many",
 };
 const TIMEOUT_MS = 15_000;
 

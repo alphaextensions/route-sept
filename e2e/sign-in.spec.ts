@@ -161,3 +161,26 @@ test("controls are at least 44 px high", async ({ page }) => {
   await page.getByRole("button", { name: "Continue to Route Sept" }).click();
   await tallEnough(page.getByRole("button", { name: "Sign out" }));
 });
+
+test("a session that has run out is renewed on the next visit, and again on the one after", async ({ page, context }) => {
+  await signIn(page, newEmail());
+  const name = /^sb-.*-auth-token/;
+  const session = async () => {
+    const parts = (await context.cookies()).filter((cookie) => name.test(cookie.name)).sort((a, b) => a.name.localeCompare(b.name));
+    const value = parts.map((cookie) => cookie.value).join("").replace("base64-", "");
+    return { first: parts[0], count: parts.length, data: JSON.parse(Buffer.from(value, "base64url").toString()) };
+  };
+  for (let visit = 0; visit < 2; visit++) {
+    const { first, data } = await session();
+    const old = `base64-${Buffer.from(JSON.stringify({ ...data, expires_at: 1, expires_in: 0 })).toString("base64url")}`;
+    await context.clearCookies({ name });
+    const base = first.name.replace(/\.\d+$/, "");
+    const chunks = old.match(/.{1,3000}/g)!;
+    await context.addCookies(chunks.map((value, i) => ({ ...first, name: chunks.length > 1 ? `${base}.${i}` : base, value })));
+    await page.goto("/progress");
+    await expect(page.getByRole("heading", { name: "Your progress" })).toBeVisible();
+    const renewed = (await session()).data;
+    expect(renewed.refresh_token).not.toBe(data.refresh_token);
+    expect(renewed.expires_at * 1000).toBeGreaterThan(Date.now());
+  }
+});

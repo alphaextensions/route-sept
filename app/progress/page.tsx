@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { Dial } from "@/components/Dial";
 import { Level } from "@/components/results/Level";
 import { LevelChart } from "@/components/results/LevelChart";
@@ -13,11 +14,17 @@ import { Unfinished } from "./Unfinished";
 
 export const metadata: Metadata = { title: "Your progress · Route Sept" };
 
-export default async function ProgressPage() {
+/** The number in ?page=2. Anything else is the first page. */
+const pageFrom = (value: string | string[] | undefined) => (typeof value === "string" && /^[1-9]\d{0,3}$/.test(value) ? Number(value) : 1);
+const addressOf = (page: number) => (page === 1 ? "/progress" : `/progress?page=${page}`);
+
+export default async function ProgressPage({ searchParams }: PageProps<"/progress">) {
   const user = await requireUser();
+  const page = pageFrom((await searchParams).page);
   // First, because it may turn an old test into a result.
-  const unfinished = await settleUnfinished(user.id);
-  const results = await listResults(user.id);
+  const unfinished = page === 1 ? await settleUnfinished(user.id) : [];
+  const { results, more } = await listResults(user.id, page);
+  if (page > 1 && !results.length) redirect("/progress");
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-10 px-5 py-10">
       <div className="flex flex-col gap-5">
@@ -31,7 +38,7 @@ export default async function ProgressPage() {
         )}
         {results.length ? (
           <>
-            {results.length > 1 && <LevelChart results={results} />}
+            {page === 1 && results.length > 1 && <LevelChart results={results} />}
             <p className="text-muted">
               Your finished listening tests, newest first. Each level is an estimate, not an official score. Harder
               questions count for more, so equal results can have different levels.
@@ -41,6 +48,7 @@ export default async function ProgressPage() {
                 <li key={id}>
                   <Link
                     href={`/results/${id}`}
+                    prefetch={false} // not a request for every row that comes into view
                     className="panel grid gap-x-4 px-5 py-4 hover:border-spruce hover:bg-soft sm:grid-cols-[1fr_auto] sm:items-center"
                   >
                     <span className="flex flex-wrap items-baseline gap-x-4">
@@ -59,6 +67,13 @@ export default async function ProgressPage() {
                 </li>
               ))}
             </ul>
+            {(page > 1 || more) && (
+              <nav aria-label="More results" className="flex flex-wrap items-center gap-x-6 gap-y-2">
+                {page > 1 && <Link href={addressOf(page - 1)} prefetch={false} className="link">Newer results</Link>}
+                <span className="text-muted">Page {page}</span>
+                {more && <Link href={addressOf(page + 1)} prefetch={false} className="link">Older results</Link>}
+              </nav>
+            )}
             <RepeatTest />
           </>
         ) : (

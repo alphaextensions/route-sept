@@ -24,6 +24,7 @@ test("tells apart why a request failed", async () => {
     [409, "ALREADY_FINISHED", "finished"],
     [403, "OTHER_ACCOUNT", "other-account"],
     [400, "INVALID", "rejected"],
+    [429, "TOO_MANY_TESTS", "too-many"],
     [500, "SERVER_ERROR", "server"],
     [503, "SIGN_IN_UNAVAILABLE", "server"],
   ] as const;

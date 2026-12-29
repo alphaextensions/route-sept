@@ -29,7 +29,9 @@ export async function proxy(request: NextRequest) {
       },
     },
   );
-  await supabase.auth.getUser();
+  // This only renews a session that is about to run out. It proves nothing about who is signed in: pages
+  // and API routes ask the auth server themselves (lib/auth.ts), so asking here too would double every check.
+  await supabase.auth.getSession();
 
   return response;
 }

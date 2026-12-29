@@ -7,7 +7,7 @@ import type { AttemptView } from "@/lib/attempts/types";
 import { ApiError, createAttemptApi } from "./api";
 import { ATTEMPT_KEY, forgetAttempt, hasWork, holdsAttempt, type Notice as Reason } from "./attempt-session";
 import { learnerStorage, type KeyValue } from "./learner-storage";
-import { Notice, SignInAgain } from "./Notice";
+import { Notice, noticeText, SignInAgain } from "./Notice";
 import { createRetrier } from "./retrier";
 import { RunningTest } from "./RunningTest";
 import type { ServerTime } from "./server-clock";
@@ -23,6 +23,7 @@ const checkMessages: Partial<Record<Reason, string>> = {
   unreachable: "We couldn’t reach your test. We’ll keep trying; any answers you gave are safe on this device.",
 };
 const startMessages: Partial<Record<Reason, string>> = {
+  "too-many": noticeText("too-many"),
   unreachable: "We couldn’t start the test. Check your connection, then press the button again.",
   "signed-out": "You are signed out. Sign in again to start the test.",
 };

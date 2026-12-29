@@ -1,14 +1,31 @@
 import { execFileSync } from "node:child_process";
 
-/** Makes an attempt older, as if it had been started this many seconds earlier. */
-export function shiftBack(id: string, seconds: number): void {
-  const sql = "update attempts set started_at = started_at - :'by'::interval, deadline_at = deadline_at - :'by'::interval where id = :'id';";
+function run(sql: string, variables: Record<string, string>): void {
   execFileSync(
     "docker",
     [
       ..."exec -i supabase_db_route-sept psql -X -q -U postgres -v ON_ERROR_STOP=1".split(" "),
-      "-v", `id=${id}`, "-v", `by=${seconds} seconds`,
+      ...Object.entries(variables).flatMap(([name, value]) => ["-v", `${name}=${value}`]),
     ],
     { input: sql },
+  );
+}
+
+/** Makes an attempt older, as if it had been started this many seconds earlier. */
+export function shiftBack(id: string, seconds: number): void {
+  run("update attempts set started_at = started_at - :'by'::interval, deadline_at = deadline_at - :'by'::interval where id = :'id';", {
+    id,
+    by: `${seconds} seconds`,
+  });
+}
+
+/** Copies a finished attempt this many times, each a minute older than the one before. */
+export function copyResult(id: string, times: number): void {
+  run(
+    `insert into attempts (id, user_id, paper, set_kind, mode, content_version, item_ids, option_order, started_at, deadline_at, finished_at, nclc)
+     select gen_random_uuid(), user_id, paper, set_kind, mode, content_version, item_ids, option_order,
+       started_at - n * interval '1 minute', deadline_at - n * interval '1 minute', finished_at - n * interval '1 minute', nclc
+     from attempts, generate_series(1, :'times'::int) n where id = :'id';`,
+    { id, times: String(times) },
   );
 }
