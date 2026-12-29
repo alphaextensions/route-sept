@@ -1,5 +1,5 @@
 import { env } from "@/lib/env";
-import { nextFromLink } from "@/lib/next-path";
+import { nextFromLink, safeNext } from "@/lib/next-path";
 import { createClient } from "@/lib/supabase/server";
 
 /** A redirect that nothing on the way may cache: it can carry the session cookie. */
@@ -16,6 +16,15 @@ function fromThisSite(headers: Headers): boolean {
   return origin === URL.parse(env("SITE_URL"))?.origin;
 }
 
+/** Signs in with the session that Supabase's standard email link brings. Supabase checks that it is real. */
+async function keepSession(access_token: string, refresh_token: string, next: string): Promise<Response> {
+  const supabase = await createClient();
+  const { error } = await supabase.auth.setSession({ access_token, refresh_token });
+  if (!error) return sendTo(next);
+  console.error("Session from a sign-in link refused:", error.code ?? error.status ?? error.name);
+  return sendTo(`/sign-in?expired=1&next=${encodeURIComponent(next)}`);
+}
+
 /** Spends the one-time token from the emailed link, when the learner presses the button. */
 export async function POST(request: Request) {
   if (!fromThisSite(request.headers)) {
@@ -25,6 +34,9 @@ export async function POST(request: Request) {
   }
 
   const form = await request.formData();
+  const accessToken = String(form.get("access_token") ?? "");
+  if (accessToken) return keepSession(accessToken, String(form.get("refresh_token") ?? ""), safeNext(String(form.get("next") ?? "")));
+
   const tokenHash = String(form.get("token_hash") ?? "");
   const from = String(form.get("from") ?? "");
   const next = nextFromLink(from);

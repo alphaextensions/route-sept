@@ -74,6 +74,40 @@ test("a new link can be sent from the expired page, and keeps next", async ({ pa
   await expect(page).toHaveURL("/progress?tab=2");
 });
 
+/** The link that Supabase's standard email would hold for this mail. Supabase checks it, then sends the browser on. */
+async function standardLink(page: Page, email: string): Promise<string> {
+  const ours = new URL(await emailedLink(page, email)).searchParams;
+  const link = new URL("http://127.0.0.1:54321/auth/v1/verify");
+  link.search = new URLSearchParams({ token: ours.get("token_hash")!, type: "magiclink", redirect_to: ours.get("from")! }).toString();
+  return link.href;
+}
+
+test("Supabase's standard link signs in too, the first time and later, in any browser", async ({ page, browser }) => {
+  test.slow();
+  const email = newEmail();
+  for (let time = 0; time < 2; time++) {
+    // Mails to one address must be a few seconds apart.
+    if (time) await page.waitForTimeout(5_500);
+    await requestLink(page, email, "/progress?tab=2");
+    const link = await standardLink(page, email);
+    const context = await browser.newContext();
+    const other = await context.newPage();
+    await openLink(other, link);
+    await expect(other).toHaveURL("/progress?tab=2");
+    await expect(other.getByText(email)).toBeVisible();
+    await other.reload();
+    await expect(other.getByText(email)).toBeVisible();
+    // The session isn't left in the history.
+    await other.goBack();
+    expect(other.url()).not.toContain("access_token");
+
+    await other.goto(link);
+    await expect(other.getByRole("heading", { name: "This link has expired" })).toBeVisible();
+    await expect(other).toHaveURL("/sign-in?expired=1&next=%2Fprogress%3Ftab%3D2");
+    await context.close();
+  }
+});
+
 test("a callback address with no token shows the expired page", async ({ page }) => {
   await page.goto("/auth/callback");
   await expect(page.getByRole("heading", { name: "This link has expired" })).toBeVisible();

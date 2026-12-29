@@ -3,15 +3,19 @@ import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { POST } from "./route";
 
 const verifyOtp = vi.fn();
-vi.mock("@/lib/supabase/server", () => ({ createClient: async () => ({ auth: { verifyOtp } }) }));
+const setSession = vi.fn();
+vi.mock("@/lib/supabase/server", () => ({ createClient: async () => ({ auth: { verifyOtp, setSession } }) }));
 
 const from = "http://localhost:3100/auth/callback?next=%2Fprogress%3Ftab%3D2";
-const post = (headers: Record<string, string> = { "sec-fetch-site": "same-origin" }) =>
+const post = (
+  headers: Record<string, string> = { "sec-fetch-site": "same-origin" },
+  body: Record<string, string> = { token_hash: "secret-token", from },
+) =>
   POST(
     new Request("http://localhost:3100/auth/confirm", {
       method: "POST",
       headers,
-      body: new URLSearchParams({ token_hash: "secret-token", from }),
+      body: new URLSearchParams(body),
     }),
   );
 const location = async (response: Promise<Response>) => (await response).headers.get("location");
@@ -19,6 +23,7 @@ const location = async (response: Promise<Response>) => (await response).headers
 let logged: ReturnType<typeof vi.spyOn>;
 beforeEach(() => {
   verifyOtp.mockReset().mockResolvedValue({ error: null });
+  setSession.mockReset().mockResolvedValue({ error: null });
   logged = vi.spyOn(console, "error").mockImplementation(() => {});
   vi.stubEnv("SITE_URL", "http://localhost:3100");
 });
@@ -83,4 +88,22 @@ test.each([
   expect(back.pathname).toBe("/auth/callback");
   expect(Object.fromEntries(back.searchParams)).toEqual({ token_hash: "secret-token", type: "email", from, retry: "1" });
   expect(logged.mock.calls).toEqual([["Sign-in link could not be checked:", shown]]);
+});
+
+const standard = { access_token: "a.b.c", refresh_token: "r", next: "/progress?tab=2" };
+const sameOrigin = { "sec-fetch-site": "same-origin" };
+
+test("the session from Supabase's standard link is kept, and goes to next", async () => {
+  expect(await location(post(sameOrigin, standard))).toBe("/progress?tab=2");
+  expect(setSession).toHaveBeenCalledWith({ access_token: "a.b.c", refresh_token: "r" });
+  expect(verifyOtp).not.toHaveBeenCalled();
+  expect(await location(post(sameOrigin, { ...standard, next: "https://evil.example" }))).toBe("/progress");
+});
+
+test("a session that Supabase refuses, or that another site sends, signs nobody in", async () => {
+  expect(await location(post({ origin: "https://evil.example" }, standard))).toBe("/sign-in");
+  expect(setSession).not.toHaveBeenCalled();
+  setSession.mockResolvedValue({ error: new AuthApiError("invalid JWT", 403, "bad_jwt") });
+  expect(await location(post(sameOrigin, standard))).toBe("/sign-in?expired=1&next=%2Fprogress%3Ftab%3D2");
+  expect(logged).toHaveBeenLastCalledWith("Session from a sign-in link refused:", "bad_jwt");
 });
