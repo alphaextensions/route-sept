@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Dial } from "@/components/Dial";
 import { Level } from "@/components/results/Level";
 import { RepeatTest } from "@/components/results/RepeatTest";
 import { listResults, settleUnfinished } from "@/lib/attempts/service";
@@ -19,7 +20,7 @@ export default async function ProgressPage() {
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-10 px-5 py-10">
       <div className="flex flex-col gap-5">
-        <h1>Your progress</h1>
+        <h1 className="text-4xl sm:text-5xl">Your progress</h1>
         {unfinished.length > 0 && (
           <ul className="grid gap-3">
             {unfinished.map((attempt) => (
@@ -38,7 +39,7 @@ export default async function ProgressPage() {
                 <li key={id}>
                   <Link
                     href={`/results/${id}`}
-                    className="grid gap-x-4 rounded-xl border-2 border-line px-4 py-3 hover:border-spruce hover:bg-soft sm:grid-cols-[1fr_auto] sm:items-center"
+                    className="panel grid gap-x-4 px-5 py-4 hover:border-spruce hover:bg-soft sm:grid-cols-[1fr_auto] sm:items-center"
                   >
                     <span className="flex flex-wrap items-baseline gap-x-4">
                       <span className="font-display text-2xl font-extrabold">
@@ -59,8 +60,9 @@ export default async function ProgressPage() {
             <RepeatTest />
           </>
         ) : (
-          <>
-            <p>You haven’t finished a test yet.</p>
+          <div className="panel flex flex-col gap-4 p-6 sm:p-8">
+            <Dial needles={[]} className="mx-auto max-w-64" />
+            <p className="font-display text-2xl font-extrabold">You haven’t finished a test yet.</p>
             <p className="text-muted">
               Start with a short listening test: 12 questions, then an estimate of your level. Your results are kept here,
               on every device where you sign in.
@@ -68,7 +70,7 @@ export default async function ProgressPage() {
             <Link href="/practice/listening" className="btn sm:self-start">
               Take the listening test
             </Link>
-          </>
+          </div>
         )}
       </div>
       <div className="flex flex-col gap-4 border-t border-line pt-6">

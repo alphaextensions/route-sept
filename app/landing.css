@@ -44,6 +44,7 @@
   font-size: 1.1rem;
 }
 .landing .btn-frost {
+  --edge: rgb(255 255 255 / 0.4);
   border-color: rgb(255 255 255 / 0.75);
   background: rgb(6 26 36 / 0.45);
   color: #ffffff;
@@ -60,7 +61,7 @@
   width: 172vw;
   max-width: none;
   height: auto;
-  margin: -32vw 0 0 -67vw;
+  margin: -27vw 0 0 -67vw;
 }
 @media (min-width: 75rem) {
   .hero {
@@ -83,8 +84,7 @@
   }
 }
 .dial-level,
-.dial-north,
-.dial-number {
+.dial-north {
   font-family: var(--font-display);
   font-weight: 800;
 }
@@ -266,6 +266,8 @@
   transform: scaleY(0.72);
 }
 .sample-option {
+  margin-bottom: 3px;
+  box-shadow: 0 3px 0 var(--line);
   display: flex;
   min-height: 3.5rem;
   cursor: pointer;
@@ -314,43 +316,185 @@
   }
 }
 
-/* Dial */
-.dial-number {
-  font-size: 32px;
-  fill: var(--muted);
+/* Facts under the hero */
+.facts + .band {
+  padding-top: 3rem;
 }
-.dial-number[data-on="true"] {
-  fill: var(--text);
+.facts {
+  display: grid;
+  max-width: 70rem;
+  margin-inline: auto;
+  gap: 0.6rem 2rem;
+  padding: 1.75rem 1.25rem;
+  font-weight: 700;
 }
-.dial-number[data-north="true"] {
-  font-size: 46px;
-  fill: var(--maple);
+.facts li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
 }
-.dial-needle {
-  transform-origin: 250px 250px;
-  transition: transform 0.7s cubic-bezier(0.3, 1.7, 0.5, 1);
+.facts svg {
+  width: 1.6rem;
+  height: 1.6rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--spruce);
+  padding: 0.25rem;
+  color: var(--on-spruce);
 }
-.range {
+@media (min-width: 40rem) {
+  .facts { grid-template-columns: repeat(2, auto); }
+}
+@media (min-width: 64rem) {
+  .facts { grid-template-columns: repeat(4, auto); justify-content: space-between; }
+}
+
+/* What you get: text beside a picture of the screen, changing sides */
+.rows {
+  display: grid;
+  gap: 4.5rem;
+  margin-top: 3.5rem;
+}
+.row {
+  display: grid;
+  align-items: center;
+  gap: 2rem;
+}
+.row h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3.4vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+@media (min-width: 64rem) {
+  .rows { gap: 7rem; margin-top: 5rem; }
+  .row { grid-template-columns: 2fr 3fr; gap: 5rem; }
+  .row:nth-child(even) { grid-template-columns: 3fr 2fr; }
+  .row:nth-child(even) .demo { order: -1; }
+}
+.demo {
+  --tint: var(--listening);
+  position: relative;
+  display: grid;
+  min-height: 23rem;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  place-items: center;
+  border-radius: 2rem;
+  background: color-mix(in srgb, var(--tint) 24%, var(--background));
+  padding: 2rem 1.25rem;
+}
+.demo-reading { --tint: var(--reading); }
+.demo-speaking { --tint: var(--speaking); min-height: 26rem; }
+.demo-card {
+  display: grid;
   width: 100%;
-  height: 2.75rem;
-  cursor: pointer;
-  accent-color: var(--spruce);
+  max-width: 25rem;
+  gap: 1.25rem;
+  border-radius: 1.5rem;
+  background: var(--background);
+  padding: 1.5rem;
+  box-shadow: 0 6px 0 color-mix(in srgb, var(--tint) 45%, var(--background));
 }
-.share {
-  margin-top: 0.5rem;
+.demo-clock {
+  border-radius: 0.6rem;
+  background: var(--soft);
+  padding: 0.15rem 0.6rem;
+  font-variant-numeric: tabular-nums;
+}
+.demo-track {
   height: 0.6rem;
   overflow: hidden;
   border-radius: 9px;
   background: var(--line);
 }
-.share::before {
+.demo-track i {
   display: block;
+  width: 25%;
   height: 100%;
-  background: var(--paper);
-  content: "";
-  transform: scaleX(var(--share));
-  transform-origin: left;
-  transition: transform 0.6s cubic-bezier(0.3, 1.2, 0.5, 1);
+  border-radius: 9px;
+  background: var(--tint);
+}
+.demo-wave {
+  display: flex;
+  height: 6rem;
+  align-items: center;
+  gap: 4px;
+}
+.demo-wave span {
+  flex: 1;
+  border-radius: 9px;
+  background: var(--tint);
+}
+.demo-dots {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.5rem;
+}
+.demo-dots span {
+  display: grid;
+  height: 2.2rem;
+  place-items: center;
+  border: 2px dashed var(--control);
+  border-radius: 0.7rem;
+}
+.demo-dots span[data-right="true"] {
+  border: 0;
+  background: var(--spruce);
+  color: var(--on-spruce);
+}
+.demo-dots svg { width: 1.1rem; }
+.demo-why {
+  border-radius: 1rem;
+  background: var(--soft);
+  padding: 0.8rem 1rem;
+}
+.laptop,
+.phone {
+  background: var(--background);
+  color: var(--text);
+}
+.laptop {
+  width: 88%;
+  align-self: start;
+  justify-self: start;
+  border: 0.6rem solid var(--deep);
+  border-bottom-width: 1.4rem;
+  border-radius: 1.1rem;
+  padding: 1.25rem 1.25rem 4rem;
+}
+.phone {
+  position: absolute;
+  right: 1.5rem;
+  bottom: -1.5rem;
+  width: 10.5rem;
+  border: 0.45rem solid var(--deep);
+  border-radius: 1.75rem;
+  padding: 1.4rem 0.9rem 2rem;
+}
+.demo-speaking li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.75rem;
+  border-top: 2px solid var(--line);
+  padding-block: 0.5rem;
+}
+.demo-speaking b {
+  display: block;
+  padding-bottom: 0.6rem;
+}
+/* The sound rises as the picture scrolls into view. */
+@supports (animation-timeline: view()) {
+  .demo-wave span {
+    animation: sound-up linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 45%;
+  }
+}
+@keyframes sound-up {
+  from { transform: scaleY(0.12); }
 }
 
 /* Journey */
@@ -372,8 +516,7 @@
 .way-edge { stroke: var(--shoulder); stroke-width: 38; }
 .way { stroke: var(--asphalt); stroke-width: 30; }
 .way-dash { stroke: var(--dash); stroke-width: 2.5; stroke-dasharray: 13 13; }
-.journey-snow .way-edge { stroke: var(--soft); }
-.journey-snow .way { stroke: var(--soft); }
+.journey-snow :is(.way-edge, .way) { stroke: var(--line); }
 .journey-snow .way-dash { stroke: none; }
 @supports (animation-timeline: view()) {
   .journey {
@@ -401,7 +544,7 @@
   width: 3.6rem;
   height: 3.6rem;
   place-items: center;
-  border: 4px solid var(--background);
+  border: 4px solid #ffffff;
   border-radius: 0.8rem;
   outline: 3px solid var(--deep);
   background: var(--deep);
@@ -483,6 +626,7 @@
   max-width: 40rem;
 }
 .landing .btn-snow {
+  --edge: #8fb9b4;
   border-color: #ffffff;
   background: #ffffff;
   color: #0f3f3b;

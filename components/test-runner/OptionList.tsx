@@ -22,7 +22,7 @@ export function OptionList({
       {options.map((option, position) => (
         <label
           key={position}
-          className="relative grid min-h-14 cursor-pointer grid-cols-[auto_minmax(0,1fr)] items-center gap-3 rounded-xl border-2 border-control px-3.5 py-2.5 hover:border-spruce has-checked:border-spruce has-checked:bg-soft has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-spruce"
+          className="relative grid min-h-14 cursor-pointer grid-cols-[auto_minmax(0,1fr)] items-center gap-3 rounded-xl border-2 border-control px-3.5 py-2.5 shadow-[0_3px_0_var(--line)] hover:border-spruce has-checked:border-spruce has-checked:bg-soft has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-spruce"
         >
           <input
             type="radio"

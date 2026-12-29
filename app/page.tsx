@@ -1,20 +1,21 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { DevicesDemo, ExamDemo, ReasonDemo } from "@/components/landing/Demos";
 import { Journey } from "@/components/landing/Journey";
-import { LevelDial, type Paper } from "@/components/landing/LevelDial";
 import { RoadScene } from "@/components/landing/RoadScene";
 import { forest } from "@/components/landing/scene";
 import { SAMPLE_ID } from "@/components/landing/sample";
 import { SampleQuestion } from "@/components/landing/SampleQuestion";
+import { ScoreCompass, type Paper } from "@/components/landing/ScoreCompass";
 import { content } from "@/lib/content";
 import "./landing.css";
 
 const { nclcMinimum } = content;
 const papers: Paper[] = [
-  { name: "Listening", colour: "var(--listening)", holds: "39 questions in 35 minutes", outOf: 699, minimums: nclcMinimum.listening },
-  { name: "Reading", colour: "var(--reading)", holds: "39 questions in 60 minutes", outOf: 699, minimums: nclcMinimum.reading },
-  { name: "Writing", colour: "var(--writing)", holds: "3 tasks in 60 minutes", outOf: 20, minimums: nclcMinimum.writing },
-  { name: "Speaking", colour: "var(--speaking)", holds: "3 tasks in 12 minutes", outOf: 20, minimums: nclcMinimum.speaking },
+  { name: "Listening", colour: "var(--listening)", holds: "39 questions in 35 minutes", outOf: 699, minimums: nclcMinimum.listening, example: 470 },
+  { name: "Reading", colour: "var(--reading)", holds: "39 questions in 60 minutes", outOf: 699, minimums: nclcMinimum.reading, example: 430 },
+  { name: "Writing", colour: "var(--writing)", holds: "3 tasks in 60 minutes", outOf: 20, minimums: nclcMinimum.writing, example: 11 },
+  { name: "Speaking", colour: "var(--speaking)", holds: "3 tasks in 12 minutes", outOf: 20, minimums: nclcMinimum.speaking, example: 10 },
 ];
 
 const sample = content.listening.find(({ id }) => id === SAMPLE_ID)!;
@@ -22,6 +23,26 @@ const sampleOrder = [1, 3, 0, 2];
 
 const lastFar = forest({ seed: 61, from: -20, to: 1460, foot: 262, tall: 70, ground: (x) => 214 + Math.sin(x / 170) * 16 });
 const lastNear = forest({ seed: 72, from: -20, to: 1460, foot: 262, tall: 120, ground: (x) => 256 + Math.sin(x / 210 + 2) * 12, size: (x) => 0.35 + 0.65 * Math.min(1, Math.abs(x - 720) / 600) });
+
+const facts = ["Each recording plays once", "Canadian and French voices", "Every question explained", "Free, no card needed"];
+
+const inside = [
+  {
+    title: "Practise under exam rules",
+    text: "The clock runs and each recording plays once, so exam day holds fewer surprises. If your connection drops, your answers are kept.",
+    Demo: ExamDemo,
+  },
+  {
+    title: "See why, not just what",
+    text: "You get an estimate of your NCLC level, then a reason for every question, with the words that were said.",
+    Demo: ReasonDemo,
+  },
+  {
+    title: "Pick up your results anywhere",
+    text: "Take the test on your laptop and read your mistakes on your phone. You sign in with an email link, so there’s no password.",
+    Demo: DevicesDemo,
+  },
+];
 
 const questions: [string, ReactNode][] = [
   ["Is my result official?", "No. It’s an estimate to help you prepare. Only the real exam gives an official score, and nobody can promise you one."],
@@ -66,6 +87,17 @@ export default function Home() {
         </label>
       </section>
 
+      <ul className="facts">
+        {facts.map((fact) => (
+          <li key={fact}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="m6 12.5 4 4 8-9" />
+            </svg>
+            {fact}
+          </li>
+        ))}
+      </ul>
+
       <section id="sample" className="band sample-band">
         <div>
           <h2>Try one question now</h2>
@@ -84,23 +116,46 @@ export default function Home() {
         />
       </section>
 
-      <section className="soft">
+      <section id="inside" className="soft">
+        <div className="band">
+          <h2 className="max-w-2xl">Built for the exam, kind to the learner</h2>
+          <div className="rows">
+            {inside.map(({ title, text, Demo }) => (
+              <div key={title} className="row">
+                <div>
+                  <h3>{title}</h3>
+                  <p className="mt-4 text-lg">{text}</p>
+                </div>
+                <Demo />
+              </div>
+            ))}
+          </div>
+          <p className="mt-10 text-sm text-muted">The pictures show example results.</p>
+        </div>
+      </section>
+
+      <section id="scores">
         <div className="band">
           <div className="mb-12 max-w-2xl">
-            <h2>Four papers, four scores to reach</h2>
-            <p className="mt-4 text-lg">Move the needle to a level and see the lowest TCF Canada score that counts for it in each skill.</p>
+            <h2>Which skill needs you most?</h2>
+            <p className="mt-4 text-lg">
+              TCF Canada gives four scores, and each has its own NCLC level. Type yours, from a past exam or a practice one, and the
+              compass shows where to start.
+            </p>
           </div>
-          <LevelDial levels={nclcMinimum.levels} papers={papers} />
+          <ScoreCompass levels={nclcMinimum.levels} papers={papers} />
           <p className="mt-12 text-muted">You can practise listening today. Reading, writing and speaking are being built.</p>
         </div>
       </section>
 
-      <section className="band">
+      <section id="how" className="soft">
+        <div className="band">
         <h2 className="mb-14 max-w-xl lg:mx-auto lg:mb-20 lg:text-center">From your first test to exam day</h2>
         <Journey />
+        </div>
       </section>
 
-      <section className="band questions-band">
+      <section id="questions" className="band questions-band">
         <h2>Good to know first</h2>
         <div>
           {questions.map(([question, reply]) => (

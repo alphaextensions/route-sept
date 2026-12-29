@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
+import { Dial } from "@/components/Dial";
 import { Level } from "@/components/results/Level";
 import { OpenQuestion } from "@/components/results/OpenQuestion";
 import { QuestionReview } from "@/components/results/QuestionReview";
@@ -26,17 +27,22 @@ export default async function ResultPage({ params, searchParams }: PageProps<"/r
             <strong>Time is up.</strong> Unanswered questions count as wrong, as in the exam.
           </p>
         )}
-        <h1 className="text-5xl">
-          <span className="sr-only">Your result: </span>
-          {attempt.correct} of {attempt.total}
-        </h1>
-        <p className="text-xl font-bold">
-          <Level nclc={attempt.nclc} />
-        </p>
-        <p className="text-muted">
-          This is an estimate, not an official score. Twelve questions give only a hint of your level. Harder
-          questions count for more.
-        </p>
+        <div className="panel grid items-center gap-x-8 gap-y-5 p-6 sm:grid-cols-[1fr_15rem] sm:p-8">
+          <div>
+            <h1 className="text-5xl">
+              <span className="sr-only">Your result: </span>
+              {attempt.correct} of {attempt.total}
+            </h1>
+            <p className="mt-2 text-xl font-bold">
+              <Level nclc={attempt.nclc} />
+            </p>
+          </div>
+          <Dial needles={[{ name: "Listening", level: attempt.nclc, colour: "var(--listening)" }]} className="max-w-72 max-sm:mx-auto" />
+          <p className="text-muted sm:col-span-2">
+            This is an estimate, not an official score. Twelve questions give only a hint of your level. Harder
+            questions count for more.
+          </p>
+        </div>
         <RepeatTest>
           <Link href="/progress" className="btn btn-quiet">
             Your progress

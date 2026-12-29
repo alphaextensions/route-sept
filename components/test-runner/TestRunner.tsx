@@ -131,45 +131,47 @@ export function TestRunner({
     );
   }
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col justify-center gap-6 px-5 py-10">
-      <h1 className="text-4xl sm:text-5xl">Listening test</h1>
-      <p className="text-lg">
-        Recordings from easy to hard, with a Canadian and a French voice. It is a short test in the style of TCF Canada, at
-        the pace of the real exam.
-      </p>
-      <dl className="grid grid-cols-2 gap-3">
-        {[
-          [String(questions), "questions"],
-          [`About ${minutes}`, "minutes"],
-        ].map(([number, unit]) => (
-          <div key={unit} className="flex flex-col-reverse rounded-2xl bg-soft px-4 py-3">
-            <dt className="text-muted">{unit}</dt>
-            <dd className="font-display text-3xl font-extrabold">{number}</dd>
-          </div>
-        ))}
-      </dl>
-      <ul className="grid list-disc gap-2 pl-5 marker:text-listening">
-        <li>Each recording plays once. Then the question appears.</li>
-        <li>Use headphones if you can, and find a quiet place.</li>
-        <li>The clock starts when you press the button, and doesn’t stop if you leave.</li>
-        <li>Your result is an estimate, not an official score.</li>
-      </ul>
-      {phase.notice && (
-        <p role="alert" className="note">
-          {startMessages[phase.notice] ?? "Something went wrong on our side. Please press the button again in a moment."}
+    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col justify-center px-5 py-10">
+      <div className="panel flex flex-col gap-6 p-6 sm:p-10">
+        <h1 className="text-4xl sm:text-5xl">Listening test</h1>
+        <p className="text-lg">
+          Recordings from easy to hard, with a Canadian and a French voice. It is a short test in the style of TCF Canada, at
+          the pace of the real exam.
         </p>
-      )}
-      {phase.name === "checking" ? (
-        <p role="status" className="note">
-          Checking for a running test…
-        </p>
-      ) : phase.notice === "signed-out" ? (
-        <SignInAgain />
-      ) : (
-        <button type="button" onClick={start} disabled={phase.busy} className="btn disabled:opacity-100 sm:self-start">
-          {phase.busy ? "Starting…" : "Start the test"}
-        </button>
-      )}
+        <dl className="grid grid-cols-2 gap-3">
+          {[
+            [String(questions), "questions"],
+            [`About ${minutes}`, "minutes"],
+          ].map(([number, unit]) => (
+            <div key={unit} className="flex flex-col-reverse rounded-2xl bg-soft px-4 py-3">
+              <dt className="text-muted">{unit}</dt>
+              <dd className="font-display text-2xl font-extrabold sm:text-3xl">{number}</dd>
+            </div>
+          ))}
+        </dl>
+        <ul className="grid list-disc gap-2 pl-5 marker:text-listening">
+          <li>Each recording plays once. Then the question appears.</li>
+          <li>Use headphones if you can, and find a quiet place.</li>
+          <li>The clock starts when you press the button, and doesn’t stop if you leave.</li>
+          <li>Your result is an estimate, not an official score.</li>
+        </ul>
+        {phase.notice && (
+          <p role="alert" className="note">
+            {startMessages[phase.notice] ?? "Something went wrong on our side. Please press the button again in a moment."}
+          </p>
+        )}
+        {phase.name === "checking" ? (
+          <p role="status" className="note">
+            Checking for a running test…
+          </p>
+        ) : phase.notice === "signed-out" ? (
+          <SignInAgain />
+        ) : (
+          <button type="button" onClick={start} disabled={phase.busy} className="btn disabled:opacity-100">
+            {phase.busy ? "Starting…" : "Start the test"}
+          </button>
+        )}
+      </div>
     </main>
   );
 }

@@ -49,7 +49,7 @@ export function SampleQuestion({ audio, question, options, solution, because, sa
   };
 
   return (
-    <div className="sample">
+    <div className="panel p-5 sm:p-8">
       <audio
         ref={player}
         src={audio}

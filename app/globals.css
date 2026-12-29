@@ -97,17 +97,33 @@
     @apply mx-auto flex w-full max-w-md flex-1 flex-col justify-center gap-4 px-5 py-10;
   }
   .btn {
-    @apply inline-flex min-h-12 cursor-pointer items-center justify-center rounded-xl border-2 border-spruce bg-spruce px-5 py-2 text-center font-bold text-on-spruce;
+    @apply inline-flex min-h-12 cursor-pointer items-center justify-center rounded-2xl border-2 border-spruce bg-spruce px-6 py-2 text-center font-bold text-on-spruce;
     @apply hover:brightness-110 disabled:cursor-default disabled:opacity-60;
+    /* A key that goes down when it is pressed. */
+    --edge: color-mix(in srgb, var(--spruce) 62%, #000000);
+    margin-bottom: 4px;
+    box-shadow: 0 4px 0 var(--edge);
+    transition: translate 0.08s, box-shadow 0.08s;
+  }
+  .btn:active:enabled,
+  a.btn:active {
+    translate: 0 4px;
+    box-shadow: 0 0 0 var(--edge);
   }
   .btn-quiet {
-    @apply bg-transparent text-spruce hover:bg-soft hover:brightness-100;
+    @apply border-line bg-background text-spruce hover:bg-soft hover:brightness-100;
+    --edge: var(--line);
   }
   .link {
     @apply inline-flex min-h-11 items-center font-bold text-spruce underline underline-offset-4;
   }
   .field {
     @apply min-h-12 rounded-xl border-2 border-control bg-background px-3 aria-invalid:border-maple;
+  }
+  /* A raised sheet: lists, scores and questions stand on it. */
+  .panel {
+    @apply rounded-3xl border-2 border-line bg-background;
+    box-shadow: 0 4px 0 var(--line);
   }
   .warning {
     @apply rounded-xl bg-maple-soft px-4 py-3;
@@ -118,8 +134,85 @@
 }
 
 /* During a test there is no way out but "Leave", which asks first. */
-body:has([data-in-test]) .site-header {
+body:has([data-in-test]) :is(.site-header, .footer-links) {
   display: none;
+}
+
+/* On the landing page the header stays in view, with its sections and the way into the test. */
+.landing-nav,
+.landing-start {
+  display: none;
+}
+body:has(.landing) .site-header {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  background: var(--background);
+}
+body:has(.landing) .landing-start {
+  display: inline-flex;
+}
+@media (max-width: 39.99rem) {
+  /* No room for both; the first screen has its own button. */
+  body:has(.landing) .landing-start {
+    display: none;
+  }
+}
+@media (min-width: 64rem) {
+  body:has(.landing) .landing-nav {
+    display: flex;
+    gap: 0.5rem;
+  }
+}
+.landing-nav a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  border-radius: 0.75rem;
+  padding-inline: 0.75rem;
+  font-weight: 700;
+}
+.landing-nav a:hover {
+  background: var(--soft);
+}
+
+/* The compass, wherever it appears. In a layer, so that a size can be given to it. */
+@layer components {
+  .dial {
+    display: block;
+    width: 100%;
+    overflow: visible;
+  }
+  .dial-face {
+    fill: var(--soft);
+  }
+  .dial-mark {
+    stroke: var(--control);
+    stroke-linecap: round;
+  }
+  .dial-number {
+    fill: var(--muted);
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 800;
+  }
+  .dial-number[data-north="true"] {
+    fill: var(--maple);
+    font-size: 54px;
+    font-weight: 900;
+  }
+  .dial-hub {
+    fill: var(--text);
+  }
+  .dial-needle {
+    transform: rotate(var(--turn));
+    transform-origin: 250px 250px;
+    transition: transform 0.7s cubic-bezier(0.3, 1.6, 0.5, 1);
+    animation: point 1.4s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+  }
+}
+@keyframes point {
+  from { transform: rotate(-90deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {

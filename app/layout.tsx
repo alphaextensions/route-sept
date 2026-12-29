@@ -43,9 +43,21 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </svg>
             Route Sept
           </Link>
-          <Link href="/progress" className="link">
-            Your progress
-          </Link>
+          {/* Shown on the landing page only. */}
+          <nav aria-label="On this page" className="landing-nav">
+            <a href="#inside">What you get</a>
+            <a href="#scores">Score compass</a>
+            <a href="#how">The course</a>
+            <a href="#questions">Questions</a>
+          </nav>
+          <div className="flex items-center gap-5">
+            <Link href="/progress" className="link">
+              Your progress
+            </Link>
+            <Link href="/practice/listening" className="btn landing-start">
+              Take the test
+            </Link>
+          </div>
         </header>
         {children}
         <Disclaimer />

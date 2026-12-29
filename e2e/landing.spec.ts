@@ -40,16 +40,41 @@ test("a recording that can't be fetched says so", async ({ page }) => {
   await expect(page.getByText("The recording didn’t play.")).toBeVisible();
 });
 
-test("moving the needle shows the lowest scores for that level", async ({ page }) => {
+test("typing scores turns the compass and names the skill to work on", async ({ page }) => {
   await page.goto("/");
-  const listening = page.getByRole("listitem").filter({ hasText: "39 questions in 35 minutes" });
-  await expect(listening).toContainText("458 of 699");
-  const level = page.getByRole("slider", { name: "Level to reach" });
-  await level.press("ArrowRight");
-  await expect(level).toHaveAttribute("aria-valuetext", "NCLC 8");
-  await expect(listening).toContainText("503 of 699");
-  await level.press("Home");
-  await expect(listening).toContainText("331 of 699");
+  await expect(page.getByText("Reading to work on first")).toBeVisible();
+  const listening = page.getByRole("textbox", { name: "Listening" });
+  const reading = page.getByRole("textbox", { name: "Reading" });
+
+  // 457 is one point short of NCLC 7 in listening. Retried, because the page is readable before its script runs.
+  await expect(async () => {
+    await listening.fill("");
+    await listening.fill("457");
+    await expect(page.getByText("Your scores")).toBeVisible({ timeout: 1000 });
+  }).toPass();
+  await expect(listening).toHaveAccessibleDescription("NCLC 6");
+  await expect(page.getByText("Listening and Reading to work on first")).toBeVisible();
+  await listening.fill("458");
+  await expect(listening).toHaveAccessibleDescription("NCLC 7");
+  await reading.fill("453");
+  await expect(page.getByText("All four at NCLC 7 or higher")).toBeVisible();
+
+  await reading.fill("700");
+  await expect(reading).toHaveAccessibleDescription("Type a whole number from 0 to 699");
+  await expect(page.getByText("All four at NCLC 7 or higher")).toHaveCount(0);
+  for (const name of ["Listening", "Reading", "Writing", "Speaking"]) await page.getByRole("textbox", { name }).fill("");
+  await expect(page.getByText("Type a score to turn its needle.")).toBeVisible();
+});
+
+test("the header stays in view and leads to each section and the test", async ({ page }) => {
+  await page.goto("/");
+  const header = page.getByRole("banner");
+  for (const [link, id] of [["What you get", "inside"], ["Score compass", "scores"], ["The course", "how"], ["Questions", "questions"]]) {
+    await header.getByRole("link", { name: link }).click();
+    await expect(page.locator(`#${id}`)).toBeInViewport();
+    await expect(header).toBeInViewport();
+  }
+  await expect(header.getByRole("link", { name: "Take the test" })).toHaveAttribute("href", "/practice/listening");
 });
 
 test("the motion can be paused, and nothing moves for people who ask for less motion", async ({ page }) => {
@@ -88,7 +113,7 @@ test.describe("without JavaScript", () => {
     await expect(page.getByRole("heading", { name: "Your road to NCLC 7" })).toBeVisible();
     await expect(page.getByRole("link", { name: "Take the listening test" }).first()).toHaveAttribute("href", "/practice/listening");
     await expect(page.locator("audio[controls]")).toBeVisible();
-    await expect(page.getByText("458 of 699")).toBeVisible();
+    await expect(page.getByText("NCLC 7 starts at 453 in reading.")).toBeVisible();
     await page.getByText("Is my result official?").click();
     await expect(page.getByText("nobody can promise you one")).toBeVisible();
   });
