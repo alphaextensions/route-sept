@@ -61,12 +61,12 @@ The audience stays B1 to NCLC 7. Someone below that gets an honest result and a 
 | Milestone | Builds | Done when |
 |---|---|---|
 | **1.0 Thin slice** | Project, automated checks, content check, scoring, database, sign-in, 12-question listening test, saved result | A result made on one device shows on a second, at a private address |
-| **1.1 Full test engine** | Reading; 39-question tests; practice by level; mistakes list; explanations; question grid; blank warning; keyboard keys; offline answer queue | The prototype's listening and reading checks pass against the new site |
-| **1.2 Open access** | Anonymous users, moving attempts at sign-in, bot protection, rate limits, removal of stale anonymous users | A visitor finishes a test, signs in and keeps it, with a new or existing email |
+| **1.1 Full test engine** | Reading; 39-question tests; practice by level; mistakes list; explanations; question grid; blank warning; keyboard keys; offline answer queue; question sets that rotate, so a repeat brings new questions; one running attempt per paper; bottom navigation bar | The prototype's listening and reading checks pass against the new site |
+| **1.2 Open access** | Anonymous users, moving attempts at sign-in, bot protection, rate limits, removal of stale anonymous users. Done early: passwords sent to Supabase's public API are never stored, so none can open an account | A visitor finishes a test, signs in and keeps it, with a new or existing email |
 | **1.3 Quick check** | `/start`: about 10 minutes of listening and reading that gets harder or easier with each answer; a level per skill, the biggest gap, waitlist or pre-sale offer; ability tags on content | Simulated learners at each level land within one level of the truth at least 9 times in 10, and real testers finish in about 10 minutes |
 | **1.4 Public pages** | `/`, `/score-converter`, `/exam-guide`, legal pages, compass, sitemap, disclaimer | Pages render without JavaScript; the converter matches the official table at every boundary |
 | **1.5 Progress and account** | `/progress`, `/account`, data export, account deletion, optional sharing of real exam results | Deleting an account leaves no rows |
-| **1.6 Content tools** | `/admin/content`, staff role, approval by item hash, audio generation script | An edited item loses approval and can't go live |
+| **1.6 Content tools** | `/admin/content`, staff role, approval by item hash, audio generation script; finished attempts keep showing the content version they were taken with, needed before any content correction goes live | An edited item loses approval and can't go live |
 | **1.7 Launch check** | Error monitor, analytics, slow-network and device tests, accessibility scan, backup restore test | The brief's "done when" list passes |
 
 1.0 comes first and 1.1 follows. After that, 1.2, 1.4 and 1.6 can run side by side; 1.3 and 1.5 need 1.2.

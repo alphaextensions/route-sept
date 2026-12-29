@@ -1,0 +1,54 @@
+const stops = [
+  {
+    title: "Find where you stand",
+    text: "Take the listening test and get an estimate of your NCLC level, with every question explained.",
+    ready: true,
+  },
+  {
+    title: "Work on the gap",
+    text: "Practise the skill that holds you back, with questions chosen from your own mistakes.",
+    ready: false,
+  },
+  {
+    title: "Sit the whole exam",
+    text: "Take full practice exams, all four papers against the clock, until the real one feels familiar.",
+    ready: false,
+  },
+];
+
+// A winding road seen from above. The box is stretched to the height of the list.
+const way = "M50 0C50 50 40 90 50 130S95 240 95 315 50 440 50 500 5 610 5 685 50 820 50 870 50 950 50 1000";
+
+function Road({ className }: { className: string }) {
+  return (
+    <svg viewBox="0 0 100 1000" preserveAspectRatio="none" className={className} aria-hidden="true">
+      <path d={way} className="way-edge" />
+      <path d={way} className="way" />
+      <path d={way} className="way-dash" />
+    </svg>
+  );
+}
+
+/** The three stages of the course, along a road that is driven as the page scrolls. */
+export function Journey() {
+  return (
+    <div className="journey">
+      <Road className="journey-road journey-snow" />
+      <Road className="journey-road journey-driven" />
+      <ol className="grid gap-20 lg:gap-28">
+        {stops.map(({ title, text, ready }, i) => (
+          <li key={title} className="journey-stop">
+            <span className="journey-number" aria-hidden="true">
+              {i + 1}
+            </span>
+            <div>
+              <h3 className="font-display text-2xl font-extrabold">{title}</h3>
+              <p className="mt-2">{text}</p>
+              <p className={`mt-2 font-bold ${ready ? "text-spruce" : "text-muted"}`}>{ready ? "Open now, free" : "We’re building this"}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}

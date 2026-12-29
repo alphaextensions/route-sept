@@ -1,0 +1,644 @@
+/* The landing page: a valley road before sunrise. The hero looks the same in light and dark mode. */
+.landing {
+  --shoulder: #c3d5d2;
+  --asphalt: #3a5254;
+  --dash: #f4e3b5;
+  --deep: #0b2f37;
+}
+@media (prefers-color-scheme: dark) {
+  .landing {
+    --shoulder: #17323a;
+    --asphalt: #0c1a1d;
+    --dash: #d8c78f;
+  }
+}
+
+/* Hero ------------------------------------------------------------------ */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: linear-gradient(#061a24, #0f3b47 28%, #2b6a70 58%, #0b2b32 80%);
+  color: #ffffff;
+}
+.hero-text {
+  --text: #ffffff;
+  --spruce: #7fe0cd;
+  --on-spruce: #06201c;
+  --maple: #ff9186;
+  position: relative;
+  z-index: 1;
+  max-width: 35rem;
+  padding: 3rem 1.25rem 0;
+}
+.hero-text h1 {
+  font-size: clamp(3rem, 13.5vw, 4.75rem);
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+.landing .btn-large {
+  min-height: 3.4rem;
+  padding-inline: 1.6rem;
+  font-size: 1.1rem;
+}
+.landing .btn-frost {
+  --edge: rgb(255 255 255 / 0.4);
+  border-color: rgb(255 255 255 / 0.75);
+  background: rgb(6 26 36 / 0.45);
+  color: #ffffff;
+}
+.landing .btn-frost:hover {
+  background: rgb(6 26 36 / 0.8);
+}
+/* On a phone the scene stands under the text, moved so that the compass is in the middle. */
+.scene {
+  position: relative;
+  z-index: 0;
+  order: 1;
+  flex: none;
+  width: 172vw;
+  max-width: none;
+  height: auto;
+  margin: -27vw 0 0 -67vw;
+}
+@media (min-width: 75rem) {
+  .hero {
+    /* The shape of the scene, so that the horizon stays below the text on wide screens. */
+    min-height: 62.5vw;
+  }
+  .scene {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+  }
+  .hero-text {
+    padding: clamp(2.5rem, 8vh, 6rem) 0 26rem clamp(1.25rem, 6vw, 7rem);
+    max-width: calc(32rem + clamp(1.25rem, 6vw, 7rem));
+  }
+  .hero-text h1 {
+    font-size: clamp(4rem, 6vw, 5.75rem);
+  }
+}
+.dial-level,
+.dial-north {
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+.dial-level {
+  font-size: 32px;
+  fill: #ffffff;
+}
+.dial-north {
+  font-size: 78px;
+  font-weight: 900;
+  fill: #ff9186;
+}
+/* On arrival the needles swing round to north. */
+.needle {
+  transform: rotate(var(--rest));
+  animation: find-north 5.2s cubic-bezier(0.45, 0, 0.2, 1) var(--wait) backwards;
+}
+@keyframes find-north {
+  0% { transform: rotate(var(--start)); }
+  14% { transform: rotate(calc(var(--start) + 14deg)); }
+  24% { transform: rotate(calc(var(--start) + 6deg)); }
+  72% { transform: rotate(calc(var(--rest) + 13deg)); }
+  84% { transform: rotate(calc(var(--rest) - 6deg)); }
+  93% { transform: rotate(calc(var(--rest) + 2deg)); }
+  100% { transform: rotate(var(--rest)); }
+}
+/* Traffic, mist and snow keep moving until they are paused. */
+.lights {
+  animation-duration: 13s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-fill-mode: backwards;
+}
+.mist {
+  animation: mist 19s ease-in-out infinite alternate;
+}
+.mist-slow {
+  animation-duration: 27s;
+  animation-direction: alternate-reverse;
+}
+@keyframes mist {
+  from { transform: translateX(-70px); }
+  to { transform: translateX(80px); }
+}
+.snow {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.snow i {
+  position: absolute;
+  inset: -470px 0 0 -470px;
+  background-image:
+    radial-gradient(circle at 60px 80px, #ffffff 1px, transparent 2.2px),
+    radial-gradient(circle at 210px 190px, #ffffff 0.7px, transparent 1.8px),
+    radial-gradient(circle at 340px 40px, #ffffff 1.2px, transparent 2.6px),
+    radial-gradient(circle at 130px 320px, #ffffff 0.8px, transparent 1.9px),
+    radial-gradient(circle at 425px 270px, #ffffff 1px, transparent 2.2px),
+    radial-gradient(circle at 300px 410px, #ffffff 1.1px, transparent 2.4px);
+  background-size: 470px 470px;
+  opacity: 0.6;
+  animation: snow 26s linear infinite;
+}
+.snow i + i {
+  background-size: 350px 350px;
+  opacity: 0.35;
+  animation: snow-far 34s linear infinite;
+}
+@keyframes snow {
+  to { transform: translate(470px, 470px); }
+}
+@keyframes snow-far {
+  to { transform: translate(350px, 350px); }
+}
+.still {
+  position: absolute;
+  z-index: 1;
+  right: 1rem;
+  bottom: 1rem;
+  display: inline-flex;
+  min-height: 2.75rem;
+  cursor: pointer;
+  align-items: center;
+  gap: 0.6rem;
+  border-radius: 0.75rem;
+  background: rgb(6 26 36 / 0.72);
+  padding: 0 0.9rem;
+  font-size: 0.9rem;
+}
+.still input {
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--spruce);
+}
+.hero:has(.still input:checked) :is(.snow i, .mist, .lights) {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Still lights would all sit in the corner. */
+  .lights,
+  .still {
+    display: none;
+  }
+}
+
+/* Sections --------------------------------------------------------------- */
+.band {
+  margin-inline: auto;
+  max-width: 70rem;
+  padding: 5rem 1.25rem;
+}
+.soft {
+  background: var(--soft);
+}
+.landing h2 {
+  font-size: clamp(2.1rem, 5vw, 3.25rem);
+  font-weight: 900;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+.sample-band,
+.questions-band {
+  display: grid;
+  gap: 2.5rem;
+}
+@media (min-width: 64rem) {
+  .band {
+    padding-block: 7.5rem;
+  }
+  .sample-band {
+    grid-template-columns: 2fr 3fr;
+    gap: 5rem;
+  }
+  .questions-band {
+    grid-template-columns: 2fr 3fr;
+    gap: 5rem;
+  }
+}
+
+/* Sample question */
+.play {
+  display: grid;
+  width: 5rem;
+  height: 5rem;
+  flex: none;
+  cursor: pointer;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--listening);
+  color: var(--background);
+}
+.play svg {
+  width: 2.5rem;
+}
+.play:active {
+  transform: scale(0.95);
+}
+.wave {
+  display: flex;
+  height: 5.5rem;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: clamp(1px, 0.35vw, 4px);
+}
+.wave span {
+  min-width: 1px;
+  flex: 1;
+  border-radius: 9px;
+  background: var(--line);
+  transition: background 0.15s, transform 0.25s;
+}
+.wave span[data-heard="true"] {
+  background: var(--listening);
+}
+.wave[data-playing="false"] span {
+  transform: scaleY(0.72);
+}
+.sample-option {
+  margin-bottom: 3px;
+  box-shadow: 0 3px 0 var(--line);
+  display: flex;
+  min-height: 3.5rem;
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: center;
+  border: 2px solid var(--control);
+  border-radius: 0.75rem;
+  padding: 0.6rem 1rem;
+  text-align: left;
+}
+.sample-option:enabled:hover {
+  border-color: var(--listening);
+  background: var(--soft);
+}
+.sample-option:disabled {
+  cursor: default;
+}
+.sample-option b {
+  font-size: 0.85rem;
+}
+.sample-option[data-state="solution"] {
+  border-color: var(--spruce);
+  background: var(--soft);
+}
+.sample-option[data-state="solution"] b {
+  color: var(--spruce);
+}
+.sample-option[data-state="missed"] {
+  border-style: dashed;
+  border-color: var(--text);
+}
+.sample-option[data-state="other"] {
+  border-color: var(--line);
+}
+.sample-reason {
+  margin-top: 1.5rem;
+  animation: open-up 0.45s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+@keyframes open-up {
+  from { clip-path: inset(0 0 100% 0); transform: translateY(-0.6rem); }
+  to { clip-path: inset(0); }
+}
+@media (scripting: none) {
+  .needs-script {
+    display: none;
+  }
+}
+
+/* Facts under the hero */
+.facts + .band {
+  padding-top: 3rem;
+}
+.facts {
+  display: grid;
+  max-width: 70rem;
+  margin-inline: auto;
+  gap: 0.6rem 2rem;
+  padding: 1.75rem 1.25rem;
+  font-weight: 700;
+}
+.facts li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.facts svg {
+  width: 1.6rem;
+  height: 1.6rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--spruce);
+  padding: 0.25rem;
+  color: var(--on-spruce);
+}
+@media (min-width: 40rem) {
+  .facts { grid-template-columns: repeat(2, auto); }
+}
+@media (min-width: 64rem) {
+  .facts { grid-template-columns: repeat(4, auto); justify-content: space-between; }
+}
+
+/* What you get: text beside a picture of the screen, changing sides */
+.rows {
+  display: grid;
+  gap: 4.5rem;
+  margin-top: 3.5rem;
+}
+.row {
+  display: grid;
+  align-items: center;
+  gap: 2rem;
+}
+.row h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3.4vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+@media (min-width: 64rem) {
+  .rows { gap: 7rem; margin-top: 5rem; }
+  .row { grid-template-columns: 2fr 3fr; gap: 5rem; }
+  .row:nth-child(even) { grid-template-columns: 3fr 2fr; }
+  .row:nth-child(even) .demo { order: -1; }
+}
+.demo {
+  --tint: var(--listening);
+  position: relative;
+  display: grid;
+  min-height: 23rem;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  place-items: center;
+  border-radius: 2rem;
+  background: color-mix(in srgb, var(--tint) 24%, var(--background));
+  padding: 2rem 1.25rem;
+}
+.demo-reading { --tint: var(--reading); }
+.demo-speaking { --tint: var(--speaking); min-height: 26rem; }
+.demo-card {
+  display: grid;
+  width: 100%;
+  max-width: 25rem;
+  gap: 1.25rem;
+  border-radius: 1.5rem;
+  background: var(--background);
+  padding: 1.5rem;
+  box-shadow: 0 6px 0 color-mix(in srgb, var(--tint) 45%, var(--background));
+}
+.demo-clock {
+  border-radius: 0.6rem;
+  background: var(--soft);
+  padding: 0.15rem 0.6rem;
+  font-variant-numeric: tabular-nums;
+}
+.demo-track {
+  height: 0.6rem;
+  overflow: hidden;
+  border-radius: 9px;
+  background: var(--line);
+}
+.demo-track i {
+  display: block;
+  width: 25%;
+  height: 100%;
+  border-radius: 9px;
+  background: var(--tint);
+}
+.demo-wave {
+  display: flex;
+  height: 6rem;
+  align-items: center;
+  gap: 4px;
+}
+.demo-wave span {
+  flex: 1;
+  border-radius: 9px;
+  background: var(--tint);
+}
+.demo-dots {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.5rem;
+}
+.demo-dots span {
+  display: grid;
+  height: 2.2rem;
+  place-items: center;
+  border: 2px dashed var(--control);
+  border-radius: 0.7rem;
+}
+.demo-dots span[data-right="true"] {
+  border: 0;
+  background: var(--spruce);
+  color: var(--on-spruce);
+}
+.demo-dots svg { width: 1.1rem; }
+.demo-why {
+  border-radius: 1rem;
+  background: var(--soft);
+  padding: 0.8rem 1rem;
+}
+.laptop,
+.phone {
+  background: var(--background);
+  color: var(--text);
+}
+.laptop {
+  width: 88%;
+  align-self: start;
+  justify-self: start;
+  border: 0.6rem solid var(--deep);
+  border-bottom-width: 1.4rem;
+  border-radius: 1.1rem;
+  padding: 1.25rem 1.25rem 4rem;
+}
+.phone {
+  position: absolute;
+  right: 1.5rem;
+  bottom: -1.5rem;
+  width: 10.5rem;
+  border: 0.45rem solid var(--deep);
+  border-radius: 1.75rem;
+  padding: 1.4rem 0.9rem 2rem;
+}
+.demo-speaking li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.75rem;
+  border-top: 2px solid var(--line);
+  padding-block: 0.5rem;
+}
+.demo-speaking b {
+  display: block;
+  padding-bottom: 0.6rem;
+}
+/* The sound rises as the picture scrolls into view. */
+@supports (animation-timeline: view()) {
+  .demo-wave span {
+    animation: sound-up linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 45%;
+  }
+}
+@keyframes sound-up {
+  from { transform: scaleY(0.12); }
+}
+
+/* Journey */
+.journey {
+  position: relative;
+}
+.journey-road {
+  position: absolute;
+  inset-block: -1.5rem;
+  left: -0.25rem;
+  width: 4.5rem;
+  height: calc(100% + 3rem);
+  overflow: visible;
+}
+.journey-road path {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+.way-edge { stroke: var(--shoulder); stroke-width: 38; }
+.way { stroke: var(--asphalt); stroke-width: 30; }
+.way-dash { stroke: var(--dash); stroke-width: 2.5; stroke-dasharray: 13 13; }
+.journey-snow :is(.way-edge, .way) { stroke: var(--line); }
+.journey-snow .way-dash { stroke: none; }
+@supports (animation-timeline: view()) {
+  .journey {
+    view-timeline: --journey;
+  }
+  .journey-driven {
+    animation: drive-on linear both;
+    animation-timeline: --journey;
+    animation-range: entry 45% exit 15%;
+  }
+}
+@keyframes drive-on {
+  from { clip-path: inset(0 -3rem 100% -3rem); }
+  to { clip-path: inset(0 -3rem 0 -3rem); }
+}
+.journey-stop {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4rem 1fr;
+  align-items: center;
+  gap: 1.75rem;
+}
+.journey-number {
+  display: grid;
+  width: 3.6rem;
+  height: 3.6rem;
+  place-items: center;
+  border: 4px solid #ffffff;
+  border-radius: 0.8rem;
+  outline: 3px solid var(--deep);
+  background: var(--deep);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 900;
+}
+@media (min-width: 64rem) {
+  .journey-road {
+    left: calc(50% - 4.5rem);
+    width: 9rem;
+  }
+  .way-edge { stroke-width: 66; }
+  .way { stroke-width: 54; }
+  .journey-stop {
+    grid-template-columns: 1fr 4rem 1fr;
+    gap: 6.5rem;
+  }
+  .journey-number { grid-column: 2; grid-row: 1; }
+  .journey-stop > div { grid-column: 3; grid-row: 1; max-width: 23rem; }
+  .journey-stop:nth-child(even) > div { grid-column: 1; justify-self: end; }
+}
+
+/* Questions */
+.question {
+  border-bottom: 2px solid var(--line);
+}
+.question summary {
+  display: flex;
+  min-height: 4rem;
+  cursor: pointer;
+  list-style: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.question summary::-webkit-details-marker {
+  display: none;
+}
+.question summary svg {
+  width: 1.5rem;
+  flex: none;
+  color: var(--spruce);
+}
+.question-open {
+  transform-origin: center;
+  transition: transform 0.25s;
+}
+.question[open] .question-open {
+  transform: scaleY(0);
+}
+.question p {
+  max-width: 38rem;
+  padding: 0 2.5rem 1.4rem 0;
+}
+
+/* Last call */
+.last {
+  position: relative;
+  overflow: hidden;
+  background: var(--deep);
+  padding: 5rem 1.25rem 17rem;
+  color: #ffffff;
+  text-align: center;
+}
+.last > svg {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 15rem;
+}
+.last h2 {
+  margin-inline: auto;
+  max-width: 40rem;
+}
+.landing .btn-snow {
+  --edge: #8fb9b4;
+  border-color: #ffffff;
+  background: #ffffff;
+  color: #0f3f3b;
+}
+.last :focus-visible {
+  outline-color: #ffffff;
+}
+
+/* A smooth ride from "Try one question", unless motion is turned off. */
+.hero :focus-visible {
+  outline-color: #ffffff;
+}
+html:has(.landing) {
+  scroll-behavior: smooth;
+}

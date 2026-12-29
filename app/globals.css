@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+/* Snow and spruce. Maple red is only for NCLC 7 and warnings. */
+:root {
+  color-scheme: light dark;
+  --background: #ffffff;
+  --soft: #e9f1ee;
+  --line: #cbd9d5;
+  --control: #7c918d;
+  --text: #0e2326;
+  --muted: #45605f;
+  --spruce: #134e4a;
+  --on-spruce: #ffffff;
+  --maple: #c42a22;
+  --maple-soft: #fbe6e3;
+  --listening: #0b7477;
+  --reading: #46711b;
+  --writing: #9a5306;
+  --speaking: #2456b8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a1719;
+    --soft: #12262a;
+    --line: #28434a;
+    --control: #6b8a88;
+    --text: #e8f1ef;
+    --muted: #a5bbb8;
+    --spruce: #6fd6c3;
+    --on-spruce: #06201c;
+    --maple: #ff7a6d;
+    --maple-soft: #3a1a18;
+    --listening: #4fd1c5;
+    --reading: #a2cf62;
+    --writing: #f2b544;
+    --speaking: #8fbaff;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-control: var(--control);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-spruce: var(--spruce);
+  --color-on-spruce: var(--on-spruce);
+  --color-maple: var(--maple);
+  --color-maple-soft: var(--maple-soft);
+  --color-listening: var(--listening);
+  --color-reading: var(--reading);
+  --color-writing: var(--writing);
+  --color-speaking: var(--speaking);
+  --font-sans: var(--font-atkinson), system-ui, sans-serif;
+  --font-display: var(--font-schibsted), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    /* 17 px, or larger for a reader whose browser is set to larger text. */
+    font-size: 106.25%;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    background: var(--background);
+    color: var(--text);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  h1 {
+    font-size: 1.875rem;
+  }
+  h2 {
+    font-size: 1.25rem;
+  }
+  :focus-visible {
+    outline: 3px solid var(--spruce);
+    outline-offset: 2px;
+  }
+  /* Focused only to move a screen reader there. */
+  [tabindex="-1"]:focus {
+    outline: none;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-12 cursor-pointer items-center justify-center rounded-2xl border-2 border-spruce bg-spruce px-6 py-2 text-center font-bold text-on-spruce;
+    @apply hover:brightness-110 disabled:cursor-default disabled:opacity-60;
+    /* A key that goes down when it is pressed. */
+    --edge: color-mix(in srgb, var(--spruce) 62%, #000000);
+    margin-bottom: 4px;
+    box-shadow: 0 4px 0 var(--edge);
+    transition: translate 0.08s, box-shadow 0.08s;
+  }
+  .btn:active:enabled,
+  a.btn:active {
+    translate: 0 4px;
+    box-shadow: 0 0 0 var(--edge);
+  }
+  .btn-quiet {
+    @apply border-line bg-background text-spruce hover:bg-soft hover:brightness-100;
+    --edge: var(--line);
+  }
+  .link {
+    @apply inline-flex min-h-11 items-center font-bold text-spruce underline underline-offset-4;
+  }
+  .field {
+    @apply min-h-12 rounded-xl border-2 border-control bg-background px-3 aria-invalid:border-maple;
+  }
+  /* A raised sheet: lists, scores and questions stand on it. */
+  .panel {
+    @apply rounded-3xl border-2 border-line bg-background;
+    box-shadow: 0 4px 0 var(--line);
+  }
+  mark {
+    border-radius: 0.3rem;
+    background: color-mix(in srgb, var(--listening) 24%, var(--background));
+    padding-inline: 0.15em;
+    color: var(--text);
+  }
+  .warning {
+    @apply rounded-xl bg-maple-soft px-4 py-3;
+  }
+  .note {
+    @apply rounded-xl bg-soft px-4 py-3;
+  }
+}
+
+/* During a test there is no way out but "Leave", which asks first. */
+body:has([data-in-test]) :is(.site-header, .footer-links) {
+  display: none;
+}
+
+/* On the landing page the header stays in view, with its sections and the way into the test. */
+.landing-nav,
+.landing-start {
+  display: none;
+}
+body:has(.landing) .site-header {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  background: var(--background);
+}
+body:has(.landing) .landing-start {
+  display: inline-flex;
+}
+@media (max-width: 39.99rem) {
+  /* No room for both; the first screen has its own button. */
+  body:has(.landing) .landing-start {
+    display: none;
+  }
+}
+@media (min-width: 64rem) {
+  body:has(.landing) .landing-nav {
+    display: flex;
+    gap: 0.5rem;
+  }
+}
+.landing-nav a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  border-radius: 0.75rem;
+  padding-inline: 0.75rem;
+  font-weight: 700;
+}
+.landing-nav a:hover {
+  background: var(--soft);
+}
+
+/* The compass, wherever it appears. In a layer, so that a size can be given to it. */
+@layer components {
+  .dial {
+    display: block;
+    width: 100%;
+    overflow: visible;
+  }
+  .dial-face {
+    fill: var(--soft);
+  }
+  .dial-mark {
+    stroke: var(--control);
+    stroke-linecap: round;
+  }
+  .dial-number {
+    fill: var(--muted);
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 800;
+  }
+  .dial-number[data-north="true"] {
+    fill: var(--maple);
+    font-size: 54px;
+    font-weight: 900;
+  }
+  .dial-hub {
+    fill: var(--text);
+  }
+  .dial-needle {
+    transform: rotate(var(--turn));
+    transform-origin: 250px 250px;
+    transition: transform 0.7s cubic-bezier(0.3, 1.6, 0.5, 1);
+    animation: point 1.4s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+  }
+}
+@keyframes point {
+  from { transform: rotate(-90deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

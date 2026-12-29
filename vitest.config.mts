@@ -1,0 +1,23 @@
+import { fileURLToPath } from "node:url";
+import { configDefaults, defineConfig } from "vitest/config";
+
+const path = (relative: string) => fileURLToPath(new URL(relative, import.meta.url));
+
+// These need the local Supabase: npm run test:db
+const needsDatabase = ["lib/attempts/service.test.ts", "lib/supabase/passwords.test.ts"];
+
+export default defineConfig({
+  resolve: {
+    alias: {
+      "@": path("."),
+      // Outside the Next.js server build, `server-only` throws on import.
+      "server-only": path("./node_modules/server-only/empty.js"),
+    },
+  },
+  test: {
+    projects: [
+      { extends: true, test: { name: "unit", exclude: [...configDefaults.exclude, "reference/**", "e2e/**", ...needsDatabase] } },
+      { extends: true, test: { name: "db", include: needsDatabase, testTimeout: 30_000 } },
+    ],
+  },
+});

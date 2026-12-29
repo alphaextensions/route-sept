@@ -1,0 +1,186 @@
+import { expect, test, type Page } from "@playwright/test";
+import { emailedLink, newEmail, openLink, requestLink, signIn } from "./helpers/sign-in";
+
+const yourProgress = (page: Page) => page.getByRole("heading", { name: "Your progress" });
+
+test("signs in by email link and lands on next", async ({ page }) => {
+  const email = newEmail();
+  await requestLink(page, email, "/progress?tab=2&from=email");
+  const link = await emailedLink(page, email);
+  expect(link).toMatch(/^http:\/\/localhost:3100\/auth\/callback\?token_hash=/);
+  const opened = await page.goto(link);
+  // The address holds the token, so it must not be passed on to another site.
+  expect(opened!.headers()["referrer-policy"]).toBe("same-origin");
+  const confirmed = page.waitForResponse((response) => response.url().endsWith("/auth/confirm"));
+  await page.getByRole("button", { name: "Continue to Route Sept" }).click();
+  // It carries the session cookie, so nothing on the way may keep a copy.
+  expect((await confirmed).headers()["cache-control"]).toContain("no-store");
+  await expect(page).toHaveURL("/progress?tab=2&from=email");
+  await expect(yourProgress(page)).toBeVisible();
+  await expect(page.getByText(email)).toBeVisible();
+
+  const session = (await page.context().cookies()).filter((cookie) => cookie.name.startsWith("sb-"));
+  expect(session.length).toBeGreaterThan(0);
+  expect(session.every((cookie) => cookie.secure)).toBe(true);
+});
+
+test("looking at the link, as mail scanners do, leaves it usable", async ({ page }) => {
+  const email = newEmail();
+  await requestLink(page, email);
+  const link = await emailedLink(page, email);
+  expect((await page.request.head(link)).ok()).toBe(true);
+  expect((await page.request.get(link)).ok()).toBe(true);
+  await page.goto(link);
+  await openLink(page, link);
+  await expect(page).toHaveURL("/progress");
+});
+
+test("a link opened in a different browser signs in there, even without JavaScript", async ({ page, browser }) => {
+  const email = newEmail();
+  await requestLink(page, email);
+  const link = await emailedLink(page, email);
+
+  const other = await (await browser.newContext({ javaScriptEnabled: false })).newPage();
+  await openLink(other, link);
+  await expect(other).toHaveURL("/progress");
+  await expect(other.getByText(email)).toBeVisible();
+  await other.context().close();
+});
+
+test('a used or expired link shows "This link has expired" and a "Send a new link" button', async ({ page, browser }) => {
+  const email = newEmail();
+  await requestLink(page, email);
+  const link = await emailedLink(page, email);
+  await openLink(page, link);
+  await expect(yourProgress(page)).toBeVisible();
+
+  const other = await (await browser.newContext()).newPage();
+  await openLink(other, link);
+  await expect(other.getByRole("heading", { name: "This link has expired" })).toBeVisible();
+  await expect(other).toHaveTitle("This link has expired · Route Sept");
+  await expect(other.getByRole("button", { name: "Send a new link" })).toBeVisible();
+  await other.context().close();
+});
+
+test("a new link can be sent from the expired page, and keeps next", async ({ page }) => {
+  const email = newEmail();
+  const from = "http://localhost:3100/auth/callback?next=%2Fprogress%3Ftab%3D2";
+  await openLink(page, `/auth/callback?token_hash=nonsense&type=email&from=${encodeURIComponent(from)}`);
+  await expect(page.getByRole("heading", { name: "This link has expired" })).toBeVisible();
+  await page.getByLabel("Email").fill(email);
+  await page.getByRole("button", { name: "Send a new link" }).click();
+  await expect(page.getByRole("heading", { name: "Check your email" })).toBeVisible();
+  await openLink(page, await emailedLink(page, email));
+  await expect(page).toHaveURL("/progress?tab=2");
+});
+
+test("a callback address with no token shows the expired page", async ({ page }) => {
+  await page.goto("/auth/callback");
+  await expect(page.getByRole("heading", { name: "This link has expired" })).toBeVisible();
+});
+
+test("next=https://evil.example is ignored and lands on /progress", async ({ page }) => {
+  const email = newEmail();
+  await signIn(page, email, "https://evil.example");
+  await expect(page).toHaveURL("/progress");
+});
+
+test("a next added to the link by hand is ignored", async ({ page }) => {
+  const email = newEmail();
+  await requestLink(page, email);
+  const link = new URL(await emailedLink(page, email));
+  link.searchParams.set("from", "http://localhost:3100/auth/callback?next=%2F%2Fevil.example");
+  await openLink(page, link.href);
+  await expect(page).toHaveURL("/progress");
+});
+
+test("a signed-out visit to /progress redirects to /sign-in", async ({ page }) => {
+  await page.goto("/progress");
+  await expect(page).toHaveURL("/sign-in?next=%2Fprogress");
+  await expect(page.getByRole("heading", { name: "Sign in" })).toBeVisible();
+});
+
+test("a next that is not an address still shows the form", async ({ page }) => {
+  await page.goto("/sign-in?next=//");
+  await expect(page.getByRole("button", { name: "Email me a sign-in link" })).toBeVisible();
+});
+
+test("an address the server rejects is marked on the field", async ({ page }) => {
+  await page.goto("/sign-in");
+  await expect(page.getByLabel("Email")).not.toHaveAttribute("aria-invalid");
+  // The browser accepts this; the server does not.
+  await page.getByLabel("Email").fill("learner@localhost");
+  await page.getByRole("button", { name: "Email me a sign-in link" }).click();
+  await expect(page.getByLabel("Email")).toHaveAttribute("aria-invalid", "true");
+  await expect(page.getByRole("main").getByRole("alert")).toHaveText("Please enter your email address.");
+});
+
+test("the first answer is the same for a new address and one with an account", async ({ page }) => {
+  const existing = newEmail();
+  await signIn(page, existing);
+  await page.context().clearCookies();
+  // Longer than auth.email.max_frequency, so this account may be sent another link at once.
+  await page.waitForTimeout(6_000);
+
+  // One press each, with no retry: a different first answer must show.
+  const firstAnswer = async (email: string) => {
+    await page.goto("/sign-in");
+    await page.getByLabel("Email").fill(email);
+    await page.getByRole("button", { name: "Email me a sign-in link" }).click();
+    const main = page.getByRole("main");
+    await expect(main.getByRole("heading", { name: "Check your email" }).or(main.getByRole("alert"))).toBeVisible();
+    return main.innerText();
+  };
+  const forNewAddress = await firstAnswer(newEmail());
+  expect(forNewAddress).toContain("Check your email");
+  expect(await firstAnswer(existing)).toBe(forNewAddress);
+});
+
+test("signing out ends the session", async ({ page }) => {
+  await signIn(page, newEmail());
+  await page.getByRole("button", { name: "Sign out" }).click();
+  await expect(page).toHaveURL("/sign-in");
+  await page.goto("/progress");
+  await expect(page).toHaveURL("/sign-in?next=%2Fprogress");
+});
+
+test("controls are at least 44 px high", async ({ page }) => {
+  const tallEnough = async (locator: ReturnType<Page["getByRole"]>) =>
+    expect((await locator.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+
+  await page.goto("/sign-in");
+  await tallEnough(page.getByLabel("Email"));
+  await tallEnough(page.getByRole("button", { name: "Email me a sign-in link" }));
+  await requestLink(page, newEmail());
+  await expect(page.getByRole("heading", { name: "Check your email" })).toBeFocused();
+  await tallEnough(page.getByRole("link", { name: "Use a different email" }));
+  const email = newEmail();
+  await requestLink(page, email);
+  await page.goto(await emailedLink(page, email));
+  await tallEnough(page.getByRole("button", { name: "Continue to Route Sept" }));
+  await page.getByRole("button", { name: "Continue to Route Sept" }).click();
+  await tallEnough(page.getByRole("button", { name: "Sign out" }));
+});
+
+test("a session that has run out is renewed on the next visit, and again on the one after", async ({ page, context }) => {
+  await signIn(page, newEmail());
+  const name = /^sb-.*-auth-token/;
+  const session = async () => {
+    const parts = (await context.cookies()).filter((cookie) => name.test(cookie.name)).sort((a, b) => a.name.localeCompare(b.name));
+    const value = parts.map((cookie) => cookie.value).join("").replace("base64-", "");
+    return { first: parts[0], count: parts.length, data: JSON.parse(Buffer.from(value, "base64url").toString()) };
+  };
+  for (let visit = 0; visit < 2; visit++) {
+    const { first, data } = await session();
+    const old = `base64-${Buffer.from(JSON.stringify({ ...data, expires_at: 1, expires_in: 0 })).toString("base64url")}`;
+    await context.clearCookies({ name });
+    const base = first.name.replace(/\.\d+$/, "");
+    const chunks = old.match(/.{1,3000}/g)!;
+    await context.addCookies(chunks.map((value, i) => ({ ...first, name: chunks.length > 1 ? `${base}.${i}` : base, value })));
+    await page.goto("/progress");
+    await expect(page.getByRole("heading", { name: "Your progress" })).toBeVisible();
+    const renewed = (await session()).data;
+    expect(renewed.refresh_token).not.toBe(data.refresh_token);
+    expect(renewed.expires_at * 1000).toBeGreaterThan(Date.now());
+  }
+});

@@ -1,6 +1,5 @@
 
 # Route Sept website: developer brief
- · <mention id='.41' user='u_qP83yUt_WZhFrLYzWVLQAQ' name='Funlingo' self='true'/>
 Route Sept is a website that takes French learners from intermediate level to NCLC 7 on the TCF Canada exam by their test date. NCLC 7 in all four skills is the score that opens Canada’s French-language Express Entry draws. A working prototype already covers the practice side; this brief covers turning it into a real product with accounts, payments and AI feedback.
 
 ## Start here
