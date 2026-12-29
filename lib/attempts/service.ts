@@ -141,6 +141,8 @@ function toResult(row: Row): AttemptResult {
     ...toSummary(row),
     review: row.item_ids.map((id) => ({
       id,
+      level: itemOf(row, id).level,
+      audio: audioOf(row, id),
       question: itemOf(row, id).question,
       options: displayedOptions(row, id),
       chosen: displayed(row, choices, id),

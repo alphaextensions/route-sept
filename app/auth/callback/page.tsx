@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { CardPage } from "@/components/CardPage";
 import { nextFromLink } from "@/lib/next-path";
 
 export const metadata: Metadata = { title: "Continue · Route Sept" };
@@ -16,7 +17,7 @@ export default async function CallbackPage({ searchParams }: PageProps<"/auth/ca
   }
 
   return (
-    <main className="card-page">
+    <CardPage>
       <h1>Almost there</h1>
       {retry === undefined ? (
         <p>Press the button to finish signing in.</p>
@@ -31,6 +32,6 @@ export default async function CallbackPage({ searchParams }: PageProps<"/auth/ca
           Continue to Route Sept
         </button>
       </form>
-    </main>
+    </CardPage>
   );
 }

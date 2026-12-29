@@ -1,5 +1,6 @@
-import { unbroken, withFrench } from "@/components/French";
+import { markQuoted, unbroken, withFrench } from "@/components/French";
 import type { AttemptResult } from "@/lib/attempts/types";
+import { Replay } from "./Replay";
 
 export type Reviewed = AttemptResult["review"][number];
 const LETTERS = ["A", "B", "C", "D"];
@@ -17,7 +18,7 @@ const stroke = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", str
 export function QuestionReview({ number, item }: { number: number; item: Reviewed }) {
   const { word, icon, look } = outcomeOf(item);
   return (
-    <details id={`question-${number}`} className="group scroll-mt-4 border-b border-line">
+    <details id={`question-${number}`} className="panel group scroll-mt-4 px-4 open:pb-1 sm:px-5">
       <summary className="flex -mx-2 min-h-14 cursor-pointer list-none items-center gap-3 rounded-xl px-2 py-3 hover:bg-soft [&::-webkit-details-marker]:hidden">
         <span className={`grid size-8 shrink-0 place-items-center rounded-full border-2 ${look}`}>
           <svg {...stroke} className="size-5">
@@ -63,11 +64,13 @@ export function QuestionReview({ number, item }: { number: number; item: Reviewe
           <h3 className="font-bold">Why</h3>
           <p>{withFrench(item.why)}</p>
         </div>
-        <div className="note">
-          <h3 className="font-bold">Transcript</h3>
+        <div className="note grid gap-3">
+          <h3 className="font-bold">Listen again</h3>
+          <Replay src={item.audio} number={number} />
           <p lang="fr" className="whitespace-pre-line">
-            {unbroken(item.script)}
+            {markQuoted(item.script, item.why)}
           </p>
+          {item.why.includes("«") && <p className="text-sm text-muted">The marked words are the ones quoted in “Why”.</p>}
         </div>
       </div>
     </details>

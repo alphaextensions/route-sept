@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Dial } from "@/components/Dial";
 import { Level } from "@/components/results/Level";
+import { LevelChart } from "@/components/results/LevelChart";
 import { RepeatTest } from "@/components/results/RepeatTest";
 import { listResults, settleUnfinished } from "@/lib/attempts/service";
 import { requireUser } from "@/lib/auth";
@@ -18,7 +19,7 @@ export default async function ProgressPage() {
   const unfinished = await settleUnfinished(user.id);
   const results = await listResults(user.id);
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-10 px-5 py-10">
+    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-10 px-5 py-10">
       <div className="flex flex-col gap-5">
         <h1 className="text-4xl sm:text-5xl">Your progress</h1>
         {unfinished.length > 0 && (
@@ -30,6 +31,7 @@ export default async function ProgressPage() {
         )}
         {results.length ? (
           <>
+            {results.length > 1 && <LevelChart results={results} />}
             <p className="text-muted">
               Your finished listening tests, newest first. Each level is an estimate, not an official score. Harder
               questions count for more, so equal results can have different levels.

@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { CardPage } from "@/components/CardPage";
 import type { AttemptView } from "@/lib/attempts/types";
 import { ApiError, createAttemptApi } from "./api";
 import { ATTEMPT_KEY, forgetAttempt, hasWork, holdsAttempt, type Notice as Reason } from "./attempt-session";
@@ -122,12 +123,12 @@ export function TestRunner({
   }
   if (phase.name === "checking" && phase.notice) {
     return (
-      <main className="card-page">
+      <CardPage>
         <h1>Listening test</h1>
         <div role="alert">
           <Notice notice={phase.notice}>{checkMessages[phase.notice]}</Notice>
         </div>
-      </main>
+      </CardPage>
     );
   }
   return (

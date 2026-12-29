@@ -92,10 +92,6 @@
 }
 
 @layer components {
-  /* The narrow column of the sign-in and error pages. */
-  .card-page {
-    @apply mx-auto flex w-full max-w-md flex-1 flex-col justify-center gap-4 px-5 py-10;
-  }
   .btn {
     @apply inline-flex min-h-12 cursor-pointer items-center justify-center rounded-2xl border-2 border-spruce bg-spruce px-6 py-2 text-center font-bold text-on-spruce;
     @apply hover:brightness-110 disabled:cursor-default disabled:opacity-60;
@@ -124,6 +120,12 @@
   .panel {
     @apply rounded-3xl border-2 border-line bg-background;
     box-shadow: 0 4px 0 var(--line);
+  }
+  mark {
+    border-radius: 0.3rem;
+    background: color-mix(in srgb, var(--listening) 24%, var(--background));
+    padding-inline: 0.15em;
+    color: var(--text);
   }
   .warning {
     @apply rounded-xl bg-maple-soft px-4 py-3;

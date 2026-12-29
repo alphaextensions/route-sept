@@ -1,4 +1,4 @@
-import type { Paper, SetKind } from "@/lib/exam/types";
+import type { Level, Paper, SetKind } from "@/lib/exam/types";
 
 /** What the browser sees. Every option position is 0 to 3 as displayed, never the original index. */
 export type AttemptQuestion = {
@@ -48,6 +48,8 @@ export type AttemptResult = {
   nclc: number;
   review: {
     id: string;
+    level: Level;
+    audio: string;
     question: string;
     options: string[];
     chosen: number | null;

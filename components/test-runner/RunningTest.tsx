@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
+import { CardPage } from "@/components/CardPage";
 import type { AttemptView } from "@/lib/attempts/types";
 import { ApiError, type AttemptApi } from "./api";
 import { createAttemptSession } from "./attempt-session";
@@ -123,7 +124,7 @@ export function RunningTest({
   );
   if (!open) {
     return (
-      <main className="card-page">
+      <CardPage>
         <h1>Your listening test is still running</h1>
         <div className="flex items-center justify-between gap-4">
           <p>
@@ -143,7 +144,7 @@ export function RunningTest({
         >
           Resume the test
         </button>
-      </main>
+      </CardPage>
     );
   }
   return (

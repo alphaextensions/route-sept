@@ -3,11 +3,12 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Dial } from "@/components/Dial";
 import { Level } from "@/components/results/Level";
-import { OpenQuestion } from "@/components/results/OpenQuestion";
+import { NextStep } from "@/components/results/NextStep";
 import { QuestionReview } from "@/components/results/QuestionReview";
 import { RepeatTest } from "@/components/results/RepeatTest";
 import { getAttempt } from "@/lib/attempts/service";
 import { requireUser } from "@/lib/auth";
+import { byBand } from "@/lib/exam/gaps";
 
 export const metadata: Metadata = { title: "Your result · Route Sept" };
 
@@ -17,10 +18,9 @@ export default async function ResultPage({ params, searchParams }: PageProps<"/r
   if (!attempt) notFound();
   // Once the time is up, a new test is no use, and the list of tests says what happens to this one.
   if (attempt.status === "running") redirect(attempt.serverNow > attempt.deadlineAt ? "/progress" : "/practice/listening");
-  const mistakes = attempt.review.flatMap(({ chosen, right }, i) => (chosen === right ? [] : [i + 1]));
 
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-10 px-5 py-10">
+    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-5 py-10">
       <div className="flex flex-col gap-5">
         {(await searchParams).time === "up" && (
           <p className="warning">
@@ -43,30 +43,23 @@ export default async function ResultPage({ params, searchParams }: PageProps<"/r
             questions count for more.
           </p>
         </div>
+      </div>
+      <NextStep bands={byBand(attempt.review)} />
+      <section aria-labelledby="questions" className="flex flex-col gap-4">
+        <h2 id="questions" className="mt-4 text-2xl sm:text-3xl">Every question, explained</h2>
+        <div className="grid gap-3">
+          {attempt.review.map((item, i) => (
+            <QuestionReview key={item.id} number={i + 1} item={item} />
+          ))}
+        </div>
+      </section>
+      <div className="border-t border-line pt-8">
         <RepeatTest>
           <Link href="/progress" className="btn btn-quiet">
             Your progress
           </Link>
         </RepeatTest>
       </div>
-      <section aria-labelledby="questions" className="flex flex-col gap-4">
-        <h2 id="questions">Every question, explained</h2>
-        {mistakes.length > 0 && (
-          <nav aria-labelledby="mistakes" className="grid gap-2">
-            <p id="mistakes">Questions to look at again</p>
-            <div className="flex flex-wrap gap-2">
-              {mistakes.map((number) => (
-                <OpenQuestion key={number} number={number} />
-              ))}
-            </div>
-          </nav>
-        )}
-        <div className="border-t border-line">
-          {attempt.review.map((item, i) => (
-            <QuestionReview key={item.id} number={i + 1} item={item} />
-          ))}
-        </div>
-      </section>
     </main>
   );
 }

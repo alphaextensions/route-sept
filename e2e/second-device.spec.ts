@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import type { AttemptResult, AttemptView } from "@/lib/attempts/types";
 import { checkAccessibility } from "./helpers/accessibility";
 import { finishByApi, heading, hear, options, positionFor, skipTo, speedUpRecordings, type Outcome } from "./helpers/listening";
@@ -103,6 +103,44 @@ test('the result says "estimate" and lists all 12 questions with the options in 
   await page.getByRole("link", { name: "Question 10", exact: true }).click();
   await expect(items(page).nth(9)).toHaveAttribute("open");
   await expect(items(page).nth(9)).toBeInViewport();
+});
+
+test("the result says what to work on next, and its recordings can be played again", async ({ page }) => {
+  await signIn(page, newEmail());
+  const { id } = (await finishByApi(page, MIXED)).result;
+  await page.goto(`/results/${id}`);
+  // 2 of 4 at B2 is the easiest kind with more than a third missed.
+  await expect(page.getByRole("heading", { name: "Work on this next: news and opinions" })).toBeVisible();
+  await expect(page.getByText("You got 2 of 4 right at B2.")).toBeVisible();
+  await page.getByRole("link", { name: "Start with question 7" }).click();
+  await expect(items(page).nth(6)).toBeInViewport();
+  await expect(items(page).nth(6).locator("mark").first()).toBeVisible();
+
+  const playing = (audio: Locator) => audio.evaluate((element: HTMLAudioElement) => !element.paused);
+  const seven = page.getByLabel("Recording of question 7");
+  await seven.evaluate((element: HTMLAudioElement) => element.play());
+  await expect.poll(() => seven.evaluate((element: HTMLAudioElement) => element.currentTime)).toBeGreaterThan(0);
+
+  // One recording at a time, and none from a closed question.
+  await page.getByRole("link", { name: "Question 10", exact: true }).click();
+  const ten = page.getByLabel("Recording of question 10");
+  await ten.evaluate((element: HTMLAudioElement) => element.play());
+  await expect.poll(() => playing(seven)).toBe(false);
+  expect(await playing(ten)).toBe(true);
+  await items(page).nth(9).locator("summary").click();
+  await expect.poll(() => playing(ten)).toBe(false);
+});
+
+test("the level chart appears from the second result on", async ({ page }) => {
+  await signIn(page, newEmail());
+  await finishByApi(page, MIXED);
+  await page.goto("/progress");
+  await expect(tests(page)).toHaveCount(1);
+  await expect(page.getByText("Your listening level")).toHaveCount(0);
+  await finishByApi(page, all("right"));
+  await page.reload();
+  await expect(page.getByText("Your listening level")).toBeVisible();
+  await expect(page.locator("figure [title]")).toHaveCount(2);
 });
 
 test("the lowest and the highest result name their level in words", async ({ page }) => {
