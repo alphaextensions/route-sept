@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
 import { CardPage } from "@/components/CardPage";
-import { nextFromLink } from "@/lib/next-path";
+import { safeNext } from "@/lib/next-path";
+import { StandardLink } from "./StandardLink";
 
 export const metadata: Metadata = { title: "Continue · Route Sept" };
 
@@ -10,10 +10,15 @@ export const metadata: Metadata = { title: "Continue · Route Sept" };
  * and the token works only once. Pressing the button does (app/auth/confirm).
  */
 export default async function CallbackPage({ searchParams }: PageProps<"/auth/callback">) {
-  const { token_hash: tokenHash, type, from, retry } = await searchParams;
+  const { token_hash: tokenHash, type, from, next, retry } = await searchParams;
   const link = typeof from === "string" ? from : "";
   if (typeof tokenHash !== "string" || !tokenHash || type !== "email") {
-    redirect(`/sign-in?expired=1&next=${encodeURIComponent(nextFromLink(link))}`);
+    return (
+      <CardPage>
+        <h1>Almost there</h1>
+        <StandardLink next={safeNext(typeof next === "string" ? next : null)} />
+      </CardPage>
+    );
   }
 
   return (

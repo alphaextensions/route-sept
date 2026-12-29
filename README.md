@@ -68,7 +68,7 @@ Decide the site's address first (called `https://ADDRESS` here). Sign-in works a
 
    The hosted project doesn't give the server access to new tables by itself, but the local one does. So every migration that adds a table or a function must `grant` what `service_role` needs, or it works here and fails online.
 3. **Email sign-in:** keep the email provider and new sign-ups on.
-4. **Email template:** a first sign-in uses the "Confirm signup" template, later ones "Magic link". Give both the subject `Your Route Sept sign-in link` and, as the body, all of `supabase/templates/sign-in.html`.
+4. **Email template** (can wait: Supabase's standard email signs people in too, but its link is used up as soon as anything opens it, mail scanners included): a first sign-in uses the "Confirm signup" template, later ones "Magic link". Give both the subject `Your Route Sept sign-in link` and, as the body, all of `supabase/templates/sign-in.html`.
 5. **Site URL:** `https://ADDRESS`, with no slash at the end.
 6. **Redirect allow list:** `https://ADDRESS/**`. Without it, sign-in forgets which page the learner came from.
 7. **Email link settings:** choose how long a link stays valid and how long someone must wait before asking for another. The wait is 5 seconds locally, only to suit the tests; use a longer one here, such as 60 seconds.
