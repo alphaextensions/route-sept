@@ -1,3 +1,4 @@
+import { unbroken, withFrench } from "@/components/French";
 import type { AttemptResult } from "@/lib/attempts/types";
 
 export type Reviewed = AttemptResult["review"][number];
@@ -11,13 +12,6 @@ function outcomeOf({ chosen, right }: Reviewed) {
 }
 
 const stroke = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2.5, "aria-hidden": true } as const;
-
-/** French puts a space inside « » and before ? ! : ; which must not end a line. */
-const unbroken = (text: string) => text.replace(/(?<=«) | (?=[»?!:;])/g, "\u00a0");
-
-/** Explanations are in English and quote the recording between French quotation marks. */
-const withFrench = (text: string) =>
-  unbroken(text).split(/(«[^»]*»)/).map((part, i) => (i % 2 ? <span key={i} lang="fr">{part}</span> : part));
 
 /** One question of a finished test. Opens by itself in the browser, without JavaScript. */
 export function QuestionReview({ number, item }: { number: number; item: Reviewed }) {

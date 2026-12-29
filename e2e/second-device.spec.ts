@@ -264,6 +264,7 @@ test("answers left on this device when time ran out offline are sent, not scored
   await anHourAgo(page, id);
 
   await page.getByRole("banner").getByRole("link", { name: "Your progress" }).click();
+  await expect(page).toHaveURL("/progress");
   await expect(tests(page)).toContainText("Time is up, not scored yet");
   await expect(openTest(page)).toBeVisible();
   await page.reload();
@@ -359,7 +360,7 @@ test("a test whose time ran out elsewhere can be scored on a second device, and 
   await expect(phone.getByRole("heading", { name: "1 of 12" })).toBeVisible();
   await context.close();
 
-  await page.getByRole("link", { name: "Take the listening test" }).click();
+  await page.getByRole("link", { name: "Take the listening test" }).first().click();
   await expect(page).toHaveURL(`/results/${id}`);
 });
 
