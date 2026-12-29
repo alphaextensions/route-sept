@@ -65,6 +65,8 @@ Decide the site's address first (called `https://ADDRESS` here). Sign-in works a
    ```
 
    Don't run `supabase config push`: it would send the local settings.
+
+   The hosted project doesn't give the server access to new tables by itself, but the local one does. So every migration that adds a table or a function must `grant` what `service_role` needs, or it works here and fails online.
 3. **Email sign-in:** keep the email provider and new sign-ups on.
 4. **Email template:** a first sign-in uses the "Confirm signup" template, later ones "Magic link". Give both the subject `Your Route Sept sign-in link` and, as the body, all of `supabase/templates/sign-in.html`.
 5. **Site URL:** `https://ADDRESS`, with no slash at the end.
