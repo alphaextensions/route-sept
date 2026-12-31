@@ -53,6 +53,15 @@ describe("check-course", () => {
     expect(check("m03").status).toBe(1);
   });
 
+  test("checks every module it is given", () => {
+    write("m03-l1.json", "{");
+    const result = check("m02", "m03");
+    expect(result.status).toBe(1);
+    expect(result.stdout).toContain("Not written yet (9): m02-l1,");
+    expect(result.stderr).toContain("lessons/m03-l1.json: (root): not valid JSON");
+    expect(check("m02", "m99")).toMatchObject({ status: 1, stderr: 'No lesson starts with "m99".\n' });
+  });
+
   test("fails on a module or a folder that doesn't exist", () => {
     const unknown = { status: 1, stderr: 'No lesson starts with "m99".\n' };
     expect(check("m99")).toMatchObject(unknown);

@@ -1,15 +1,28 @@
+// Relative imports with extensions: plain Node runs this file for the scripts.
 import { z } from "zod";
+import { countWords } from "../../lib/exam/words.ts";
+import { isMarked } from "./steps.ts";
 
 /**
  * The course: `course.json` lists modules and lessons; each lesson's steps live in `lessons/<id>.json`.
  * English explains, French is what the learner practises. French inside English text goes between « ».
  * As in the exam content, the right option is always options[0]; the page shuffles them.
  */
-const text = z.string().trim().min(1);
+/** Every « is closed by a » before the text ends, in the right order. */
+function quotesPair(value: string) {
+  let open = 0;
+  for (const char of value) {
+    if (char === "«") open++;
+    if (char === "»" && --open < 0) return false;
+  }
+  return open === 0;
+}
+const text = z.string().trim().min(1).refine(quotesPair, "« and » don't pair up");
 const stepId = z.string().regex(/^[a-z0-9-]+$/);
 const skill = z.enum(["exam", "listening", "reading", "writing", "speaking", "grammar"]);
 const pair = z.object({ fr: text, en: text }).strict();
 const allDifferent = (items: string[]) => new Set(items).size === items.length;
+const allSame = (items: string[]) => new Set(items).size === 1;
 const choice = { options: z.array(text).length(4).refine(allDifferent, "Two options are the same"), answer: z.literal(0), why: text };
 const task = z.union([z.literal(1), z.literal(2), z.literal(3)]);
 
@@ -25,19 +38,28 @@ const step = z.discriminatedUnion("type", [
   z.object({ id: stepId, type: z.literal("choice"), prompt: text, context: text.optional(), ...choice }).strict(),
   /** Type the missing word or words. `sentence` has one ___; every accepted spelling is in `answers`. */
   z.object({
-    id: stepId, type: z.literal("gap"), prompt: text, sentence: text.refine((s) => s.split("___").length === 2, "needs exactly one ___"),
-    answers: z.array(text).min(1), hint: text.optional(), why: text,
+    id: stepId, type: z.literal("gap"), prompt: text, sentence: text.regex(/^[^_]*___[^_]*$/, "needs exactly one ___"),
+    answers: z.array(text.regex(/[\p{L}\p{N}]/u, "needs a letter or a digit")).min(1), hint: text.optional(), why: text,
   }).strict(),
   /** Put the words in order. `words` is the right order; the page shuffles them. */
-  z.object({ id: stepId, type: z.literal("order"), prompt: text, words: z.array(text).min(3).max(12), en: text, why: text.optional() }).strict(),
+  z.object({
+    id: stepId, type: z.literal("order"), prompt: text,
+    words: z.array(text).min(3).max(12).refine((words) => !allSame(words), "The words are all the same"),
+    en: text, why: text.optional(),
+  }).strict(),
   /** Match each left item to its right item. */
   z.object({
     id: stepId, type: z.literal("match"), prompt: text,
     pairs: z.array(z.object({ left: text, right: text }).strict()).min(4).max(6)
-      .refine((pairs) => allDifferent(pairs.map((p) => p.left)), "Two left items are the same"),
+      .refine((pairs) => allDifferent(pairs.map((p) => p.left)), "Two left items are the same")
+      .refine((pairs) => !allSame(pairs.map((p) => p.right)), "The right items are all the same"),
   }).strict(),
   /** The device reads `text` aloud; the learner types it. */
-  z.object({ id: stepId, type: z.literal("dictation"), prompt: text, text: text.max(140), en: text }).strict(),
+  z.object({
+    id: stepId, type: z.literal("dictation"), prompt: text,
+    text: text.max(140).regex(/\p{L}/u, "needs a letter").regex(/^\P{N}*$/u, "has a number: leave numbers out of dictations"),
+    en: text,
+  }).strict(),
   /** The device reads `script` aloud, once as in the exam; then one question. */
   z.object({
     id: stepId, type: z.literal("listen"), script: z.array(z.object({ voice: z.enum(["F", "M"]), text }).strict()).min(1),
@@ -49,7 +71,13 @@ const step = z.discriminatedUnion("type", [
   z.object({
     id: stepId, type: z.literal("write"), task, prompt: text, minWords: z.number().int().min(20), maxWords: z.number().int().max(200),
     checklist: z.array(text).min(3).max(6), modelAnswer: text,
-  }).strict().refine((s) => s.minWords <= s.maxWords, { path: ["maxWords"], message: "maxWords is below minWords" }),
+  }).strict().superRefine(({ minWords, maxWords, modelAnswer }, ctx) => {
+    const count = countWords(modelAnswer);
+    if (minWords > maxWords) ctx.addIssue({ code: "custom", path: ["maxWords"], message: "maxWords is below minWords" });
+    else if (count < minWords || count > maxWords) {
+      ctx.addIssue({ code: "custom", path: ["modelAnswer"], message: `has ${count} words, not ${minWords} to ${maxWords}` });
+    }
+  }),
   /** A speaking task. Recorded on the device only. Not scored: time, ideas and a sample answer. */
   z.object({
     id: stepId, type: z.literal("speak"), task, prompt: text, prepSeconds: z.number().int().min(0).max(120),
@@ -57,10 +85,6 @@ const step = z.discriminatedUnion("type", [
   }).strict(),
 ]);
 export type Step = z.infer<typeof step>;
-
-const marked = new Set<Step["type"]>(["choice", "gap", "order", "match", "dictation", "listen", "read"]);
-/** Steps with a right and a wrong answer. */
-export const isMarked = (s: Step) => marked.has(s.type);
 
 export const lessonFile = z
   .object({
@@ -79,8 +103,8 @@ export const lessonFile = z
     });
     const count = lesson.steps.filter(isMarked).length;
     if (lesson.id.endsWith("check")) {
-      if (count !== lesson.steps.length) ctx.addIssue({ code: "custom", path: ["steps"], message: "A checkpoint has only marked steps" });
-      if (count < 10) ctx.addIssue({ code: "custom", path: ["steps"], message: "A checkpoint needs at least 10 questions" });
+      if (count < lesson.steps.length) ctx.addIssue({ code: "custom", path: ["steps"], message: "A checkpoint has only marked steps" });
+      if (count !== 12) ctx.addIssue({ code: "custom", path: ["steps"], message: "A checkpoint has exactly 12 marked steps" });
       if (lesson.phrases.length) ctx.addIssue({ code: "custom", path: ["phrases"], message: "A checkpoint has no phrases" });
     } else {
       if (!lesson.steps.some((s) => s.type === "explain")) ctx.addIssue({ code: "custom", path: ["steps"], message: "A lesson needs an explain step" });

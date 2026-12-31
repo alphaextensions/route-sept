@@ -32,7 +32,7 @@ describe("with some lessons written", () => {
 
   test("the module ends with its checkpoint", () => {
     expect(last).toEqual({
-      id: "m01-check", kind: "checkpoint", moduleId: "m01", written: true, minutes: 15, markedSteps: 10,
+      id: "m01-check", kind: "checkpoint", moduleId: "m01", written: true, minutes: 15, markedSteps: 12,
       title: "Checkpoint", goal: "Check what you have learned in “Start here”.",
     });
     expect(some.getLesson("m01-check")?.steps).toEqual(checkpoint.steps);

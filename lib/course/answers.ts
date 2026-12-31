@@ -1,50 +1,66 @@
+import { shuffle } from "@/lib/exam/deal";
+
 /** Marks practice answers and orders practice items. Runs in the browser. */
 
-/** One form for what a keyboard may write in several ways: split accents, capitals, curly apostrophes, spaces. */
-const plain = (text: string) =>
-  text.normalize("NFC").toLowerCase().replace(/[‘’ʼ]/g, "'").replace(/\s+/g, " ").trim();
+/** "accents" means right except for accents or special letters: œ and æ typed as oe and ae. */
+export type Mark = "right" | "accents" | "wrong";
 
-const withoutFinalPunctuation = (text: string) => text.replace(/[\s.,;:!?…»]+$/, "");
+/** One form for the apostrophes, hyphens and split accents that keyboards write in several ways. */
+const sameSigns = (text: string) =>
+  text.normalize("NFC").replace(/[‘’ʼ´`′]/g, "'").replace(/'\s+/g, "'").replace(/[‐‑–]/g, "-");
 
 const withoutAccents = (text: string) =>
   text.normalize("NFD").replace(/\p{M}/gu, "").replace(/œ/g, "oe").replace(/æ/g, "ae");
 
-/** "accents" when the answer is right except for its accents. */
-export function checkTyped(given: string, accepted: string[]): "right" | "accents" | "wrong" {
-  const answer = withoutFinalPunctuation(plain(given));
-  const right = accepted.map((text) => withoutFinalPunctuation(plain(text)));
-  if (right.includes(answer)) return "right";
-  return right.map(withoutAccents).includes(withoutAccents(answer)) ? "accents" : "wrong";
+/** Compares two texts already in lower case and with the same signs. */
+function compare(given: string, right: string): Mark {
+  if (given === right) return "right";
+  return withoutAccents(given) === withoutAccents(right) ? "accents" : "wrong";
+}
+
+/** Without the quotation marks around an answer and the punctuation after it. */
+const answerOf = (text: string) =>
+  sameSigns(text).toLowerCase().replace(/\s+/g, " ").replace(/^[\s«"“”]+|[\s.,;:!?…»"“”]+$/g, "");
+
+export function checkTyped(given: string, accepted: string[]): Mark {
+  const answer = answerOf(given);
+  if (!answer) return "wrong";
+  const marks = accepted.map((text) => compare(answer, answerOf(text)));
+  return marks.find((mark) => mark === "right") ?? marks.find((mark) => mark === "accents") ?? "wrong";
 }
 
 const wordsOf = (text: string) =>
-  text.normalize("NFC").split(/[\s.,;:!?…«»“”"()–—]+/).filter((word) => /[\p{L}\p{N}]/u.test(word));
+  sameSigns(text).split(/[\s.,;:!?…«»“”"()—]+/).filter((word) => /[\p{L}\p{N}]/u.test(word));
 
 /**
- * `words` are the words of the dictated text, without punctuation, each found or not in what the learner typed.
- * A missing or extra word doesn't shift the ones after it. A word without its accent is not ok.
+ * `words` are the words of the dictated text, without punctuation, each marked by what the learner typed for it.
+ * A missing or extra word makes the result wrong but doesn't shift the words after it.
  */
-export function checkDictation(given: string, text: string): { right: boolean; words: { word: string; ok: boolean }[] } {
+export function checkDictation(given: string, text: string): { result: Mark; words: { word: string; ok: Mark }[] } {
   const target = wordsOf(text);
-  const typed = wordsOf(given).map(plain);
-  const same = (i: number, j: number) => plain(target[i]) === typed[j];
+  const typed = wordsOf(given).map((word) => word.toLowerCase());
+  const mark = (i: number, j: number) => compare(typed[j], target[i].toLowerCase());
 
-  // most[i][j]: the most words that can be matched, in order, from target[i] and typed[j] on.
-  const most = Array.from({ length: target.length + 1 }, () => new Array<number>(typed.length + 1).fill(0));
+  // best[i][j]: the best pairing, in order, of target[i] and typed[j] on. More pairs win, then more exact ones.
+  const points = { right: 1001, accents: 1000, wrong: 0 };
+  const best = Array.from({ length: target.length + 1 }, () => new Array<number>(typed.length + 1).fill(0));
   for (let i = target.length - 1; i >= 0; i--) {
     for (let j = typed.length - 1; j >= 0; j--) {
-      most[i][j] = same(i, j) ? most[i + 1][j + 1] + 1 : Math.max(most[i + 1][j], most[i][j + 1]);
+      best[i][j] = Math.max(best[i + 1][j], best[i][j + 1], best[i + 1][j + 1] + points[mark(i, j)]);
     }
   }
 
   let j = 0;
-  const words = target.map((word, i) => {
-    while (j < typed.length && !same(i, j) && most[i][j + 1] === most[i][j]) j++;
-    const ok = j < typed.length && same(i, j);
-    if (ok) j++;
-    return { word, ok };
+  const words = target.map((word, i): { word: string; ok: Mark } => {
+    while (j < typed.length && best[i][j] === best[i][j + 1]) j++;
+    // Nothing is lost without this word, so it has no pair.
+    if (best[i][j] === best[i + 1][j]) return { word, ok: "wrong" };
+    return { word, ok: mark(i, j++) };
   });
-  return { right: typed.length === target.length && words.every(({ ok }) => ok), words };
+
+  const complete = target.length > 0 && typed.length === target.length && words.every(({ ok }) => ok !== "wrong");
+  if (!complete) return { result: "wrong", words };
+  return { result: words.every(({ ok }) => ok === "right") ? "right" : "accents", words };
 }
 
 /** Numbers from 0 up to 1, always the same for the same seed (FNV-1a, then mulberry32). */
@@ -61,12 +77,7 @@ function randomFrom(seed: string) {
 
 /** The same order for the same seed, and never the given order when there are 3 or more different items. */
 export function shuffled<T>(items: T[], seed: string): T[] {
-  const random = randomFrom(seed);
-  const result = [...items];
-  for (let i = result.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1));
-    [result[i], result[j]] = [result[j], result[i]];
-  }
+  const result = shuffle([...items], randomFrom(seed));
   if (result.length > 2 && result.every((item, i) => item === items[i])) result.push(result.shift()!);
   return result;
 }

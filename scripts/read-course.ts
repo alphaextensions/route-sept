@@ -15,8 +15,8 @@ type Result = {
   problems: string[];
 };
 
-/** `only` keeps to the lessons whose id starts with it, such as one module's. */
-export function readCourse(folder: string, lessonsFolder = join(folder, "lessons"), only = ""): Result {
+/** `only` keeps to the lessons whose id starts with one of these, such as "m02". Empty means all. */
+export function readCourse(folder: string, lessonsFolder = join(folder, "lessons"), only: string[] = []): Result {
   const result: Result = { lessons: {}, missing: [], problems: [] };
   function report(file: string, issues: { path: PropertyKey[]; message: string }[]) {
     for (const { path, message } of issues) result.problems.push(`${file}: ${path.join(".") || "(root)"}: ${message}`);
@@ -39,9 +39,12 @@ export function readCourse(folder: string, lessonsFolder = join(folder, "lessons
   }
   result.course = course.data;
 
+  const isWanted = (id: string) => !only.length || only.some((start) => id.startsWith(start));
   const ids = course.data.modules.flatMap((module) => [...module.lessons.map((lesson) => lesson.id), `${module.id}-check`]);
-  const wanted = ids.filter((id) => id.startsWith(only));
-  if (!wanted.length) result.problems.push(`No lesson starts with "${only}".`);
+  const wanted = ids.filter(isWanted);
+  for (const start of only) {
+    if (!ids.some((id) => id.startsWith(start))) result.problems.push(`No lesson starts with "${start}".`);
+  }
   for (const id of wanted) {
     const file = `lessons/${id}.json`;
     const path = join(lessonsFolder, `${id}.json`);
@@ -58,7 +61,7 @@ export function readCourse(folder: string, lessonsFolder = join(folder, "lessons
   }
   // Git doesn't keep an empty folder, so there may be none before the first lesson.
   for (const name of existsSync(lessonsFolder) ? readdirSync(lessonsFolder) : []) {
-    if (name.endsWith(".json") && name.startsWith(only) && !ids.includes(name.slice(0, -5))) {
+    if (name.endsWith(".json") && isWanted(name) && !ids.includes(name.slice(0, -5))) {
       report(`lessons/${name}`, [{ path: [], message: "not in course.json" }]);
     }
   }

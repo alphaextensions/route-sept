@@ -1,7 +1,7 @@
 // Checks the course outline and its lesson files. Run by plain Node, so imports are relative paths with extensions.
 //   node scripts/check-course.ts            every lesson; lessons not written yet are listed
 //   node scripts/check-course.ts --all      also fails when a lesson is missing
-//   node scripts/check-course.ts m02        only the files of one module
+//   node scripts/check-course.ts m02 m03    only the files of these modules
 //   node scripts/check-course.ts m02 --lessons <folder>   read lesson files from another folder (drafts)
 import { existsSync } from "node:fs";
 import { parseArgs } from "node:util";
@@ -16,7 +16,7 @@ if (values.lessons && !existsSync(values.lessons)) {
   process.exit(1);
 }
 
-const { lessons, missing, problems } = readCourse(courseFolder, values.lessons, positionals[0]);
+const { lessons, missing, problems } = readCourse(courseFolder, values.lessons, positionals);
 for (const problem of problems) console.error(problem);
 if (missing.length) console.log(`Not written yet (${missing.length}): ${missing.join(", ")}`);
 if (problems.length || (values.all && missing.length)) process.exit(1);

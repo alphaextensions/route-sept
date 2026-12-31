@@ -2,9 +2,24 @@ import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
 
+const courseBundle = {
+  group: ["**/bundle.json"],
+  message: "Only lib/course/content.ts reads the bundle: it holds the premium lessons.",
+};
+const courseSchema = {
+  group: ["**/course/schema", "**/course/schema.ts"],
+  allowTypeImports: true,
+  message: "It brings Zod to the browser. Import types with `import type`, and isMarked from content/course/steps.",
+};
+
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
+  {
+    files: ["**/*.{ts,tsx}"],
+    ignores: ["lib/course/content.ts", "scripts/**"],
+    rules: { "@typescript-eslint/no-restricted-imports": ["error", { patterns: [courseBundle, courseSchema] }] },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:

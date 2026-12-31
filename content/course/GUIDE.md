@@ -17,7 +17,7 @@ One lesson teaches the one ability named in its goal. 12 to 16 steps, about 25 m
 3. **Do it as in the exam** (the last 1 or 2 steps): a `listen` or `read` in the exam's form, or a `write` or `speak` task.
 4. **Phrases** (8 to 12): the most reusable French of the lesson, with natural English. They return in spaced review.
 
-A checkpoint has 12 marked steps and nothing else. It samples all four lessons of the module, three questions each, with new sentences, not copies.
+A checkpoint has exactly 12 marked steps and nothing else. It samples all four lessons of the module, three questions each, with new sentences, not copies.
 
 ## Rules for the French
 
@@ -32,8 +32,8 @@ A checkpoint has 12 marked steps and nothing else. It samples all four lessons o
 - `options[0]` is always the right answer; the page shuffles. Options are similar in length, and never "all of the above".
 - `why` explains in English why the right answer is right, quoting the French it rests on between `« »`. One or two sentences. For grammar, name the rule.
 - `gap`: one `___` per sentence. List every correct answer in `answers`, with and without elision if both can occur. If several different words could fit, rewrite the sentence so only one does.
-- `order`: 4 to 10 chunks, exactly one correct order. Keep punctuation off the chunks; give the meaning in `en`.
-- `dictation`: one sentence of at most 12 words, with vocabulary from the lesson.
+- `order`: 3 to 12 chunks, exactly one correct order. Keep punctuation off the chunks. The first chunk keeps the sentence's capital, and no chunk ends in a hyphen. Give the meaning in `en`.
+- `dictation`: one sentence of at most 12 words, with vocabulary from the lesson. No numbers, in digits or in words, and no word with two accepted spellings, such as «clé» and «clef».
 - `listen`: the device reads `script` aloud once. Write for the ear: 25 to 60 words in B1 modules, 60 to 110 in B2. Write numbers in words. The question must need the recording, not general knowledge.
 - `read`: 50 to 120 words in B1 modules, 120 to 220 in B2. `kind` is the document type, such as "Email" or "Article".
 - `write`: follows the exam's tasks. Task 1 is a message of 60 to 120 words; task 2 an article of 120 to 150 words; task 3 compares two opinions and adds the writer's own, in 120 to 180 words. The model answer must respect the limits, cover the whole prompt and be at the module's level.

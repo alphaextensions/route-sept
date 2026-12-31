@@ -1,6 +1,7 @@
 import "server-only";
 import bundle from "@/content/course/bundle.json";
-import { courseBundle, isMarked, type CourseFile, type LessonFile, type Step } from "@/content/course/schema";
+import { courseBundle, type CourseFile, type LessonFile, type Step } from "@/content/course/schema";
+import { isMarked } from "@/content/course/steps";
 
 export type LessonInfo = {
   id: string;

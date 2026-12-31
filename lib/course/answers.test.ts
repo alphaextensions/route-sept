@@ -11,6 +11,15 @@ describe("checkTyped", () => {
     ["ça va", ["Ça va\u00a0?"]],
     ["e\u0301tais", ["étais"]],
     ["ai été", ["suis allé", "ai été"]],
+    ["l´ai", ["l'ai"]],
+    ["l`ai", ["l'ai"]],
+    ["l′ai", ["l'ai"]],
+    ["l' ai", ["l'ai"]],
+    ["peut\u2011être", ["peut-être"]],
+    ["peut–être", ["peut-être"]],
+    ["« suis »", ["suis"]],
+    ['"suis."', ["suis"]],
+    ["“suis”", ["suis"]],
   ])("%j is right for %j", (given, accepted) => {
     expect(checkTyped(given, accepted)).toBe("right");
   });
@@ -33,37 +42,53 @@ describe("checkTyped", () => {
   });
 });
 
-describe("checkDictation", () => {
-  const wrong = (given: string, text: string) => checkDictation(given, text).words.filter(({ ok }) => !ok).map(({ word }) => word);
+test.each(["", " ", "?", "«»"])("checkTyped: %j is never right, even for an answer with no word", (given) => {
+  expect(checkTyped(given, ["?"])).toBe("wrong");
+});
 
-  test("ignores case, spaces, punctuation and the kind of apostrophe", () => {
-    expect(checkDictation(" bonjour  j’ai froid", "Bonjour, j'ai froid !")).toEqual({
-      right: true,
-      words: [{ word: "Bonjour", ok: true }, { word: "j'ai", ok: true }, { word: "froid", ok: true }],
+describe("checkDictation", () => {
+  /** The words of the text that aren't right, with their mark. */
+  const slips = (given: string, text: string) =>
+    checkDictation(given, text).words.filter(({ ok }) => ok !== "right").map(({ word, ok }) => `${word}: ${ok}`);
+
+  test("ignores case, spaces, punctuation and the kind of apostrophe or hyphen", () => {
+    expect(checkDictation(" «bonjour  j’ ai peut–être froid»", "Bonjour, j'ai peut-être froid !")).toEqual({
+      result: "right",
+      words: ["Bonjour", "j'ai", "peut-être", "froid"].map((word) => ({ word, ok: "right" })),
     });
   });
 
   test("marks the one wrong word", () => {
-    const result = checkDictation("Je prends le train demain.", "Je prends le bus demain.");
-    expect(result.right).toBe(false);
-    expect(result.words.map(({ ok }) => ok)).toEqual([true, true, true, false, true]);
+    expect(checkDictation("Je prends le train demain.", "Je prends le bus demain.").result).toBe("wrong");
+    expect(slips("Je prends le train demain.", "Je prends le bus demain.")).toEqual(["bus: wrong"]);
+  });
+
+  test("an accent slip is told apart from a wrong word, whatever the commas", () => {
+    expect(checkDictation("Bonjour je suis a Montreal", "Bonjour, je suis à Montréal.").result).toBe("accents");
+    expect(slips("Bonjour je suis a Montreal", "Bonjour, je suis à Montréal.")).toEqual(["à: accents", "Montréal: accents"]);
+    expect(checkDictation("ma soeur", "Ma sœur.").result).toBe("accents");
+  });
+
+  test("one wrong word outweighs an accent slip", () => {
+    expect(checkDictation("Je suis a Toronto", "Je suis à Montréal.").result).toBe("wrong");
   });
 
   test("a missing word doesn't make the words after it wrong", () => {
-    expect(wrong("Je le bus demain", "Je prends le bus demain.")).toEqual(["prends"]);
+    expect(slips("Je le bus demain", "Je prends le bus demain.")).toEqual(["prends: wrong"]);
   });
 
-  test("an extra word is not right, though every word of the text is there", () => {
-    expect(checkDictation("Je prends bien le bus", "Je prends le bus.").right).toBe(false);
-    expect(wrong("Je prends bien le bus", "Je prends le bus.")).toEqual([]);
+  test("a word is paired with its exact match before one without accents", () => {
+    expect(slips("Il à parler", "Il a à parler.")).toEqual(["a: wrong"]);
   });
 
-  test("a word without its accent is wrong", () => {
-    expect(wrong("Il est a Montreal", "Il est à Montréal.")).toEqual(["à", "Montréal"]);
+  test("an extra word is wrong, though every word of the text is there", () => {
+    expect(checkDictation("Je prends bien le bus", "Je prends le bus.").result).toBe("wrong");
+    expect(slips("Je prends bien le bus", "Je prends le bus.")).toEqual([]);
   });
 
-  test("nothing typed is wrong", () => {
-    expect(checkDictation("", "Bonjour.")).toEqual({ right: false, words: [{ word: "Bonjour", ok: false }] });
+  test("nothing typed is wrong, even for a text with no word", () => {
+    expect(checkDictation(" ! ", "Bonjour.")).toEqual({ result: "wrong", words: [{ word: "Bonjour", ok: "wrong" }] });
+    expect(checkDictation("", "…").result).toBe("wrong");
   });
 });
 

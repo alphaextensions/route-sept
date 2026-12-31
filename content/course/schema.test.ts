@@ -1,6 +1,7 @@
 import { describe, expect, test } from "vitest";
 import rawCourse from "./course.json";
-import { courseFile, isMarked, lessonFile, type LessonFile, type Step } from "./schema";
+import { courseFile, lessonFile, type LessonFile, type Step } from "./schema";
+import { isMarked } from "./steps";
 import { testCheckpoint, testLesson } from "./test-lesson";
 
 function issues(lesson: LessonFile) {
@@ -26,9 +27,24 @@ describe("a lesson file", () => {
     expect(issues(lesson)).toEqual([`steps.${index}.id: Duplicate step id "e1"`]);
   });
 
-  test("fails when a gap sentence has two gaps", () => {
-    const { lesson, index } = withStep("gap", { sentence: "Je ___ ___ là." });
+  test.each(["Je ___ ___ là.", "Je ____ là.", "Je _____ là.", "Je __ là.", "Je _ ___ là.", "Je suis là."])("fails with the gap sentence %j", (sentence) => {
+    const { lesson, index } = withStep("gap", { sentence });
     expect(issues(lesson)).toEqual([`steps.${index}.sentence: needs exactly one ___`]);
+  });
+
+  test("fails when a gap answer has no letter or digit", () => {
+    const { lesson, index } = withStep("gap", { answers: ["suis", "…"] });
+    expect(issues(lesson)).toEqual([`steps.${index}.answers.1: needs a letter or a digit`]);
+  });
+
+  test("fails when a dictation has no word", () => {
+    const { lesson, index } = withStep("dictation", { text: "… !" });
+    expect(issues(lesson)).toEqual([`steps.${index}.text: needs a letter`]);
+  });
+
+  test("fails when a dictation has a digit", () => {
+    const { lesson, index } = withStep("dictation", { text: "Le bus de 8 heures." });
+    expect(issues(lesson)).toEqual([`steps.${index}.text: has a number: leave numbers out of dictations`]);
   });
 
   test("fails with 5 marked steps", () => {
@@ -49,8 +65,43 @@ describe("a lesson file", () => {
     expect(issues(lesson)).toEqual([`steps.${index}.pairs: Two left items are the same`]);
   });
 
+  test("fails when every right item is the same, but one may come back", () => {
+    const pairs = (...rights: string[]) => rights.map((right, i) => ({ left: `mot ${i}`, right }));
+    expect(issues(withStep("match", { pairs: pairs("masculin", "féminin", "masculin", "féminin") }).lesson)).toEqual([]);
+    const { lesson, index } = withStep("match", { pairs: pairs("masculin", "masculin", "masculin", "masculin") });
+    expect(issues(lesson)).toEqual([`steps.${index}.pairs: The right items are all the same`]);
+  });
+
+  test("fails when an order step's words are all the same", () => {
+    expect(issues(withStep("order", { words: ["nous", "nous", "levons"] }).lesson)).toEqual([]);
+    const { lesson, index } = withStep("order", { words: ["non", "non", "non"] });
+    expect(issues(lesson)).toEqual([`steps.${index}.words: The words are all the same`]);
+  });
+
+  test.each(["Use «être.", "Use être».", "Use »être«."])("fails with the unpaired quotes of %j", (body) => {
+    const { lesson, index } = withStep("tip", { body: [body] });
+    expect(issues(lesson)).toEqual([`steps.${index}.body.0: « and » don't pair up`]);
+  });
+
+  test.each([[19, false], [20, true], [40, true], [41, false]])("a model answer of %i words for 20 to 40: %s", (count, ok) => {
+    const { lesson, index } = withStep("write", { modelAnswer: "mot ".repeat(count) + "!" });
+    expect(issues(lesson)).toEqual(ok ? [] : [`steps.${index}.modelAnswer: has ${count} words, not 20 to 40`]);
+  });
+
+  test("fails without an explain step", () => {
+    const lesson = testLesson();
+    lesson.steps.shift();
+    expect(issues(lesson)).toEqual(["steps: A lesson needs an explain step"]);
+  });
+
+  test("fails with 5 phrases", () => {
+    const lesson = testLesson();
+    lesson.phrases.pop();
+    expect(issues(lesson)).toEqual(["phrases: A lesson needs at least 6 phrases"]);
+  });
+
   test("fails when a writing task's least words exceed its most", () => {
-    const { lesson, index } = withStep("write", { minWords: 120, maxWords: 60 });
+    const { lesson, index } = withStep("write", { minWords: 40, maxWords: 20 });
     expect(issues(lesson)).toEqual([`steps.${index}.maxWords: maxWords is below minWords`]);
   });
 });
@@ -64,6 +115,19 @@ describe("a checkpoint file", () => {
     const checkpoint = testCheckpoint();
     checkpoint.steps.push(testLesson().steps[0]);
     expect(issues(checkpoint)).toEqual(["steps: A checkpoint has only marked steps"]);
+  });
+
+  test("fails with 11 or 13 questions", () => {
+    const few = testCheckpoint();
+    const last = few.steps.pop()!;
+    expect(issues(few)).toEqual(["steps: A checkpoint has exactly 12 marked steps"]);
+    const many = testCheckpoint();
+    many.steps.push({ ...last, id: "g13" });
+    expect(issues(many)).toEqual(["steps: A checkpoint has exactly 12 marked steps"]);
+  });
+
+  test("fails with phrases", () => {
+    expect(issues({ ...testCheckpoint(), phrases: [{ fr: "Merci", en: "Thank you" }] })).toEqual(["phrases: A checkpoint has no phrases"]);
   });
 });
 
