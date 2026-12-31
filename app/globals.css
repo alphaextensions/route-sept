@@ -244,6 +244,12 @@ html[data-signed-in] .site-nav-link[aria-current] {
     background: var(--spruce);
     color: var(--on-spruce);
   }
+  /* "Progress" in one piece. */
+  @media (max-width: 22rem) {
+    html[data-signed-in] .site-nav-link {
+      font-size: 0.75rem;
+    }
+  }
   /* On a very low screen, as at 400% zoom, a fixed bar would take a quarter of the room: there it stands in the header. */
   @media (max-height: 31.99rem) {
     html[data-signed-in] .site-nav {
@@ -291,6 +297,16 @@ html[data-signed-in] .site-nav-link[aria-current] {
   }
   html[data-signed-in]:has(.lesson .step-main) {
     scroll-padding-bottom: calc(10rem + env(safe-area-inset-bottom));
+  }
+}
+
+/* Where the browser puts its own colours in place of ours, the current place needs another sign. */
+@media (forced-colors: active) {
+  html[data-signed-in] .site-nav-link[aria-current],
+  .btn[aria-current] {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.25rem;
   }
 }
 

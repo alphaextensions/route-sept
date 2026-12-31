@@ -44,7 +44,10 @@ export async function proxy(request: NextRequest) {
 
   const { pathname } = request.nextUrl;
   const [first] = pathname.split("/")[1].split("."); // "/learn.rsc" is a way to ask for "/learn"
-  const exists = KNOWN.has(first) || first.startsWith("__next") || (first === STAFF && (await isStaffHere(supabase)));
+  const known = KNOWN.has(first) || first.startsWith("__next");
+  // Asked for every unknown address, or the time that the answer takes would tell which one is the staff's.
+  const staff = !known && (await isStaffHere(supabase));
+  const exists = known || (staff && first === STAFF);
 
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
   const policy = contentPolicy(nonce);

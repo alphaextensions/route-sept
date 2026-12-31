@@ -107,6 +107,19 @@ test("staff pages stay hidden when nobody can say who is there, and the fault is
   expect(vi.mocked(console.error).mock.calls).toEqual([["Couldn't check who is staff:", "57014"]]);
 });
 
+test("a learner's visit to any address that doesn't exist asks the same as one to a staff page", async () => {
+  fetch.mockImplementation(async () => confirmed());
+  isStaff.mockResolvedValue(false);
+  for (const path of ["/admin", "/zzmin"]) {
+    fetch.mockClear();
+    isStaff.mockClear();
+    expect(sentTo(await visit(now() + 3000, path))).toBe(NOWHERE);
+    expect([path, fetch.mock.calls.length, isStaff.mock.calls.length]).toEqual([path, 1, 1]);
+  }
+  isStaff.mockResolvedValue(true);
+  expect(sentTo(await visit(now() + 3000, "/zzmin"))).toBe(NOWHERE);
+});
+
 test("a renewed session reaches the browser from a hidden page too", async () => {
   const fresh = { access_token: "d.e.f", refresh_token: "r2", token_type: "bearer", expires_in: 3600, expires_at: now() + 3600, user: { id: "u1" } };
   fetch.mockImplementation(async (url) => (String(url).includes("/token") ? Response.json(fresh) : confirmed()));

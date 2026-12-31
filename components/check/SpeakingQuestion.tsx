@@ -106,6 +106,8 @@ export function SpeakingQuestion({
   const heading = useRef<HTMLHeadingElement>(null);
   const message = useRef<HTMLParagraphElement>(null);
   const main = useRef<HTMLButtonElement>(null);
+  /** What the examiner says now, with the clock and "Stop" right under it. */
+  const examiner = useRef<HTMLDivElement>(null);
   /** The recording being made, and the one that can be played. */
   const current = useRef<Recorder>(null);
   const kept = useRef<Recorder>(null);
@@ -120,10 +122,16 @@ export function SpeakingQuestion({
   );
   useEffect(() => {
     if (phase === "ready") heading.current!.focus();
-    else if (phase === "asking" || phase === "answering") main.current!.focus();
+    else if (phase === "asking") main.current!.focus();
+    // Going to the button would leave the question of an examiner out of sight.
+    else if (phase === "answering") main.current!.focus({ preventScroll: !!interview });
     // Moving the focus here is also how the change is announced.
     else if (phase === "refused" || phase === "recorded" || phase === "answered") message.current!.focus();
-  }, [phase]);
+  }, [phase, interview]);
+  // Its answer has a time limit, so each question comes into view by itself.
+  useEffect(() => {
+    examiner.current?.scrollIntoView({ block: "start" });
+  }, [asking?.index]);
 
   useEffect(() => {
     if (phase !== "recording") return;
@@ -149,10 +157,10 @@ export function SpeakingQuestion({
   useEffect(() => {
     if (!speakingNow || !interview) return;
     complete.current = false;
-    const examiner = createInterview({ questions: interview, ask: askAloud, onChange: setAsking, onEnd: onAsked });
-    examiner.start();
+    const talk = createInterview({ questions: interview, ask: askAloud, onChange: setAsking, onEnd: onAsked });
+    talk.start();
     return () => {
-      examiner.stop();
+      talk.stop();
       speaker.stop();
       setAsking(null);
     };
@@ -307,11 +315,9 @@ export function SpeakingQuestion({
         )}
       </div>
       {asking && interview && words && (
-        <div className="grid gap-2">
-          <p className="font-bold">
-            {words.place(asking.index)}
-          </p>
-          <p lang="fr" className="text-2xl font-bold text-balance">
+        <div ref={examiner} data-examiner className="-scroll-mt-16 grid gap-2">
+          <p className="font-bold">{words.place(asking.index)}</p>
+          <p lang="fr" className="text-2xl font-bold text-balance [@media(max-height:31.99rem)]:text-lg [@media(max-height:31.99rem)]:leading-snug">
             {unbroken(interview[asking.index].text)}
           </p>
           {/* Read out by a screen reader only when the device has no voice for it. */}
@@ -320,7 +326,7 @@ export function SpeakingQuestion({
           </p>
         </div>
       )}
-      {!over && ideas}
+      {!over && !speaking && ideas}
       {/* Always there, or a screen reader could miss the first message. Empty, it takes no room. */}
       <div role="status" className="empty:sr-only">
         {soundFailed && !speaking && <p>The sound didn’t play. You can try again.</p>}
@@ -397,6 +403,8 @@ export function SpeakingQuestion({
           {skip}
         </div>
       )}
+      {/* Under the clock and the button, so that they stay beside the question. */}
+      {speaking && ideas}
     </div>
   );
 }

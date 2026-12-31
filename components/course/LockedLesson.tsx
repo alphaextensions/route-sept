@@ -7,7 +7,7 @@ import type { LessonInfo, Module } from "@/lib/course/content";
 export function LockedLesson({ module, lesson }: { module: Pick<Module, "title">; lesson: Pick<LessonInfo, "title" | "goal"> & { kind: LessonInfo["kind"] | "mock exam" } }) {
   return (
     <CardPage>
-      <p className="font-bold text-muted">{module.title}</p>
+      <p className="font-bold text-muted">{withFrench(module.title)}</p>
       <h1>{withFrench(lesson.title)}</h1>
       <p>{withFrench(lesson.goal)}</p>
       <p className="note">

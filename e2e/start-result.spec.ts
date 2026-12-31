@@ -6,7 +6,7 @@ import { probe } from "./helpers/bodies";
 import { attemptIdOf, finishCheck, ideas, startCheck } from "./helpers/check";
 import { deleteTexts, shiftBack } from "./helpers/database";
 import { finishByApi, heading } from "./helpers/listening";
-import { newEmail, signIn } from "./helpers/sign-in";
+import { newEmail, onSecondDevice, signIn } from "./helpers/sign-in";
 
 const task = content.writing.flatMap(({ tasks }) => tasks).find(({ id }) => id === "A1")!;
 const SPOKEN: SpeakingInput = { skipped: false, i3: { seconds: 32, pauses: 3 }, t1: null };
@@ -48,9 +48,8 @@ test('a finished test shows four rows: two bands, two "Not scored" with tips', a
   await page.reload();
   await expectResult(page);
 
-  const second = await browser.newContext();
-  const phone = await second.newPage();
-  await signIn(phone, email, "/start");
+  const phone = await onSecondDevice(browser, page, "/start");
+  const second = phone.context();
   await expectResult(phone);
   await second.close();
 });

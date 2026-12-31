@@ -2,9 +2,9 @@ import { expect, test, type Page } from "@playwright/test";
 import course from "../content/course/course.json" with { type: "json" };
 import { checkAccessibility } from "./helpers/accessibility";
 import { probe } from "./helpers/bodies";
-import { button, lessonFile, premiumLearner, spoken, useVoices } from "./helpers/course";
+import { button, expectExaminerInView, lessonFile, premiumLearner, spoken, useMicrophone, useVoices } from "./helpers/course";
 import { setStaff, textOf } from "./helpers/database";
-import { newEmail, signIn } from "./helpers/sign-in";
+import { newEmail, onSecondDevice, signIn } from "./helpers/sign-in";
 
 const [mock] = course.mocks;
 const paper = (skill: string) => `/learn/${mock.id}-${skill}`;
@@ -210,8 +210,7 @@ test("a text of a finished paper that was changed on two devices can be chosen a
   await page.route("**/api/course/**/work**", (route) => route.abort());
   const box = page.getByRole("textbox", { name: "Your text" });
   await box.fill("From the laptop");
-  const phone = await (await browser.newContext()).newPage();
-  await signIn(phone, email, paper("writing"));
+  const phone = await onSecondDevice(browser, page, paper("writing"));
   await button(phone, "Start the paper").click();
   await phone.getByRole("textbox", { name: "Your text" }).fill("From the phone");
   await expect.poll(() => textOf(email, `${mock.id}-writing`, "w1")).toBe("From the phone");
@@ -243,8 +242,7 @@ test("several texts of a paper changed on two devices: each has its own choice, 
   await button(page, "Start the paper").click();
   await write(page, "First");
   await stored("First");
-  const phone = await (await browser.newContext()).newPage();
-  await signIn(phone, email, paper("writing"));
+  const phone = await onSecondDevice(browser, page, paper("writing"));
   await button(phone, "Start the paper").click();
   // This page ends its sitting without a connection for texts, and comes to the start of the next one.
   await page.route("**/api/course/**/work**", (route) => route.abort());
@@ -290,6 +288,11 @@ test("the writing paper keeps the three texts, and ends with checks and model an
   await button(page, "Task 1").click();
   await expect(box).toHaveValue("Bonjour Clara");
   await checkAccessibility(page, "the writing paper");
+  // Where the browser puts its own colours in place of ours, the current task still shows.
+  await page.emulateMedia({ forcedColors: "active" });
+  const line = (name: string) => button(page, name).evaluate((element) => getComputedStyle(element).textDecorationLine);
+  expect([await line("Task 1"), await line("Task 2")]).toEqual(["underline", "none"]);
+  await page.emulateMedia({ forcedColors: "none" });
   await button(page, "Task 3").click();
   await button(page, "Finish the paper").click();
   await expect(page.getByRole("dialog")).toContainText("1 task has no text yet");
@@ -304,15 +307,7 @@ test("the writing paper keeps the three texts, and ends with checks and model an
 });
 
 test("the speaking paper records on this page only, and gives the recordings back at the end", async ({ page }) => {
-  await page.addInitScript(() => {
-    navigator.mediaDevices.getUserMedia = async () => {
-      const context = new AudioContext();
-      const [sound, output] = [context.createOscillator(), context.createMediaStreamDestination()];
-      sound.connect(output);
-      sound.start();
-      return output.stream;
-    };
-  });
+  await useMicrophone(page);
   await premiumLearner(page, paper("speaking"));
   const { steps } = lessonFile(`${mock.id}-speaking`);
   await button(page, "Start the paper").click();
@@ -337,6 +332,40 @@ test("the speaking paper records on this page only, and gives the recordings bac
   await expectNoLevel(page);
   await checkAccessibility(page, "the result of the speaking paper");
   expect(sent.filter((type) => /audio|multipart|octet/.test(type))).toEqual([]);
+});
+
+test("on any screen, what the examiner asks is in sight while its clock runs", async ({ page }) => {
+  test.slow();
+  await useMicrophone(page);
+  await premiumLearner(page, "/learn");
+  for (const { id } of course.mocks) {
+    const [step] = lessonFile(`${id}-speaking`).steps;
+    if (step.type !== "speak") throw new Error("Not a speaking task");
+    for (const [width, height] of [[375, 667], [390, 844], [320, 256], [640, 400], [1280, 800]]) {
+      await page.setViewportSize({ width, height });
+      await page.goto(`/learn/${id}-speaking`);
+      // It is running already the next time.
+      if (height === 667) await button(page, "Start the paper").click();
+      await button(page, "Record").press("Enter");
+      await expectExaminerInView(page, step.questions![0].text, `${id} at ${width} x ${height}`);
+    }
+  }
+});
+
+test("the next question of the examiner comes into view too, wherever the learner has scrolled", async ({ page }) => {
+  await useMicrophone(page);
+  await page.clock.install();
+  await premiumLearner(page, paper("speaking"));
+  const [step] = lessonFile(`${mock.id}-speaking`).steps;
+  if (step.type !== "speak") throw new Error("Not a speaking task");
+  await button(page, "Start the paper").click();
+  await button(page, "Record").click();
+  await expectExaminerInView(page, step.questions![0].text, "question 1");
+  await page.evaluate(() => scrollTo(0, 0));
+  // The time to read it, then the time to answer it.
+  for (let i = 0; i < 45 && !(await main(page).getByText("Question 2 of").isVisible()); i++) await page.clock.runFor(1_000);
+  await expectExaminerInView(page, step.questions![1].text, "question 2");
+  await expect(page.getByRole("timer").or(page.getByText("Read the question"))).toBeInViewport();
 });
 
 test("every mock exam stands under its title after its own module, and staff can read its papers", async ({ page }) => {

@@ -92,7 +92,7 @@ export function CourseMap({ overview, mocks, children }: { overview: ReturnType<
               <p className="text-lg">
                 {current.state === "begun" ? "You are in the middle of" : "Next:"}{" "}
                 <strong>
-                  {current.kind === "checkpoint" ? <>the checkpoint of {modules.find(({ id }) => id === current.moduleId)!.title}</> : withFrench(current.title)}
+                  {current.kind === "checkpoint" ? <>the checkpoint of {withFrench(modules.find(({ id }) => id === current.moduleId)!.title)}</> : withFrench(current.title)}
                 </strong>
               </p>
               <Link href={`/learn/${current.id}`} prefetch={false} className="btn sm:justify-self-start">

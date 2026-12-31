@@ -171,7 +171,7 @@ export default async function PricingPage() {
           intro={
             <>
               <p>
-                These are two real steps from “{sampleLesson.title}”, in the first module: an explanation, then a question about it.
+                These are two real steps from “{withFrench(sampleLesson.title)}”, in the first module: an explanation, then a question about it.
               </p>
               <p className="text-muted">You don’t need an account, and nothing you choose here is saved.</p>
             </>
@@ -203,7 +203,7 @@ export default async function PricingPage() {
                   [exampleDay.lesson.title, exampleDay.lesson.minutes],
                 ].map(([what, minutes]) => (
                   <li key={what} className="flex min-h-14 flex-wrap items-center justify-between gap-x-4 px-5 py-3.5">
-                    <span className="font-bold">{what}</span>
+                    <span className="font-bold">{withFrench(String(what))}</span>
                     <span className="text-muted">About {minutes} minutes</span>
                   </li>
                 ))}

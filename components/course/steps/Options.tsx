@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { OptionList } from "@/components/test-runner/OptionList";
 import { shuffled } from "@/lib/course/answers";
 import { languagesOf } from "@/lib/course/language";
@@ -27,12 +27,18 @@ export function Options({
   onChecked: (right: boolean) => void;
   onNext: () => void;
 }) {
-  const { mark, check, again } = useMark(onChecked);
+  const { mark, round, check, again } = useMark(onChecked);
   const [chosen, setChosen] = useState<number | null>(null);
   const shown = shuffled(options, seed);
   const right = shown.indexOf(options[0]);
+  const form = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    // "Try again" is gone, and the focus with it.
+    if (round) form.current!.querySelector("input")!.focus();
+  }, [round]);
   return (
     <form
+      ref={form}
       className="flex flex-col gap-5"
       onSubmit={(event) => {
         event.preventDefault();

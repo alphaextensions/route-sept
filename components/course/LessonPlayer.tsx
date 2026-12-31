@@ -161,7 +161,7 @@ export function LessonPlayer({
             )}
           </div>
           <div>
-            <p className="text-sm text-muted">{moduleTitle}</p>
+            <p className="text-sm text-muted">{withFrench(moduleTitle)}</p>
             <h1 className="text-xl sm:text-2xl">{withFrench(lesson.title)}</h1>
           </div>
           {step && (

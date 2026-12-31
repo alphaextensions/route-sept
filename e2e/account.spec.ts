@@ -283,3 +283,19 @@ for (const width of [320, 390, 1280]) {
     }
   });
 }
+
+test("the learner's menu: every name in one piece at 320 px, and the current place shows without our colours", async ({ page }) => {
+  await learner(page);
+  await page.setViewportSize({ width: 320, height: 640 });
+  const names = nav(page).locator(".site-nav-label:visible");
+  await expect(names).toHaveCount(5);
+  expect(await names.evaluateAll((all) => all.map((name) => {
+    const range = document.createRange();
+    range.selectNodeContents(name);
+    return new Set([...range.getClientRects()].map(({ top }) => Math.round(top))).size;
+  }))).toEqual([1, 1, 1, 1, 1]);
+  await page.emulateMedia({ forcedColors: "active" });
+  const line = (name: string) => nav(page).getByRole("link", { name }).evaluate((element) => getComputedStyle(element).textDecorationLine);
+  expect(await line("Account")).toBe("underline");
+  expect(await line("Today")).toBe("none");
+});

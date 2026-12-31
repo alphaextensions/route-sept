@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { flushSync } from "react-dom";
 import { SpeakingQuestion } from "@/components/check/SpeakingQuestion";
+import { ExtraTimeNote } from "@/components/ExtraTimeNote";
 import { unbroken } from "@/components/French";
 import type { Step } from "@/content/course/steps";
 import type { ExtraTime } from "@/lib/exam/extra-time";
@@ -42,7 +43,7 @@ export function Speak({ step, extra, onNext, onSkip }: StepProps<Extract<Step, {
           </li>
         ))}
       </ul>
-      {extra && <p className="mt-1 text-sm">The times here have your {extra}% extra time in them.</p>}
+      <ExtraTimeNote extra={extra} />
       <p className="mt-1 text-sm text-muted">Your recording stays on this device and is gone when you leave this step. Not scored.</p>
     </section>
   );

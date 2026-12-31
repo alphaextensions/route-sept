@@ -35,25 +35,24 @@ export function StepClock({ over, hint }: { over: boolean; hint: string }) {
         <p>
           You used <strong>{usedText(seconds)}</strong>. {hint}
         </p>
-      ) : !running ? (
-        <button
-          type="button"
-          onClick={() => {
-            setUsed(0);
-            setRunning(true);
-          }}
-          className="link cursor-pointer"
-        >
-          Time myself on this step
-        </button>
       ) : (
         <>
-          <span role="timer" className="rounded-lg bg-soft px-3 py-1 font-display text-lg font-bold whitespace-nowrap tabular-nums">
-            <span className="sr-only">Time used </span>
-            {clock(seconds)}
-          </span>
-          <button type="button" onClick={() => setRunning(false)} className="link cursor-pointer">
-            Stop timing
+          {running && (
+            <span role="timer" className="rounded-lg bg-soft px-3 py-1 font-display text-lg font-bold whitespace-nowrap tabular-nums">
+              <span className="sr-only">Time used </span>
+              {clock(seconds)}
+            </span>
+          )}
+          {/* One button for both, so that it keeps the focus. */}
+          <button
+            type="button"
+            onClick={() => {
+              if (!running) setUsed(0);
+              setRunning(!running);
+            }}
+            className="link cursor-pointer"
+          >
+            {running ? "Stop timing" : "Time myself on this step"}
           </button>
         </>
       )}

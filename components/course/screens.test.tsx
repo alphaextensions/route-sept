@@ -10,6 +10,7 @@ import { SpeakingQuestion } from "@/components/check/SpeakingQuestion";
 import { SampleQuestion } from "@/components/landing/SampleQuestion";
 import { lessonPlace, MOCKS, MODULES } from "./places";
 import { PhraseList } from "./PhraseList";
+import { Choice } from "./steps/Choice";
 import { Speak } from "./steps/Speak";
 import { Match } from "./steps/Match";
 import { Upgrade } from "./Upgrade";
@@ -155,9 +156,10 @@ test("a speaking task of a lesson gives the learner their extra time, for each a
   const show = (extra: 50 | null, more: object = {}) =>
     renderToStaticMarkup(<Speak step={{ ...task, ...more } as unknown as Extract<Step, { type: "speak" }>} extra={extra} onNext={() => {}} onSkip={() => {}} />);
   expect(show(null)).toContain("You have 60 seconds to prepare, then up to 2 minutes to speak.");
-  expect(show(null)).not.toContain("extra time");
+  expect(show(null)).toContain("Turn on extra time");
+  expect(show(null)).not.toContain("Your extra time is on");
   expect(show(50)).toContain("You have 90 seconds to prepare, then up to 3 minutes to speak.");
-  expect(show(50)).toContain("50% extra time");
+  expect(show(50)).toContain("you have 50% more time here than in the exam");
   const questions = [{ text: "Oui ?", seconds: 20 }, { text: "Non ?", seconds: 20 }];
   expect(show(null, { questions })).toContain("After each reply you have 20 seconds");
   expect(show(50, { questions })).toContain("After each reply you have 30 seconds");
@@ -178,4 +180,11 @@ test("a speaking task 2 without replies says before it starts that the page can'
     <SpeakingQuestion exam replies title="Task 2 of 3" question={{ text: "Sujet" }} maxSeconds={210} prepareSeconds={120} microphone onMicrophone={() => {}} busy={false} next="Go on" onNext={() => {}} />,
   );
   expect(exam).toContain(line);
+});
+
+test("a question in French is marked as French, and one in English is not", () => {
+  const show = (prompt: string) =>
+    renderToStaticMarkup(<Choice step={{ id: "c1", type: "choice", prompt, options: ["a", "b", "c", "d"], answer: 0, why: "Because." }} seed="s" answered={false} onAnswer={() => {}} onNext={() => {}} />);
+  expect(show("Que suggère cette fin ?")).toMatch(/<h2[^>]*><span lang="fr">Que suggère cette fin/);
+  expect(show("What does « bref » mean?")).toContain('What does <span lang="fr">«');
 });

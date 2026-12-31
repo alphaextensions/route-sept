@@ -4,10 +4,10 @@ import outline from "../content/course/course.json" with { type: "json" };
 import { checkAccessibility } from "./helpers/accessibility";
 import { collectBodies, probe } from "./helpers/bodies";
 import {
-  button, finishLesson, giveAnswer, isSpeaking, lessonFile, openStep, passStep, place, premiumLearner, result, spoken, stepTitle, useVoices,
+  button, expectExaminerInView, finishLesson, giveAnswer, isSpeaking, lessonFile, openStep, passStep, place, premiumLearner, result, spoken, stepTitle, useMicrophone, useVoices,
 } from "./helpers/course";
 import { answersOf, cardsOf, endPremium, givePremium, reportsOf, setStaff, textOf } from "./helpers/database";
-import { newEmail, signIn } from "./helpers/sign-in";
+import { newEmail, onSecondDevice, signIn } from "./helpers/sign-in";
 
 const FREE = "m01-l1";
 const PREMIUM = "m02-l1";
@@ -182,6 +182,9 @@ test.describe("each kind of step", () => {
       await checkAccessibility(page, `${step.type}, answered wrong`);
       await button(page, "Try again").click();
       await expect(result(page)).toHaveCount(0);
+      // The learner goes on from the question, whatever has the button for it.
+      await expect(main(page).locator(":focus")).toHaveCount(1);
+      if (["choice", "read", "listen"].includes(step.type)) await expect(main(page).getByRole("radio").first()).toBeFocused();
       if (step.type === "match") {
         // Nothing was right, so the first one is open again.
         await expect(page.locator("[aria-expanded=true]")).toBeFocused();
@@ -378,7 +381,7 @@ test.describe("each kind of step", () => {
   });
 
   test("writing is saved as it is typed; tips, checklist and model answer come once it is done", async ({ page, browser }) => {
-    const email = await learner(page, "/learn");
+    await learner(page, "/learn");
     const step = await openStep(page, "m01-l3", "w1");
     if (step.type !== "write") throw new Error("Not a writing step");
     const box = page.getByRole("textbox", { name: "Your text" });
@@ -395,8 +398,7 @@ test.describe("each kind of step", () => {
     await expect(box).toHaveValue("Bonjour Clara");
 
     // Another device has it too. Both change it, and the learner chooses.
-    const phone = await (await browser.newContext()).newPage();
-    await signIn(phone, email, "/learn/m01-l3");
+    const phone = await onSecondDevice(browser, page, "/learn/m01-l3");
     const phoneBox = phone.getByRole("textbox", { name: "Your text" });
     await expect(phoneBox).toHaveValue("Bonjour Clara");
     for (const text of ["Bonjour Clara, un", "Bonjour Clara, un deux"]) {
@@ -479,6 +481,26 @@ test.describe("each kind of step", () => {
     await expect(page.getByRole("group", { name: "Check your recording" }).getByRole("checkbox")).toHaveCount(step.checklist!.length);
   });
 
+  test("in a lesson too, what the examiner says is in sight while its clock runs, with the ideas under it", async ({ page }) => {
+    test.slow();
+    await useMicrophone(page);
+    await premiumLearner(page);
+    for (const id of ["m18-l2", "m13-l2"]) {
+      const step = lessonFile(id).steps.find((step) => step.type === "speak");
+      if (step?.type !== "speak" || !step.questions) throw new Error("Not a task with an examiner");
+      for (const [width, height] of [[375, 667], [390, 844], [320, 256], [640, 400], [1280, 800]]) {
+        await page.setViewportSize({ width, height });
+        await openStep(page, id, step.id);
+        if (step.prepSeconds) await button(page, "Start preparing").click();
+        await button(page, "Record").press("Enter");
+        await expectExaminerInView(page, step.questions[0].text, `${id} at ${width} x ${height}`);
+      }
+      await checkAccessibility(page, "speaking with an examiner, with the ideas under the button");
+      const top = (name: string) => main(page).getByText(name, { exact: true }).evaluate((element) => element.getBoundingClientRect().top);
+      expect(await top("Ideas you can use")).toBeGreaterThan(await top("Stop"));
+    }
+  });
+
   test("the clock of a writing step leaves out the time spent on the feedback", async ({ page }) => {
     await page.clock.install();
     await learner(page, "/learn");
@@ -497,7 +519,12 @@ test.describe("each kind of step", () => {
     await premiumLearner(page);
     const { id, steps } = lessonFile("m03-l1");
     const step = await openStep(page, id, steps.find(({ type }) => type === "read")!.id);
-    await button(page, "Time myself on this step").click();
+    await button(page, "Time myself on this step").press("Enter");
+    // The focus stays, whether the clock is started or stopped.
+    await expect(button(page, "Stop timing")).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(button(page, "Time myself on this step")).toBeFocused();
+    await page.keyboard.press("Enter");
     await expect(page.getByRole("timer")).toHaveText(/0:0\d$/);
     await giveAnswer(page, step);
     await expect(main(page)).toContainText(/You used \d+ seconds?\. In the exam/);
@@ -643,15 +670,14 @@ test("in a narrow window with a scrollbar, the button's bar is as wide as the pa
 
 test.describe("saving", () => {
   test("a lesson goes on at its step after a reload and on another device", async ({ page, browser }) => {
-    const email = await learner(page);
+    await learner(page);
     const { steps } = lessonFile(FREE);
     for (const step of steps.slice(0, 3)) await passStep(page, step);
     await saved(page);
     await page.reload();
     await expect(place(page, 4, steps.length)).toBeVisible();
     await expect(stepTitle(page)).toHaveText("Listening and reading: who controls the clock?");
-    const phone = await (await browser.newContext()).newPage();
-    await signIn(phone, email, `/learn/${FREE}`);
+    const phone = await onSecondDevice(browser, page, `/learn/${FREE}`);
     await expect(place(phone, 4, steps.length)).toBeVisible();
     // The course page leads back into it.
     await phone.goto("/learn");
@@ -662,7 +688,7 @@ test.describe("saving", () => {
   });
 
   test("answers given without a connection survive a reload and are sent when it returns", async ({ page, browser }) => {
-    const email = await learner(page);
+    await learner(page);
     const { steps } = lessonFile(FREE);
     await page.route("**/api/course/**", (route) => route.abort());
     await passStep(page, steps[0]);
@@ -674,8 +700,7 @@ test.describe("saving", () => {
     await page.unroute("**/api/course/**");
     await page.evaluate(() => void dispatchEvent(new Event("online")));
     await saved(page);
-    const phone = await (await browser.newContext()).newPage();
-    await signIn(phone, email, `/learn/${FREE}`);
+    const phone = await onSecondDevice(browser, page, `/learn/${FREE}`);
     await expect(place(phone, 3, steps.length)).toBeVisible();
     await button(phone, "Previous step").click();
     await expect(main(phone)).toContainText("You have answered this one before.");
@@ -757,8 +782,7 @@ test.describe("saving", () => {
     await page.route("**/api/course/**", (route) => route.abort());
     await page.getByRole("textbox", { name: "Your text" }).fill("From the laptop");
     await button(page, "Previous step").click();
-    const phone = await (await browser.newContext()).newPage();
-    await signIn(phone, email, "/learn/m01-l3");
+    const phone = await onSecondDevice(browser, page, "/learn/m01-l3");
     await phone.getByRole("textbox", { name: "Your text" }).fill("From the phone");
     await expect.poll(() => textOf(email, "m01-l3", "w1")).toBe("From the phone");
     await phone.context().close();
@@ -776,8 +800,7 @@ test.describe("saving", () => {
     await page.route("**/api/course/**", (route) => route.abort());
     await page.getByRole("textbox", { name: "Your text" }).fill("From the laptop");
     await button(page, "Previous step").click();
-    const phone = await (await browser.newContext()).newPage();
-    await signIn(phone, email, "/learn/m01-l3");
+    const phone = await onSecondDevice(browser, page, "/learn/m01-l3");
     await phone.getByRole("textbox", { name: "Your text" }).fill("From the phone");
     await expect.poll(() => textOf(email, "m01-l3", "w1")).toBe("From the phone");
     expect((await phone.request.post("/api/course/m01-l3/progress", { data: { run: 1 } })).ok()).toBe(true);

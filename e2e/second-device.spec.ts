@@ -4,7 +4,7 @@ import type { AttemptResult, AttemptView } from "@/lib/attempts/types";
 import { checkAccessibility } from "./helpers/accessibility";
 import { finishByApi, heading, hear, options, positionFor, skipTo, speedUpRecordings, type Outcome } from "./helpers/listening";
 import { copyResult, shiftBack } from "./helpers/database";
-import { askForLink, emailedLink, newEmail, openLink, signIn } from "./helpers/sign-in";
+import { askForLink, emailedLink, newEmail, onSecondDevice, openLink, signIn } from "./helpers/sign-in";
 
 /** 7 right, 4 wrong and 1 blank. */
 const MIXED: Outcome[] = [
@@ -412,9 +412,8 @@ test("a test whose time ran out elsewhere can be scored on a second device, and 
   await saved;
   await page.goto("/");
 
-  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
-  const phone = await context.newPage();
-  await signIn(phone, email, "/progress");
+  const phone = await onSecondDevice(browser, page, "/progress", { viewport: { width: 390, height: 844 } });
+  const context = phone.context();
   await expect(tests(phone)).toContainText("Still running");
   await expect(phone.getByRole("button", { name: "Score it now" })).toHaveCount(0);
   await phone.goto(`/results/${id}`);

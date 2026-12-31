@@ -5,7 +5,7 @@ import type { KeptRecording } from "@/components/check/SpeakingQuestion";
 import { passedChecks, tipsForWriting, WRITING_CHECKS_LIMIT } from "@/components/check/tip-text";
 import { Tips } from "@/components/check/Tips";
 import { wordsText } from "@/components/check/words-text";
-import { unbroken } from "@/components/French";
+import { unbroken, withFrench } from "@/components/French";
 import { OptionList } from "@/components/test-runner/OptionList";
 import type { Notice } from "@/components/test-runner/attempt-session";
 import type { Step } from "@/content/course/steps";
@@ -71,7 +71,7 @@ export function PaperResult(props: PartProps & {
                       <>
                         To work on this, go over{" "}
                         <Link href={`/learn/${next.id}-l1`} prefetch={false} className="font-bold text-spruce underline underline-offset-4">
-                          module {next.number}, {next.title}
+                          module {next.number}, {withFrench(next.title)}
                         </Link>
                         .
                       </>

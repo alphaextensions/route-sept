@@ -160,3 +160,30 @@ export async function finishLesson(page: Page, lessonId: string, wrong: number[]
   }
   await expect(page.getByText(/^\d+ of \d+ right first time$/)).toBeVisible();
 }
+
+/** Gives the page a microphone that hears a steady tone. Call before the page is opened. */
+export async function useMicrophone(page: Page): Promise<void> {
+  await page.addInitScript(() => {
+    navigator.mediaDevices.getUserMedia = async () => {
+      const context = new AudioContext();
+      const [sound, output] = [context.createOscillator(), context.createMediaStreamDestination()];
+      sound.connect(output);
+      sound.start();
+      return output.stream;
+    };
+  });
+}
+
+/** Every line of what the examiner says is in the window, and nothing lies over it. */
+export async function expectExaminerInView(page: Page, text: string, where: string): Promise<void> {
+  const line = page.locator("[data-examiner] p[lang=fr]").first();
+  await expect(line, where).toHaveText(text.replace(/ (?=[?!:;»])/g, "\u00a0"));
+  await expect.poll(() => line.evaluate((element) => {
+    const range = document.createRange();
+    range.selectNodeContents(element);
+    return [...range.getClientRects()].filter(({ left, right, top, bottom }) => {
+      const seen = (y: number) => element.contains(document.elementFromPoint((left + right) / 2, y));
+      return top < 0 || bottom > innerHeight || !seen(top + 2) || !seen(bottom - 2);
+    }).length;
+  }), { message: `lines out of sight, ${where}` }).toBe(0);
+}

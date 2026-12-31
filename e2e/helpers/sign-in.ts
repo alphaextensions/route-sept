@@ -1,4 +1,4 @@
-import { expect, type Page } from "@playwright/test";
+import { expect, type Browser, type BrowserContextOptions, type Page } from "@playwright/test";
 import { testEmail } from "@/lib/supabase/test-users";
 
 // The local mail inbox that catches everything the local Supabase sends.
@@ -51,4 +51,16 @@ export async function signIn(page: Page, email: string, next?: string): Promise<
   await requestLink(page, email, next);
   await openLink(page, await emailedLink(page, email));
   await expect(page).not.toHaveURL(/\/(sign-in|auth)/);
+}
+
+/**
+ * This learner's page on another device: signed in, with nothing else of the first device. Signing in by link ends all other sessions,
+ * so this stands for a first device that has signed in again since.
+ */
+export async function onSecondDevice(browser: Browser, page: Page, path: string, options: BrowserContextOptions = {}): Promise<Page> {
+  const context = await browser.newContext(options);
+  await context.addCookies(await page.context().cookies());
+  const second = await context.newPage();
+  await second.goto(path);
+  return second;
 }
