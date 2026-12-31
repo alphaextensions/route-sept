@@ -87,3 +87,92 @@ test("no greeting or sign-off tip when the task is not a message", () => {
 test("tips come in the order of the design's table", () => {
   expect(kinds("parc ".repeat(5))).toEqual(["length", "paragraphs", "linking", "repeated", "greeting", "sign-off"]);
 });
+
+test("aujourd'hui and presqu'île are named whole", () => {
+  const text = "Aujourd’hui je range. Aujourd'hui je lave. Aujourd'hui je peins, et aujourd'hui je dors aujourd'hui.";
+  expect(repeated(text)).toEqual([{ kind: "repeated", word: "aujourd'hui", times: 5 }]);
+  expect(repeated("La presqu’île est belle. ".repeat(5))).toContainEqual({ kind: "repeated", word: "presqu'île", times: 5 });
+});
+
+test.each([
+  "Quelqu'un sonne.",
+  "Reste jusqu’à midi.",
+  "Lorsqu'il pleut, je lis.",
+  "Puisqu'on est là, mangeons.",
+  "Quoiqu'elle dise, je pars.",
+])("%s five times names no piece of it", (sentence) => {
+  const words = repeated(`${sentence} `.repeat(5)).map((tip) => tip.kind === "repeated" && tip.word);
+  expect(words.filter((word) => ["quelqu", "quelqu'un", "un", "jusqu", "lorsqu", "puisqu", "quoiqu"].includes(word as string))).toEqual([]);
+});
+
+test.each([
+  "si où quand comme dont quoi lorsque puisque jusque quoique",
+  "tout toute tous toutes quel quelle quels quelles quelque quelques chaque",
+  "celui celle ceux celles celui-ci celle-là ceux-ci celles-là ceci cela ça",
+  "lequel laquelle lesquels lesquelles auquel duquel chacun chacune plusieurs",
+  "aucun aucune autre autres même mêmes certains certaines rien soi ni car",
+  "mien mienne tien tienne sien sienne nôtre vôtre moi-même lui-même eux-mêmes",
+  "contre selon parmi pendant malgré devant derrière sauf envers afin",
+  "serions seriez seraient aurions auriez auraient irions iriez iraient",
+  "ferions feriez feraient fassions fassiez étant ayant allant faisant fut furent eue",
+])("small words are never named: %s", (words) => {
+  expect(repeated(`${words} `.repeat(5))).toEqual([]);
+});
+
+test.each([
+  "À très bientôt",
+  "Bonne journée !",
+  "Bonne soirée,",
+  "À la prochaine",
+  "À tout à l’heure",
+  "À lundi",
+  "À mardi",
+  "À mercredi",
+  "À jeudi",
+  "À vendredi",
+  "À samedi !",
+  "À dimanche",
+  "Bise",
+  "Bien à toi",
+  "Bien à vous",
+  "Bon week-end",
+  "Bon weekend",
+  "Bonne fin de journée",
+  "Bonne nuit",
+  "Bonne semaine",
+  "À plus tard",
+  "À demain",
+  "À ce soir",
+  "À tout de suite",
+])("%s closes a message", (end) => {
+  expect(kinds(`Merci pour ton message.\n${end}\nLéa`)).not.toContain("sign-off");
+});
+
+test.each(["Mon cher Paul,", "Ma chère Lina,", "Mes chers amis,", "Mes chères voisines,", "Hey Paul !"])(
+  "%s opens a message",
+  (line) => expect(kinds(`${line}\nJe suis arrivée hier.`)).not.toContain("greeting"),
+);
+
+test.each([
+  "Je souris lorsque tu chantes.",
+  "Je lis lorsqu’il pleut.",
+  "Comme il fait beau, je sors.",
+  "Je passe afin de t’aider.",
+  "Je passe afin d'aider Paul.",
+  "Je parle afin que tu saches.",
+  "Il travaille tandis que je dors.",
+  "Elle reste alors qu’il part.",
+  "En outre, le loyer est bas.",
+  "Appelle dès que tu arrives.",
+  "Je lis pendant qu'il cuisine.",
+  "Je sors malgré la pluie.",
+  "Reste puisqu’il pleut.",
+  "Je viens bien qu'il soit tard.",
+  "Je viendrai même s’il neige.",
+])("%s is linked", (text) => {
+  expect(kinds(text)).not.toContain("linking");
+});
+
+test.each(["Viens si tu veux.", "Appelle quand tu arrives.", "Alors viens."])("%s is only simply linked", (text) => {
+  expect(kinds(text)).toContain("linking");
+});

@@ -1,44 +1,66 @@
 import { countWords, splitWords } from "./words";
 
 // The lists a French teacher should check.
-const greetings = ["salut", "bonjour", "bonsoir", "coucou", "hello", "allô", "cher", "chère", "chers", "chères", "madame", "monsieur"];
+const greetings = [
+  "salut", "bonjour", "bonsoir", "coucou", "hello", "hey", "allô", "madame", "monsieur",
+  "cher", "chère", "chers", "chères", "mon cher", "ma chère", "mes chers", "mes chères",
+];
 const signOffs = [
-  "à bientôt", "à plus", "à très vite", "à vite", "à demain", "au revoir", "ciao",
-  "je t'embrasse", "je vous embrasse", "bises", "bisous", "amitiés", "amicalement", "cordialement", "salutations",
+  "à bientôt", "à très bientôt", "à plus", "à très vite", "à vite", "à la prochaine", "au revoir", "ciao",
+  "à tout à l'heure", "à tout de suite", "à ce soir", "à demain", "à la semaine prochaine",
+  "à lundi", "à mardi", "à mercredi", "à jeudi", "à vendredi", "à samedi", "à dimanche",
+  "bonne journée", "bonne fin de journée", "bonne soirée", "bonne nuit", "bonne semaine", "bon week-end", "bon weekend",
+  "je t'embrasse", "je vous embrasse", "bise", "bises", "bisous", "bien à toi", "bien à vous",
+  "amitiés", "amicalement", "cordialement", "salutations",
 ];
 const linkingWords = [
   "en plus", "de plus", "donc", "car", "parce que", "parce qu'", "puisque", "par contre", "en revanche",
   "cependant", "pourtant", "toutefois", "néanmoins", "puis", "ensuite", "d'abord", "enfin", "finalement",
   "par exemple", "c'est pourquoi", "par conséquent", "en effet", "ainsi", "d'ailleurs", "d'une part",
-  "d'autre part", "grâce à", "à cause de", "même si", "bien que", "en conclusion", "pour conclure",
+  "d'autre part", "grâce à", "à cause de", "même si", "même s'", "bien que", "bien qu'", "en conclusion", "pour conclure",
+  "lorsque", "lorsqu'", "puisqu'", "comme", "afin de", "afin d'", "afin que", "afin qu'", "tandis que", "tandis qu'",
+  "alors que", "alors qu'", "en outre", "dès que", "dès qu'", "pendant que", "pendant qu'", "malgré",
 ];
 const smallWords = new Set(
   [
     // articles, and the pieces left by splitting at apostrophes
-    "le la les l un une des du de d au aux c j m n s t qu",
-    // pronouns and determiners
-    "je tu il elle on nous vous ils elles me te se moi toi lui leur leurs eux y en",
-    "ce cet cette ces ça cela mon ma mes ton ta tes son sa ses notre nos votre vos est-ce",
+    "le la les l un une des du de d au aux c j m n s t qu jusqu lorsqu puisqu quoiqu",
+    // pronouns
+    "je tu il elle on nous vous ils elles me te se moi toi soi lui leur eux y en ça cela ceci est-ce est-à-dire",
+    "moi-même toi-même lui-même elle-même nous-mêmes vous-même vous-mêmes eux-mêmes elles-mêmes",
+    "celui celle ceux celles celui-ci celui-là celle-ci celle-là ceux-ci ceux-là celles-ci celles-là",
+    "mien mienne miens miennes tien tienne tiens tiennes sien sienne siens siennes nôtre nôtres vôtre vôtres",
+    "qui que quoi dont où lequel laquelle lesquels lesquelles",
+    "auquel auxquels auxquelles duquel desquels desquelles quelqu'un quelqu'une chacun chacune rien",
+    // determiners
+    "ce cet cette ces mon ma mes ton ta tes son sa ses notre nos votre vos leurs",
+    "quel quelle quels quelles quelque quelques chaque tout toute tous toutes plusieurs",
+    "aucun aucune autre autres même mêmes certains certaines",
     // prepositions
     "à dans sur sous avec sans pour par chez vers entre depuis avant après",
+    "contre selon parmi pendant malgré devant derrière sauf envers afin jusque",
     // joining words and adverbs
-    "et mais ou donc que qui ne pas plus très",
+    "et mais ou donc car ni si quand comme lorsque puisque quoique ne pas plus très",
     // être
     "être suis es est sommes êtes sont étais était étions étiez étaient serai seras sera serons serez seront",
-    "serais serait sois soit soyons soyez soient été",
+    "serais serait serions seriez seraient sois soit soyons soyez soient été étant fus fut fûmes fûtes furent",
     // avoir
     "avoir ai as a avons avez ont avais avait avions aviez avaient aurai auras aura aurons aurez auront",
-    "aurais aurait aie aies ait ayons ayez aient eu",
+    "aurais aurait aurions auriez auraient aie aies ait ayons ayez aient eu eue eus eues ayant eut eurent",
     // aller
     "aller vais vas va allons allez vont allais allait allions alliez allaient irai iras ira irons irez iront",
-    "irais irait aille ailles aillent allé allée allés allées",
+    "irais irait irions iriez iraient aille ailles aillent allé allée allés allées allant alla allèrent",
     // faire
     "faire fais fait faisons faites font faisais faisait faisions faisiez faisaient ferai feras fera ferons",
-    "ferez feront ferais ferait fasse fasses fassent faits faite",
+    "ferez feront ferais ferait ferions feriez feraient fasse fasses fassions fassiez fassent faits faite",
+    "faisant fit firent",
   ]
     .join(" ")
     .split(" "),
 );
+
+// The apostrophe is part of these words, so they aren't split there.
+const wordPattern = /(?:aujourd'hui|quelqu'une?|presqu'îles?)|[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)*/gu;
 
 export type WritingTip =
   | { kind: "length"; words: number; min: number; max: number }
@@ -61,9 +83,9 @@ function hasAny(text: string, phrases: string[]): boolean {
 
 function repeatedWords(text: string) {
   const counts = new Map<string, number>();
-  for (const word of text.toLowerCase().match(/[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)*/gu) ?? []) {
-    if (/\p{N}/u.test(word) || smallWords.has(word)) continue;
-    counts.set(word, (counts.get(word) ?? 0) + 1);
+  for (const [found] of text.toLowerCase().matchAll(wordPattern)) {
+    if (/\p{N}/u.test(found) || smallWords.has(found)) continue;
+    counts.set(found, (counts.get(found) ?? 0) + 1);
   }
   return [...counts]
     .filter(([, times]) => times >= 5)
