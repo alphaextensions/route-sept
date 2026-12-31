@@ -154,7 +154,7 @@
         "Je voudrais passer chez toi demain, alors réponds-moi ce soir."
       ],
       "answer": 0,
-      "why": "«Je t'écris parce que j'ai oublié mon manteau chez toi» gives the reason at once and keeps «tu» for a friend. The last option asks to come by, but Léa would not know why."
+      "why": "«Je t'écris parce que j'ai oublié mon manteau chez toi» gives the reason at once and keeps «tu» for a friend. «Je voudrais passer chez toi demain» asks to come by, but Léa would not know why."
     },
     {
       "id": "o1",

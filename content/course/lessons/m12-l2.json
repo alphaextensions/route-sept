@@ -125,7 +125,7 @@
         "Dans l'attente de votre réponse, je vous prie d'agréer mes salutations distinguées."
       ],
       "answer": 0,
-      "why": "«C'est pourquoi» draws a conclusion and «je suis favorable» restates your position. The second sentence apologises instead of concluding, «ensuite» opens a new point, and the last sentence closes a formal letter, not an opinion."
+      "why": "«C'est pourquoi» draws a conclusion and «je suis favorable» restates your position. «Je n'ai pas eu le temps de les écrire» apologises instead of concluding, «ensuite» opens a new point, and «Dans l'attente de votre réponse» closes a formal letter, not an opinion."
     },
     {
       "id": "e2",
@@ -165,7 +165,7 @@
         "jardin : grand, ensoleillé, fleuri, calme, près du parc"
       ],
       "answer": 0,
-      "why": "One word per question, such as «horaires ?», gives you six questions in a few seconds. A full sentence gives you only one, and the last two notes contain nothing to ask."
+      "why": "One word per question, such as «horaires ?», gives you six questions in a few seconds. A full sentence gives you only one, and the notes with «J'aime jardiner» and «ensoleillé» contain nothing to ask."
     },
     {
       "id": "o1",

@@ -439,7 +439,7 @@
           ],
           "prompt": "Which answer says it, explains it and shows it?",
           "type": "choice",
-          "why": "«Parce qu'on s'entraide» gives a real reason, and the colleague's help yesterday shows it. The second option has «parce que», but only repeats the preference."
+          "why": "«Parce qu'on s'entraide» gives a real reason, and the colleague's help yesterday shows it. «Parce que je préfère vraiment ça» has «parce que» too, but only repeats the preference."
         },
         {
           "answer": 0,
@@ -1041,7 +1041,7 @@
           ],
           "prompt": "Which answer says it, explains it and shows it?",
           "type": "choice",
-          "why": "«Parce que tout est proche» is a real reason and «je vais au travail à pied» shows it. The last option says «parce que», but it only repeats that the person likes the area."
+          "why": "«Parce que tout est proche» is a real reason and «je vais au travail à pied» shows it. «Parce que c'est un quartier que j'aime» has «parce que» too, but it only repeats that the person likes the area."
         },
         {
           "answers": [
@@ -6607,7 +6607,7 @@
           ],
           "prompt": "Which sentence is the best opening after «Salut Léa,»?",
           "type": "choice",
-          "why": "«Je t'écris parce que j'ai oublié mon manteau chez toi» gives the reason at once and keeps «tu» for a friend. The last option asks to come by, but Léa would not know why."
+          "why": "«Je t'écris parce que j'ai oublié mon manteau chez toi» gives the reason at once and keeps «tu» for a friend. «Je voudrais passer chez toi demain» asks to come by, but Léa would not know why."
         },
         {
           "en": "I am writing to ask you for information about the course.",
@@ -6870,7 +6870,7 @@
           ],
           "prompt": "You invite your manager to a company evening. Which sentence fits?",
           "type": "choice",
-          "why": "«J'ai le plaisir de vous inviter à» is formal and complete. «Ça te dirait» and «viens» are for friends, and the last version mixes «vous» and «tu»."
+          "why": "«J'ai le plaisir de vous inviter à» is formal and complete. «Ça te dirait» and «viens» are for friends, and «je vous invite» with «tu vas voir» mixes «vous» and «tu»."
         },
         {
           "en": "We are pleased to announce the opening of our new store.",
@@ -7465,7 +7465,7 @@
               "right": "the tone must stay formal: «comment allez-vous»"
             }
           ],
-          "prompt": "Each sentence on the left has one mistake. Match it to its correction.",
+          "prompt": "Each French sentence has one mistake. Match it to its correction.",
           "type": "match"
         },
         {
@@ -7671,7 +7671,7 @@
           ],
           "prompt": "The examiner asks «Qu'est-ce que vous faites pendant votre temps libre ?» Which reply has all three moves: answer, detail and reason?",
           "type": "choice",
-          "why": "It answers («Je fais de la photo»), adds where («au bord du lac») and gives a real reason («parce que ça m'oblige à sortir»). The second has no reason, the third has no detail, and the last does not name an activity."
+          "why": "It answers («Je fais de la photo»), adds where («au bord du lac») and gives a real reason («parce que ça m'oblige à sortir»). The reply with «le dimanche matin» has no reason, the one with «c'est agréable» has no detail, and «Je n'ai pas beaucoup de temps libre» does not name an activity."
         },
         {
           "answers": [
@@ -7929,7 +7929,7 @@
           ],
           "prompt": "The examiner asks «Où habitez-vous ?» Which answer has all three moves: answer, detail and reason?",
           "type": "choice",
-          "why": "It answers («J'habite à Regina»), describes the home («une maison avec un jardin») and gives a reason («parce que mes enfants peuvent jouer dehors»). The second has no reason, the third goes from the answer to the reason with no detail, and the last never says where she lives."
+          "why": "It answers («J'habite à Regina»), describes the home («une maison avec un jardin») and gives a reason («parce que mes enfants peuvent jouer dehors»). The answer with «trois chambres» has no reason, the one with «je m'y sens vraiment très bien» goes from the answer to the reason with no detail, and «Je suis arrivée au Canada en mars» never says where she lives."
         },
         {
           "answer": 0,
@@ -10379,7 +10379,7 @@
           ],
           "prompt": "How do you say \"The employees were asked to stay at home\"?",
           "type": "choice",
-          "why": "French says «demander à quelqu'un de faire quelque chose», so use «on» and «aux employés». In the last option, the employees are the ones who ask."
+          "why": "French says «demander à quelqu'un de faire quelque chose», so use «on» and «aux employés». In «Les employés ont demandé à rester chez eux», the employees are the ones who ask."
         },
         {
           "answers": [
@@ -17342,7 +17342,7 @@
           ],
           "prompt": "Two minutes left in task 3, and your text has no ending. Which sentence closes it?",
           "type": "choice",
-          "why": "«C'est pourquoi» draws a conclusion and «je suis favorable» restates your position. The second sentence apologises instead of concluding, «ensuite» opens a new point, and the last sentence closes a formal letter, not an opinion."
+          "why": "«C'est pourquoi» draws a conclusion and «je suis favorable» restates your position. «Je n'ai pas eu le temps de les écrire» apologises instead of concluding, «ensuite» opens a new point, and «Dans l'attente de votre réponse» closes a formal letter, not an opinion."
         },
         {
           "body": [
@@ -17382,7 +17382,7 @@
           ],
           "prompt": "Task 2, two minutes of preparation. You want to rent a plot in a community garden. Which notes will help you most?",
           "type": "choice",
-          "why": "One word per question, such as «horaires ?», gives you six questions in a few seconds. A full sentence gives you only one, and the last two notes contain nothing to ask."
+          "why": "One word per question, such as «horaires ?», gives you six questions in a few seconds. A full sentence gives you only one, and the notes with «J'aime jardiner» and «ensoleillé» contain nothing to ask."
         },
         {
           "en": "Could you tell me who I should contact to book?",

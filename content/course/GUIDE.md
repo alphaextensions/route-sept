@@ -53,3 +53,4 @@ A checkpoint has exactly 12 marked steps and nothing else. It samples all four l
   For anything else, such as fees, dates, booking, score numbers or the rules of the room, tell the learner to check with their test centre or the official site.
 - Kind and plain. No exclamation marks in English, no "simply" or "just", no streaks, no pressure.
 - English: short sentences, common words, sentence case in titles.
+- Never point at an option, item or chunk by its position or letter ("the last option", "option B", "on the left"): the page shuffles them for each learner. Quote its words instead.

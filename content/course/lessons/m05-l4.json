@@ -29,7 +29,7 @@
     {
       "id": "m1",
       "type": "match",
-      "prompt": "Each sentence on the left has one mistake. Match it to its correction.",
+      "prompt": "Each French sentence has one mistake. Match it to its correction.",
       "pairs": [
         {
           "left": "Elle est très content de son travail.",

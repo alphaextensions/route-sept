@@ -60,7 +60,7 @@
         "Oui, parce que c'est un quartier que j'aime depuis très longtemps."
       ],
       "answer": 0,
-      "why": "«Parce que tout est proche» is a real reason and «je vais au travail à pied» shows it. The last option says «parce que», but it only repeats that the person likes the area."
+      "why": "«Parce que tout est proche» is a real reason and «je vais au travail à pied» shows it. «Parce que c'est un quartier que j'aime» has «parce que» too, but it only repeats that the person likes the area."
     },
     {
       "id": "g1", "type": "gap", "prompt": "Add the word that introduces the reason.",

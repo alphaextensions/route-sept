@@ -41,7 +41,7 @@
         "Je suis arrivée au Canada en mars avec mes enfants, parce que mon mari avait déjà un emploi ici."
       ],
       "answer": 0,
-      "why": "It answers («J'habite à Regina»), describes the home («une maison avec un jardin») and gives a reason («parce que mes enfants peuvent jouer dehors»). The second has no reason, the third goes from the answer to the reason with no detail, and the last never says where she lives."
+      "why": "It answers («J'habite à Regina»), describes the home («une maison avec un jardin») and gives a reason («parce que mes enfants peuvent jouer dehors»). The answer with «trois chambres» has no reason, the one with «je m'y sens vraiment très bien» goes from the answer to the reason with no detail, and «Je suis arrivée au Canada en mars» never says where she lives."
     },
     {
       "id": "c2",

@@ -14,7 +14,7 @@
         "Je n'ai pas beaucoup de temps libre, parce que je travaille le soir et que j'ai trois jeunes enfants."
       ],
       "answer": 0,
-      "why": "It answers («Je fais de la photo»), adds where («au bord du lac») and gives a real reason («parce que ça m'oblige à sortir»). The second has no reason, the third has no detail, and the last does not name an activity."
+      "why": "It answers («Je fais de la photo»), adds where («au bord du lac») and gives a real reason («parce que ça m'oblige à sortir»). The reply with «le dimanche matin» has no reason, the one with «c'est agréable» has no detail, and «Je n'ai pas beaucoup de temps libre» does not name an activity."
     },
     {
       "id": "g1",
