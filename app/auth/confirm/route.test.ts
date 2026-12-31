@@ -1,4 +1,4 @@
-import { AuthApiError, AuthRetryableFetchError } from "@supabase/supabase-js";
+import { AuthApiError, AuthSessionMissingError, AuthRetryableFetchError } from "@supabase/supabase-js";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { POST } from "./route";
 
@@ -6,6 +6,18 @@ const verifyOtp = vi.fn();
 const setSession = vi.fn();
 const signOut = vi.fn();
 vi.mock("@/lib/supabase/server", () => ({ createClient: async () => ({ auth: { verifyOtp, setSession, signOut } }) }));
+const updateUserById = vi.fn();
+const endOthers = vi.fn();
+const generateLink = vi.fn();
+vi.mock("@/lib/supabase/admin", () => ({ createAdminClient: () => ({ auth: { admin: { updateUserById, signOut: endOthers, generateLink } } }) }));
+
+/** What Supabase answers with for a good link. `method`: how it says the session was opened. */
+const session = (name: string, app_metadata = {}, method = "otp") => {
+  const access_token = `a.${Buffer.from(JSON.stringify({ name, amr: [{ method, timestamp: 1 }] })).toString("base64url")}.c`;
+  return { data: { session: { access_token, user: { id: "u1", email: "a@example.test", app_metadata } } }, error: null };
+};
+const token = (name: string) => session(name).data.session.access_token;
+const known = { secured_at: "2026-12-31T00:00:00.000Z" };
 
 const from = "http://localhost:3100/auth/callback?next=%2Fprogress%3Ftab%3D2";
 const post = (
@@ -23,8 +35,11 @@ const location = async (response: Promise<Response>) => (await response).headers
 
 let logged: ReturnType<typeof vi.spyOn>;
 beforeEach(() => {
-  verifyOtp.mockReset().mockResolvedValue({ error: null });
-  setSession.mockReset().mockResolvedValue({ error: null });
+  verifyOtp.mockReset().mockResolvedValue(session("link", known));
+  setSession.mockReset().mockResolvedValue(session("link", known));
+  updateUserById.mockReset().mockResolvedValue({ error: null });
+  endOthers.mockReset().mockResolvedValue({ error: null });
+  generateLink.mockReset().mockResolvedValue({ data: { properties: { hashed_token: "another" } }, error: null });
   signOut.mockReset().mockResolvedValue({ error: null });
   logged = vi.spyOn(console, "error").mockImplementation(() => {});
   vi.stubEnv("SITE_URL", "http://localhost:3100");
@@ -110,18 +125,78 @@ test("a session that Supabase refuses, or that another site sends, signs nobody 
   expect(logged).toHaveBeenLastCalledWith("Session from a sign-in link refused:", "bad_jwt");
 });
 
-test.each([["our link", undefined], ["Supabase's standard link", standard]])("signing in by %s ends the account's other sessions, and only then goes on", async (_, body) => {
+const ways = [["our link", undefined], ["Supabase's standard link", standard]] as const;
+const first = () => {
+  verifyOtp.mockResolvedValue(session("link"));
+  setSession.mockResolvedValue(session("link"));
+};
+const recorded = ["u1", { app_metadata: { secured_at: expect.any(String) } }];
+const expired = "/sign-in?expired=1&next=%2Fprogress%3Ftab%3D2";
+
+test.each(ways)("the first sign-in by %s sets a password nobody knows, ends the other sessions, and is recorded", async (_, body) => {
+  first();
   expect(await location(post(sameOrigin, body))).toBe("/progress?tab=2");
-  expect(signOut.mock.calls).toEqual([[{ scope: "others" }]]);
-  // Tried twice. If they stay open, nobody is signed in here.
-  signOut.mockReset().mockImplementation(async ({ scope }) => ({ error: scope === "others" ? new AuthApiError("boom", 500, "unexpected_failure") : null }));
-  expect(await location(post(sameOrigin, body))).toBe("/sign-in?expired=1&next=%2Fprogress%3Ftab%3D2");
-  expect(signOut.mock.calls).toEqual([[{ scope: "others" }], [{ scope: "others" }], [{ scope: "local" }]]);
-  expect(logged.mock.calls).toEqual([["Other sessions could not be ended:", "unexpected_failure"]]);
+  expect(updateUserById.mock.calls).toEqual([["u1", { password: expect.stringMatching(/^[\w-]{43}-aA1$/) }], recorded]);
+  expect(endOthers.mock.calls).toEqual([[token("link"), "others"]]);
+  expect(signOut).not.toHaveBeenCalled();
+  const passwords = [updateUserById.mock.calls[0][1].password];
+  await post(sameOrigin, body);
+  expect(updateUserById.mock.calls[2][1].password).not.toBe(passwords[0]);
+  expect(logged).not.toHaveBeenCalled();
 });
 
-test("a link that doesn't sign in ends no session", async () => {
+test.each(ways)("a later sign-in by %s leaves the other devices and the password alone", async (_, body) => {
+  expect(await location(post(sameOrigin, body))).toBe("/progress?tab=2");
+  for (const call of [updateUserById, endOthers, generateLink, signOut]) expect(call).not.toHaveBeenCalled();
+});
+
+/** What the client makes of "session_not_found". */
+const gone = new AuthSessionMissingError();
+
+test("when the new password ended this session too, it is opened again, and only then are the others counted as ended", async () => {
+  first();
+  verifyOtp.mockResolvedValueOnce(session("link")).mockResolvedValueOnce(session("again"));
+  endOthers.mockResolvedValueOnce({ error: gone });
+  expect(await location(post())).toBe("/progress?tab=2");
+  expect(verifyOtp).toHaveBeenLastCalledWith({ type: "email", token_hash: "another" });
+  expect(endOthers.mock.calls).toEqual([[token("link"), "others"], [token("again"), "others"]]);
+  expect(updateUserById).toHaveBeenLastCalledWith(...recorded);
+});
+
+test.each([
+  ["the password can't be set", () => updateUserById.mockResolvedValue({ error: new AuthApiError("boom", 500, "unexpected_failure") }), "unexpected_failure"],
+  ["ending the others fails", () => endOthers.mockResolvedValue({ error: new AuthApiError("boom", 500, "unexpected_failure") }), "unexpected_failure"],
+  // The client's own `signOut` would call these three a success.
+  ["ending the others is refused with 401", () => endOthers.mockResolvedValue({ error: new AuthApiError("no", 401, "no_authorization") }), "no_authorization"],
+  ["ending the others is refused with 403", () => endOthers.mockResolvedValue({ error: new AuthApiError("no", 403, "bad_jwt") }), "bad_jwt"],
+  ["ending the others is refused with 404", () => endOthers.mockResolvedValue({ error: new AuthApiError("no", 404, "user_not_found") }), "user_not_found"],
+  ["this session is gone, and the new one as well", () => endOthers.mockResolvedValue({ error: gone }), "AuthSessionMissingError"],
+  ["this session is gone and can't be opened again", () => (endOthers.mockResolvedValue({ error: gone }), generateLink.mockResolvedValue({ error: new AuthApiError("boom", 500, "unexpected_failure") })), "unexpected_failure"],
+])("nobody is signed in, and nothing is recorded, when %s", async (_, fail, code) => {
+  first();
+  fail();
+  expect(await location(post())).toBe(expired);
+  expect(signOut.mock.calls).toEqual([[{ scope: "local" }]]);
+  expect(updateUserById).not.toHaveBeenCalledWith(...recorded);
+  expect(logged.mock.calls).toEqual([["A first sign-in could not be made safe:", code]]);
+});
+
+test("a sign-in that can't be recorded goes on, and the next one does it again", async () => {
+  first();
+  updateUserById.mockResolvedValueOnce({ error: null }).mockResolvedValueOnce({ error: new AuthApiError("boom", 500, "unexpected_failure") });
+  expect(await location(post())).toBe("/progress?tab=2");
+  expect(logged.mock.calls).toEqual([["The first sign-in could not be recorded:", "unexpected_failure"]]);
+});
+
+test.each(["password", "anonymous"])("a session opened by %s, not by an emailed link, is refused and doesn't count as the first", async (method) => {
+  setSession.mockResolvedValue(session("stranger", {}, method));
+  expect(await location(post(sameOrigin, standard))).toBe(expired);
+  expect(signOut.mock.calls).toEqual([[{ scope: "local" }]]);
+  expect(updateUserById).not.toHaveBeenCalled();
+});
+
+test("a link that doesn't sign in changes nothing", async () => {
   verifyOtp.mockResolvedValue({ error: new AuthApiError("Token has expired or is invalid", 403, "otp_expired") });
   await post();
-  expect(signOut).not.toHaveBeenCalled();
+  for (const call of [signOut, endOthers, updateUserById]) expect(call).not.toHaveBeenCalled();
 });

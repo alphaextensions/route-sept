@@ -54,8 +54,8 @@ export async function signIn(page: Page, email: string, next?: string): Promise<
 }
 
 /**
- * This learner's page on another device: signed in, with nothing else of the first device. Signing in by link ends all other sessions,
- * so this stands for a first device that has signed in again since.
+ * This learner's page on another device: signed in, with nothing else of the first device. It borrows the first
+ * device's session, to save the wait for another mail.
  */
 export async function onSecondDevice(browser: Browser, page: Page, path: string, options: BrowserContextOptions = {}): Promise<Page> {
   const context = await browser.newContext(options);

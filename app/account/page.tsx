@@ -64,8 +64,8 @@ export default async function AccountPage({ searchParams }: PageProps<"/account"
           Signing in
         </h2>
         <p className="max-w-full break-words">
-          You sign in with <strong>{user.email}</strong>. We send a link to it each time, so there is no password. Signing in on
-          another device signs you out here.
+          You sign in with <strong>{user.email}</strong>. We send a link to it each time, so there is no password. You can be
+          signed in on several devices.
         </p>
         <form action={signOut} className="max-sm:w-full">
           <button type="submit" className="btn btn-quiet max-sm:w-full">

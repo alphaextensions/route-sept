@@ -25,7 +25,7 @@ export default async function CallbackPage({ searchParams }: PageProps<"/auth/ca
     <CardPage>
       <h1>Almost there</h1>
       {retry === undefined ? (
-        <p>Press the button to finish signing in. This signs you out on your other devices. What you wrote there stays on them.</p>
+        <p>Press the button to finish signing in.</p>
       ) : (
         <p role="alert" className="warning">We couldn’t sign you in just now. Please try again in a moment.</p>
       )}

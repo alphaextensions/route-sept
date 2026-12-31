@@ -109,30 +109,52 @@ test("Supabase's standard link signs in too, the first time and later, in any br
   }
 });
 
+/** Signed out, the download leads to the sign-in page. */
+const download = async (who: Page) => (await who.request.get("/api/account/export", { maxRedirects: 0 })).status();
+
 test("whoever registered the address first, without its mailbox, is out once the owner signs in", async ({ page, browser }) => {
   const email = newEmail();
   // The local Supabase has "Confirm email" off, as the hosted one must not.
   const key = /^PUBLISHABLE_KEY="(.*)"$/m.exec(execFileSync("npx", ["--no-install", "supabase", "status", "-o", "env"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }))![1];
-  const session = await (
-    await page.request.post("http://127.0.0.1:54321/auth/v1/signup", {
-      headers: { apikey: key }, data: { email, password: `A-${crypto.randomUUID()}` },
-    })
-  ).json();
-  /** Signed out, the download leads to the sign-in page. */
-  const download = async (who: Page) => (await who.request.get("/api/account/export", { maxRedirects: 0 })).status();
+  const auth = (path: string, data: object) => page.request.post(`http://127.0.0.1:54321/auth/v1/${path}`, { headers: { apikey: key }, data });
+  const password = `A-${crypto.randomUUID()}`;
   const stranger = await (await browser.newContext()).newPage();
-  const { access_token, refresh_token } = session;
-  await stranger.request.post("/auth/confirm", { headers: { origin: "http://localhost:3100" }, form: { access_token, refresh_token, next: "/today" } });
+  // Our own sign-in takes only sessions from emailed links...
+  const other = await (await auth("signup", { email: newEmail(), password })).json();
+  const refused = await stranger.request.post("/auth/confirm", {
+    headers: { origin: "http://localhost:3100" }, form: { access_token: other.access_token, refresh_token: other.refresh_token, next: "/today" },
+  });
+  expect(refused.url()).toContain("/sign-in?expired=1");
+  expect(await download(stranger)).toBe(303);
+  // ...so they put theirs in the cookie by hand.
+  const session = await (await auth("signup", { email, password })).json();
+  await stranger.context().addCookies([
+    { name: "sb-127-auth-token", value: `base64-${Buffer.from(JSON.stringify(session)).toString("base64url")}`, domain: "localhost", path: "/", httpOnly: true, secure: true },
+  ]);
   expect(await download(stranger)).toBe(200);
 
   await signIn(page, email);
   expect(await download(page)).toBe(200);
   expect(await download(stranger)).toBe(303);
-  // Nor is there a way back with what they kept.
-  const again = await stranger.request.post("/auth/confirm", { headers: { origin: "http://localhost:3100" }, form: { access_token, refresh_token, next: "/today" } });
-  expect(again.url()).toContain("/sign-in?expired=1");
+  // Nor is there a way back with what they kept, or with their password.
+  expect((await auth("token?grant_type=refresh_token", { refresh_token: session.refresh_token })).status()).toBe(400);
+  expect((await auth("token?grant_type=password", { email, password })).status()).toBe(400);
   expect(await download(page)).toBe(200);
   await stranger.context().close();
+});
+
+test("signing in on another device later leaves this one signed in", async ({ page, browser }) => {
+  test.slow();
+  const email = newEmail();
+  await signIn(page, email);
+  await page.waitForTimeout(5_500);
+  const second = await (await browser.newContext()).newPage();
+  await signIn(second, email);
+  expect(await download(second)).toBe(200);
+  expect(await download(page)).toBe(200);
+  await page.goto("/account");
+  await expect(page.getByText("You can be signed in on several devices.")).toBeVisible();
+  await second.context().close();
 });
 
 test("a callback address with no token shows the expired page", async ({ page }) => {
