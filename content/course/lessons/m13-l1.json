@@ -1,0 +1,412 @@
+{
+  "id": "m13-l1",
+  "minutes": 35,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "Report a statement: «que» and a new point of view",
+      "body": [
+        "To report what someone said, you need three things: a reporting verb, «que», and the speaker's words seen from your side. «Je suis inquiet» becomes «Il dit qu'il est inquiet». The «je» of the speaker becomes «il» or «elle», and «mon» becomes «son».",
+        "English often drops \"that\": \"he says he is worried\". French never drops «que». When you report two ideas, repeat it: «Il dit qu'il est inquiet et que personne ne l'écoute.» Without the second «que», the second idea sounds like your own.",
+        "When the reporting verb is in the present, the tenses don't move. This is the normal case in writing task 3, where you sum up opinions: «l'auteur affirme que», «elle reconnaît que».",
+        "Choose the verb with care, because it says something about the speaker. «Préciser que» adds a detail. «Reconnaître que» admits a weak point. «Prétendre que» tells your reader that you doubt the claim."
+      ],
+      "examples": [
+        {
+          "fr": "Elle affirme que son quartier a changé.",
+          "en": "She states that her neighbourhood has changed.",
+          "note": "«mon quartier» becomes «son quartier»"
+        },
+        {
+          "fr": "Il reconnaît que le projet coûte cher, mais qu'il est utile.",
+          "en": "He admits that the project is expensive but useful.",
+          "note": "«que» comes back for the second idea"
+        },
+        {
+          "fr": "L'entreprise prétend que ses prix n'ont pas augmenté.",
+          "en": "The company claims that its prices have not gone up.",
+          "note": "The writer has doubts"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Match each reporting verb with what it does.",
+      "pairs": [
+        {
+          "left": "reconnaître que",
+          "right": "to admit something"
+        },
+        {
+          "left": "préciser que",
+          "right": "to add an exact detail"
+        },
+        {
+          "left": "prétendre que",
+          "right": "to claim something doubtful"
+        },
+        {
+          "left": "rappeler que",
+          "right": "to repeat a known fact"
+        },
+        {
+          "left": "promettre que",
+          "right": "to commit to an action"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "A doctor speaks about himself. Which sentence reports his words?",
+      "context": "« Je prends ma retraite et mon collègue reprend mes patients. »",
+      "options": [
+        "Le médecin annonce qu'il prend sa retraite et que son collègue reprend ses patients.",
+        "Le médecin annonce que je prends ma retraite et que mon collègue reprend mes patients.",
+        "Le médecin annonce s'il prend sa retraite et si son collègue reprend ses patients.",
+        "Le médecin annonce qu'il prend ma retraite et que mon collègue reprend ses patients."
+      ],
+      "answer": 0,
+      "why": "You are now the one speaking, so «je» becomes «il», and «ma», «mon», «mes» become «sa», «son», «ses». If you keep «je prends ma retraite», you say that you are the one retiring. «S'il» would report a question, and this is a statement."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Report two ideas from the same person.",
+      "words": [
+        "La ministre",
+        "précise que",
+        "l'hôpital",
+        "ouvrira au printemps",
+        "et",
+        "qu'il manque",
+        "encore des infirmières"
+      ],
+      "en": "The minister states that the hospital will open in the spring and that nurses are still needed.",
+      "why": "«Que» introduces the first idea and comes back, as «qu'», before the second one. The reporting verb is in the present, so the future «ouvrira» stays."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "Report a question or an order",
+      "body": [
+        "A yes or no question is reported with «si», which means \"whether\" here. «Est-ce que vous travaillez ?» becomes «Il me demande si je travaille». Before «il» and «ils», write «s'il» and «s'ils», but keep «si elle» and «si on».",
+        "If the question starts with «où», «quand», «comment», «pourquoi», «combien», «quel» or «qui», keep that word. Two forms change: «qu'est-ce que», or «que» alone, becomes «ce que», and «qu'est-ce qui» becomes «ce qui».",
+        "A reported question is no longer a question. Take out «est-ce que», go back to the order subject, then verb, and end with a full stop.",
+        "An order becomes «de» and the infinitive: «Signez ici» gives «Elle me dit de signer ici». In the negative, the two parts stay together before the infinitive: «Elle me dit de ne pas signer»."
+      ],
+      "examples": [
+        {
+          "fr": "Il veut savoir où j'ai étudié.",
+          "en": "He wants to know where I studied.",
+          "note": "from «Où avez-vous étudié ?»"
+        },
+        {
+          "fr": "Elle me demande ce que je pense du projet.",
+          "en": "She asks me what I think of the project.",
+          "note": "from «Qu'est-ce que vous pensez du projet ?»"
+        },
+        {
+          "fr": "On nous conseille de ne pas attendre.",
+          "en": "We are advised not to wait.",
+          "note": "from «N'attendez pas»"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Report the question. One word is missing.",
+      "sentence": "« Avez-vous une assurance ? » → L'agent lui demande ___ elle a une assurance.",
+      "answers": [
+        "si"
+      ],
+      "why": "The answer would be yes or no, so the link is «si». There is no elision before «elle»: only «il» and «ils» turn «si» into «s'». «Que» would introduce a statement, not a question."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "Report the question. Two words are missing.",
+      "sentence": "« Qu'est-ce qui vous inquiète ? » → La médecin lui demande ___ l'inquiète.",
+      "answers": [
+        "ce qui"
+      ],
+      "why": "«Qu'est-ce qui» asks about the subject of the verb, and it becomes «ce qui». «Ce que» would need another subject after it, as in «ce que vous craignez»."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "Which sentence reports this advice correctly?",
+      "context": "« Ne signez rien avant demain. »",
+      "options": [
+        "Le conseiller leur dit de ne rien signer avant demain.",
+        "Le conseiller leur dit de ne pas rien signer avant demain.",
+        "Le conseiller leur dit à ne rien signer avant demain.",
+        "Le conseiller leur dit s'ils ne signent rien avant demain."
+      ],
+      "answer": 0,
+      "why": "An order is reported with «de» and the infinitive, never with «à» after «dire». «Ne» and «rien» stay together before the infinitive, «ne rien signer», and «rien» already holds the negative, so «pas» can't be added. «S'ils» reports a yes or no question, and nobody is asking one."
+    },
+    {
+      "id": "m2",
+      "type": "match",
+      "prompt": "At an interview, someone asks you questions. Match each question with its report.",
+      "pairs": [
+        {
+          "left": "Où habitez-vous ?",
+          "right": "Elle me demande où j'habite."
+        },
+        {
+          "left": "Est-ce que vous habitez seul ?",
+          "right": "Elle me demande si j'habite seul."
+        },
+        {
+          "left": "Qu'est-ce que vous cherchez ?",
+          "right": "Elle me demande ce que je cherche."
+        },
+        {
+          "left": "Qu'est-ce qui vous a décidé à venir ?",
+          "right": "Elle me demande ce qui m'a décidé à venir."
+        },
+        {
+          "left": "Qui vous a aidé ?",
+          "right": "Elle me demande qui m'a aidé."
+        }
+      ]
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "The reporting verb is in the past: move one step back",
+      "body": [
+        "After «il a dit que» or «elle expliquait que», each tense moves one step into the past. The present becomes the imparfait. The passé composé becomes the plus-que-parfait. The future becomes the conditional. The imparfait, the plus-que-parfait and the conditional are already there, so they stay.",
+        "Time words move too when the day has changed: «aujourd'hui» becomes «ce jour-là», «hier» becomes «la veille», «demain» becomes «le lendemain», and «la semaine prochaine» becomes «la semaine suivante».",
+        "You learned that the conditional never follows «si». That rule is for conditions. When «si» means \"whether\", the conditional is normal: «Il m'a demandé si je viendrais».",
+        "One freedom: if the fact is still true as you speak, French often keeps the present, as in «Elle m'a dit que son fils est allergique au lait». In the exam, the shifted tense is the safe choice."
+      ],
+      "examples": [
+        {
+          "fr": "« Je suis malade. » → Il a dit qu'il était malade.",
+          "en": "\"I am ill.\" → He said he was ill.",
+          "note": "présent → imparfait"
+        },
+        {
+          "fr": "« J'ai perdu mon permis. » → Elle a dit qu'elle avait perdu son permis.",
+          "en": "\"I have lost my licence.\" → She said she had lost her licence.",
+          "note": "passé composé → plus-que-parfait"
+        },
+        {
+          "fr": "« Je vous appellerai demain. » → Il a dit qu'il m'appellerait le lendemain.",
+          "en": "\"I will call you tomorrow.\" → He said he would call me the next day.",
+          "note": "futur → conditionnel, «demain» → «le lendemain»"
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "type": "gap",
+      "prompt": "Report the words and shift the tense.",
+      "sentence": "« Je travaille de nuit. » → Cette année-là, l'infirmière m'a expliqué qu'elle ___ de nuit. (travailler)",
+      "answers": [
+        "travaillait"
+      ],
+      "why": "The reporting verb «a expliqué» is in the past, so the present «travaille» becomes the imparfait «travaillait»."
+    },
+    {
+      "id": "g4",
+      "type": "gap",
+      "prompt": "Report the words and shift the tense.",
+      "sentence": "« Nous avons reçu votre dossier. » → Ce jour-là, les agents m'ont confirmé qu'ils ___ mon dossier. (recevoir)",
+      "answers": [
+        "avaient reçu"
+      ],
+      "why": "The file arrived before the agents spoke. The passé composé «avons reçu» becomes the plus-que-parfait: «avoir» in the imparfait, then the participle, «avaient reçu»."
+    },
+    {
+      "id": "g5",
+      "type": "gap",
+      "prompt": "Report the promise and shift the tense.",
+      "sentence": "« Les travaux commenceront lundi. » → Le maire avait promis que les travaux ___ le lundi suivant. (commencer)",
+      "answers": [
+        "commenceraient"
+      ],
+      "why": "After a past verb, the future becomes the conditional: «commenceront» gives «commenceraient». Here the conditional is a future seen from the past, not something imagined."
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "Amina tells you this in June. You report it in September. Which sentence is correct?",
+      "context": "« Je suis venue hier, mais c'était fermé. »",
+      "options": [
+        "Elle a raconté qu'elle était venue la veille, mais que c'était fermé.",
+        "Elle a raconté qu'elle viendrait la veille, mais que c'était fermé.",
+        "Elle a raconté qu'elle était venue le lendemain, mais que c'était fermé.",
+        "Elle a raconté qu'elle est venue demain, mais que c'était fermé."
+      ],
+      "answer": 0,
+      "why": "The passé composé becomes «était venue», and «hier» becomes «la veille», the day before. The imparfait «c'était» doesn't move. «Viendrait» reports a future, «le lendemain» is the day after, and «demain» can't go with a past action."
+    },
+    {
+      "id": "c4",
+      "type": "choice",
+      "prompt": "Which sentence reports the bank's question correctly?",
+      "context": "« Pourrez-vous rembourser ce prêt ? »",
+      "options": [
+        "La banque lui a demandé s'il pourrait rembourser ce prêt.",
+        "La banque lui a demandé qu'il pourrait rembourser ce prêt.",
+        "La banque lui a demandé s'il pourrait-il rembourser ce prêt.",
+        "La banque lui a demandé si il pourrait rembourser ce prêt."
+      ],
+      "answer": 0,
+      "why": "A yes or no question takes «si», which elides before «il»: «s'il», not «si il». The future becomes the conditional «pourrait». «Que» can't report a question, and the inversion of «pourrait-il» belongs to a direct question."
+    },
+    {
+      "id": "o2",
+      "type": "order",
+      "prompt": "Report a statement made in court.",
+      "words": [
+        "Le témoin",
+        "a affirmé",
+        "qu'il",
+        "n'avait",
+        "jamais",
+        "vu",
+        "l'accusé"
+      ],
+      "en": "The witness stated that he had never seen the accused.",
+      "why": "«Je n'ai jamais vu» becomes «il n'avait jamais vu», in the plus-que-parfait. «Jamais» stands between «avait» and the participle."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen, then write the sentence.",
+      "text": "Elle m'a demandé si j'avais déjà travaillé au Canada.",
+      "en": "She asked me whether I had already worked in Canada."
+    },
+    {
+      "id": "l1",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Alors, ce rendez-vous à la clinique ?"
+        },
+        {
+          "voice": "M",
+          "text": "Reporté. La secrétaire m'a dit que le médecin était malade et qu'il ne reviendrait pas avant lundi."
+        },
+        {
+          "voice": "F",
+          "text": "Elle t'a proposé une autre solution ?"
+        },
+        {
+          "voice": "M",
+          "text": "Elle m'a demandé si je voulais voir une infirmière demain matin. J'ai répondu que je préférais attendre le médecin. Mais ma femme m'a rappelé que j'avais promis de ne plus repousser cet examen. Alors, j'ai téléphoné de nouveau à la clinique et j'ai dit que j'avais changé d'avis."
+        },
+        {
+          "voice": "F",
+          "text": "Et il restait de la place ?"
+        },
+        {
+          "voice": "M",
+          "text": "Heureusement, oui."
+        }
+      ],
+      "question": "Que va faire l'homme ?",
+      "options": [
+        "Voir une infirmière demain matin.",
+        "Attendre le retour du médecin.",
+        "Repousser son examen à lundi.",
+        "Chercher une autre clinique."
+      ],
+      "answer": 0,
+      "why": "His first answer was «je préférais attendre le médecin», but then he told the clinic «que j'avais changé d'avis», so he takes the offer: «voir une infirmière demain matin». «Lundi» is only the earliest day the doctor could return, and he calls the same clinic again."
+    },
+    {
+      "id": "w1",
+      "type": "write",
+      "task": 1,
+      "prompt": "Votre amie Lina vit encore à Halifax et cherche un logement dans votre ville. Vous avez visité un appartement pour elle. Écrivez-lui un message : racontez ce que le propriétaire vous a dit et ce qu'il vous a demandé, puis donnez votre avis sur l'appartement.",
+      "minWords": 60,
+      "maxWords": 120,
+      "checklist": [
+        "I reported at least two statements and one question.",
+        "I used «que» before every reported statement.",
+        "After a past reporting verb, I shifted the tenses.",
+        "I gave my opinion of the apartment.",
+        "My message has a greeting, a close and 60 to 120 words."
+      ],
+      "modelAnswer": "Salut Lina,\n\nHier soir, j'ai visité l'appartement de la rue Cartier. Le propriétaire, monsieur Roy, m'a dit que le chauffage était compris et que la cuisine avait été refaite l'an dernier. Il m'a demandé si tu avais un animal et combien de personnes vivraient dans le logement. Je lui ai répondu que tu étais seule, sans chien ni chat. Il a ajouté qu'il donnerait sa réponse vendredi et m'a conseillé de lui envoyer vite une copie de ton contrat de travail.\n\nÀ mon avis, c'est une belle occasion : les pièces sont claires et la rue est calme. Appelle-le demain !\n\nBises,\nSamir"
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "Elle affirme que la situation s'améliore.",
+      "en": "She states that the situation is improving.",
+      "also": [
+        "Elle déclare que la situation s'améliore."
+      ]
+    },
+    {
+      "fr": "Il reconnaît que ce n'est pas facile.",
+      "en": "He admits that it isn't easy.",
+      "also": [
+        "Il admet que ce n'est pas facile.",
+        "Il reconnaît que ce n'est pas simple."
+      ]
+    },
+    {
+      "fr": "Il m'a dit qu'il était d'accord.",
+      "en": "He told me he agreed.",
+      "also": [
+        "Il m'a dit être d'accord."
+      ]
+    },
+    {
+      "fr": "Elle m'a expliqué qu'elle avait changé d'avis.",
+      "en": "She explained to me that she had changed her mind."
+    },
+    {
+      "fr": "On m'a promis que ce serait prêt lundi.",
+      "en": "I was promised it would be ready on Monday.",
+      "also": [
+        "On m'a promis que ça serait prêt lundi."
+      ]
+    },
+    {
+      "fr": "Il m'a demandé si j'étais disponible.",
+      "en": "He asked me whether I was available.",
+      "also": [
+        "Il m'a demandé si j'étais libre."
+      ]
+    },
+    {
+      "fr": "Elle voulait savoir ce que j'en pensais.",
+      "en": "She wanted to know what I thought of it.",
+      "also": [
+        "Elle voulait savoir ce que je pensais de ça."
+      ]
+    },
+    {
+      "fr": "Je lui ai demandé ce qui s'était passé.",
+      "en": "I asked him what had happened.",
+      "also": [
+        "Je lui ai demandé ce qui était arrivé.",
+        "Je lui ai demandé ce qu'il s'était passé."
+      ]
+    },
+    {
+      "fr": "On m'a conseillé de ne pas attendre.",
+      "en": "I was advised not to wait."
+    },
+    {
+      "fr": "J'ai répondu que j'allais y réfléchir.",
+      "en": "I answered that I was going to think about it.",
+      "also": [
+        "J'ai répondu que j'allais y penser."
+      ]
+    }
+  ]
+}

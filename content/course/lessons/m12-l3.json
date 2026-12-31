@@ -196,7 +196,7 @@
         "Passer par la sortie la plus proche du bâtiment"
       ],
       "answer": 0,
-      "why": "«J'ai plus confiance dans le métro» and «partir plus tôt» give the answer. He turns down the lift politely with «c'est gentil, mais», and the nearest exit «est fermée»."
+      "why": "«J'ai plus confiance dans le métro» and «partir plus tôt» give the answer. He turns down the ride politely with «c'est gentil, mais», and the nearest exit «est fermée»."
     },
     {
       "id": "e3",
@@ -293,7 +293,10 @@
   "phrases": [
     {
       "fr": "Voici les documents que vous m'avez demandés.",
-      "en": "Here are the documents you asked me for."
+      "en": "Here are the documents you asked me for.",
+      "also": [
+        "Voici les documents que tu m'as demandés."
+      ]
     },
     {
       "fr": "Je cherche la salle d'examen, s'il vous plaît.",
@@ -301,39 +304,77 @@
     },
     {
       "fr": "Pourriez-vous me confirmer l'adresse ?",
-      "en": "Could you confirm the address for me?"
+      "en": "Could you confirm the address for me?",
+      "also": [
+        "Est-ce que vous pourriez me confirmer l'adresse ?",
+        "Vous pourriez me confirmer l'adresse ?",
+        "Pourrais-tu me confirmer l'adresse ?"
+      ]
     },
     {
       "fr": "Je voudrais savoir quels documents je dois apporter.",
-      "en": "I would like to know which documents I have to bring."
+      "en": "I would like to know which documents I have to bring.",
+      "also": [
+        "J'aimerais savoir quels documents je dois apporter.",
+        "Je voudrais savoir quels documents il faut apporter.",
+        "J'aimerais savoir quels documents il faut apporter.",
+        "Je voudrais savoir quels documents apporter."
+      ]
     },
     {
       "fr": "Excusez-moi, je n'entends rien.",
-      "en": "Excuse me, I can't hear anything."
+      "en": "Excuse me, I can't hear anything.",
+      "also": [
+        "Pardon, je n'entends rien."
+      ]
     },
     {
       "fr": "Excusez-moi, je n'ai pas bien compris la consigne.",
-      "en": "Excuse me, I didn't quite understand the instruction."
+      "en": "Excuse me, I didn't quite understand the instruction.",
+      "also": [
+        "Pardon, je n'ai pas bien compris la consigne.",
+        "Excusez-moi, je n'ai pas tout à fait compris la consigne.",
+        "Pardon, je n'ai pas tout à fait compris la consigne."
+      ]
     },
     {
       "fr": "Je reprends mes erreurs les plus fréquentes.",
-      "en": "I go back over my most frequent mistakes."
+      "en": "I go back over my most frequent mistakes.",
+      "also": [
+        "Je reviens sur mes erreurs les plus fréquentes.",
+        "Je revois mes erreurs les plus fréquentes."
+      ]
     },
     {
       "fr": "La veille, je lève le pied.",
-      "en": "The day before, I ease off."
+      "en": "The day before, I ease off.",
+      "also": [
+        "Le jour d'avant, je lève le pied."
+      ]
     },
     {
       "fr": "Je prépare tout afin de ne rien oublier.",
-      "en": "I get everything ready so as not to forget anything."
+      "en": "I get everything ready so as not to forget anything.",
+      "also": [
+        "Je prépare tout pour ne rien oublier."
+      ]
     },
     {
       "fr": "Tu as bien fait de vérifier.",
-      "en": "You were right to check."
+      "en": "You were right to check.",
+      "also": [
+        "Vous avez bien fait de vérifier.",
+        "Tu as eu raison de vérifier.",
+        "Vous avez eu raison de vérifier."
+      ]
     },
     {
       "fr": "Je vais simplement partir plus tôt.",
-      "en": "I'm going to leave earlier, that's all."
+      "en": "I'm going to leave earlier, that's all.",
+      "also": [
+        "Je vais juste partir plus tôt.",
+        "Je vais partir plus tôt, c'est tout."
+      ]
     }
   ]
 }

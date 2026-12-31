@@ -269,47 +269,95 @@
   "phrases": [
     {
       "fr": "en magasin seulement",
-      "en": "in store only"
+      "en": "in store only",
+      "also": [
+        "seulement en magasin",
+        "en magasin uniquement",
+        "uniquement en magasin"
+      ]
     },
     {
       "fr": "à partir de 39 $",
-      "en": "from $39"
+      "en": "from $39",
+      "also": [
+        "à partir de 39 dollars",
+        "à partir de trente-neuf dollars",
+        "dès 39 $"
+      ]
     },
     {
       "fr": "sur présentation de la carte",
-      "en": "when you show the card"
+      "en": "when you show the card",
+      "also": [
+        "en présentant la carte"
+      ]
     },
     {
       "fr": "jusqu'à épuisement des stocks",
-      "en": "while stocks last"
+      "en": "while stocks last",
+      "also": [
+        "jusqu'à épuisement du stock",
+        "dans la limite des stocks disponibles"
+      ]
     },
     {
       "fr": "Cette offre ne s'applique pas aux articles en solde.",
-      "en": "This offer does not apply to sale items."
+      "en": "This offer does not apply to sale items.",
+      "also": [
+        "Cette offre ne s'applique pas aux articles soldés.",
+        "Cette offre n'est pas valable pour les articles en solde.",
+        "Cette offre n'est pas valable sur les articles en solde."
+      ]
     },
     {
       "fr": "chauffage compris",
-      "en": "heating included"
+      "en": "heating included",
+      "also": [
+        "chauffage inclus"
+      ]
     },
     {
       "fr": "à la charge du locataire",
-      "en": "paid by the tenant"
+      "en": "paid by the tenant",
+      "also": [
+        "aux frais du locataire",
+        "payé par le locataire",
+        "à la charge de la locataire"
+      ]
     },
     {
       "fr": "Une première expérience serait un atout.",
-      "en": "Some experience would be a plus."
+      "en": "Some experience would be a plus.",
+      "also": [
+        "Un peu d'expérience serait un atout.",
+        "Une certaine expérience serait un atout.",
+        "Une expérience serait un atout."
+      ]
     },
     {
       "fr": "Permis de conduire exigé.",
-      "en": "A driver's licence is required."
+      "en": "A driver's licence is required.",
+      "also": [
+        "Un permis de conduire est exigé.",
+        "Le permis de conduire est exigé.",
+        "Permis de conduire obligatoire.",
+        "Un permis de conduire est obligatoire.",
+        "Permis de conduire requis."
+      ]
     },
     {
       "fr": "annuler sans frais",
-      "en": "to cancel free of charge"
+      "en": "to cancel free of charge",
+      "also": [
+        "annuler gratuitement"
+      ]
     },
     {
       "fr": "un samedi sur deux",
-      "en": "every other Saturday"
+      "en": "every other Saturday",
+      "also": [
+        "tous les deux samedis"
+      ]
     }
   ]
 }

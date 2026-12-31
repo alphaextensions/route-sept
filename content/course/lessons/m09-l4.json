@@ -160,7 +160,7 @@
       "type": "explain",
       "title": "Sounds: a few regular changes",
       "body": [
-        "An accent is not random. It changes certain sounds, nearly always in the same way. Your device's voice may not have these sounds, so read these descriptions, then listen for them on Radio-Canada or in a series.",
+        "An accent is not random. It changes certain sounds, nearly always in the same way. Take this part as information: you can't learn an accent by reading about it, and your device's voice may not have these sounds. Read the descriptions, then listen for them on Radio-Canada or in a series.",
         "First, «t» and «d» take a light «s» or «z» sound before the sounds «i» and «u». «Tu» is close to «tsu», and «mardi» is close to «mardzi». This is very common in Québec, in careful speech too.",
         "Second, some long vowels glide, especially in informal speech: in «fête» or «neige», the vowel can change a little before it ends. Short «i», «u» and «ou» before many final consonants are more relaxed, as in «vite» or «route».",
         "Last, a point of grammar: in informal speech, a small «tu» after the verb can mark a yes or no question. It does not mean “you”: «C'est-tu loin ?» is «Est-ce que c'est loin ?»."
@@ -381,47 +381,111 @@
   "phrases": [
     {
       "fr": "Qu'est-ce que tu fais en fin de semaine ?",
-      "en": "What are you doing this weekend?"
+      "en": "What are you doing this weekend?",
+      "also": [
+        "Qu'est-ce que tu fais cette fin de semaine ?",
+        "Que fais-tu en fin de semaine ?",
+        "Tu fais quoi en fin de semaine ?",
+        "Qu'est-ce que vous faites en fin de semaine ?",
+        "Que faites-vous en fin de semaine ?",
+        "Qu'est-ce que tu fais ce week-end ?"
+      ]
     },
     {
       "fr": "On va magasiner samedi.",
-      "en": "We're going shopping on Saturday."
+      "en": "We're going shopping on Saturday.",
+      "also": [
+        "Nous allons magasiner samedi.",
+        "On magasine samedi.",
+        "On va faire du magasinage samedi.",
+        "On va faire les magasins samedi."
+      ]
     },
     {
       "fr": "Je t'envoie un courriel.",
-      "en": "I'll send you an email."
+      "en": "I'll send you an email.",
+      "also": [
+        "Je vous envoie un courriel.",
+        "Je vais t'envoyer un courriel.",
+        "Je vais vous envoyer un courriel.",
+        "Je t'enverrai un courriel.",
+        "Je vous enverrai un courriel."
+      ]
     },
     {
       "fr": "Je te rappelle tantôt.",
-      "en": "I'll call you back in a little while."
+      "en": "I'll call you back in a little while.",
+      "also": [
+        "Je vous rappelle tantôt.",
+        "Je te rappellerai tantôt.",
+        "Je vous rappellerai tantôt.",
+        "Je vais te rappeler tantôt.",
+        "Je te rappelle tout à l'heure.",
+        "Je vous rappelle tout à l'heure."
+      ]
     },
     {
       "fr": "On soupe à quelle heure ?",
-      "en": "What time are we having supper?"
+      "en": "What time are we having supper?",
+      "also": [
+        "À quelle heure est-ce qu'on soupe ?",
+        "À quelle heure on soupe ?",
+        "À quelle heure soupe-t-on ?",
+        "Nous soupons à quelle heure ?",
+        "À quelle heure soupons-nous ?"
+      ]
     },
     {
       "fr": "Il y a un dépanneur au coin de la rue.",
-      "en": "There's a convenience store on the corner."
+      "en": "There's a convenience store on the corner.",
+      "also": [
+        "Il y a un dépanneur au coin."
+      ]
     },
     {
       "fr": "C'est trop dispendieux pour moi.",
-      "en": "It's too expensive for me."
+      "en": "It's too expensive for me.",
+      "also": [
+        "C'est trop cher pour moi."
+      ]
     },
     {
       "fr": "Je ne suis pas disponible présentement.",
-      "en": "I'm not available at the moment."
+      "en": "I'm not available at the moment.",
+      "also": [
+        "Présentement, je ne suis pas disponible.",
+        "Je ne suis pas disponible en ce moment.",
+        "Je ne suis pas disponible actuellement.",
+        "Je ne suis pas disponible pour le moment."
+      ]
     },
     {
       "fr": "On a jasé toute la soirée.",
-      "en": "We chatted all evening."
+      "en": "We chatted all evening.",
+      "also": [
+        "Nous avons jasé toute la soirée.",
+        "On a bavardé toute la soirée.",
+        "Nous avons bavardé toute la soirée.",
+        "On a discuté toute la soirée."
+      ]
     },
     {
       "fr": "Pourriez-vous répéter plus lentement, s'il vous plaît ?",
-      "en": "Could you repeat that more slowly, please?"
+      "en": "Could you repeat that more slowly, please?",
+      "also": [
+        "Pourriez-vous répéter cela plus lentement, s'il vous plaît ?",
+        "Pourriez-vous répéter ça plus lentement, s'il vous plaît ?",
+        "Est-ce que vous pourriez répéter plus lentement, s'il vous plaît ?",
+        "Vous pourriez répéter plus lentement, s'il vous plaît ?",
+        "Pourrais-tu répéter plus lentement, s'il te plaît ?"
+      ]
     },
     {
       "fr": "Il me faut un peu de temps pour m'habituer à l'accent.",
-      "en": "I need a little time to get used to the accent."
+      "en": "I need a little time to get used to the accent.",
+      "also": [
+        "J'ai besoin d'un peu de temps pour m'habituer à l'accent."
+      ]
     }
   ]
 }

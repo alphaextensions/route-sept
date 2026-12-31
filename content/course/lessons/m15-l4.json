@@ -1,0 +1,433 @@
+{
+  "id": "m15-l4",
+  "minutes": 35,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "An idea is built in steps",
+      "body": [
+        "A lecture on an abstract subject feels hard because no story carries you. But an explanation has steps, and the same ones come back often: an example, a question, the idea and its name, a limit, a consequence. Know the step, and you know what to do with the sentence.",
+        "Don't wait for the name of the idea. «Le biais de confirmation» may mean nothing to you, and the example has already explained it. If you understood the example, you have the idea.",
+        "Listen for definitions by contrast. «Ce n'est pas que les gens mentent, c'est que leur mémoire change» first removes a wrong explanation, then gives the right one. The same goes for «non pas… mais» and «on croit que… en réalité». Wrong options often repeat the explanation that was removed."
+      ],
+      "examples": [
+        {
+          "fr": "Imaginez deux personnes qui lisent le même article.",
+          "en": "Imagine two people reading the same article.",
+          "note": "The example"
+        },
+        {
+          "fr": "C'est ce qu'on appelle un biais.",
+          "en": "This is what we call a bias.",
+          "note": "The name of the idea"
+        },
+        {
+          "fr": "Ce n'est pas qu'ils refusent d'écouter, c'est qu'ils ont peur.",
+          "en": "It isn't that they refuse to listen, it's that they are afraid.",
+          "note": "The first idea is removed, the second is kept"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Match each sentence from a lecture with its step.",
+      "pairs": [
+        {
+          "left": "Imaginez une salle où tout le monde se tait.",
+          "right": "An example to start from"
+        },
+        {
+          "left": "Comment expliquer ce silence ?",
+          "right": "The question to answer"
+        },
+        {
+          "left": "C'est ce qu'on appelle l'effet de groupe.",
+          "right": "The name of the idea"
+        },
+        {
+          "left": "Autrement dit, chacun attend que les autres parlent.",
+          "right": "The idea in simpler words"
+        },
+        {
+          "left": "Cela ne vaut pas dans toutes les situations.",
+          "right": "A limit"
+        }
+      ]
+    },
+    {
+      "id": "l1",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Les jours où l'on vend le plus de crème glacée, on compte aussi plus de noyades. Faut-il interdire la crème glacée ? Personne ne le propose, parce que chacun devine une troisième invitée : la chaleur. Elle attire les gens vers les glaces, et vers les lacs."
+        },
+        {
+          "voice": "M",
+          "text": "L'ennui, c'est que cette invitée se présente rarement. On lit que les propriétaires de chiens vivent plus longtemps, et on pense déjà à en adopter un. Avant de courir au refuge, demandez-vous qui manque sur la photo."
+        }
+      ],
+      "question": "Selon ce professeur, que faut-il faire quand deux faits vont ensemble ?",
+      "options": [
+        "Chercher une autre cause, qui explique les deux.",
+        "Conclure que le premier provoque le second.",
+        "Refuser de croire les chiffres annoncés.",
+        "Faire confiance à sa propre expérience."
+      ],
+      "answer": 0,
+      "why": "The example gives the idea: heat explains both the ice cream and the drownings. «Qui manque sur la photo» is the same idea as an image: look for the missing cause. Adopting a dog because owners live longer is the quick conclusion he warns against, and he never says that the figures are false."
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Complete with the word that brings in the right explanation after the wrong one.",
+      "sentence": "On n'hésite pas parce qu'on est faible, ___ parce qu'on réfléchit.",
+      "answers": [
+        "mais"
+      ],
+      "why": "«Ne… pas parce que…, mais parce que…» removes one explanation and keeps the other. The speaker's idea follows «mais»."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "Join two distant clues",
+      "body": [
+        "In a long recording, what is implied often rests on two passages far apart. A fact near the start means little on its own. A sentence near the end gives it its meaning. Neither one states the conclusion.",
+        "So when a detail seems strange or useless, keep it. The speaker chose it. A teacher who mentions an empty chair at the start will probably come back to it. When you hear the echo, join the two.",
+        "To check your conclusion, name both clues: “she said this, then that, so…”. If you have only one clue, or need an extra story, the option goes too far."
+      ],
+      "examples": [
+        {
+          "fr": "Le lundi, ma salle d'attente est pleine. … Ce lundi-là, j'ai pu lire tout un roman.",
+          "en": "On Mondays, my waiting room is full. … That Monday, I was able to read a whole novel.",
+          "note": "Two clues: that day, hardly anyone came"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "What does this professor imply about her students?",
+      "context": "Nos étudiants apprennent les règles de la recherche en première année. En quatrième année, je leur demande ce qu'ils ont oublié de vérifier. Le silence est long.",
+      "options": [
+        "They know the rules but don't always apply them.",
+        "They have never been taught the rules.",
+        "They are too proud to accept a question from a teacher.",
+        "They no longer need her advice."
+      ],
+      "answer": 0,
+      "why": "Join two clues: they learn the rules «en première année», and three years later «le silence est long» when she asks what they forgot to check. So the knowledge is there, but not the habit. Pride is an extra story: the silence shows only that they have forgotten something."
+    },
+    {
+      "id": "l2",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Imaginons une expérience très simple. On fait lire le même dossier à deux groupes qui pensent le contraire l'un de l'autre. Ce dossier contient deux études : l'une donne raison au premier groupe, l'autre au second. On voudrait que chacun reparte avec un doute. Or il est bien possible que chacun reparte plus sûr de lui."
+        },
+        {
+          "voice": "F",
+          "text": "Que se serait-il passé ? Les lecteurs auraient bien lu les deux études. Mais ils auraient examiné l'une à la loupe, pour y trouver des défauts, et accueilli l'autre comme une vieille amie. C'est ce qu'on appelle le biais de confirmation."
+        },
+        {
+          "voice": "F",
+          "text": "On croit souvent qu'il touche surtout les gens peu instruits. Rien n'est moins sûr : quand on sait argumenter, on trouve plus facilement de bonnes raisons de ne pas changer d'avis."
+        },
+        {
+          "voice": "F",
+          "text": "Que faire, alors ? Je propose à mes étudiants un exercice modeste : devant un article qui leur plaît, chercher ce qu'ils lui reprocheraient s'il disait le contraire. Ils n'aiment pas beaucoup cet exercice. Je crois que c'est bon signe."
+        }
+      ],
+      "question": "Que laisse entendre la conférencière au sujet de ses étudiants ?",
+      "options": [
+        "L'exercice les amène à douter de leurs propres idées.",
+        "L'exercice est trop difficile pour leur niveau.",
+        "Leurs études les protègent contre ce biais.",
+        "Ils manquent d'informations pour juger un article."
+      ],
+      "answer": 0,
+      "why": "Two clues: the bias makes us welcome what pleases us «comme une vieille amie», and the students dislike the exercise, which is «bon signe». It is unpleasant because it works on their own beliefs. «Rien n'est moins sûr» removes the idea that education protects people. In the experiment she imagines, readers have both studies, so information is not what they lack."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Build the lecturer's warning to people who argue well.",
+      "words": [
+        "Plus on sait argumenter",
+        "plus on trouve",
+        "de bonnes raisons",
+        "de ne pas",
+        "changer",
+        "d'avis"
+      ],
+      "en": "The better you can argue, the more good reasons you find not to change your mind.",
+      "why": "«Plus…, plus…» links two things that grow together. Before an infinitive, «ne pas» stays in one piece: «ne pas changer»."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "When the guest changes the question",
+      "body": [
+        "In an interview on ideas, a good guest doesn't always answer the question. «Je poserais la question autrement» or «c'est exactement ce que je dis» takes it over. The second one is a clever move: the guest turns an objection into support.",
+        "Guests also reason with images. A gardener, a bridge, a key: the image is the argument. Translate it back at once. Ask who the gardener is here, and what the garden is. Then drop the image and keep the idea.",
+        "The options will not repeat the image. They give the idea in plain words, so you will recognise it if you have done the translation. An option that stays with the image is usually a trap."
+      ],
+      "examples": [
+        {
+          "fr": "Je poserais la question autrement.",
+          "en": "I would put the question differently.",
+          "note": "The guest rejects the frame"
+        },
+        {
+          "fr": "On vous dira que c'est trop cher. — C'est exactement ce que je dis.",
+          "en": "People will tell you it's too expensive. — That is exactly my point.",
+          "note": "The objection becomes support"
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Docteure Rahimi, vous étudiez les épidémies. Un jour, les spécialistes disent une chose, et six mois plus tard, une autre. Comment voulez-vous que les gens vous croient ?"
+        },
+        {
+          "voice": "F",
+          "text": "Je poserais la question autrement. Si votre mécanicien change d'avis après avoir ouvert le moteur, est-ce que vous vous méfiez de lui ? Vous vous méfieriez plutôt s'il n'ouvrait rien."
+        },
+        {
+          "voice": "M",
+          "text": "Vous n'avez donc rien à vous reprocher ?"
+        },
+        {
+          "voice": "F",
+          "text": "Si, et ce n'est pas un détail. Nous avons parfois dit « nous savons » quand il fallait dire « nous pensons, pour l'instant ». Nous avions peur d'inquiéter. Alors, quand l'avis change, les gens ont l'impression qu'on leur a menti."
+        },
+        {
+          "voice": "M",
+          "text": "Croyez-vous qu'ils supportent le doute ?"
+        },
+        {
+          "voice": "F",
+          "text": "Mes patients le supportent très bien, tant que je leur dis ce que nous ferons demain. Ce qu'ils ne me pardonneraient pas, c'est d'apprendre mon hésitation par quelqu'un d'autre."
+        },
+        {
+          "voice": "M",
+          "text": "Et que conseillez-vous à vos jeunes collègues, avant une entrevue ?"
+        },
+        {
+          "voice": "F",
+          "text": "De préparer une seule phrase : « voici ce qui nous ferait changer d'avis »."
+        }
+      ],
+      "question": "Selon cette spécialiste, comment garde-t-on la confiance du public ?",
+      "options": [
+        "En disant clairement ce qu'on ne sait pas encore.",
+        "En évitant de changer d'avis trop souvent.",
+        "En rassurant les gens avant de les informer.",
+        "En laissant les médecins parler à leurs patients."
+      ],
+      "answer": 0,
+      "why": "Three passages point the same way: saying «nous savons» too early was the mistake, patients accept doubt when they hear it from her, and the sentence for young colleagues announces that the advice may change. Changing one's mind is normal, as the mechanic shows. «Nous avions peur d'inquiéter» explains the mistake: they tried to reassure."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "Translate the image back into the idea. What does the doctor mean?",
+      "context": "Si votre mécanicien change d'avis après avoir ouvert le moteur, est-ce que vous vous méfiez de lui ? Vous vous méfieriez plutôt s'il n'ouvrait rien.",
+      "options": [
+        "Changing your mind after a closer look is a sign of good work.",
+        "Doctors should learn to explain their work as clearly as mechanics do.",
+        "People trust their mechanic more than their doctor.",
+        "The first diagnosis is usually the right one."
+      ],
+      "answer": 0,
+      "why": "The mechanic is the scientist, and opening the engine is doing research. The person to distrust is the one who «n'ouvrait rien»: who never looks and never changes. The image is not about mechanics, so options that compare the two jobs miss it."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen to this idea about doubt, then write the sentence.",
+      "text": "Le doute fait moins peur quand on l'explique bien.",
+      "en": "Doubt is less frightening when it is well explained."
+    },
+    {
+      "id": "l4",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Deux cents dollars d'amende pour le même excès de vitesse, à la même heure, sur la même route : quoi de plus juste ? La loi ne regarde pas qui conduit. C'est même sa fierté."
+        },
+        {
+          "voice": "M",
+          "text": "Suivons pourtant nos deux conducteurs chez eux. Le premier paie le soir même et n'y pense plus. Le second calcule ce qu'il ne pourra pas acheter ce mois-ci. Ils ont commis la même faute, ils ont reçu la même lettre, et ils n'ont pas reçu la même peine."
+        },
+        {
+          "voice": "M",
+          "text": "Certains pays en ont tenu compte : chez eux, une amende peut dépendre du revenu. Imaginez maintenant un homme très riche qui doit payer cent mille euros pour un excès de vitesse. Quand je donne cet exemple en cours, mes étudiants rient."
+        },
+        {
+          "voice": "M",
+          "text": "Remarquez ce que ce rire suppose : que le prix normal d'une faute est celui qu'un riche peut oublier. Je ne dis pas que ce système est parfait. Il faut connaître les revenus de chacun, et cela pose d'autres questions. Je dis seulement que traiter tout le monde de la même façon, ce n'est pas toujours être juste."
+        }
+      ],
+      "question": "Que peut-on déduire de la position de ce professeur ?",
+      "options": [
+        "Il trouve raisonnable de lier l'amende au revenu.",
+        "Il préfère l'amende fixe, plus simple et plus juste.",
+        "Il voudrait que les plus pauvres ne paient rien.",
+        "Il trouve ridicule une amende de cent mille euros."
+      ],
+      "answer": 0,
+      "why": "He never says “I am for it”. But the two drivers «n'ont pas reçu la même peine», he questions the laughter of his students, and he ends with «ce n'est pas toujours être juste». The praise of the fixed fine at the start is what «pourtant» overturns. He sees limits to a fine linked to income, and he never proposes to cancel fines."
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "Why does the professor talk about this laughter?",
+      "context": "Quand je donne cet exemple en cours, mes étudiants rient. Remarquez ce que ce rire suppose.",
+      "options": [
+        "To question an idea that people take for granted",
+        "To show that such a fine would be a mistake",
+        "To prove that such a fine could never exist",
+        "To complain that his students are not serious"
+      ],
+      "answer": 0,
+      "why": "«Remarquez ce que ce rire suppose» asks what hides behind the reaction: people find a fine normal when a rich person can forget it. The laughter belongs to his students, so it doesn't give his opinion of the fine. He studies it, he doesn't complain about it, and he has said that some countries do link fines to income."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "She doesn't say it openly, but she suggests it. Complete with the verb for what your ears do.",
+      "sentence": "La journaliste laisse ___ que la ville n'a pas fait son travail.",
+      "answers": [
+        "entendre"
+      ],
+      "why": "«Laisser entendre» means “to imply”. In a question, «Que laisse entendre… ?» tells you that no sentence of the recording gives the answer directly: look for two clues to join."
+    },
+    {
+      "id": "l5",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Docteur Diallo, vous êtes médecin de famille, et votre dernier livre parle surtout d'appartements. Auriez-vous changé de métier ?"
+        },
+        {
+          "voice": "M",
+          "text": "Pas du tout. Je soigne un enfant pour son asthme. Je lui donne le bon traitement, il va mieux, et il rentre dormir dans une chambre aux murs couverts de moisissures. L'automne suivant, il est de retour. À la longue, j'ai eu envie de m'occuper aussi des murs."
+        },
+        {
+          "voice": "F",
+          "text": "Et que peut faire un médecin contre un mur ?"
+        },
+        {
+          "voice": "M",
+          "text": "J'écris aux propriétaires. Une lettre de médecin est lue plus vite que celle d'un locataire, c'est triste à dire."
+        },
+        {
+          "voice": "F",
+          "text": "N'est-ce pas plutôt le rôle de la ville ?"
+        },
+        {
+          "voice": "M",
+          "text": "Bien sûr que si. Le jour où elle n'aura plus besoin de mes lettres, je serai ravi d'arrêter."
+        },
+        {
+          "voice": "F",
+          "text": "On vous répondra que la santé coûte déjà assez cher."
+        },
+        {
+          "voice": "M",
+          "text": "C'est exactement ce que je dis. Un mur, on le répare une fois. Une crise d'asthme, on la soigne tous les automnes."
+        },
+        {
+          "voice": "F",
+          "text": "Et cet enfant, comment va-t-il ?"
+        },
+        {
+          "voice": "M",
+          "text": "Sa famille a déménagé il y a deux ans. Je ne l'ai pas revu depuis. Pour moi, c'est une excellente nouvelle."
+        }
+      ],
+      "question": "Que laisse entendre le médecin à la fin de l'entretien ?",
+      "options": [
+        "L'enfant va mieux depuis qu'il a changé de logement.",
+        "La famille a préféré choisir un autre médecin.",
+        "L'enfant a enfin reçu un traitement efficace.",
+        "La ville a fait réparer les murs de la chambre."
+      ],
+      "answer": 0,
+      "why": "Join two distant clues: the child came back each autumn because of «une chambre aux murs couverts de moisissures», and since the move, «je ne l'ai pas revu». Not seeing him is «une excellente nouvelle», so he is well. He was already receiving «le bon traitement», and the family moved, so the repair of the room is never mentioned. A change of doctor would not be good news."
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "C'est ce qu'on appelle un biais de confirmation.",
+      "en": "This is what we call confirmation bias.",
+      "also": [
+        "C'est ce que l'on appelle un biais de confirmation.",
+        "C'est ce qu'on appelle le biais de confirmation.",
+        "C'est ce que nous appelons un biais de confirmation."
+      ]
+    },
+    {
+      "fr": "Je poserais la question autrement.",
+      "en": "I would put the question differently."
+    },
+    {
+      "fr": "C'est exactement ce que je dis.",
+      "en": "That is exactly my point.",
+      "also": [
+        "C'est précisément ce que je dis."
+      ]
+    },
+    {
+      "fr": "Rien n'est moins sûr.",
+      "en": "Nothing is less certain."
+    },
+    {
+      "fr": "Ce n'est pas qu'ils mentent, c'est qu'ils se trompent.",
+      "en": "It isn't that they are lying, it's that they are mistaken.",
+      "also": [
+        "Ce n'est pas qu'elles mentent, c'est qu'elles se trompent."
+      ]
+    },
+    {
+      "fr": "Elle laisse entendre que la ville est responsable.",
+      "en": "She implies that the city is responsible.",
+      "also": [
+        "Elle sous-entend que la ville est responsable."
+      ]
+    },
+    {
+      "fr": "À la longue, j'ai changé d'avis.",
+      "en": "Over time, I changed my mind."
+    },
+    {
+      "fr": "Cela ne vaut pas dans toutes les situations.",
+      "en": "That doesn't hold in every situation.",
+      "also": [
+        "Ça ne vaut pas dans toutes les situations.",
+        "Cela ne vaut pas dans tous les cas."
+      ]
+    },
+    {
+      "fr": "Il l'a examiné à la loupe.",
+      "en": "He examined it very closely.",
+      "also": [
+        "Il l'a examinée à la loupe."
+      ]
+    },
+    {
+      "fr": "Certains pays en ont tenu compte.",
+      "en": "Some countries have taken this into account."
+    }
+  ]
+}

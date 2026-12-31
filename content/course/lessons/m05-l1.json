@@ -20,7 +20,7 @@
         },
         {
           "fr": "Vous vous excusez.",
-          "en": "You apologise.",
+          "en": "You apologize.",
           "note": "Point: say sorry"
         },
         {
@@ -275,43 +275,105 @@
   "phrases": [
     {
       "fr": "Je t'écris parce que j'ai besoin de ton aide.",
-      "en": "I'm writing because I need your help."
+      "en": "I'm writing because I need your help.",
+      "also": [
+        "Je t'écris car j'ai besoin de ton aide.",
+        "Je vous écris parce que j'ai besoin de votre aide.",
+        "Je vous écris car j'ai besoin de votre aide."
+      ]
     },
     {
       "fr": "Je vous écris au sujet de votre annonce.",
-      "en": "I am writing about your ad."
+      "en": "I am writing about your ad.",
+      "also": [
+        "Je vous écris à propos de votre annonce.",
+        "Je vous écris concernant votre annonce.",
+        "Je t'écris au sujet de ton annonce.",
+        "Je t'écris à propos de ton annonce."
+      ]
     },
     {
       "fr": "Je vous écris pour vous demander des renseignements.",
-      "en": "I am writing to ask you for information."
+      "en": "I am writing to ask you for information.",
+      "also": [
+        "Je vous écris pour vous demander des informations.",
+        "Je vous écris pour demander des renseignements.",
+        "Je vous écris afin de vous demander des renseignements.",
+        "Je t'écris pour te demander des renseignements."
+      ]
     },
     {
       "fr": "Est-ce que tu pourrais me remplacer samedi ?",
-      "en": "Could you cover for me on Saturday?"
+      "en": "Could you cover for me on Saturday?",
+      "also": [
+        "Tu pourrais me remplacer samedi ?",
+        "Pourrais-tu me remplacer samedi ?",
+        "Est-ce que vous pourriez me remplacer samedi ?",
+        "Pourriez-vous me remplacer samedi ?",
+        "Vous pourriez me remplacer samedi ?"
+      ]
     },
     {
       "fr": "Pourriez-vous me donner votre avis ?",
-      "en": "Could you give me your opinion? (formal)"
+      "en": "Could you give me your opinion? (formal)",
+      "also": [
+        "Pourriez-vous me donner votre opinion ?",
+        "Est-ce que vous pourriez me donner votre avis ?",
+        "Est-ce que vous pourriez me donner votre opinion ?",
+        "Vous pourriez me donner votre avis ?"
+      ]
     },
     {
       "fr": "Est-ce que cela vous conviendrait ?",
-      "en": "Would that suit you? (formal)"
+      "en": "Would that suit you? (formal)",
+      "also": [
+        "Est-ce que ça vous conviendrait ?",
+        "Cela vous conviendrait-il ?",
+        "Cela vous conviendrait ?",
+        "Ça vous conviendrait ?"
+      ]
     },
     {
       "fr": "Je suis disponible à partir du 1er mai.",
-      "en": "I am available from May 1."
+      "en": "I am available from May 1.",
+      "also": [
+        "Je suis disponible à partir du premier mai.",
+        "Je suis libre à partir du 1er mai.",
+        "Je suis disponible dès le 1er mai.",
+        "Je suis disponible à compter du 1er mai."
+      ]
     },
     {
       "fr": "En échange, je peux travailler à ta place dimanche.",
-      "en": "In return, I can work for you on Sunday."
+      "en": "In return, I can work for you on Sunday.",
+      "also": [
+        "En échange, je peux te remplacer dimanche.",
+        "En échange, je peux travailler à votre place dimanche.",
+        "En échange, je peux vous remplacer dimanche.",
+        "En retour, je peux travailler à ta place dimanche.",
+        "En retour, je peux te remplacer dimanche."
+      ]
     },
     {
       "fr": "Merci d'avance pour votre réponse.",
-      "en": "Thank you in advance for your reply."
+      "en": "Thank you in advance for your reply.",
+      "also": [
+        "Merci d'avance de votre réponse.",
+        "Merci d'avance pour ta réponse.",
+        "Merci à l'avance pour votre réponse.",
+        "Je vous remercie d'avance pour votre réponse.",
+        "Je vous remercie d'avance de votre réponse."
+      ]
     },
     {
       "fr": "Merci de votre compréhension.",
-      "en": "Thank you for your understanding."
+      "en": "Thank you for your understanding.",
+      "also": [
+        "Merci pour votre compréhension.",
+        "Merci de ta compréhension.",
+        "Merci pour ta compréhension.",
+        "Je vous remercie de votre compréhension."
+      ]
     }
   ]
 }

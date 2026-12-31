@@ -284,15 +284,16 @@
       "id": "k12",
       "type": "choice",
       "lesson": "m09-l4",
-      "prompt": "A speaker from Québec says something close to «Qu'est-ce que tsu dzis ?». Which sentence is it?",
+      "prompt": "Your friend in Québec leaves you this message. Where is she, and when will she call?",
       "options": [
-        "«Qu'est-ce que tu dis ?»",
-        "«Qu'est-ce que tu lis ?»",
-        "«Qu'est-ce que c'est ?»",
-        "«Qu'est-ce qu'ils disent ?»"
+        "At a corner store; she will call again later today.",
+        "At a repair shop; she will call again later today.",
+        "At a corner store; she will call again next week.",
+        "At a repair shop; she has already called today."
       ],
       "answer": 0,
-      "why": "In Québec, «t» and «d» take a light «s» or «z» sound before the sounds «u» and «i». So «tsu dzis» is «tu dis»."
+      "why": "In Québec, «un dépanneur» is a corner store, not a person who repairs things, as in France. «Présentement» means at the moment. With the present «je te rappelle», «tantôt» is still to come, on the same day.",
+      "context": "Présentement, je suis au dépanneur. Je te rappelle tantôt."
     }
   ],
   "phrases": []

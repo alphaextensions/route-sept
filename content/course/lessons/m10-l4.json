@@ -150,7 +150,7 @@
         "vieillissement"
       ],
       "hint": "The action of getting older. It ends in «-ment».",
-      "why": "Verbs like «vieillir» (nous vieillissons) often make their noun in «-issement»: «vieillissement», ageing. In the same way, «ralentir» gives «ralentissement». «La vieillesse» is feminine and means old age."
+      "why": "Verbs like «vieillir» (nous vieillissons) often make their noun in «-issement»: «vieillissement», aging. In the same way, «ralentir» gives «ralentissement». «La vieillesse» is feminine and means old age."
     },
     {
       "id": "e3",
@@ -280,19 +280,33 @@
   "phrases": [
     {
       "fr": "faute de personnel",
-      "en": "because of a lack of staff"
+      "en": "because of a lack of staff",
+      "also": [
+        "par manque de personnel",
+        "à cause du manque de personnel",
+        "à cause d'un manque de personnel",
+        "en raison du manque de personnel",
+        "en raison d'un manque de personnel"
+      ]
     },
     {
       "fr": "une pénurie de logements",
-      "en": "a housing shortage"
+      "en": "a housing shortage",
+      "also": [
+        "une pénurie de logement",
+        "un manque de logements"
+      ]
     },
     {
       "fr": "le vieillissement de la population",
-      "en": "the ageing of the population"
+      "en": "the aging of the population"
     },
     {
       "fr": "La croissance s'essouffle.",
-      "en": "Growth is slowing down."
+      "en": "Growth is slowing down.",
+      "also": [
+        "La croissance ralentit."
+      ]
     },
     {
       "fr": "reléguer au second plan",
@@ -300,7 +314,12 @@
     },
     {
       "fr": "freiner un phénomène",
-      "en": "to slow a trend down"
+      "en": "to slow a trend down",
+      "also": [
+        "ralentir un phénomène",
+        "freiner une tendance",
+        "ralentir une tendance"
+      ]
     },
     {
       "fr": "éventuellement",
@@ -308,7 +327,12 @@
     },
     {
       "fr": "Le délai a été respecté.",
-      "en": "The deadline was met."
+      "en": "The deadline was met.",
+      "also": [
+        "Les délais ont été respectés.",
+        "La date limite a été respectée.",
+        "L'échéance a été respectée."
+      ]
     },
     {
       "fr": "assister à une réunion",
@@ -316,11 +340,20 @@
     },
     {
       "fr": "Le fabricant prétend que c'est sans danger.",
-      "en": "The manufacturer claims that it is safe."
+      "en": "The manufacturer claims that it is safe.",
+      "also": [
+        "Le fabricant affirme que c'est sans danger.",
+        "Le fabricant soutient que c'est sans danger.",
+        "Le fabricant prétend que ce n'est pas dangereux.",
+        "Le fabricant affirme que ce n'est pas dangereux."
+      ]
     },
     {
       "fr": "Les frais de livraison ont augmenté.",
-      "en": "Delivery costs have gone up."
+      "en": "Delivery costs have gone up.",
+      "also": [
+        "Les coûts de livraison ont augmenté."
+      ]
     }
   ]
 }

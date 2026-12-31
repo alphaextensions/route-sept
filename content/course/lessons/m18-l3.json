@@ -1,0 +1,446 @@
+{
+  "id": "m18-l3",
+  "minutes": 40,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "Answer, support, return",
+      "body": [
+        "In task 3 the examiner may interrupt you with a question. It is not a sign that you are doing badly. It lets you show that you can defend an idea with someone in front of you, and not only alone.",
+        "Use three moves. Answer: your first sentence replies to the question, with yes, no, or a fact. Support: one reason or one example, no more. Return: a link takes you back to the point you had reached.",
+        "The usual mistake is to skip the first move. «J'y viendrai plus tard» or a long «c'est une question très intéressante» leaves the examiner without an answer. The second mistake is to forget the third move: you follow the interruption, and your argument is lost.",
+        "To find your place again, keep one label in mind while you speak: «première raison : l'âge», «deuxième raison : le coût». You only have to remember the label, not the sentence."
+      ],
+      "examples": [
+        {
+          "fr": "Oui, en partie.",
+          "en": "Yes, partly.",
+          "note": "Answer"
+        },
+        {
+          "fr": "Mon voisin, par exemple, n'a pas d'ordinateur.",
+          "en": "My neighbour, for example, has no computer.",
+          "note": "Support"
+        },
+        {
+          "fr": "Mais j'en reviens à la question du coût.",
+          "en": "But let me go back to the question of cost.",
+          "note": "Return"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "You are arguing that phones should be banned at school. The examiner cuts in: «Mais comment les parents pourront-ils joindre leurs enfants ?» Which reply answers first?",
+      "options": [
+        "En appelant le secrétariat, comme avant. Un message vraiment urgent arrive toujours.",
+        "J'y viendrai plus tard. Ma première raison, je le répète, c'est la concentration.",
+        "C'est une question très intéressante, que beaucoup de parents se posent aujourd'hui.",
+        "Vous avez raison, ce serait impossible. Mieux vaut donc autoriser les téléphones."
+      ],
+      "answer": 0,
+      "why": "«Comment» asks for a way, and «En appelant le secrétariat» gives one at once. «J'y viendrai plus tard» refuses the question, «C'est une question très intéressante» praises it without answering, and «Mieux vaut autoriser les téléphones» drops your whole position for one practical detail."
+    },
+    {
+      "id": "l1",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "À mon avis, il faudrait apprendre dès l'école primaire à reconnaître une fausse information. Les enfants regardent des centaines de vidéos, et personne ne leur dit qui les fabrique."
+        },
+        {
+          "voice": "M",
+          "text": "Excusez-moi, mais n'est-ce pas plutôt le rôle des parents ?"
+        },
+        {
+          "voice": "F",
+          "text": "Si, en partie. Seulement, beaucoup d'adultes se font piéger eux-mêmes. Mon beau-frère, par exemple, partage tout ce qu'il reçoit sans jamais rien vérifier. L'école, elle, s'adresse à tout le monde. Mais j'en reviens à la question de l'âge. Si on attend l'école secondaire, les mauvaises habitudes sont déjà prises."
+        }
+      ],
+      "question": "Que répond la femme à l'objection de l'examinateur ?",
+      "options": [
+        "Beaucoup de parents ne savent pas le faire",
+        "Les parents manquent de temps pour le faire",
+        "Les parents le font déjà mieux que l'école",
+        "Les parents n'accepteraient pas cet enseignement"
+      ],
+      "answer": 0,
+      "why": "«Beaucoup d'adultes se font piéger eux-mêmes» says that many parents cannot teach this, and the brother-in-law is the proof. She does not mention time or a refusal, and she says that the school is better placed, not the parents. Notice her three moves: «Si, en partie», the example, then «j'en reviens à la question de l'âge»."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "Four kinds of interruption",
+      "body": [
+        "A request for meaning: «Qu'entendez-vous par… ?» Define your word in one sentence, often by saying what you do not mean: «Je ne parle pas de…, je parle de…»",
+        "An objection, often as a negative question: «Mais n'est-ce pas trop cher ?» To agree that it is, say «si», not «oui»: «Si, c'est cher, mais…» To disagree, say «non». After that first word, give your answer to the objection, as you learned in module 11.",
+        "An extreme case: «Vous iriez jusqu'à… ?», «Même pour… ?» You can refuse the extreme and keep the idea: «Non, pas à ce point.» You can also adjust your position: «Disons plutôt que…» Adjusting is not giving in, as long as the main idea stays.",
+        "A personal question: «Et vous, le feriez-vous ?» Answer honestly in the conditional or tell what you did. A small weakness makes you more believable: «Pas toujours, je l'avoue.»"
+      ],
+      "examples": [
+        {
+          "fr": "Ce n'est pas un peu injuste ? — Si, au début, mais ça ne dure pas.",
+          "en": "Isn't that a bit unfair? Yes, at first, but it does not last.",
+          "note": "«Si» agrees with a negative question"
+        },
+        {
+          "fr": "Disons plutôt que j'y suis favorable, avec des limites.",
+          "en": "Let me put it this way: I am in favour, with limits.",
+          "note": "Adjust without giving in"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "You are arguing that advertising should be limited. Match each interruption with the reply that answers it.",
+      "pairs": [
+        {
+          "left": "Qu'entendez-vous par « limiter » ?",
+          "right": "La réduire dans les lieux publics, pas la supprimer."
+        },
+        {
+          "left": "Mais les journaux n'en vivent-ils pas ?",
+          "right": "Si, en partie. Ils pourraient miser davantage sur les abonnements."
+        },
+        {
+          "left": "Vous iriez jusqu'à l'interdire partout ?",
+          "right": "Non, pas à ce point : un petit commerce doit pouvoir se faire connaître."
+        },
+        {
+          "left": "Et vous, vous laissez-vous influencer ?",
+          "right": "Oui, je l'avoue : j'ai choisi mes chaussures à cause d'une affiche."
+        },
+        {
+          "left": "D'où vous vient cette idée ?",
+          "right": "D'un voyage dans une ville où il n'y avait presque pas d'affiches."
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "The examiner objects «Les journalistes ne vérifient-ils pas leurs informations ?» You agree that they do. Complete your reply with one word.",
+      "sentence": "___, bien sûr, mais ils manquent parfois de temps.",
+      "answers": [
+        "Si"
+      ],
+      "why": "«Si» is the French yes that answers a negative question. It means that they do check. «Oui» would leave a doubt, and «non» would say that they do not."
+    },
+    {
+      "id": "t1",
+      "type": "tip",
+      "title": "How this practice differs from the exam",
+      "body": [
+        "Here an interruption comes when the clock of your answer runs out, and you see how much time is left. In the exam it can come at any moment, even in the middle of a sentence. Stop there, answer, then return.",
+        "The three tasks of this lesson grow from about two minutes to about four. The exam's task 3 lasts 4 minutes 30, and you will do that length in the next lesson. The questions are written to work for either side, so defend the view you prefer."
+      ]
+    },
+    {
+      "id": "s1",
+      "type": "speak",
+      "task": 3,
+      "prompt": "Je vous demande votre avis sur une question, puis je vous interromps une fois. Répondez-moi, puis revenez à votre idée.",
+      "prepSeconds": 0,
+      "seconds": 100,
+      "questions": [
+        {
+          "text": "Selon vous, l'école devrait-elle apprendre aux élèves à gérer leur argent ?",
+          "seconds": 55
+        },
+        {
+          "text": "Je vous arrête un instant : cela ne dépend-il pas de l'âge des élèves ?",
+          "seconds": 45
+        }
+      ],
+      "ideas": [
+        "Position in one or two sentences",
+        "One reason: credit, first salary, rent",
+        "The interruption is a negative question: «si» or «non»",
+        "Then one example: what would you say to a child, and to a teenager?",
+        "Return: «J'en reviens à…»"
+      ],
+      "checklist": [
+        "I gave my position in the first two sentences",
+        "My first word after the interruption was an answer",
+        "I answered the negative question with «si» or «non», not «oui»",
+        "I gave one reason or example, not three",
+        "I said a sentence that brought me back to my idea"
+      ],
+      "modelAnswer": "1. Oui, j'en suis convaincue. À dix-huit ans, on peut signer un bail, demander une carte de crédit ou acheter une voiture à crédit, et personne ne nous a appris à lire un contrat. La première raison, pour moi, c'est donc la protection des jeunes. Je pense à ma cousine : pendant sa première année d'université, elle a accepté trois cartes, parce qu'on lui offrait un sac à dos. Il lui a fallu quatre ans pour rembourser. Avec quelques heures de cours, elle aurait compris ce que coûte vraiment un crédit.\n\n2. Si, bien sûr. Je ne parlerais pas de crédit à des enfants de huit ans. À cet âge, apprendre à gérer dix dollars d'argent de poche, ça suffit. À seize ans, par contre, on peut calculer en classe ce que coûte un vrai prêt. Une enseignante de mon quartier le fait déjà, et ses élèves adorent ça. J'en reviens donc à mon idée de départ : il faut apprendre avant la première signature, pas après la première dette."
+    },
+    {
+      "id": "l2",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Je suis favorable à ce qu'on filme les procès. La justice est rendue au nom de tous, donc chacun devrait pouvoir la voir travailler."
+        },
+        {
+          "voice": "F",
+          "text": "Même quand un témoin a peur de parler devant une caméra ?"
+        },
+        {
+          "voice": "M",
+          "text": "Non, pas dans ce cas. Disons plutôt que j'y suis favorable, avec des exceptions. Si un témoin se sent en danger, le juge doit pouvoir arrêter l'enregistrement. Mais pour en revenir à mon idée, la plupart des procès gagneraient à être vus. On croit connaître la justice grâce aux séries, et on s'en fait une image fausse."
+        }
+      ],
+      "question": "Que devient la position de cet homme après l'interruption ?",
+      "options": [
+        "Il la garde, mais il y ajoute une limite",
+        "Il y renonce pour protéger les témoins",
+        "Il la maintient sans rien y changer",
+        "Il la quitte pour parler des séries"
+      ],
+      "answer": 0,
+      "why": "«Disons plutôt que j'y suis favorable, avec des exceptions» keeps the idea and adds a limit. He does not give it up, because he concludes that «la plupart des procès gagneraient à être vus», and it has changed, since the judge can stop the filming. The series are one more argument for the same view."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "You are arguing for a tax on empty homes. The examiner asks «Même pour une dame âgée qui est à l'hôpital ?» Which reply accepts this exception and keeps your main idea?",
+      "options": [
+        "Non, pas dans son cas. Je pense plutôt aux logements qu'on laisse vides par choix.",
+        "Non, vous avez raison. Dans ce cas, il vaut mieux ne taxer aucun logement vide.",
+        "Oui, même pour elle. Un logement vide est un logement vide, et la règle est la règle.",
+        "C'est triste, en effet. Il y a de plus en plus de personnes âgées dans les hôpitaux."
+      ],
+      "answer": 0,
+      "why": "«Pas dans son cas» accepts the exception, and «les logements qu'on laisse vides par choix» makes the main idea more precise. «Ne taxer aucun logement vide» gives up everything because of one case, «même pour elle» refuses the exception, and «C'est triste» comments on the lady without answering."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "Buy time by showing that you understood",
+      "body": [
+        "You need a few seconds to think. Fillers such as «euh» and «c'est-à-dire» give you time, but nothing else. A better way is to say the objection again in your own words: «Vous craignez que ce soit injuste.» You gain three seconds, and the examiner hears that you understood.",
+        "«Vous craignez que…» and «vous avez peur que…» take the subjunctive. «Vous voulez dire que…» and «vous pensez que…» take the indicative. In a formal style, you may meet «ne» after «craindre que», as in «que ce ne soit injuste». It is not a negation, and you can leave it out.",
+        "Then come back with a link. «Pour en revenir à…» and «J'en reviens à…» go back to a subject. «Comme je le disais» goes back to a sentence. «Et cela rejoint ma deuxième raison» is the best one when it is true: the interruption becomes a bridge."
+      ],
+      "examples": [
+        {
+          "fr": "Vous craignez que les loyers augmentent. C'est un vrai risque.",
+          "en": "You are afraid that rents will go up. It is a real risk.",
+          "note": "Subjunctive: the form is the same here"
+        },
+        {
+          "fr": "Votre question rejoint justement ma deuxième raison.",
+          "en": "Your question leads right into my second reason.",
+          "note": "The interruption as a bridge"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "The examiner asks «Cette mesure ne risque-t-elle pas de pénaliser les plus pauvres ?» Which first sentence buys you time and shows that you understood?",
+      "options": [
+        "Vous craignez qu'elle touche surtout les petits revenus, c'est bien ça ?",
+        "Alors, euh, eh bien, comment dire, c'est-à-dire que, voilà, en fait…",
+        "Pardon, je pensais à ma deuxième raison et je n'ai pas écouté.",
+        "Je n'ai rien à dire sur ce sujet, on peut passer à autre chose ?"
+      ],
+      "answer": 0,
+      "why": "«Les petits revenus» says «les plus pauvres» in other words, so the examiner hears that you followed, and you have time to think. The row of fillers fills time without meaning, «je n'ai pas écouté» shows the opposite of attention, and «passer à autre chose» refuses the question."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "Say the objection again. Complete the sentence with the verb «être» in the right form.",
+      "sentence": "Vous craignez que la mesure ___ trop chère pour les petites villes.",
+      "answers": [
+        "soit",
+        "ne soit"
+      ],
+      "why": "«Craindre que» expresses fear, so it takes the subjunctive: «soit». «Ne soit» is also correct in a formal style, and it is not a negation. «Est» would follow «vous pensez que»."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Come back to your argument after an interruption. Put the sentence in order.",
+      "words": [
+        "Pour en revenir à",
+        "ma première raison",
+        "l'accès aux soins",
+        "reste",
+        "inégal selon les régions"
+      ],
+      "en": "To go back to my first reason, access to care is still unequal from one region to another.",
+      "why": "«Pour en revenir à» is followed by the label of your point, here «ma première raison». Then the argument starts again with its own subject and verb: «l'accès aux soins reste inégal»."
+    },
+    {
+      "id": "o2",
+      "type": "order",
+      "prompt": "Show that you understand a fear, then stand firm. Put the sentence in order.",
+      "words": [
+        "Même si je comprends",
+        "vos craintes",
+        "je maintiens que",
+        "l'école",
+        "doit",
+        "en parler"
+      ],
+      "en": "Even if I understand your fears, I maintain that school must talk about it.",
+      "why": "«Même si» takes the indicative, «je comprends», unlike «bien que», which would need «je comprenne». «Je maintiens que» announces that your position has not moved."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen, then type the sentence you hear.",
+      "text": "Je comprends l'objection, mais elle ne change pas mon avis.",
+      "en": "I understand the objection, but it does not change my opinion."
+    },
+    {
+      "id": "s2",
+      "type": "speak",
+      "task": 3,
+      "prompt": "Donnez votre avis sur une question d'actualité. Je vous interromps deux fois, d'abord pour vous demander de préciser un mot.",
+      "prepSeconds": 0,
+      "seconds": 150,
+      "questions": [
+        {
+          "text": "Peut-on encore faire confiance aux médias ?",
+          "seconds": 60
+        },
+        {
+          "text": "Je me permets de vous couper : que mettez-vous exactement derrière le mot « médias » ?",
+          "seconds": 40
+        },
+        {
+          "text": "Mais ne vous arrive-t-il pas, à vous aussi, de partager une information sans la vérifier ?",
+          "seconds": 50
+        }
+      ],
+      "ideas": [
+        "Position: yes, no, or yes on some conditions",
+        "One reason with one example from your own habits",
+        "First interruption: define, and say what you do not mean",
+        "Second interruption: «si» or «non», then one time it happened, or how you avoid it",
+        "Finish on your position in new words"
+      ],
+      "checklist": [
+        "I gave my position in the first two sentences",
+        "I defined «médias» in one clear sentence",
+        "I answered the negative question with «si» or «non»",
+        "I came back to my idea after each interruption",
+        "I used one subjunctive, for example after «il faut que»"
+      ],
+      "modelAnswer": "1. Oui, je crois qu'on peut encore leur faire confiance, mais pas les yeux fermés. Pour moi, la confiance se mérite, et certains médias la méritent encore. Ma première raison, c'est leur façon de travailler. Dans un journal sérieux, une information passe par plusieurs personnes avant d'être publiée. L'an dernier, une rumeur annonçait la fermeture de l'hôpital de ma ville. Tout le monde la partageait. Le journal local, lui, a appelé la direction, a consulté le budget, et il a écrit que seule une aile serait fermée pour des travaux. C'était moins spectaculaire, mais c'était vrai.\n\n2. Je parle des journaux, des radios et des chaînes où des journalistes signent leur travail et en répondent. Je ne parle pas d'une vidéo anonyme qui circule entre amis. La différence, ce n'est pas l'écran ou le papier, c'est la responsabilité : est-ce que quelqu'un a donné son nom ? Et cela me ramène à mon exemple : si le journal local s'était trompé, on aurait su à qui s'adresser.\n\n3. Si, ça m'est arrivé, je l'avoue. Un soir, j'ai envoyé à toute ma famille une histoire d'école fermée. J'avais lu le titre, et rien d'autre. En fait, l'article avait trois ans ! Et comment est-ce que je l'ai su ? Grâce au site du journal, avec la date et les faits. Il faut donc que nous fassions aussi notre part : comparer deux sources, lire plus loin que le titre. Alors oui, je fais confiance aux médias sérieux, à condition de rester attentif."
+    },
+    {
+      "id": "s3",
+      "type": "speak",
+      "task": 3,
+      "prompt": "Défendez votre point de vue. Je vous interromps plusieurs fois, et je vous demande une conclusion à la fin.",
+      "prepSeconds": 0,
+      "seconds": 205,
+      "questions": [
+        {
+          "text": "Faut-il conserver les vieux bâtiments, même quand une ville manque de logements ?",
+          "seconds": 60
+        },
+        {
+          "text": "Attendez, une question : qui devrait payer les travaux ?",
+          "seconds": 40
+        },
+        {
+          "text": "Et si le propriétaire n'est pas d'accord, vous iriez jusqu'à l'obliger ?",
+          "seconds": 45
+        },
+        {
+          "text": "Et si vous cherchiez un logement depuis un an, diriez-vous la même chose ?",
+          "seconds": 40
+        },
+        {
+          "text": "Nous arrivons à la fin. En deux phrases, que voulez-vous que je retienne ?",
+          "seconds": 20
+        }
+      ],
+      "ideas": [
+        "Position: keep them, replace them, or change their use",
+        "Who pays: one clear answer, then a reason",
+        "Extreme case: refuse it, or adjust your position",
+        "Personal case: conditional, and an honest answer",
+        "Last question: two sentences, no new idea"
+      ],
+      "checklist": [
+        "My first sentence answered each interruption",
+        "I adjusted or defended my position, but I did not lose it",
+        "I came back to my argument at least twice",
+        "I used the conditional in the personal question",
+        "I kept the conclusion to two or three sentences"
+      ],
+      "modelAnswer": "1. Oui, je pense qu'il faut les conserver, mais à une condition : qu'ils servent à quelque chose. On oppose souvent le patrimoine et le logement, alors que les deux peuvent aller ensemble. Ma première raison, c'est qu'un vieux bâtiment contient déjà des murs, un toit et de l'espace. Dans la ville où j'ai étudié, une ancienne école était fermée depuis dix ans. Au lieu de la raser, on en a fait trente appartements, avec les grandes fenêtres d'origine. Les familles qui y vivent en sont fières, et la rue a gardé son caractère.\n\n2. Les deux, à mon avis : la ville et le propriétaire. La ville, parce que tout le monde profite d'une belle rue, et le propriétaire, parce que son bien prend de la valeur. On pourrait par exemple réduire ses impôts pendant les travaux. Mais j'en reviens à mon ancienne école : là-bas, ce sont les loyers qui remboursent peu à peu la dépense.\n\n3. Non, pas dans tous les cas. Disons plutôt que je lui demanderais d'attendre avant de démolir. Si sa maison n'a rien de particulier, il en fait ce qu'il veut. Si elle a une valeur pour l'histoire de la ville, il faudrait qu'on ait le temps de chercher une solution avec lui, quelques mois par exemple. Une fois qu'un bâtiment est démoli, on ne peut plus changer d'avis.\n\n4. Honnêtement, je serais sans doute plus impatiente. J'ai cherché pendant six mois à mon arrivée, et je me souviens de ma colère devant les immeubles vides. Mais justement, ce qui me révoltait, c'était de les voir vides, pas de les voir vieux. Je n'aurais pas demandé qu'on les détruise, j'aurais demandé qu'on les ouvre.\n\n5. Un vieux bâtiment n'empêche pas de loger les gens : il peut devenir leur logement. Alors, avant de démolir, demandons-nous toujours qui pourrait y vivre."
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "J'en reviens à la question du coût.",
+      "en": "Let me go back to the question of cost.",
+      "also": [
+        "Je reviens à la question du coût.",
+        "J'en reviens au coût."
+      ]
+    },
+    {
+      "fr": "Pour en revenir à ma première raison, c'est une question de santé.",
+      "en": "To go back to my first reason, it is a matter of health."
+    },
+    {
+      "fr": "Disons plutôt que j'y suis favorable, avec des limites.",
+      "en": "Let me put it this way: I am in favour, with limits."
+    },
+    {
+      "fr": "Non, pas à ce point.",
+      "en": "No, not to that extent."
+    },
+    {
+      "fr": "Si, c'est cher, mais ça vaut la peine.",
+      "en": "Yes, it is expensive, but it is worth it."
+    },
+    {
+      "fr": "Vous craignez que ce soit injuste.",
+      "en": "You are afraid that it is unfair.",
+      "also": [
+        "Vous craignez que ce ne soit injuste.",
+        "Vous avez peur que ce soit injuste."
+      ]
+    },
+    {
+      "fr": "Votre question rejoint ma deuxième raison.",
+      "en": "Your question leads into my second reason.",
+      "also": [
+        "Votre question rejoint ma seconde raison."
+      ]
+    },
+    {
+      "fr": "Je ne parle pas des enfants, je parle des adultes.",
+      "en": "I am not talking about children, I am talking about adults."
+    },
+    {
+      "fr": "Pas toujours, je l'avoue.",
+      "en": "Not always, I admit.",
+      "also": [
+        "Pas toujours, je l'admets."
+      ]
+    },
+    {
+      "fr": "Je maintiens que l'école doit en parler.",
+      "en": "I maintain that school must talk about it.",
+      "also": [
+        "Je maintiens que l'école devrait en parler."
+      ]
+    },
+    {
+      "fr": "Pas dans ce cas, bien sûr.",
+      "en": "Not in that case, of course.",
+      "also": [
+        "Pas dans ce cas-là, bien sûr."
+      ]
+    }
+  ]
+}

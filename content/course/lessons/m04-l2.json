@@ -220,7 +220,7 @@
       "minWords": 60,
       "maxWords": 120,
       "checklist": [
-        "I apologised in the first lines.",
+        "I apologized in the first lines.",
         "I explained the problem with at least two verbs in the plus-que-parfait.",
         "I kept the passé composé for events told in order.",
         "I suggested another day to meet.",
@@ -236,7 +236,11 @@
     },
     {
       "fr": "J'avais oublié mon téléphone.",
-      "en": "I had forgotten my phone."
+      "en": "I had forgotten my phone.",
+      "also": [
+        "J'avais oublié mon cellulaire.",
+        "J'avais oublié mon portable."
+      ]
     },
     {
       "fr": "Je n'avais jamais vu la mer.",
@@ -248,27 +252,57 @@
     },
     {
       "fr": "La veille, nous avions réservé une table.",
-      "en": "The day before, we had booked a table."
+      "en": "The day before, we had booked a table.",
+      "also": [
+        "Nous avions réservé une table la veille.",
+        "La veille, on avait réservé une table.",
+        "On avait réservé une table la veille."
+      ]
     },
     {
       "fr": "Il m'a dit qu'il avait trouvé un emploi.",
-      "en": "He told me that he had found a job."
+      "en": "He told me that he had found a job.",
+      "also": [
+        "Il m'a dit qu'il avait trouvé un travail.",
+        "Il m'a dit qu'il avait trouvé du travail."
+      ]
     },
     {
       "fr": "Je me suis rendu compte que je m'étais trompé.",
-      "en": "I realised that I had made a mistake."
+      "en": "I realized that I had made a mistake.",
+      "also": [
+        "Je me suis rendu compte que je m'étais trompée.",
+        "Je me suis rendu compte que j'avais fait une erreur.",
+        "J'ai réalisé que je m'étais trompé.",
+        "J'ai réalisé que je m'étais trompée.",
+        "Je me suis aperçu que je m'étais trompé.",
+        "Je me suis aperçue que je m'étais trompée."
+      ]
     },
     {
       "fr": "Je n'avais pas encore reçu la lettre.",
-      "en": "I had not received the letter yet."
+      "en": "I had not received the letter yet.",
+      "also": [
+        "Je n'avais toujours pas reçu la lettre."
+      ]
     },
     {
       "fr": "Je suis désolé de ne pas être venu.",
-      "en": "I am sorry I didn't come."
+      "en": "I am sorry I didn't come.",
+      "also": [
+        "Je suis désolée de ne pas être venue.",
+        "Désolé de ne pas être venu.",
+        "Désolée de ne pas être venue."
+      ]
     },
     {
       "fr": "Je n'ai pas pu te prévenir.",
-      "en": "I wasn't able to let you know."
+      "en": "I wasn't able to let you know.",
+      "also": [
+        "Je n'ai pas pu vous prévenir.",
+        "Je n'ai pas pu t'avertir.",
+        "Je n'ai pas pu vous avertir."
+      ]
     }
   ]
 }

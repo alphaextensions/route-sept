@@ -41,10 +41,11 @@
       "prompt": "Grant a point. Complete the phrase with one word.",
       "sentence": "Il est ___ que les hivers sont longs ici, mais on s'y habitue vite.",
       "answers": [
-        "vrai"
+        "vrai",
+        "exact"
       ],
       "hint": "The opposite of «faux»",
-      "why": "«Il est vrai que» grants a point and is followed by the indicative, here «sont». The turn comes with «mais»."
+      "why": "«Il est vrai que» grants a point and is followed by the indicative, here «sont». «Il est exact que» is also correct, and more formal. The turn comes with «mais»."
     },
     {
       "id": "o1",
@@ -182,11 +183,13 @@
     {
       "id": "e3",
       "type": "explain",
-      "title": "Disagree politely, and stay on your side",
+      "title": "Disagree politely, and answer the examiner",
       "body": [
         "Disagree with the idea, not with the person: «Je ne suis pas tout à fait d'accord», «Je vois les choses autrement», «Je ne partage pas cet avis». Then give a reason at once.",
         "Grant something small: one case, one group of people, one moment. If you grant the heart of your view, you have changed sides, and your close will no longer fit.",
-        "If someone makes a point you can't answer, don't fight it. Grant it, then go back to your strongest reason: «Vous avez raison sur ce point. Cela dit, …»"
+        "If someone makes a point you can't answer, don't fight it. Grant it, then go back to your strongest reason: «Vous avez raison sur ce point. Cela dit, …»",
+        "In the exam, the examiner may interrupt you with a question. It is part of the task, not a sign that something is wrong. Answer the question first, in one or two sentences, then go back to your reason. Two openers help: «Vous voulez dire que… ? Oui, exactement, et j'ajouterais que…» and «Bonne question. Je dirais que…».",
+        "This is one more reason not to learn a speech by heart: an answer that sounds memorized can count against you. In the first recording below, a question arrives after 60 seconds, and you have 30 seconds to answer it. The exam is different: task 3 lasts 4 minutes 30, and you can't know when the examiner will interrupt, or if it will happen at all."
       ],
       "examples": [
         {
@@ -204,6 +207,16 @@
         {
           "fr": "Vous avez raison sur ce point. Cela dit, ma position reste la même.",
           "en": "You are right on that point. That said, my position stays the same."
+        },
+        {
+          "fr": "Vous voulez dire que cela coûte trop cher ? Oui, exactement, et j'ajouterais que le résultat n'est pas certain.",
+          "en": "Do you mean that it costs too much? Yes, exactly, and I would add that the result isn't certain.",
+          "note": "You check the question, agree and add"
+        },
+        {
+          "fr": "Bonne question. Je dirais que cela dépend de l'âge des enfants.",
+          "en": "Good question. I would say that it depends on the children's age.",
+          "note": "You gain a second, then answer"
         }
       ]
     },
@@ -264,44 +277,91 @@
         "One reason with an example: time, family, your own job",
         "Grant: who can feel alone, and when",
         "Answer the point: limit it, weigh it, solve it or compare it",
-        "Close on your own side"
+        "Close on your own side",
+        "The question that cuts in after 60 seconds: answer it first, then come back to your side. In the exam, you can't know when it will come, or if it will"
       ],
-      "modelAnswer": "Je ne suis pas tout à fait d'accord. Pour ma part, je pense que le télétravail peut même rapprocher les gens, à condition qu'il soit bien organisé.\n\nD'abord, quand on travaille chez soi, on gagne du temps pour ses proches. Moi, je passais presque deux heures par jour dans l'autobus. Aujourd'hui, je vais chercher ma fille à l'école, et je connais enfin les autres parents du quartier.\n\nCertes, certaines personnes se sentent seules, surtout quand elles viennent de s'installer dans une ville. Je l'ai vu avec un collègue de Calgary, qui ne parlait à personne pendant la journée. Cependant, il existe une solution assez simple : il suffit de prévoir un ou deux jours au bureau chaque semaine, pour que chacun puisse voir ses collègues. C'est ce que notre équipe a choisi. Le mardi, on se retrouve, on mange ensemble et on règle les questions difficiles. Depuis, ce collègue va beaucoup mieux.\n\nEn somme, ce n'est pas le télétravail qui isole, c'est le manque de contact. Avec un bon équilibre, on peut travailler chez soi et garder une vraie vie d'équipe."
+      "questions": [
+        {
+          "text": "Certains disent que le télétravail isole les employés. Êtes-vous d'accord ?",
+          "seconds": 60
+        },
+        {
+          "text": "Mais une personne qui débute, seule chez elle, comment apprend-elle son métier ?",
+          "seconds": 30
+        }
+      ],
+      "checklist": [
+        "I gave my position in the first two sentences.",
+        "I gave a reason with an example.",
+        "I granted one point and answered that same point.",
+        "I answered the examiner's question before I went back to my view.",
+        "Language: I used the indicative after «il est vrai que» or «je reconnais que».",
+        "Language: I turned with a word such as «mais», «cependant» or «cela dit»."
+      ],
+      "modelAnswer": "Je ne suis pas tout à fait d'accord. Pour ma part, je pense que le télétravail peut même rapprocher les gens, à condition qu'il soit bien organisé. D'abord, quand on travaille chez soi, on gagne du temps pour ses proches. Moi, je passais presque deux heures par jour dans l'autobus. Aujourd'hui, je vais chercher ma fille à l'école, et je connais enfin les autres parents du quartier. Certes, certaines personnes se sentent seules, surtout quand elles viennent de s'installer dans une ville. Cependant, il suffit de prévoir un ou deux jours au bureau chaque semaine, pour que chacun puisse voir ses collègues.\n\nBonne question. Je dirais qu'au début, il vaut mieux être sur place, parce qu'on apprend beaucoup en regardant les autres. Dans notre équipe, les nouveaux viennent au bureau tous les jours pendant deux mois. Cela dit, ma position reste la même : ce n'est pas le télétravail qui isole, c'est le manque de contact."
     },
     {
       "id": "s2",
       "type": "speak",
       "task": 3,
-      "prompt": "Faut-il rendre les transports en commun gratuits pour tous ?",
+      "prompt": "Faut-il rendre le vote obligatoire ?",
       "prepSeconds": 0,
       "seconds": 180,
       "ideas": [
-        "Position: for, against, or for some people only",
-        "Reason 1: the family budget, with someone you know as an example",
-        "Reason 2: traffic, noise and air, with a place as an example",
-        "Grant: someone has to pay",
-        "Answer the point: who could travel free first",
+        "Position: for, against, or only for some elections",
+        "Reason 1: who votes and who doesn't, with your area as an example",
+        "Reason 2: habit and information, with a club, a workplace or a building as an example",
+        "Grant: people should be free not to choose",
+        "Answer the point: what a voter can still do, and how strict the rule should be",
         "Close: what you would vote for"
       ],
-      "modelAnswer": "Oui, je suis favorable à la gratuité des transports en commun, et je vais vous expliquer pourquoi.\n\nMa première raison, c'est la justice. Pour beaucoup de familles, le transport est une grosse dépense, après le loyer et l'épicerie. Or, sans autobus ni métro, elles ne peuvent pas aller travailler, étudier ou se faire soigner. Prenons l'exemple de ma voisine. Elle élève seule deux adolescents et elle travaille dans deux résidences pour personnes âgées, à l'autre bout de la ville. Chaque mois, elle achète trois abonnements. Si le transport était gratuit, elle pourrait payer une activité sportive à ses enfants. Pour elle, ce ne serait pas un détail, ce serait un vrai changement.\n\nLa deuxième raison concerne la ville elle-même. Quand l'autobus est gratuit, on hésite moins à laisser sa voiture à la maison. S'il y a moins de voitures, il y a moins de bruit, moins de bouchons et un air plus propre. Même les automobilistes y gagnent, puisqu'ils avancent plus vite. Dans la ville où j'ai grandi, les transports étaient gratuits pendant le festival d'été. On voyait tout de suite la différence : les rues étaient calmes et les terrasses étaient pleines.\n\nJe reconnais que la gratuité a un prix. Les chauffeurs, l'entretien, les nouveaux autobus, tout cela coûte cher. On peut aussi me répondre qu'il vaudrait mieux améliorer le service avant de supprimer les billets. C'est un argument sérieux, car un autobus gratuit qui ne passe jamais ne sert à personne. Cependant, les deux ne s'opposent pas. Il faudrait que la ville commence par les jeunes, les aînés et les personnes à faible revenu, puis qu'elle élargisse la mesure petit à petit. De cette façon, la ville aurait le temps d'acheter des autobus et de trouver l'argent nécessaire.\n\nEn conclusion, je crois que le transport est un service essentiel, comme l'école ou la bibliothèque. Tout le monde en profite, même les gens qui ne l'utilisent pas. C'est pourquoi, si ma ville proposait la gratuité demain, je voterais pour, sans hésiter."
+      "checklist": [
+        "I gave my position in the first two sentences.",
+        "Each reason has an example.",
+        "I granted one point and answered it, without changing sides.",
+        "I finished with a closing sentence.",
+        "Language: I used «si» with the imparfait and the conditional at least once.",
+        "Language: I corrected myself at most a few times."
+      ],
+      "modelAnswer": "Oui, je suis plutôt favorable au vote obligatoire, et je vais vous expliquer pourquoi.\n\nMa première raison, c'est que les élus doivent écouter tout le monde. Or, un candidat s'occupe d'abord de ceux qui se déplacent pour voter. Prenons l'exemple de mon quartier. Il y a beaucoup de locataires et d'étudiants, et très peu d'entre eux votent aux élections municipales. Résultat : on attend depuis des années un meilleur éclairage dans nos rues. Si tout le monde votait, on nous écouterait sans doute davantage.\n\nLa deuxième raison concerne l'habitude. Quand on sait qu'on devra voter, on s'informe un peu plus. J'habite dans une coopérative d'habitation, et chez nous, tous les membres doivent voter à l'assemblée annuelle. Au début, certains trouvaient cela pénible. Maintenant, la semaine d'avant, on en parle dans l'escalier, à la buanderie et même dans l'ascenseur. Voter est devenu un geste normal, comme trier ses déchets.\n\nJe reconnais que cette idée a un défaut. On peut me répondre qu'un citoyen libre doit aussi avoir le droit de ne pas choisir. C'est un argument sérieux. Cependant, obliger les gens à se déplacer, ce n'est pas les obliger à choisir : on pourrait toujours laisser son bulletin blanc. Et il ne faudrait pas que la règle soit trop sévère. Une petite amende, ou même une simple lettre, suffirait pour rappeler que chaque voix compte.\n\nEn conclusion, je crois que le vote est à la fois un droit et un devoir. Quand la moitié des gens se taisent, on n'entend que l'autre moitié. C'est pourquoi, si on me posait la question demain, je dirais oui à cette mesure, sans hésiter."
     }
   ],
   "phrases": [
     {
       "fr": "Il est vrai que c'est cher, mais ça vaut la peine.",
-      "en": "It is true that it is expensive, but it is worth it."
+      "en": "It is true that it is expensive, but it is worth it.",
+      "also": [
+        "C'est vrai que c'est cher, mais ça vaut la peine.",
+        "Il est vrai que c'est cher, mais cela vaut la peine.",
+        "Il est vrai que c'est cher, mais ça en vaut la peine.",
+        "C'est vrai que c'est cher, mais ça en vaut la peine.",
+        "Il est vrai que c'est cher, mais ça vaut le coup.",
+        "C'est vrai que c'est cher, mais ça vaut le coup."
+      ]
     },
     {
       "fr": "Certes, ce n'est pas facile.",
-      "en": "Admittedly, it isn't easy."
+      "en": "Admittedly, it isn't easy.",
+      "also": [
+        "Il est vrai que ce n'est pas facile.",
+        "C'est vrai que ce n'est pas facile."
+      ]
     },
     {
       "fr": "Je reconnais que ce problème existe.",
-      "en": "I admit that this problem exists."
+      "en": "I admit that this problem exists.",
+      "also": [
+        "J'admets que ce problème existe.",
+        "Je reconnais l'existence de ce problème."
+      ]
     },
     {
       "fr": "Cela dit, ma position reste la même.",
-      "en": "That said, my position stays the same."
+      "en": "That said, my position stays the same.",
+      "also": [
+        "Ceci dit, ma position reste la même.",
+        "Cela dit, ma position ne change pas."
+      ]
     },
     {
       "fr": "Ce n'est pas toujours le cas.",
@@ -309,7 +369,13 @@
     },
     {
       "fr": "L'essentiel, pour moi, c'est la santé.",
-      "en": "For me, the main thing is health."
+      "en": "For me, the main thing is health.",
+      "also": [
+        "Pour moi, l'essentiel, c'est la santé.",
+        "Pour moi, le plus important, c'est la santé.",
+        "Le plus important, pour moi, c'est la santé.",
+        "Pour moi, l'essentiel est la santé."
+      ]
     },
     {
       "fr": "Il suffit de mieux informer les gens.",
@@ -317,23 +383,47 @@
     },
     {
       "fr": "Vous avez raison sur ce point.",
-      "en": "You are right on that point."
+      "en": "You are right on that point.",
+      "also": [
+        "Tu as raison sur ce point."
+      ]
     },
     {
       "fr": "Je vois les choses autrement.",
-      "en": "I see things differently."
+      "en": "I see things differently.",
+      "also": [
+        "Je vois les choses différemment.",
+        "Je ne vois pas les choses de la même façon."
+      ]
     },
     {
       "fr": "Je ne suis pas tout à fait d'accord.",
-      "en": "I don't quite agree."
+      "en": "I don't quite agree.",
+      "also": [
+        "Je ne suis pas entièrement d'accord.",
+        "Je ne suis pas complètement d'accord.",
+        "Je ne suis pas totalement d'accord."
+      ]
     },
     {
       "fr": "On peut me répondre que cela coûte cher.",
-      "en": "People may answer that it costs a lot."
+      "en": "People may answer that it costs a lot.",
+      "also": [
+        "On peut me répondre que ça coûte cher.",
+        "On peut répondre que cela coûte cher.",
+        "On peut répondre que ça coûte cher.",
+        "Les gens peuvent me répondre que cela coûte cher."
+      ]
     },
     {
       "fr": "Bien que ce soit cher, c'est utile.",
-      "en": "Although it is expensive, it is useful."
+      "en": "Although it is expensive, it is useful.",
+      "also": [
+        "Même si c'est cher, c'est utile.",
+        "Quoique ce soit cher, c'est utile.",
+        "C'est utile, bien que ce soit cher.",
+        "C'est utile, même si c'est cher."
+      ]
     }
   ]
 }

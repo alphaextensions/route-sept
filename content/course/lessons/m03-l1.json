@@ -9,7 +9,7 @@
       "body": [
         "A notice is not a story. It holds eight or ten facts, and the question wants one of them. If you read the notice first, you try to remember all of them. If you read the question first, you know what to look for. The reading paper has 39 questions in 60 minutes, so this matters.",
         "Use the same five moves every time. 1. Read the question and say what kind of answer it wants: a day, a time, a place, a rule. 2. Pick its key word, the thing the question is about. 3. Locate that word, or a word close to it, by moving your eyes down the text. 4. Confirm: read the whole sentence around it, and the next one. 5. Reject the trap.",
-        "The usual trap in a notice is a true fact about something else. A question about the garage will offer you the time for the lift. The number is really in the text, but it is attached to another thing. So check what each number belongs to before you choose."
+        "The usual trap in a notice is a true fact about something else. A question about the garage will offer you the time for the elevator. The number is really in the text, but it is attached to another thing. So check what each number belongs to before you choose."
       ],
       "examples": [
         {
@@ -256,43 +256,93 @@
   "phrases": [
     {
       "fr": "en raison de travaux",
-      "en": "because of building work"
+      "en": "because of building work",
+      "also": [
+        "en raison des travaux",
+        "à cause de travaux",
+        "à cause des travaux"
+      ]
     },
     {
       "fr": "à partir du 3 juin",
-      "en": "from 3 June"
+      "en": "from 3 June",
+      "also": [
+        "à partir du trois juin",
+        "dès le 3 juin",
+        "à compter du 3 juin"
+      ]
     },
     {
       "fr": "jusqu'au 31 août inclus",
-      "en": "up to and including 31 August"
+      "en": "up to and including 31 August",
+      "also": [
+        "jusqu'au 31 août compris",
+        "jusqu'au trente et un août inclus"
+      ]
     },
     {
       "fr": "au plus tard le 10 mai",
-      "en": "by 10 May at the latest"
+      "en": "by 10 May at the latest",
+      "also": [
+        "le 10 mai au plus tard",
+        "au plus tard le dix mai",
+        "le dix mai au plus tard"
+      ]
     },
     {
       "fr": "la veille et le lendemain",
-      "en": "the day before and the day after"
+      "en": "the day before and the day after",
+      "also": [
+        "le jour d'avant et le jour d'après"
+      ]
     },
     {
       "fr": "tous les jours, sauf le lundi",
-      "en": "every day except Monday"
+      "en": "every day except Monday",
+      "also": [
+        "chaque jour, sauf le lundi",
+        "tous les jours, excepté le lundi"
+      ]
     },
     {
       "fr": "Il est interdit de stationner ici.",
-      "en": "Parking is not allowed here."
+      "en": "Parking is not allowed here.",
+      "also": [
+        "Il est interdit de se garer ici.",
+        "Interdiction de stationner ici.",
+        "Défense de stationner ici.",
+        "Le stationnement est interdit ici.",
+        "On n'a pas le droit de stationner ici.",
+        "On n'a pas le droit de se garer ici."
+      ]
     },
     {
       "fr": "Le port du casque est obligatoire.",
-      "en": "You must wear a helmet."
+      "en": "You must wear a helmet.",
+      "also": [
+        "Il faut porter un casque.",
+        "Vous devez porter un casque.",
+        "On doit porter un casque.",
+        "Il est obligatoire de porter un casque.",
+        "Tu dois porter un casque."
+      ]
     },
     {
       "fr": "Il est conseillé de réserver.",
-      "en": "It is a good idea to book."
+      "en": "It is a good idea to book.",
+      "also": [
+        "Il est recommandé de réserver.",
+        "C'est une bonne idée de réserver.",
+        "Il vaut mieux réserver."
+      ]
     },
     {
       "fr": "aux frais du propriétaire",
-      "en": "at the owner's expense"
+      "en": "at the owner's expense",
+      "also": [
+        "à la charge du propriétaire",
+        "aux frais de la propriétaire"
+      ]
     }
   ]
 }

@@ -1,0 +1,186 @@
+{
+  "id": "m17-check",
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "k1",
+      "type": "choice",
+      "lesson": "m17-l1",
+      "prompt": "You are writing about a repair workshop. Which sentence gives a judgement and a proof from your story?",
+      "options": [
+        "L'atelier est bien encadré : un bénévole est resté à côté de moi jusqu'à la fin.",
+        "L'atelier a lieu le samedi matin : il faut s'inscrire sur le site de la ville.",
+        "L'atelier était vraiment génial : franchement, tout le monde a adoré, moi aussi.",
+        "L'atelier m'a rendu nerveux : je n'avais jamais tenu un tournevis de ma vie."
+      ],
+      "answer": 0,
+      "why": "«Bien encadré» judges the workshop on one criterion, and «un bénévole est resté à côté de moi» proves it. «A lieu le samedi matin» is information, «génial» has no proof behind it, and «nerveux» is a feeling with its cause."
+    },
+    {
+      "id": "k2",
+      "type": "gap",
+      "lesson": "m17-l1",
+      "prompt": "Judge an experience that is now behind you. The missing word starts with «r».",
+      "sentence": "Avec le ___, je trouve que cette démarche m'a rendu plus autonome.",
+      "answers": [
+        "recul"
+      ],
+      "why": "«Avec le recul» means \"looking back\" or \"with hindsight\". It announces that you have finished the story and now judge it."
+    },
+    {
+      "id": "k3",
+      "type": "order",
+      "lesson": "m17-l1",
+      "prompt": "Add a reservation to a good review: the explanations are too technical. Put the sentence in order.",
+      "words": [
+        "Je regrette seulement",
+        "que",
+        "les explications",
+        "soient",
+        "si techniques"
+      ],
+      "en": "I only regret that the explanations are so technical.",
+      "why": "«Regretter que» takes the subjunctive: «soient». «Seulement» shows that this is a small reservation in a positive judgement."
+    },
+    {
+      "id": "k4",
+      "type": "choice",
+      "lesson": "m17-l2",
+      "prompt": "Which sentence reports the view of Fatou, a librarian, fairly and in new words?",
+      "context": "« Depuis que la bibliothèque prête des outils et des instruments de musique, des gens qui n'y entraient jamais viennent le samedi. On y croise des bricoleurs, des adolescents, des grands-parents. »",
+      "options": [
+        "Fatou constate que ces nouveaux services attirent un public plus varié.",
+        "Fatou constate que des gens qui n'y entraient jamais viennent le samedi.",
+        "Fatou constate que les bricoleurs ont remplacé les anciens lecteurs.",
+        "Fatou constate avec raison que cette belle idée réussit partout."
+      ],
+      "answer": 0,
+      "why": "«Ces nouveaux services» climbs above the tools and instruments, and «un public plus varié» above the list of visitors. «Des gens qui n'y entraient jamais» is copied, «ont remplacé» adds an idea, and «avec raison» and «belle» take her side."
+    },
+    {
+      "id": "k5",
+      "type": "match",
+      "lesson": "m17-l2",
+      "prompt": "Reword without copying: match each sentence with the noun phrase that says the same thing.",
+      "pairs": [
+        {
+          "left": "Les gens se méfient des journalistes.",
+          "right": "une perte de confiance dans la presse"
+        },
+        {
+          "left": "On contrôle les faits avant de publier.",
+          "right": "la vérification des informations"
+        },
+        {
+          "left": "Les rumeurs circulent très vite.",
+          "right": "la diffusion rapide de fausses nouvelles"
+        },
+        {
+          "left": "Moins de jeunes lisent le journal.",
+          "right": "un recul de la lecture des journaux chez les jeunes"
+        }
+      ]
+    },
+    {
+      "id": "k6",
+      "type": "gap",
+      "lesson": "m17-l2",
+      "prompt": "Reword «La clinique ferme le soir, parce qu'elle n'a pas assez de personnel.» Complete the new sentence with one word.",
+      "sentence": "Le manque de personnel oblige la clinique ___ fermer le soir.",
+      "answers": [
+        "à"
+      ],
+      "why": "The cause, «le manque de personnel», becomes the subject. Then the pattern is «obliger quelqu'un à faire quelque chose», with «à» before the infinitive."
+    },
+    {
+      "id": "k7",
+      "type": "choice",
+      "lesson": "m17-l3",
+      "prompt": "You want to ban advertising for quick loans. Which sentence grants a point, then comes back to your view?",
+      "options": [
+        "Certes, chacun est libre d'emprunter ; toutefois, ces publicités visent des gens déjà endettés.",
+        "Certes, ces publicités visent des gens déjà endettés ; toutefois, chacun est libre d'emprunter.",
+        "Ces publicités visent des gens déjà endettés ; de plus, elles cachent le vrai prix du crédit.",
+        "Certes, cette interdiction serait juste ; toutefois, elle ferait perdre des clients aux banques."
+      ],
+      "answer": 0,
+      "why": "The freedom to borrow is granted first, and «toutefois» returns to a reason for the ban. When «chacun est libre d'emprunter» or «perdre des clients» comes last, the other side wins. With «de plus», you add a second reason and concede nothing."
+    },
+    {
+      "id": "k8",
+      "type": "gap",
+      "lesson": "m17-l3",
+      "prompt": "Concede a point about a law that exists today. Write the verb in the right form.",
+      "sentence": "Même si cette loi ___ des défauts, elle protège les locataires. (avoir)",
+      "answers": [
+        "a"
+      ],
+      "why": "«Même si» takes the indicative, here the present «a», because the law protects tenants now. The subjunctive «ait» would follow «bien que»."
+    },
+    {
+      "id": "k9",
+      "type": "order",
+      "lesson": "m17-l3",
+      "prompt": "Close your text: informing people is better than banning. Put the sentence in order.",
+      "words": [
+        "Mieux vaut donc",
+        "informer les clients",
+        "que",
+        "d'interdire",
+        "ce type de prêt"
+      ],
+      "en": "It is therefore better to inform customers than to ban this type of loan.",
+      "why": "«Mieux vaut» compares two infinitives, and the second one often takes «de» after «que»: «que d'interdire». The sentence says what should be done and brings no new reason."
+    },
+    {
+      "id": "k10",
+      "type": "choice",
+      "lesson": "m17-l4",
+      "prompt": "Your task 3 has 45 words in the first part and 134 in the second, so 179 in all. What do you do?",
+      "options": [
+        "Cut at least fourteen words from the second part, whose own limit is 120",
+        "Change nothing, because the total of 179 words is still under 180",
+        "Cut fifteen words from the first part, so that the total goes down",
+        "Move one of your own reasons into the first part, which has room left"
+      ],
+      "answer": 0,
+      "why": "Each part has its own limits: 40 to 60, then 80 to 120. The first part is right with 45 words, and cutting fifteen would make it too short. The second is too long, whatever the total is. Your own reasons cannot go into the first part, which reports only the two opinions."
+    },
+    {
+      "id": "k11",
+      "type": "match",
+      "lesson": "m17-l4",
+      "prompt": "These notes come from four drafts, and each has one mistake. Match each one with the check that finds it.",
+      "pairs": [
+        {
+          "left": "Les deux documents parle du logement.",
+          "right": "Find the subject of the verb"
+        },
+        {
+          "left": "On a rénové les maisons ancien du quartier.",
+          "right": "Find the noun of the adjective"
+        },
+        {
+          "left": "Bien que ce soin est cher, il est utile.",
+          "right": "Look at the mood after the connector"
+        },
+        {
+          "left": "Hier, je visitais le musée, puis je suis rentré.",
+          "right": "Look at the tense of each event"
+        }
+      ]
+    },
+    {
+      "id": "k12",
+      "type": "gap",
+      "lesson": "m17-l4",
+      "prompt": "Check the agreement before time runs out. Write the past participle.",
+      "sentence": "Les lettres que j'ai ___ à la mairie sont restées sans réponse. (écrire)",
+      "answers": [
+        "écrites"
+      ],
+      "why": "With «avoir», the participle agrees with a direct object placed before it. «Que» stands for «les lettres», feminine plural: «écrites»."
+    }
+  ],
+  "phrases": []
+}

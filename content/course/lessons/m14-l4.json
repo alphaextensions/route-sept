@@ -1,0 +1,381 @@
+{
+  "id": "m14-l4",
+  "minutes": 35,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "Look left of «avoir»",
+      "body": [
+        "With «avoir», the past participle doesn't agree with the subject: «elles ont signé». It changes in one case only: when a direct object comes before the verb. Then it agrees with that object, in gender and number.",
+        "Use three steps. One: find «avoir» and its participle. Two: ask «qui ?» or «quoi ?» after the verb, to find the direct object. Three: is that object on the left of the verb? If yes, agree. If it is on the right, or if there is none, change nothing.",
+        "On the left, the object has three usual forms. The pronoun «que», which stands for the noun before it: «les photos que j'ai prises». A pronoun, «le», «la», «l'», «les», «me», «te», «nous», «vous»: «je les ai prises». Or a question with «quel» or «combien de»: «quelles photos as-tu prises ?».",
+        "Most of these endings are silent, so your ear won't help in writing. A few are heard, and worth saying well in the speaking test: «prise», «mise», «faite», «écrite», «ouverte»."
+      ],
+      "examples": [
+        {
+          "fr": "J'ai reçu deux offres.",
+          "en": "I received two offers.",
+          "note": "object on the right: no change"
+        },
+        {
+          "fr": "Les deux offres que j'ai reçues sont intéressantes.",
+          "en": "The two offers I received are interesting.",
+          "note": "«que» = «les deux offres»"
+        },
+        {
+          "fr": "Cette offre, je l'ai refusée.",
+          "en": "That offer, I turned it down.",
+          "note": "«l'» = «cette offre»"
+        },
+        {
+          "fr": "Quelle offre avez-vous acceptée ?",
+          "en": "Which offer did you accept?",
+          "note": "object in the question"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "Why does «envoyés» end in «-és» here?",
+      "context": "Nous avons lu les documents que la clinique m'a envoyés.",
+      "options": [
+        "It agrees with «les documents», through «que».",
+        "It agrees with «la clinique», which did the action.",
+        "It agrees with «m'», the person who received them.",
+        "It agrees with «nous», the people who read them."
+      ],
+      "answer": 0,
+      "why": "Sent what? «Les documents», masculine plural, represented by «que» on the left of the verb. «La clinique» is the subject, which counts only with «être». «M'» means «à moi», an indirect object, and «nous» belongs to the other verb, «avons lu»."
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Write the past participle.",
+      "sentence": "Nous avons ___ trois appartements en une seule journée. (visiter)",
+      "answers": [
+        "visité"
+      ],
+      "why": "Visited what? «Trois appartements», on the right of the verb. When you write «visité», the object has not come yet, so nothing changes. The subject «nous» doesn't count with «avoir»."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "Write the past participle.",
+      "sentence": "Ma candidature ? Je l'ai ___ hier soir. (envoyer)",
+      "answers": [
+        "envoyée"
+      ],
+      "why": "«L'» is the direct object, on the left of the verb, and it stands for «ma candidature», feminine singular: «envoyée»."
+    },
+    {
+      "id": "g3",
+      "type": "gap",
+      "prompt": "Write the past participle.",
+      "sentence": "Quelles erreurs avez-vous ___ dans ce contrat ? (remarquer)",
+      "answers": [
+        "remarquées"
+      ],
+      "why": "In the question, the object «quelles erreurs» comes before the verb. It is feminine plural: «remarquées». «Vous» is the subject and has no effect."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "Complete the sentence from a court report.",
+      "context": "La décision que la juge a ___ a surpris tout le monde.",
+      "options": [
+        "prise",
+        "pris",
+        "prises",
+        "prit"
+      ],
+      "answer": 0,
+      "why": "Took what? «La décision», represented by «que», feminine singular: «prise». «Pris» forgets the agreement, «prises» is plural, and «prit» is not a participle but a tense of literary French. This agreement is heard, so make it in speech too."
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "Complete the answer.",
+      "context": "— Où sont les formulaires ? — Je les ai ___ sur votre bureau.",
+      "options": [
+        "mis",
+        "mises",
+        "mise",
+        "mit"
+      ],
+      "answer": 0,
+      "why": "«Les» stands for «les formulaires», masculine plural. The participle «mis» already ends in «s», so the plural adds nothing. «Mise» and «mises» are feminine, and «mit» is not a participle."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "When you must not agree",
+      "body": [
+        "Once learners know the rule, they often agree too much. Learn four cases that need no agreement with «avoir».",
+        "An indirect object: «lui», «leur», and «me», «te», «nous», «vous» when they mean «à moi», «à toi» and so on. «Elle nous a téléphoné»: it is «téléphoner à», so no change.",
+        "«En»: «des lettres, j'en ai écrit trois». Even if «en» stands for a feminine plural, the usual rule is no change. Some writers do agree when «en» comes with a quantity, so you may meet both, but no change is the safe choice.",
+        "«Fait» before an infinitive: «la voiture que j'ai fait réparer». And impersonal verbs, which have no real object: «les efforts qu'il a fallu»."
+      ],
+      "examples": [
+        {
+          "fr": "Je les ai invités.",
+          "en": "I invited them.",
+          "note": "«inviter quelqu'un»: direct"
+        },
+        {
+          "fr": "Je leur ai parlé.",
+          "en": "I spoke to them.",
+          "note": "«parler à»: indirect"
+        },
+        {
+          "fr": "Des erreurs ? J'en ai fait beaucoup.",
+          "en": "Mistakes? I made a lot.",
+          "note": "«en»"
+        },
+        {
+          "fr": "Sa montre ? Il l'a fait réparer.",
+          "en": "His watch? He had it repaired.",
+          "note": "«fait» + infinitive"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "type": "choice",
+      "prompt": "Complete the sentence about a job search, following the usual rule for «en».",
+      "context": "Des entrevues ? J'en ai ___ cinq ce mois-ci.",
+      "options": [
+        "passé",
+        "passées",
+        "passés",
+        "passée"
+      ],
+      "answer": 0,
+      "why": "«En» stands for «des entrevues», but by the usual rule the participle doesn't agree with «en»: «j'en ai passé cinq». Some writers do agree when a quantity follows, but no change is the form to use. With «les», you would write «je les ai passées», and that is where the wrong endings come from."
+    },
+    {
+      "id": "g4",
+      "type": "gap",
+      "prompt": "Write the past participle.",
+      "sentence": "Nos voisines ont été très gentilles, et nous leur avons ___ une carte. (écrire)",
+      "answers": [
+        "écrit"
+      ],
+      "why": "Wrote what? «Une carte», on the right of the verb. «Leur» is on the left, but it means «à nos voisines», an indirect object. So nothing changes."
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Match each sentence to the reason for its ending.",
+      "pairs": [
+        {
+          "left": "Elles sont arrivées tôt.",
+          "right": "«être»: agrees with the subject"
+        },
+        {
+          "left": "Voici les lettres qu'elle a écrites.",
+          "right": "agrees with «que», an object before the verb"
+        },
+        {
+          "left": "Elle a écrit deux lettres.",
+          "right": "no change: the object comes after the verb"
+        },
+        {
+          "left": "Elle leur a écrit.",
+          "right": "no change: the pronoun is an indirect object"
+        },
+        {
+          "left": "Ces lettres, elle les a fait traduire.",
+          "right": "no change: «fait» before an infinitive"
+        }
+      ]
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Thank a friend for some pictures.",
+      "words": [
+        "Les photos",
+        "que",
+        "tu",
+        "nous",
+        "as",
+        "envoyées",
+        "sont magnifiques"
+      ],
+      "en": "The photos you sent us are magnificent.",
+      "why": "«Que» stands for «les photos», feminine plural, so «envoyées». «Nous» means «à nous» and has no effect. The object pronoun stands before the helper verb: «tu nous as envoyées»."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "Reflexive verbs, and a check for your own text",
+      "body": [
+        "Reflexive verbs use «être», but the question is the same: who or what is the direct object? In «elles se sont rencontrées», they met each other: «se» is direct, so agree. In «elles se sont parlé», they spoke to each other, «parler à»: «se» is indirect, so no change. If the direct object comes after, there is no agreement either: «elle s'est blessée», but «elle s'est blessé la main».",
+        "Sometimes «se» has no role you can name: the verb exists only in the reflexive form, or has a special meaning in it. Then the participle agrees with the subject: «elle s'est souvenue», «ils se sont aperçus de l'erreur», «elles se sont servies de l'outil». Learn the main exception, «se rendre compte»: «elle s'est rendu compte de son erreur», because «compte» is the object and comes after. «Se plaire» doesn't change either: «ils se sont plu à Halifax».",
+        "In the exam, keep one reading for participles only. Stop at each one and look at its helper verb. «Avoir»: look left for a direct object, such as «que», «les», «la», «l'» or «quelle». If there is none, leave the participle alone. «Être»: agree with the subject, but with a reflexive verb, ask first whether «se» is direct.",
+        "Start with the sentences that contain «que»: many missing agreements hide there."
+      ],
+      "examples": [
+        {
+          "fr": "Elle s'est inscrite hier.",
+          "en": "She registered yesterday.",
+          "note": "registered whom? herself: direct"
+        },
+        {
+          "fr": "Ils se sont téléphoné hier.",
+          "en": "They phoned each other yesterday.",
+          "note": "«téléphoner à»: indirect"
+        },
+        {
+          "fr": "Elle s'est lavé les mains.",
+          "en": "She washed her hands.",
+          "note": "the object, «les mains», comes after"
+        },
+        {
+          "fr": "Elles se sont rendu compte du problème.",
+          "en": "They realised there was a problem.",
+          "note": "the exception: never «rendues» here"
+        }
+      ]
+    },
+    {
+      "id": "g5",
+      "type": "gap",
+      "prompt": "Write the past participle.",
+      "sentence": "Mes deux sœurs se sont ___ à l'aéroport. (retrouver)",
+      "answers": [
+        "retrouvées"
+      ],
+      "why": "It is «retrouver quelqu'un»: each sister found the other, so «se» is a direct object. It stands for «mes deux sœurs», feminine plural: «retrouvées»."
+    },
+    {
+      "id": "c5",
+      "type": "choice",
+      "prompt": "Complete the sentence about two sisters.",
+      "context": "Elles ne se sont pas ___ depuis dix ans.",
+      "options": [
+        "parlé",
+        "parlées",
+        "parlée",
+        "parler"
+      ],
+      "answer": 0,
+      "why": "It is «parler à quelqu'un», so «se» is an indirect object and the participle stays «parlé». Endings in «-ée» or «-ées» would need a direct object, as in «elles se sont vues». After «se sont», the infinitive «parler» is impossible."
+    },
+    {
+      "id": "g6",
+      "type": "gap",
+      "prompt": "Write the past participle. Think of the exception.",
+      "sentence": "À la frontière, Fatima s'est ___ compte que son passeport était périmé. (rendre)",
+      "answers": [
+        "rendu"
+      ],
+      "why": "In «se rendre compte», the direct object is «compte», and it comes after the verb. So the participle never changes: «elle s'est rendu compte». Other verbs with a special reflexive meaning do agree: «elle s'est aperçue que…»."
+    },
+    {
+      "id": "c6",
+      "type": "choice",
+      "prompt": "Read this message as you would check your own. Which correction does it need?",
+      "context": "Bonjour, la lettre que vous m'avez envoyée est bien arrivée. Je l'ai lue hier soir. Les papiers que vous avez demandé sont prêts, et ma sœur les a déposés à votre bureau ce matin.",
+      "options": [
+        "«demandé» → «demandés»",
+        "«envoyée» → «envoyé»",
+        "«lue» → «lu»",
+        "«déposés» → «déposé»"
+      ],
+      "answer": 0,
+      "why": "Asked for what? «Les papiers», masculine plural, represented by «que»: «que vous avez demandés». The others are right: «envoyée» agrees with «la lettre», «lue» with «l'», the same letter, and «déposés» with «les», the papers."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen for the participle, then write the sentence. One ending is heard, one is silent.",
+      "text": "La lettre que j'ai écrite est restée sans réponse.",
+      "en": "The letter I wrote remained unanswered."
+    },
+    {
+      "id": "w1",
+      "type": "write",
+      "task": 2,
+      "prompt": "Vous avez participé à une journée du patrimoine dans votre ville : visites de vieux bâtiments, rencontres, ateliers. Vous écrivez un article pour le journal de votre quartier : vous racontez cette journée, vous décrivez ce qui vous a marqué et vous dites pourquoi vos voisins devraient y participer.",
+      "minWords": 120,
+      "maxWords": 150,
+      "checklist": [
+        "I tell the day, describe what marked me, and say why my neighbours should go.",
+        "At least three sentences have an object before «avoir»: «que», «les», «la» or «l'».",
+        "I stopped at every participle and checked its helper verb.",
+        "There is no agreement with «leur», «lui» or «en».",
+        "Scene in the imparfait, events in the passé composé."
+      ],
+      "modelAnswer": "Une journée dans les vieilles maisons\n\nSamedi dernier, ma femme et moi avons participé à la journée du patrimoine de Trois-Rivières. Nous habitons ici depuis deux ans, mais nous ne connaissions que le chemin du travail.\n\nLe matin, une guide nous a ouvert trois maisons anciennes. La plus belle, un menuisier l'avait construite avec ses fils. J'ai été touché par les lettres que ses enfants avaient cachées dans un mur : on les a découvertes pendant des travaux. L'après-midi, nous avons appris à réparer une fenêtre en bois. Il pleuvait, mais personne ne voulait partir.\n\nLes personnes que nous avons rencontrées ce jour-là nous saluent maintenant dans la rue. À mon avis, c'est la meilleure façon de s'attacher à une ville. L'année prochaine, venez avec nous, surtout si vous venez d'arriver : vous verrez votre quartier autrement !"
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "La lettre que vous m'avez envoyée est bien arrivée.",
+      "en": "The letter you sent me has arrived.",
+      "also": [
+        "La lettre que tu m'as envoyée est bien arrivée."
+      ]
+    },
+    {
+      "fr": "Les démarches que j'ai faites ont pris du temps.",
+      "en": "The procedures I went through took time."
+    },
+    {
+      "fr": "Je respecte la décision qu'ils ont prise.",
+      "en": "I respect the decision they made.",
+      "also": [
+        "Je respecte la décision qu'elles ont prise."
+      ]
+    },
+    {
+      "fr": "Quelle solution avez-vous choisie ?",
+      "en": "Which solution did you choose?",
+      "also": [
+        "Quelle solution as-tu choisie ?",
+        "Quelle solution est-ce que vous avez choisie ?",
+        "Quelle solution est-ce que tu as choisie ?"
+      ]
+    },
+    {
+      "fr": "Ma candidature, je l'ai envoyée hier.",
+      "en": "My application? I sent it yesterday."
+    },
+    {
+      "fr": "Les personnes que j'ai rencontrées étaient accueillantes.",
+      "en": "The people I met were welcoming.",
+      "also": [
+        "Les gens que j'ai rencontrés étaient accueillants."
+      ]
+    },
+    {
+      "fr": "Des appartements ? J'en ai visité trois.",
+      "en": "Apartments? I visited three."
+    },
+    {
+      "fr": "Vos papiers, je les ai mis sur le bureau.",
+      "en": "Your papers? I put them on the desk.",
+      "also": [
+        "Tes papiers, je les ai mis sur le bureau."
+      ]
+    },
+    {
+      "fr": "Ma voiture, je l'ai fait réparer.",
+      "en": "My car? I had it repaired."
+    },
+    {
+      "fr": "Nous nous sommes parlé au téléphone.",
+      "en": "We spoke on the phone.",
+      "also": [
+        "On s'est parlé au téléphone."
+      ]
+    },
+    {
+      "fr": "Elle s'est inscrite à un cours du soir.",
+      "en": "She signed up for an evening class."
+    }
+  ]
+}

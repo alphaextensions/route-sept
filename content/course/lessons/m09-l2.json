@@ -75,19 +75,19 @@
       "script": [
         {
           "voice": "F",
-          "text": "Un groupe de citoyens réclame des autobus gratuits. Nous avons posé la question à Marc, qui prend l'autobus tous les matins."
+          "text": "Un groupe de citoyens réclame une clinique ouverte la nuit dans le quartier. Nous avons posé la question à Marc, qui habite juste en face."
         },
         {
           "voice": "M",
-          "text": "Moi, je signe tout de suite ! On me dit que ça coûtera cher à la ville, et je ne dis pas le contraire. N'empêche que ma voisine a renoncé à un emploi parce que le transport lui coûtait trop cher. Et puis, moins de voitures, c'est moins de bruit pour tout le monde. Alors oui, on paiera un peu plus d'impôts. Et après ?"
+          "text": "Moi, je signe tout de suite ! On me dit que ça coûtera cher, et je ne dis pas le contraire. N'empêche que ma voisine a passé neuf heures aux urgences avec son bébé, pour une simple otite. Et puis, moins de monde à l'hôpital, c'est moins d'attente pour les cas graves. Alors oui, on paiera un peu plus d'impôts. Et après ?"
         }
       ],
-      "question": "Que pense Marc des autobus gratuits ?",
+      "question": "Que pense Marc de cette clinique de nuit ?",
       "options": [
         "Il y est favorable, malgré le coût.",
         "Il y est opposé, à cause du coût.",
         "Il hésite, car il ignore le coût.",
-        "Il y est favorable, car la ville ne paiera rien."
+        "Il y est favorable, car elle ne coûtera rien."
       ],
       "answer": 0,
       "why": "«Moi, je signe tout de suite» is a clear yes. He admits the cost («je ne dis pas le contraire»), then sets it aside with «Et après ?», which here means “So what?”."
@@ -319,31 +319,61 @@
   "phrases": [
     {
       "fr": "Je ne suis pas convaincu que ce soit une bonne idée.",
-      "en": "I'm not convinced that it's a good idea."
+      "en": "I'm not convinced that it's a good idea.",
+      "also": [
+        "Je ne suis pas convaincue que ce soit une bonne idée.",
+        "Je ne suis pas persuadé que ce soit une bonne idée.",
+        "Je ne suis pas persuadée que ce soit une bonne idée."
+      ]
     },
     {
       "fr": "Je suis assez partagée sur la question.",
-      "en": "I have mixed feelings about it."
+      "en": "I have mixed feelings about it.",
+      "also": [
+        "Je suis assez partagé sur la question.",
+        "Je suis partagée sur la question.",
+        "Je suis partagé sur la question."
+      ]
     },
     {
       "fr": "Je n'en vois pas l'intérêt.",
-      "en": "I don't see the point of it."
+      "en": "I don't see the point of it.",
+      "also": [
+        "Je n'en vois pas l'utilité.",
+        "Je ne vois pas l'intérêt."
+      ]
     },
     {
       "fr": "C'est hors de question.",
-      "en": "It's out of the question."
+      "en": "It's out of the question.",
+      "also": [
+        "Il n'en est pas question."
+      ]
     },
     {
       "fr": "Je ne dis pas le contraire, mais ça coûte cher.",
-      "en": "I'm not denying it, but it's expensive."
+      "en": "I'm not denying it, but it's expensive.",
+      "also": [
+        "Je ne dis pas le contraire, mais cela coûte cher.",
+        "Je ne dis pas le contraire, mais c'est cher."
+      ]
     },
     {
       "fr": "Il n'en reste pas moins que c'est nécessaire.",
-      "en": "The fact remains that it's necessary."
+      "en": "The fact remains that it's necessary.",
+      "also": [
+        "Il n'en demeure pas moins que c'est nécessaire.",
+        "Toujours est-il que c'est nécessaire."
+      ]
     },
     {
       "fr": "Je vous suis sur ce point.",
-      "en": "I'm with you on this point."
+      "en": "I'm with you on this point.",
+      "also": [
+        "Je te suis sur ce point.",
+        "Je suis d'accord avec vous sur ce point.",
+        "Je suis d'accord avec toi sur ce point."
+      ]
     },
     {
       "fr": "De là à tout supprimer, non.",
@@ -351,15 +381,29 @@
     },
     {
       "fr": "Je n'y vois pas d'inconvénient.",
-      "en": "I have no objection."
+      "en": "I have no objection.",
+      "also": [
+        "Je n'y vois aucun inconvénient.",
+        "Je n'ai pas d'objection.",
+        "Je n'ai aucune objection."
+      ]
     },
     {
       "fr": "Au départ, j'étais contre, mais j'ai changé d'avis.",
-      "en": "At first I was against it, but I changed my mind."
+      "en": "At first I was against it, but I changed my mind.",
+      "also": [
+        "Au début, j'étais contre, mais j'ai changé d'avis.",
+        "Au départ, j'étais contre, mais j'ai changé d'idée.",
+        "Au début, j'étais contre, mais j'ai changé d'idée."
+      ]
     },
     {
       "fr": "On a beau dire, rien ne change.",
-      "en": "Whatever people say, nothing changes."
+      "en": "Whatever people say, nothing changes.",
+      "also": [
+        "Quoi qu'on dise, rien ne change.",
+        "Quoi que l'on dise, rien ne change."
+      ]
     }
   ]
 }

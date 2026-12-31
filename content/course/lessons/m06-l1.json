@@ -20,7 +20,7 @@
         },
         {
           "fr": "C'est un petit appartement près du port.",
-          "en": "It is a small flat near the harbour.",
+          "en": "It is a small apartment near the harbour.",
           "note": "Detail"
         },
         {
@@ -73,12 +73,12 @@
         },
         {
           "fr": "Avant, j'étais professeur de mathématiques.",
-          "en": "Before, I was a maths teacher.",
+          "en": "Before, I was a math teacher.",
           "note": "Before"
         },
         {
           "fr": "Je compte passer mon permis de conduire.",
-          "en": "I plan to get my driving licence.",
+          "en": "I plan to get my driver's licence.",
           "note": "Next"
         }
       ]
@@ -226,13 +226,21 @@
       "type": "speak",
       "task": 1,
       "prompt": "Parlez-moi de l'endroit où vous habitez. Où est-ce ? Comment est votre logement ? Qu'est-ce qui vous plaît dans votre quartier, et pourquoi ?",
-      "prepSeconds": 20,
+      "prepSeconds": 0,
       "seconds": 40,
       "ideas": [
         "Answer: your city or area, and since when",
         "Detail: what your home is like",
         "Detail: who you live with",
         "Reason: one thing you like there, and why"
+      ],
+      "checklist": [
+        "I said where I live and since when.",
+        "I gave at least one detail about my home.",
+        "I gave a reason why I like my area.",
+        "I started at once and had no long silence.",
+        "Language: I used the present with «depuis».",
+        "Language: my adjectives agree, as in «un petit appartement», «une petite maison»."
       ],
       "modelAnswer": "J'habite à Québec depuis un an et demi. Avec ma femme, nous louons un appartement au troisième étage d'un vieil immeuble. Il n'est pas très grand, mais il est clair et bien chauffé. J'aime notre quartier parce que tout est proche : il y a une boulangerie, une épicerie et un arrêt d'autobus au coin de la rue. En revanche, c'est un peu bruyant le soir, surtout en été."
     },
@@ -250,6 +258,14 @@
         "What you like about it, and why",
         "What you plan to do next"
       ],
+      "checklist": [
+        "I said what I do now, what I did before and what I plan to do.",
+        "I described one or two of my usual tasks.",
+        "I gave a reason with «parce que» or «ce qui me plaît, c'est».",
+        "I changed the words of the sample: I didn't recite it.",
+        "Language: I used the imparfait for my life before.",
+        "Language: I used «j'aimerais», «je compte» or «j'ai l'intention de» for my plans."
+      ],
       "modelAnswer": "Je suis mécanicien dans un garage de Saskatoon depuis trois ans. Je m'occupe surtout de l'entretien des voitures : je change les pneus, je vérifie les freins et je parle avec les clients. L'automne est la période la plus chargée, parce que tout le monde veut ses pneus d'hiver en même temps. Avant de venir au Canada, je travaillais déjà dans ce domaine, mais dans une entreprise plus petite. Ce qui me plaît, c'est de trouver la cause d'un problème. C'est un peu comme une enquête. Plus tard, j'aimerais suivre une formation sur les voitures électriques, parce qu'il y en a de plus en plus."
     },
     {
@@ -266,45 +282,97 @@
         "Your plans, with a reason for each",
         "If you stop, use a link such as «En dehors du travail»"
       ],
+      "checklist": [
+        "I talked about all four topics: home, work or studies, free time, plans.",
+        "I gave at least one detail and one reason for each topic.",
+        "I used a link such as «côté travail» or «pour ce qui est de» between topics.",
+        "I had no silence longer than about three seconds.",
+        "Language: I used the present, a past tense and a form for the future.",
+        "Language: I said «depuis» with the present, not with a past tense."
+      ],
       "modelAnswer": "Alors, je m'appelle Amina, j'ai trente-quatre ans et je viens d'Algérie. J'habite à Ottawa depuis quatre ans avec mon mari et nos deux filles. Nous avons un appartement près d'un grand parc. J'aime beaucoup ce quartier parce qu'il est calme et que l'école est à cinq minutes à pied.\n\nCôté travail, je suis assistante dentaire. Je travaille dans une petite clinique du centre-ville, où je prépare le matériel et j'accueille les patients. Ce qui me plaît, c'est le contact avec les gens, surtout avec les enfants qui ont un peu peur. Avant de venir au Canada, j'étais vendeuse dans un magasin de vêtements, donc j'ai dû suivre une formation. C'était difficile au début, mais je ne regrette pas mon choix.\n\nEn dehors du travail, je fais de la natation deux fois par semaine. Ça me détend après une longue journée. La fin de semaine, nous sortons souvent en famille. L'hiver dernier, par exemple, nous avons patiné sur le canal pour la première fois. Je suis tombée plusieurs fois, mais nous avons beaucoup ri.\n\nPour ce qui est de mes projets, je compte m'inscrire à un cours d'anglais à l'automne. Plus tard, j'aimerais devenir hygiéniste dentaire, parce que c'est un métier avec plus de responsabilités. Avec mon mari, nous avons aussi l'intention d'acheter une petite maison. Il faudra être patients, mais nous économisons un peu chaque mois."
     }
   ],
   "phrases": [
     {
       "fr": "J'habite ici depuis trois ans.",
-      "en": "I have lived here for three years."
+      "en": "I have lived here for three years.",
+      "also": [
+        "Je vis ici depuis trois ans.",
+        "Ça fait trois ans que j'habite ici.",
+        "Cela fait trois ans que j'habite ici.",
+        "Ça fait trois ans que je vis ici."
+      ]
     },
     {
       "fr": "Je travaille comme infirmier.",
-      "en": "I work as a nurse."
+      "en": "I work as a nurse.",
+      "also": [
+        "Je travaille comme infirmière.",
+        "Je suis infirmier.",
+        "Je suis infirmière."
+      ]
     },
     {
       "fr": "Je m'occupe de l'accueil des clients.",
-      "en": "I am in charge of welcoming customers."
+      "en": "I am in charge of welcoming customers.",
+      "also": [
+        "Je m'occupe d'accueillir les clients.",
+        "Je suis chargé de l'accueil des clients.",
+        "Je suis chargée de l'accueil des clients.",
+        "Je suis responsable de l'accueil des clients."
+      ]
     },
     {
       "fr": "Ce qui me plaît, c'est le contact avec les gens.",
-      "en": "What I like is the contact with people."
+      "en": "What I like is the contact with people.",
+      "also": [
+        "Ce que j'aime, c'est le contact avec les gens."
+      ]
     },
     {
       "fr": "Avant de venir au Canada, j'étais professeur.",
-      "en": "Before coming to Canada, I was a teacher."
+      "en": "Before coming to Canada, I was a teacher.",
+      "also": [
+        "Avant de venir au Canada, j'étais professeure.",
+        "Avant de venir au Canada, j'étais enseignant.",
+        "Avant de venir au Canada, j'étais enseignante.",
+        "Avant de venir au Canada, j'étais prof."
+      ]
     },
     {
       "fr": "J'ai dû suivre une formation.",
-      "en": "I had to take a training course."
+      "en": "I had to take a training course.",
+      "also": [
+        "J'ai dû faire une formation.",
+        "Il a fallu que je suive une formation."
+      ]
     },
     {
       "fr": "En dehors du travail, je fais du sport.",
-      "en": "Outside work, I do sport."
+      "en": "Outside work, I do sport.",
+      "also": [
+        "En dehors de mon travail, je fais du sport.",
+        "Hors du travail, je fais du sport."
+      ]
     },
     {
       "fr": "Pour ce qui est de mes projets, j'aimerais acheter une maison.",
-      "en": "As for my plans, I would like to buy a house."
+      "en": "As for my plans, I would like to buy a house.",
+      "also": [
+        "Pour ce qui est de mes projets, je voudrais acheter une maison.",
+        "Quant à mes projets, j'aimerais acheter une maison.",
+        "Quant à mes projets, je voudrais acheter une maison.",
+        "En ce qui concerne mes projets, j'aimerais acheter une maison."
+      ]
     },
     {
       "fr": "J'ai l'intention de reprendre mes études.",
-      "en": "I intend to go back to my studies."
+      "en": "I intend to go back to my studies.",
+      "also": [
+        "Je compte reprendre mes études.",
+        "J'ai l'intention de retourner aux études."
+      ]
     },
     {
       "fr": "Je ne regrette pas mon choix.",

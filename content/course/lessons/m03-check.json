@@ -69,13 +69,13 @@
       "prompt": "What is the writer of this sign doing?",
       "context": "Merci de ne pas prendre l'ascenseur ce matin : un technicien le vérifie.",
       "options": [
-        "Asking people not to use the lift",
+        "Asking people not to use the elevator",
         "Thanking people for using the stairs",
-        "Apologising because the lift is slow",
-        "Saying that the lift works again"
+        "Apologizing because the elevator is slow",
+        "Saying that the elevator works again"
       ],
       "answer": 0,
-      "why": "«Merci de» + infinitive is a polite request, and «ne pas» makes it negative: please don't take the lift. A thank-you would be about something already done."
+      "why": "«Merci de» + infinitive is a polite request, and «ne pas» makes it negative: please don't take the elevator. A thank-you would be about something already done."
     },
     {
       "id": "k6",

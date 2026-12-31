@@ -191,10 +191,11 @@
       "prompt": "Complete with the verb in the right form. Decide first: subjunctive or not?",
       "sentence": "J'espère que vous ___ comprendre mon point de vue.",
       "answers": [
-        "pouvez"
+        "pouvez",
+        "pourrez"
       ],
-      "hint": "pouvoir, in the present",
-      "why": "«Espérer que» takes the indicative, unlike «vouloir que» or «souhaiter que». So «vous pouvez», not «vous puissiez»."
+      "hint": "pouvoir, one word",
+      "why": "«Espérer que» takes the indicative, unlike «vouloir que» or «souhaiter que». So the present «pouvez» or the future «pourrez», which is very common here, but not «puissiez»."
     },
     {
       "id": "o1",
@@ -245,49 +246,103 @@
         "The other side, then your answer to it",
         "A close, with «pour que»"
       ],
+      "checklist": [
+        "I gave my position in the first two sentences.",
+        "I gave a reason and a short example.",
+        "I granted a point to the other side and answered it.",
+        "I finished with a closing sentence.",
+        "Language: I used the subjunctive at least twice, after «il faut que», «je ne pense pas que» or «pour que».",
+        "Language: I kept the indicative after «je pense que»."
+      ],
       "modelAnswer": "À mon avis, il faut que l'école limite le téléphone, mais je ne pense pas qu'une interdiction totale soit la meilleure solution.\n\nD'abord, il est important que les élèves se concentrent. Quand un téléphone sonne, toute la classe perd le fil. Je voudrais donc que les appareils restent dans les sacs pendant les cours. Ensuite, la récréation doit rester un moment où les jeunes se parlent. Par exemple, dans l'école de ma nièce, à Moncton, on range les téléphones dans une boîte le matin. Au début, les élèves étaient fâchés. Maintenant, ils jouent de nouveau dehors.\n\nPar contre, je doute qu'une interdiction totale prépare les jeunes à la vie adulte. Le téléphone peut aussi être un bon outil, par exemple pour chercher un mot ou pour filmer une expérience de sciences. Il est donc normal que l'enseignant puisse l'autoriser de temps en temps.\n\nCertains parents ont peur que leur enfant soit difficile à joindre, et je les comprends. Il faut donc que l'école propose une solution, comme un téléphone au secrétariat.\n\nBien que cette règle demande un peu d'organisation, elle me semble juste. En résumé, je suis pour une limite claire, pour que les élèves apprennent mieux et qu'ils sachent aussi vivre sans écran."
     }
   ],
   "phrases": [
     {
       "fr": "Il faut que la situation change.",
-      "en": "The situation must change."
+      "en": "The situation must change.",
+      "also": [
+        "La situation doit changer."
+      ]
     },
     {
       "fr": "Il est important que chacun puisse choisir.",
-      "en": "It is important that everyone can choose."
+      "en": "It is important that everyone can choose.",
+      "also": [
+        "Il est important que tout le monde puisse choisir.",
+        "C'est important que chacun puisse choisir.",
+        "C'est important que tout le monde puisse choisir."
+      ]
     },
     {
       "fr": "Je ne pense pas que ce soit une bonne idée.",
-      "en": "I don't think it is a good idea."
+      "en": "I don't think it is a good idea.",
+      "also": [
+        "Je ne crois pas que ce soit une bonne idée.",
+        "Je ne trouve pas que ce soit une bonne idée."
+      ]
     },
     {
       "fr": "Je pense que c'est une bonne idée.",
-      "en": "I think it is a good idea."
+      "en": "I think it is a good idea.",
+      "also": [
+        "Je crois que c'est une bonne idée.",
+        "Je trouve que c'est une bonne idée."
+      ]
     },
     {
       "fr": "bien que ce soit difficile",
-      "en": "although it is difficult"
+      "en": "although it is difficult",
+      "also": [
+        "même si c'est difficile",
+        "quoique ce soit difficile"
+      ]
     },
     {
       "fr": "pour que tout le monde y ait accès",
-      "en": "so that everyone has access to it"
+      "en": "so that everyone has access to it",
+      "also": [
+        "afin que tout le monde y ait accès",
+        "pour que chacun y ait accès",
+        "pour que tous y aient accès"
+      ]
     },
     {
       "fr": "J'aimerais que les loyers soient plus bas.",
-      "en": "I would like rents to be lower."
+      "en": "I would like rents to be lower.",
+      "also": [
+        "Je voudrais que les loyers soient plus bas.",
+        "J'aimerais que les loyers soient moins élevés.",
+        "J'aimerais que les loyers soient moins chers.",
+        "Je voudrais que les loyers soient moins chers."
+      ]
     },
     {
       "fr": "Je doute que cela suffise.",
-      "en": "I doubt that it is enough."
+      "en": "I doubt that it is enough.",
+      "also": [
+        "Je doute que ça suffise.",
+        "Je doute que ce soit suffisant.",
+        "Je doute que ce soit assez."
+      ]
     },
     {
       "fr": "J'espère que vous comprenez ma position.",
-      "en": "I hope you understand my position."
+      "en": "I hope you understand my position.",
+      "also": [
+        "J'espère que vous comprendrez ma position.",
+        "J'espère que tu comprends ma position.",
+        "J'espère que tu comprendras ma position."
+      ]
     },
     {
       "fr": "avant qu'il soit trop tard",
-      "en": "before it is too late"
+      "en": "before it is too late",
+      "also": [
+        "avant qu'il ne soit trop tard",
+        "avant que ce soit trop tard",
+        "avant que ce ne soit trop tard"
+      ]
     }
   ]
 }

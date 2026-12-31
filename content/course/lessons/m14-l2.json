@@ -1,0 +1,408 @@
+{
+  "id": "m14-l2",
+  "minutes": 35,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "What will be finished by then",
+      "body": [
+        "The futur antérieur looks back from a moment in the future. «Vendredi, j'aurai terminé» means that on Friday the work will be behind me. English says “will have finished”.",
+        "Build it like the passé composé, with the helper verb in the future: «j'ai terminé» becomes «j'aurai terminé», and «elle est partie» becomes «elle sera partie». The choice of «avoir» or «être», and the agreements, stay the same.",
+        "It often comes with a deadline: «d'ici vendredi» (by Friday), «avant ce soir», «dans deux ans», «à midi». «Déjà» goes between the helper verb and the participle: «ils auront déjà mangé»."
+      ],
+      "examples": [
+        {
+          "fr": "D'ici lundi, j'aurai lu tout le rapport.",
+          "en": "By Monday, I will have read the whole report.",
+          "note": "«avoir»"
+        },
+        {
+          "fr": "À midi, elles seront déjà reparties.",
+          "en": "At noon, they will already have left again.",
+          "note": "«être», so the participle agrees"
+        },
+        {
+          "fr": "Dans un an, nous nous serons habitués au froid.",
+          "en": "In a year, we will have got used to the cold.",
+          "note": "reflexive verb: «être»"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Write the verb in the futur antérieur (two words).",
+      "sentence": "D'ici la fin du mois, vous ___ tous vos documents. (rassembler)",
+      "answers": [
+        "aurez rassemblé"
+      ],
+      "why": "«D'ici la fin du mois» sets the deadline, and the action will be complete by then. «Rassembler» takes «avoir», in the future: «vous aurez», then the past participle. The object comes after, so there is no agreement."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "Write the verb in the futur antérieur (two words).",
+      "sentence": "Demain à cette heure-ci, nos deux filles ___ à Halifax. (arriver)",
+      "answers": [
+        "seront arrivées"
+      ],
+      "why": "«Arriver» takes «être», here in the future: «seront». With «être», the participle agrees with the subject, «nos deux filles», feminine plural: «arrivées»."
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "What happens first?",
+      "context": "Quand tu liras ce message, j'aurai déjà signé le bail.",
+      "options": [
+        "The writer signs the lease.",
+        "The friend reads the message.",
+        "The friend signs the lease.",
+        "The two actions happen together."
+      ],
+      "answer": 0,
+      "why": "The action in the futur antérieur, «j'aurai signé», is finished before the one in the simple future, «tu liras». The writer, «je», is the one who signs; the friend, «tu», only reads."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "After «quand», French keeps the future",
+      "body": [
+        "English says “when I have the results, I will call you”, with a present after “when”. French uses a future in both parts if both are still to come: «quand j'aurai les résultats, je vous appellerai». The same goes for «lorsque», «dès que» and «aussitôt que» (as soon as), «une fois que» (once) and «tant que» (as long as).",
+        "Then choose which future. If the two actions go together, use the simple future twice: «quand je serai à Québec, je te verrai». If one must be finished before the other starts, put that one in the futur antérieur: «quand j'aurai trouvé un logement, je t'inviterai».",
+        "A question helps: can the second action begin before the first is complete? If not, the first one takes the futur antérieur. When the first action is very short, the simple future is also common: «dès qu'il arrivera, nous partirons». In speech you will also hear a passé composé, «dès que j'ai fini, je t'appelle». In writing and in the exam, keep the future.",
+        "«Si» is the exception. After «si» for a condition, never put a future: «si je trouve un logement, je te préviendrai»."
+      ],
+      "examples": [
+        {
+          "fr": "Dès que tu auras fini, nous partirons.",
+          "en": "As soon as you have finished, we will leave.",
+          "note": "finish, then leave"
+        },
+        {
+          "fr": "Quand il fera beau, nous mangerons dehors.",
+          "en": "When the weather is good, we will eat outside.",
+          "note": "at the same time"
+        },
+        {
+          "fr": "Tant que je n'aurai pas signé, je pourrai changer d'avis.",
+          "en": "As long as I haven't signed, I can change my mind.",
+          "note": "«ne… pas» with «tant que»"
+        },
+        {
+          "fr": "Si j'ai le temps, je passerai te voir.",
+          "en": "If I have time, I will come and see you.",
+          "note": "«si» + present"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Match each beginning to its ending.",
+      "pairs": [
+        {
+          "left": "Dès que j'aurai reçu mon diplôme,",
+          "right": "je l'enverrai à mon employeur."
+        },
+        {
+          "left": "Quand le médecin aura lu vos résultats,",
+          "right": "il vous appellera lui-même."
+        },
+        {
+          "left": "Tant que la banque n'aura pas répondu,",
+          "right": "nous ne pourrons pas acheter la maison."
+        },
+        {
+          "left": "Si tu perds ta carte,",
+          "right": "tu devras la faire remplacer."
+        },
+        {
+          "left": "Une fois que vous aurez payé vos dettes,",
+          "right": "vous pourrez emprunter de nouveau."
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "Complete the message from a laboratory, in careful French.",
+      "context": "Nous vous appellerons dès que nous ___ vos résultats.",
+      "options": [
+        "aurons reçu",
+        "avons reçu",
+        "aurions reçu",
+        "recevions"
+      ],
+      "answer": 0,
+      "why": "The results come first and the call second, and both are still to come. So «dès que» takes the futur antérieur, «nous aurons reçu». «Avons reçu» is heard in speech for the future, but careful French, and so a written message, keeps «aurons reçu». «Recevions» looks at the past, and «aurions reçu» is a conditional."
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "Complete the sentence from an office.",
+      "context": "Si vous ___ votre dossier avant lundi, nous l'étudierons en priorité.",
+      "options": [
+        "déposez",
+        "déposerez",
+        "aurez déposé",
+        "déposeriez"
+      ],
+      "answer": 0,
+      "why": "After «si» for a condition, French uses the present when the result is in the future: «si vous déposez…, nous l'étudierons». «Déposerez» and «aurez déposé» would be right after «quand», not after «si». «Déposeriez» is a conditional, which «si» also refuses here."
+    },
+    {
+      "id": "g3",
+      "type": "gap",
+      "prompt": "The two actions go together. Write the verb in the simple future (one word).",
+      "sentence": "Quand tu ___ à Québec, tu goûteras à la cuisine de ma tante. (être)",
+      "answers": [
+        "seras"
+      ],
+      "why": "English says “when you are”, but both facts are still to come, so French says «quand tu seras». The stay is not finished when the meal happens, so the futur antérieur would not fit."
+    },
+    {
+      "id": "g4",
+      "type": "gap",
+      "prompt": "One action must be finished first. Write the verb in the futur antérieur (two words).",
+      "sentence": "Une fois que les enquêteurs ___ tous les témoins, le procès pourra commencer. (entendre)",
+      "answers": [
+        "auront entendu"
+      ],
+      "why": "The trial can't start before the witnesses have been heard, so «une fois que» takes the futur antérieur. «Tous les témoins» comes after the verb, so «entendu» doesn't change."
+    },
+    {
+      "id": "c4",
+      "type": "choice",
+      "prompt": "In careful French, which sentence means “When she has finished her training, she will work in Moncton”?",
+      "options": [
+        "Quand elle aura terminé sa formation, elle travaillera à Moncton.",
+        "Quand elle a terminé sa formation, elle travaillera à Moncton.",
+        "Quand elle aura terminé sa formation, elle travaillait à Moncton.",
+        "Quand elle terminera sa formation, elle aura travaillé à Moncton."
+      ],
+      "answer": 0,
+      "why": "The training ends first: «aura terminé». The job follows: «travaillera». «Quand elle a terminé» copies the English tense: you may hear it in speech, but careful French uses a future. «Travaillait» sends the job into the past, and «elle aura travaillé» puts the job before the end of the training."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Promise to tell someone.",
+      "words": [
+        "Dès que la clinique",
+        "aura confirmé",
+        "le rendez-vous",
+        "je",
+        "te",
+        "préviendrai"
+      ],
+      "en": "As soon as the clinic has confirmed the appointment, I will let you know.",
+      "why": "The confirmation is finished first, so it is in the futur antérieur: «aura confirmé». The promise is in the simple future, with the pronoun before the verb: «je te préviendrai»."
+    },
+    {
+      "id": "o2",
+      "type": "order",
+      "prompt": "Say what you are waiting for.",
+      "words": [
+        "Nous",
+        "ne déménagerons pas",
+        "tant que",
+        "les travaux",
+        "ne seront pas",
+        "terminés"
+      ],
+      "en": "We won't move until the work is finished.",
+      "why": "English says “until”, French says “as long as… not”: «tant que… ne… pas». After it, the verb stays in the future."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "Shorter ways, and a second meaning",
+      "body": [
+        "Three verbs in the futur antérieur make a paragraph heavy. Two shorter forms say the same thing. If the subject is the same, use «après avoir» or «après être» and a past participle: «je déciderai après avoir lu le contrat».",
+        "Or keep only «une fois» and the participle, which agrees with its noun: «une fois la demande acceptée, vous recevrez une lettre». You will read this often in official texts, where it gives the order of the steps.",
+        "You may also meet the futur antérieur for a guess about the past. «Il n'est pas là ? Il aura oublié» means that he has probably forgotten. No future event is involved: the speaker supposes.",
+        "All these forms tell you the order of events. When you listen or read, notice which action is finished first: the speaker may name the second step before the first."
+      ],
+      "examples": [
+        {
+          "fr": "Je vous répondrai après avoir consulté ma collègue.",
+          "en": "I will answer you after I have consulted my colleague.",
+          "note": "same subject"
+        },
+        {
+          "fr": "Une fois les travaux finis, le musée rouvrira.",
+          "en": "Once the work is finished, the museum will reopen.",
+          "note": "«finis» agrees with «travaux»"
+        },
+        {
+          "fr": "Elle aura mal compris.",
+          "en": "She must have misunderstood.",
+          "note": "a guess"
+        }
+      ]
+    },
+    {
+      "id": "g5",
+      "type": "gap",
+      "prompt": "Complete with the past participle. Think of the agreement.",
+      "sentence": "Une fois la visite ___, vous pourrez poser vos questions à la guide. (terminer)",
+      "answers": [
+        "terminée"
+      ],
+      "why": "«Une fois» and a participle mean “once it is finished”. The participle agrees with its noun, «la visite», feminine singular: «terminée»."
+    },
+    {
+      "id": "c5",
+      "type": "choice",
+      "prompt": "What does the answer mean?",
+      "context": "— Sonia n'est pas encore là ? — Non, elle aura manqué son autobus.",
+      "options": [
+        "She has probably missed her bus.",
+        "She will miss her bus tomorrow.",
+        "She will take a bus later.",
+        "She missed her bus on purpose."
+      ],
+      "answer": 0,
+      "why": "The speaker looks for an explanation of a present fact, «Sonia n'est pas encore là». So «elle aura manqué» is a guess about the past, not a plan. Nothing says that it was deliberate."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen for the two futures, then write the sentence.",
+      "text": "Je te rappellerai quand j'aurai fini de travailler.",
+      "en": "I will call you back when I have finished working."
+    },
+    {
+      "id": "l1",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Alors, ton inscription au collège, ça avance ?"
+        },
+        {
+          "voice": "M",
+          "text": "Lentement. J'ai envoyé mes diplômes à l'organisme qui les compare avec ceux du Canada. Je choisirai mon programme quand j'aurai reçu sa réponse, pas avant."
+        },
+        {
+          "voice": "F",
+          "text": "Et le prêt étudiant ?"
+        },
+        {
+          "voice": "M",
+          "text": "C'est l'étape suivante. On ne peut pas ouvrir de dossier sans preuve d'inscription. Il faudra aussi que j'avertisse mon employeur, mais ça, je le ferai une fois que le prêt aura été accepté."
+        },
+        {
+          "voice": "F",
+          "text": "Donc, tu gardes ton poste pour l'instant ?"
+        },
+        {
+          "voice": "M",
+          "text": "Bien sûr ! J'en ai besoin au moins jusqu'en août."
+        }
+      ],
+      "question": "Que fera l'homme juste après avoir reçu la réponse de l'organisme ?",
+      "options": [
+        "Il choisira son programme.",
+        "Il demandera un prêt étudiant.",
+        "Il avertira son employeur.",
+        "Il enverra ses diplômes."
+      ],
+      "answer": 0,
+      "why": "«Je choisirai mon programme quand j'aurai reçu sa réponse» puts the answer first and the choice right after it. The loan is «l'étape suivante», the employer comes «une fois que le prêt aura été accepté», and the diplomas have already been sent."
+    },
+    {
+      "id": "w1",
+      "type": "write",
+      "task": 1,
+      "prompt": "Vous allez vous installer à Gatineau en septembre. Votre amie Amina vous propose de vous loger à votre arrivée. Vous lui écrivez un message : vous la remerciez, vous lui expliquez les étapes de votre installation et vous lui dites jusqu'à quand vous resterez chez elle.",
+      "minWords": 60,
+      "maxWords": 120,
+      "checklist": [
+        "I thank her, explain the steps, and say until when I will stay.",
+        "I used the futur antérieur at least twice, for what will be finished first.",
+        "After «quand», «dès que» and «une fois que», my verbs are in a future.",
+        "After «si», there is no future.",
+        "I kept «tu» from start to end, with an opening and a closing."
+      ],
+      "modelAnswer": "Bonjour Amina,\n\nMerci beaucoup de m'accueillir chez toi : ta proposition me rassure énormément !\n\nVoici mon programme. J'arriverai à Gatineau le 2 septembre, en fin d'après-midi. Dès que j'aurai ouvert un compte en banque, je commencerai à visiter des appartements. J'en ai déjà repéré trois près de mon travail. Une fois que j'aurai signé un bail, je te rendrai ta chambre d'amis. Je resterai donc chez toi jusqu'au 30 septembre au plus tard. Pendant mon séjour, je ferai les courses et je cuisinerai avec plaisir.\n\nQuand je serai bien installée, tu viendras souper chez moi. Si la date de mon arrivée ne te convient pas, dis-le-moi vite.\n\nÀ très bientôt,\nLeïla"
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "Je te rappellerai quand j'aurai fini.",
+      "en": "I will call you back when I have finished.",
+      "also": [
+        "Je vous rappellerai quand j'aurai fini.",
+        "Je te rappellerai quand j'aurai terminé.",
+        "Je vous rappellerai quand j'aurai terminé."
+      ]
+    },
+    {
+      "fr": "Dès que j'aurai reçu la réponse, je vous préviendrai.",
+      "en": "As soon as I have received the answer, I will let you know.",
+      "also": [
+        "Dès que j'aurai reçu la réponse, je te préviendrai.",
+        "Aussitôt que j'aurai reçu la réponse, je vous préviendrai.",
+        "Aussitôt que j'aurai reçu la réponse, je te préviendrai."
+      ]
+    },
+    {
+      "fr": "D'ici vendredi, j'aurai tout réglé.",
+      "en": "By Friday, I will have sorted everything out."
+    },
+    {
+      "fr": "Une fois que vous aurez signé, il sera trop tard.",
+      "en": "Once you have signed, it will be too late.",
+      "also": [
+        "Une fois que tu auras signé, il sera trop tard."
+      ]
+    },
+    {
+      "fr": "Tant qu'ils n'auront pas répondu, je ne signerai rien.",
+      "en": "Until they have answered, I won't sign anything.",
+      "also": [
+        "Tant qu'elles n'auront pas répondu, je ne signerai rien."
+      ]
+    },
+    {
+      "fr": "Quand tu seras à Québec, tu me téléphoneras.",
+      "en": "When you are in Québec City, you will phone me.",
+      "also": [
+        "Quand vous serez à Québec, vous me téléphonerez.",
+        "Quand tu seras à Québec, tu m'appelleras.",
+        "Quand vous serez à Québec, vous m'appellerez."
+      ]
+    },
+    {
+      "fr": "Demain à cette heure-ci, nous serons arrivés.",
+      "en": "This time tomorrow, we will have arrived.",
+      "also": [
+        "Demain à cette heure-ci, nous serons arrivées.",
+        "Demain à cette heure-ci, on sera arrivés.",
+        "Demain à cette heure-ci, on sera arrivées."
+      ]
+    },
+    {
+      "fr": "Je déciderai après avoir lu le contrat.",
+      "en": "I will decide after I have read the contract."
+    },
+    {
+      "fr": "Une fois la demande acceptée, vous recevrez une lettre.",
+      "en": "Once the application is accepted, you will receive a letter.",
+      "also": [
+        "Une fois la demande acceptée, tu recevras une lettre."
+      ]
+    },
+    {
+      "fr": "Elle aura manqué son autobus.",
+      "en": "She has probably missed her bus.",
+      "also": [
+        "Elle aura raté son autobus.",
+        "Elle aura manqué son bus.",
+        "Elle aura raté son bus."
+      ]
+    }
+  ]
+}

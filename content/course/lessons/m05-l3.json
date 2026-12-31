@@ -128,7 +128,7 @@
       "type": "explain",
       "title": "A person: role, look, character, proof",
       "body": [
-        "Start with who the person is for you: «ma collègue», «un ami d'enfance». Add one or two details about how they look only if the prompt needs it, for example when someone has to recognise them.",
+        "Start with who the person is for you: «ma collègue», «un ami d'enfance». Add one or two details about how they look only if the prompt needs it, for example when someone has to recognize them.",
         "Then give one quality, and prove it with a fact. «Elle est généreuse» is an opinion. «Elle m'a prêté sa voiture pendant un mois» shows it.",
         "Agreement matters here, because every adjective agrees with the person: «il est discret», «elle est discrète». Watch the feminine forms that change sound: «gentil, gentille», «sportif, sportive», «sérieux, sérieuse».",
         "The same rule as for places applies: «c'est une amie», but «elle est patiente». A job can go either way: «c'est une infirmière» with «une», or «elle est infirmière» without it."
@@ -184,7 +184,7 @@
       "type": "read",
       "kind": "Message",
       "text": "Salut Mehdi,\n\nMerci encore d'aller chercher ma cousine à la gare vendredi. Elle s'appelle Clara et son train arrive à 17 h 40. Elle a vingt-cinq ans, elle est assez petite et elle a les cheveux noirs, très courts. D'habitude, elle porte un manteau rouge, mais vendredi, elle mettra sa veste grise. Elle aura surtout un gros étui à guitare : tu ne peux pas la manquer !\n\nC'est quelqu'un de très bavard, alors tu ne vas pas t'ennuyer.\n\nÀ vendredi,\nJulie",
-      "question": "What will help Mehdi recognise Clara on Friday?",
+      "question": "What will help Mehdi recognize Clara on Friday?",
       "options": [
         "The guitar case she will be carrying",
         "The red coat she will be wearing",
@@ -277,11 +277,18 @@
   "phrases": [
     {
       "fr": "C'est un quartier calme et bien desservi.",
-      "en": "It's a quiet neighbourhood, easy to reach by transit."
+      "en": "It's a quiet neighbourhood, easy to reach by transit.",
+      "also": [
+        "C'est un quartier tranquille et bien desservi."
+      ]
     },
     {
       "fr": "Le café est à deux pas du métro.",
-      "en": "The café is very close to the subway."
+      "en": "The café is very close to the subway.",
+      "also": [
+        "Le café est tout près du métro.",
+        "Le café est très près du métro."
+      ]
     },
     {
       "fr": "Ma chambre donne sur le parc.",
@@ -289,15 +296,27 @@
     },
     {
       "fr": "On peut manger sur place.",
-      "en": "You can eat there."
+      "en": "You can eat there.",
+      "also": [
+        "On peut y manger.",
+        "Vous pouvez manger sur place.",
+        "Tu peux manger sur place.",
+        "Il est possible de manger sur place."
+      ]
     },
     {
       "fr": "C'est mon endroit préféré.",
-      "en": "It's my favourite place."
+      "en": "It's my favourite place.",
+      "also": [
+        "C'est mon lieu préféré."
+      ]
     },
     {
       "fr": "C'est quelqu'un de très patient.",
-      "en": "He or she is a very patient person."
+      "en": "He or she is a very patient person.",
+      "also": [
+        "C'est une personne très patiente."
+      ]
     },
     {
       "fr": "Elle a les cheveux courts et des lunettes rondes.",
@@ -305,19 +324,43 @@
     },
     {
       "fr": "Il y avait beaucoup de monde.",
-      "en": "There were a lot of people."
+      "en": "There were a lot of people.",
+      "also": [
+        "Il y avait beaucoup de gens.",
+        "Il y avait plein de monde.",
+        "Il y avait plein de gens."
+      ]
     },
     {
       "fr": "L'ambiance était formidable.",
-      "en": "The atmosphere was great."
+      "en": "The atmosphere was great.",
+      "also": [
+        "L'ambiance était super.",
+        "L'ambiance était géniale.",
+        "L'ambiance était excellente.",
+        "L'ambiance était très bonne.",
+        "L'atmosphère était formidable."
+      ]
     },
     {
       "fr": "Il faisait si froid que nous sommes rentrés.",
-      "en": "It was so cold that we went home."
+      "en": "It was so cold that we went home.",
+      "also": [
+        "Il faisait si froid que nous sommes rentrées.",
+        "Il faisait tellement froid que nous sommes rentrés.",
+        "Il faisait tellement froid que nous sommes rentrées.",
+        "Il faisait si froid qu'on est rentrés.",
+        "Il faisait tellement froid qu'on est rentrés."
+      ]
     },
     {
       "fr": "J'ai découvert un endroit que tu vas adorer.",
-      "en": "I've found a place you're going to love."
+      "en": "I've found a place you're going to love.",
+      "also": [
+        "J'ai trouvé un endroit que tu vas adorer.",
+        "J'ai découvert un endroit que vous allez adorer.",
+        "J'ai trouvé un endroit que vous allez adorer."
+      ]
     }
   ]
 }

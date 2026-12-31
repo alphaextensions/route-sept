@@ -1,0 +1,352 @@
+{
+  "id": "m17-l3",
+  "minutes": 80,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "Choose the side you can prove",
+      "body": [
+        "The second part of task 3 is your position. The exam's instructions ask for 80 to 120 words here, after the 40 to 60 of the first part. You know its five moves: position, reason, reason with an example, concession, close. A useful balance is 15, 25, 30, 25 and 15 words, about 110 in all. The balance is our advice; the limits are the exam's.",
+        "Before you choose a side, give yourself one minute. Note two reasons for each side, then ask: for which side do I have a true or believable example? Take that side, even if it is not the one you would defend at dinner. An example you can tell in French is worth more here than a conviction you cannot explain.",
+        "Then test your two reasons. They must answer different questions, such as: who gains from it? What does it cost? What happens in five years? «C'est moins cher» and «on fait des économies» are one reason said twice."
+      ],
+      "examples": [
+        {
+          "fr": "Cette peine coûte moins cher à l'État.",
+          "en": "This penalty costs the state less.",
+          "note": "Reason 1: the cost"
+        },
+        {
+          "fr": "La personne garde son emploi.",
+          "en": "The person keeps their job.",
+          "note": "Reason 2: the effect on a life"
+        },
+        {
+          "fr": "Je partage plutôt l'avis de l'éducatrice, du moins pour un premier délit.",
+          "en": "I tend to agree with the youth worker, at least for a first offence.",
+          "note": "A position with a limit"
+        }
+      ]
+    },
+    {
+      "id": "r1",
+      "type": "read",
+      "kind": "Task 3 answer",
+      "text": "Ces deux documents concernent la réponse de la justice aux petits délits. Nora, éducatrice, recommande des travaux utiles à la collectivité, qui limitent selon elle la récidive. Denis, commerçant cambriolé plusieurs fois, trouve au contraire cette peine trop légère et réclame de la prison pour décourager les voleurs.\n\nJe partage plutôt l'avis de l'éducatrice, du moins pour un premier délit. D'une part, une courte peine de prison fait souvent perdre un emploi ou un logement, si bien que la personne ressort plus fragile qu'avant. D'autre part, un travail utile permet de rencontrer ceux qu'on a lésés. Dans ma ville, un jeune homme a ainsi réparé la vitrine qu'il avait cassée ; le commerçant a fini par l'embaucher. Il est vrai que cette solution peut sembler trop douce aux victimes. Il n'en reste pas moins qu'elle répare quelque chose, ce que la prison ne fait pas.\n\nMieux vaut donc une peine qui répare qu'une peine qui isole, à condition qu'elle soit vraiment exécutée.",
+      "question": "Comment l'auteur répond-il à l'objection des victimes ?",
+      "options": [
+        "Il la comprend, puis affirme que cette peine a le mérite de réparer.",
+        "Il la rejette, car les victimes préfèrent elles aussi cette peine.",
+        "Il l'accepte et finit par recommander une courte peine de prison.",
+        "Il la mentionne, mais passe à un autre sujet sans y répondre."
+      ],
+      "answer": 0,
+      "why": "«Il est vrai que» grants the point, and «il n'en reste pas moins que» returns to his side: the work «répare quelque chose, ce que la prison ne fait pas». The close confirms that he has not changed his mind."
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "You defend community service instead of a short prison sentence. Which pair gives two different reasons?",
+      "options": [
+        "Cette peine coûte moins cher à l'État. / Elle permet de garder son emploi.",
+        "Cette peine coûte moins cher à l'État. / Elle lui fait faire des économies.",
+        "Cette peine donne de bons résultats. / Elle est vraiment efficace.",
+        "Cette peine évite la prison. / Elle permet de rester en liberté."
+      ],
+      "answer": 0,
+      "why": "«Coûte moins cher» is about public money, «garder son emploi» about the person's life: two questions, two reasons. In the other pairs, the second sentence says the first one again: «économies» repeats «moins cher», «efficace» repeats «bons résultats», and «rester en liberté» repeats «évite la prison»."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "Four ways to concede",
+      "body": [
+        "A concession shows that you have understood the other side. It is also where many texts lose their position. Follow two rules. Concede something small: a cost, a delay, a limit. Then come back to your side in the same sentence or in the next one, so that the last word is yours.",
+        "Four patterns, four grammars. «Même si» takes the indicative. «Bien que» takes the subjunctive. «Malgré» takes a noun, with no verb. «Certes, … ; toutefois, …» joins two complete sentences. Learn one of them so well that you can write it under pressure, and a second one for variety.",
+        "For a stronger return, use «Il est vrai que…» in one sentence and «Il n'en reste pas moins que…» in the next. Both take the indicative. The second one means \"the fact remains that\"."
+      ],
+      "examples": [
+        {
+          "fr": "Même si cette peine est légère, elle est efficace.",
+          "en": "Even if this penalty is light, it is effective.",
+          "note": "Indicative"
+        },
+        {
+          "fr": "Bien que cette peine soit légère, elle est efficace.",
+          "en": "Although this penalty is light, it is effective.",
+          "note": "Subjunctive"
+        },
+        {
+          "fr": "Malgré ses limites, cette peine est efficace.",
+          "en": "Despite its limits, this penalty is effective.",
+          "note": "Noun"
+        },
+        {
+          "fr": "Il n'en reste pas moins que cette peine est efficace.",
+          "en": "The fact remains that this penalty is effective.",
+          "note": "A strong return"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Use the grammar to match each beginning with its end.",
+      "pairs": [
+        {
+          "left": "Bien que ce projet",
+          "right": "soit coûteux, il est nécessaire."
+        },
+        {
+          "left": "Même si ce projet",
+          "right": "est coûteux, il est nécessaire."
+        },
+        {
+          "left": "Malgré",
+          "right": "son coût, ce projet est nécessaire."
+        },
+        {
+          "left": "Certes, ce projet est coûteux ;",
+          "right": "toutefois, il est nécessaire."
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Concede a point. Write the verb in the right form.",
+      "sentence": "Bien que certaines victimes ___ déçues, cette solution répare le dommage. (être)",
+      "answers": [
+        "soient",
+        "aient été"
+      ],
+      "why": "«Bien que» always takes the subjunctive, and the subject «certaines victimes» is plural: «soient». The past, «aient été», is also correct. With «même si», you would write «sont»."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "Come back to your side. Complete the expression with one word.",
+      "sentence": "Il n'en reste pas ___ que la prison ne répare rien.",
+      "answers": [
+        "moins"
+      ],
+      "why": "«Il n'en reste pas moins que» is a fixed expression: \"the fact remains that\". It follows a concession and announces that you keep your position. It takes the indicative."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "You are in favour of community service. Which sentence gives your position away to the other side?",
+      "options": [
+        "Certes, cette peine répare le dommage ; toutefois, la prison protège mieux les victimes.",
+        "Certes, cette peine demande de l'encadrement ; toutefois, elle coûte moins qu'une cellule.",
+        "Même si cette peine paraît légère, elle oblige à réfléchir aux conséquences de son geste.",
+        "Bien que certains abandonnent en route, la plupart vont jusqu'au bout de leur travail."
+      ],
+      "answer": 0,
+      "why": "What comes after «toutefois» carries the weight, and here it is «la prison protège mieux les victimes»: the reader thinks that you are for prison. In the other sentences, the weak point comes first and the second half defends community service."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "An example that proves, a close that closes",
+      "body": [
+        "An example has three parts: who, what, with what result. The result must prove the reason that comes right before it, not another one. Write it last, because it does the work: «… ; le commerçant a fini par l'embaucher.»",
+        "Prefer measured verbs to big promises. «Cette loi règle le problème» is easy to attack. «Cette loi contribue à réduire le problème» is hard to deny. You also have «permettre de», «risquer de» and «aider à», each followed by an infinitive.",
+        "The close is one sentence, with no new reason. Say what should be done, and add a limit if you have one: «Mieux vaut donc…, à condition que…». Use the sentence patterns of this lesson, but fill them with your own ideas each time. A text that was learned by heart can be refused a level."
+      ],
+      "examples": [
+        {
+          "fr": "Cette mesure contribuerait à réduire les inégalités.",
+          "en": "This measure would help to reduce inequality.",
+          "note": "Measured: conditional and «contribuer à»"
+        },
+        {
+          "fr": "Interdire ces messages risque de les rendre plus attirants.",
+          "en": "Banning these messages may make them more attractive.",
+          "note": "Measured: «risquer de»"
+        },
+        {
+          "fr": "Mieux vaut donc prévenir que punir.",
+          "en": "It is therefore better to prevent than to punish.",
+          "note": "A close in one sentence"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "Your reason is «Une courte peine de prison fait perdre son emploi.» Which example proves it?",
+      "options": [
+        "Condamné à deux mois, un ancien collègue a perdu le poste qu'il occupait depuis six ans.",
+        "Une ancienne collègue, qui travaille dans une prison, trouve son métier très fatigant.",
+        "De nos jours, beaucoup de gens ont du mal à trouver un emploi stable et bien payé.",
+        "Un de mes voisins, cambriolé deux fois en six ans, a fait installer une caméra."
+      ],
+      "answer": 0,
+      "why": "It has a person, an event and a result, and the result, «a perdu le poste», is the reason itself. The colleague who works in a prison and the neighbour with a camera are real people but prove something else. «Beaucoup de gens» is general and has no link with prison."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Make a measured claim: with this solution, there might be fewer new offences. Put the sentence in order.",
+      "words": [
+        "Cette solution",
+        "contribuerait",
+        "à réduire",
+        "le nombre",
+        "de nouveaux délits"
+      ],
+      "en": "This solution would help to reduce the number of new offences.",
+      "why": "«Contribuer à» is followed by an infinitive. The conditional «contribuerait» keeps the claim modest: you say what could happen, not what is certain."
+    },
+    {
+      "id": "c4",
+      "type": "choice",
+      "prompt": "Which sentence closes a text in favour of community service?",
+      "options": [
+        "Réservons donc la prison aux délits graves et, pour le reste, exigeons une réparation.",
+        "Enfin, la prison est très chère, ce qui constitue un autre argument important.",
+        "Pour conclure, chacun a son opinion et toutes les opinions se valent dans ce débat.",
+        "En conclusion, j'ai parlé de la prison, des victimes et des travaux communautaires."
+      ],
+      "answer": 0,
+      "why": "It says what should be done and agrees with the position. «Un autre argument» opens a new reason when there is no room to develop it. «Toutes les opinions se valent» cancels your position, and «j'ai parlé de» gives a list of topics, not an answer."
+    },
+    {
+      "id": "c5",
+      "type": "choice",
+      "prompt": "This second part is too short and too weak. What is the best repair?",
+      "context": "Je suis contre les courtes peines de prison. D'abord, elles coûtent cher. Ensuite, elles ne servent à rien. De plus, elles sont mauvaises pour les familles. Donc, je suis contre les courtes peines de prison.",
+      "options": [
+        "Keep two reasons, develop each one, and grant one point to the other side",
+        "Add two more reasons at the end, so that the list looks more complete",
+        "Replace «je suis contre» with «je suis totalement contre», which is stronger",
+        "Add a sentence from the document whose author has the same opinion"
+      ],
+      "answer": 0,
+      "why": "The text gives three bare reasons: none has a result, an example or an answer to the other side. Longer lists and stronger words prove nothing more, and copying from a document can lead to a text that is refused a level."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen and type the sentence.",
+      "text": "Certes, cette solution est imparfaite, mais elle protège les victimes.",
+      "en": "This solution is imperfect, certainly, but it protects the victims."
+    },
+    {
+      "id": "t1",
+      "type": "tip",
+      "title": "Two subjects, two sittings",
+      "body": [
+        "Two full tasks follow, and with both of them this lesson takes about 80 minutes. Do the first one now, in 25 minutes: 6 to read and plan, 15 to write, 4 to check. Set a timer, or choose \"Time myself on this step\" and watch the clock.",
+        "Keep the second subject for another day: stop when you reach it. The page saves your place and your texts, and the lesson opens again there. Choose a different concession pattern for it. In both, write the two parts in full: the second part depends on having understood the first."
+      ]
+    },
+    {
+      "id": "w1",
+      "type": "write",
+      "task": 3,
+      "prompt": "Les fausses informations sur les réseaux sociaux\n\nDocument 1\nPendant les feux de forêt de l'été dernier, une fausse carte des zones évacuées a été partagée des milliers de fois en une nuit. Des familles ont pris une route dangereuse. Pour la journaliste Amira Saïd, les grandes plateformes ne peuvent plus répondre qu'elles se contentent de transmettre les messages des autres. « Elles gagnent de l'argent chaque fois qu'une rumeur circule », rappelle-t-elle. Elle réclame une loi qui les oblige à retirer un contenu mensonger en quelques heures, sous peine d'amende, comme on l'exige d'un fabricant dont le produit est dangereux.\n\nDocument 2\nAvocat spécialisé dans les libertés publiques, Thomas Girard se méfie des solutions rapides. Qui décidera, demande-t-il, de ce qui est vrai ? Par peur d'une amende, une entreprise supprimera tout ce qui dérange, y compris des témoignages exacts. Il rappelle que des informations d'abord jugées fausses se sont parfois révélées vraies quelques mois plus tard. Plutôt que d'effacer, il conseille d'afficher un avertissement sous les messages douteux et, surtout, d'apprendre aux élèves à vérifier une source. « Un citoyen formé vaut mieux qu'un message censuré », résume-t-il.\n\nFaut-il, selon vous, obliger les réseaux sociaux à supprimer les fausses informations ?\n\nRédigez un texte de 120 à 180 mots, en deux parties.\nPremière partie : présentez les deux opinions avec vos propres mots (40 à 60 mots).\nDeuxième partie : donnez votre position sur le sujet (80 à 120 mots).",
+      "minWords": 120,
+      "maxWords": 180,
+      "checklist": [
+        "My first part has 40 to 60 words, my second 80 to 120, and the total is at most 180.",
+        "My second part answers the question in its first sentence.",
+        "My two reasons answer different questions, and I did not copy them from the documents.",
+        "My example says who, what and with what result, and it proves the reason before it.",
+        "I grant a point to the other side, and the last word is mine.",
+        "My close says what should be done and brings no new reason."
+      ],
+      "modelAnswer": "Ces documents traitent de la lutte contre les rumeurs en ligne. Amira Saïd, journaliste, veut que la loi contraigne les plateformes à effacer vite les contenus trompeurs, dont elles tirent profit. Thomas Girard, avocat, redoute en revanche une forme de censure ; il mise plutôt sur l'éducation et sur des messages de mise en garde.\n\nPour ma part, je suis favorable à une loi, pourvu qu'elle se limite aux situations où des vies sont en jeu. D'abord, une rumeur se propage en quelques minutes, alors qu'il faut des années pour former des citoyens. Ensuite, les entreprises n'agissent que si elles y sont obligées. Ma tante, par exemple, a signalé trois fois une publicité pour une tisane qui guérirait le diabète : elle n'a reçu aucune réponse, et la page est toujours en ligne. Il est vrai qu'une loi trop large menacerait la liberté d'expression. Il n'en reste pas moins que l'inaction est plus dangereuse encore. Il faut donc une loi précise, qui ne vise que les messages dangereux."
+    },
+    {
+      "id": "w2",
+      "type": "write",
+      "task": 3,
+      "prompt": "Que faire des vieux bâtiments ?\n\nDocument 1\nQuand la ville a voulu raser l'ancienne filature, fermée depuis trente ans, l'architecte Lucie Fortin a fait visiter les lieux aux habitants. Beaucoup y avaient eu un parent ouvrier. « Un quartier sans traces de son passé ressemble à n'importe quel autre », affirme-t-elle. Elle souligne que les murs sont solides et que rénover produit moins de déchets que démolir. Dans une ville voisine, une usine semblable abrite maintenant des ateliers d'artistes et un marché, qui attirent du monde toute l'année. Pour elle, détruire un tel bâtiment, c'est jeter une richesse qu'on ne pourra jamais racheter.\n\nDocument 2\nSamir Haddad dirige une association qui aide les familles à se loger. Sur sa liste d'attente, il compte plus de quatre cents noms. Alors, quand on lui parle de la beauté des vieilles pierres, il s'impatiente. Mettre aux normes un bâtiment ancien, explique-t-il, demande des années et coûte souvent plus cher que du neuf, pour un nombre d'appartements bien plus faible. Il propose de garder une façade en souvenir et de construire derrière. « Un enfant qui dort dans un salon n'a pas besoin d'un monument, dit-il, mais d'une chambre. »\n\nFaut-il, selon vous, conserver les bâtiments anciens ou construire à leur place ?\n\nRédigez un texte de 120 à 180 mots, en deux parties.\nPremière partie : présentez les deux opinions avec vos propres mots (40 à 60 mots).\nDeuxième partie : donnez votre position sur le sujet (80 à 120 mots).",
+      "minWords": 120,
+      "maxWords": 180,
+      "checklist": [
+        "My first part has 40 to 60 words, my second 80 to 120, and the total is at most 180.",
+        "My first part gives each person a position and a reason, without my view.",
+        "My position is clear from the first sentence of the second part.",
+        "One reason leads to a result, and the other has an example.",
+        "I used a concession with the right mood: «bien que» + subjunctive or «même si» + indicative.",
+        "My last sentence agrees with my first position."
+      ],
+      "modelAnswer": "Les deux documents portent sur l'avenir des bâtiments anciens. L'architecte Lucie Fortin souhaite les préserver, parce qu'ils racontent l'histoire d'un quartier et peuvent connaître une seconde vie. Samir Haddad, qui défend les mal-logés, donne au contraire la priorité aux logements neufs : d'après lui, la rénovation est trop lente et trop coûteuse.\n\nJe pense qu'il faut conserver ces bâtiments chaque fois qu'on peut y loger des gens. En premier lieu, ils se trouvent souvent près des écoles et des transports, si bien que leurs habitants peuvent se passer de voiture. En second lieu, un lieu original rapproche les voisins. J'ai vécu deux ans dans une ancienne école transformée en appartements : comme les couloirs étaient larges, on s'y arrêtait pour bavarder, et tout le monde s'entraidait. Bien que les travaux soient plus longs, le résultat en vaut la peine. Il ne faudrait démolir que les immeubles vraiment dangereux. Le passé mérite d'être protégé, pourvu qu'il reste habité."
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "Je partage plutôt l'avis de l'éducatrice.",
+      "en": "I tend to agree with the youth worker."
+    },
+    {
+      "fr": "J'y suis favorable, pourvu que la loi reste limitée.",
+      "en": "I am in favour of it, as long as the law stays limited.",
+      "also": [
+        "J'y suis favorable, à condition que la loi reste limitée."
+      ]
+    },
+    {
+      "fr": "D'une part, cela coûte moins cher ; d'autre part, c'est plus juste.",
+      "en": "On the one hand, it costs less; on the other, it is fairer."
+    },
+    {
+      "fr": "Il est vrai que cette solution a des limites.",
+      "en": "It is true that this solution has limits.",
+      "also": [
+        "C'est vrai que cette solution a des limites.",
+        "Il est vrai que cette solution a ses limites."
+      ]
+    },
+    {
+      "fr": "Il n'en reste pas moins qu'elle est efficace.",
+      "en": "The fact remains that it is effective.",
+      "also": [
+        "Il n'en demeure pas moins qu'elle est efficace."
+      ]
+    },
+    {
+      "fr": "Bien que les travaux soient longs, le résultat en vaut la peine.",
+      "en": "Although the work takes a long time, the result is worth it.",
+      "also": [
+        "Même si les travaux sont longs, le résultat en vaut la peine.",
+        "Bien que les travaux soient longs, le résultat vaut la peine."
+      ]
+    },
+    {
+      "fr": "Malgré son coût, ce projet est nécessaire.",
+      "en": "Despite its cost, this project is necessary.",
+      "also": [
+        "En dépit de son coût, ce projet est nécessaire."
+      ]
+    },
+    {
+      "fr": "Cette mesure contribuerait à réduire les inégalités.",
+      "en": "This measure would help to reduce inequality.",
+      "also": [
+        "Cette mesure aiderait à réduire les inégalités."
+      ]
+    },
+    {
+      "fr": "Les entreprises n'agissent que si elles y sont obligées.",
+      "en": "Companies only act if they are forced to.",
+      "also": [
+        "Les entreprises n'agissent que si elles y sont forcées.",
+        "Les entreprises n'agissent que si elles y sont contraintes."
+      ]
+    },
+    {
+      "fr": "Mieux vaut prévenir que punir.",
+      "en": "It is better to prevent than to punish.",
+      "also": [
+        "Il vaut mieux prévenir que punir.",
+        "Mieux vaut prévenir que de punir.",
+        "Il vaut mieux prévenir que de punir."
+      ]
+    }
+  ]
+}

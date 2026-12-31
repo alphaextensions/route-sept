@@ -10,7 +10,8 @@
         "In textbooks, you read «Je ne sais pas». In the street, you hear «j'sais pas», or even «chais pas». The words are not new. They are shorter.",
         "First, «ne» often disappears in relaxed speech: «Il vient pas». So don't wait for «ne» to know that a sentence is negative. Listen for the second word: «pas», «plus», «rien», «jamais», «personne».",
         "Second, «tu» becomes «t'» before a vowel sound: «t'as», «t'es». Third, «il» often falls: «y a» for «il y a», and «faut» for «il faut».",
-        "When a sentence sounds strange, rebuild the full form: add the missing «ne» or «il». With practice, you will need this step less often. Keep the full forms in the writing tasks: these spellings only show how people speak."
+        "When a sentence sounds strange, rebuild the full form: add the missing «ne» or «il». With practice, you will need this step less often. Keep the full forms in the writing tasks: these spellings only show how people speak.",
+        "A device voice says these lines more clearly than people do. Use it to learn the short forms, then listen for them in real conversations, films and series."
       ],
       "examples": [
         {
@@ -71,7 +72,7 @@
         },
         {
           "voice": "M",
-          "text": "Y en a sur la table de la cuisine, mais j'sais pas si c'est les tiennes."
+          "text": "Y en a sur la table de la cuisine, mais je sais pas si c'est les tiennes."
         },
         {
           "voice": "F",
@@ -98,23 +99,23 @@
     {
       "id": "o1",
       "type": "order",
-      "prompt": "You hear «Y a plus de café», with a silent s in «plus». Rebuild the full form.",
+      "prompt": "You hear «Y a plus de lait, faut en racheter», with a silent s in «plus». Rebuild the full form of the first part.",
       "words": [
         "Il",
         "n'y",
         "a",
         "plus",
-        "de café"
+        "de lait"
       ],
-      "en": "There's no coffee left.",
-      "why": "Speech drops «il» and «ne». With a silent s, «plus» is negative: none is left. If you hear the s, as in «Y a plus de café qu'hier», it means more."
+      "en": "There's no milk left.",
+      "why": "Speech drops «il» and «ne». «Faut en racheter» confirms the meaning: none is left, so you must buy some. If you hear the s, as in «Y a plus de lait qu'hier», «plus» means more."
     },
     {
       "id": "e2",
       "type": "explain",
       "title": "Shortened words and fillers",
       "body": [
-        "Some words lose their end. «Resto», «appart», «ordi», «proprio» and «dispo» stand for «restaurant», «appartement», «ordinateur», «propriétaire» and «disponible». The start of the word is enough to recognise them.",
+        "Some words lose their end. «Resto», «appart», «ordi», «proprio» and «dispo» stand for «restaurant», «appartement», «ordinateur», «propriétaire» and «disponible». The start of the word is enough to recognize them.",
         "Other words merge. «Je suis» can sound like «chuis», and «je sais pas» like «chais pas». When you hear a «ch» sound at the start of a sentence, think of «je» followed by a consonant: «j'peux» also sounds like «chpeux».",
         "Fillers carry little meaning: «ben» (said like «bain»), «bon», «alors là», «tu vois». They give you half a second to breathe. «Ouais» is a relaxed «oui».",
         "Two expressions are worth knowing whole. «T'as qu'à demander» gives advice: all you have to do is ask. «C'est pas mal» is a positive opinion, close to «c'est assez bon»."
@@ -187,7 +188,7 @@
         },
         {
           "voice": "F",
-          "text": "Samedi, j'peux pas, je travaille. Mais dimanche, y a pas de problème."
+          "text": "Samedi, je peux pas, je travaille. Mais dimanche, y a pas de problème."
         },
         {
           "voice": "M",
@@ -206,7 +207,7 @@
         "Elle a mal au bras."
       ],
       "answer": 0,
-      "why": "«J'peux pas, je travaille» gives the reason. On Sunday, «y a pas de problème»: she is free, but that is too late for him. «Pas assez de bras» means not enough helpers."
+      "why": "«Je peux pas, je travaille» gives the reason. On Sunday, «y a pas de problème»: she is free, but that is too late for him. «Pas assez de bras» means not enough helpers."
     },
     {
       "id": "e3",
@@ -292,7 +293,7 @@
         },
         {
           "voice": "M",
-          "text": "J'sais pas encore. J'ai personne pour garder les enfants."
+          "text": "Je sais pas encore. J'ai personne pour garder les enfants."
         },
         {
           "voice": "F",
@@ -347,12 +348,19 @@
   ],
   "phrases": [
     {
-      "fr": "J'sais pas.",
-      "en": "I don't know. (spoken form of «Je ne sais pas»)"
+      "fr": "Je sais pas.",
+      "en": "I don't know. (spoken form of «Je ne sais pas»)",
+      "also": [
+        "J'sais pas.",
+        "Chais pas."
+      ]
     },
     {
       "fr": "Y a pas de problème.",
-      "en": "No problem. (spoken form of «Il n'y a pas de problème»)"
+      "en": "No problem. (spoken form of «Il n'y a pas de problème»)",
+      "also": [
+        "Y'a pas de problème."
+      ]
     },
     {
       "fr": "T'as le temps ?",
@@ -364,27 +372,61 @@
     },
     {
       "fr": "T'as qu'à demander.",
-      "en": "All you have to do is ask."
+      "en": "All you have to do is ask.",
+      "also": [
+        "Tu n'as qu'à demander.",
+        "Vous n'avez qu'à demander.",
+        "Il suffit de demander.",
+        "Il te suffit de demander.",
+        "Il vous suffit de demander."
+      ]
     },
     {
       "fr": "C'est pas mal du tout.",
-      "en": "It's really quite good."
+      "en": "It's really quite good.",
+      "also": [
+        "Ce n'est pas mal du tout.",
+        "C'est vraiment pas mal."
+      ]
     },
     {
       "fr": "T'es dispo samedi ?",
-      "en": "Are you free on Saturday?"
+      "en": "Are you free on Saturday?",
+      "also": [
+        "Tu es disponible samedi ?",
+        "T'es libre samedi ?",
+        "Tu es libre samedi ?",
+        "Es-tu libre samedi ?",
+        "Est-ce que tu es libre samedi ?",
+        "Vous êtes libre samedi ?"
+      ]
     },
     {
-      "fr": "Y a plus de café.",
-      "en": "There's no coffee left. (the s of «plus» is silent)"
+      "fr": "Y a plus de lait, faut en racheter.",
+      "en": "There's no milk left, we need to buy some more. (the s of «plus» is silent)",
+      "also": [
+        "Y'a plus de lait, faut en racheter.",
+        "Y a plus de lait, faut en acheter.",
+        "Y a plus de lait, il faut en racheter.",
+        "Il n'y a plus de lait, il faut en racheter.",
+        "Il n'y a plus de lait, il faut en acheter."
+      ]
     },
     {
       "fr": "Ils ont faim.",
-      "en": "They're hungry. (z sound: «avoir»)"
+      "en": "They're hungry. (z sound: «avoir»)",
+      "also": [
+        "Elles ont faim."
+      ]
     },
     {
       "fr": "J'ai trouvé un boulot.",
-      "en": "I found a job. (informal)"
+      "en": "I found a job. (informal)",
+      "also": [
+        "J'ai trouvé un job.",
+        "J'ai trouvé une job.",
+        "J'ai trouvé du boulot."
+      ]
     }
   ]
 }

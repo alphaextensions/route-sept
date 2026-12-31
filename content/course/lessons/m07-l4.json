@@ -234,13 +234,25 @@
         "The limits, with «ne… que» or «ne… pas que»",
         "Your own choice, and why"
       ],
+      "checklist": [
+        "I gave a nuanced position at the start.",
+        "I made at least two comparisons between small towns and big cities.",
+        "I gave an example of someone I know.",
+        "I ended with my own choice and the reason for it.",
+        "Language: I used «plus», «moins» or «autant» with «que» or «de».",
+        "Language: I used «ne… que» or «ne… pas que» once."
+      ],
       "modelAnswer": "Je suis en partie d'accord avec cette idée. La vie est souvent plus calme dans une petite ville. On y perd moins de temps dans les transports et, en général, les logements y sont moins chers. Par exemple, une de mes amies vit à Rimouski et va au travail à pied en dix minutes. Quand elle habitait à Toronto, elle passait deux heures par jour dans le métro. Maintenant, elle dort mieux et elle a de meilleures relations avec ses voisins.\n\nCependant, les petites villes n'ont pas que des avantages. La plupart des habitants ont besoin d'une voiture, et certains emplois ne se trouvent que dans les grands centres. De plus, les hôpitaux spécialisés sont souvent construits loin des petites villes. Pour une personne malade, ces longs trajets peuvent être très fatigants. Il y a aussi moins de choix pour les sorties : dans certaines, il n'y a qu'un cinéma, et il est fermé en semaine.\n\nOn dit parfois que les gens sont plus gentils dans les petites villes. Je ne suis pas sûr que ce soit toujours vrai. On peut se sentir seul partout, surtout quand on vient d'arriver et qu'on ne connaît personne.\n\nÀ mon avis, tout dépend donc de l'âge et du travail. Un étudiant a plus de choix dans une grande ville, alors qu'une famille est parfois mieux dans une petite. Pour ma part, je choisirais une ville moyenne : on y trouve presque autant de services que dans une grande ville, et on y vit moins vite."
     }
   ],
   "phrases": [
     {
       "fr": "On vit mieux près de la nature.",
-      "en": "People live better close to nature."
+      "en": "People live better close to nature.",
+      "also": [
+        "Les gens vivent mieux près de la nature.",
+        "On vit mieux à proximité de la nature."
+      ]
     },
     {
       "fr": "une meilleure qualité de vie",
@@ -248,23 +260,43 @@
     },
     {
       "fr": "Il y a autant d'avantages que d'inconvénients.",
-      "en": "There are as many advantages as drawbacks."
+      "en": "There are as many advantages as drawbacks.",
+      "also": [
+        "Il y a autant d'avantages que de désavantages."
+      ]
     },
     {
       "fr": "de plus en plus de gens",
-      "en": "more and more people"
+      "en": "more and more people",
+      "also": [
+        "de plus en plus de personnes",
+        "de plus en plus de monde"
+      ]
     },
     {
       "fr": "Il n'y a qu'une solution.",
-      "en": "There is only one solution."
+      "en": "There is only one solution.",
+      "also": [
+        "Il n'y a qu'une seule solution.",
+        "Il y a une seule solution.",
+        "Il y a seulement une solution."
+      ]
     },
     {
       "fr": "Cette idée n'a pas que des avantages.",
-      "en": "This idea doesn't have only advantages."
+      "en": "This idea doesn't have only advantages.",
+      "also": [
+        "Cette idée n'a pas seulement des avantages."
+      ]
     },
     {
       "fr": "La plupart des gens sont d'accord.",
-      "en": "Most people agree."
+      "en": "Most people agree.",
+      "also": [
+        "La plupart des personnes sont d'accord.",
+        "La majorité des gens sont d'accord.",
+        "La majorité des gens est d'accord."
+      ]
     },
     {
       "fr": "dans certains cas",
@@ -272,15 +304,26 @@
     },
     {
       "fr": "On dit souvent que c'est trop cher.",
-      "en": "People often say that it is too expensive."
+      "en": "People often say that it is too expensive.",
+      "also": [
+        "Les gens disent souvent que c'est trop cher.",
+        "On dit souvent que ça coûte trop cher.",
+        "On dit souvent que cela coûte trop cher."
+      ]
     },
     {
       "fr": "Cette décision a été prise trop vite.",
-      "en": "This decision was made too quickly."
+      "en": "This decision was made too quickly.",
+      "also": [
+        "Cette décision a été prise trop rapidement."
+      ]
     },
     {
       "fr": "Je suis en partie d'accord.",
-      "en": "I partly agree."
+      "en": "I partly agree.",
+      "also": [
+        "Je suis partiellement d'accord."
+      ]
     }
   ]
 }

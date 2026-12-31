@@ -63,12 +63,21 @@
     },
     {
       "id": "g1",
-      "type": "gap",
-      "prompt": "Write the number in figures.",
-      "sentence": "En chiffres, « quatre-vingt-quatorze » s'écrit ___.",
-      "answers": [
-        "94"
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Bienvenue au bureau des passeports. Nous servons maintenant le numéro quatre-vingt-quatorze, au comptoir trois. Si votre numéro est plus élevé, restez assis, s'il vous plaît. L'attente est d'environ dix minutes."
+        }
       ],
+      "question": "Quel numéro sert-on maintenant ?",
+      "options": [
+        "Le 94.",
+        "Le 84.",
+        "Le 74.",
+        "Le 90."
+      ],
+      "answer": 0,
       "why": "«Quatre-vingt» is 80 and «quatorze» is 14: 80 + 14 = 94. With «quatre» at the end, it would be 84."
     },
     {
@@ -321,43 +330,93 @@
   "phrases": [
     {
       "fr": "Il est quatre heures moins le quart.",
-      "en": "It is a quarter to four."
+      "en": "It is a quarter to four.",
+      "also": [
+        "Il est trois heures quarante-cinq.",
+        "Il est quinze heures quarante-cinq."
+      ]
     },
     {
       "fr": "à dix-sept heures trente",
-      "en": "at 5:30 p.m."
+      "en": "at 5:30 p.m.",
+      "also": [
+        "à cinq heures et demie",
+        "à cinq heures et demie de l'après-midi",
+        "à 17 h 30",
+        "à 17 heures 30"
+      ]
     },
     {
       "fr": "à partir du premier mars",
-      "en": "from March 1"
+      "en": "from March 1",
+      "also": [
+        "à partir du 1er mars",
+        "dès le premier mars",
+        "dès le 1er mars",
+        "à compter du premier mars"
+      ]
     },
     {
       "fr": "jusqu'au quinze avril",
-      "en": "until April 15"
+      "en": "until April 15",
+      "also": [
+        "jusqu'au 15 avril"
+      ]
     },
     {
       "fr": "du neuf au treize août",
-      "en": "from August 9 to 13"
+      "en": "from August 9 to 13",
+      "also": [
+        "du 9 au 13 août"
+      ]
     },
     {
       "fr": "Ça fait quatre-vingt-dix dollars.",
-      "en": "That comes to ninety dollars."
+      "en": "That comes to ninety dollars.",
+      "also": [
+        "Cela fait quatre-vingt-dix dollars.",
+        "Ça fait 90 dollars.",
+        "Ça fait 90 $."
+      ]
     },
     {
       "fr": "soixante dollars au lieu de quatre-vingts",
-      "en": "sixty dollars instead of eighty"
+      "en": "sixty dollars instead of eighty",
+      "also": [
+        "soixante dollars au lieu de quatre-vingts dollars",
+        "60 dollars au lieu de 80",
+        "60 $ au lieu de 80 $"
+      ]
     },
     {
       "fr": "Je prends le moins cher.",
-      "en": "I'll take the cheaper one."
+      "en": "I'll take the cheaper one.",
+      "also": [
+        "Je vais prendre le moins cher.",
+        "Je prendrai le moins cher.",
+        "Je prends la moins chère.",
+        "Je vais prendre la moins chère."
+      ]
     },
     {
       "fr": "Merci d'arriver dix minutes à l'avance.",
-      "en": "Please arrive ten minutes early."
+      "en": "Please arrive ten minutes early.",
+      "also": [
+        "Veuillez arriver dix minutes à l'avance.",
+        "Merci d'arriver 10 minutes à l'avance.",
+        "Arrivez dix minutes à l'avance, s'il vous plaît.",
+        "Merci d'arriver avec dix minutes d'avance."
+      ]
     },
     {
       "fr": "En cas d'urgence, composez ce numéro.",
-      "en": "In an emergency, dial this number."
+      "en": "In an emergency, dial this number.",
+      "also": [
+        "En cas d'urgence, appelez ce numéro.",
+        "En cas d'urgence, faites ce numéro.",
+        "Composez ce numéro en cas d'urgence.",
+        "Appelez ce numéro en cas d'urgence."
+      ]
     }
   ]
 }

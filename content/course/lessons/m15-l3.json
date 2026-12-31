@@ -1,0 +1,422 @@
+{
+  "id": "m15-l3",
+  "minutes": 30,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "Two columns and a bridge",
+      "body": [
+        "In a debate, you have two positions to hold instead of one. Picture two columns, one for each voice. In each column, keep one sentence only: what this person wants. Between them, keep a bridge: what both accept.",
+        "The start of each turn matters most, because it answers the other person. «Je vous rejoins» builds the bridge. «Admettons, mais…» accepts one point and attacks another. «Soit», with its final t pronounced, does the same job. «Ce n'est pas ce que j'ai dit» corrects a false summary. «La vraie question est ailleurs» leaves the subject to open a new one.",
+        "Wrong options often give a true idea to the wrong person. So don't only remember the idea. Remember the voice that carried it."
+      ],
+      "examples": [
+        {
+          "fr": "Sur ce point, je vous rejoins.",
+          "en": "On that point, I agree with you.",
+          "note": "The bridge"
+        },
+        {
+          "fr": "Admettons, mais cela ne règle rien.",
+          "en": "Fair enough, but that solves nothing.",
+          "note": "Accepts, then attacks"
+        },
+        {
+          "fr": "Vous me faites dire ce que je n'ai pas dit.",
+          "en": "You are putting words in my mouth.",
+          "note": "Rejects the summary"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "What is each speaker doing?",
+      "pairs": [
+        {
+          "left": "Là-dessus, nous sommes du même avis.",
+          "right": "Agreeing on one point"
+        },
+        {
+          "left": "Admettons, mais qui va payer ?",
+          "right": "Accepting a point, then raising a problem"
+        },
+        {
+          "left": "Je n'ai jamais proposé une chose pareille.",
+          "right": "Correcting a false summary"
+        },
+        {
+          "left": "Le vrai problème n'est pas là.",
+          "right": "Moving the debate to another question"
+        },
+        {
+          "left": "Je ne peux pas vous laisser dire cela.",
+          "right": "Rejecting a point firmly"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "What does the second speaker defend?",
+      "context": "— Il faut interdire la publicité pour les médicaments. — L'interdire, non. L'encadrer, oui, et sévèrement.",
+      "options": [
+        "Strict rules, but no ban",
+        "A complete ban, as soon as possible",
+        "The freedom to advertise without rules",
+        "A ban for some medicines only"
+      ],
+      "answer": 0,
+      "why": "The speaker takes up each verb: «l'interdire, non», so no ban, and «l'encadrer, oui, et sévèrement», so strict rules. «Encadrer» means to set limits. Nothing separates some medicines from others."
+    },
+    {
+      "id": "l1",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Une recherche payée par nos impôts devrait être gratuite pour tous les lecteurs. C'est une question de justice."
+        },
+        {
+          "voice": "M",
+          "text": "Sur le principe, je vous suis. Seulement, une revue scientifique a des frais. Si le lecteur ne paie plus, c'est le chercheur qui devra payer pour être publié."
+        },
+        {
+          "voice": "F",
+          "text": "Que l'État s'en charge, alors ! Il finance déjà les laboratoires."
+        },
+        {
+          "voice": "M",
+          "text": "Il le fera peut-être pour les grandes universités. Les petites, elles, attendront longtemps, et leurs chercheurs ne publieront plus."
+        }
+      ],
+      "question": "Que craint l'homme ?",
+      "options": [
+        "Que la gratuité pénalise les petites universités.",
+        "Que les lecteurs ne s'intéressent plus à la science.",
+        "Que l'État ne finance plus les laboratoires.",
+        "Que les revues refusent les articles des chercheurs connus."
+      ],
+      "answer": 0,
+      "why": "He accepts the principle («je vous suis»), then «seulement» opens his objection. His fear comes last: the small universities «attendront longtemps» and their researchers «ne publieront plus». The State does finance the laboratories, and it is the woman who says so."
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "The speaker rejects a false summary. Complete with «faire» in the present.",
+      "sentence": "Là, vous lui ___ dire le contraire de ce qu'elle pense.",
+      "answers": [
+        "faites"
+      ],
+      "why": "«Faire dire quelque chose à quelqu'un» means to put words in someone's mouth. Here, the speaker defends a colleague whose idea has been twisted. After «vous», the present of «faire» is irregular: «faites». The correct version of the idea usually comes next."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "What do they really disagree about?",
+      "body": [
+        "Two people can oppose each other on three levels. The facts: is it true? The goal: is it a good thing to want? The means: is this the right way to get it? Name the level, and most debate questions become clear.",
+        "Many debates are about the means. Both speakers see the same problem, and each proposes another solution. In that case, the bridge is the problem itself. An option that says “he denies the problem” is then wrong, even if he attacks every solution.",
+        "Listen also for a proposal that both accept but judge differently: “it helps” for one, “it helps, but it isn't enough” for the other. They agree that it helps."
+      ],
+      "examples": [
+        {
+          "fr": "Le problème est réel, mais votre solution l'aggrave.",
+          "en": "The problem is real, but your solution makes it worse.",
+          "note": "Same facts, different means"
+        },
+        {
+          "fr": "Vos chiffres sont dépassés.",
+          "en": "Your figures are out of date.",
+          "note": "A disagreement about facts"
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Dans ma clinique, un rendez-vous sur huit est perdu parce que le patient ne vient pas et ne prévient pas. Pendant ce temps, d'autres attendent des semaines. Vingt dollars pour une absence, ce n'est pas une punition, c'est un rappel."
+        },
+        {
+          "voice": "M",
+          "text": "J'ai étudié ces absences, docteure. Ces patients ne sont pas simplement distraits. Il y a des gens dont l'horaire de travail change la veille, d'autres qui n'ont personne pour garder un enfant. Pour eux, vingt dollars, c'est une raison de ne plus revenir du tout."
+        },
+        {
+          "voice": "F",
+          "text": "On peut prévoir des exceptions."
+        },
+        {
+          "voice": "M",
+          "text": "Alors, il faudra quelqu'un pour les examiner. Vous allez payer un employé pour récolter quelques billets ! Envoyez plutôt un message la veille, avec un bouton pour annuler."
+        },
+        {
+          "voice": "F",
+          "text": "Nous le faisons déjà. Les absences ont diminué, je vous l'accorde, et je compte bien continuer. Mais il en reste beaucoup trop."
+        },
+        {
+          "voice": "M",
+          "text": "Il en restera toujours. Ce que je refuse, c'est qu'on éloigne des malades pour remplir un agenda."
+        },
+        {
+          "voice": "F",
+          "text": "Et moi, je refuse qu'on oublie ceux qui attendent."
+        }
+      ],
+      "question": "Sur quoi ces deux personnes sont-elles d'accord ?",
+      "options": [
+        "Un message envoyé la veille est utile.",
+        "Les absences sont dues à la distraction.",
+        "Vingt dollars suffiraient à éloigner des malades.",
+        "Les exceptions seraient faciles à gérer."
+      ],
+      "answer": 0,
+      "why": "He proposes the message; she answers «nous le faisons déjà» and grants that absences «ont diminué»: that is the bridge. He alone fears that the fee will drive people away. He says the patients are not «simplement distraits», and he sees the exceptions as extra work, so she is alone in defending them."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "In this debate, why does the man mention an employee?",
+      "context": "Vous allez payer un employé pour récolter quelques billets !",
+      "options": [
+        "To show that the fee would create work and bring in little",
+        "To suggest that the clinic needs more doctors",
+        "To accept the fee, if someone manages it well",
+        "To say that the staff should phone every patient the day before"
+      ],
+      "answer": 0,
+      "why": "He answers her idea of exceptions: someone must be paid to check them, all for «quelques billets». The small word «quelques» makes the gain look tiny. He never accepts the fee, and what he proposes for the day before is a message, not a call."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Build a sentence that says where a debate really divides two people.",
+      "words": [
+        "Nous voulons",
+        "la même chose",
+        "mais",
+        "nous ne sommes pas d'accord",
+        "sur",
+        "la façon",
+        "d'y arriver"
+      ],
+      "en": "We want the same thing, but we don't agree on how to get there.",
+      "why": "Goal shared, means disputed. «La façon de» takes an infinitive, and «y» stands for the goal: «arriver à cette chose»."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "Positions move",
+      "body": [
+        "In a good debate, people give ground. At the start, a speaker wants a rule for everyone. Three turns later, she wants it with exceptions. A hard question asks about this path: «Comment sa position évolue-t-elle ?».",
+        "Update the column each time. «On pourrait plutôt…», «dans cette situation, d'accord» and «à condition que» show a step. After the last turn, compare the final position with the first one.",
+        "Measure the step. Giving up a detail is not giving up the idea. An option that says «il renonce à tout» or «il ne change rien» is right only if nothing in the recording contradicts it. Most speakers end somewhere between the two."
+      ],
+      "examples": [
+        {
+          "fr": "Dans une situation pareille, je vous donne raison.",
+          "en": "In a situation like that, you are right.",
+          "note": "A step towards the other person"
+        },
+        {
+          "fr": "Je maintiens qu'il faut une loi.",
+          "en": "I still say that we need a law.",
+          "note": "No step at all"
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Obliger chacun à signer de son vrai nom sur les réseaux sociaux, c'est du bon sens. Dans la rue, on n'insulte pas les gens avec un masque sur le visage."
+        },
+        {
+          "voice": "F",
+          "text": "Vous imaginez que la haine se cache. J'ai modéré les commentaires d'un journal pendant deux ans : beaucoup d'insultes étaient signées, parfois avec une photo de famille."
+        },
+        {
+          "voice": "M",
+          "text": "Admettons. Mais avec un nom, au moins, la victime sait contre qui porter plainte."
+        },
+        {
+          "voice": "F",
+          "text": "La police peut déjà retrouver l'auteur d'un message, si un juge le demande. Et pensez à ceux que l'anonymat protège : l'employé qui signale un danger dans son usine, la femme qui a fui un mari violent."
+        },
+        {
+          "voice": "M",
+          "text": "Pour ces cas-là, je comprends. On pourrait plutôt donner son identité au réseau social, sans la montrer aux autres."
+        },
+        {
+          "voice": "F",
+          "text": "Et le jour où il se fait voler ses fichiers ? Non. Ce qui manque, ce ne sont pas les noms, c'est du personnel pour traiter les plaintes."
+        },
+        {
+          "voice": "M",
+          "text": "Du personnel, il en faut, je vous rejoins là-dessus. Mais je maintiens qu'on se conduit mieux quand quelqu'un, quelque part, sait qui on est."
+        }
+      ],
+      "question": "Comment la position de l'homme évolue-t-elle au cours du débat ?",
+      "options": [
+        "Il n'exige plus que le vrai nom soit visible.",
+        "Il renonce à toute forme d'identification.",
+        "Il finit par juger l'anonymat sans danger.",
+        "Il refuse de changer quoi que ce soit."
+      ],
+      "answer": 0,
+      "why": "At the start, everyone must «signer de son vrai nom». After her examples, he moves: the identity goes to the network «sans la montrer aux autres». So he does give ground, but «je maintiens» shows that he still wants someone to know who people are."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "The speaker agrees with the idea, not with the method. Complete with «suivre» in the present.",
+      "sentence": "Sur le principe, je vous ___ ; sur la méthode, non.",
+      "answers": [
+        "suis"
+      ],
+      "why": "«Je vous suis» here comes from «suivre»: I follow you, so I agree. It looks and sounds like «je suis» from «être», and the pronoun «vous» tells you which verb it is."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen for the point of disagreement, then write the sentence.",
+      "text": "Là où je ne vous suis plus, c'est sur la méthode.",
+      "en": "Where I no longer agree with you is on the method."
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "Where do these two teachers meet?",
+      "context": "— Nos élèves citent n'importe quel site. — C'est vrai. Et si nous leur apprenions à vérifier, au lieu de leur interdire Internet ? — Leur apprendre, oui. Encore faut-il avoir le temps.",
+      "options": [
+        "Students should learn to check what they read.",
+        "Students should not use Internet in class.",
+        "Teachers have enough time for this work.",
+        "Students already choose their sources well."
+      ],
+      "answer": 0,
+      "why": "The second teacher asks «et si nous leur apprenions à vérifier», and the first accepts: «leur apprendre, oui». «Encore faut-il avoir le temps» means “but you still need the time”, so time is a problem. The ban is what the second teacher wants to avoid."
+    },
+    {
+      "id": "l4",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "La justice est rendue au nom de tous, et presque personne ne l'a vue travailler. Filmons les procès et diffusons-les. On comprendra enfin qu'un jugement ne se décide pas en trois minutes, comme dans les séries."
+        },
+        {
+          "voice": "M",
+          "text": "Le problème est réel : les citoyens connaissent mal leurs tribunaux. Mais une caméra n'est jamais neutre. Un témoin qui se sait regardé par des milliers d'inconnus parle moins, ou parle pour eux."
+        },
+        {
+          "voice": "F",
+          "text": "Les salles d'audience sont déjà ouvertes au public."
+        },
+        {
+          "voice": "M",
+          "text": "Oui, à vingt personnes, qui repartent avec leurs souvenirs. Une vidéo, elle, reste. Un homme reconnu innocent à trente ans sera encore un accusé sur Internet à soixante."
+        },
+        {
+          "voice": "F",
+          "text": "On peut cacher les visages, et attendre un an avant la diffusion."
+        },
+        {
+          "voice": "M",
+          "text": "Et qui choisira les dix minutes que tout le monde regardera ? On montrera les larmes, pas les heures de vérification. Or c'est justement là que la justice se fait."
+        },
+        {
+          "voice": "F",
+          "text": "Alors, montrons tout, sans rien couper."
+        },
+        {
+          "voice": "M",
+          "text": "Personne ne regardera. Amenez plutôt les classes au tribunal : une matinée sur un banc vaut mieux que cent extraits."
+        }
+      ],
+      "question": "Que pense l'homme de la proposition de la femme ?",
+      "options": [
+        "Il partage son but, mais pas le moyen choisi.",
+        "Il l'accepte, à condition de cacher les visages.",
+        "Il craint qu'elle attire trop de monde au tribunal.",
+        "Il la juge inutile, car le public connaît la justice."
+      ],
+      "answer": 0,
+      "why": "He begins with the bridge: «le problème est réel», citizens «connaissent mal leurs tribunaux». Then he answers every version of the filming idea with an objection, even with hidden faces. His own proposal, «amenez plutôt les classes au tribunal», serves the same goal by another means, and it brings more people to court."
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "Sur ce point, je vous rejoins.",
+      "en": "On that point, I agree with you.",
+      "also": [
+        "Je vous rejoins sur ce point.",
+        "Sur ce point, je suis d'accord avec vous.",
+        "Je suis d'accord avec vous sur ce point."
+      ]
+    },
+    {
+      "fr": "Admettons, mais cela ne règle rien.",
+      "en": "Fair enough, but that solves nothing.",
+      "also": [
+        "Admettons, mais ça ne règle rien.",
+        "Soit, mais cela ne règle rien.",
+        "Soit, mais ça ne règle rien."
+      ]
+    },
+    {
+      "fr": "Vous me faites dire ce que je n'ai pas dit.",
+      "en": "You are putting words in my mouth."
+    },
+    {
+      "fr": "Sur le principe, je vous suis.",
+      "en": "I agree with you in principle.",
+      "also": [
+        "Je vous suis sur le principe.",
+        "Sur le principe, je suis d'accord avec vous.",
+        "Je suis d'accord avec vous sur le principe."
+      ]
+    },
+    {
+      "fr": "Je vous l'accorde.",
+      "en": "I grant you that."
+    },
+    {
+      "fr": "La vraie question est ailleurs.",
+      "en": "The real question lies elsewhere.",
+      "also": [
+        "La véritable question est ailleurs."
+      ]
+    },
+    {
+      "fr": "Pour ces cas-là, je comprends.",
+      "en": "In those cases, I understand.",
+      "also": [
+        "Dans ces cas-là, je comprends."
+      ]
+    },
+    {
+      "fr": "Je maintiens qu'il faut une loi.",
+      "en": "I still say that we need a law.",
+      "also": [
+        "Je maintiens que nous avons besoin d'une loi."
+      ]
+    },
+    {
+      "fr": "Encore faut-il avoir le temps.",
+      "en": "But you still need to have the time.",
+      "also": [
+        "Encore faut-il en avoir le temps."
+      ]
+    },
+    {
+      "fr": "Le problème est réel, mais votre solution l'aggrave.",
+      "en": "The problem is real, but your solution makes it worse."
+    }
+  ]
+}

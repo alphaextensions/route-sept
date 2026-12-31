@@ -217,18 +217,18 @@
       "id": "w1",
       "type": "write",
       "task": 3,
-      "prompt": "Faut-il rendre les transports en commun gratuits ?\n\nDocument 1 (Inès, étudiante) : « Quand l'autobus est gratuit, les gens laissent leur voiture à la maison. L'air est plus propre et les familles font des économies. »\n\nDocument 2 (Marc, commerçant) : « Rien n'est vraiment gratuit. Si les passagers ne paient plus, les impôts augmentent et la ville n'a plus d'argent pour acheter de nouveaux autobus. »\n\nComparez ces deux opinions, puis donnez la vôtre.",
+      "prompt": "Faut-il faire payer les patients qui manquent un rendez-vous médical sans prévenir ?\n\nDocument 1 (Inès, secrétaire dans une clinique)\nChaque semaine, une trentaine de patients ne viennent pas à leur rendez-vous et ne préviennent personne. Pendant ce temps, d'autres attendent plus d'un mois pour voir un médecin. Nous envoyons déjà des messages de rappel, mais cela ne suffit pas. Dans une clinique voisine, on demande maintenant vingt-cinq dollars à ceux qui n'appellent pas la veille. En quelques mois, les absences ont diminué de moitié. Il ne s'agit pas de punir les gens, mais de leur rappeler que le temps d'un médecin est précieux pour tout le monde.\n\nDocument 2 (Marc, travailleur social)\nLes patients qui manquent un rendez-vous ne sont pas toujours négligents. Certains n'ont pas pu quitter leur travail, d'autres n'ont trouvé personne pour garder leurs enfants ou ont mal compris la date. Vingt-cinq dollars, ce n'est rien pour une personne aisée, mais c'est beaucoup pour une famille modeste. J'ai vu des gens renoncer à se soigner par peur de recevoir une facture. Avant de faire payer, simplifions les choses : une ligne téléphonique où quelqu'un répond, des messages dans plusieurs langues et des consultations le soir.\n\nRédigez un texte de 120 à 180 mots. Dans une première partie, présentez les deux opinions avec vos propres mots (entre 40 et 60 mots). Dans une deuxième partie, donnez votre point de vue (entre 80 et 120 mots).",
       "minWords": 120,
       "maxWords": 180,
       "checklist": [
-        "I summed up both opinions in my own words.",
+        "I summed up both opinions in my own words, in 40 to 60 words.",
         "I linked them with a connector of contrast.",
-        "I gave my position with two reasons and an example.",
+        "I gave my position in 80 to 120 words, with two reasons and an example.",
         "I made one concession with «même si», «bien que» or «malgré».",
         "I checked what follows each connector: a clause or a noun.",
         "My text has 120 to 180 words."
       ],
-      "modelAnswer": "Faut-il rendre les transports en commun gratuits ? Les deux documents donnent des réponses opposées.\n\nSelon Inès, la gratuité encourage les habitants à moins conduire, si bien que la ville est moins polluée. De plus, elle allège le budget des ménages. Marc, en revanche, craint une hausse des impôts. Il pense aussi que le service serait moins bon, puisque la ville manquerait de moyens.\n\nPour ma part, je ne suis pas favorable à la gratuité pour tous, même si je comprends les arguments d'Inès. D'abord, beaucoup de gens prennent leur voiture parce que l'autobus passe trop rarement, et non à cause du prix. Dans mon quartier, par exemple, il n'y a qu'un autobus par heure le soir. Il faut donc améliorer le service en priorité. Ensuite, au lieu de supprimer tous les billets, on pourrait réduire les tarifs pour les étudiants et les personnes à faible revenu. Ainsi, chacun pourrait se déplacer malgré un petit budget."
+      "modelAnswer": "Les deux auteurs s'opposent sur l'idée de faire payer les rendez-vous manqués. Selon Inès, trop d'absences privent les autres malades de consultations, si bien qu'une petite somme lui paraît utile. Marc, en revanche, juge cette mesure injuste, parce qu'elle pénalise surtout les plus pauvres. Il préfère que les cliniques soient plus faciles à joindre.\n\nPour ma part, je ne suis pas favorable à ces frais, même si je comprends la fatigue du personnel. D'abord, une absence a souvent une cause sérieuse. Mon voisin, par exemple, a manqué une consultation à cause d'une panne de métro. Comme personne ne répondait au téléphone, il n'a pas pu prévenir la clinique. Le faire payer n'aurait rien changé. Ensuite, la peur d'une facture risque d'éloigner des gens qui ont besoin de soins. Au lieu de les punir, on pourrait leur permettre d'annuler en ligne jusqu'au dernier moment. Ainsi, leur place serait offerte à un autre patient. Il faut donc simplifier le service en priorité."
     }
   ],
   "phrases": [
@@ -238,43 +238,86 @@
     },
     {
       "fr": "à cause du manque de temps",
-      "en": "because of the lack of time"
+      "en": "because of the lack of time",
+      "also": [
+        "en raison du manque de temps",
+        "par manque de temps",
+        "faute de temps"
+      ]
     },
     {
       "fr": "C'est pourquoi je suis favorable à cette mesure.",
-      "en": "That is why I support this measure."
+      "en": "That is why I support this measure.",
+      "also": [
+        "C'est pour cela que je suis favorable à cette mesure.",
+        "C'est pour ça que je suis favorable à cette mesure.",
+        "Voilà pourquoi je suis favorable à cette mesure.",
+        "C'est pourquoi je suis pour cette mesure.",
+        "C'est pourquoi je soutiens cette mesure.",
+        "C'est pourquoi j'appuie cette mesure."
+      ]
     },
     {
       "fr": "En revanche, les prix ont augmenté.",
-      "en": "On the other hand, prices have gone up."
+      "en": "On the other hand, prices have gone up.",
+      "also": [
+        "Par contre, les prix ont augmenté."
+      ]
     },
     {
       "fr": "alors que d'autres préfèrent la campagne",
-      "en": "whereas others prefer the country"
+      "en": "whereas others prefer the country",
+      "also": [
+        "tandis que d'autres préfèrent la campagne"
+      ]
     },
     {
       "fr": "au lieu d'interdire les voitures",
-      "en": "instead of banning cars"
+      "en": "instead of banning cars",
+      "also": [
+        "plutôt que d'interdire les voitures"
+      ]
     },
     {
       "fr": "Même si je comprends cet argument, …",
-      "en": "Even though I understand this argument, …"
+      "en": "Even though I understand this argument, …",
+      "also": [
+        "Bien que je comprenne cet argument, …"
+      ]
     },
     {
       "fr": "malgré quelques inconvénients",
-      "en": "despite a few drawbacks"
+      "en": "despite a few drawbacks",
+      "also": [
+        "en dépit de quelques inconvénients"
+      ]
     },
     {
       "fr": "Il faut donc trouver un équilibre.",
-      "en": "So we need to find a balance."
+      "en": "So we need to find a balance.",
+      "also": [
+        "Donc, il faut trouver un équilibre.",
+        "Nous devons donc trouver un équilibre.",
+        "On doit donc trouver un équilibre."
+      ]
     },
     {
       "fr": "si bien que tout le monde y gagne",
-      "en": "so everyone benefits (a result)"
+      "en": "so everyone benefits (a result)",
+      "also": [
+        "de sorte que tout le monde y gagne",
+        "donc tout le monde y gagne",
+        "si bien que tout le monde en profite"
+      ]
     },
     {
       "fr": "puisque les besoins changent",
-      "en": "since needs are changing"
+      "en": "since needs are changing",
+      "also": [
+        "comme les besoins changent",
+        "étant donné que les besoins changent",
+        "vu que les besoins changent"
+      ]
     }
   ]
 }

@@ -9,7 +9,7 @@
       "body": [
         "In an interview, one person asks and the other answers. The answers are often long, fast and full of detail. The questions are usually shorter and clearer, and each one opens a new part of the recording. So use the questions as signposts.",
         "Follow three moves. Theme: the presenter's first sentence usually says who the guest is and what the topic is. Signpost: at each question, tell yourself in two or three words what is coming, such as “reason”, “problem” or “advice”. First words: listen hardest to the start of the answer, then to what follows «mais», «en fait» or «par contre».",
-        "If the exam question is in front of you before the recording starts, decide which signpost it belongs to. If it asks about a difficulty, wait for the interviewer to say something like «le plus dur». The answer is likely to be there."
+        "While you listen, name each part in two words, such as “his reason” or “a problem”. The exam question comes after the recording, and your list then tells you which part it is about. If you hear a question about a difficulty, go back in your head to the answer that followed something like «le plus dur»."
       ],
       "examples": [
         {
@@ -64,7 +64,7 @@
     {
       "id": "c1",
       "type": "choice",
-      "prompt": "The exam question is «Quelle difficulté Karim rencontre-t-il ?». Which signpost should make you listen hardest?",
+      "prompt": "The interview is over, and you hear the question «Quelle difficulté Karim rencontre-t-il ?». Which signpost opened the part you need?",
       "options": [
         "«Et qu'est-ce qui vous complique la vie ?»",
         "«Et comment vous est venue cette idée ?»",
@@ -313,19 +313,19 @@
       "script": [
         {
           "voice": "M",
-          "text": "Amina Cissé, votre entreprise de Gatineau est passée à la semaine de quatre jours. Comment vos clients ont-ils réagi ?"
+          "text": "Amina Cissé, pour raconter l'immigration à Gatineau, votre musée a exposé des objets prêtés par les habitants. Comment les gens ont-ils réagi à votre appel ?"
         },
         {
           "voice": "F",
-          "text": "Avec méfiance. Ils avaient peur de ne plus pouvoir nous joindre le vendredi. On a donc organisé un tour de rôle : il y a toujours quelqu'un pour répondre."
+          "text": "Avec méfiance. Ils avaient peur de ne jamais revoir une photo ou un bijou de famille. On a donc signé un contrat avec chacun, et tout a été rendu."
         },
         {
           "voice": "M",
-          "text": "Et les employés ?"
+          "text": "Et les visiteurs ?"
         },
         {
           "voice": "F",
-          "text": "Ravis, évidemment. Mais les journées sont plus longues, et deux parents m'ont demandé de revenir à l'ancien horaire. J'ai accepté."
+          "text": "Ravis, évidemment. Mais beaucoup voulaient entendre les histoires, pas seulement regarder des vitrines. La dernière semaine, deux familles sont venues raconter la leur, et la salle était pleine."
         },
         {
           "voice": "M",
@@ -333,60 +333,108 @@
         },
         {
           "voice": "F",
-          "text": "Je consulterais l'équipe avant de décider, et pas après."
+          "text": "J'inviterais les familles dès le premier jour, et pas à la fin."
         }
       ],
       "question": "Que regrette Amina ?",
       "options": [
-        "De ne pas avoir consulté son équipe plus tôt.",
-        "D'avoir choisi la semaine de quatre jours.",
-        "D'avoir laissé des clients sans réponse.",
-        "D'avoir refusé la demande de deux parents."
+        "De ne pas avoir donné la parole aux familles plus tôt.",
+        "D'avoir choisi de parler de l'immigration.",
+        "D'avoir perdu des objets prêtés par des familles.",
+        "D'avoir signé un contrat avec chaque habitant."
       ],
       "answer": 0,
-      "why": "«Si c'était à refaire» is the signpost for a regret. «Je consulterais l'équipe avant de décider, et pas après» shows that she asked them too late. The clients always had an answer, and she accepted the parents' request."
+      "why": "«Si c'était à refaire» is the signpost for a regret. «J'inviterais les familles dès le premier jour, et pas à la fin» shows that they came too late. The objects are not lost: «tout a été rendu», thanks to the contracts."
     }
   ],
   "phrases": [
     {
       "fr": "Qu'est-ce qui vous a poussé à changer de vie ?",
-      "en": "What made you change your life?"
+      "en": "What made you change your life?",
+      "also": [
+        "Qu'est-ce qui vous a poussée à changer de vie ?",
+        "Qu'est-ce qui t'a poussé à changer de vie ?",
+        "Qu'est-ce qui t'a poussée à changer de vie ?",
+        "Qu'est-ce qui vous a fait changer de vie ?"
+      ]
     },
     {
       "fr": "Comment l'idée est-elle née ?",
-      "en": "How did the idea come about?"
+      "en": "How did the idea come about?",
+      "also": [
+        "Comment est née l'idée ?",
+        "Comment est-ce que l'idée est née ?",
+        "Comment l'idée est née ?",
+        "D'où est venue l'idée ?"
+      ]
     },
     {
       "fr": "Si c'était à refaire, que changeriez-vous ?",
-      "en": "If you had to do it again, what would you change?"
+      "en": "If you had to do it again, what would you change?",
+      "also": [
+        "Si c'était à refaire, qu'est-ce que vous changeriez ?",
+        "Si c'était à refaire, vous changeriez quoi ?",
+        "Si c'était à refaire, que changerais-tu ?",
+        "Si c'était à refaire, qu'est-ce que tu changerais ?"
+      ]
     },
     {
       "fr": "Si je vous comprends bien, vous ne regrettez rien.",
-      "en": "If I understand you correctly, you have no regrets."
+      "en": "If I understand you correctly, you have no regrets.",
+      "also": [
+        "Si je vous comprends bien, vous n'avez aucun regret.",
+        "Si je vous comprends bien, vous n'avez pas de regrets.",
+        "Si je te comprends bien, tu ne regrettes rien.",
+        "Si je te comprends bien, tu n'as aucun regret."
+      ]
     },
     {
       "fr": "Autrement dit, c'est une question de temps.",
-      "en": "In other words, it's a matter of time."
+      "en": "In other words, it's a matter of time.",
+      "also": [
+        "En d'autres termes, c'est une question de temps.",
+        "En d'autres mots, c'est une question de temps."
+      ]
     },
     {
       "fr": "Ce n'est pas tout à fait ce que je dis.",
-      "en": "That's not quite what I'm saying."
+      "en": "That's not quite what I'm saying.",
+      "also": [
+        "Ce n'est pas exactement ce que je dis.",
+        "Ce n'est pas vraiment ce que je dis."
+      ]
     },
     {
       "fr": "Je n'irais pas jusque-là.",
-      "en": "I wouldn't go that far."
+      "en": "I wouldn't go that far.",
+      "also": [
+        "Je n'irais pas aussi loin.",
+        "Je n'irais pas si loin."
+      ]
     },
     {
       "fr": "On s'y habitue.",
-      "en": "You get used to it."
+      "en": "You get used to it.",
+      "also": [
+        "On s'y fait."
+      ]
     },
     {
       "fr": "C'est un vrai casse-tête.",
-      "en": "It's a real headache."
+      "en": "It's a real headache.",
+      "also": [
+        "C'est un véritable casse-tête."
+      ]
     },
     {
       "fr": "Avec le recul, je ferais autrement.",
-      "en": "Looking back, I would do things differently."
+      "en": "Looking back, I would do things differently.",
+      "also": [
+        "Avec le recul, je ferais les choses autrement.",
+        "Avec le recul, je ferais différemment.",
+        "Avec le recul, je ferais les choses différemment.",
+        "Avec le recul, je m'y prendrais autrement."
+      ]
     }
   ]
 }

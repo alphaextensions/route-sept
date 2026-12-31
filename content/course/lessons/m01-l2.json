@@ -13,7 +13,7 @@
       "examples": [
         { "fr": "Je comprends l'essentiel d'une émission de radio, même si un mot m'échappe.", "en": "I understand the main points of a radio show, even if I miss a word.", "note": "listening" },
         { "fr": "Je comprends ce que pense l'auteur d'un article.", "en": "I understand what the writer of an article thinks.", "note": "reading" },
-        { "fr": "J'écris un texte organisé, avec des idées bien reliées.", "en": "I write an organised text with well-linked ideas.", "note": "writing" },
+        { "fr": "J'écris un texte organisé, avec des idées bien reliées.", "en": "I write an organized text with well-linked ideas.", "note": "writing" },
         { "fr": "Je donne mon avis et je l'explique sans préparer mes phrases.", "en": "I give my opinion and explain it without preparing my sentences.", "note": "speaking" }
       ]
     },
@@ -75,16 +75,31 @@
       "why": "«Par exemple» introduces a concrete case. French writes «exemple» with an e in the middle, where English has an a."
     },
     {
-      "id": "e3", "type": "explain", "title": "Where do you stand today?",
+      "id": "e3",
+      "type": "explain",
+      "title": "Where do you stand today?",
       "body": [
         "Many learners are uneven: strong in reading, slower in speaking, for example. So ask the question four times, once for each skill.",
         "For each skill, look back at the examples at the start of this lesson and choose one of three answers: «J'y arrive» (I can do it), «J'y arrive parfois» (I can sometimes) or «Pas encore» (not yet). Be honest and think of a real moment from last week. Give most of your time to the skill with the lowest answer.",
-        "For a second opinion, take the initial test on this site. It gives a rough level, not an official result, but it is a useful starting point. These French phrases help you talk about where you stand."
+        "For a second opinion, take the initial test on this site. It gives a rough level, not an official result, but it is a useful starting point. These French phrases help you talk about where you stand.",
+        "This course works toward NCLC 7: it gives you the method and the exam practice. How far you get depends on where you start and on the hours you give to French, here and elsewhere. So add some French every day outside the course: radio, reading, conversation."
       ],
       "examples": [
-        { "fr": "J'arrive à suivre une réunion.", "en": "I can follow a meeting.", "note": "arriver à + infinitive" },
-        { "fr": "J'ai du mal à écrire vite.", "en": "I find it hard to write fast.", "note": "avoir du mal à + infinitive" },
-        { "fr": "Je me débrouille à l'oral.", "en": "I get by in speaking.", "note": "se débrouiller" }
+        {
+          "fr": "J'arrive à suivre une réunion.",
+          "en": "I can follow a meeting.",
+          "note": "arriver à + infinitive"
+        },
+        {
+          "fr": "J'ai du mal à écrire vite.",
+          "en": "I find it hard to write fast.",
+          "note": "avoir du mal à + infinitive"
+        },
+        {
+          "fr": "Je me débrouille à l'oral.",
+          "en": "I get by in speaking.",
+          "note": "se débrouiller"
+        }
       ]
     },
     {
@@ -136,19 +151,26 @@
       "prompt": "Parlez de votre français. Qu'est-ce que vous arrivez à faire ? Qu'est-ce qui est encore difficile ? Donnez une raison et un exemple.",
       "prepSeconds": 0, "seconds": 90,
       "ideas": ["Where you use French now", "One thing you can do: «J'arrive à…»", "One thing that is hard: «J'ai du mal à…»", "Why, and an example from last week"],
+      "checklist": [
+        "I named one thing I can do and one thing that is hard.",
+        "I gave a reason for at least one of them.",
+        "I gave an example from real life, with a place or a moment.",
+        "Language: I used a verb after «j'arrive à» or «j'ai du mal à».",
+        "Language: I put the example from last week in the passé composé."
+      ],
       "modelAnswer": "J'apprends le français depuis trois ans. J'arrive à lire des articles assez longs, parce que je lis les nouvelles tous les matins dans le train. À l'oral, je me débrouille. Par exemple, la semaine dernière, j'ai appelé mon propriétaire pour lui expliquer un problème de chauffage, et il m'a compris tout de suite. Par contre, j'ai encore du mal à suivre un film sans sous-titres, parce que les acteurs parlent vite et utilisent des mots familiers. Il me manque aussi du vocabulaire pour parler de mon métier. Je voudrais donc écouter la radio en français chaque jour."
     }
   ],
   "phrases": [
-    { "fr": "J'arrive à suivre une réunion.", "en": "I can follow a meeting." },
-    { "fr": "J'ai encore du mal à écrire vite.", "en": "I still find it hard to write fast." },
-    { "fr": "Je me débrouille à l'oral.", "en": "I get by in speaking." },
-    { "fr": "Il me manque des mots.", "en": "I don't have all the words I need." },
-    { "fr": "J'ai fait des progrès.", "en": "I have improved." },
-    { "fr": "Je comprends l'essentiel, même si un mot m'échappe.", "en": "I understand the main points, even if I miss a word." },
+    { "fr": "J'arrive à suivre une réunion.", "en": "I can follow a meeting.", "also": ["Je peux suivre une réunion.", "Je suis capable de suivre une réunion.", "Je parviens à suivre une réunion."] },
+    { "fr": "J'ai encore du mal à écrire vite.", "en": "I still find it hard to write fast.", "also": ["J'ai toujours du mal à écrire vite.", "J'ai encore du mal à écrire rapidement.", "J'ai encore de la difficulté à écrire vite."] },
+    { "fr": "Je me débrouille à l'oral.", "en": "I get by in speaking.", "also": ["Je m'en sors à l'oral."] },
+    { "fr": "Il me manque des mots.", "en": "I don't have all the words I need.", "also": ["Des mots me manquent.", "Je manque de vocabulaire.", "Il me manque du vocabulaire."] },
+    { "fr": "J'ai fait des progrès.", "en": "I have improved.", "also": ["J'ai progressé.", "Je me suis amélioré.", "Je me suis améliorée."] },
+    { "fr": "Je comprends l'essentiel, même si un mot m'échappe.", "en": "I understand the main points, even if I miss a word.", "also": ["Je comprends l'essentiel, même si je rate un mot.", "Je comprends l'essentiel, même si je manque un mot.", "Je comprends l'essentiel, même s'il me manque un mot."] },
     { "fr": "Je cherche mes mots.", "en": "I'm searching for my words." },
-    { "fr": "J'aime mon quartier parce que tout est proche.", "en": "I like my area because everything is close by." },
-    { "fr": "Par exemple, je vais au travail à pied.", "en": "For example, I walk to work." },
-    { "fr": "Par contre, j'écris lentement.", "en": "On the other hand, I write slowly." }
+    { "fr": "J'aime mon quartier parce que tout est proche.", "en": "I like my area because everything is close by.", "also": ["J'aime mon quartier car tout est proche.", "J'aime mon quartier parce que tout est près.", "J'aime mon quartier parce que tout est à proximité."] },
+    { "fr": "Par exemple, je vais au travail à pied.", "en": "For example, I walk to work.", "also": ["Par exemple, je vais travailler à pied.", "Par exemple, je marche jusqu'au travail."] },
+    { "fr": "Par contre, j'écris lentement.", "en": "On the other hand, I write slowly.", "also": ["En revanche, j'écris lentement."] }
   ]
 }

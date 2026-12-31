@@ -7,7 +7,7 @@
       "type": "explain",
       "title": "One skeleton for any question",
       "body": [
-        "In task 3, the examiner asks for your view on a question. You have 4 minutes 30 and no preparation. You can't prepare the answer, but you can prepare its shape.",
+        "In task 3, the examiner asks for your view on a question. You have 4 minutes 30 and no preparation. You can't prepare the answer, but you can prepare its shape. The examiner may also stop you with a question: answer it, then go back to your next step. The next lesson shows how.",
         "Use the same six steps every time: 1. your position, 2. a first reason, 3. an example, 4. a second reason, 5. a point you grant to the other side, 6. a close. This lesson covers every step except the fifth, which has the next lesson to itself.",
         "Start with your position, in one or two sentences. Answer the question directly and reuse some of its words, so the listener knows from the start where you are going. Choose the side for which you find two reasons fastest. The task is to defend a view well, not to find the only right one."
       ],
@@ -265,6 +265,14 @@
         "Reason 2: money, or time with others",
         "Close: what everyone should know"
       ],
+      "checklist": [
+        "I gave my position in the first two sentences.",
+        "I gave two different reasons.",
+        "One reason had a real example.",
+        "I closed by coming back to the question, then I stopped.",
+        "Language: I marked each reason, with «d'abord» and «ensuite», for example.",
+        "Language: I used a verb in the infinitive after «il faut» or the subjunctive after «il faut que»."
+      ],
       "modelAnswer": "Oui, à mon avis, savoir cuisiner est très important, même quand on a peu de temps. D'abord, cela permet de mieux manger. Quand je prépare un plat moi-même, je sais exactement ce qu'il y a dedans, et je mets moins de sel et de sucre. Par exemple, l'hiver dernier, j'ai remplacé les plats surgelés par des soupes maison, et je me suis vite senti moins fatigué. Ensuite, cuisiner coûte moins cher que commander. Pour le prix d'une seule pizza livrée, on peut préparer des pâtes et des légumes pour toute une famille. C'est pour ces raisons que, selon moi, il faut que tout le monde connaisse au moins cinq ou six recettes simples."
     },
     {
@@ -282,33 +290,65 @@
         "A second example: your street, a friend, a website",
         "Close: what you do before you buy new"
       ],
+      "checklist": [
+        "I gave my position in the first two sentences.",
+        "Each reason has an example with a person, a place or a result.",
+        "My second reason is really different from the first.",
+        "I finished with a closing sentence, without a new reason.",
+        "Language: I announced my second reason with a phrase such as «ce n'est pas la seule raison».",
+        "Language: I corrected myself at most a few times and went on."
+      ],
       "modelAnswer": "Pour ma part, je trouve que c'est une excellente idée, et j'achète souvent d'occasion.\n\nLa première raison, c'est l'argent. Quand on s'installe dans un nouvel appartement, il faut tout acheter en même temps : un lit, une table, de la vaisselle, des manteaux d'hiver. Si on prend tout neuf, la facture monte très vite. Je pense, par exemple, à mon arrivée à Winnipeg. J'ai trouvé un canapé et un bureau presque neufs chez un étudiant qui déménageait. J'ai payé moins de cent dollars pour les deux, et il m'a même aidé à les transporter. J'utilise encore ce bureau tous les jours.\n\nCe n'est pas la seule raison. Acheter d'occasion, c'est aussi une façon de jeter moins. Pour fabriquer un téléphone ou une armoire, il faut de l'énergie et des matières premières, et on transporte souvent le produit sur des milliers de kilomètres. Si un objet fonctionne encore, il est donc logique de lui donner une deuxième vie. Dans mon quartier, des voisins organisent une grande vente chaque printemps. Les vêtements d'enfants passent d'une famille à l'autre, et presque rien ne finit à la poubelle.\n\nVoilà pourquoi je regarde toujours les petites annonces avant d'aller au magasin. J'achète neuf seulement quand je ne peux pas faire autrement. Selon moi, on devrait tous avoir ce réflexe : il est bon pour notre budget et pour la planète."
     }
   ],
   "phrases": [
     {
       "fr": "Pour ma part, je pense que c'est une bonne idée.",
-      "en": "For my part, I think it is a good idea."
+      "en": "For my part, I think it is a good idea.",
+      "also": [
+        "Quant à moi, je pense que c'est une bonne idée.",
+        "Pour ma part, je trouve que c'est une bonne idée.",
+        "Pour ma part, je crois que c'est une bonne idée."
+      ]
     },
     {
       "fr": "Je suis tout à fait pour.",
-      "en": "I am completely in favour."
+      "en": "I am completely in favour.",
+      "also": [
+        "Je suis complètement pour.",
+        "Je suis totalement pour.",
+        "Je suis entièrement pour.",
+        "J'y suis tout à fait favorable."
+      ]
     },
     {
       "fr": "Je suis plutôt contre cette idée.",
-      "en": "I am rather against this idea."
+      "en": "I am rather against this idea.",
+      "also": [
+        "Je suis plutôt opposé à cette idée.",
+        "Je suis plutôt opposée à cette idée."
+      ]
     },
     {
       "fr": "La première raison, c'est l'argent.",
-      "en": "The first reason is money."
+      "en": "The first reason is money.",
+      "also": [
+        "La première raison est l'argent."
+      ]
     },
     {
       "fr": "Prenons l'exemple de ma voisine.",
-      "en": "Let's take the example of my neighbour."
+      "en": "Let's take the example of my neighbour.",
+      "also": [
+        "Prenons l'exemple de mon voisin."
+      ]
     },
     {
       "fr": "Je pense, par exemple, à mon arrivée au Canada.",
-      "en": "I am thinking, for example, of my arrival in Canada."
+      "en": "I am thinking, for example, of my arrival in Canada.",
+      "also": [
+        "Par exemple, je pense à mon arrivée au Canada."
+      ]
     },
     {
       "fr": "Ce n'est pas la seule raison.",
@@ -316,7 +356,10 @@
     },
     {
       "fr": "Il y a aussi une autre raison.",
-      "en": "There is also another reason."
+      "en": "There is also another reason.",
+      "also": [
+        "Il y a également une autre raison."
+      ]
     },
     {
       "fr": "C'est pour ces raisons que je préfère le train.",
@@ -324,7 +367,14 @@
     },
     {
       "fr": "Voilà pourquoi je suis favorable à cette mesure.",
-      "en": "That is why I am in favour of this measure."
+      "en": "That is why I am in favour of this measure.",
+      "also": [
+        "C'est pourquoi je suis favorable à cette mesure.",
+        "C'est pour cela que je suis favorable à cette mesure.",
+        "C'est pour ça que je suis favorable à cette mesure.",
+        "Voilà pourquoi je suis pour cette mesure.",
+        "Voilà pourquoi je suis en faveur de cette mesure."
+      ]
     }
   ]
 }

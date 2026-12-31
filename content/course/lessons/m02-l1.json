@@ -9,7 +9,7 @@
       "body": [
         "An announcement is short, and in the exam you hear it once. You don't need every word. You need three answers: who is speaking, where you are, and why they are speaking.",
         "The first words often give you the place. «Chers clients» means a shop. «Les passagers du vol» means an airport. «Chers voyageurs» means a station, a train or a bus. If the opening is neutral, such as «Mesdames et messieurs», wait for two words from the same world: «caisse» and «rayon», or «quai» and «voie».",
-        "Use the same routine each time. Read the question and the options first. Listen for the place words. Then wait for the main verb, which gives the reason. If you miss a word, let it go and keep listening."
+        "Use the same routine each time. If the choices are printed, look at them before the recording. Listen for the place words. Then wait for the main verb, which gives the reason. The question comes at the end, after the recording. If you miss a word, let it go and keep listening."
       ],
       "examples": [
         {
@@ -56,7 +56,7 @@
         },
         {
           "left": "Le film commencera dans cinq minutes, salle trois.",
-          "right": "At a cinema"
+          "right": "At a movie theatre"
         }
       ]
     },
@@ -72,12 +72,12 @@
       "question": "Où entend-on cette annonce ?",
       "options": [
         "Dans un supermarché.",
-        "Dans un restaurant.",
-        "Dans une banque.",
-        "Dans un cinéma."
+        "Dans un magasin de vêtements.",
+        "Sur un marché en plein air.",
+        "Dans une pharmacie."
       ],
       "answer": 0,
-      "why": "«Chers clients», «la caisse» and «le rayon des fruits et légumes» all belong to a supermarket. One word can mislead you, but three words from the same world rarely do."
+      "why": "«Le rayon des fruits et légumes» and «les caisses libre-service» belong together in a supermarket. A clothing store or a pharmacy has a «caisse» too, and a market sells fruit, but only the supermarket fits all the words."
     },
     {
       "id": "e2",
@@ -113,7 +113,7 @@
       "context": "Nous vous rappelons que les billets doivent être achetés avant de monter à bord.",
       "options": [
         "Reminding people of a rule",
-        "Apologising for a problem",
+        "Apologizing for a problem",
         "Inviting people to an event",
         "Announcing a new price"
       ],
@@ -173,7 +173,7 @@
       "type": "explain",
       "title": "Beware of the word you heard",
       "body": [
-        "Wrong answers often contain a word from the recording. It feels right because you recognise it. The right answer often says the same thing in other words.",
+        "Wrong answers often contain a word from the recording. It feels right because you recognize it. The right answer often says the same thing in other words.",
         "So check the whole idea, not one word. Ask yourself: did the speaker say this about this thing? If the recording says that the Halifax flight is late and the Toronto flight is on time, an option that says «Le vol pour Toronto est en retard» uses real words to make a false sentence.",
         "When two options seem possible, go back to the three questions. Keep the option that fits who, where and why together."
       ]
@@ -285,39 +285,86 @@
     },
     {
       "fr": "Nous vous informons que le vol est retardé.",
-      "en": "We inform you that the flight is delayed."
+      "en": "We inform you that the flight is delayed.",
+      "also": [
+        "Nous vous informons que le vol est en retard.",
+        "Nous vous informons que le vol a du retard."
+      ]
     },
     {
       "fr": "Nous vous rappelons que le magasin ferme à vingt et une heures.",
-      "en": "We remind you that the store closes at nine p.m."
+      "en": "We remind you that the store closes at nine p.m.",
+      "also": [
+        "Nous vous rappelons que le magasin ferme à neuf heures du soir.",
+        "Nous vous rappelons que le magasin ferme à 21 heures.",
+        "Nous vous rappelons que le magasin ferme à 21 h."
+      ]
     },
     {
       "fr": "Les voyageurs sont priés de patienter.",
-      "en": "Travellers are asked to wait."
+      "en": "Travellers are asked to wait.",
+      "also": [
+        "Les voyageurs sont priés d'attendre.",
+        "Les passagers sont priés de patienter.",
+        "Les passagers sont priés d'attendre.",
+        "On demande aux voyageurs de patienter.",
+        "On demande aux voyageurs d'attendre."
+      ]
     },
     {
       "fr": "en raison d'un problème technique",
-      "en": "because of a technical problem"
+      "en": "because of a technical problem",
+      "also": [
+        "à cause d'un problème technique"
+      ]
     },
     {
       "fr": "Le train partira avec vingt minutes de retard.",
-      "en": "The train will leave twenty minutes late."
+      "en": "The train will leave twenty minutes late.",
+      "also": [
+        "Le train va partir avec vingt minutes de retard.",
+        "Le train partira avec 20 minutes de retard."
+      ]
     },
     {
       "fr": "Merci de passer à la caisse.",
-      "en": "Please go to the checkout."
+      "en": "Please go to the checkout.",
+      "also": [
+        "Veuillez passer à la caisse.",
+        "Passez à la caisse, s'il vous plaît.",
+        "Veuillez vous rendre à la caisse.",
+        "Merci de vous rendre à la caisse."
+      ]
     },
     {
       "fr": "Présentez-vous à l'accueil.",
-      "en": "Go to the front desk."
+      "en": "Go to the front desk.",
+      "also": [
+        "Rendez-vous à l'accueil.",
+        "Allez à l'accueil.",
+        "Présentez-vous à la réception.",
+        "Allez à la réception.",
+        "Veuillez vous présenter à l'accueil."
+      ]
     },
     {
       "fr": "aux heures habituelles",
-      "en": "at the usual times"
+      "en": "at the usual times",
+      "also": [
+        "aux horaires habituels"
+      ]
     },
     {
       "fr": "Nous nous excusons de ce contretemps.",
-      "en": "We apologise for the inconvenience."
+      "en": "We apologize for the inconvenience.",
+      "also": [
+        "Nous nous excusons pour ce contretemps.",
+        "Nous vous prions de nous excuser pour ce contretemps.",
+        "Nous vous prions de nous excuser de ce contretemps.",
+        "Nous sommes désolés de ce contretemps.",
+        "Nous sommes désolés pour ce contretemps.",
+        "Veuillez nous excuser pour ce contretemps."
+      ]
     }
   ]
 }

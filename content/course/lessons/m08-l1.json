@@ -260,27 +260,54 @@
     },
     {
       "fr": "Au bout de six semaines, j'ai fait de vrais progrès.",
-      "en": "After six weeks, I made real progress."
+      "en": "After six weeks, I made real progress.",
+      "also": [
+        "Après six semaines, j'ai fait de vrais progrès.",
+        "Au bout de six semaines, j'ai vraiment progressé.",
+        "Après six semaines, j'ai vraiment progressé.",
+        "Au bout de six semaines, j'avais fait de vrais progrès."
+      ]
     },
     {
       "fr": "C'est à ce moment-là que tout a changé.",
-      "en": "That is when everything changed."
+      "en": "That is when everything changed.",
+      "also": [
+        "C'est là que tout a changé.",
+        "C'est alors que tout a changé."
+      ]
     },
     {
       "fr": "Ce qui m'a le plus surpris, c'est l'accueil des gens.",
-      "en": "What surprised me most was how welcoming people were."
+      "en": "What surprised me most was how welcoming people were.",
+      "also": [
+        "Ce qui m'a le plus surprise, c'est l'accueil des gens.",
+        "Ce qui m'a surpris le plus, c'est l'accueil des gens.",
+        "Ce qui m'a surprise le plus, c'est l'accueil des gens."
+      ]
     },
     {
       "fr": "Cette expérience m'a appris à être patient.",
-      "en": "This experience taught me to be patient."
+      "en": "This experience taught me to be patient.",
+      "also": [
+        "Cette expérience m'a appris à être patiente.",
+        "Cette expérience m'a appris la patience."
+      ]
     },
     {
       "fr": "J'étais soulagé de voir que tout allait bien.",
-      "en": "I was relieved to see that everything was fine."
+      "en": "I was relieved to see that everything was fine.",
+      "also": [
+        "J'étais soulagée de voir que tout allait bien.",
+        "J'ai été soulagé de voir que tout allait bien.",
+        "J'ai été soulagée de voir que tout allait bien."
+      ]
     },
     {
       "fr": "J'ai failli abandonner.",
-      "en": "I almost gave up."
+      "en": "I almost gave up.",
+      "also": [
+        "J'ai presque abandonné."
+      ]
     },
     {
       "fr": "Je ne regrette pas d'avoir essayé.",
@@ -288,11 +315,20 @@
     },
     {
       "fr": "Je vous recommande vivement cette activité.",
-      "en": "I strongly recommend this activity to you."
+      "en": "I strongly recommend this activity to you.",
+      "also": [
+        "Je vous recommande fortement cette activité.",
+        "Je te recommande vivement cette activité.",
+        "Je te recommande fortement cette activité.",
+        "Je vous conseille vivement cette activité."
+      ]
     },
     {
       "fr": "Si vous hésitez encore, lancez-vous !",
-      "en": "If you are still hesitating, go for it!"
+      "en": "If you are still hesitating, go for it!",
+      "also": [
+        "Si tu hésites encore, lance-toi !"
+      ]
     }
   ]
 }

@@ -88,16 +88,16 @@
       "id": "r1",
       "type": "read",
       "kind": "Opinion piece",
-      "text": "Et si on essayait la semaine de quatre jours ?\n\nTravailler moins sans gagner moins : la proposition fait sourire. Elle mérite mieux que des sourires. Les entreprises d'ici auraient tout intérêt à essayer la semaine de quatre jours.\n\nD'abord, la fatigue coûte cher. Un employé épuisé fait des erreurs, s'absente et finit par partir. Or il faut des mois pour remplacer un travailleur qualifié. Ensuite, un horaire plus court oblige à mieux s'organiser : on supprime les réunions inutiles et on protège les heures de concentration.\n\nPrenons le cas d'un petit fabricant de meubles. Depuis que son atelier ferme le vendredi, la production n'a pas baissé et les démissions ont diminué de moitié.\n\nLe modèle ne convient pas à tous les secteurs ; un hôpital ne ferme pas le vendredi. Mais là où il est possible, il serait dommage de ne pas l'essayer.",
+      "text": "Et si on ouvrait les laboratoires ?\n\nOn s'inquiète beaucoup de la méfiance envers la science, et l'on y répond souvent par une campagne d'affichage. Il existe un moyen plus direct : les universités d'ici auraient tout intérêt à accueillir le public dans leurs laboratoires, quelques samedis par année.\n\nD'abord, on fait davantage confiance à ce qu'on a vu. Un visiteur qui regarde une chercheuse recommencer dix fois la même mesure comprend pourquoi une réponse prend des années. Ensuite, l'exercice est utile aux scientifiques eux-mêmes : expliquer son travail à un enfant de dix ans oblige à aller à l'essentiel.\n\nPrenons le cas d'un petit institut qui étudie les lacs. Depuis qu'il reçoit des curieux, les inscriptions à ses stages d'été ont doublé, et des pêcheurs lui envoient chaque semaine leurs observations.\n\nCertains laboratoires manipulent des produits dangereux et resteront fermés, c'est normal. Que les autres ouvrent leurs portes.",
       "question": "Quelle thèse l'auteur défend-il ?",
       "options": [
-        "Les entreprises gagneraient à tester la semaine de quatre jours.",
-        "Un fabricant de meubles a vu ses démissions diminuer de moitié.",
-        "La fatigue des employés provoque des erreurs et des absences.",
-        "Tous les secteurs devraient fermer leurs portes le vendredi."
+        "Les universités gagneraient à recevoir des visiteurs.",
+        "Un petit institut a vu doubler ses inscriptions.",
+        "La recherche demande beaucoup de temps et de patience.",
+        "Tous les laboratoires devraient ouvrir leurs portes."
       ],
       "answer": 0,
-      "why": "«Auraient tout intérêt à essayer» is the thesis, and the last line repeats it. The furniture maker is the example and tiredness is a reason. «Tous les secteurs» goes too far: the text says «ne convient pas à tous les secteurs»."
+      "why": "«Auraient tout intérêt à accueillir le public» is the thesis, and the last line repeats it. The institute that studies lakes is the example, and the time that research takes supports a reason. «Tous les laboratoires» goes too far: some «resteront fermés, c'est normal»."
     },
     {
       "id": "e2",
@@ -208,22 +208,22 @@
         "Que les parents limitent le téléphone après la sortie."
       ],
       "answer": 0,
-      "why": "The first paragraph grants a point («il est vrai que»), then «pourtant» opens the writer's own view: teaching students to use the phone «est le rôle de l'école». The total ban belongs to other people, and «soit» accepts that phones stay away in maths."
+      "why": "The first paragraph grants a point («il est vrai que»), then «pourtant» opens the writer's own view: teaching students to use the phone «est le rôle de l'école». The total ban belongs to other people, and «soit» accepts that phones stay away in math."
     },
     {
       "id": "r4",
       "type": "read",
       "kind": "Opinion piece",
-      "text": "L'autobus gratuit, une fausse bonne idée\n\nÀ chaque élection, la promesse revient : l'autobus gratuit pour tous. Elle est généreuse, et elle aiderait sans doute les familles les plus modestes. Elle repose pourtant sur une erreur.\n\nDemandez aux automobilistes pourquoi ils ne prennent pas l'autobus : bien peu vous parleront du prix. Ils parlent des vingt minutes d'attente sous la neige, des correspondances manquées et du dernier départ à vingt-deux heures. Dans une ville voisine, la gratuité a surtout attiré des gens qui se déplaçaient déjà à pied ; le nombre de voitures, lui, n'a pas bougé.\n\nPar ailleurs, l'argent des billets paie une partie du salaire des chauffeurs. Sans lui, il faudrait réduire le service ou augmenter les taxes.\n\nGardons donc un tarif, réduit pour ceux qui en ont besoin, et consacrons chaque dollar à faire passer l'autobus plus souvent. C'est la fréquence, et non la gratuité, qui videra les routes.",
+      "text": "Acheter maintenant, payer plus tard\n\nUn canapé à 900 $, sans rien débourser avant six mois : l'offre s'affiche partout, du magasin de meubles au site de vêtements. Elle rend service à ceux dont le réfrigérateur tombe en panne la veille de la paie, et personne ne souhaite la voir disparaître.\n\nLe danger se cache dans les petites lignes. Après six mois, le moindre retard entraîne des intérêts de plus de vingt pour cent, calculés depuis le jour de l'achat. Une lectrice m'a montré ses relevés : son canapé lui a finalement coûté 1 240 $. Elle n'avait pas lu le contrat, et le vendeur ne lui en avait rien dit.\n\nLes commerçants répondent que c'est au client de se renseigner. C'est lui demander beaucoup, un samedi après-midi, dans un magasin bondé.\n\nObligeons plutôt les magasins à afficher le prix total, intérêts compris, en chiffres aussi gros que ceux de la promesse. Il ne s'agit pas d'interdire le crédit, mais de le rendre lisible.",
       "question": "Quelle est la thèse de l'auteure ?",
       "options": [
-        "Des autobus fréquents valent mieux que des autobus gratuits.",
-        "La gratuité a surtout attiré des gens qui marchaient déjà.",
-        "L'autobus gratuit ferait baisser le nombre de voitures.",
-        "Le prix des billets devrait augmenter pour tout le monde."
+        "Les magasins devraient montrer clairement le coût du crédit.",
+        "Les magasins devraient cesser de vendre des meubles à crédit.",
+        "Les clients devraient mieux se renseigner avant d'acheter.",
+        "Une cliente a payé son canapé beaucoup plus cher que prévu."
       ],
       "answer": 0,
-      "why": "The conclusion begins with «donc» and says what to do: keep a fare and make buses more frequent. The people who used to walk are an example from «une ville voisine». The number of cars «n'a pas bougé», so that option says the opposite."
+      "why": "The thesis comes at the end, with «obligeons plutôt les magasins à afficher le prix total». The sofa at 1,240 dollars is the example. «C'est au client de se renseigner» is what the sellers say, and the text rejects a ban: «il ne s'agit pas d'interdire le crédit»."
     },
     {
       "id": "r5",
@@ -244,47 +244,84 @@
   "phrases": [
     {
       "fr": "Il faut garder les petites gares ouvertes.",
-      "en": "Small stations must stay open."
+      "en": "Small stations must stay open.",
+      "also": [
+        "Les petites gares doivent rester ouvertes.",
+        "Il faut que les petites gares restent ouvertes."
+      ]
     },
     {
-      "fr": "Prenons le cas d'un fabricant de meubles.",
-      "en": "Let's take the case of a furniture maker."
+      "fr": "Prenons le cas d'un petit institut.",
+      "en": "Let's take the case of a small institute."
     },
     {
       "fr": "Nous aurions tort de fermer cette école.",
-      "en": "We would be wrong to close this school."
+      "en": "We would be wrong to close this school.",
+      "also": [
+        "On aurait tort de fermer cette école."
+      ]
     },
     {
       "fr": "avoir tout intérêt à essayer",
-      "en": "to have every reason to try"
+      "en": "to have every reason to try",
+      "also": [
+        "avoir toutes les raisons d'essayer"
+      ]
     },
     {
       "fr": "d'une part… d'autre part…",
-      "en": "on the one hand… on the other hand…"
+      "en": "on the one hand… on the other hand…",
+      "also": [
+        "d'un côté… de l'autre…",
+        "d'un côté… de l'autre côté…"
+      ]
     },
     {
       "fr": "Certes, le projet coûte cher, mais il est nécessaire.",
-      "en": "Granted, the project is expensive, but it is necessary."
+      "en": "Granted, the project is expensive, but it is necessary.",
+      "also": [
+        "Certes, le projet est cher, mais il est nécessaire.",
+        "Il est vrai que le projet coûte cher, mais il est nécessaire."
+      ]
     },
     {
       "fr": "Il n'en reste pas moins que c'est urgent.",
-      "en": "The fact remains that it is urgent."
+      "en": "The fact remains that it is urgent.",
+      "also": [
+        "Il n'en demeure pas moins que c'est urgent.",
+        "Toujours est-il que c'est urgent."
+      ]
     },
     {
-      "fr": "Cette idée repose sur une erreur.",
-      "en": "This idea is based on a mistake."
+      "fr": "Le danger se cache dans les petites lignes.",
+      "en": "The danger is hidden in the small print.",
+      "also": [
+        "Le danger est caché dans les petites lignes.",
+        "Le danger se cache dans les petits caractères.",
+        "Le danger est caché dans les petits caractères."
+      ]
     },
     {
       "fr": "Le reproche est injuste.",
-      "en": "The criticism is unfair."
+      "en": "The criticism is unfair.",
+      "also": [
+        "La critique est injuste."
+      ]
     },
     {
       "fr": "Ce calcul oublie l'essentiel.",
-      "en": "This calculation leaves out the main point."
+      "en": "This calculation leaves out the main point.",
+      "also": [
+        "Ce calcul néglige l'essentiel."
+      ]
     },
     {
       "fr": "à long terme",
-      "en": "in the long run"
+      "en": "in the long run",
+      "also": [
+        "sur le long terme",
+        "à la longue"
+      ]
     }
   ]
 }

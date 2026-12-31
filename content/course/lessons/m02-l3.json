@@ -293,43 +293,100 @@
   "phrases": [
     {
       "fr": "C'est Paul à l'appareil.",
-      "en": "This is Paul speaking."
+      "en": "This is Paul speaking.",
+      "also": [
+        "Ici Paul.",
+        "Paul à l'appareil."
+      ]
     },
     {
       "fr": "Je vous appelle au sujet de votre commande.",
-      "en": "I'm calling about your order."
+      "en": "I'm calling about your order.",
+      "also": [
+        "Je vous appelle à propos de votre commande.",
+        "Je vous appelle concernant votre commande.",
+        "Je vous téléphone au sujet de votre commande.",
+        "Je t'appelle au sujet de ta commande.",
+        "Je t'appelle à propos de ta commande."
+      ]
     },
     {
       "fr": "Est-ce que tu pourrais aller chercher Léo ?",
-      "en": "Could you go and pick up Léo?"
+      "en": "Could you go and pick up Léo?",
+      "also": [
+        "Tu pourrais aller chercher Léo ?",
+        "Pourrais-tu aller chercher Léo ?",
+        "Est-ce que vous pourriez aller chercher Léo ?",
+        "Pourriez-vous aller chercher Léo ?",
+        "Vous pourriez aller chercher Léo ?"
+      ]
     },
     {
       "fr": "Je m'occupe du repas.",
-      "en": "I'll take care of the meal."
+      "en": "I'll take care of the meal.",
+      "also": [
+        "Je vais m'occuper du repas.",
+        "Je m'occuperai du repas.",
+        "Je me charge du repas."
+      ]
     },
     {
       "fr": "Rappelle-moi dès que possible.",
-      "en": "Call me back as soon as possible."
+      "en": "Call me back as soon as possible.",
+      "also": [
+        "Rappelez-moi dès que possible.",
+        "Rappelle-moi le plus tôt possible.",
+        "Rappelez-moi le plus tôt possible.",
+        "Rappelle-moi le plus vite possible.",
+        "Rappelez-moi le plus vite possible."
+      ]
     },
     {
       "fr": "Ce n'est pas la peine de me rappeler.",
-      "en": "There is no need to call me back."
+      "en": "There is no need to call me back.",
+      "also": [
+        "Il n'est pas nécessaire de me rappeler.",
+        "Tu n'as pas besoin de me rappeler.",
+        "Vous n'avez pas besoin de me rappeler.",
+        "Pas besoin de me rappeler.",
+        "Inutile de me rappeler."
+      ]
     },
     {
       "fr": "On se voit plutôt mercredi.",
-      "en": "Let's meet on Wednesday instead."
+      "en": "Let's meet on Wednesday instead.",
+      "also": [
+        "Voyons-nous plutôt mercredi.",
+        "On se retrouve plutôt mercredi.",
+        "Retrouvons-nous plutôt mercredi."
+      ]
     },
     {
       "fr": "Finalement, je ne peux plus venir.",
-      "en": "I can't come after all."
+      "en": "I can't come after all.",
+      "also": [
+        "Finalement, je ne peux pas venir.",
+        "Je ne peux pas venir, finalement.",
+        "Je ne peux plus venir, finalement."
+      ]
     },
     {
       "fr": "Si cela ne vous convient pas, rappelez-nous.",
-      "en": "If that doesn't suit you, call us back."
+      "en": "If that doesn't suit you, call us back.",
+      "also": [
+        "Si ça ne vous convient pas, rappelez-nous.",
+        "Si cela ne te convient pas, rappelle-nous.",
+        "Si ça ne te convient pas, rappelle-nous."
+      ]
     },
     {
       "fr": "Envoyez-moi les documents d'ici mercredi.",
-      "en": "Send me the documents by Wednesday."
+      "en": "Send me the documents by Wednesday.",
+      "also": [
+        "Envoie-moi les documents d'ici mercredi.",
+        "Envoyez-moi les documents d'ici à mercredi.",
+        "Envoie-moi les documents d'ici à mercredi."
+      ]
     }
   ]
 }

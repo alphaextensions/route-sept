@@ -7,7 +7,7 @@
       "type": "explain",
       "title": "Invite and inform",
       "body": [
-        "Most messages are built from four moves: invite, inform, thank, apologise. For each one, learn one informal phrase and one formal phrase by heart. In the exam, you then only have to add the details.",
+        "Most messages are built from four moves: invite, inform, thank, apologize. For each one, learn one informal phrase and one formal phrase by heart. In the exam, you then only have to add the details.",
         "An invitation needs four things: the occasion, the time, the place and a clear question. If one is missing, the reader has to write back and ask.",
         "To inform, put the news first and the detail after: what, then when, then what it changes for the reader. «J'ai une bonne nouvelle» works with a friend. «Je vous informe que» works with a group or an office.",
         "Watch the small word after each phrase: «inviter à», «ça te dirait de», «informer que». Learn the phrase with that word attached."
@@ -116,7 +116,7 @@
     {
       "id": "e2",
       "type": "explain",
-      "title": "Thank and apologise",
+      "title": "Thank and apologize",
       "body": [
         "A good thank-you names the thing and says what it changed for you: «Merci pour ton aide. Grâce à toi, j'ai fini à temps.» That second sentence makes it personal.",
         "With a noun, «merci pour» always works: «merci pour ton aide». Formal messages often use «de» instead: «merci de votre patience». With a verb, use «merci de» and the infinitive. For something already done, use «avoir» or «être» and the past participle: «merci de m'avoir aidé», «merci d'être venu».",
@@ -137,12 +137,12 @@
         {
           "fr": "Je suis désolée de ne pas pouvoir venir.",
           "en": "I'm sorry I can't come.",
-          "note": "Apologise, informal; a man writes «désolé»"
+          "note": "Apologize, informal; a man writes «désolé»"
         },
         {
           "fr": "Je vous prie de m'excuser pour ce retard.",
           "en": "Please accept my apologies for this delay.",
-          "note": "Apologise, formal"
+          "note": "Apologize, formal"
         }
       ]
     },
@@ -184,7 +184,7 @@
     {
       "id": "o2",
       "type": "order",
-      "prompt": "Apologise for a late reply.",
+      "prompt": "Apologize for a late reply.",
       "words": [
         "Je suis",
         "désolée",
@@ -276,47 +276,111 @@
   "phrases": [
     {
       "fr": "Ça te dirait de venir avec nous ?",
-      "en": "Would you like to come with us?"
+      "en": "Would you like to come with us?",
+      "also": [
+        "Est-ce que ça te dirait de venir avec nous ?",
+        "Ça vous dirait de venir avec nous ?",
+        "Tu aimerais venir avec nous ?",
+        "Aimerais-tu venir avec nous ?",
+        "Est-ce que tu aimerais venir avec nous ?",
+        "Aimeriez-vous venir avec nous ?"
+      ]
     },
     {
       "fr": "J'ai le plaisir de vous inviter à notre soirée.",
-      "en": "I am pleased to invite you to our evening event."
+      "en": "I am pleased to invite you to our evening event.",
+      "also": [
+        "Je suis heureux de vous inviter à notre soirée.",
+        "Je suis heureuse de vous inviter à notre soirée.",
+        "C'est avec plaisir que je vous invite à notre soirée."
+      ]
     },
     {
       "fr": "J'ai une bonne nouvelle à t'annoncer.",
-      "en": "I have some good news to tell you."
+      "en": "I have some good news to tell you.",
+      "also": [
+        "J'ai une bonne nouvelle à vous annoncer.",
+        "J'ai de bonnes nouvelles à t'annoncer.",
+        "J'ai de bonnes nouvelles à vous annoncer."
+      ]
     },
     {
       "fr": "Je vous informe que le bureau sera fermé lundi.",
-      "en": "I am writing to let you know that the office will be closed on Monday."
+      "en": "I am writing to let you know that the office will be closed on Monday.",
+      "also": [
+        "Je vous écris pour vous informer que le bureau sera fermé lundi.",
+        "Je vous signale que le bureau sera fermé lundi."
+      ]
     },
     {
       "fr": "Merci de m'avoir aidé.",
-      "en": "Thank you for helping me."
+      "en": "Thank you for helping me.",
+      "also": [
+        "Merci de m'avoir aidée."
+      ]
     },
     {
       "fr": "Je vous remercie de votre patience.",
-      "en": "Thank you for your patience."
+      "en": "Thank you for your patience.",
+      "also": [
+        "Je vous remercie pour votre patience.",
+        "Merci de votre patience.",
+        "Merci pour votre patience.",
+        "Merci de ta patience.",
+        "Merci pour ta patience."
+      ]
     },
     {
       "fr": "Je suis désolé de ne pas pouvoir venir.",
-      "en": "I'm sorry I can't come."
+      "en": "I'm sorry I can't come.",
+      "also": [
+        "Je suis désolée de ne pas pouvoir venir.",
+        "Désolé de ne pas pouvoir venir.",
+        "Désolée de ne pas pouvoir venir.",
+        "Je suis désolé, je ne peux pas venir.",
+        "Je suis désolée, je ne peux pas venir."
+      ]
     },
     {
       "fr": "Je vous prie de m'excuser pour ce retard.",
-      "en": "Please accept my apologies for this delay."
+      "en": "Please accept my apologies for this delay.",
+      "also": [
+        "Je vous prie de m'excuser de ce retard.",
+        "Veuillez m'excuser pour ce retard.",
+        "Veuillez accepter mes excuses pour ce retard.",
+        "Je vous prie d'accepter mes excuses pour ce retard.",
+        "Je vous présente mes excuses pour ce retard."
+      ]
     },
     {
       "fr": "La prochaine fois, je vous préviendrai.",
-      "en": "Next time, I will let you know in advance."
+      "en": "Next time, I will let you know in advance.",
+      "also": [
+        "La prochaine fois, je te préviendrai.",
+        "La prochaine fois, je vous préviendrai à l'avance.",
+        "La prochaine fois, je te préviendrai à l'avance.",
+        "La prochaine fois, je vous avertirai.",
+        "La prochaine fois, je t'avertirai."
+      ]
     },
     {
       "fr": "Dis-moi si ça te va.",
-      "en": "Tell me if that works for you."
+      "en": "Tell me if that works for you.",
+      "also": [
+        "Dites-moi si ça vous va.",
+        "Dis-moi si ça te convient.",
+        "Dites-moi si ça vous convient.",
+        "Dis-moi si cela te convient.",
+        "Dites-moi si cela vous convient."
+      ]
     },
     {
       "fr": "Dans l'attente de votre réponse, je vous souhaite une bonne journée.",
-      "en": "I look forward to your reply and wish you a good day."
+      "en": "I look forward to your reply and wish you a good day.",
+      "also": [
+        "Dans l'attente de ta réponse, je te souhaite une bonne journée.",
+        "En attendant votre réponse, je vous souhaite une bonne journée."
+      ]
     }
   ]
 }

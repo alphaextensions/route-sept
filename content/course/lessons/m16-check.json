@@ -1,0 +1,199 @@
+{
+  "id": "m16-check",
+  "minutes": 25,
+  "steps": [
+    {
+      "id": "r1",
+      "type": "read",
+      "lesson": "m16-l1",
+      "kind": "Novel extract",
+      "text": "Le notaire avait une voix très douce, une voix pour les familles. Il lut la liste des biens sans lever les yeux. Quand il arriva à la montre, il marqua une pause.\n\n— Elle ne vaut presque rien, précisa-t-il.\n\n— Prends-la, dit Étienne.\n\n— Non, toi. Tu es l'aîné.\n\nIls n'avaient pas été aussi polis depuis vingt ans. Pour la maison, ils s'étaient écrit par avocats interposés ; pour le terrain, ils avaient fait venir deux experts, qui ne s'étaient pas mis d'accord. Et voilà que, devant une montre arrêtée, chacun reculait sa chaise.\n\nVictor revoyait leur père la détacher de son poignet, le soir, et la poser près de son assiette, parce qu'à table, disait-il, on n'a pas besoin de savoir l'heure. Étienne regardait par la fenêtre. Il avait les yeux rouges, mais il est vrai qu'il y avait beaucoup de vent ce jour-là.\n\n— On pourrait l'avoir six mois chacun, proposa Victor.\n\nLe notaire fit remarquer que, juridiquement, ce serait compliqué.\n\n— Il faudra bien se voir pour se la passer, dit Étienne sans se retourner.\n\nVictor répondit que oui, il faudrait bien. Le notaire referma doucement le dossier. Il y avait des choses qu'il préférait ne pas inscrire.",
+      "question": "Que comprend-on de l'idée de partager la montre ?",
+      "options": [
+        "Elle donne aux deux frères une raison de se revoir.",
+        "Elle empêche l'un des deux frères de la vendre.",
+        "Elle montre que les frères se méfient l'un de l'autre.",
+        "Elle respecte un souhait écrit laissé par leur père."
+      ],
+      "answer": 0,
+      "why": "Étienne says it sideways: «Il faudra bien se voir pour se la passer», and Victor agrees. The distrust belongs to the house and the land; before the watch, «chacun reculait sa chaise». Nobody mentions a sale or a written wish."
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "lesson": "m16-l1",
+      "prompt": "Que suggère le narrateur ?",
+      "context": "Le notaire lisait la liste des objets du père. Étienne regardait par la fenêtre. Il avait les yeux rouges, mais il est vrai qu'il y avait beaucoup de vent ce jour-là.",
+      "options": [
+        "Étienne est ému, mais il ne veut pas le montrer.",
+        "Étienne a eu froid en venant chez le notaire.",
+        "Étienne est furieux contre son frère.",
+        "Étienne s'ennuie et pense déjà à repartir."
+      ],
+      "answer": 0,
+      "why": "«Il est vrai que» pretends to offer another reason, the wind, but Étienne is indoors and turned to the window. The narrator politely covers for him. Taking the wind as the real cause is the literal trap."
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "lesson": "m16-l1",
+      "prompt": "Find the verb behind the form: write its infinitive.",
+      "sentence": "Dans « Elle dut partir avant la nuit », « dut » vient du verbe « ___ ».",
+      "answers": [
+        "devoir"
+      ],
+      "hint": "She had to leave.",
+      "why": "«Elle dut partir» = «elle a dû partir»: she had to leave. The passé simple «dut» keeps the letters of the participle «dû»."
+    },
+    {
+      "id": "r2",
+      "type": "read",
+      "lesson": "m16-l2",
+      "kind": "Science article",
+      "text": "Une seconde de doute\n\nPeut-on freiner les fausses nouvelles sans rien supprimer ? Une équipe a tenté l'expérience avec 900 utilisateurs d'un réseau social. À la moitié d'entre eux, on posait une question avant chaque partage : « Ce titre vous paraît-il exact ? » Les autres partageaient comme d'habitude.\n\nEn trois semaines, le premier groupe a partagé 35 % de faux titres de moins que le second. Les titres vrais, eux, ont circulé presque autant dans les deux groupes. Pour les chercheurs, la plupart des gens ne cherchent donc pas à tromper : ils partagent vite, pour faire rire ou réagir, et la question les ramène un instant à l'exactitude.\n\nDeux réserves s'imposent. Les participants se savaient observés, ce qui incite à se montrer sérieux. Surtout, l'effet diminuait de semaine en semaine : à la fin, beaucoup répondaient à la question sans la lire.\n\nL'entreprise qui gère le réseau s'est dite « très intéressée » par ces travaux. Elle n'a pas précisé si elle accepterait que l'on partage moins sur son site, ce qui est pourtant le prix de l'expérience. Souhaitons seulement que la bonne question ne finisse pas comme les conditions d'utilisation : affichée partout et lue par personne.",
+      "question": "Sur quel ton l'auteur parle-t-il de l'entreprise ?",
+      "options": [
+        "Avec ironie : il doute qu'elle passe à l'action.",
+        "Avec enthousiasme : il salue son engagement.",
+        "Avec colère : il l'accuse de publier des mensonges.",
+        "Avec neutralité : il ne laisse voir aucun avis."
+      ],
+      "answer": 0,
+      "why": "The quotation marks keep «très intéressée» at a distance, and the next line notes what the firm did not say. The joke about «les conditions d'utilisation» confirms the doubt. It is a smile, not an accusation, so «colère» is too strong."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "lesson": "m16-l2",
+      "prompt": "Que peut-on affirmer à partir de cette seule phrase ?",
+      "context": "C'est dans les villes qui comptent le plus de médecins que l'on recense aussi le plus de malades.",
+      "options": [
+        "Les deux nombres sont élevés dans les mêmes villes.",
+        "La présence des médecins rend les habitants malades.",
+        "Il faudrait envoyer ces médecins dans d'autres villes.",
+        "Les malades déménagent pour se rapprocher d'un médecin."
+      ],
+      "answer": 0,
+      "why": "«Aussi» only puts two facts side by side. Big cities have more of everything, which could explain both. The option about moving gives a possible cause, but the sentence does not state it: possible is not the same as shown."
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "lesson": "m16-l2",
+      "prompt": "These sentences come from one article. Match each one with its role.",
+      "pairs": [
+        {
+          "left": "Le bruit empêche-t-il les plantes de pousser ?",
+          "right": "the question"
+        },
+        {
+          "left": "On a cultivé 60 plants dans deux pièces identiques.",
+          "right": "the method"
+        },
+        {
+          "left": "Dans la pièce bruyante, la croissance a ralenti.",
+          "right": "the result"
+        },
+        {
+          "left": "L'essai n'a porté que sur une seule espèce.",
+          "right": "a limit"
+        },
+        {
+          "left": "Voilà de quoi rendre nos balcons plus silencieux !",
+          "right": "the journalist's comment"
+        }
+      ]
+    },
+    {
+      "id": "r3",
+      "type": "read",
+      "lesson": "m16-l3",
+      "kind": "Program rules (invented program)",
+      "text": "RÉGION DE VALBRUME\nPROGRAMME ALLER-SOINS : REMBOURSEMENT\n\nLe programme rembourse une partie des frais de transport des patients qui doivent se faire soigner à plus de 100 kilomètres de leur domicile.\n\nConditions\nLe déplacement doit être prescrit par un professionnel de la santé avant le départ. Il n'est pas remboursé si le même soin est offert plus près, à moins que le délai d'attente n'y dépasse trois mois. En cas d'urgence, la prescription peut être obtenue après coup, dans les quinze jours.\n\nMontants\nLe trajet en autocar ou en train est remboursé en totalité, sur présentation du billet. Le trajet en voiture donne droit à un montant fixe par kilomètre. L'hébergement n'est remboursé que si le patient doit rester plus de deux nuits ; les repas demeurent à sa charge.\n\nAccompagnateur\nLes frais d'un accompagnateur sont pris en charge, aux mêmes conditions, pour les patients de moins de dix-huit ans. Pour les autres, un certificat doit attester que le patient ne peut pas voyager seul.\n\nDemande\nLa demande est envoyée dans les six mois suivant le déplacement. Une demande tardive est refusée, sauf si le retard s'explique par une hospitalisation. Le patient est tenu de conserver les originaux pendant deux ans.",
+      "question": "M. Haddad, 40 ans, a une prescription pour un soin offert à 250 km. Le même soin existe à 30 km de chez lui. Dans quel cas son trajet sera-t-il remboursé ?",
+      "options": [
+        "Si l'attente près de chez lui dépasse trois mois",
+        "S'il prend le train plutôt que sa voiture",
+        "S'il doit passer plus de deux nuits sur place",
+        "Si une personne de sa famille l'accompagne"
+      ],
+      "answer": 0,
+      "why": "Care offered closer to home blocks the refund, «à moins que le délai d'attente n'y dépasse trois mois». That is the only way through for him. The train and the two nights change the amounts, not the right to be refunded."
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "lesson": "m16-l3",
+      "prompt": "Vous ne voulez plus de cette carte. Que devez-vous faire ?",
+      "context": "La carte est valable un an, du 1er janvier au 31 décembre. Elle est renouvelée automatiquement, sauf avis contraire du titulaire reçu au moins trente jours avant l'échéance.",
+      "options": [
+        "Prévenir le service au moins un mois avant la fin de l'année",
+        "Laisser passer la date d'échéance sans rien faire",
+        "Renvoyer la carte dans les trente jours après l'échéance",
+        "Attendre l'avis du service, puis refuser par écrit"
+      ],
+      "answer": 0,
+      "why": "The renewal is automatic, so silence means yes. «Sauf avis contraire du titulaire» makes it your job to speak, and «avant l'échéance» puts the thirty days before the date, not after it."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "lesson": "m16-l3",
+      "prompt": "Complete the official phrase that means «sinon».",
+      "sentence": "Le paiement doit être reçu avant le 5 du mois, ___ de quoi des frais seront ajoutés.",
+      "answers": [
+        "faute",
+        "à défaut"
+      ],
+      "hint": "It can also mean a mistake.",
+      "why": "«Faute de quoi» = failing that, otherwise. «À défaut de quoi» says the same. It announces what happens if the rule is not respected."
+    },
+    {
+      "id": "r4",
+      "type": "read",
+      "lesson": "m16-l4",
+      "kind": "Report with commentary",
+      "text": "Un taux de réussite trompeur ?\n\nLe centre Horizon affiche fièrement un taux de réussite de 92 % à son examen final. Le centre voisin, celui de la rue des Ormes, plafonne à 70 %. Où s'inscrire pour apprendre le français ? La réponse paraît évidente. Elle l'est moins quand on remonte au début de l'année.\n\nÀ Horizon, 200 élèves s'étaient inscrits à l'automne. Au printemps, 100 seulement se sont présentés à l'examen : le centre le déconseille aux plus faibles, « pour ne pas les décourager ». Rue des Ormes, sur 200 inscrits également, 180 ont passé l'épreuve.\n\nIl ne s'agit pas d'accuser Horizon de mentir. Le taux est exact, et la règle est écrite, en petits caractères, au bas du tableau. Mais un chiffre qui s'améliore quand on écarte les plus fragiles récompense une étrange pédagogie.\n\nUne dernière précision : les deux centres n'accueillent pas le même public. Rue des Ormes, la moitié des élèves travaillent de nuit. Leurs résultats n'en sont que plus remarquables. La directrice d'Horizon, que nous avons interrogée à ce sujet, a surtout parlé du manque de salles.\n\nLes futurs élèves, eux, continuent de comparer 92 et 70. On ne saurait leur en vouloir : ce sont les seuls chiffres qu'on leur montre.",
+      "question": "Que peut-on déduire des chiffres de cet article ?",
+      "options": [
+        "Rue des Ormes, davantage d'inscrits réussissent l'examen.",
+        "À Horizon, presque tous les inscrits réussissent l'examen.",
+        "Les deux centres font réussir le même nombre d'élèves.",
+        "Rue des Ormes, la plupart des inscrits abandonnent."
+      ],
+      "answer": 0,
+      "why": "Count from the autumn. At Horizon, 92 % of 100 candidates is 92 people out of 200 enrolled. At «rue des Ormes», 70 % of 180 is 126 out of 200. The rate of 92 % leaves out the half who never sat the exam."
+    },
+    {
+      "id": "c4",
+      "type": "choice",
+      "lesson": "m16-l4",
+      "prompt": "Le maire annonce « une baisse de 2 % ». Que faut-il lui répondre ?",
+      "context": "En un an, la part des logements vides est passée de 4 % à 2 %.",
+      "options": [
+        "La part des logements vides a diminué de moitié.",
+        "La part des logements vides a diminué de 4 %.",
+        "La ville a perdu la moitié de ses logements.",
+        "La ville n'a plus que deux logements vides."
+      ],
+      "answer": 0,
+      "why": "From 4 to 2 is a fall of two points, but two is half of four: the share was cut in half. «2 %» here confuses points with per cent. The figures are shares of the city's homes, not a count of them."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "lesson": "m16-l4",
+      "prompt": "Put the critical remark in order.",
+      "words": [
+        "Que le chiffre",
+        "soit exact",
+        "ne signifie pas",
+        "que la conclusion",
+        "le soit aussi"
+      ],
+      "en": "The fact that the figure is accurate does not mean that the conclusion is too.",
+      "why": "«Que» + subjunctive can be the subject of a sentence: «que le chiffre soit exact». «Le» stands for «exact»: the conclusion may not be so."
+    }
+  ],
+  "phrases": []
+}

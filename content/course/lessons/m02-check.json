@@ -99,14 +99,27 @@
     },
     {
       "id": "k6",
-      "type": "gap",
+      "type": "listen",
       "lesson": "m02-l2",
-      "prompt": "Write the amount in figures.",
-      "sentence": "Le billet coûte « soixante-dix-sept dollars », donc ___ $.",
-      "answers": [
-        "77"
+      "script": [
+        {
+          "voice": "F",
+          "text": "Il reste des places dans l'autocar de midi pour Ottawa. Le billet coûte soixante-dix-sept dollars, ou soixante-sept dollars pour les étudiants. Vous avez une carte d'étudiant ?"
+        },
+        {
+          "voice": "M",
+          "text": "Non, je travaille. Je vais donc payer le plein tarif."
+        }
       ],
-      "why": "«Soixante-dix-sept» is 60 + 17 = 77. Without «dix», «soixante-sept» would be 67."
+      "question": "Combien l'homme va-t-il payer ?",
+      "options": [
+        "77 $",
+        "67 $",
+        "97 $",
+        "60 $"
+      ],
+      "answer": 0,
+      "why": "«Soixante-dix-sept» is 60 + 17 = 77, the full price. «Soixante-sept», 67, is the price for students, and he has no student card."
     },
     {
       "id": "k7",

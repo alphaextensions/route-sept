@@ -1,0 +1,470 @@
+{
+  "id": "m13-l2",
+  "minutes": 35,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "One fixed order",
+      "body": [
+        "Fluent speakers avoid repeating what everyone knows: «Tu as montré le contrat à Léa ? — Oui, je le lui ai montré.» Two nouns, two small pronouns. The difficulty is the order, and it is always the same.",
+        "Learn this line by heart: «me, te, se, nous, vous», then «le, la, les», then «lui, leur», then «y», then «en». You never need more than two, so read the line from start to end and take your two in that order.",
+        "Work in three moves. One: find the pattern of the verb, such as «montrer quelque chose à quelqu'un». Two: choose a pronoun for each noun, as you do for one pronoun. Three: put them in the order of the line.",
+        "English speakers often say «je lui le donne», because English has \"I give him it\". In the line, «le» comes before «lui»: «je le lui donne». But «me» and «te» come first: «il me le donne»."
+      ],
+      "examples": [
+        {
+          "fr": "Elle me l'explique.",
+          "en": "She explains it to me.",
+          "note": "«me», then «le»"
+        },
+        {
+          "fr": "Je le lui explique.",
+          "en": "I explain it to him.",
+          "note": "«le», then «lui»"
+        },
+        {
+          "fr": "Il m'en parle souvent.",
+          "en": "He often talks to me about it.",
+          "note": "«me» and «en» give «m'en»"
+        },
+        {
+          "fr": "Nous leur en envoyons.",
+          "en": "We send them some.",
+          "note": "«leur», then «en»"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Match each sentence with its short form.",
+      "pairs": [
+        {
+          "left": "Elle donne la clé à Paul.",
+          "right": "Elle la lui donne."
+        },
+        {
+          "left": "Elle donne les clés à ses parents.",
+          "right": "Elle les leur donne."
+        },
+        {
+          "left": "Elle me donne la clé.",
+          "right": "Elle me la donne."
+        },
+        {
+          "left": "Elle me donne des conseils.",
+          "right": "Elle m'en donne."
+        },
+        {
+          "left": "Elle parle de la clé à Paul.",
+          "right": "Elle lui en parle."
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "Choose the correct answer to the question.",
+      "context": "Tu montres tes photos à ta voisine ?",
+      "options": [
+        "Oui, je les lui montre.",
+        "Oui, je lui les montre.",
+        "Oui, je la leur montre.",
+        "Oui, je lui en montre les."
+      ],
+      "answer": 0,
+      "why": "«Tes photos» gives «les», and «à ta voisine» gives «lui». In the line, «les» comes before «lui». «La leur» would mean one photo and several neighbours, and «en» doesn't go with «les»: a definite noun such as «tes photos» takes «les» alone."
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Answer with two pronouns.",
+      "sentence": "— Tu peux me prêter ta voiture ? — Oui, je ___ prête avec plaisir.",
+      "answers": [
+        "te la"
+      ],
+      "why": "«Me» in the question becomes «te» in the answer, and «ta voiture» is «la». «Te» belongs to the first group of the line, so it comes before «la»."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "Answer with two pronouns.",
+      "sentence": "— Ta sœur t'a parlé de ses études ? — Oui, elle ___ a parlé hier.",
+      "answers": [
+        "m'en"
+      ],
+      "why": "The pattern is «parler de quelque chose à quelqu'un». «De ses études» gives «en», which is always last. «Me» loses its «e» before a vowel: «m'en»."
+    },
+    {
+      "id": "g3",
+      "type": "gap",
+      "prompt": "Answer with two pronouns.",
+      "sentence": "— Vous avez envoyé les documents à votre conseillère ? — Oui, nous ___ avons envoyés lundi.",
+      "answers": [
+        "les lui"
+      ],
+      "why": "«Les documents» gives «les», and «à votre conseillère» gives «lui», for a woman as well as for a man. «Les» comes before «lui». The participle «envoyés» agrees with «les», which stands before the verb."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "Compound tenses, infinitives and orders",
+      "body": [
+        "The two pronouns act as one block. In a compound tense, the block goes before «avoir» or «être»: «je le lui ai dit». In the negative, «ne» comes before the block and «pas» after the helper verb: «je ne le lui ai pas dit».",
+        "After «aller», «pouvoir», «devoir» or «vouloir», the block goes before the infinitive: «je vais le lui dire», «je peux vous en donner».",
+        "Elision depends on the next word. «Le» stays whole before «lui»: «je le lui ai dit». It loses its «e» before «ai» or «a»: «il me l'a dit».",
+        "Only the positive order is different. The pronouns follow the verb, with hyphens, «le, la, les» come first, and «me» becomes «moi»: «dis-le-moi», «rends-la-lui». «En» stays last: «donnez-m'en deux». In a negative order, go back to the usual line: «ne me le dis pas»."
+      ],
+      "examples": [
+        {
+          "fr": "Je ne vous l'ai pas encore envoyé.",
+          "en": "I haven't sent it to you yet.",
+          "note": "«ne», the block, the helper verb"
+        },
+        {
+          "fr": "Nous allons leur en parler.",
+          "en": "We are going to talk to them about it.",
+          "note": "before the infinitive"
+        },
+        {
+          "fr": "Envoyez-les-moi avant midi.",
+          "en": "Send them to me before noon.",
+          "note": "positive order: «les», then «moi»"
+        },
+        {
+          "fr": "Ne le lui répète pas.",
+          "en": "Don't repeat it to him.",
+          "note": "negative order: the usual line"
+        }
+      ]
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Build the sentence. It starts with the capital letter.",
+      "words": [
+        "Je",
+        "ne",
+        "le",
+        "lui",
+        "ai",
+        "pas encore",
+        "dit"
+      ],
+      "en": "I haven't told him yet.",
+      "why": "«Ne» opens, then the block «le lui», then the helper verb «ai». «Pas encore» stands between the helper verb and the participle."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "Choose the correct answer to the question.",
+      "context": "Le propriétaire a expliqué les règles aux locataires ?",
+      "options": [
+        "Non, il ne les leur a pas expliquées.",
+        "Non, il ne leur les a pas expliquées.",
+        "Non, il ne les a pas leur expliquées.",
+        "Non, il les leur n'a pas expliquées."
+      ],
+      "answer": 0,
+      "why": "«Les» comes before «leur», and the block stays in one piece before «a». «Ne» stands before the block, so «les leur n'a pas» is not possible. «Expliquées» agrees with «les», that is, «les règles»."
+    },
+    {
+      "id": "g4",
+      "type": "gap",
+      "prompt": "Answer with two pronouns.",
+      "sentence": "— Vous allez montrer le contrat à votre avocate ? — Oui, je vais ___ montrer demain.",
+      "answers": [
+        "le lui"
+      ],
+      "why": "The pronouns belong to «montrer», so they stand before the infinitive. «Le contrat» gives «le», «à votre avocate» gives «lui», and «le» comes first."
+    },
+    {
+      "id": "g5",
+      "type": "gap",
+      "prompt": "Complete the clerk's formal answer with two pronouns.",
+      "sentence": "— Pourriez-vous me donner un formulaire ? — Bien sûr, monsieur, je vais ___ donner un.",
+      "answers": [
+        "vous en"
+      ],
+      "why": "«Un formulaire» gives «en», and the number stays after the verb: «en donner un». The clerk answers «monsieur» with «vous», which comes before «en»."
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "Choose the correct order.",
+      "context": "Je dois rendre la clé au gardien ?",
+      "options": [
+        "Oui, rends-la-lui.",
+        "Oui, rends-lui-la.",
+        "Oui, la lui rends.",
+        "Oui, rends-lui-en."
+      ],
+      "answer": 0,
+      "why": "In a positive order, the pronouns follow the verb and «la» comes before «lui». You may hear «rends-lui-la» in conversation, but careful French keeps «la» first. «La lui» before the verb needs a subject, as in «tu la lui rends», or a negative order. «En» would mean some keys, not this one."
+    },
+    {
+      "id": "m2",
+      "type": "match",
+      "prompt": "These short sentences are used every day. Match each one with its meaning.",
+      "pairs": [
+        {
+          "left": "Je vous en prie.",
+          "right": "You're welcome."
+        },
+        {
+          "left": "Je m'en occupe.",
+          "right": "I'll take care of it."
+        },
+        {
+          "left": "Ne t'en fais pas.",
+          "right": "Don't worry about it."
+        },
+        {
+          "left": "Je te l'avais bien dit.",
+          "right": "I told you so."
+        },
+        {
+          "left": "Il s'en est aperçu.",
+          "right": "He noticed it."
+        }
+      ]
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "Quantities, and pairs that don't exist",
+      "body": [
+        "With «en», the quantity stays after the verb: «Je lui en ai prêté trois», «Il m'en reste un peu». Without that last word, you say \"some\", not how many.",
+        "«Y» and «en» go together in one very common expression: «il y en a», and in the negative «il n'y en a plus».",
+        "Some pairs are not allowed. As object pronouns, «me, te, se, nous, vous» never stand next to «lui» or «leur». (In «nous lui parlons», «nous» is the subject, so it is fine.) When you need both, keep the first before the verb and put the person after it, with «à»: «Il m'a présenté à elle», «Je me suis adressé à eux».",
+        "If you hesitate while you speak, use one pronoun and one noun: «Je lui ai donné la lettre». It is correct, and better than a long silence. Keep the two pronouns for verbs you know well, such as «dire», «donner», «montrer», «envoyer» and «parler»."
+      ],
+      "examples": [
+        {
+          "fr": "Il ne leur en reste que deux.",
+          "en": "They have only two left.",
+          "note": "the quantity stays"
+        },
+        {
+          "fr": "Il n'y en a plus.",
+          "en": "There are none left.",
+          "note": "«y», then «en»"
+        },
+        {
+          "fr": "Vous devez vous adresser à lui.",
+          "en": "You have to speak to him.",
+          "note": "«vous» and «lui» can't stand together"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "type": "choice",
+      "prompt": "Choose the correct answer to the question.",
+      "context": "Tu connais la nouvelle directrice ?",
+      "options": [
+        "Oui, on m'a présenté à elle.",
+        "Oui, on me lui a présenté.",
+        "Oui, on lui m'a présenté.",
+        "Oui, on m'y a présenté."
+      ],
+      "answer": 0,
+      "why": "«Me» and «lui» never stand together, in either order. The person moves after the verb, with «à»: «à elle». «Y» stands for a place or a thing here, not for a director."
+    },
+    {
+      "id": "g6",
+      "type": "gap",
+      "prompt": "Answer with two pronouns.",
+      "sentence": "— Tu as prêté de l'argent à tes cousins ? — Oui, je ___ ai prêté un peu.",
+      "answers": [
+        "leur en"
+      ],
+      "why": "«De l'argent» gives «en», and «à tes cousins» gives «leur». «En» is last in the line. «Un peu» keeps its place after the verb."
+    },
+    {
+      "id": "o2",
+      "type": "order",
+      "prompt": "Build the sentence. It starts with the capital letter.",
+      "words": [
+        "Ses parents",
+        "ne",
+        "lui",
+        "en",
+        "ont",
+        "jamais",
+        "parlé"
+      ],
+      "en": "His parents have never talked to him about it.",
+      "why": "The pattern is «parler de quelque chose à quelqu'un»: «lui», then «en». The block stands before «ont», and «jamais» after it."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen, then write the sentence.",
+      "text": "Il ne me l'a jamais dit, mais je le savais.",
+      "en": "He never told me, but I knew it."
+    },
+    {
+      "id": "l1",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Nadia, la lettre du ministère, tu l'as donnée à ton avocat ?"
+        },
+        {
+          "voice": "F",
+          "text": "Je voulais la lui envoyer hier, mais il m'a conseillé de la garder chez moi. Il m'en a demandé une copie, c'est tout."
+        },
+        {
+          "voice": "M",
+          "text": "Et tu la lui as envoyée ?"
+        },
+        {
+          "voice": "F",
+          "text": "Pas encore. La photocopieuse de la bibliothèque est en panne."
+        },
+        {
+          "voice": "M",
+          "text": "Il y en a une à mon bureau. Donne-moi ta lettre ce soir et je te la rendrai demain, avec deux copies."
+        },
+        {
+          "voice": "F",
+          "text": "C'est gentil, mais cette lettre, je ne la prête à personne. Je peux passer te voir à midi ?"
+        }
+      ],
+      "question": "Que doit recevoir l'avocat de Nadia ?",
+      "options": [
+        "Une copie de la lettre.",
+        "La lettre du ministère elle-même.",
+        "Deux lettres du ministère.",
+        "Une réponse à la lettre."
+      ],
+      "answer": 0,
+      "why": "«Il m'en a demandé une copie»: «en» stands for «de la lettre». He told her to keep the original, «la garder chez moi». The two copies are the friend's offer, not two letters, and nobody speaks of a reply."
+    },
+    {
+      "id": "s1",
+      "type": "speak",
+      "task": 1,
+      "prompt": "Entretien : un cadeau important pour vous. L'examinateur vous pose cinq questions. Répondez à chacune en deux ou trois phrases.",
+      "prepSeconds": 0,
+      "seconds": 120,
+      "ideas": [
+        "The object: name it once, then use «le» or «la»",
+        "Who gave it to you: «c'est ma mère qui me l'a donné»",
+        "What this person told you about it: «il m'en a parlé»",
+        "Whether you lend it: «je le lui ai prêté» or «je ne le prête à personne»",
+        "Who will have it one day, and why"
+      ],
+      "checklist": [
+        "I named the object once or twice, then used pronouns.",
+        "I used two pronouns together at least twice.",
+        "I answered each question in at least two sentences.",
+        "I added a reason or a detail to most answers.",
+        "I spoke without reading."
+      ],
+      "modelAnswer": "C'est une vieille montre. Elle n'a pas beaucoup de valeur, mais j'y tiens énormément, parce qu'elle me rappelle mon pays et ma famille.\n\nC'est mon grand-père qui me l'a donnée, le jour de mon départ pour le Canada. Il me l'a mise dans la main à l'aéroport, sans rien dire. Je ne m'y attendais pas du tout.\n\nOui, il m'en avait souvent parlé. Son père la lui avait achetée avec son premier salaire. Mon grand-père l'a portée tous les jours pendant quarante ans, même pour travailler dans son jardin.\n\nEn général, non, parce que j'ai peur qu'on me la perde. Mais l'an dernier, mon frère me l'a demandée pour son mariage. J'ai hésité, puis je la lui ai prêtée, et il me l'a rendue le lendemain.\n\nÀ ma fille. Elle me la demande déjà ! Je la lui offrirai pour ses dix-huit ans, et je lui raconterai toute l'histoire, comme mon grand-père me l'a racontée.",
+      "questions": [
+        {
+          "text": "Quel cadeau est le plus important pour vous ?",
+          "seconds": 15
+        },
+        {
+          "text": "Qui vous l'a donné, et à quelle occasion ?",
+          "seconds": 20
+        },
+        {
+          "text": "Cette personne vous a-t-elle raconté l'histoire de cet objet ?",
+          "seconds": 20
+        },
+        {
+          "text": "Est-ce que vous le prêtez parfois à quelqu'un ?",
+          "seconds": 20
+        },
+        {
+          "text": "À qui aimeriez-vous le donner un jour ?",
+          "seconds": 20
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "Je le lui ai dit.",
+      "en": "I told him so."
+    },
+    {
+      "fr": "Il m'en a parlé hier.",
+      "en": "He talked to me about it yesterday."
+    },
+    {
+      "fr": "Je vous l'enverrai demain.",
+      "en": "I'll send it to you tomorrow.",
+      "also": [
+        "Je te l'enverrai demain.",
+        "Je vais vous l'envoyer demain.",
+        "Je vais te l'envoyer demain."
+      ]
+    },
+    {
+      "fr": "Je ne le lui ai pas encore demandé.",
+      "en": "I haven't asked him yet.",
+      "also": [
+        "Je ne lui ai pas encore demandé."
+      ]
+    },
+    {
+      "fr": "Tu peux me le montrer ?",
+      "en": "Can you show it to me?",
+      "also": [
+        "Tu peux me la montrer ?",
+        "Peux-tu me le montrer ?",
+        "Peux-tu me la montrer ?",
+        "Pouvez-vous me le montrer ?",
+        "Pouvez-vous me la montrer ?",
+        "Vous pouvez me le montrer ?"
+      ]
+    },
+    {
+      "fr": "Je vais leur en parler.",
+      "en": "I'm going to talk to them about it."
+    },
+    {
+      "fr": "Dites-le-moi, s'il vous plaît.",
+      "en": "Tell me, please.",
+      "also": [
+        "Dis-le-moi, s'il te plaît."
+      ]
+    },
+    {
+      "fr": "Il n'y en a plus.",
+      "en": "There are none left.",
+      "also": [
+        "Il n'en reste plus.",
+        "Il n'en reste aucun.",
+        "Il n'en reste aucune."
+      ]
+    },
+    {
+      "fr": "Je m'en occupe.",
+      "en": "I'll take care of it.",
+      "also": [
+        "Je vais m'en occuper.",
+        "Je m'en occuperai."
+      ]
+    },
+    {
+      "fr": "On me l'a déjà expliqué.",
+      "en": "It has already been explained to me.",
+      "also": [
+        "On me l'a déjà expliquée."
+      ]
+    },
+    {
+      "fr": "Je lui en ai donné deux.",
+      "en": "I gave her two of them."
+    }
+  ]
+}

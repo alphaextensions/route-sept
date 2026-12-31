@@ -1,0 +1,364 @@
+{
+  "id": "m16-l4",
+  "minutes": 35,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "Three questions for every figure",
+      "body": [
+        "A figure looks like a proof, so readers stop thinking when they meet one. Ask three questions instead.",
+        "First: a part of what? «40 % des visiteurs» and «40 % des habitants» are not the same people. Second: compared with what? Look for «contre», «par rapport à», «il y a cinq ans». Third: share or number? A share can fall while the number rises, if the whole group has grown.",
+        "Watch the unit of a change. From 20 % to 30 % is a rise of ten points, but it is a rise of one half: ten is half of twenty. Do the sum with round numbers in the margin. You need a size, not a decimal."
+      ],
+      "examples": [
+        {
+          "fr": "Le service a reçu 900 demandes, contre 600 l'an dernier.",
+          "en": "The service received 900 requests, against 600 last year.",
+          "note": "«Contre» introduces the figure to compare with."
+        },
+        {
+          "fr": "La part des jeunes est passée de 20 % à 30 %.",
+          "en": "The share of young people went from 20% to 30%.",
+          "note": "Ten points; one half more"
+        },
+        {
+          "fr": "Le nombre de clients a baissé d'un tiers.",
+          "en": "The number of customers fell by a third.",
+          "note": "«De» gives the size of the change."
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Match each phrase with the figure.",
+      "pairs": [
+        {
+          "left": "Un habitant sur cinq est propriétaire.",
+          "right": "20 % des habitants"
+        },
+        {
+          "left": "Les trois quarts des habitants votent.",
+          "right": "75 % des habitants"
+        },
+        {
+          "left": "Le nombre de clients a doublé.",
+          "right": "+ 100 %"
+        },
+        {
+          "left": "Le nombre de clients a diminué de moitié.",
+          "right": "− 50 %"
+        },
+        {
+          "left": "Le nombre de clients a triplé.",
+          "right": "+ 200 %"
+        },
+        {
+          "left": "La part était de 30 % ; elle a gagné dix points.",
+          "right": "40 % aujourd'hui"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "Quelle phrase dit la même chose ?",
+      "context": "La part des ménages endettés est passée de 20 % à 25 %.",
+      "options": [
+        "La part des ménages endettés a augmenté d'un quart.",
+        "La part des ménages endettés a augmenté de 5 %.",
+        "Un ménage sur cinq s'est endetté cette année.",
+        "Le montant des dettes a augmenté de cinq points."
+      ],
+      "answer": 0,
+      "why": "From 20 to 25 is five points, and five is a quarter of twenty: «d'un quart», or 25 %. «De 5 %» confuses points with per cent. The sentence counts households, so it says nothing about the size of the debts."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "Que peut-on déduire de ces chiffres ?",
+      "context": "En dix ans, la part des visiteurs étrangers est tombée de 50 % à 40 %, tandis que le nombre total de visiteurs du musée passait de 100 000 à 150 000.",
+      "options": [
+        "Le musée reçoit plus de visiteurs étrangers qu'avant.",
+        "Le musée reçoit moins de visiteurs étrangers qu'avant.",
+        "Le musée reçoit autant de visiteurs étrangers qu'avant.",
+        "Le musée reçoit surtout des visiteurs étrangers."
+      ],
+      "answer": 0,
+      "why": "Turn the shares into numbers: half of 100 000 is 50 000, and 40 % of 150 000 is 60 000. The share fell, but the number rose, because the whole grew faster. At 40 %, foreign visitors are not the majority."
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Write the past participle that says exactly how much the number rose.",
+      "sentence": "Le centre a reçu 400 demandes, contre 200 l'an dernier : leur nombre a ___.",
+      "answers": [
+        "doublé"
+      ],
+      "hint": "Twice as many",
+      "why": "Twice as many is «doubler»; the participle after «avoir» stays «doublé». «Contre» introduces the older figure, so this is a rise."
+    },
+    {
+      "id": "r1",
+      "type": "read",
+      "kind": "Report",
+      "text": "Conseil budgétaire : bilan de cinq ans\n\nLe service municipal de conseil budgétaire a reçu 1 800 personnes l'an dernier, contre 1 200 cinq ans plus tôt. Cette hausse de 50 % a été présentée comme le signe d'un endettement qui s'aggrave. Un examen plus attentif invite à la prudence.\n\nD'abord, le service a changé. Il comptait deux bureaux ; il en a quatre aujourd'hui, dont un ouvert le soir. À lui seul, ce dernier a accueilli 450 personnes, en majorité des salariés qui, auparavant, ne pouvaient pas se libérer.\n\nEnsuite, les dossiers ne se ressemblent plus. Il y a cinq ans, 70 % des visiteurs avaient au moins deux factures impayées. Cette proportion est tombée à 40 %. Beaucoup viennent maintenant avant d'être en difficulté, pour comparer deux prêts ou préparer un achat. Le montant moyen des dettes a d'ailleurs légèrement reculé, de 14 000 $ à 13 200 $.\n\nUn chiffre reste préoccupant. Chez les visiteurs de moins de trente ans, le recours au crédit pour les dépenses courantes, comme l'épicerie ou le loyer, est passé de 12 % à 27 %. Les sommes en jeu sont modestes, mais ces jeunes empruntent pour vivre, et non pour s'équiper.\n\nLe rapport recommande donc de conserver le bureau du soir et de créer un atelier destiné aux jeunes adultes. Il ne juge pas nécessaire d'embaucher d'autres conseillers. Sur ce point, le service a tenu à exprimer son désaccord dans une note jointe au document.",
+      "question": "Pourquoi la hausse de 50 % ne prouve-t-elle pas que l'endettement s'aggrave ?",
+      "options": [
+        "Le service est plus accessible et reçoit un autre public.",
+        "Le service a mal compté les visiteurs il y a cinq ans.",
+        "Le service refuse désormais les dettes les plus lourdes.",
+        "Le service attire surtout des jeunes, peu endettés."
+      ],
+      "answer": 0,
+      "why": "The report gives two reasons, marked «d'abord» and «ensuite»: more offices, one of them open in the evening, and visitors who come «avant d'être en difficulté». More visits can mean an easier door. Young people are the subject of a separate warning, not the main public."
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "Que peut-on déduire au sujet des visiteurs ayant au moins deux factures impayées ?",
+      "context": "Le service a reçu 1 800 personnes l'an dernier, contre 1 200 cinq ans plus tôt. […] Il y a cinq ans, 70 % des visiteurs avaient au moins deux factures impayées. Cette proportion est tombée à 40 %.",
+      "options": [
+        "Leur part a baissé, et leur nombre aussi.",
+        "Leur part a baissé, mais leur nombre a augmenté.",
+        "Leur part a baissé, mais leur nombre n'a pas changé.",
+        "Leur part a augmenté, tout comme leur nombre."
+      ],
+      "answer": 0,
+      "why": "Do the sum both times: 70 % of 1 200 is 840, and 40 % of 1 800 is 720. Here the share falls so much that the number falls too. You can't know this from the shares alone: you need the totals."
+    },
+    {
+      "id": "c4",
+      "type": "choice",
+      "prompt": "Dans le rapport, à quoi sert ce paragraphe ?",
+      "context": "Un chiffre reste préoccupant. Chez les visiteurs de moins de trente ans, le recours au crédit pour les dépenses courantes, comme l'épicerie ou le loyer, est passé de 12 % à 27 %. Les sommes en jeu sont modestes, mais ces jeunes empruntent pour vivre, et non pour s'équiper.",
+      "options": [
+        "À nuancer un bilan jusque-là plutôt rassurant",
+        "À confirmer que l'endettement s'aggrave pour tous",
+        "À reprocher aux jeunes d'acheter trop d'appareils",
+        "À justifier l'embauche de nouveaux conseillers"
+      ],
+      "answer": 0,
+      "why": "The paragraphs before it were calm; «un chiffre reste préoccupant» turns to the exception. It concerns one group only, so «pour tous» is too wide. These young people borrow «pour vivre», not for equipment, and the report finds new staff unnecessary."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "Does the conclusion follow?",
+      "body": [
+        "A true figure can carry a false conclusion. When you see «donc», «ce qui prouve que» or «on en conclut que», stop and check the step between the two.",
+        "Three breaks are common. Another cause: sales rose after the advertisement, but also after the summer began. A missing comparison: most accidents happen near home, because most trips do too. A change of subject: the figure counts arrivals, and the conclusion speaks of people who stay.",
+        "The writer often helps you. «Encore faut-il», «cela ne signifie pas que», «reste à savoir si» and «ce chiffre ne dit rien de» all announce a gap between the figure and the claim."
+      ],
+      "examples": [
+        {
+          "fr": "Les ventes ont augmenté. Cela ne signifie pas que les clients soient satisfaits.",
+          "en": "Sales have gone up. That does not mean that customers are satisfied.",
+          "note": "Sales are not satisfaction."
+        },
+        {
+          "fr": "Reste à savoir si l'effet durera.",
+          "en": "It remains to be seen whether the effect will last."
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "type": "choice",
+      "prompt": "Pourquoi cette conclusion ne tient-elle pas ?",
+      "context": "Neuf accidents de vélo sur dix ont lieu par temps sec. Rouler sous la pluie serait donc plus sûr.",
+      "options": [
+        "On circule bien plus souvent à vélo par temps sec.",
+        "Neuf accidents sur dix, c'est une part trop faible.",
+        "La pluie ne provoque jamais d'accidents de vélo.",
+        "Les cyclistes roulent plus vite quand il pleut."
+      ],
+      "answer": 0,
+      "why": "The comparison is missing: how many trips are made in each kind of weather? If almost everyone rides on dry days, most accidents happen then, even if rain is more dangerous. Nine out of ten is a very large share."
+    },
+    {
+      "id": "c6",
+      "type": "choice",
+      "prompt": "Quelle information affaiblirait le plus cette conclusion ?",
+      "context": "Depuis l'ouverture de la bibliothèque, le nombre d'associations du quartier a doublé. C'est donc grâce à elle que la vie locale est repartie.",
+      "options": [
+        "Le nombre d'associations augmentait déjà avant l'ouverture.",
+        "La bibliothèque prête aussi des films et des jeux.",
+        "Certaines associations se réunissent à la bibliothèque.",
+        "Les associations du quartier n'ont pas toutes la même taille."
+      ],
+      "answer": 0,
+      "why": "«Grâce à» claims a cause. If the rise had begun earlier, something else may explain it: what comes after is not always caused by what came before. Meetings held at the library would support the claim instead."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Put the critical remark in order.",
+      "words": [
+        "Ce chiffre",
+        "ne dit rien",
+        "de ceux",
+        "qui ont renoncé",
+        "à faire une demande"
+      ],
+      "en": "This figure says nothing about those who gave up applying.",
+      "why": "«Ne rien dire de» points to what the figure leaves out. «Renoncer à» + infinitive: to give up doing."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "How an essay moves",
+      "body": [
+        "An essay thinks aloud. It rarely gives its thesis in the first line. Follow the small words that change direction.",
+        "«Certes», «c'est parfois vrai» and «on objectera que» let the other side speak. «Mais», «or» and «mais c'est surtout que» bring the writer back, and what follows them is what the writer defends. «Je ne propose pas de…» removes an idea that readers might wrongly give to the writer, and wrong options love that idea.",
+        "An example is never there for itself. Finish the sentence: \"This example shows that…\" A final question is often a thesis in disguise. Ask what answer it expects."
+      ],
+      "examples": [
+        {
+          "fr": "On dira que c'est cher. C'est vrai. Mais l'inaction coûte davantage.",
+          "en": "People will say that it is expensive. That is true. But doing nothing costs more.",
+          "note": "The thesis comes after «mais»."
+        },
+        {
+          "fr": "Je ne demande pas qu'on interdise. Je demande qu'on réfléchisse.",
+          "en": "I am not asking for a ban. I am asking people to think.",
+          "note": "The first half is what the writer does not want."
+        }
+      ]
+    },
+    {
+      "id": "r2",
+      "type": "read",
+      "kind": "Essay extract",
+      "text": "Nous parlons du patrimoine comme d'un héritage, et le mot nous trompe. Un héritage, on le reçoit : il suffit d'attendre. Le patrimoine, lui, se choisit, et chaque choix en cache un autre, celui de laisser disparaître.\n\nRegardons la liste des bâtiments protégés d'une ville quelconque. On y trouvera des églises, des banques, des maisons de marchands. On y cherchera longtemps la buanderie, la pension où s'entassaient les ouvriers, le hangar où l'on attendait le travail du matin. On dira que ces lieux étaient laids, ou mal bâtis. C'est parfois vrai. Mais c'est surtout que personne, parmi ceux qui dressaient la liste, n'y avait vécu.\n\nJe ne propose pas de tout conserver. Une ville qui garderait tout n'aurait plus de place pour ses vivants, et la mémoire elle-même a besoin d'oubli. Je demande seulement que l'on cesse d'appeler « naturelle » une sélection qui ne l'a jamais été.\n\nDes signes encourageants existent. Ici, on a sauvé l'enseigne d'un barbier ; là, on enregistre les chansons d'une usine fermée. Je m'en réjouis, avec une réserve toutefois. Car il arrive que l'on protège l'enseigne au moment même où le loyer chasse le barbier. On conserve alors le décor, et l'on perd la vie qui lui donnait un sens.\n\nPeut-être faudrait-il, avant de classer un lieu, poser une question moins savante que celle de sa valeur : à qui manquera-t-il ?",
+      "question": "Quelle idée l'auteur défend-il ?",
+      "options": [
+        "Le choix du patrimoine reflète le point de vue de ceux qui décident.",
+        "Le patrimoine ouvrier est aujourd'hui aussi bien protégé que les autres.",
+        "Les villes devraient conserver tous les lieux, même les plus modestes.",
+        "Les bâtiments laids ou mal bâtis ne méritent pas d'être conservés."
+      ],
+      "answer": 0,
+      "why": "«Mais c'est surtout que personne, parmi ceux qui dressaient la liste, n'y avait vécu»: the thesis comes after a concession. «Je ne propose pas de tout conserver» rules out saving everything. The ugliness is what others say («on dira que»)."
+    },
+    {
+      "id": "c7",
+      "type": "choice",
+      "prompt": "Pourquoi l'auteur parle-t-il du barbier ?",
+      "context": "Je m'en réjouis, avec une réserve toutefois. Car il arrive que l'on protège l'enseigne au moment même où le loyer chasse le barbier. On conserve alors le décor, et l'on perd la vie qui lui donnait un sens.",
+      "options": [
+        "Pour montrer qu'on peut garder l'apparence et perdre l'essentiel",
+        "Pour prouver que les petits commerces sont enfin bien protégés",
+        "Pour reprocher aux barbiers d'abandonner leur ancien quartier",
+        "Pour demander que l'on conserve moins d'enseignes de magasins"
+      ],
+      "answer": 0,
+      "why": "The next sentence explains the example: we keep «le décor» and lose «la vie». «Avec une réserve toutefois» warns you that praise is about to be limited. The rent drives the barber out, so he is not to blame."
+    },
+    {
+      "id": "t1",
+      "type": "tip",
+      "title": "Estimate, don't calculate",
+      "body": [
+        "The reading paper gives you 60 minutes for 39 questions. Short texts at the start take less than the average, which leaves more for the long ones at the end.",
+        "You rarely need an exact sum. Round the figures and decide only whether something goes up, goes down or changes little. Then return to the question."
+      ]
+    },
+    {
+      "id": "r3",
+      "type": "read",
+      "kind": "Report with commentary",
+      "text": "Attirer ne suffit pas\n\nIl y a six ans, la région de Haute-Brume lançait un programme pour attirer de nouveaux arrivants. Le bilan officiel parle d'une réussite : 4 800 personnes se sont installées, soit deux fois plus que durant les six années précédentes.\n\nLe chiffre est exact. Il ne répond cependant qu'à une seule question, celle des arrivées. Or, parmi les 800 personnes venues la première année, 45 % seulement habitent encore la région. Où sont allées les autres ? La plupart ont rejoint une grande ville, et l'on en conclut volontiers qu'elles préféraient la vie urbaine.\n\nL'enquête menée auprès de 200 d'entre elles raconte une autre histoire. Six sur dix disent qu'elles seraient restées si leur conjoint avait trouvé un emploi. Le climat, si souvent mis en avant, n'est cité que par une personne sur douze.\n\nUne petite ville de la région, Val-Cendré, semble l'avoir compris. Elle n'offre ni prime ni logement à prix réduit. Elle se contente de chercher un poste pour les deux membres du couple avant leur arrivée. Elle n'a accueilli que 160 personnes en six ans ; 130 y vivent toujours.\n\nOn objectera que 160 personnes ne sauvent pas un hôpital, et que ce qui réussit à petite échelle peut échouer à grande échelle. L'objection est sérieuse. Mais une région qui passe son temps à remplacer ceux qu'elle perd ne grandit pas : elle recommence.",
+      "question": "Que pense l'auteur du bilan officiel du programme ?",
+      "options": [
+        "Il est juste, mais il laisse de côté l'essentiel.",
+        "Il est faux, car il compte deux fois les arrivées.",
+        "Il est honnête, puisqu'il reconnaît les départs.",
+        "Il est trop sévère envers les petites villes."
+      ],
+      "answer": 0,
+      "why": "«Le chiffre est exact. Il ne répond cependant qu'à une seule question»: the writer accepts the number and rejects its use. The departures come from the writer, not from the official report, and the last line gives the verdict: «elle recommence»."
+    },
+    {
+      "id": "c8",
+      "type": "choice",
+      "prompt": "Pourquoi faut-il être prudent avant de comparer ces deux résultats ?",
+      "context": "Il y a six ans, la région lançait un programme pour attirer de nouveaux arrivants. […] Parmi les 800 personnes venues dans la région la première année, 45 % seulement y habitent encore. […] Val-Cendré n'a accueilli que 160 personnes en six ans ; 130 y vivent toujours.",
+      "options": [
+        "Ils ne portent pas sur la même période d'arrivée.",
+        "Ils viennent tous les deux d'une enquête par sondage.",
+        "Ils concernent seulement des personnes en couple.",
+        "Ils montrent des proportions presque identiques."
+      ],
+      "answer": 0,
+      "why": "The 45 % concerns people who came «la première année», six years ago. The 130 out of 160 came at any time «en six ans», and some of them may have arrived recently and had little time to leave. The shares are far apart: about 80 % against 45 %."
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "une personne sur cinq",
+      "en": "one person in five"
+    },
+    {
+      "fr": "Le nombre de demandes a doublé.",
+      "en": "The number of applications has doubled."
+    },
+    {
+      "fr": "passer de 20 % à 25 %",
+      "en": "to go from 20% to 25%"
+    },
+    {
+      "fr": "par rapport à l'an dernier",
+      "en": "compared with last year",
+      "also": [
+        "par rapport à l'année dernière"
+      ]
+    },
+    {
+      "fr": "Ce chiffre ne dit rien des départs.",
+      "en": "This figure says nothing about departures."
+    },
+    {
+      "fr": "Cela ne signifie pas que ce soit faux.",
+      "en": "That does not mean that it is false.",
+      "also": [
+        "Cela ne signifie pas que c'est faux.",
+        "Ça ne signifie pas que ce soit faux.",
+        "Cela ne veut pas dire que ce soit faux.",
+        "Cela ne veut pas dire que c'est faux."
+      ]
+    },
+    {
+      "fr": "On objectera que cela coûte cher.",
+      "en": "Some will object that it is expensive.",
+      "also": [
+        "On objectera que c'est cher.",
+        "On objectera que ça coûte cher."
+      ]
+    },
+    {
+      "fr": "Reste à savoir si l'effet durera.",
+      "en": "It remains to be seen whether the effect will last.",
+      "also": [
+        "Il reste à savoir si l'effet durera."
+      ]
+    },
+    {
+      "fr": "mettre en avant un argument",
+      "en": "to put an argument forward",
+      "also": [
+        "mettre un argument en avant",
+        "avancer un argument"
+      ]
+    },
+    {
+      "fr": "Je m'en réjouis, avec une réserve.",
+      "en": "I am glad of it, with one reservation."
+    },
+    {
+      "fr": "nuancer un bilan",
+      "en": "to qualify an assessment"
+    }
+  ]
+}

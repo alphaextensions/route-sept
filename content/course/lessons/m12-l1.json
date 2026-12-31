@@ -60,7 +60,7 @@
       "title": "After a hard question: choose, let go, reset",
       "body": [
         "One hard question costs you one answer. Thinking about it during the next recording can cost you two. So give yourself a fixed routine.",
-        "Choose: rule out the options you know are wrong, then pick the best one left. A blank can't be right, so always put something. Let go: say «question suivante» in your head. Reset: breathe out, and look at the next question.",
+        "Choose: rule out the options you know are wrong, then pick the best one left. A blank can't be right, so always put something. Let go: say «question suivante» in your head. Reset: breathe out, and turn to the next question. In listening, that means its printed choices, if there are any: the question itself comes after the recording.",
         "In reading, we suggest you stop after about two and a half minutes. Choose an answer for now. If your test centre's instructions say you can go back to a question, return to it in the last five minutes.",
         "Questions get harder through the paper, and harder questions count for more. So a difficult text near the end is normal. It doesn't mean that you are doing badly, and it deserves the time you saved at the start."
       ],
@@ -287,11 +287,21 @@
   "phrases": [
     {
       "fr": "Il ne nous reste que dix minutes.",
-      "en": "We only have ten minutes left."
+      "en": "We only have ten minutes left.",
+      "also": [
+        "Il ne nous reste plus que dix minutes.",
+        "Il nous reste seulement dix minutes.",
+        "Nous n'avons plus que dix minutes.",
+        "On n'a plus que dix minutes."
+      ]
     },
     {
       "fr": "J'en suis à la question vingt-six.",
-      "en": "I'm on question twenty-six."
+      "en": "I'm on question twenty-six.",
+      "also": [
+        "J'en suis à la question 26.",
+        "Je suis à la question vingt-six."
+      ]
     },
     {
       "fr": "J'hésite entre deux réponses.",
@@ -299,35 +309,71 @@
     },
     {
       "fr": "Tant pis, je passe à la suite.",
-      "en": "Never mind, I'm moving on."
+      "en": "Never mind, I'm moving on.",
+      "also": [
+        "Tant pis, je continue."
+      ]
     },
     {
       "fr": "J'y reviendrai à la fin.",
-      "en": "I'll come back to it at the end."
+      "en": "I'll come back to it at the end.",
+      "also": [
+        "Je vais y revenir à la fin."
+      ]
     },
     {
       "fr": "S'il me reste du temps, je relirai mes réponses.",
-      "en": "If I have time left, I'll reread my answers."
+      "en": "If I have time left, I'll reread my answers.",
+      "also": [
+        "S'il me reste du temps, je vais relire mes réponses.",
+        "S'il reste du temps, je relirai mes réponses.",
+        "Si j'ai encore du temps, je relirai mes réponses."
+      ]
     },
     {
       "fr": "Si cela vous convient, vous n'avez rien à faire.",
-      "en": "If that suits you, you don't need to do anything."
+      "en": "If that suits you, you don't need to do anything.",
+      "also": [
+        "Si ça vous convient, vous n'avez rien à faire.",
+        "Si cela te convient, tu n'as rien à faire.",
+        "Si ça te convient, tu n'as rien à faire."
+      ]
     },
     {
       "fr": "Qu'est-ce qui te retient ?",
-      "en": "What's holding you back?"
+      "en": "What's holding you back?",
+      "also": [
+        "Qu'est-ce qui vous retient ?"
+      ]
     },
     {
       "fr": "À ta place, j'attendrais d'en savoir plus.",
-      "en": "If I were you, I'd wait until I knew more."
+      "en": "If I were you, I'd wait until I knew more.",
+      "also": [
+        "À votre place, j'attendrais d'en savoir plus.",
+        "Si j'étais toi, j'attendrais d'en savoir plus.",
+        "Si j'étais à ta place, j'attendrais d'en savoir plus.",
+        "Si j'étais vous, j'attendrais d'en savoir plus.",
+        "Si j'étais à votre place, j'attendrais d'en savoir plus."
+      ]
     },
     {
       "fr": "À mon sens, la question est mal posée.",
-      "en": "In my view, that's the wrong question."
+      "en": "In my view, that's the wrong question.",
+      "also": [
+        "À mon avis, la question est mal posée.",
+        "Selon moi, la question est mal posée.",
+        "À mon sens, ce n'est pas la bonne question.",
+        "À mon avis, ce n'est pas la bonne question."
+      ]
     },
     {
       "fr": "Il vaudrait mieux lui demander.",
-      "en": "It would be better to ask him or her."
+      "en": "It would be better to ask him or her.",
+      "also": [
+        "Ce serait mieux de lui demander.",
+        "Il serait préférable de lui demander."
+      ]
     }
   ]
 }

@@ -1,0 +1,355 @@
+{
+  "id": "m16-l3",
+  "minutes": 35,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "Turn each rule into four boxes",
+      "body": [
+        "An official text looks heavy because each sentence carries a whole rule. Take the rule apart. Who does it concern? What must, may or can't they do? By when? Unless what?",
+        "Start with the verb, since it tells you how strong the rule is. An obligation: «est tenu de», «doit», or a plain present tense such as «le demandeur joint une preuve». A right: «peut», «a droit à». A ban: «ne peut», «nul ne peut», «ne saurait».",
+        "The nouns are formal, but few. Learn the ones in this lesson and you have the frame of most official texts. The names of the forms and services can stay vague.",
+        "The official documents in this course are written for practice. The towns, programs and rules in them are invented: don't rely on them as real rules."
+      ],
+      "examples": [
+        {
+          "fr": "Le locataire est tenu d'aviser le propriétaire dans les dix jours.",
+          "en": "The tenant must notify the landlord within ten days.",
+          "note": "Who + obligation + by when"
+        },
+        {
+          "fr": "Nul ne peut occuper ce poste sans permis.",
+          "en": "Nobody may hold this position without a permit.",
+          "note": "«Nul ne» = nobody"
+        },
+        {
+          "fr": "Le demandeur joint une copie de son bail.",
+          "en": "The applicant attaches a copy of the lease.",
+          "note": "In a rule, the present is an order."
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Match each official phrase with its plain meaning.",
+      "pairs": [
+        {
+          "left": "est tenu de",
+          "right": "doit"
+        },
+        {
+          "left": "à défaut de",
+          "right": "s'il n'y a pas de"
+        },
+        {
+          "left": "à compter du",
+          "right": "à partir du"
+        },
+        {
+          "left": "faute de quoi",
+          "right": "sinon"
+        },
+        {
+          "left": "ne saurait",
+          "right": "ne peut pas"
+        },
+        {
+          "left": "pourvu que",
+          "right": "à condition que"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Complete with the noun that means a time allowed.",
+      "sentence": "La réponse doit parvenir au bureau dans un ___ de trente jours.",
+      "answers": [
+        "délai"
+      ],
+      "hint": "It looks like an English word, but does not mean the same.",
+      "why": "«Un délai» is the time you are given to do something. It is a false friend: an English \"delay\" is usually «un retard»."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "The exception, and the exception to it",
+      "body": [
+        "The question usually sits on the exception. Hunt for these words: «sauf», «à l'exception de», «à moins que», «toutefois», «même en cas de», «ne… que». Each one moves the line between yes and no.",
+        "Read an exception in two steps. First say the rule alone: \"an incomplete file is refused\". Then add the door: \"but not if the paper arrives within ten days\". Now place the person in the question on one side of that door.",
+        "«À moins que» takes the subjunctive, often with a small «ne» that means nothing: «à moins qu'il ne soit absent» = unless he is absent. Don't read it as a negative."
+      ],
+      "examples": [
+        {
+          "fr": "Le stage est obligatoire, sauf pour les titulaires d'un permis.",
+          "en": "The training is compulsory, except for permit holders.",
+          "note": "Permit holders are exempt."
+        },
+        {
+          "fr": "Le dépôt est rendu, à moins que la salle ne soit endommagée.",
+          "en": "The deposit is returned unless the room is damaged.",
+          "note": "Damage = no refund"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "Mme Roy a déposé une demande incomplète. Elle envoie le document manquant huit jours après l'avis. Que se passe-t-il ?",
+      "context": "Toute demande incomplète est refusée, à moins que les documents manquants ne soient transmis dans les dix jours suivant l'avis de la Ville.",
+      "options": [
+        "Sa demande n'est pas refusée pour ce motif.",
+        "Sa demande est refusée, car elle était incomplète.",
+        "Sa demande est acceptée de façon automatique.",
+        "Sa demande doit être présentée une deuxième fois."
+      ],
+      "answer": 0,
+      "why": "The rule is refusal; «à moins que» opens a door of ten days, and eight days is inside it. Avoiding a refusal is not the same as being accepted: the file still has to be studied."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "Que dit cette règle ?",
+      "context": "La personne convoquée peut se faire accompagner d'un interprète, à ses frais.",
+      "options": [
+        "Vous avez le droit de venir avec un interprète, que vous payez.",
+        "Vous devez venir avec un interprète, que vous payez.",
+        "Vous pouvez demander un interprète, que le service paie.",
+        "Vous pouvez être payé pour servir d'interprète à quelqu'un."
+      ],
+      "answer": 0,
+      "why": "«Peut» gives a right, not a duty, so nobody is forced to bring someone. «À ses frais» means that the person concerned pays, not the service. Check both halves of each option."
+    },
+    {
+      "id": "r1",
+      "type": "read",
+      "kind": "Loan conditions (invented program)",
+      "text": "VILLE DE VALBRUME\nPRÊT « PREMIERS PAS » : CONDITIONS\n\n1. Objet\nLe prêt, sans intérêt et d'un montant maximal de 1 500 $, est destiné aux personnes établies dans la municipalité depuis moins de vingt-quatre mois. Il sert à payer des meubles, des outils professionnels ou des frais de reconnaissance d'un diplôme. Il ne peut en aucun cas servir à rembourser une dette.\n\n2. Demande\nLe demandeur remplit le formulaire et y joint une preuve de résidence. À défaut de bail à son nom, une lettre de la personne qui l'héberge est acceptée, pourvu qu'elle soit signée. Les dépenses engagées plus de trois mois avant la demande ne sont pas prises en compte, à l'exception des frais de reconnaissance d'un diplôme.\n\n3. Remboursement\nLe prêt est remboursé en vingt-quatre mensualités. La première est due six mois après le versement. L'emprunteur qui perd son emploi peut obtenir une suspension des paiements, d'une durée maximale de quatre mois, à condition d'en faire la demande avant l'échéance suivante. Cette suspension n'est accordée qu'une seule fois.\n\n4. Départ\nL'emprunteur qui quitte la municipalité est tenu d'en aviser le service des prêts dans les trente jours. Il doit alors rembourser immédiatement la totalité du solde, à moins que son départ ne soit lié à un emploi ou à des études, auquel cas le calendrier initial est maintenu.\n\n5. Fausse déclaration\nToute fausse déclaration entraîne l'annulation du prêt. Une erreur commise de bonne foi peut toutefois être corrigée sans pénalité, tant que le prêt n'a pas été versé.",
+      "question": "Ces quatre personnes habitent Valbrume. Laquelle peut obtenir le prêt ?",
+      "options": [
+        "Rim, arrivée il y a un an, pour l'évaluation de son diplôme, payée il y a cinq mois",
+        "Paul, arrivé il y a un an, pour des meubles achetés il y a cinq mois",
+        "Ana, arrivée il y a un an, pour réunir en un seul prêt ses dettes de carte de crédit",
+        "Luc, arrivé il y a trois ans, pour les outils dont il a besoin dans son métier"
+      ],
+      "answer": 0,
+      "why": "Test each person against the rule. Expenses of more than three months ago are out, «à l'exception des frais de reconnaissance d'un diplôme»: this saves Rim, not Paul. Ana wants to repay debts, which is excluded, and Luc is past the twenty-four months."
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "Dalia rembourse son prêt chaque mois. Elle déménage dans une autre ville pour commencer un emploi. Que doit-elle faire ?",
+      "context": "L'emprunteur qui quitte la municipalité est tenu d'en aviser le service des prêts dans les trente jours. Il doit alors rembourser immédiatement la totalité du solde, à moins que son départ ne soit lié à un emploi ou à des études, auquel cas le calendrier initial est maintenu.",
+      "options": [
+        "Prévenir le service, puis payer chaque mois comme avant",
+        "Prévenir le service, puis rembourser aussitôt tout le solde",
+        "Continuer à payer chaque mois, sans prévenir personne",
+        "Demander que ses paiements soient suspendus quatre mois"
+      ],
+      "answer": 0,
+      "why": "There are two rules here. Everyone who leaves «est tenu d'en aviser le service», whatever the reason. The full repayment has an exception for «un emploi»: then «le calendrier initial est maintenu». The exception cancels the second rule, not the first."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "Complete with the past participle of «tenir», in its formal sense.",
+      "sentence": "Le propriétaire est ___ de remettre un reçu au locataire.",
+      "answers": [
+        "tenu"
+      ],
+      "why": "«Être tenu de» + infinitive is the official way to say «devoir». It agrees with the subject: «la locataire est tenue de»."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Put the rule in order.",
+      "words": [
+        "Nul",
+        "ne peut être",
+        "expulsé de",
+        "son logement",
+        "sans décision",
+        "du tribunal"
+      ],
+      "en": "Nobody may be evicted from their home without a court decision.",
+      "why": "«Nul» is the subject and means «personne». It needs «ne», but never «pas»."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "A letter that brings a decision",
+      "body": [
+        "An official letter follows a fixed route: the subject, the decision, the reason, what you can do now, the deadlines, the way to contest. The decision may be softened: «nous ne sommes pas en mesure de» means no, at least for now.",
+        "Look for who must act. «Il vous appartient de» makes it your job. «Il lui appartient de» gives the job to someone else, and a wrong option will often hand it back to you.",
+        "Then ask what happens if nobody does anything. «Passé ce délai», «sans réponse de votre part» and «au 15 juillet» announce the result of silence. It may be a refusal, a closed file or an automatic renewal."
+      ],
+      "examples": [
+        {
+          "fr": "Il vous appartient de fournir la preuve du paiement.",
+          "en": "It is up to you to provide proof of payment.",
+          "note": "Your job"
+        },
+        {
+          "fr": "Passé ce délai, l'absence de réponse vaut acceptation.",
+          "en": "After this deadline, no answer counts as acceptance.",
+          "note": "Silence means yes here: read it each time."
+        }
+      ]
+    },
+    {
+      "id": "r2",
+      "type": "read",
+      "kind": "Official letter (invented program)",
+      "text": "Valbrume, le 2 mai\n\nObjet : votre demande au programme Nouvel Élan\n\nMadame,\n\nNous avons étudié la demande que vous nous avez fait parvenir le 4 mars en vue de suivre un programme en soins infirmiers.\n\nVotre revenu et votre situation familiale répondent aux critères de l'aide. Nous ne sommes toutefois pas en mesure, à ce stade, de vous la verser : l'établissement que vous avez choisi ne figure pas sur la liste des centres reconnus pour l'année en cours.\n\nDeux possibilités s'offrent à vous. Vous pouvez vous inscrire dans un centre reconnu ; l'aide sera alors versée dès réception de votre attestation d'inscription, sans nouvelle demande. Vous pouvez aussi maintenir votre choix, si le centre obtient sa reconnaissance avant le 30 juin. Il lui appartient d'en faire la demande, et vos démarches personnelles ne sauraient accélérer l'étude de son dossier.\n\nSi nous n'avons reçu aucune attestation d'inscription au 15 juillet, votre dossier sera fermé. Cette fermeture ne constitue pas un refus : elle ne vous empêche pas de présenter une nouvelle demande. Vos revenus seront alors évalués une nouvelle fois.\n\nSi vous estimez que la présente décision repose sur une erreur, vous pouvez en demander la révision, par écrit, dans les soixante jours suivant la date de cette lettre. La demande de révision ne suspend pas les délais mentionnés ci-dessus.\n\nNous vous prions d'agréer, Madame, nos salutations distinguées.\n\nLe Service de l'aide à la formation, Ville de Valbrume",
+      "question": "Quelle est la situation de la personne qui reçoit cette lettre ?",
+      "options": [
+        "Elle a droit à l'aide, mais le centre choisi pose problème.",
+        "Elle a droit à l'aide, qui lui sera versée le 15 juillet.",
+        "Elle n'a pas droit à l'aide, car son revenu est trop élevé.",
+        "Elle doit faire reconnaître elle-même le centre choisi."
+      ],
+      "answer": 0,
+      "why": "Her income and family situation «répondent aux critères», but the school «ne figure pas sur la liste». «Il lui appartient d'en faire la demande»: «lui» is the school, so she can't do that step. 15 July closes the file; it pays nothing."
+    },
+    {
+      "id": "c4",
+      "type": "choice",
+      "prompt": "Le 20 juin, elle demande une révision, puis elle attend la réponse sans rien faire d'autre. Que risque-t-elle ?",
+      "context": "[Lettre du 2 mai] Si nous n'avons reçu aucune attestation d'inscription au 15 juillet, votre dossier sera fermé. Cette fermeture […] ne vous empêche pas de présenter une nouvelle demande. […] Vous pouvez […] demander la révision, par écrit, dans les soixante jours suivant la date de cette lettre. La demande de révision ne suspend pas les délais mentionnés ci-dessus.",
+      "options": [
+        "Que son dossier soit fermé malgré sa demande",
+        "Que sa demande de révision arrive trop tard",
+        "Qu'elle doive rembourser une aide déjà reçue",
+        "Qu'elle perde pour toujours le droit à cette aide"
+      ],
+      "answer": 0,
+      "why": "«Ne suspend pas les délais»: the clock keeps running, so without a certificate the file closes on 15 July. She may apply again later, so «pour toujours» is wrong. The letter gives sixty days from its date for a review."
+    },
+    {
+      "id": "c5",
+      "type": "choice",
+      "prompt": "Quel est le rôle de cette phrase ?",
+      "context": "Cette fermeture ne constitue pas un refus : elle ne vous empêche pas de présenter une nouvelle demande.",
+      "options": [
+        "Rassurer la lectrice sur les effets de la fermeture",
+        "Reconnaître une erreur commise par le service",
+        "Annoncer à la lectrice que l'aide lui est refusée",
+        "Encourager la lectrice à changer de projet"
+      ],
+      "answer": 0,
+      "why": "«Ne constitue pas un refus» corrects what the reader may fear, and «ne vous empêche pas» leaves the door open. Two negatives about bad news usually reassure. The service admits no mistake, and it says the opposite of a refusal."
+    },
+    {
+      "id": "r3",
+      "type": "read",
+      "kind": "Public notice (invented town)",
+      "text": "VILLE DE PORT-AMBROISE\nAVIS AUX PROPRIÉTAIRES DU QUARTIER DES TANNEURS\n\nDepuis le 1er janvier, le quartier des Tanneurs est un secteur patrimonial. Cette reconnaissance protège l'aspect extérieur des bâtiments construits avant 1940 ; elle ne concerne ni l'intérieur des logements ni l'usage que vous en faites.\n\nTravaux soumis à autorisation\nToute modification visible de la rue (fenêtres, portes, toiture, couleur de la façade) doit être autorisée avant le début des travaux. L'entretien courant, avec des matériaux et des couleurs identiques, en est dispensé. En cas de danger immédiat, les travaux peuvent commencer sans attendre ; le propriétaire en informe alors la Ville dans les cinq jours et dépose une demande complète dans le mois.\n\nDélais\nLa Ville répond dans les soixante jours. Passé ce délai, l'absence de réponse vaut refus. Le propriétaire peut alors demander à être entendu par le comité du patrimoine.\n\nAide financière\nUne subvention couvre jusqu'à 40 % du surcoût dû à l'emploi de matériaux traditionnels, et non du coût total. Elle est versée une fois les travaux terminés et inspectés. Aucune subvention n'est accordée pour des travaux commencés avant l'autorisation, même en cas de danger immédiat.\n\nSanctions\nLe propriétaire qui a modifié sa façade sans autorisation peut être contraint de la remettre dans son état d'origine, à ses frais. S'il a vendu le bâtiment entre-temps, cette obligation passe au nouveau propriétaire. Avant tout achat, il est donc vivement conseillé de demander à la Ville un certificat de conformité, délivré gratuitement.",
+      "question": "Un toit menace de tomber. Le propriétaire le remplace aussitôt et prévient la Ville trois jours plus tard. Que peut-on en conclure ?",
+      "options": [
+        "Il a le droit d'agir ainsi, mais il n'aura pas de subvention.",
+        "Il est en faute, car il n'a pas attendu l'autorisation.",
+        "Il est en règle et n'a plus aucune démarche à faire.",
+        "Il a droit à une aide égale à 40 % du prix du toit."
+      ],
+      "answer": 0,
+      "why": "Danger lets him start «sans attendre», and three days is within the five. But the aid section shuts its own door: no grant for work begun before approval, «même en cas de danger immédiat». He must still file a full application «dans le mois»."
+    },
+    {
+      "id": "c6",
+      "type": "choice",
+      "prompt": "Des fenêtres traditionnelles coûtent 10 000 $, au lieu de 6 000 $ pour des fenêtres ordinaires. Quelle est la subvention maximale ?",
+      "context": "Une subvention couvre jusqu'à 40 % du surcoût dû à l'emploi de matériaux traditionnels, et non du coût total.",
+      "options": [
+        "1 600 $",
+        "2 400 $",
+        "4 000 $",
+        "6 000 $"
+      ],
+      "answer": 0,
+      "why": "«Sur-» means over: «le surcoût» is what you pay on top. The grant is 40 % of that extra cost: 10 000 − 6 000 = 4 000 $, and 40 % of that is 1 600 $. The sum of 2 400 $ is 40 % of the ordinary windows, not of the difference. Taking 40 % of the whole price gives 4 000 $, which «et non du coût total» rules out."
+    },
+    {
+      "id": "c7",
+      "type": "choice",
+      "prompt": "Pourquoi conseille-t-on ce certificat aux acheteurs ?",
+      "context": "S'il a vendu le bâtiment entre-temps, cette obligation passe au nouveau propriétaire. Avant tout achat, il est donc vivement conseillé de demander à la Ville un certificat de conformité, délivré gratuitement.",
+      "options": [
+        "Ils pourraient devoir réparer la faute d'un autre.",
+        "Ils n'ont pas le droit d'acheter sans ce document.",
+        "Ils en ont besoin pour obtenir une subvention.",
+        "Ils peuvent ainsi modifier librement la façade."
+      ],
+      "answer": 0,
+      "why": "«Donc» links the advice to the line before: the duty to restore the front «passe au nouveau propriétaire». The certificate protects the buyer from someone else's work. «Conseillé» is advice, so buying without it is not forbidden."
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "Vous êtes tenu de nous aviser de tout changement.",
+      "en": "You are required to notify us of any change.",
+      "also": [
+        "Vous êtes tenue de nous aviser de tout changement.",
+        "Vous êtes tenus de nous aviser de tout changement.",
+        "Vous êtes tenues de nous aviser de tout changement."
+      ]
+    },
+    {
+      "fr": "dans un délai de trente jours",
+      "en": "within thirty days",
+      "also": [
+        "dans les trente jours"
+      ]
+    },
+    {
+      "fr": "à compter du 1er mars",
+      "en": "from March 1",
+      "also": [
+        "à partir du 1er mars"
+      ]
+    },
+    {
+      "fr": "sauf en cas d'urgence",
+      "en": "except in an emergency"
+    },
+    {
+      "fr": "à moins que le dossier ne soit incomplet",
+      "en": "unless the file is incomplete",
+      "also": [
+        "à moins que le dossier soit incomplet"
+      ]
+    },
+    {
+      "fr": "Nous ne sommes pas en mesure d'accepter votre demande.",
+      "en": "We are unable to accept your request."
+    },
+    {
+      "fr": "Il vous appartient de fournir une preuve.",
+      "en": "It is up to you to provide proof."
+    },
+    {
+      "fr": "passé ce délai",
+      "en": "after this deadline"
+    },
+    {
+      "fr": "à vos frais",
+      "en": "at your own expense"
+    },
+    {
+      "fr": "faute de quoi votre dossier sera fermé",
+      "en": "otherwise your file will be closed"
+    },
+    {
+      "fr": "demander la révision d'une décision",
+      "en": "to ask for a decision to be reviewed"
+    },
+    {
+      "fr": "être dispensé de",
+      "en": "to be exempt from",
+      "also": [
+        "être dispensée de"
+      ]
+    }
+  ]
+}

@@ -230,27 +230,66 @@
   "phrases": [
     {
       "fr": "Pourriez-vous me dire si… ?",
-      "en": "Could you tell me if…?"
+      "en": "Could you tell me if…?",
+      "also": [
+        "Est-ce que vous pourriez me dire si… ?",
+        "Vous pourriez me dire si… ?",
+        "Pourrais-tu me dire si… ?",
+        "Est-ce que tu pourrais me dire si… ?",
+        "Tu pourrais me dire si… ?"
+      ]
     },
     {
       "fr": "J'aimerais avoir quelques renseignements.",
-      "en": "I would like some information."
+      "en": "I would like some information.",
+      "also": [
+        "Je voudrais avoir quelques renseignements.",
+        "J'aimerais avoir des renseignements.",
+        "Je voudrais des renseignements.",
+        "J'aimerais avoir quelques informations.",
+        "J'aimerais avoir des informations.",
+        "Je voudrais avoir des informations."
+      ]
     },
     {
       "fr": "Serait-il possible de changer la date ?",
-      "en": "Would it be possible to change the date?"
+      "en": "Would it be possible to change the date?",
+      "also": [
+        "Est-ce qu'il serait possible de changer la date ?",
+        "Est-ce que ce serait possible de changer la date ?",
+        "Il serait possible de changer la date ?",
+        "Serait-il possible de modifier la date ?"
+      ]
     },
     {
       "fr": "Je vous serais reconnaissant de me répondre avant vendredi.",
-      "en": "I would be grateful if you could reply before Friday. (said by a man)"
+      "en": "I would be grateful if you could reply before Friday.",
+      "also": [
+        "Je vous serais reconnaissante de me répondre avant vendredi.",
+        "Je vous serais reconnaissant de bien vouloir me répondre avant vendredi.",
+        "Je vous serais reconnaissante de bien vouloir me répondre avant vendredi."
+      ]
     },
     {
       "fr": "Si ce moment ne vous convient pas, …",
-      "en": "If that time doesn't suit you, …"
+      "en": "If that time doesn't suit you, …",
+      "also": [
+        "Si ce moment ne te convient pas, …",
+        "Si cette heure ne vous convient pas, …",
+        "Si cet horaire ne vous convient pas, …",
+        "Si cet horaire ne te convient pas, …"
+      ]
     },
     {
       "fr": "Si j'étais à votre place, j'accepterais.",
-      "en": "If I were in your place, I would accept."
+      "en": "If I were in your place, I would accept.",
+      "also": [
+        "À votre place, j'accepterais.",
+        "Si j'étais à ta place, j'accepterais.",
+        "À ta place, j'accepterais.",
+        "Si j'étais vous, j'accepterais.",
+        "Si j'étais toi, j'accepterais."
+      ]
     },
     {
       "fr": "Si j'avais le choix, je resterais ici.",
@@ -258,15 +297,30 @@
     },
     {
       "fr": "On devrait en parler davantage.",
-      "en": "We should talk about it more."
+      "en": "We should talk about it more.",
+      "also": [
+        "On devrait en parler plus.",
+        "Nous devrions en parler davantage.",
+        "Nous devrions en parler plus.",
+        "Il faudrait en parler davantage.",
+        "Il faudrait en parler plus."
+      ]
     },
     {
       "fr": "Il faudrait trouver une autre solution.",
-      "en": "We would need to find another solution."
+      "en": "We would need to find another solution.",
+      "also": [
+        "Il nous faudrait trouver une autre solution.",
+        "Il faudrait qu'on trouve une autre solution.",
+        "Il faudrait que nous trouvions une autre solution."
+      ]
     },
     {
       "fr": "Si j'avais su, je serais venu plus tôt.",
-      "en": "If I had known, I would have come earlier. (said by a man)"
+      "en": "If I had known, I would have come earlier.",
+      "also": [
+        "Si j'avais su, je serais venue plus tôt."
+      ]
     }
   ]
 }

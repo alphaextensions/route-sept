@@ -53,7 +53,7 @@
         },
         {
           "left": "Je regrette de ne pas avoir pu venir.",
-          "right": "to apologise"
+          "right": "to apologize"
         },
         {
           "left": "Le chauffage est encore en panne, c'est inacceptable.",
@@ -288,43 +288,101 @@
   "phrases": [
     {
       "fr": "Je vous écris au sujet de votre annonce.",
-      "en": "I am writing about your ad."
+      "en": "I am writing about your ad.",
+      "also": [
+        "Je vous écris à propos de votre annonce.",
+        "Je vous écris concernant votre annonce.",
+        "Je t'écris au sujet de ton annonce.",
+        "Je t'écris à propos de ton annonce."
+      ]
     },
     {
       "fr": "Je vous informe que le bureau déménage.",
-      "en": "I am writing to tell you that the office is moving."
+      "en": "I am writing to tell you that the office is moving.",
+      "also": [
+        "Je vous écris pour vous informer que le bureau déménage.",
+        "Je vous écris pour vous dire que le bureau déménage."
+      ]
     },
     {
       "fr": "Pourriez-vous m'envoyer le formulaire ?",
-      "en": "Could you send me the form?"
+      "en": "Could you send me the form?",
+      "also": [
+        "Est-ce que vous pourriez m'envoyer le formulaire ?",
+        "Vous pourriez m'envoyer le formulaire ?",
+        "Pourrais-tu m'envoyer le formulaire ?",
+        "Est-ce que tu pourrais m'envoyer le formulaire ?",
+        "Tu pourrais m'envoyer le formulaire ?"
+      ]
     },
     {
       "fr": "Merci de répondre avant vendredi.",
-      "en": "Please reply before Friday."
+      "en": "Please reply before Friday.",
+      "also": [
+        "Veuillez répondre avant vendredi.",
+        "Merci de me répondre avant vendredi.",
+        "Répondez avant vendredi, s'il vous plaît.",
+        "Prière de répondre avant vendredi."
+      ]
     },
     {
       "fr": "Veuillez trouver ci-joint ma facture.",
-      "en": "Please find my invoice attached."
+      "en": "Please find my invoice attached.",
+      "also": [
+        "Vous trouverez ci-joint ma facture.",
+        "Veuillez trouver ma facture ci-jointe.",
+        "Vous trouverez ma facture ci-jointe.",
+        "Vous trouverez ma facture en pièce jointe."
+      ]
     },
     {
       "fr": "Nous avons le regret de vous informer que…",
-      "en": "We are sorry to inform you that…"
+      "en": "We are sorry to inform you that…",
+      "also": [
+        "Nous sommes au regret de vous informer que…",
+        "Nous regrettons de vous informer que…",
+        "Nous sommes désolés de vous informer que…",
+        "Nous avons le regret de vous annoncer que…"
+      ]
     },
     {
       "fr": "Je vous prie de m'excuser.",
-      "en": "Please accept my apologies."
+      "en": "Please accept my apologies.",
+      "also": [
+        "Veuillez m'excuser.",
+        "Je vous présente mes excuses.",
+        "Veuillez accepter mes excuses.",
+        "Je vous prie d'accepter mes excuses."
+      ]
     },
     {
       "fr": "Je vous remercie de votre aide.",
-      "en": "Thank you for your help."
+      "en": "Thank you for your help.",
+      "also": [
+        "Je vous remercie pour votre aide.",
+        "Merci pour votre aide.",
+        "Merci de votre aide.",
+        "Merci pour ton aide.",
+        "Je te remercie pour ton aide.",
+        "Je te remercie de ton aide."
+      ]
     },
     {
       "fr": "Cordialement,",
-      "en": "Kind regards,"
+      "en": "Kind regards,",
+      "also": [
+        "Bien cordialement,"
+      ]
     },
     {
       "fr": "Veuillez agréer mes salutations distinguées.",
-      "en": "Yours faithfully,"
+      "en": "Yours faithfully,",
+      "also": [
+        "Je vous prie d'agréer mes salutations distinguées.",
+        "Veuillez recevoir mes salutations distinguées.",
+        "Veuillez accepter mes salutations distinguées.",
+        "Veuillez agréer l'expression de mes salutations distinguées."
+      ]
     }
   ]
 }

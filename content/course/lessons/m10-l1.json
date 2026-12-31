@@ -229,7 +229,7 @@
         "Les villes devraient faire plus de publicité pour le vélo."
       ],
       "answer": 0,
-      "why": "The turn is «or»: what follows it, «ce qui compte avant tout, c'est le déneigement», is the finding, and the last lines repeat it. Olivier is the opening story, and the price of petrol is the explanation the article rejects."
+      "why": "The turn is «or»: what follows it, «ce qui compte avant tout, c'est le déneigement», is the finding, and the last lines repeat it. Olivier is the opening story, and the price of gas is the explanation the article rejects."
     },
     {
       "id": "r4",
@@ -250,7 +250,14 @@
   "phrases": [
     {
       "fr": "contrairement à ce qu'on croit",
-      "en": "contrary to what people think"
+      "en": "contrary to what people think",
+      "also": [
+        "contrairement à ce que l'on croit",
+        "contrairement à ce qu'on pense",
+        "contrairement à ce que l'on pense",
+        "contrairement à ce que les gens croient",
+        "contrairement à ce que les gens pensent"
+      ]
     },
     {
       "fr": "les idées reçues",
@@ -258,11 +265,18 @@
     },
     {
       "fr": "On explique souvent ce succès par le prix.",
-      "en": "People often explain this success by the price."
+      "en": "People often explain this success by the price.",
+      "also": [
+        "Les gens expliquent souvent ce succès par le prix."
+      ]
     },
     {
       "fr": "ce qui compte avant tout",
-      "en": "what matters most"
+      "en": "what matters most",
+      "also": [
+        "ce qui compte le plus",
+        "ce qui importe le plus"
+      ]
     },
     {
       "fr": "Le rapport souligne les limites du système.",
@@ -270,23 +284,45 @@
     },
     {
       "fr": "La colocation séduit des adultes de tous les âges.",
-      "en": "Shared housing appeals to adults of all ages."
+      "en": "Shared housing appeals to adults of all ages.",
+      "also": [
+        "La colocation séduit des adultes de tous âges.",
+        "La colocation attire des adultes de tous les âges.",
+        "La colocation attire des adultes de tous âges.",
+        "La colocation plaît à des adultes de tous les âges."
+      ]
     },
     {
       "fr": "C'est devenu une manière de vivre.",
-      "en": "It has become a way of life."
+      "en": "It has become a way of life.",
+      "also": [
+        "C'est devenu une façon de vivre.",
+        "C'est devenu un mode de vie."
+      ]
     },
     {
       "fr": "Leur cas n'a rien d'exceptionnel.",
-      "en": "There is nothing unusual about their case."
+      "en": "There is nothing unusual about their case.",
+      "also": [
+        "Leur cas n'a rien d'inhabituel."
+      ]
     },
     {
       "fr": "Elles feraient mieux de déneiger les pistes.",
-      "en": "They would do better to clear the snow from the bike paths."
+      "en": "They would do better to clear the snow from the bike paths.",
+      "also": [
+        "Elles feraient mieux de déneiger les pistes cyclables.",
+        "Ils feraient mieux de déneiger les pistes.",
+        "Ils feraient mieux de déneiger les pistes cyclables."
+      ]
     },
     {
       "fr": "changer d'avis",
-      "en": "to change one's mind"
+      "en": "to change one's mind",
+      "also": [
+        "changer d'idée",
+        "changer d'opinion"
+      ]
     }
   ]
 }

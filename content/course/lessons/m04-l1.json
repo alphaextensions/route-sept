@@ -251,43 +251,92 @@
   "phrases": [
     {
       "fr": "Il faisait beau et la route était calme.",
-      "en": "The weather was nice and the road was quiet."
+      "en": "The weather was nice and the road was quiet.",
+      "also": [
+        "Il faisait beau et la route était tranquille."
+      ]
     },
     {
       "fr": "Il y avait beaucoup de monde.",
-      "en": "There were a lot of people."
+      "en": "There were a lot of people.",
+      "also": [
+        "Il y avait beaucoup de gens.",
+        "Il y avait plein de monde.",
+        "Il y avait plein de gens."
+      ]
     },
     {
       "fr": "À cette époque, j'habitais seul.",
-      "en": "At that time, I was living alone."
+      "en": "At that time, I was living alone.",
+      "also": [
+        "À cette époque, j'habitais seule.",
+        "À cette époque, je vivais seul.",
+        "À cette époque, je vivais seule.",
+        "À l'époque, j'habitais seul.",
+        "À l'époque, j'habitais seule."
+      ]
     },
     {
       "fr": "Soudain, quelqu'un a frappé à la porte.",
-      "en": "Suddenly, someone knocked at the door."
+      "en": "Suddenly, someone knocked at the door.",
+      "also": [
+        "Tout à coup, quelqu'un a frappé à la porte.",
+        "Soudain, on a frappé à la porte.",
+        "Tout à coup, on a frappé à la porte."
+      ]
     },
     {
       "fr": "J'attendais le bus quand Marc m'a appelé.",
-      "en": "I was waiting for the bus when Marc called me."
+      "en": "I was waiting for the bus when Marc called me.",
+      "also": [
+        "J'attendais le bus quand Marc m'a appelée.",
+        "J'attendais l'autobus quand Marc m'a appelé.",
+        "J'attendais l'autobus quand Marc m'a appelée.",
+        "J'attendais le bus lorsque Marc m'a appelé.",
+        "J'attendais le bus quand Marc m'a téléphoné."
+      ]
     },
     {
       "fr": "J'ai travaillé là pendant deux ans.",
-      "en": "I worked there for two years."
+      "en": "I worked there for two years.",
+      "also": [
+        "J'y ai travaillé pendant deux ans.",
+        "J'ai travaillé là-bas pendant deux ans.",
+        "J'y ai travaillé deux ans.",
+        "J'ai travaillé là deux ans."
+      ]
     },
     {
       "fr": "Je ne savais pas quoi faire.",
-      "en": "I didn't know what to do."
+      "en": "I didn't know what to do.",
+      "also": [
+        "Je ne savais pas que faire.",
+        "Je ne savais que faire."
+      ]
     },
     {
       "fr": "Rien ne s'est passé comme prévu.",
-      "en": "Nothing went as planned."
+      "en": "Nothing went as planned.",
+      "also": [
+        "Rien ne s'est déroulé comme prévu.",
+        "Rien n'a marché comme prévu."
+      ]
     },
     {
       "fr": "Finalement, tout s'est bien passé.",
-      "en": "In the end, everything went well."
+      "en": "In the end, everything went well.",
+      "also": [
+        "À la fin, tout s'est bien passé.",
+        "En fin de compte, tout s'est bien passé.",
+        "Finalement, tout s'est bien déroulé."
+      ]
     },
     {
       "fr": "Ce jour-là, j'ai compris une chose.",
-      "en": "That day, I understood something."
+      "en": "That day, I understood something.",
+      "also": [
+        "Ce jour-là, j'ai compris quelque chose."
+      ]
     }
   ]
 }

@@ -1,0 +1,455 @@
+{
+  "id": "m18-l1",
+  "minutes": 35,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "One question, one answer, then stop",
+      "body": [
+        "Task 1 is a guided interview of about two minutes, with no preparation. In module 6 you learned to fill those minutes with your own topics. Here the examiner leads: each question arrives without warning, and you answer that one, not the one you hoped for.",
+        "Use three moves. Answer in your first sentence, with the thing the question asks for. Open it with two sentences: a scene, a contrast with your life before, or a consequence. Then stop on a sentence that sounds finished. That makes three or four sentences, or 15 to 25 seconds.",
+        "Your last sentence matters more than it seems. An examiner can pick it up for the next question. If you end with «et depuis, je cours tous les matins», you may be asked about running, so end on something you are glad to talk about.",
+        "Do not recite. An answer that sounds learned by heart can count against you, and it rarely fits the exact question."
+      ],
+      "examples": [
+        {
+          "fr": "Ce qui m'a frappé, c'est le silence dans l'autobus.",
+          "en": "What struck me was the silence on the bus.",
+          "note": "Answer first"
+        },
+        {
+          "fr": "Chez moi, on se parle, même quand on ne se connaît pas.",
+          "en": "Where I come from, people talk to each other, even strangers.",
+          "note": "Open it with a contrast"
+        },
+        {
+          "fr": "Depuis, j'ai pris l'habitude de lire pendant le trajet.",
+          "en": "Since then, I have got used to reading on the way.",
+          "note": "Stop on something you can talk about"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "The examiner asks «Qu'est-ce qui vous a le plus surpris en arrivant dans cette ville ?» Which reply answers this question and opens it?",
+      "options": [
+        "Les distances. Chez moi, je faisais tout à pied, alors qu'ici, il m'a fallu une voiture dès le premier mois.",
+        "Je suis arrivé il y a deux ans, en plein hiver, avec ma femme et deux valises. Un cousin nous a logés.",
+        "Oui, j'ai été très surpris, vraiment. Tout était nouveau pour moi, et chaque jour était une surprise.",
+        "J'aime beaucoup cette ville, parce que les gens y sont accueillants et qu'on y trouve du travail."
+      ],
+      "answer": 0,
+      "why": "«Qu'est-ce qui» asks for a thing, and «Les distances» names it at once; the contrast with «alors qu'ici» then opens the answer. The reply with «deux valises» tells the arrival but no surprise, the one with «chaque jour était une surprise» never says what was surprising, and «J'aime beaucoup cette ville» answers another question."
+    },
+    {
+      "id": "l1",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Comment avez-vous trouvé votre logement actuel ?"
+        },
+        {
+          "voice": "M",
+          "text": "Grâce à une collègue. Je cherchais depuis deux mois, et personne ne répondait à mes messages. Un jour, elle m'a dit que l'appartement au-dessus du sien allait se libérer. Je l'ai visité le soir même et j'ai signé le lendemain. Il est petit, mais très lumineux, et je suis à dix minutes de mon travail. Le seul problème, c'est qu'on entend tout ce qui se passe chez les voisins."
+        }
+      ],
+      "question": "Quelle question l'examinatrice peut-elle poser pour faire avancer l'entretien ?",
+      "options": [
+        "Et ce bruit, comment est-ce que vous le supportez ?",
+        "Et qui est-ce qui vous a parlé de cet appartement ?",
+        "Et pendant combien de temps avez-vous cherché ?",
+        "Et votre lieu de travail, est-ce qu'il est loin ?"
+      ],
+      "answer": 0,
+      "why": "His last sentence, «on entend tout ce qui se passe chez les voisins», opens a new subject that he has not explained. The other questions already have their answers: «une collègue», «deux mois» and «à dix minutes de mon travail». An examiner may well start the next question from your own last words."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "The question gives you your first words",
+      "body": [
+        "The verb of the question tells you which tense to use. «Comment se passaient vos journées ?» wants the imparfait, because it asks about a habit in the past. «Qu'est-ce qui vous a décidé ?» wants one event, in the passé composé. «Que feriez-vous si… ?» wants the conditional.",
+        "The question word tells you what to give. «Qu'est-ce qui» and «quel» want a thing with a name. «Comment» wants a way or a description. «Où en êtes-vous… ?» asks how far you have got, not for a place.",
+        "To put the key fact forward, use «c'est… qui» for a subject and «c'est… que» for an object: «C'est mon frère qui m'a convaincu», «C'est la mer que je regrette». To correct an expected idea, say what it is not, then what it is: «Ce n'est pas le froid qui m'a gêné, c'est la nuit à seize heures.»"
+      ],
+      "examples": [
+        {
+          "fr": "Où en êtes-vous dans vos démarches ? — J'ai presque fini.",
+          "en": "How far have you got with your paperwork? I have almost finished.",
+          "note": "Progress, not a place"
+        },
+        {
+          "fr": "C'est ma sœur qui m'a donné envie de partir.",
+          "en": "It was my sister who made me want to leave.",
+          "note": "The key fact comes first"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Match each question with the answer that uses the right tense and gives what is asked.",
+      "pairs": [
+        {
+          "left": "Qu'est-ce qui vous a décidé à partir ?",
+          "right": "C'est une offre d'emploi qui m'a convaincu."
+        },
+        {
+          "left": "Comment se passaient vos journées là-bas ?",
+          "right": "Je me levais tôt et j'aidais mes parents au magasin."
+        },
+        {
+          "left": "Que feriez-vous d'un mois de congé ?",
+          "right": "J'en profiterais pour retourner voir ma famille."
+        },
+        {
+          "left": "Depuis quand vous intéressez-vous à la photo ?",
+          "right": "Je m'y intéresse depuis l'adolescence."
+        },
+        {
+          "left": "Où en êtes-vous dans vos démarches ?",
+          "right": "J'ai presque terminé : il me manque un document."
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "The examiner asks «Si vous aviez plus de temps libre, qu'est-ce que vous en feriez ?» Complete the answer with the verb «apprendre» in the right form.",
+      "sentence": "Si j'avais plus de temps, j'___ à jouer d'un instrument.",
+      "answers": [
+        "apprendrais"
+      ],
+      "hint": "The question says «feriez».",
+      "why": "After «si» and the imparfait («j'avais»), the result takes the conditional: «j'apprendrais». The question gives you the model with «feriez». The future «apprendrai» would need «si j'ai»."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "Correct an idea the examiner may expect. Complete the sentence with one word.",
+      "sentence": "Ce n'est pas le climat ___ m'a surpris, c'est le calme des rues le soir.",
+      "answers": [
+        "qui"
+      ],
+      "why": "«Le climat» is the subject of «m'a surpris», so the highlighted word is followed by «qui». «Que» would need a new subject after it, as in «ce n'est pas le climat que je regrette»."
+    },
+    {
+      "id": "s1",
+      "type": "speak",
+      "task": 1,
+      "prompt": "Faisons connaissance. Je vous pose trois questions sur l'endroit où vous vivez. Répondez à chacune en trois ou quatre phrases.",
+      "prepSeconds": 0,
+      "seconds": 60,
+      "questions": [
+        {
+          "text": "Où habitez-vous, et comment avez-vous trouvé votre logement ?",
+          "seconds": 20
+        },
+        {
+          "text": "Qu'est-ce que vous appréciez le plus dans votre quartier ?",
+          "seconds": 20
+        },
+        {
+          "text": "Et si vous pouviez y changer une chose, ce serait quoi ?",
+          "seconds": 20
+        }
+      ],
+      "ideas": [
+        "Your home: name the area first, then tell how you found it",
+        "The best thing: one thing with a name, then a scene that shows it",
+        "One change: use the conditional, as the question does"
+      ],
+      "checklist": [
+        "My first sentence answered each question",
+        "I added a scene, a contrast or a consequence each time",
+        "I used the conditional in the third answer",
+        "I stopped on a finished sentence, without «voilà, c'est tout»"
+      ],
+      "modelAnswer": "1. J'habite dans l'est de Montréal, au troisième étage d'un immeuble en brique. J'ai trouvé cet appartement grâce à une affiche collée sur la porte d'une boulangerie. J'ai téléphoné tout de suite, et le lendemain, j'avais les clés.\n\n2. Ce que j'apprécie le plus, c'est le marché du samedi. Les vendeurs me connaissent, et l'un d'eux me garde toujours des herbes fraîches. C'est là que j'ai eu mes premières vraies conversations en français.\n\n3. J'ajouterais des bancs. Ma voisine a quatre-vingts ans, et elle ne sort presque plus, parce qu'elle ne peut s'asseoir nulle part. Avec quelques bancs, la rue serait plus vivante, et elle aussi."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "When the question surprises you",
+      "body": [
+        "You did not understand a word. Ask about that word only: «Qu'est-ce que vous entendez par… ?» or «Vous voulez dire… ?» It shows that you understood the rest. If you missed the whole question, ask for it in other words: «Pardon, pourriez-vous reformuler la question ?»",
+        "You have nothing ready. Say so in a few words and answer all the same: «Je n'y avais jamais réfléchi, mais je dirais que…» The second half is what counts. A small, precise answer is better than a grand idea that you cannot finish.",
+        "The question feels private. You choose what you share: «Je préfère ne pas entrer dans les détails, mais je peux vous dire que…» Then give something, so that the interview goes on."
+      ],
+      "examples": [
+        {
+          "fr": "Vous voulez dire dans mon travail, ou en général ?",
+          "en": "Do you mean in my work, or in general?",
+          "note": "Narrow the question"
+        },
+        {
+          "fr": "Ça dépend des jours, mais en général, je dirais le matin.",
+          "en": "It depends on the day, but in general I would say the morning.",
+          "note": "Hesitate, then choose"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "The examiner asks «Êtes-vous bénévole dans un organisme ?» You understand everything except «organisme». What do you say?",
+      "options": [
+        "Excusez-moi, qu'est-ce que vous entendez par « organisme » ?",
+        "Excusez-moi, je n'ai rien compris. Répétez, s'il vous plaît.",
+        "Oui, bien sûr, j'aime beaucoup ça, surtout en fin de semaine.",
+        "Cette question est difficile. On peut passer à la suivante ?"
+      ],
+      "answer": 0,
+      "why": "«Qu'est-ce que vous entendez par…» points to the one word you need and shows that the rest is clear. «Je n'ai rien compris» is not true here, and «Répétez» sounds like an order. «Oui, bien sûr» pretends to understand, so the next question will be harder, and «passer à la suivante» gives up an answer you could have given."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "The examiner asks «Quelle est votre plus grande qualité ?» and you have nothing ready. Put the answer in order.",
+      "words": [
+        "Honnêtement",
+        "je n'y avais",
+        "jamais réfléchi",
+        "mais",
+        "je dirais que",
+        "c'est",
+        "la patience"
+      ],
+      "en": "Honestly, I had never thought about it, but I would say it is patience.",
+      "why": "«Réfléchir à» gives the pronoun «y», which stands before «avais». «Jamais» goes between «avais» and the past participle. After «mais», the conditional «je dirais que» offers an answer without sounding too sure."
+    },
+    {
+      "id": "l2",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Que faites-vous quand vous êtes malade et que votre médecin n'est pas disponible ?"
+        },
+        {
+          "voice": "F",
+          "text": "Ah, la santé, c'est très important pour moi. Dans mon pays, j'avais le même médecin depuis l'enfance, et il connaissait toute ma famille. Ici, j'ai attendu longtemps avant d'en trouver un. C'est une femme très attentive, et son cabinet est tout près de chez moi. Je fais aussi attention à ce que je mange, et je marche une heure tous les jours."
+        }
+      ],
+      "question": "Quelle information l'examinateur attend-il encore ?",
+      "options": [
+        "Ce qu'elle fait quand elle ne peut pas voir son médecin",
+        "Ce qu'elle pense du médecin qui la suit aujourd'hui",
+        "Ce qu'elle fait chaque jour pour rester en bonne santé",
+        "Ce qu'elle a connu avec le médecin de son enfance"
+      ],
+      "answer": 0,
+      "why": "The question was «quand votre médecin n'est pas disponible», and she never says what she does then. She does describe her doctor («une femme très attentive»), her habits («je marche une heure») and her childhood doctor. Her French is good, but she answered the word «médecin», not the question."
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "The examiner asks «Suivez-vous l'actualité ?» You say «Oui, surtout à la radio.» Which second sentence opens the answer?",
+      "options": [
+        "Je l'écoute en voiture, alors que mes enfants, eux, s'informent uniquement sur leur téléphone.",
+        "Je suis l'actualité à la radio, parce que c'est à la radio que je préfère suivre l'actualité.",
+        "J'aime aussi la cuisine, le sport, la lecture, et surtout les voyages avec toute ma famille.",
+        "L'actualité, c'est l'ensemble des événements qui se passent dans le monde en ce moment."
+      ],
+      "answer": 0,
+      "why": "It adds a scene («en voiture») and a contrast («alors que mes enfants, eux»), so the examiner learns something new. The sentence with «c'est à la radio que je préfère» goes round in a circle, «la cuisine, le sport» leaves the question, and «l'ensemble des événements» defines the word instead of talking about you."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen, then type the sentence you hear.",
+      "text": "Ce qui m'a manqué au début, c'est ma famille.",
+      "en": "What I missed at first was my family."
+    },
+    {
+      "id": "t1",
+      "type": "tip",
+      "title": "How this practice differs from the exam",
+      "body": [
+        "Here a clock gives you 20 or 25 seconds for each answer, then the next question comes, even if you are in the middle of a sentence. In the exam, a person listens to you and leads the interview.",
+        "With the time to ask six questions, each interview here takes about two and a half minutes. The exam's task 1 lasts about two. If the clock cuts you off, make your next answer one sentence shorter."
+      ]
+    },
+    {
+      "id": "s2",
+      "type": "speak",
+      "task": 1,
+      "prompt": "Entretien dirigé : je vous pose six questions sur votre vie. Répondez à chacune dès que vous l'avez entendue.",
+      "prepSeconds": 0,
+      "seconds": 125,
+      "questions": [
+        {
+          "text": "Bonjour. Pour commencer, parlez-moi un peu de votre travail ou de vos études.",
+          "seconds": 25
+        },
+        {
+          "text": "Et pourquoi avez-vous choisi ce domaine ?",
+          "seconds": 20
+        },
+        {
+          "text": "Comment se passe une journée ordinaire pour vous ?",
+          "seconds": 20
+        },
+        {
+          "text": "Et quand vous avez une soirée libre, que faites-vous ?",
+          "seconds": 20
+        },
+        {
+          "text": "Quelle habitude avez-vous changée depuis que vous étudiez le français ?",
+          "seconds": 20
+        },
+        {
+          "text": "Pour finir, où vous voyez-vous dans cinq ans ?",
+          "seconds": 20
+        }
+      ],
+      "ideas": [
+        "Answer in the first sentence, then add two",
+        "Your choice: name the person or event that decided you",
+        "An ordinary day: one precise moment, not a full timetable",
+        "A changed habit: before, then now",
+        "Five years: a plan, with its reason"
+      ],
+      "checklist": [
+        "I answered the question that was asked, six times out of six",
+        "I spoke for most of the time each question gave me",
+        "I used at least one contrast, such as «alors que» or «avant»",
+        "I used «c'est… qui» or «ce qui…, c'est…» once",
+        "My verbs followed the tense of the question"
+      ],
+      "modelAnswer": "1. Je travaille dans un laboratoire d'analyses médicales, à Québec. Je reçois les échantillons, je les prépare, et je vérifie les résultats avant de les envoyer aux médecins. C'est un métier discret : les patients ne me voient jamais, mais ils comptent tous sur moi.\n\n2. C'est ma tante qui m'a donné envie de faire ce métier. Elle était infirmière, et elle me laissait regarder dans son microscope. Je trouvais fascinant qu'une goutte d'eau contienne autant de vie.\n\n3. Je commence à sept heures, quand le bâtiment est encore silencieux. Jusqu'à midi, tout va très vite. L'après-midi est plus calme, et j'en profite pour former une stagiaire.\n\n4. Je cuisine, et je prends mon temps. En semaine, on mange ce qui est prêt en dix minutes, alors qu'un soir libre, je prépare un vrai plat de mon enfance.\n\n5. J'ai changé la langue de mon téléphone. Au début, je me trompais sans arrêt de bouton. Maintenant, je ne le remarque même plus, et j'ai appris des dizaines de mots sans les chercher.\n\n6. J'aimerais diriger une petite équipe, dans le même laboratoire. J'aime expliquer, et on me dit que je le fais bien. Je compte d'ailleurs suivre une formation en gestion l'an prochain."
+    },
+    {
+      "id": "s3",
+      "type": "speak",
+      "task": 1,
+      "prompt": "Nouvel entretien, avec des questions moins attendues. Si vous hésitez, dites-le en quelques mots, puis répondez.",
+      "prepSeconds": 0,
+      "seconds": 125,
+      "questions": [
+        {
+          "text": "Comment vous tenez-vous au courant de l'actualité ?",
+          "seconds": 20
+        },
+        {
+          "text": "Y a-t-il une source d'information à laquelle vous ne faites pas confiance ?",
+          "seconds": 20
+        },
+        {
+          "text": "Racontez-moi la dernière fois que vous avez aidé quelqu'un.",
+          "seconds": 25
+        },
+        {
+          "text": "Que faites-vous pour rester en bonne santé ?",
+          "seconds": 20
+        },
+        {
+          "text": "Quelle tradition de votre famille aimeriez-vous transmettre ?",
+          "seconds": 20
+        },
+        {
+          "text": "Si vous aviez une année entière devant vous, sans obligation, qu'est-ce que vous en feriez ?",
+          "seconds": 20
+        }
+      ],
+      "ideas": [
+        "The news: one source, and when you use it",
+        "A source you doubt: say why, in one example",
+        "Helping someone: one scene, in the passé composé",
+        "Health: one habit you really have",
+        "A tradition: what people do, and why it matters to you",
+        "A free year: conditional, one project"
+      ],
+      "checklist": [
+        "I named one precise thing in each first sentence",
+        "I never stayed silent for more than three seconds",
+        "I told the scene about helping someone in the passé composé",
+        "I used the conditional for the free year",
+        "I sounded as if I were talking, not reciting"
+      ],
+      "modelAnswer": "1. J'écoute la radio en préparant le petit déjeuner. Dix minutes me suffisent pour connaître l'essentiel. Le soir, si un sujet m'intéresse, je lis un article plus long.\n\n2. Oui, les vidéos qu'on m'envoie sans dire d'où elles viennent. Un jour, un ami m'a transmis une histoire de pont fermé, et j'ai fait un détour d'une heure pour rien. Depuis, je vérifie.\n\n3. C'était la semaine dernière, à la pharmacie. Un monsieur âgé n'arrivait pas à remplir un formulaire, parce qu'il avait oublié ses lunettes. Je me suis assis à côté de lui, je lui ai lu les questions, et j'ai écrit ses réponses. Il m'a ensuite raconté toute sa jeunesse.\n\n4. Je monte les escaliers. Ça paraît peu, mais j'habite au sixième étage et j'ai renoncé à l'ascenseur en janvier. Au début, je m'arrêtais au troisième, alors que maintenant, j'arrive en haut sans souffler.\n\n5. Le repas du jour de l'An. Chacun apporte un plat et raconte un bon souvenir de l'année passée. J'aimerais que mes enfants le fassent encore quand je ne serai plus là.\n\n6. Je n'y avais jamais réfléchi, mais je crois que j'apprendrais à construire un bateau. Mon grand-père en fabriquait, et personne n'a repris son savoir-faire. Une année, ce serait à peine suffisant."
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "Ce qui m'a frappé, c'est le silence.",
+      "en": "What struck me was the silence.",
+      "also": [
+        "Ce qui m'a frappée, c'est le silence."
+      ]
+    },
+    {
+      "fr": "C'est mon frère qui m'a convaincu de venir.",
+      "en": "It was my brother who convinced me to come.",
+      "also": [
+        "C'est mon frère qui m'a convaincue de venir."
+      ]
+    },
+    {
+      "fr": "Ce n'est pas le froid qui m'a gêné, c'est le bruit.",
+      "en": "It was not the cold that bothered me, it was the noise.",
+      "also": [
+        "Ce n'est pas le froid qui m'a gênée, c'est le bruit."
+      ]
+    },
+    {
+      "fr": "Je n'y avais jamais réfléchi, mais je dirais que oui.",
+      "en": "I had never thought about it, but I would say yes.",
+      "also": [
+        "Je n'y avais jamais pensé, mais je dirais que oui.",
+        "Je n'y avais jamais réfléchi, mais je dirais oui.",
+        "Je n'y avais jamais pensé, mais je dirais oui."
+      ]
+    },
+    {
+      "fr": "Qu'est-ce que vous entendez par là ?",
+      "en": "What do you mean by that?",
+      "also": [
+        "Qu'entendez-vous par là ?",
+        "Qu'est-ce que vous voulez dire par là ?",
+        "Que voulez-vous dire par là ?"
+      ]
+    },
+    {
+      "fr": "Pardon, pourriez-vous reformuler la question ?",
+      "en": "Sorry, could you put the question another way?",
+      "also": [
+        "Pardon, est-ce que vous pourriez reformuler la question ?",
+        "Pardon, vous pourriez reformuler la question ?"
+      ]
+    },
+    {
+      "fr": "Vous voulez dire dans mon travail, ou en général ?",
+      "en": "Do you mean in my work, or in general?"
+    },
+    {
+      "fr": "Je préfère ne pas entrer dans les détails.",
+      "en": "I would rather not go into detail.",
+      "also": [
+        "Je préférerais ne pas entrer dans les détails."
+      ]
+    },
+    {
+      "fr": "Ça dépend des jours, mais en général, j'aime ça.",
+      "en": "It depends on the day, but in general I like it.",
+      "also": [
+        "Cela dépend des jours, mais en général, j'aime ça.",
+        "Ça dépend des jours, mais en général, j'aime bien ça."
+      ]
+    },
+    {
+      "fr": "Ici, je prends l'autobus, alors qu'avant, je marchais.",
+      "en": "Here I take the bus, whereas before I used to walk.",
+      "also": [
+        "Ici, je prends le bus, alors qu'avant, je marchais."
+      ]
+    },
+    {
+      "fr": "Depuis, j'ai pris l'habitude de lire le soir.",
+      "en": "Since then, I have got into the habit of reading in the evening."
+    }
+  ]
+}

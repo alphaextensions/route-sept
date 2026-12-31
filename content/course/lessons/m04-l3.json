@@ -250,6 +250,14 @@
         "What you say or give to this person: «je lui…»",
         "What you eat, drink or buy there: «j'en…»"
       ],
+      "checklist": [
+        "I named the place and the person, and said where the place is.",
+        "I said how often I go there and why I like it.",
+        "I said something I do, say or give to this person.",
+        "I kept going for most of the 90 seconds.",
+        "Language: I replaced a noun at least three times with «y», «en», «le», «la», «lui» or «leur».",
+        "Language: I put each pronoun before the verb, as in «j'y vais» or «je lui parle»."
+      ],
       "modelAnswer": "Près de chez moi, à Ottawa, il y a une piscine municipale. J'y vais deux fois par semaine, le mardi soir et le samedi matin. Je l'aime beaucoup parce qu'elle est propre et calme. J'y retrouve souvent mon amie Rosa. Je la connais depuis cinq ans : nous avons travaillé ensemble dans un hôtel. Je lui raconte presque tout, et elle me donne de bons conseils. Après la piscine, nous allons au café. Moi, je prends un gâteau, mais Rosa n'en mange jamais. Elle a deux enfants et je leur apporte parfois des livres. L'été, la piscine est fermée, alors nous allons au lac. Nous y passons souvent toute la journée."
     }
   ],
@@ -260,15 +268,27 @@
     },
     {
       "fr": "Je la connais depuis cinq ans.",
-      "en": "I have known her for five years."
+      "en": "I have known her for five years.",
+      "also": [
+        "Ça fait cinq ans que je la connais.",
+        "Cela fait cinq ans que je la connais."
+      ]
     },
     {
       "fr": "Je lui ai téléphoné ce matin.",
-      "en": "I phoned him (or her) this morning."
+      "en": "I phoned him (or her) this morning.",
+      "also": [
+        "Je l'ai appelé ce matin.",
+        "Je l'ai appelée ce matin.",
+        "Ce matin, je lui ai téléphoné."
+      ]
     },
     {
       "fr": "Je ne leur ai pas encore répondu.",
-      "en": "I haven't answered them yet."
+      "en": "I haven't answered them yet.",
+      "also": [
+        "Je ne leur ai toujours pas répondu."
+      ]
     },
     {
       "fr": "J'en ai deux.",
@@ -280,19 +300,34 @@
     },
     {
       "fr": "Je vais le faire demain.",
-      "en": "I am going to do it tomorrow."
+      "en": "I am going to do it tomorrow.",
+      "also": [
+        "Je le ferai demain.",
+        "Je vais faire ça demain."
+      ]
     },
     {
       "fr": "Je peux vous l'envoyer ce soir.",
-      "en": "I can send it to you tonight."
+      "en": "I can send it to you tonight.",
+      "also": [
+        "Je peux te l'envoyer ce soir."
+      ]
     },
     {
       "fr": "Je n'y suis jamais allé.",
-      "en": "I have never been there."
+      "en": "I have never been there.",
+      "also": [
+        "Je n'y suis jamais allée.",
+        "Je ne suis jamais allé là-bas.",
+        "Je ne suis jamais allée là-bas."
+      ]
     },
     {
       "fr": "On en parle souvent.",
-      "en": "We often talk about it."
+      "en": "We often talk about it.",
+      "also": [
+        "Nous en parlons souvent."
+      ]
     }
   ]
 }

@@ -101,8 +101,8 @@
       "examples": [
         {
           "fr": "Trois heures d'attente, bravo l'organisation !",
-          "en": "A three-hour wait, great organisation.",
-          "note": "Irony: the organisation was bad"
+          "en": "A three-hour wait, great organization.",
+          "note": "Irony: the organization was bad"
         },
         {
           "fr": "Il est joli, ce manteau, mais il n'est pas donné.",
@@ -323,15 +323,30 @@
   "phrases": [
     {
       "fr": "Tu aurais pu me prévenir.",
-      "en": "You could have let me know."
+      "en": "You could have let me know.",
+      "also": [
+        "Vous auriez pu me prévenir.",
+        "Tu aurais pu m'avertir.",
+        "Vous auriez pu m'avertir.",
+        "Tu aurais pu me le dire.",
+        "Vous auriez pu me le dire."
+      ]
     },
     {
       "fr": "Il ne m'a même pas dit merci.",
-      "en": "He didn't even thank me."
+      "en": "He didn't even thank me.",
+      "also": [
+        "Il ne m'a même pas remercié.",
+        "Il ne m'a même pas remerciée."
+      ]
     },
     {
       "fr": "Ce n'est pas donné.",
-      "en": "It isn't cheap."
+      "en": "It isn't cheap.",
+      "also": [
+        "C'est pas donné.",
+        "Ce n'est pas bon marché."
+      ]
     },
     {
       "fr": "C'est la moindre des choses.",
@@ -339,27 +354,53 @@
     },
     {
       "fr": "J'ai failli abandonner.",
-      "en": "I almost gave up."
+      "en": "I almost gave up.",
+      "also": [
+        "J'ai presque abandonné."
+      ]
     },
     {
       "fr": "On ne peut pas dire que ce soit réussi.",
-      "en": "You can't say it's a success."
+      "en": "You can't say it's a success.",
+      "also": [
+        "On ne peut pas dire que c'est réussi.",
+        "On ne peut pas dire que ce soit une réussite.",
+        "On ne peut pas dire que ce soit un succès."
+      ]
     },
     {
       "fr": "Heureusement que tu étais là.",
-      "en": "It's a good thing you were there."
+      "en": "It's a good thing you were there.",
+      "also": [
+        "Heureusement que vous étiez là.",
+        "Heureusement, tu étais là.",
+        "Heureusement, vous étiez là."
+      ]
     },
     {
       "fr": "Elle a laissé entendre qu'elle allait partir.",
-      "en": "She hinted that she was going to leave."
+      "en": "She hinted that she was going to leave.",
+      "also": [
+        "Elle a laissé entendre qu'elle partirait."
+      ]
     },
     {
       "fr": "Cela ne m'étonne pas.",
-      "en": "That doesn't surprise me."
+      "en": "That doesn't surprise me.",
+      "also": [
+        "Ça ne m'étonne pas.",
+        "Cela ne me surprend pas.",
+        "Ça ne me surprend pas."
+      ]
     },
     {
       "fr": "Que voulez-vous que je vous dise ?",
-      "en": "What do you want me to say?"
+      "en": "What do you want me to say?",
+      "also": [
+        "Qu'est-ce que vous voulez que je vous dise ?",
+        "Que veux-tu que je te dise ?",
+        "Qu'est-ce que tu veux que je te dise ?"
+      ]
     }
   ]
 }

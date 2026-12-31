@@ -1,0 +1,375 @@
+{
+  "id": "m16-l1",
+  "minutes": 35,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "Who, where, what changes",
+      "body": [
+        "A literary extract does not announce its idea. It shows a scene and lets you conclude. Read it in three passes, and leave the unknown words for later.",
+        "Pass one, the people: who is there, how are they related, and through whose eyes do we see? Pass two, the change: find the line where a person does something new, or where the talk turns. Pass three, the last lines: compare them with the first ones. The answer to a hard question often lies in that difference.",
+        "Many novels use the passé simple, a tense you rarely hear. You only need to recognise it: in your own writing, the passé composé does the same work. Learn to see the ordinary verb behind it. It moves the story forward as the passé composé does, and the imparfait still paints the background.",
+        "Two clues help with «il», «elle» and «ils». Verbs in -er end in «-a» or «-èrent»: «il parla», «ils parlèrent». Most others end in «-it», «-irent», «-ut» or «-urent», and often look like the past participle: «il prit» (pris), «il voulut» (voulu). Learn four odd ones by sight: «il fut» (être), «il eut» (avoir), «il fit» (faire), «il vint» (venir)."
+      ],
+      "examples": [
+        {
+          "fr": "Il posa la lettre et sortit.",
+          "en": "He put the letter down and went out.",
+          "note": "Passé simple = «Il a posé la lettre et il est sorti.»"
+        },
+        {
+          "fr": "Elle fut surprise. Ils eurent peur.",
+          "en": "She was surprised. They were frightened.",
+          "note": "«fut» is être, «eurent» is avoir"
+        },
+        {
+          "fr": "Il pleuvait. Soudain, on frappa à la porte.",
+          "en": "It was raining. Suddenly someone knocked at the door.",
+          "note": "Background, then event"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Match each verb in the passé simple with its everyday form.",
+      "pairs": [
+        {
+          "left": "il fit",
+          "right": "il a fait"
+        },
+        {
+          "left": "il fut",
+          "right": "il a été"
+        },
+        {
+          "left": "elle vint",
+          "right": "elle est venue"
+        },
+        {
+          "left": "elle vit",
+          "right": "elle a vu"
+        },
+        {
+          "left": "ils eurent",
+          "right": "ils ont eu"
+        },
+        {
+          "left": "ils prirent",
+          "right": "ils ont pris"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Find the verb behind the form: write its infinitive.",
+      "sentence": "Dans « Elle se tut et regarda la fenêtre », « se tut » vient du verbe « se ___ ».",
+      "answers": [
+        "taire"
+      ],
+      "hint": "She stopped talking.",
+      "why": "«Se tut» is the passé simple of «se taire», to stop talking. «Se tuer» would give «se tua»: -er verbs take «-a» in this form."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "Shown, not said",
+      "body": [
+        "Writers of fiction rarely name a feeling. They give you a gesture, an object or a silence. For each one, ask: why did the writer keep this detail? What would a calm person do here?",
+        "Then test your idea twice. First, find a second detail that points the same way. One detail is a guess; two make an inference. Next, check that you did not go too far. «Il relut la lettre trois fois» shows that the letter matters to him. It does not show that he will answer it.",
+        "Wrong options at this level are often one of two kinds. Some take the words literally. Others tell a bigger story than the page does."
+      ],
+      "examples": [
+        {
+          "fr": "Il retourna surveiller une casserole qui n'en avait aucun besoin.",
+          "en": "He went back to watch a pan that did not need it at all.",
+          "note": "He is avoiding a conversation."
+        },
+        {
+          "fr": "Elle répondit très vite que tout allait bien.",
+          "en": "She answered very quickly that everything was fine.",
+          "note": "«Très vite» makes us doubt it."
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "type": "match",
+      "prompt": "Match each gesture with what it suggests.",
+      "pairs": [
+        {
+          "left": "Il relut la page trois fois sans en retenir un mot.",
+          "right": "His mind is on something else."
+        },
+        {
+          "left": "Elle raccrocha et se mit à chanter.",
+          "right": "The call brought good news."
+        },
+        {
+          "left": "Il rangea les assiettes en les faisant claquer.",
+          "right": "He is angry, but does not say so."
+        },
+        {
+          "left": "Elle tendit la main vers la porte, puis la retira.",
+          "right": "She cannot decide."
+        },
+        {
+          "left": "Il regarda l'horloge pour la dixième fois.",
+          "right": "He finds the wait too long."
+        }
+      ]
+    },
+    {
+      "id": "r1",
+      "type": "read",
+      "kind": "Novel extract",
+      "text": "Quand Hélène arriva, son père avait déjà mis la table. Deux assiettes, deux verres et, au milieu, la soupière des dimanches, alors qu'on était jeudi. Il ne l'embrassa pas. Il dit que la route avait dû être mauvaise, puis il retourna surveiller une casserole qui n'en avait aucun besoin.\n\nElle posa son manteau sur la chaise du couloir. Les cartons qu'elle avait envoyés trois semaines plus tôt étaient toujours là, pliés contre le mur, encore attachés par leur ficelle.\n\n— Tu n'as pas commencé, dit-elle.\n\n— J'ai regardé par où commencer.\n\nIls mangèrent. Il parla du voisin, du gel, du chat des Tremblay, qui venait maintenant dormir dans l'atelier. Elle attendait qu'il prononce le mot, la résidence, la date, n'importe quoi. Il se leva pour chercher du pain ; il y en avait déjà sur la table.\n\nAprès le café, elle sortit de son sac le dépliant que la directrice lui avait remis : une chambre claire, un jardin, des gens souriants autour d'un jeu de cartes. Il chaussa ses lunettes et le lut du début à la fin, avec l'application qu'il mettait autrefois à vérifier ses devoirs.\n\n— C'est bien imprimé, dit-il enfin.\n\nPuis il lui demanda si elle pouvait rester jusqu'à samedi, parce qu'il fallait changer le joint du robinet et qu'à deux, on allait plus vite. Hélène savait changer un joint. Elle savait aussi qu'il n'avait jamais eu besoin de personne pour le faire. Elle regarda les cartons, la ficelle, les mains de son père posées à plat sur le dépliant, comme pour l'empêcher de s'envoler.\n\n— Jusqu'à dimanche, si tu veux, dit-elle.",
+      "question": "Que comprend-on de la demande du père, à la fin de l'extrait ?",
+      "options": [
+        "Il cherche un prétexte pour garder sa fille près de lui.",
+        "Il n'arrive plus à faire seul les petites réparations.",
+        "Il compte sur sa fille pour remplir enfin les cartons.",
+        "Il veut remettre la maison en état avant de la vendre."
+      ],
+      "answer": 0,
+      "why": "The narrator gives the clue: «il n'avait jamais eu besoin de personne pour le faire». So the tap is only a pretext. «Il n'arrive plus à faire seul» believes the father's words; the boxes and a sale are never part of what he asks."
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "Pourquoi le père fait-il cette remarque sur le dépliant ?",
+      "context": "Il chaussa ses lunettes et le lut du début à la fin, avec l'application qu'il mettait autrefois à vérifier ses devoirs.\n\n— C'est bien imprimé, dit-il enfin.",
+      "options": [
+        "Il évite de dire ce qu'il pense de la résidence.",
+        "Il se laisse séduire par la chambre et le jardin.",
+        "Il se moque du travail fait par la directrice.",
+        "Il reproche à sa fille d'avoir trop dépensé."
+      ],
+      "answer": 0,
+      "why": "He reads every word «du début à la fin», then speaks only about the printing. When the answer is beside the subject, the silence is the message. Nothing shows that he likes the place, and mockery or money would need a second clue that the text does not give."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "Que montre la réponse d'Hélène ?",
+      "context": "Elle regarda les cartons, la ficelle, les mains de son père posées à plat sur le dépliant, comme pour l'empêcher de s'envoler.\n\n— Jusqu'à dimanche, si tu veux, dit-elle.",
+      "options": [
+        "Elle a compris ce que son père n'ose pas lui dire.",
+        "Elle renonce à le faire entrer dans une résidence.",
+        "Elle craint que la réparation ne prenne plus de temps.",
+        "Elle regrette d'avoir fait une aussi longue route."
+      ],
+      "answer": 0,
+      "why": "He asks for Saturday and she offers Sunday: one day more than the pretext needs. She answers the real request. «Elle renonce» goes too far, because an extra day settles nothing about the move."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Put the sentence from a novel in order.",
+      "words": [
+        "Il fit semblant",
+        "de ne pas avoir remarqué",
+        "que sa mère",
+        "pleurait"
+      ],
+      "en": "He pretended not to have noticed that his mother was crying.",
+      "why": "«Faire semblant de» + infinitive: to pretend. In fiction it tells you that the person knows more than he shows."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "Whose thought is it?",
+      "body": [
+        "Two things make a reader lose the thread: pronouns, and thoughts with no owner.",
+        "For a pronoun, use logic before grammar. Ask who can do this action at this moment. A person who gives a thing back must have received it first.",
+        "For a thought, look for a sentence that no narrator would say calmly: a question, an exclamation, a word from speech. Many novels slip a character's thought into the story without «il pensa que». The verb often stays in the past and in the third person, but the voice is the character's. Ask who would say this aloud."
+      ],
+      "examples": [
+        {
+          "fr": "Elle ouvrit le placard. Rien ! Et les magasins qui étaient fermés !",
+          "en": "She opened the cupboard. Nothing! And the shops were closed!",
+          "note": "Her thought, in her words"
+        },
+        {
+          "fr": "Il relut le contrat. Avait-il vraiment signé cela ?",
+          "en": "He read the contract again. Had he really signed that?",
+          "note": "He is asking himself"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "Qui pense la dernière phrase ?",
+      "context": "Karim relut l'annonce. Deux ans d'expérience locale. Et comment l'obtenir, cette expérience, si personne n'acceptait de l'embaucher ?",
+      "options": [
+        "Karim, qui trouve cette exigence absurde",
+        "L'employeur, qui veut mieux le connaître",
+        "Un ami, qui l'encourage à poser sa candidature",
+        "Le narrateur, qui donne raison à l'employeur"
+      ],
+      "answer": 0,
+      "why": "«Et comment l'obtenir… ?» is a protest in a speaking voice, and it comes right after Karim rereads the ad. It is his thought, without «il pensa». The employer sets the condition, so he would not question it."
+    },
+    {
+      "id": "c4",
+      "type": "choice",
+      "prompt": "Qui regarde longtemps la photo ?",
+      "context": "Mireille tendit la photo à sa sœur. Elle la regarda longtemps, puis la lui rendit sans un mot.",
+      "options": [
+        "La sœur de Mireille",
+        "Mireille elle-même",
+        "Les deux sœurs ensemble",
+        "Une troisième femme"
+      ],
+      "answer": 0,
+      "why": "«La lui rendit» gives the answer: only the person who received the photo can give it back, so «elle» is the sister. The subject of the first sentence is not always the «elle» of the next one."
+    },
+    {
+      "id": "r2",
+      "type": "read",
+      "kind": "Novel extract",
+      "text": "Au magasin, on m'avait donné un badge sur lequel mon prénom était mal écrit. Il manquait une lettre, la première, celle que personne ici n'entendait. Je n'ai rien dit. C'était mon deuxième jour et j'avais déjà fait répéter deux fois la gérante, une femme pressée qui parlait en marchant.\n\nPendant des semaines, j'ai donc été cette autre personne. Elle était plus gaie que moi, cette Adia. Elle disait « pas de souci » et « bonne fin de journée », elle riait aux plaisanteries des clients avec une seconde de retard, le temps de les traduire. Le soir, dans l'autobus, je décrochais le badge et je redevenais quelqu'un qui cherchait ses mots.\n\nUn samedi de février, une vieille dame s'est arrêtée à ma caisse. Elle a lu mon badge, m'a regardée, puis m'a demandé comment ma mère prononçait mon nom. Il y avait sept personnes derrière elle. Je l'ai dit tout bas, avec le souffle du début. Elle l'a répété, mal, puis un peu mieux, sérieuse comme une élève. Quelqu'un a soupiré dans la file. Elle n'a pas bougé avant de l'avoir prononcé correctement.\n\nLe lendemain, j'ai pris un feutre noir et j'ai ajouté la lettre moi-même. Elle était trop grosse, un peu de travers. La gérante l'a vue tout de suite. Elle a ouvert la bouche, puis un client l'a appelée, et elle est repartie sans rien dire.\n\nOn m'a donné un badge neuf au printemps, parfaitement imprimé, avec toutes ses lettres. Il est encore dans son sachet. Je porte toujours l'autre.",
+      "question": "Que représente la lettre ajoutée au feutre ?",
+      "options": [
+        "Le besoin d'être reconnue sous son vrai nom",
+        "L'envie de provoquer une gérante trop pressée",
+        "Le souhait de ne plus faire de fautes en français",
+        "Un moyen de faire rire les clients du magasin"
+      ],
+      "answer": 0,
+      "why": "She acts the day after a customer takes the trouble to say her name «correctement». The letter gives back what the badge had taken away. The manager only sees it afterwards, so she is not the reason, and the mistake on the badge was never hers."
+    },
+    {
+      "id": "c5",
+      "type": "choice",
+      "prompt": "Pourquoi la narratrice parle-t-elle d'une « autre personne » ?",
+      "context": "Pendant des semaines, j'ai donc été cette autre personne. Elle était plus gaie que moi, cette Adia. […] elle riait aux plaisanteries des clients avec une seconde de retard, le temps de les traduire. Le soir, dans l'autobus, je décrochais le badge et je redevenais quelqu'un qui cherchait ses mots.",
+      "options": [
+        "Elle joue au travail un rôle qui n'est pas elle.",
+        "Elle remplace une collègue qui s'appelle Adia.",
+        "Elle est devenue plus gaie depuis son arrivée.",
+        "Elle cache volontairement son nom à la gérante."
+      ],
+      "answer": 0,
+      "why": "She speaks of herself as «elle», a cheerful Adia who laughs «avec une seconde de retard», and in the evening «je redevenais» someone else. The gaiety belongs to the role, not to her. She did not hide her name: the badge was misspelled, and she let it pass."
+    },
+    {
+      "id": "c6",
+      "type": "choice",
+      "prompt": "Que suggère cette fin ?",
+      "context": "On m'a donné un badge neuf au printemps, parfaitement imprimé, avec toutes ses lettres. Il est encore dans son sachet. Je porte toujours l'autre.",
+      "options": [
+        "Elle tient plus à son geste qu'à un badge parfait.",
+        "Elle trouve que son nom y est encore mal écrit.",
+        "Elle a honte du badge porté pendant l'hiver.",
+        "Elle n'ose pas dire qu'elle a reçu le nouveau."
+      ],
+      "answer": 0,
+      "why": "The new badge has «toutes ses lettres», yet it stays «dans son sachet» while she wears the one she corrected. An object kept, or left unused, often says what a character values. Shame would make her change badges at once."
+    },
+    {
+      "id": "t1",
+      "type": "tip",
+      "title": "When a page of fiction worries you",
+      "body": [
+        "In the exam, read the question first, then the extract once without stopping. Descriptions of a room or the weather can stay a little vague.",
+        "Slow down for three things: what people say, what they do with their hands or with an object, and the last two lines. Then choose the option that two details support."
+      ]
+    },
+    {
+      "id": "r3",
+      "type": "read",
+      "kind": "Novel extract",
+      "text": "Le nouveau chef de chœur avait vingt-six ans et des chaussures de ville, ce qui, à Sainte-Aude, en plein dégel, renseignait déjà sur beaucoup de choses. Il salua les choristes un par un, se trompa sur quatre prénoms, s'excusa et distribua des partitions neuves.\n\nThérèse prit la sienne et la posa sur ses genoux sans l'ouvrir. Elle chantait là depuis trente et un ans. Elle avait connu M. Caron, qui battait la mesure avec un crayon de charpentier, et dont personne, pas même sa veuve, n'avait osé déplacer le tabouret.\n\n— Nous allons commencer par quelque chose de simple, annonça le jeune homme.\n\nDe simple ! Les basses se regardèrent. On chanta donc quelque chose de simple, et on le chanta mal, avec beaucoup d'application. Thérèse n'eut pas à se donner grand mal : il lui suffit de respirer au mauvais endroit, et toute la rangée la suivit.\n\nLe jeune homme fit signe d'arrêter. Il n'avait pas l'air fâché. Il alla jusqu'au tabouret, le regarda, ne s'assit pas, et demanda si quelqu'un voulait bien lui apprendre comment on faisait, ici, avant lui.\n\nIl y eut un long silence. On entendit la neige glisser du toit.\n\nThérèse se leva, plus lentement que ses genoux ne l'exigeaient. Elle dit que M. Caron comptait toujours une mesure pour rien, que c'était une habitude idiote et qu'il fallait la garder. Puis elle ouvrit sa partition.\n\n— On reprend, dit-elle. Et cette fois, on respire après « lumière ».",
+      "question": "Pourquoi l'attitude de Thérèse change-t-elle ?",
+      "options": [
+        "Le jeune chef montre du respect pour ce qui existait avant lui.",
+        "Le jeune chef a deviné qu'elle faisait exprès de mal chanter.",
+        "Elle a pitié d'un débutant qui a perdu toute son assurance.",
+        "Elle comprend que le morceau était trop difficile pour eux."
+      ],
+      "answer": 0,
+      "why": "The turn comes when he looks at the stool, «ne s'assit pas», and asks to learn «comment on faisait, ici, avant lui». Only then does she open her score. He never accuses anyone, he does not look lost, and the piece is «simple»: the choir sang badly on purpose."
+    },
+    {
+      "id": "c7",
+      "type": "choice",
+      "prompt": "Que laisse entendre le narrateur à propos du nouveau chef ?",
+      "context": "Le nouveau chef de chœur avait vingt-six ans et des chaussures de ville, ce qui, à Sainte-Aude, en plein dégel, renseignait déjà sur beaucoup de choses.",
+      "options": [
+        "Il connaît mal l'endroit où il arrive.",
+        "Il gagne bien sa vie pour son âge.",
+        "Il s'est habillé pour plaire au groupe.",
+        "Il n'a pas l'intention de rester."
+      ],
+      "answer": 0,
+      "why": "«Des chaussures de ville» are smart leather shoes. «En plein dégel», when the ground is all mud and melting snow, they are the wrong choice. «Renseignait déjà sur beaucoup de choses» is a smile from the narrator: the village sees a stranger. Nothing here speaks of money or of leaving."
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "faire semblant de ne pas entendre",
+      "en": "to pretend not to hear"
+    },
+    {
+      "fr": "Elle s'est tue.",
+      "en": "She fell silent.",
+      "also": [
+        "Elle se tut."
+      ]
+    },
+    {
+      "fr": "Il n'a pas osé le lui dire.",
+      "en": "He did not dare tell her so.",
+      "also": [
+        "Il n'osa pas le lui dire.",
+        "Il n'a pas osé lui dire."
+      ]
+    },
+    {
+      "fr": "chercher un prétexte pour rester",
+      "en": "to look for an excuse to stay"
+    },
+    {
+      "fr": "sans un mot",
+      "en": "without a word"
+    },
+    {
+      "fr": "J'ai deviné ce qu'il voulait dire.",
+      "en": "I guessed what he meant."
+    },
+    {
+      "fr": "laisser entendre que",
+      "en": "to suggest that, without saying it"
+    },
+    {
+      "fr": "Il évite d'en parler.",
+      "en": "He avoids talking about it.",
+      "also": [
+        "Il évite de parler de ça.",
+        "Il évite de parler de cela."
+      ]
+    },
+    {
+      "fr": "faire exprès de",
+      "en": "to do something on purpose",
+      "also": [
+        "faire quelque chose exprès"
+      ]
+    },
+    {
+      "fr": "Il y a eu un long silence.",
+      "en": "There was a long silence.",
+      "also": [
+        "Il y eut un long silence."
+      ]
+    },
+    {
+      "fr": "tenir à quelque chose",
+      "en": "to care a lot about something"
+    }
+  ]
+}

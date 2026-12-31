@@ -1,0 +1,388 @@
+{
+  "id": "m15-l2",
+  "minutes": 30,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "Every piece of news has an owner",
+      "body": [
+        "A radio report mixes several voices: the journalist, an official, a witness, an expert. The hard questions check whether you know who says what. So for each piece of news, ask: who owns this?",
+        "Three signals give you the owner. Before the news: «selon», «d'après», «à en croire». Around it: «affirme», «assure», «dément», «promet». Inside the verb: the conditional. In the news, «le feu aurait pris dans la cuisine» doesn't mean “would have”. It means “reportedly”: the journalist passes on the information without confirming it.",
+        "When you hear none of these signals, only «les pompiers ont éteint le feu», the journalist gives it as a fact. Sort as you listen: fact, claim, or opinion."
+      ],
+      "examples": [
+        {
+          "fr": "L'usine a fermé hier.",
+          "en": "The factory closed yesterday.",
+          "note": "Fact, given as certain"
+        },
+        {
+          "fr": "Selon le syndicat, l'usine fermera en juin.",
+          "en": "According to the union, the factory will close in June.",
+          "note": "A claim, owned by the union"
+        },
+        {
+          "fr": "L'usine fermerait en juin.",
+          "en": "The factory is reportedly closing in June.",
+          "note": "Not confirmed"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "What kind of information does each sentence give?",
+      "pairs": [
+        {
+          "left": "Les pompiers sont arrivés vers six heures.",
+          "right": "A fact, given as certain"
+        },
+        {
+          "left": "Le feu aurait pris dans la cuisine.",
+          "right": "News that is not confirmed"
+        },
+        {
+          "left": "La mairie s'engage à répondre avant l'été.",
+          "right": "A promise"
+        },
+        {
+          "left": "Le directeur dément avoir reçu une plainte.",
+          "right": "A denial"
+        },
+        {
+          "left": "À mon avis, on a trop attendu.",
+          "right": "A personal opinion"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "You hear this on the news. What does the journalist mean?",
+      "context": "Le ministre aurait rencontré les familles des victimes lundi.",
+      "options": [
+        "People say that he met them, but it isn't confirmed.",
+        "He met them, and the journalist saw it with his own eyes.",
+        "He would meet them if they asked him to.",
+        "He is going to meet them next Monday."
+      ],
+      "answer": 0,
+      "why": "In the news, the past conditional «aurait rencontré» marks information that the journalist does not guarantee. There is no «si» in the sentence, so it is not a condition. The past participle «rencontré» shows that the meeting is not in the future."
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "The news is not confirmed. Complete with «avoir» in the form that shows it.",
+      "sentence": "D'après un témoin, le suspect ___ quitté la ville hier soir, mais la police n'a rien confirmé.",
+      "answers": [
+        "aurait"
+      ],
+      "why": "«Aurait quitté» is the past conditional, the tense of unconfirmed news. «A quitté» would present the departure as a fact, and the end of the sentence says that nothing is confirmed."
+    },
+    {
+      "id": "l1",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Un incendie s'est déclaré cette nuit dans un laboratoire de l'université. Il n'a fait aucun blessé, les pompiers l'ont confirmé ce matin. Un appareil resté allumé serait à l'origine du feu, mais l'enquête ne fait que commencer."
+        },
+        {
+          "voice": "F",
+          "text": "D'après des étudiants, plusieurs années de recherche auraient été perdues. La direction, de son côté, assure que toutes les données sont conservées dans un autre bâtiment. Les cours reprendront demain matin."
+        }
+      ],
+      "question": "Qu'est-ce qui est confirmé au sujet de cet incendie ?",
+      "options": [
+        "Personne n'a été blessé.",
+        "Un appareil l'a provoqué.",
+        "Des recherches ont été perdues.",
+        "Le bâtiment voisin a aussi brûlé."
+      ],
+      "answer": 0,
+      "why": "«Les pompiers l'ont confirmé» is about the injured: there are none. The machine («serait à l'origine») and the lost research («auraient été perdues») are in the conditional, so they are not confirmed. The other building is mentioned only as the place where the data are kept, not as a second fire."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "A figure has three parts",
+      "body": [
+        "A number alone means little. When you hear one, attach two things to it: of what, and compared with what. “Thirty” is nothing. «Trente élèves sur cent» is information.",
+        "Learn the small words by ear. «Baisser de trois mois» gives the difference. «Baisser à trois mois» gives the new level. «Un patient sur cinq» is a share, twenty per cent. «Un tiers», «le double» and «la moitié» replace a percentage. «Près de» means a little less than the figure, and «plus de» means above it.",
+        "Then ask who counted. A figure from the people who sell or defend a project is a claim, even when it is exact. A strong report often puts a second figure next to it, and the hard question is about the difference between the two."
+      ],
+      "examples": [
+        {
+          "fr": "Le délai est passé de six à quatre mois.",
+          "en": "The waiting time went from six to four months.",
+          "note": "From the old level to the new one"
+        },
+        {
+          "fr": "Il a donc baissé de deux mois, soit d'un tiers.",
+          "en": "So it fell by two months, that is, by a third.",
+          "note": "The difference"
+        },
+        {
+          "fr": "Près d'un patient sur deux attend encore.",
+          "en": "Nearly one patient in two is still waiting.",
+          "note": "A share, a little under half"
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "Twenty per cent of patients have no family doctor. Complete with one small word.",
+      "sentence": "Un patient ___ cinq n'a pas de médecin de famille.",
+      "answers": [
+        "sur"
+      ],
+      "why": "French gives a share with «sur»: «un sur cinq», one in five, or twenty per cent. English uses “in” or “out of”, which is why «dans» is a common mistake here."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "Which sentence gives the same information?",
+      "context": "Le délai est passé de douze à neuf mois.",
+      "options": [
+        "Il a baissé de trois mois.",
+        "Il a baissé à trois mois.",
+        "Il a baissé de neuf mois.",
+        "Il a augmenté de trois mois."
+      ],
+      "answer": 0,
+      "why": "From twelve to nine, the difference is three, and «de» introduces a difference. «À trois mois» would be the new level, but the new level is nine. The number went down, so «augmenté» is wrong."
+    },
+    {
+      "id": "l2",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "À Val-des-Pins, il n'y a plus de médecin depuis deux ans. Mais depuis janvier, les habitants peuvent consulter à distance, devant un écran, dans une petite salle de la mairie. Le ministère de la Santé se félicite des résultats : selon lui, neuf patients sur dix se disent satisfaits, et les déplacements vers l'hôpital ont baissé d'un tiers."
+        },
+        {
+          "voice": "F",
+          "text": "Moi, je fais partie des satisfaits. Pour renouveler une ordonnance, c'est parfait. Mais quand j'ai eu mal au ventre, le médecin m'a dit, très gentiment, qu'il ne pouvait pas m'examiner à travers un écran. J'ai fait deux heures de route."
+        },
+        {
+          "voice": "M",
+          "text": "Son cas n'est pas isolé. L'infirmière du village a tenu ses propres comptes : sur cent consultations, une trentaine se terminent par le conseil d'aller voir un médecin en personne. Ce chiffre ne figure pas dans le bilan du ministère. Interrogé à ce sujet, celui-ci promet la visite d'un médecin une semaine par mois, sans donner de date. En attendant, à Val-des-Pins, on continue de remplir les questionnaires de satisfaction."
+        }
+      ],
+      "question": "Que montre ce reportage sur les consultations à distance ?",
+      "options": [
+        "Elles sont utiles, mais le bilan officiel oublie leurs limites.",
+        "Elles ont échoué, car les patients en sont mécontents.",
+        "Elles remplacent bien l'hôpital, d'après l'infirmière.",
+        "Elles vont s'arrêter, car un médecin s'installe au village."
+      ],
+      "answer": 0,
+      "why": "Two figures face each other: the ministry's «neuf patients sur dix» and the nurse's «une trentaine» out of a hundred who still need a doctor in person. The second «ne figure pas dans le bilan». Patients are satisfied for simple needs, so it is not a failure. The nurse counts the limits and says nothing about replacing the hospital. The doctor is only a promise, for one week a month."
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "In this report, who owns this claim?",
+      "context": "Selon lui, […] les déplacements vers l'hôpital ont baissé d'un tiers.",
+      "options": [
+        "The ministry of health",
+        "The journalist, who checked it",
+        "The nurse, who kept her own count",
+        "The patient, who was satisfied"
+      ],
+      "answer": 0,
+      "why": "The claim follows «selon lui», which refers to «le ministère de la Santé». The journalist confirms nothing: he adds the figure that is missing. The nurse counted something else, the consultations that end with the advice to see a doctor in person."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Build a claim that the journalist does not confirm.",
+      "words": [
+        "Selon le maire",
+        "l'hôpital",
+        "n'aurait",
+        "jamais",
+        "reçu",
+        "de plainte"
+      ],
+      "en": "According to the mayor, the hospital has never received a complaint.",
+      "why": "The owner comes first with «selon», and the conditional «n'aurait jamais reçu» keeps the journalist's distance a second time. «Jamais» stands between «aurait» and the past participle."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "The journalist's quiet opinion",
+      "body": [
+        "Journalists seldom say “I disagree”. They choose a verb. «Il reconnaît» means that he admits something unpleasant. «Elle se félicite» means that she is pleased with her own result. «Il assure» leaves a small doubt: these are his words. «À en croire» leaves a larger one.",
+        "They also choose what comes last. Many reports end with a fact that comments on everything before it. Ask why this fact closes the report. The answer often gives you the journalist's point of view.",
+        "So keep a small table in your head: who, what they say, which figure. Then listen to the last sentence with that table in mind."
+      ],
+      "examples": [
+        {
+          "fr": "Le directeur reconnaît que les délais ont doublé.",
+          "en": "The director admits that waiting times have doubled.",
+          "note": "He would prefer not to say it"
+        },
+        {
+          "fr": "À en croire l'entreprise, le produit est sans danger.",
+          "en": "If you believe the company, the product is safe.",
+          "note": "The journalist is not convinced"
+        },
+        {
+          "fr": "Reste à savoir qui paiera.",
+          "en": "It remains to be seen who will pay.",
+          "note": "An open problem, said at the end"
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Tout est parti d'une photo : une eau brune qui coule d'un robinet. Publiée un samedi soir, avec le nom de la ville de Grand-Rocher, elle a été partagée plus de douze mille fois en deux jours. Le lundi matin, il ne restait plus une seule bouteille d'eau dans les épiceries."
+        },
+        {
+          "voice": "F",
+          "text": "Or la photo n'était pas truquée, mais elle avait été prise ailleurs, sept ans plus tôt. La mairie l'a expliqué dès le dimanche, sur son site. Son message a été lu par quatre cents personnes."
+        },
+        {
+          "voice": "M",
+          "text": "On nous reproche d'avoir réagi trop lentement. Je ne suis pas d'accord : nous avons répondu en douze heures. Seulement, nous avons répondu là où personne ne regardait."
+        },
+        {
+          "voice": "F",
+          "text": "Martin Lavoie, qui dirige les communications de la ville, a depuis changé de méthode. Une dizaine d'habitants que tout le monde connaît, dont un entraîneur de hockey, une pharmacienne et un libraire, partagent maintenant les informations vérifiées avec leurs propres contacts. Le mois dernier, une nouvelle rumeur annonçait la fermeture de l'école. Elle n'a pas tenu jusqu'au matin."
+        }
+      ],
+      "question": "D'après ce reportage, qu'est-ce qui arrête le mieux une rumeur ?",
+      "options": [
+        "Des gens connus, présents là où elle circule.",
+        "Une réponse officielle, publiée très rapidement.",
+        "Une photo authentique, qui montre la vérité.",
+        "Une enquête, pour en retrouver l'auteur."
+      ],
+      "answer": 0,
+      "why": "The town answered in twelve hours, but «là où personne ne regardait»: speed was not enough. The new method uses residents «que tout le monde connaît», and the last sentence shows that it works: the school rumour «n'a pas tenu jusqu'au matin». The photo was real, and that did not help. Nobody looks for its author."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen for the agreement at the start, then write the sentence.",
+      "text": "Interrogée à ce sujet, la ministre a refusé de répondre.",
+      "en": "When asked about this, the minister refused to answer."
+    },
+    {
+      "id": "c4",
+      "type": "choice",
+      "prompt": "What do the two verbs «reconnaît» and «assure» tell you?",
+      "context": "L'entreprise reconnaît que trois employés ont été blessés. Elle assure que la machine a été réparée depuis.",
+      "options": [
+        "The company admits the injuries, but the repair rests on its word alone.",
+        "The company denies the injuries, but the repair is certain.",
+        "The journalist has checked both the injuries and the repair.",
+        "The company is pleased with the way it handled the accident."
+      ],
+      "answer": 0,
+      "why": "«Reconnaît» presents the injuries as true and unpleasant to admit; to deny them would be «dément». «Assure» gives the repair as the company's words, which the journalist has not confirmed. Pride would be «se félicite»."
+    },
+    {
+      "id": "l4",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Une clôture, un arbre trop haut, un chien qui aboie : voilà ce qui occupe une partie des tribunaux. Depuis deux ans, dans la région, un projet propose aux voisins en conflit de rencontrer une médiatrice avant de voir un juge. C'est gratuit, et personne n'est obligé d'accepter. Selon le palais de justice, six dossiers sur dix se règlent ainsi, en cinq semaines en moyenne, contre onze mois devant un tribunal."
+        },
+        {
+          "voice": "F",
+          "text": "Ces chiffres me font plaisir, mais je m'en méfie. Les gens qui acceptent de s'asseoir à ma table ont déjà fait la moitié du chemin. Les plus fâchés, eux, ne viennent pas. On compare des dossiers qui ne se ressemblent pas."
+        },
+        {
+          "voice": "M",
+          "text": "Françoise Morel préfère parler d'un résultat qu'aucun tableau ne mesure : un an après, la plupart des voisins qu'elle rappelle se disent encore bonjour. Le ministère, lui, calcule déjà les économies et voudrait rendre ces rencontres obligatoires partout. L'idée n'enchante guère la médiatrice : on peut, dit-elle, obliger quelqu'un à venir, pas à écouter."
+        }
+      ],
+      "question": "Quelle est l'attitude de la médiatrice envers ce projet ?",
+      "options": [
+        "Elle y croit, mais elle se méfie des conclusions rapides.",
+        "Elle en doute, car les accords durent rarement longtemps.",
+        "Elle souhaite qu'il devienne obligatoire pour tous.",
+        "Elle le défend surtout pour les économies qu'il permet."
+      ],
+      "answer": 0,
+      "why": "She values the project: neighbours «se disent encore bonjour» a year later, so the agreements last. But she distrusts the figures («je m'en méfie») and the obligation («n'enchante guère»). The savings and the wish to make it compulsory belong to the ministry, not to her."
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "Selon le ministère, les délais ont baissé d'un tiers.",
+      "en": "According to the ministry, waiting times have fallen by a third.",
+      "also": [
+        "D'après le ministère, les délais ont baissé d'un tiers.",
+        "Selon le ministère, les délais ont diminué d'un tiers."
+      ]
+    },
+    {
+      "fr": "Le feu aurait pris dans la cuisine.",
+      "en": "The fire reportedly started in the kitchen.",
+      "also": [
+        "Le feu aurait commencé dans la cuisine.",
+        "L'incendie aurait commencé dans la cuisine."
+      ]
+    },
+    {
+      "fr": "Un patient sur cinq n'a pas de médecin de famille.",
+      "en": "One patient in five has no family doctor."
+    },
+    {
+      "fr": "Le délai est passé de douze à neuf mois.",
+      "en": "The waiting time went from twelve to nine months.",
+      "also": [
+        "Le délai est passé de douze mois à neuf mois."
+      ]
+    },
+    {
+      "fr": "Son cas n'est pas isolé.",
+      "en": "Her case is not an isolated one."
+    },
+    {
+      "fr": "L'enquête ne fait que commencer.",
+      "en": "The investigation is only beginning.",
+      "also": [
+        "L'enquête commence à peine."
+      ]
+    },
+    {
+      "fr": "À en croire l'entreprise, tout va bien.",
+      "en": "If you believe the company, all is well.",
+      "also": [
+        "Si l'on en croit l'entreprise, tout va bien.",
+        "Si on en croit l'entreprise, tout va bien."
+      ]
+    },
+    {
+      "fr": "Ces chiffres me font plaisir, mais je m'en méfie.",
+      "en": "These figures please me, but I am wary of them."
+    },
+    {
+      "fr": "Reste à savoir qui paiera.",
+      "en": "It remains to be seen who will pay.",
+      "also": [
+        "Il reste à savoir qui paiera.",
+        "Reste à savoir qui va payer.",
+        "Reste à savoir qui payera."
+      ]
+    },
+    {
+      "fr": "Le directeur dément avoir reçu une plainte.",
+      "en": "The director denies having received a complaint.",
+      "also": [
+        "Le directeur nie avoir reçu une plainte."
+      ]
+    }
+  ]
+}

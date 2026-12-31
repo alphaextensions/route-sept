@@ -1,0 +1,432 @@
+{
+  "id": "m14-l3",
+  "minutes": 30,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "Before an infinitive: «à», «de» or nothing",
+      "body": [
+        "In English, a verb is followed by “to” or by “-ing”. In French, the first verb decides: «à», «de» or nothing. The meaning rarely tells you which, so learn each verb with its little word, as one piece: not «réussir», but «réussir à faire».",
+        "A first group takes «à»: «réussir à», «parvenir à» (to manage to), «commencer à», «apprendre à», «chercher à», «hésiter à», «s'engager à», «tenir à» (to be keen to), «aider quelqu'un à».",
+        "«De» is the largest group: «essayer de», «décider de», «refuser de», «accepter de», «éviter de», «oublier de», «risquer de», «arrêter de», «empêcher quelqu'un de».",
+        "Nothing comes after verbs of wish and ability, and a few others: «vouloir», «pouvoir», «devoir», «savoir», «aimer», «préférer», «espérer», «souhaiter», «compter» (to plan to), «oser» (to dare)."
+      ],
+      "examples": [
+        {
+          "fr": "Elle a réussi à obtenir un rendez-vous.",
+          "en": "She managed to get an appointment.",
+          "note": "«à»"
+        },
+        {
+          "fr": "Ils ont refusé de signer.",
+          "en": "They refused to sign.",
+          "note": "«de»"
+        },
+        {
+          "fr": "Je compte rester au Manitoba.",
+          "en": "I plan to stay in Manitoba.",
+          "note": "nothing"
+        },
+        {
+          "fr": "Il m'a aidé à remplir le formulaire.",
+          "en": "He helped me fill in the form.",
+          "note": "English has no “to” here, French has «à»"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Which little word comes before an infinitive?",
+      "pairs": [
+        {
+          "left": "réussir",
+          "right": "à"
+        },
+        {
+          "left": "hésiter",
+          "right": "à"
+        },
+        {
+          "left": "éviter",
+          "right": "de"
+        },
+        {
+          "left": "risquer",
+          "right": "de"
+        },
+        {
+          "left": "espérer",
+          "right": "no preposition"
+        },
+        {
+          "left": "oser",
+          "right": "no preposition"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Complete with one word.",
+      "sentence": "Beaucoup de clients hésitent ___ poser des questions à leur banque.",
+      "answers": [
+        "à"
+      ],
+      "why": "It is «hésiter à faire». The verb decides, not the meaning: «refuser», for example, takes «de»."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "Complete with one word.",
+      "sentence": "La loi empêche les propriétaires ___ refuser un locataire en raison de son origine.",
+      "answers": [
+        "de"
+      ],
+      "why": "It is «empêcher quelqu'un de faire». English says “prevent from doing”; French uses «de» and an infinitive."
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "Complete the sentence.",
+      "context": "Karim espère ___ la citoyenneté l'an prochain.",
+      "options": [
+        "obtenir",
+        "d'obtenir",
+        "à obtenir",
+        "pour obtenir"
+      ],
+      "answer": 0,
+      "why": "«Espérer» takes an infinitive with nothing in between, like «vouloir» and «souhaiter». «De» would be right after «essayer», «à» after «réussir», and «pour» introduces a purpose, not what you hope for."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "Before a noun: beware of English",
+      "body": [
+        "The same method works with nouns: learn «quelqu'un» (someone) or «quelque chose» (something) with the verb. The traps are the verbs where French and English differ.",
+        "Nothing in French, a small word in English: «attendre un appel» (wait for), «chercher un emploi» (look for), «écouter la radio» (listen to), «regarder la carte» (look at), «payer le loyer» (pay for).",
+        "A small word in French, nothing in English: «répondre à une question», «téléphoner à un ami», «assister à une réunion» (attend), «renoncer à un projet» (give up), «se servir d'un outil» (use), «se souvenir d'un nom», «manquer de temps» (lack), «se méfier d'une offre» (distrust).",
+        "Many verbs of speech take two parts: «à» and the person, «de» and the action. «Demander», «conseiller», «permettre», «interdire», «promettre»: «je conseille à Paul de porter plainte». As the person comes after «à», the pronoun is «lui» or «leur»: «je lui conseille de…»."
+      ],
+      "examples": [
+        {
+          "fr": "Nous attendons la décision du juge.",
+          "en": "We are waiting for the judge's decision.",
+          "note": "no «pour»"
+        },
+        {
+          "fr": "J'ai assisté au procès.",
+          "en": "I attended the trial.",
+          "note": "«à» + «le» = «au»"
+        },
+        {
+          "fr": "La région manque de médecins.",
+          "en": "The region is short of doctors.",
+          "note": "«de» alone, without «des»"
+        },
+        {
+          "fr": "On a interdit aux visiteurs de filmer.",
+          "en": "Visitors were forbidden to film.",
+          "note": "«à» someone, «de» do something"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "Complete the sentence about a mortgage.",
+      "context": "Avant de signer, nous ___ la réponse de la banque.",
+      "options": [
+        "attendons",
+        "attendons pour",
+        "attendons à",
+        "attendons de"
+      ],
+      "answer": 0,
+      "why": "«Attendre» takes its object directly: «attendre une réponse». «Pour» copies the English “wait for”. «S'attendre à», with a reflexive pronoun, is another verb: “to expect”. «Attendre de» comes before an infinitive: «nous attendons de voir le contrat»."
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "A woman is speaking. Which words complete her sentence?",
+      "context": "Mon médecin ___ demander un deuxième avis.",
+      "options": [
+        "m'a conseillé de",
+        "m'a conseillé à",
+        "m'a conseillée de",
+        "m'a conseillé pour"
+      ],
+      "answer": 0,
+      "why": "It is «conseiller à quelqu'un de faire quelque chose», so «de» comes before the infinitive, not «à» or «pour». «M'» stands for «à moi», an indirect object, so the participle doesn't change even for a woman: «conseillé», not «conseillée»."
+    },
+    {
+      "id": "g3",
+      "type": "gap",
+      "prompt": "Complete with one word.",
+      "sentence": "Cet article manque ___ sources fiables.",
+      "answers": [
+        "de"
+      ],
+      "why": "«Manquer de quelque chose» means not to have enough of it. It is followed by «de» alone, even before a plural: «manquer de sources», like «beaucoup de sources»."
+    },
+    {
+      "id": "g4",
+      "type": "gap",
+      "prompt": "Complete with one word.",
+      "sentence": "Plus de deux cents personnes ont assisté ___ la conférence sur les vaccins.",
+      "answers": [
+        "à"
+      ],
+      "why": "«Assister à» means “to attend”. English has no preposition here, and that is why it is often forgotten. «Assister quelqu'un», with nothing, means “to assist someone”."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Report the clinic's request.",
+      "words": [
+        "On demande aux patients",
+        "de",
+        "ne pas",
+        "se présenter sans",
+        "rendez-vous"
+      ],
+      "en": "Patients are asked not to come without an appointment.",
+      "why": "It is «demander à quelqu'un de faire». Before an infinitive, «ne pas» stays together: «de ne pas se présenter»."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "From the preposition to the pronoun",
+      "body": [
+        "Once you know the preposition, the pronoun follows. «À» and a thing or an idea gives «y»: «je m'intéresse à ce débat» becomes «je m'y intéresse». «De» and a thing or an idea gives «en»: «je me sers de cet outil» becomes «je m'en sers». No preposition gives «le», «la» or «les».",
+        "«Y» and «en» can stand for a whole action: «Vous attendiez-vous à perdre ? — Non, je ne m'y attendais pas.»",
+        "For people after «à», most verbs of contact take «lui» or «leur»: «je lui réponds», «je leur téléphone». But a few verbs keep «à» and a strong pronoun: «penser à», «tenir à», and reflexive verbs such as «s'intéresser à», «s'habituer à». You say «je pense à elle», «je m'intéresse à eux». In speech, «y» is sometimes heard for a person, «j'y pense», but careful French avoids it.",
+        "For people after «de», keep «de» in careful French: «je me souviens de lui». So always ask two questions: which preposition, and is it a person?"
+      ],
+      "examples": [
+        {
+          "fr": "Ce projet ? Elle y a renoncé.",
+          "en": "That project? She has given it up.",
+          "note": "«renoncer à» + thing"
+        },
+        {
+          "fr": "Le dossier ? Je m'en occupe.",
+          "en": "The file? I am taking care of it.",
+          "note": "«s'occuper de» + thing"
+        },
+        {
+          "fr": "Les enfants ? Je m'occupe d'eux.",
+          "en": "The children? I look after them.",
+          "note": "«s'occuper de» + people"
+        },
+        {
+          "fr": "Ta tante ? Je lui ai téléphoné.",
+          "en": "Your aunt? I phoned her.",
+          "note": "«téléphoner à» + person"
+        }
+      ]
+    },
+    {
+      "id": "g5",
+      "type": "gap",
+      "prompt": "Answer with the right pronoun.",
+      "sentence": "— Vous attendiez-vous à cette décision ? — Non, je ne m'___ attendais pas du tout.",
+      "answers": [
+        "y"
+      ],
+      "why": "It is «s'attendre à quelque chose». «À» and a thing gives «y»: «je ne m'y attendais pas»."
+    },
+    {
+      "id": "g6",
+      "type": "gap",
+      "prompt": "Answer with the right pronoun.",
+      "sentence": "— Tu te sers encore de cette application ? — Oui, je m'___ sers tous les jours.",
+      "answers": [
+        "en"
+      ],
+      "why": "It is «se servir de quelque chose». «De» and a thing gives «en»: «je m'en sers»."
+    },
+    {
+      "id": "c4",
+      "type": "choice",
+      "prompt": "Complete the answer in careful French.",
+      "context": "— Yasmine pense-t-elle souvent à sa grand-mère ? — Oui, elle ___.",
+      "options": [
+        "pense souvent à elle",
+        "lui pense souvent",
+        "y pense souvent",
+        "la pense souvent"
+      ],
+      "answer": 0,
+      "why": "«Penser à» keeps «à» and a strong pronoun for a person: «à elle». You may hear «elle y pense» for a person in speech, but careful French keeps «y» for things and ideas. «Lui» works with verbs of contact, such as «lui parler», and «la» would need a verb without a preposition."
+    },
+    {
+      "id": "c5",
+      "type": "choice",
+      "prompt": "Choose the right answer to the question.",
+      "context": "— As-tu répondu à la propriétaire ?",
+      "options": [
+        "Oui, je lui ai répondu ce matin.",
+        "Oui, je l'ai répondue ce matin.",
+        "Oui, j'y ai répondu ce matin.",
+        "Oui, j'en ai répondu ce matin."
+      ],
+      "answer": 0,
+      "why": "It is «répondre à quelqu'un», a verb of contact, so a person becomes «lui», man or woman. «J'y ai répondu» would be right for a letter, «l'» needs a verb without a preposition, and «en» needs «de»."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen for the small word after the verb, then write the sentence.",
+      "text": "Je me méfie des offres trop belles pour être vraies.",
+      "en": "I am wary of offers that are too good to be true."
+    },
+    {
+      "id": "l1",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Docteur Lavoie, vos patients cherchent souvent leurs symptômes sur Internet. Cela vous dérange ?"
+        },
+        {
+          "voice": "M",
+          "text": "Non, je m'y suis habitué. Au début, j'essayais de les en empêcher. C'était inutile : ils le faisaient quand même, mais ils n'osaient plus m'en parler."
+        },
+        {
+          "voice": "F",
+          "text": "Et maintenant ?"
+        },
+        {
+          "voice": "M",
+          "text": "Je leur demande ce qu'ils ont lu, et nous en discutons. Ce qui m'inquiète, ce sont ceux qui renoncent à un traitement à cause d'une vidéo. Ceux-là, je les rappelle moi-même."
+        },
+        {
+          "voice": "F",
+          "text": "Vous leur conseillez des sites ?"
+        },
+        {
+          "voice": "M",
+          "text": "Oui, deux ou trois. Mais je les encourage surtout à me poser leurs questions."
+        }
+      ],
+      "question": "Qu'est-ce que le médecin a cessé de faire ?",
+      "options": [
+        "Décourager les recherches sur Internet.",
+        "Discuter des lectures de ses patients.",
+        "Rappeler lui-même certains patients.",
+        "Recommander quelques sites."
+      ],
+      "answer": 0,
+      "why": "In «j'essayais de les en empêcher», «en» stands for looking up symptoms online. «Au début» and the imparfait place this in the past, and he now says «je m'y suis habitué». He still does the other three: «nous en discutons», «je les rappelle moi-même», and «oui, deux ou trois» for the sites."
+    },
+    {
+      "id": "t1",
+      "type": "tip",
+      "title": "A shorter task 3",
+      "body": [
+        "In the exam, speaking task 3 lasts 4 minutes 30, with no preparation, and the examiner may interrupt with questions. Here you speak for 2 minutes 30, without interruption, so that you can listen for your verbs and their prepositions.",
+        "Keep the same shape as in the exam: your position, two reasons with examples, the other side, and a close. When you feel ready, take the question again and speak for the full time."
+      ]
+    },
+    {
+      "id": "s1",
+      "type": "speak",
+      "task": 3,
+      "prompt": "Selon vous, l'école doit-elle apprendre aux enfants à reconnaître les fausses nouvelles ? Donnez votre opinion et défendez-la.",
+      "prepSeconds": 0,
+      "seconds": 150,
+      "ideas": [
+        "Your position in one or two sentences",
+        "How children use the Internet: «se servir de»",
+        "What school can do: «aider à», «apprendre à», «empêcher de»",
+        "An example of a class exercise: «demander aux élèves de»",
+        "The other side: it is the parents' job, «s'occuper de»",
+        "Your close, with «renoncer à» or «il suffit de»"
+      ],
+      "checklist": [
+        "I gave my position in the first two sentences.",
+        "Each of my reasons has an example or a result.",
+        "I granted one point and answered it.",
+        "I used at least four verbs with «à» or «de», each with the right word.",
+        "I used «y» or «en» at least once to avoid a repetition.",
+        "I finished with a closing sentence."
+      ],
+      "modelAnswer": "Oui, je suis convaincu que l'école doit apprendre aux enfants à reconnaître les fausses nouvelles, et cela dès le primaire.\n\nD'abord, les jeunes se servent d'Internet tous les jours, souvent seuls. On ne peut pas les empêcher d'y aller, mais on peut les aider à réfléchir. Par exemple, l'enseignante de mon fils demande à ses élèves de comparer deux articles sur le même sujet. Ils cherchent la date, l'auteur et les preuves. Maintenant, mon fils se méfie des titres trop spectaculaires, et il m'en parle à la maison. L'an dernier, il croyait tout ce qu'il voyait sur son téléphone ; aujourd'hui, il hésite à partager une nouvelle sans en connaître la source.\n\nEnsuite, toute la société en profite. Quand les gens croient n'importe quoi, ils risquent de refuser un traitement utile ou de perdre leur argent. Une de mes voisines, par exemple, a renoncé à voir son médecin à cause d'une vidéo. Elle a compris son erreur, mais elle a perdu plusieurs mois. Un enfant qui a appris à vérifier une information s'en souviendra à l'âge adulte.\n\nCertes, on peut me répondre que c'est aux parents de s'en occuper. Je suis d'accord, ils doivent y participer. Cependant, certains manquent de temps, et l'école permet à tous les enfants d'avoir les mêmes chances.\n\nEn résumé, il ne s'agit pas d'ajouter une matière difficile : il suffit de consacrer une heure par semaine à ces exercices. Si nous renonçons à le faire, nous laisserons les enfants se débrouiller seuls."
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "Elle a réussi à obtenir un rendez-vous.",
+      "en": "She managed to get an appointment.",
+      "also": [
+        "Elle est parvenue à obtenir un rendez-vous."
+      ]
+    },
+    {
+      "fr": "Ils ont refusé de signer.",
+      "en": "They refused to sign.",
+      "also": [
+        "Elles ont refusé de signer."
+      ]
+    },
+    {
+      "fr": "Je compte rester ici.",
+      "en": "I plan to stay here.",
+      "also": [
+        "J'ai l'intention de rester ici."
+      ]
+    },
+    {
+      "fr": "On m'a conseillé de demander un deuxième avis.",
+      "en": "I was advised to ask for a second opinion."
+    },
+    {
+      "fr": "Nous attendons la réponse de la banque.",
+      "en": "We are waiting for the bank's answer.",
+      "also": [
+        "On attend la réponse de la banque."
+      ]
+    },
+    {
+      "fr": "Plus de cent personnes ont assisté à la réunion.",
+      "en": "More than a hundred people attended the meeting.",
+      "also": [
+        "Plus d'une centaine de personnes ont assisté à la réunion."
+      ]
+    },
+    {
+      "fr": "La région manque de médecins.",
+      "en": "The region is short of doctors."
+    },
+    {
+      "fr": "Je ne m'y attendais pas.",
+      "en": "I wasn't expecting that."
+    },
+    {
+      "fr": "Je m'en occupe.",
+      "en": "I'll take care of it.",
+      "also": [
+        "Je vais m'en occuper.",
+        "Je m'en occuperai."
+      ]
+    },
+    {
+      "fr": "Je pense souvent à elle.",
+      "en": "I often think of her."
+    },
+    {
+      "fr": "Elle a renoncé à son projet.",
+      "en": "She gave up her plan."
+    },
+    {
+      "fr": "Je me méfie de ce site.",
+      "en": "I don't trust this website.",
+      "also": [
+        "Je ne fais pas confiance à ce site."
+      ]
+    }
+  ]
+}

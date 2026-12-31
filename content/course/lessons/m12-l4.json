@@ -8,8 +8,9 @@
       "title": "Read four results, not one",
       "body": [
         "The French name for a result document is «l'attestation de résultats». Look at one skill at a time. If your goal is NCLC 7 in each skill, a strong one doesn't make up for a weaker one, and an average can hide the skill that needs work.",
-        "Take three steps. First, find the current official table that links TCF Canada results to NCLC levels. Use the official site, not a copy on a forum. Second, find your level for each skill. Third, write one word beside it: above, at, or below.",
-        "Give yourself a day before you decide anything. A result shows what you did on one day. It doesn't say why, and it doesn't measure your effort."
+        "On the exam's scales, NCLC 7 is 458 to 502 in listening, 453 to 498 in reading, and 10 to 11 out of 20 in speaking and in writing. A result below the range is below NCLC 7, and a result above it is a higher level.",
+        "Take three steps. First, check these figures against the current official table, because we wrote them down at the start of 2027 and a table can change. Use the official site, not a copy on a forum. Second, find your level for each skill. Third, write one word beside it: above, at, or below.",
+        "Give yourself a day before you decide anything. A result shows what you did on one day. It doesn't say why, and it doesn't measure your effort. This course works toward NCLC 7, and the way there is longer for some people than for others: it depends on where you started and on the hours you could give."
       ],
       "examples": [
         {
@@ -26,6 +27,11 @@
           "fr": "Je suis en dessous de mon objectif en expression écrite.",
           "en": "I'm below my goal in writing.",
           "note": "below"
+        },
+        {
+          "fr": "J'ai obtenu 470 points en compréhension orale.",
+          "en": "I got 470 points in listening.",
+          "note": "between 458 and 502: NCLC 7"
         }
       ]
     },
@@ -101,7 +107,7 @@
       "body": [
         "If several skills are below your goal, start with one. Choose the one you can work on most often in your week, or the one that is closest to your goal. Keep the others alive with a little practice.",
         "Then look for the cause. Do one timed task in that skill and ask what slowed you down: the language, the method or the clock? «Je manque de vocabulaire» is an easy answer, and it is often not the real one.",
-        "Last, choose a habit that treats that cause, and go back to the modules that train it: listening is in modules 2 and 9, reading in 3 and 10, writing in 5 and 8, speaking in 6 and 11, and grammar in 4 and 7."
+        "Last, choose a habit that treats that cause, and go back to the modules that train it: listening is in modules 2 and 9, reading in 3 and 10, writing in 5 and 8, speaking in 6 and 11, and grammar in 4 and 7. The later modules with the same names go further."
       ],
       "examples": [
         {
@@ -268,39 +274,80 @@
     },
     {
       "fr": "J'ai atteint mon objectif partout, sauf en expression écrite.",
-      "en": "I reached my goal everywhere except in writing."
+      "en": "I reached my goal everywhere except in writing.",
+      "also": [
+        "J'ai atteint mon objectif partout, excepté en expression écrite.",
+        "J'ai atteint mon objectif partout, sauf à l'écrit."
+      ]
     },
     {
       "fr": "Je suis juste en dessous de mon objectif.",
-      "en": "I'm slightly below my goal."
+      "en": "I'm slightly below my goal.",
+      "also": [
+        "Je suis un peu en dessous de mon objectif.",
+        "Je suis légèrement en dessous de mon objectif.",
+        "Je suis juste au-dessous de mon objectif."
+      ]
     },
     {
       "fr": "C'est à l'écrit que j'ai le plus de progrès à faire.",
-      "en": "Writing is where I have the most progress to make."
+      "en": "Writing is where I have the most progress to make.",
+      "also": [
+        "C'est en expression écrite que j'ai le plus de progrès à faire."
+      ]
     },
     {
       "fr": "Ce qui me freine, c'est la gestion du temps.",
-      "en": "What holds me back is managing my time."
+      "en": "What holds me back is managing my time.",
+      "also": [
+        "Ce qui me freine, c'est la gestion de mon temps."
+      ]
     },
     {
       "fr": "Si j'avais mieux géré mon temps, j'aurais terminé.",
-      "en": "If I had managed my time better, I would have finished."
+      "en": "If I had managed my time better, I would have finished.",
+      "also": [
+        "Si j'avais mieux géré mon temps, j'aurais fini."
+      ]
     },
     {
       "fr": "Je tiens à te remercier pour ton aide.",
-      "en": "I really want to thank you for your help."
+      "en": "I really want to thank you for your help.",
+      "also": [
+        "Je tiens à te remercier de ton aide.",
+        "Je tiens à vous remercier pour votre aide.",
+        "Je tiens à vous remercier de votre aide."
+      ]
     },
     {
       "fr": "Désormais, je m'entraîne avec un minuteur.",
-      "en": "From now on, I practise with a timer."
+      "en": "From now on, I practise with a timer.",
+      "also": [
+        "Désormais, je m'entraîne avec une minuterie.",
+        "Dorénavant, je m'entraîne avec un minuteur.",
+        "À partir de maintenant, je m'entraîne avec un minuteur.",
+        "À partir de maintenant, je m'entraîne avec une minuterie."
+      ]
     },
     {
       "fr": "Je me permets de vous écrire au sujet de mon attestation.",
-      "en": "I'm writing to you about my result document."
+      "en": "I'm writing to you about my result document.",
+      "also": [
+        "Je vous écris au sujet de mon attestation.",
+        "Je vous écris à propos de mon attestation.",
+        "Je vous écris concernant mon attestation.",
+        "Je me permets de vous écrire à propos de mon attestation."
+      ]
     },
     {
       "fr": "Pourriez-vous m'indiquer la marche à suivre ?",
-      "en": "Could you tell me what I need to do?"
+      "en": "Could you tell me what I need to do?",
+      "also": [
+        "Est-ce que vous pourriez m'indiquer la marche à suivre ?",
+        "Vous pourriez m'indiquer la marche à suivre ?",
+        "Pourriez-vous me dire ce que je dois faire ?",
+        "Pourriez-vous me dire quoi faire ?"
+      ]
     }
   ]
 }

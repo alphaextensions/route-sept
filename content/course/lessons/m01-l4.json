@@ -3,11 +3,11 @@
   "minutes": 30,
   "steps": [
     {
-      "id": "e1", "type": "explain", "title": "Listening: question, scene, turn, choice",
+      "id": "e1", "type": "explain", "title": "Listening: choices, scene, turn, question",
       "body": [
         "You hear a recording once, so you need a plan before it starts. Use four moves.",
-        "Question: if it is in front of you, read it and say what kind of answer it expects. Scene: in the first seconds, work out who is speaking to whom. Turn: listen for words such as «mais», «par contre» or «finalement». Plans often change there, and the answer is often close by.",
-        "Choice: pick the option that says what the person meant, then let it go. The next recording needs all of you."
+        "Choices: if the four choices are printed, look at them quickly and guess the subject. Scene: in the first seconds, work out who is speaking to whom. Turn: listen for words such as «mais», «par contre» or «finalement». Plans often change there, and the answer is often close by.",
+        "Question: it comes after the recording, so don't look for it before. Hear what kind of answer it wants, pick the option that says what the person meant, then let it go. The next recording needs all of you."
       ],
       "examples": [
         { "fr": "On avait dit samedi, mais je ne suis plus libre.", "en": "We had said Saturday, but I'm no longer free.", "note": "«mais»: the plan falls through" },
@@ -15,7 +15,7 @@
       ]
     },
     {
-      "id": "c1", "type": "choice", "prompt": "Move 1, the question. Which option has the right shape to answer it?",
+      "id": "c1", "type": "choice", "prompt": "Move 4, the question. You hear it after the recording. Which option has the right shape to answer it?",
       "context": "Pourquoi Thomas téléphone-t-il à la clinique ?",
       "options": ["Pour changer l'heure de son rendez-vous", "À la clinique du centre-ville", "Demain matin, vers neuf heures", "Avec le téléphone de sa sœur"],
       "answer": 0,
@@ -23,10 +23,10 @@
     },
     {
       "id": "c2", "type": "choice", "prompt": "Move 3, the turn. Answer the question: «Comment Inès va-t-elle à Québec ?»",
-      "context": "Inès : « Je voulais prendre le train de midi, mais il est complet. Mon frère m'a proposé sa voiture. Finalement, je pars en autocar, c'est moins fatigant. »",
+      "context": "Inès : « L'avion, c'est trop cher. Je voulais prendre le train de midi, mais il est complet. Mon frère m'a proposé sa voiture. Finalement, je pars en autocar, c'est moins fatigant. »",
       "options": ["En autocar", "En voiture", "En train", "En avion"],
       "answer": 0,
-      "why": "The train and the car are both mentioned, but «finalement» introduces the decision: «je pars en autocar»."
+      "why": "The plane, the train and the car are all mentioned, but «finalement» introduces the decision: «je pars en autocar»."
     },
     {
       "id": "l1", "type": "listen",
@@ -113,7 +113,7 @@
     {
       "id": "d1", "type": "dictation", "prompt": "Listen for the turn, then type the whole sentence.",
       "text": "Le train est complet, mais il reste des places dans l'autocar.",
-      "en": "The train is full, but there are seats left on the coach."
+      "en": "The train is full, but there are seats left on the bus."
     },
     {
       "id": "t1", "type": "tip", "title": "Now under the clock",
@@ -138,33 +138,33 @@
         "Il n'a pas encore pu le visiter."
       ],
       "answer": 0,
-      "why": "The turn is «mais le chauffage n'est pas compris»: heating is not included, so he would pay for it as well. The rent itself is «raisonnable» and the flat is «lumineux»."
+      "why": "The turn is «mais le chauffage n'est pas compris»: heating is not included, so he would pay for it as well. The rent itself is «raisonnable» and the apartment is «lumineux»."
     },
     {
       "id": "r2", "type": "read", "kind": "Courriel",
-      "text": "Bonjour à toutes et à tous,\n\nNous testons la semaine de quatre jours depuis six mois. Vous êtes nombreux à vous sentir moins fatigués, et nos clients sont toujours satisfaits. Nous devions prendre une décision en juin. Cependant, l'été est une période calme, et nous voulons aussi voir comment cette organisation fonctionne pendant les mois les plus chargés. L'essai continue donc jusqu'à la fin du mois de décembre. D'ici là, chacun garde son jour de congé habituel.\n\nMerci de votre collaboration,\nÉlise Tremblay, directrice",
-      "question": "Pourquoi la direction attend-elle avant de décider ?",
+      "text": "Bonjour à toutes et à tous,\n\nDepuis six mois, notre clinique propose des rendez-vous par vidéo. Vous êtes nombreux à gagner du temps, et nos médecins sont satisfaits. Nous devions prendre une décision en juin. Cependant, l'été est une période calme, et nous voulons aussi voir comment ce service fonctionne en hiver, quand les malades sont beaucoup plus nombreux. L'essai continue donc jusqu'à la fin du mois de février. D'ici là, vous pouvez toujours choisir entre la vidéo et une visite à la clinique.\n\nMerci de votre confiance,\nÉlise Tremblay, directrice",
+      "question": "Pourquoi la clinique attend-elle avant de décider ?",
       "options": [
-        "Elle veut observer une période plus occupée.",
-        "Elle a reçu des plaintes de certains clients.",
-        "Elle pense que les employés sont trop fatigués.",
+        "Elle veut observer une période plus chargée.",
+        "Elle a reçu des plaintes de certains patients.",
+        "Elle pense que les médecins sont trop fatigués.",
         "Elle préfère prendre sa décision pendant l'été."
       ],
       "answer": 0,
-      "why": "After the turn «cependant», the proof is «voir comment cette organisation fonctionne pendant les mois les plus chargés». «Chargés» and «occupée» express the same idea. Clients are «satisfaits» and staff «moins fatigués»."
+      "why": "After the turn «cependant», the proof is «voir comment ce service fonctionne en hiver, quand les malades sont beaucoup plus nombreux»: that is «une période plus chargée». Patients gain time, and the doctors are «satisfaits»."
     }
   ],
   "phrases": [
-    { "fr": "Finalement, je pars en autocar.", "en": "In the end, I'm going by coach." },
-    { "fr": "On avait dit samedi.", "en": "We had said Saturday." },
-    { "fr": "Il n'y a plus de places.", "en": "There are no seats left." },
-    { "fr": "La réunion est reportée.", "en": "The meeting is postponed." },
-    { "fr": "Le chauffage n'est pas compris.", "en": "Heating is not included." },
-    { "fr": "Ça change tout.", "en": "That changes everything." },
-    { "fr": "Est-ce que tu peux quand même venir ?", "en": "Can you still come?" },
-    { "fr": "En raison de travaux, l'entrée est fermée.", "en": "The entrance is closed because of construction work." },
-    { "fr": "Veuillez passer par l'autre porte.", "en": "Please use the other door." },
+    { "fr": "Finalement, je pars en autocar.", "en": "In the end, I'm going by bus.", "also": ["Finalement, je pars en autobus.", "Finalement, je pars en bus.", "Finalement, j'y vais en autocar.", "Finalement, j'y vais en autobus.", "Finalement, j'y vais en bus.", "Finalement, je prends l'autocar."] },
+    { "fr": "On avait dit samedi.", "en": "We had said Saturday.", "also": ["Nous avions dit samedi."] },
+    { "fr": "Il n'y a plus de places.", "en": "There are no seats left.", "also": ["Il n'y a plus de place.", "Il ne reste plus de places.", "Il ne reste plus de place.", "Il ne reste aucune place.", "Il n'y a plus aucune place."] },
+    { "fr": "La réunion est reportée.", "en": "The meeting is postponed.", "also": ["La réunion est remise à plus tard.", "La réunion est repoussée.", "La réunion a été reportée."] },
+    { "fr": "Le chauffage n'est pas compris.", "en": "Heating is not included.", "also": ["Le chauffage n'est pas inclus."] },
+    { "fr": "Ça change tout.", "en": "That changes everything.", "also": ["Cela change tout."] },
+    { "fr": "Est-ce que tu peux quand même venir ?", "en": "Can you still come?", "also": ["Tu peux quand même venir ?", "Peux-tu quand même venir ?", "Est-ce que vous pouvez quand même venir ?", "Pouvez-vous quand même venir ?", "Vous pouvez quand même venir ?", "Est-ce que tu peux toujours venir ?"] },
+    { "fr": "En raison de travaux, l'entrée est fermée.", "en": "The entrance is closed because of construction work.", "also": ["L'entrée est fermée en raison de travaux.", "L'entrée est fermée en raison des travaux.", "L'entrée est fermée à cause de travaux.", "L'entrée est fermée à cause des travaux.", "En raison des travaux, l'entrée est fermée.", "À cause des travaux, l'entrée est fermée."] },
+    { "fr": "Veuillez passer par l'autre porte.", "en": "Please use the other door.", "also": ["Veuillez utiliser l'autre porte.", "Veuillez prendre l'autre porte.", "Merci de passer par l'autre porte.", "Merci d'utiliser l'autre porte.", "Passez par l'autre porte, s'il vous plaît.", "Utilisez l'autre porte, s'il vous plaît."] },
     { "fr": "Je ne sais pas quelle réponse choisir.", "en": "I don't know which answer to choose." },
-    { "fr": "D'ici là, rien ne change.", "en": "Until then, nothing changes." }
+    { "fr": "D'ici là, rien ne change.", "en": "Until then, nothing changes.", "also": ["Jusque-là, rien ne change.", "En attendant, rien ne change."] }
   ]
 }

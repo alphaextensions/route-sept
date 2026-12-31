@@ -38,7 +38,7 @@
         "Both papers have 39 questions with four options and one right answer. In both, the questions get harder as you go, and the harder ones count for more.",
         "The difference is the clock. Listening lasts 35 minutes and each recording is played once, so the recording sets your pace. Your job is to choose, let go and be ready for the next one.",
         "Reading lasts 60 minutes and you set the pace. A good plan is to go quickly through the short, easy texts and keep time for the long ones at the end.",
-        "Our advice for both papers: give every question an answer. A blank can't earn anything."
+        "Our advice for both papers: give every question an answer. A blank can't earn anything, and a wrong answer costs nothing."
       ],
       "examples": [
         { "fr": "Chaque enregistrement est diffusé une seule fois.", "en": "Each recording is played only once." },
@@ -133,19 +133,27 @@
       "prompt": "Présentez-vous. Dites-moi où vous habitez, ce que vous faites et pourquoi vous préparez le TCF Canada.",
       "prepSeconds": 0, "seconds": 60,
       "ideas": ["Your name and where you live", "Your work or studies", "Why you need the exam", "The paper that worries you most, or least"],
+      "checklist": [
+        "I said my name, where I live and what I do.",
+        "I gave a reason for taking the exam, with «parce que» or «pour».",
+        "I added at least one detail, such as a city, a job or a length of time.",
+        "I spoke for most of the minute, without a long silence.",
+        "Language: every sentence had one main verb, such as «je suis», «j'ai» or «j'habite».",
+        "Language: I used «depuis» with the present, as in «j'habite ici depuis deux ans»."
+      ],
       "modelAnswer": "Bonjour, je m'appelle Daniel et j'habite à Calgary depuis deux ans. Je travaille comme cuisinier dans un restaurant du centre-ville. Je prépare le TCF Canada parce que je voudrais m'installer définitivement au Canada avec ma famille. Je parle français avec un collègue presque tous les jours, donc l'oral ne me fait pas trop peur. Par contre, j'écris rarement, et je dois encore m'entraîner pour l'expression écrite. J'étudie le soir, quand mes enfants dorment."
     }
   ],
   "phrases": [
-    { "fr": "Je prépare le TCF Canada.", "en": "I'm preparing for TCF Canada." },
-    { "fr": "Chaque enregistrement est diffusé une seule fois.", "en": "Each recording is played only once." },
-    { "fr": "Je passe à la question suivante.", "en": "I move on to the next question." },
-    { "fr": "Vous n'avez pas besoin de tout comprendre.", "en": "You don't need to understand everything." },
+    { "fr": "Je prépare le TCF Canada.", "en": "I'm preparing for TCF Canada.", "also": ["Je me prépare au TCF Canada.", "Je suis en train de préparer le TCF Canada."] },
+    { "fr": "Chaque enregistrement est diffusé une seule fois.", "en": "Each recording is played only once.", "also": ["Chaque enregistrement n'est diffusé qu'une fois.", "Chaque enregistrement n'est diffusé qu'une seule fois.", "Chaque enregistrement est diffusé seulement une fois."] },
+    { "fr": "Je passe à la question suivante.", "en": "I move on to the next question.", "also": ["Je passe à la prochaine question."] },
+    { "fr": "Vous n'avez pas besoin de tout comprendre.", "en": "You don't need to understand everything.", "also": ["Tu n'as pas besoin de tout comprendre.", "Il n'est pas nécessaire de tout comprendre."] },
     { "fr": "Je choisis la réponse la plus probable.", "en": "I choose the most likely answer." },
-    { "fr": "J'ai eu le temps de vérifier mes réponses.", "en": "I had time to check my answers." },
-    { "fr": "Je bloque sur une question.", "en": "I'm stuck on a question." },
-    { "fr": "J'habite à Calgary depuis deux ans.", "en": "I've been living in Calgary for two years." },
-    { "fr": "L'oral ne me fait pas trop peur.", "en": "Speaking doesn't scare me too much." },
-    { "fr": "Je dois encore m'entraîner.", "en": "I still need to practise." }
+    { "fr": "J'ai eu le temps de vérifier mes réponses.", "en": "I had time to check my answers.", "also": ["J'ai eu du temps pour vérifier mes réponses."] },
+    { "fr": "Je bloque sur une question.", "en": "I'm stuck on a question.", "also": ["Je suis bloqué sur une question.", "Je suis bloquée sur une question."] },
+    { "fr": "J'habite à Calgary depuis deux ans.", "en": "I've been living in Calgary for two years.", "also": ["Je vis à Calgary depuis deux ans.", "J'habite Calgary depuis deux ans.", "Ça fait deux ans que j'habite à Calgary.", "Cela fait deux ans que j'habite à Calgary.", "Ça fait deux ans que je vis à Calgary."] },
+    { "fr": "L'oral ne me fait pas trop peur.", "en": "Speaking doesn't scare me too much.", "also": ["Je n'ai pas trop peur de l'oral."] },
+    { "fr": "Je dois encore m'entraîner.", "en": "I still need to practise.", "also": ["J'ai encore besoin de m'entraîner.", "Il faut encore que je m'entraîne.", "Je dois encore pratiquer.", "J'ai encore besoin de pratiquer."] }
   ]
 }

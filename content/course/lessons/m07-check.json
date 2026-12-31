@@ -116,16 +116,16 @@
       "type": "read",
       "lesson": "m07-l3",
       "kind": "Article",
-      "text": "La semaine de quatre jours à l'essai\n\nÀ Sherbrooke, une entreprise de logiciels a fait un test pendant six mois : ses quarante employés ont travaillé quatre jours par semaine, sans perdre de salaire. La direction craignait une baisse de la production. Pourtant, les projets ont été livrés à temps, si bien que le nouvel horaire a été adopté pour de bon.\n\nTout n'a pas été facile. Comme les bureaux ferment maintenant le vendredi, certains clients se sont plaints de ne plus pouvoir joindre personne ce jour-là. L'entreprise a donc créé une équipe de garde : chaque semaine, deux employés répondent aux urgences.\n\nMalgré ce succès, la directrice, Maude Gagnon, reste prudente. « Chez nous, cela fonctionne parce que nous travaillons par projets, explique-t-elle. Dans un hôpital ou un restaurant, en revanche, il faut que quelqu'un soit présent tous les jours. »",
-      "question": "Pourquoi l'entreprise a-t-elle créé une équipe de garde ?",
+      "text": "Une chasse aux fausses nouvelles\n\nÀ Sherbrooke, un petit journal en ligne a fait un test pendant six mois : chaque semaine, deux journalistes vérifiaient une rumeur envoyée par les lecteurs. La rédaction craignait de manquer de temps. Pourtant, la nouvelle rubrique est devenue la plus lue du site, si bien qu'elle a été adoptée pour de bon.\n\nTout n'a pas été facile. Comme les réponses paraissaient seulement le vendredi, certains lecteurs se sont plaints : en quelques jours, une fausse information avait le temps de faire le tour de la ville. Le journal a donc créé une page spéciale, où une première réponse est publiée en moins de vingt-quatre heures.\n\nMalgré ce succès, la rédactrice en chef, Maude Gagnon, reste prudente. « Nous aidons surtout les gens qui nous lisent déjà, explique-t-elle. Ceux qui partagent le plus de rumeurs, en revanche, ne visitent presque jamais notre site. »",
+      "question": "Pourquoi le journal a-t-il créé une page spéciale ?",
       "options": [
-        "Des clients avaient besoin d'aide le vendredi.",
-        "Les projets n'étaient plus livrés à temps.",
-        "Les employés refusaient le nouvel horaire.",
-        "La directrice voulait allonger la semaine."
+        "Les réponses arrivaient trop tard pour les lecteurs.",
+        "Les journalistes n'avaient plus le temps de vérifier.",
+        "La nouvelle rubrique n'attirait pas assez de lecteurs.",
+        "La rédactrice voulait attirer un tout nouveau public."
       ],
       "answer": 0,
-      "why": "«Comme» gives the cause: the offices close on Friday, so customers «se sont plaints de ne plus pouvoir joindre personne». «Donc» then introduces the result, the on-call team."
+      "why": "«Comme» gives the cause: the answers appeared only on Fridays, so readers «se sont plaints» that a rumour had time to spread. «Donc» then introduces the result, the page with a first answer «en moins de vingt-quatre heures»."
     },
     {
       "id": "c4",

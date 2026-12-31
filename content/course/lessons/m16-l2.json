@@ -1,0 +1,341 @@
+{
+  "id": "m16-l2",
+  "minutes": 35,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "Five parts, two voices",
+      "body": [
+        "An article about a study almost always has the same five parts: the question, the method (who, how many, how long), the result, the limits, and the comment. As you read, put one of these words next to each paragraph. You then know where to look for each answer.",
+        "Two voices share the page. The researchers give the result and its limits. The journalist opens the article, chooses the words and often has the last line. Hard questions ask you to keep the two apart: «selon les chercheurs» is not «selon l'auteur de l'article».",
+        "The method paragraph is full of numbers. Don't learn them. Note who was compared with whom."
+      ],
+      "examples": [
+        {
+          "fr": "Les participants ont été répartis au hasard en deux groupes.",
+          "en": "The participants were divided at random into two groups.",
+          "note": "Method"
+        },
+        {
+          "fr": "Les auteurs reconnaissent que l'échantillon était réduit.",
+          "en": "The authors admit that the sample was small.",
+          "note": "Limit"
+        },
+        {
+          "fr": "Voilà qui devrait faire réfléchir nos écoles.",
+          "en": "That should give our schools something to think about.",
+          "note": "Comment: the journalist's voice"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Match each sentence with its part of the article.",
+      "pairs": [
+        {
+          "left": "Pourquoi oublie-t-on si vite ses rêves ?",
+          "right": "the question"
+        },
+        {
+          "left": "Les chercheurs ont suivi 1 200 volontaires pendant trois ans.",
+          "right": "the method"
+        },
+        {
+          "left": "Les bons dormeurs ont retenu davantage de mots.",
+          "right": "the result"
+        },
+        {
+          "left": "Tous les participants étaient étudiants, ce qui incite à la prudence.",
+          "right": "a limit"
+        },
+        {
+          "left": "On aimerait que les lycées s'en inspirent.",
+          "right": "the journalist's comment"
+        }
+      ]
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "How sure is this sentence?",
+      "body": [
+        "Science writing measures its words. The verb tells you how far the writer goes.",
+        "The present or passé composé states a result: «le groupe a mieux dormi». The conditional keeps a distance: «le produit réduirait la douleur» means that someone says so, but it is not confirmed. «Pourrait» and «il semble que» also open a door without going through it.",
+        "The great trap is the link between two facts. «Est associé à», «va de pair avec» and «plus… plus…» say that two things go together. «Provoque», «entraîne», «est dû à» and «grâce à» say that one causes the other. An option that turns the first kind into the second goes further than the text."
+      ],
+      "examples": [
+        {
+          "fr": "Le café protège la mémoire.",
+          "en": "Coffee protects memory.",
+          "note": "Stated as a fact"
+        },
+        {
+          "fr": "Le café protégerait la mémoire.",
+          "en": "Coffee is said to protect memory.",
+          "note": "A claim, not yet confirmed"
+        },
+        {
+          "fr": "Boire du café va de pair avec une meilleure mémoire.",
+          "en": "Drinking coffee goes together with a better memory.",
+          "note": "A link, not a cause"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "Quelle conclusion peut-on tirer de cette phrase ?",
+      "context": "Les personnes qui jardinent déclarent moins de stress que les autres.",
+      "options": [
+        "Jardiner et se sentir peu stressé vont souvent ensemble.",
+        "Le jardinage fait baisser le stress de ceux qui le pratiquent.",
+        "Les gens stressés devraient se mettre au jardinage.",
+        "Le stress empêche les gens de s'occuper d'un jardin."
+      ],
+      "answer": 0,
+      "why": "The sentence compares two groups; it does not say what causes what. Perhaps gardening calms people, perhaps calm people have more time to garden. «Fait baisser» and «empêche» add a cause, and «devraient» adds advice."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "Que faut-il comprendre ?",
+      "context": "Le nouveau traitement réduirait de moitié la durée des migraines, selon le laboratoire qui le fabrique.",
+      "options": [
+        "Le laboratoire l'affirme, mais ce n'est pas confirmé.",
+        "Des chercheurs indépendants viennent de le vérifier.",
+        "Le traitement n'a encore été essayé sur personne.",
+        "Le journaliste conseille ce traitement à ses lecteurs."
+      ],
+      "answer": 0,
+      "why": "The conditional «réduirait» leaves the claim to its source, and the source sells the product. If the fact had been checked, the writer would normally use «réduit». The sentence does not say that nobody has tried the treatment."
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Put the verb in the present conditional, to show an unconfirmed claim.",
+      "sentence": "D'après une première étude, ce sirop ___ (calmer) la toux en deux jours, mais rien n'est prouvé.",
+      "answers": [
+        "calmerait"
+      ],
+      "hint": "Infinitive + -ait",
+      "why": "The conditional reports a claim without vouching for it: «calmerait» = is said to calm. For -er verbs, add the endings of the imparfait to the infinitive."
+    },
+    {
+      "id": "r1",
+      "type": "read",
+      "kind": "Science article",
+      "text": "Le GPS nous fait-il perdre le nord ?\n\nÀ force de suivre une voix, finit-on par ne plus savoir où l'on est ? Pour en juger, une équipe a fait marcher 240 volontaires dans un quartier qu'ils ne connaissaient pas. Répartis au hasard en deux groupes, ils devaient rejoindre la même bibliothèque, les uns avec un téléphone qui leur dictait chaque virage, les autres avec un plan en papier.\n\nLes premiers sont arrivés six minutes plus tôt, en moyenne. On a ensuite demandé à tous de revenir au point de départ, sans aucune aide. Cette fois, les porteurs de plan l'ont largement emporté : huit sur dix ont retrouvé leur chemin, contre cinq sur dix dans l'autre groupe.\n\nLes auteurs avancent une explication. Avec un plan, on doit lever les yeux, repérer une église, décider, parfois se tromper. Avec une voix, il n'y a rien à décider. Ce ne serait donc pas l'écran qui nuit à la mémoire, mais l'absence de choix. Un essai complémentaire va dans ce sens : trente volontaires, munis d'un plan affiché sur un téléphone muet, ont fait presque aussi bien que ceux du plan en papier.\n\nLes chercheurs restent prudents. L'expérience n'a duré qu'un après-midi, dans un seul quartier. Or la plupart des gens refont les mêmes trajets pendant des mois. Avec l'habitude, l'écart pourrait se réduire, voire disparaître.\n\nOn a pourtant déjà pu lire que le GPS « abîme le cerveau ». L'étude ne dit rien de tel. Elle invite plutôt à se demander ce que l'on cesse de faire quand une machine le fait à notre place.",
+      "question": "Selon les chercheurs, qu'est-ce qui aide à retenir un trajet ?",
+      "options": [
+        "Le fait de devoir prendre soi-même des décisions",
+        "Le fait de marcher sans avoir d'écran sous les yeux",
+        "Le fait de passer plus de temps dans le quartier",
+        "Le fait de connaître un peu les lieux au départ"
+      ],
+      "answer": 0,
+      "why": "«Ce ne serait donc pas l'écran qui nuit à la mémoire, mais l'absence de choix.» The extra test with a silent phone rules out the screen. The six minutes are a fact in the text, but the researchers don't use them as an explanation, and nobody knew the area."
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "Quel est le rôle de ce paragraphe dans l'article ?",
+      "context": "Les chercheurs restent prudents. L'expérience n'a duré qu'un après-midi, dans un seul quartier. Or la plupart des gens refont les mêmes trajets pendant des mois. Avec l'habitude, l'écart pourrait se réduire, voire disparaître.",
+      "options": [
+        "Il précise dans quel cas le résultat pourrait changer.",
+        "Il annule le résultat présenté dans les paragraphes précédents.",
+        "Il apporte une preuve de plus en faveur du plan en papier.",
+        "Il reproche aux participants d'avoir marché trop vite."
+      ],
+      "answer": 0,
+      "why": "«Restent prudents» announces limits: one afternoon, one area. «Pourrait se réduire» says that habit may change the gap. A limit narrows a result; it does not cancel it, so «annule» goes too far."
+    },
+    {
+      "id": "c4",
+      "type": "choice",
+      "prompt": "À qui l'auteur de l'article s'oppose-t-il ici ?",
+      "context": "On a pourtant déjà pu lire que le GPS « abîme le cerveau ». L'étude ne dit rien de tel. Elle invite plutôt à se demander ce que l'on cesse de faire quand une machine le fait à notre place.",
+      "options": [
+        "À ceux qui font dire à l'étude plus qu'elle ne dit",
+        "Aux chercheurs, qui auraient manqué de prudence",
+        "Aux personnes qui refusent les nouvelles machines",
+        "Aux fabricants, qui cacheraient les défauts du GPS"
+      ],
+      "answer": 0,
+      "why": "The quotation marks hold «abîme le cerveau» at a distance, and «l'étude ne dit rien de tel» rejects it. The target is whoever wrote that headline. The researchers are defended here, not criticised, and the manufacturers never appear."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "What a limit limits",
+      "body": [
+        "When you meet a limit, finish this sentence: \"So we can't say that…\" It gives you the answer to many inference questions.",
+        "Four limits come back again and again. Who: only students, only one city. How long: one afternoon, six months. Where: in silence, in a laboratory. What was measured: what people say they do is not always what they do.",
+        "The right answer often keeps the limit, with words such as «dans ce groupe», «à court terme», «parfois». A wrong answer often drops it, and says «toujours», «tous» or «prouve que»."
+      ],
+      "examples": [
+        {
+          "fr": "L'étude ne portait que sur des adultes.",
+          "en": "The study covered only adults.",
+          "note": "So we can't say that it is true of children."
+        },
+        {
+          "fr": "On ignore combien de temps l'effet dure.",
+          "en": "It is not known how long the effect lasts.",
+          "note": "So we can't say that it is permanent."
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "type": "choice",
+      "prompt": "Which sentence goes further than the study?",
+      "context": "Pendant six mois, 80 employés de nuit d'un hôpital, tirés au sort, ont pu faire une sieste de vingt minutes. Ils ont fait moins d'erreurs de saisie que leurs collègues.",
+      "options": [
+        "Une courte sieste réduit les erreurs dans tous les métiers.",
+        "Dans cet hôpital, les employés reposés se trompaient moins.",
+        "L'effet a été observé pendant une période de six mois.",
+        "Il faudrait vérifier ce résultat dans d'autres milieux."
+      ],
+      "answer": 0,
+      "why": "The study covers eighty night workers in one hospital. «Dans tous les métiers» drops that limit. The other sentences stay inside what was seen, or ask for more research."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "Complete with the noun of the same family as «prudent».",
+      "sentence": "L'étude est petite : ses résultats doivent être lus avec ___.",
+      "answers": [
+        "prudence"
+      ],
+      "why": "Adjectives in -ent often give nouns in -ence: «prudent, prudence», «patient, patience». «Avec prudence» in a science text is a sign that limits are coming."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Put the sentence in order.",
+      "words": [
+        "Rien ne prouve",
+        "que ce régime",
+        "soit",
+        "plus efficace",
+        "qu'un autre"
+      ],
+      "en": "Nothing proves that this diet is more effective than another.",
+      "why": "«Rien ne prouve que» expresses doubt, so the verb is in the subjunctive: «soit». In a text it marks what the study did not show."
+    },
+    {
+      "id": "r2",
+      "type": "read",
+      "kind": "Science article",
+      "text": "L'odeur des archives\n\nQuiconque a ouvert un vieux livre connaît ce parfum un peu sucré, entre la vanille et la poussière. On le croyait bon pour la nostalgie. Une équipe de chimistes en a fait un outil.\n\nEn vieillissant, le papier se décompose et libère dans l'air des dizaines de substances. Leur mélange varie selon l'état du papier. L'équipe a donc placé, un à un, soixante-dix ouvrages du dix-neuvième siècle dans une boîte fermée, puis analysé l'air qui s'y trouvait. Elle a ensuite comparé ces relevés avec l'état réel du papier, établi par la méthode habituelle, laquelle exige d'en découper un fragment.\n\nDans soixante cas, les deux méthodes ont donné le même diagnostic. Pour un service d'archives, la promesse est considérable : repérer les livres les plus menacés sans en abîmer aucun.\n\nEncore faut-il savoir ce que l'on sent. Un livre rangé pendant des années près d'une cuisine ou dans un grenier humide garde la trace de ces lieux, et c'est là, semble-t-il, l'origine de la plupart des dix erreurs. De plus, tous les ouvrages venaient d'une seule bibliothèque. Un essai plus large est prévu dans quatre villes.\n\nEn attendant, certaines institutions réclament déjà l'appareil. On comprend leur impatience : elles voient des collections entières tomber en poussière. Mais une machine qui se trompe une fois sur sept ne saurait décider seule du sort d'un manuscrit. Elle peut, au mieux, dire par où commencer.",
+      "question": "Que pense l'auteur de l'emploi de cet appareil dans les archives ?",
+      "options": [
+        "Il peut aider à fixer des priorités, pas trancher seul.",
+        "Il est assez fiable pour remplacer l'ancienne méthode.",
+        "Il se trompe trop souvent pour rendre le moindre service.",
+        "Il ne devrait intéresser personne avant le nouvel essai."
+      ],
+      "answer": 0,
+      "why": "The last lines give both halves: the machine «ne saurait décider seule», but it can «dire par où commencer». The options about replacing the old method or being useless each keep only one half. The writer understands the impatience: «on comprend leur impatience»."
+    },
+    {
+      "id": "c6",
+      "type": "choice",
+      "prompt": "Pourquoi l'auteur parle-t-il d'une cuisine et d'un grenier ?",
+      "context": "Encore faut-il savoir ce que l'on sent. Un livre rangé pendant des années près d'une cuisine ou dans un grenier humide garde la trace de ces lieux, et c'est là, semble-t-il, l'origine de la plupart des dix erreurs.",
+      "options": [
+        "Pour expliquer d'où viennent certaines erreurs",
+        "Pour conseiller le lecteur sur le rangement des livres",
+        "Pour montrer que le papier n'a pas d'odeur à lui",
+        "Pour rappeler le charme des vieilles maisons"
+      ],
+      "answer": 0,
+      "why": "Ask what the example serves. The sentence ends with «l'origine de la plupart des dix erreurs»: these places leave their own smell on the book and mislead the machine. The article says clearly that ageing paper has its own smell."
+    },
+    {
+      "id": "r3",
+      "type": "read",
+      "kind": "Science article",
+      "text": "S'habituer à un accent : une affaire de minutes ?\n\n« Je ne comprends rien à ce qu'il dit. » Quand nous prononçons cette phrase, nous plaçons volontiers la faute du côté de celui qui parle. Une équipe de linguistes a préféré observer celui qui écoute.\n\nCent vingt volontaires, tous francophones de naissance, ont entendu des phrases lues par des personnes ayant appris le français à l'âge adulte. Ils devaient les écrire. Au début, ils se trompaient sur un mot sur cinq. Après une dizaine de minutes, sans avoir reçu la moindre explication, ils ne se trompaient plus que sur un mot sur douze. Plus surprenant encore, ce progrès se maintenait en partie avec une voix nouvelle, à condition qu'elle ait le même accent.\n\nUn détail mérite l'attention. Avant l'écoute, on avait annoncé à la moitié des participants qu'ils allaient entendre des gens « difficiles à comprendre ». Ceux-là ont progressé nettement moins que les autres, alors que les enregistrements étaient identiques.\n\nIl ne s'agit, bien sûr, que de phrases courtes, entendues au casque, dans le silence. Un guichet bondé, un lundi matin, est une autre affaire, et les chercheurs se gardent bien de dire combien de temps l'effet dure.\n\nOn retiendra tout de même une idée simple. Des entreprises paient des cours pour que leurs employés venus d'ailleurs « corrigent » leur accent. Aucune, à ma connaissance, n'a encore offert dix minutes d'écoute à leurs collègues.",
+      "question": "Que veut faire comprendre l'auteur par sa dernière phrase ?",
+      "options": [
+        "L'effort pour se comprendre devrait être partagé.",
+        "Les cours de prononciation coûtent bien trop cher.",
+        "Dix minutes suffisent pour perdre son accent.",
+        "Les collègues refusent d'écouter les nouveaux venus."
+      ],
+      "answer": 0,
+      "why": "Firms pay so that newcomers «corrigent» their accent, but nobody offers listening practice «à leurs collègues». The contrast says who else could make an effort. The ten minutes concern the listener, not the accent, and the text accuses nobody of refusing."
+    },
+    {
+      "id": "c7",
+      "type": "choice",
+      "prompt": "Que montre ce détail ?",
+      "context": "Avant l'écoute, on avait annoncé à la moitié des participants qu'ils allaient entendre des gens « difficiles à comprendre ». Ceux-là ont progressé nettement moins que les autres, alors que les enregistrements étaient identiques.",
+      "options": [
+        "S'attendre à une difficulté freine les progrès.",
+        "Certaines des voix étaient plus difficiles que d'autres.",
+        "Un avertissement aide à écouter plus attentivement.",
+        "Les participants n'ont pas cru ce qu'on leur disait."
+      ],
+      "answer": 0,
+      "why": "The recordings were «identiques», so the only difference is the warning, and the warned group «ont progressé nettement moins». When one thing alone changes, it explains the gap. Different voices are ruled out by the text, and a helpful warning would give the opposite result."
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "Les chercheurs restent prudents.",
+      "en": "The researchers remain cautious."
+    },
+    {
+      "fr": "mener une étude auprès de 200 volontaires",
+      "en": "to carry out a study with 200 volunteers"
+    },
+    {
+      "fr": "L'étude ne dit rien de tel.",
+      "en": "The study says nothing of the kind."
+    },
+    {
+      "fr": "Rien ne prouve que ce soit vrai.",
+      "en": "Nothing proves that it is true.",
+      "also": [
+        "Rien ne prouve que c'est vrai."
+      ]
+    },
+    {
+      "fr": "aller de pair avec",
+      "en": "to go hand in hand with"
+    },
+    {
+      "fr": "Un résultat va dans ce sens.",
+      "en": "One result points that way."
+    },
+    {
+      "fr": "à condition d'être bien utilisé",
+      "en": "provided that it is used properly",
+      "also": [
+        "à condition d'être bien utilisée",
+        "à condition qu'il soit bien utilisé",
+        "à condition qu'elle soit bien utilisée"
+      ]
+    },
+    {
+      "fr": "au hasard",
+      "en": "at random"
+    },
+    {
+      "fr": "L'écart pourrait se réduire.",
+      "en": "The gap could narrow."
+    },
+    {
+      "fr": "avancer une explication",
+      "en": "to put forward an explanation"
+    },
+    {
+      "fr": "Encore faut-il savoir pourquoi.",
+      "en": "But one still has to know why."
+    }
+  ]
+}

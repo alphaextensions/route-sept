@@ -37,7 +37,7 @@
       "context": "Vous avez participé à un festival. Racontez votre expérience et dites ce que vous en avez pensé.",
       "options": [
         "What happened, and your opinion of it",
-        "What happened, and advice for organisers",
+        "What happened, and advice for organizers",
         "What the site looks like, and the prices",
         "What you will do there, and an invitation"
       ],
@@ -49,7 +49,7 @@
       "body": [
         "A question word tells you the shape of the answer before you see the options. «Où» expects a place, «pourquoi» a reason, «combien de temps» a length of time.",
         "The harder ones start with a small word such as «à», «de» or «dans». Learn them as whole blocks. «À qui s'adresse… ?» asks who the text is for. «De quoi s'agit-il ?» asks what it is about. «Dans quel but… ?» asks what the writer wants to achieve.",
-        "Try this each time: read the question, look away, and say what kind of answer you expect. Then look at the options. You will recognise the right one more easily, and you won't need English."
+        "In reading, try this each time: read the question, look away, and say what kind of answer you expect. Then look at the options. In listening, you hear the question after the recording, so the question word has to be clear to you at once. Either way, you will recognize the right option more easily, and you won't need English."
       ],
       "examples": [
         { "fr": "À qui s'adresse cette annonce ?", "en": "Who is this ad for?", "note": "expect people" },
@@ -143,16 +143,16 @@
     }
   ],
   "phrases": [
-    { "fr": "Choisissez la bonne réponse.", "en": "Choose the right answer." },
-    { "fr": "Donnez votre avis et justifiez-le.", "en": "Give your opinion and support it." },
-    { "fr": "Racontez votre expérience.", "en": "Tell us about your experience." },
-    { "fr": "Dites ce que vous en pensez.", "en": "Say what you think of it." },
-    { "fr": "À qui s'adresse ce message ?", "en": "Who is this message for?" },
-    { "fr": "De quoi s'agit-il ?", "en": "What is it about?" },
-    { "fr": "Dans quel but écrit-il ?", "en": "What is his purpose in writing?" },
-    { "fr": "Que reproche-t-elle à son voisin ?", "en": "What does she blame her neighbour for?" },
-    { "fr": "D'après l'auteur, quel est le problème principal ?", "en": "According to the writer, what is the main problem?" },
-    { "fr": "C'est ouvert tous les jours, sauf le lundi.", "en": "It's open every day except Monday." },
-    { "fr": "L'atelier n'aura pas lieu jeudi.", "en": "The workshop won't take place on Thursday." }
+    { "fr": "Choisissez la bonne réponse.", "en": "Choose the right answer.", "also": ["Choisis la bonne réponse."] },
+    { "fr": "Donnez votre avis et justifiez-le.", "en": "Give your opinion and support it.", "also": ["Donnez votre opinion et justifiez-la.", "Donne ton avis et justifie-le.", "Donne ton opinion et justifie-la."] },
+    { "fr": "Racontez votre expérience.", "en": "Tell us about your experience.", "also": ["Racontez-nous votre expérience.", "Parlez-nous de votre expérience.", "Raconte ton expérience.", "Raconte-nous ton expérience.", "Parle-nous de ton expérience."] },
+    { "fr": "Dites ce que vous en pensez.", "en": "Say what you think of it.", "also": ["Dis ce que tu en penses."] },
+    { "fr": "À qui s'adresse ce message ?", "en": "Who is this message for?", "also": ["À qui ce message s'adresse-t-il ?", "À qui est-ce que ce message s'adresse ?", "À qui est destiné ce message ?", "Pour qui est ce message ?"] },
+    { "fr": "De quoi s'agit-il ?", "en": "What is it about?", "also": ["De quoi est-ce qu'il s'agit ?", "De quoi est-ce que ça parle ?", "De quoi ça parle ?", "De quoi cela parle-t-il ?"] },
+    { "fr": "Dans quel but écrit-il ?", "en": "What is his purpose in writing?", "also": ["Dans quel but est-ce qu'il écrit ?", "Quel est son but en écrivant ?"] },
+    { "fr": "Que reproche-t-elle à son voisin ?", "en": "What does she blame her neighbour for?", "also": ["Qu'est-ce qu'elle reproche à son voisin ?", "Que reproche-t-elle à sa voisine ?", "Qu'est-ce qu'elle reproche à sa voisine ?"] },
+    { "fr": "D'après l'auteur, quel est le problème principal ?", "en": "According to the writer, what is the main problem?", "also": ["Selon l'auteur, quel est le problème principal ?", "D'après l'auteur, quel est le principal problème ?", "Selon l'auteur, quel est le principal problème ?", "D'après l'auteure, quel est le problème principal ?", "Selon l'auteure, quel est le problème principal ?", "Quel est le problème principal, selon l'auteur ?"] },
+    { "fr": "C'est ouvert tous les jours, sauf le lundi.", "en": "It's open every day except Monday.", "also": ["C'est ouvert chaque jour, sauf le lundi.", "C'est ouvert tous les jours, excepté le lundi."] },
+    { "fr": "L'atelier n'aura pas lieu jeudi.", "en": "The workshop won't take place on Thursday.", "also": ["L'atelier ne va pas avoir lieu jeudi."] }
   ]
 }

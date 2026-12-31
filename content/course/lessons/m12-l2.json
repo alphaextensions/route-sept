@@ -7,7 +7,7 @@
       "type": "explain",
       "title": "Writing: a fast start and a firm stop",
       "body": [
-        "You have 60 minutes for three tasks. Start from the budget in module 8: about 10 minutes for the message, 20 for the article, 25 for the two opinions, and 5 to spare. It is our advice, not an exam rule: if you have found a split that suits you better, keep it.",
+        "You have 60 minutes for three tasks, done in order: 1, 2, 3. Start from the budget in module 8: about 10 minutes for the message, 20 for the article, 25 for the two opinions, and 5 to spare. It is our advice, not an exam rule: if you have found a split that suits you better, keep it.",
         "Use the first minute or two of each task to answer three questions. Who reads this, «tu» or «vous»? What does the task ask for? List the points in a few words. What is my first line? Take it from a small stock that you know well.",
         "Keep the last two or three minutes of each task to add a missing point and check your agreements. Then stop. If you polish the message for ten more minutes, you take them from the task that needs them most."
       ],
@@ -125,7 +125,7 @@
         "Dans l'attente de votre réponse, je vous prie d'agréer mes salutations distinguées."
       ],
       "answer": 0,
-      "why": "«C'est pourquoi» draws a conclusion and «je suis favorable» restates your position. «Je n'ai pas eu le temps de les écrire» apologises instead of concluding, «ensuite» opens a new point, and «Dans l'attente de votre réponse» closes a formal letter, not an opinion."
+      "why": "«C'est pourquoi» draws a conclusion and «je suis favorable» restates your position. «Je n'ai pas eu le temps de les écrire» apologizes instead of concluding, «ensuite» opens a new point, and «Dans l'attente de votre réponse» closes a formal letter, not an opinion."
     },
     {
       "id": "e2",
@@ -133,7 +133,7 @@
       "title": "Speaking: your first ten seconds",
       "body": [
         "Tasks 1 and 3 have no preparation, so your opening has to be a habit. In task 1, answer with a fact and add a detail straight away. In task 3, take the question up in your own words, give your position, and announce two reasons.",
-        "In task 2 you have two minutes to prepare. Choose question topics, one word each, not full sentences: price, times, place, conditions, problems. Note them if your test centre lets you write, or keep them in your head. Six words give you six questions, and you keep your eyes free for the examiner.",
+        "In task 2 you have two minutes to prepare. Choose question topics, one word each, not full sentences: price, times, place, length, conditions, problems. Keep them in your head, in that order. If your test centre gives you paper, it will tell you so. Six words give you six questions, and your eyes stay free for the examiner.",
         "Decide how you will end before you begin. When you feel time running out, leave out the extra example and go to your closing sentence. A short answer with an ending is easier to follow than a long one that stops in the middle."
       ],
       "examples": [
@@ -157,7 +157,7 @@
     {
       "id": "c3",
       "type": "choice",
-      "prompt": "Task 2, two minutes of preparation. You want to rent a plot in a community garden. Which notes will help you most?",
+      "prompt": "Task 2, two minutes of preparation. You want to rent a plot in a community garden. Which plan will help you most?",
       "options": [
         "prix ? outils ? horaires ? eau ? durée ? règles ?",
         "Bonjour, je voudrais savoir combien coûte la location.",
@@ -165,7 +165,7 @@
         "jardin : grand, ensoleillé, fleuri, calme, près du parc"
       ],
       "answer": 0,
-      "why": "One word per question, such as «horaires ?», gives you six questions in a few seconds. A full sentence gives you only one, and the notes with «J'aime jardiner» and «ensoleillé» contain nothing to ask."
+      "why": "One word per question, such as «horaires ?», gives you six questions in a few seconds. A full sentence gives you only one, and the plans with «J'aime jardiner» and «ensoleillé» contain nothing to ask."
     },
     {
       "id": "o1",
@@ -237,13 +237,21 @@
         "A plan for the next year",
         "A last sentence that sounds like an ending"
       ],
+      "checklist": [
+        "I started within ten seconds.",
+        "I talked about my work or studies, something I enjoy and my plans.",
+        "I added a detail to each fact.",
+        "I reached a last sentence that sounds like an ending.",
+        "Language: I used the present, a past tense and a form for the future.",
+        "Language: I didn't recite: I changed the words from my last try."
+      ],
       "modelAnswer": "Bonjour, je m'appelle Daniel Osei et j'habite à Edmonton depuis trois ans avec ma femme et notre fils.\n\nJe travaille dans un entrepôt, plus précisément au service des commandes. Je vérifie que chaque colis part au bon endroit. Ce que j'aime dans ce métier, c'est l'équipe : nous venons de plusieurs pays et nous avons appris à nous comprendre rapidement. Avant, dans mon pays, j'étais comptable, et j'aimerais reprendre cette profession un jour. C'est un travail précis qui me manque, parce que j'aime les chiffres et les choses bien rangées.\n\nEn dehors du travail, je fais beaucoup de vélo, même quand il fait froid. Cela me permet de me vider la tête après une longue journée. L'hiver dernier, j'ai participé à une sortie de groupe le long de la rivière, et j'y ai rencontré deux amis avec qui je roule encore. Le dimanche, je cuisine avec mon fils. Il a six ans, alors c'est un peu le désordre, mais on s'amuse bien.\n\nQuant à mes projets, le plus important, c'est de suivre une formation en comptabilité l'année prochaine. J'ai déjà rencontré une conseillère, qui m'a expliqué les étapes. J'aimerais aussi que nous déménagions dans un quartier plus proche de l'école.\n\nVoilà, en quelques mots, où j'en suis aujourd'hui : une vie bien remplie et des projets que je prépare petit à petit."
     },
     {
       "id": "s2",
       "type": "speak",
       "task": 3,
-      "prompt": "À votre avis, faut-il rendre le bénévolat obligatoire pour les élèves du secondaire ? Donnez votre opinion et défendez-la.",
+      "prompt": "À votre avis, faut-il rendre obligatoire à l'école un cours sur les médias et les fausses informations ? Donnez votre opinion et défendez-la.",
       "prepSeconds": 0,
       "seconds": 270,
       "ideas": [
@@ -254,53 +262,116 @@
         "Grant one point to the other side, then answer it",
         "Your closing sentence, ready before you begin"
       ],
-      "modelAnswer": "Vous me demandez si les élèves du secondaire devraient tous faire du bénévolat. J'y suis plutôt favorable, et cela pour deux raisons : on y apprend des choses que l'école n'enseigne pas, et on y rencontre des gens très différents de soi.\n\nD'abord, l'apprentissage. En classe, on résout des problèmes sur une feuille. Dans une banque alimentaire ou une résidence pour personnes âgées, les problèmes sont réels. Il faut arriver à l'heure, travailler en équipe et trouver une solution quand quelque chose manque. Ce sont des habitudes que tous les employeurs recherchent et qu'on n'acquiert pas dans un manuel. Prenons l'exemple de ma nièce. À quinze ans, elle était si timide qu'elle n'osait pas téléphoner. Elle a passé quelques mois à l'accueil d'une bibliothèque, et aujourd'hui, elle parle à tout le monde avec le sourire. Personne ne lui a donné de cours de communication : elle a dû répondre aux gens, jour après jour. C'est une leçon que je n'aurais pas su lui donner moi-même.\n\nEnsuite, il y a les rencontres. Les adolescents passent presque tout leur temps avec des jeunes de leur âge, souvent du même quartier. En servant des repas ou en aidant de nouveaux arrivants, ils découvrent d'autres vies que la leur. Le fils de mes voisins, par exemple, a passé un hiver à déneiger l'entrée de plusieurs personnes âgées. Au début, il se plaignait du froid. Quelques semaines plus tard, il restait boire un chocolat chaud et écouter leurs histoires. Il m'a dit qu'il n'avait jamais autant appris sur son propre quartier. Je pense que cela rend plus patient, et peut-être aussi un peu moins sûr d'avoir toujours raison. Pour quelqu'un qui vient d'arriver dans une ville, c'est également une façon de se faire des amis et de pratiquer la langue.\n\nBien sûr, certains diront que le bénévolat obligatoire n'est plus du bénévolat. C'est vrai, le mot est mal choisi, je le reconnais. Mais on peut commencer par obligation et continuer par plaisir. Ce qui compte, à mon avis, ce n'est pas la raison pour laquelle on commence, c'est ce que l'on en retire. Moi, par exemple, je n'ai pas choisi mes premiers cours de natation, et je nage encore toutes les semaines.\n\nD'autres rappellent que beaucoup d'élèves ont déjà un emploi ou s'occupent de leurs frères et sœurs. Sur ce point, ils ont en partie raison. Il ne faudrait pas que cette règle fatigue ceux qui ont déjà des journées bien remplies. On pourrait donc demander un petit nombre d'heures, les répartir sur plusieurs années et laisser chacun choisir son activité : le sport, les animaux, la culture ou l'environnement. L'école pourrait aussi réserver quelques après-midi à ces activités, afin que personne n'ait à choisir entre son emploi et son bénévolat.\n\nPour conclure, je dirais que cette mesure me semble à la fois juste et utile, à condition qu'elle reste souple. Quelques heures données aux autres ne changent pas le monde, mais elles peuvent changer le regard d'un jeune sur sa ville, et parfois sur lui-même."
+      "checklist": [
+        "I gave my position and announced two reasons in the first few sentences.",
+        "Each reason has an example.",
+        "I granted one point and answered it.",
+        "I reached my closing sentence before the time ran out.",
+        "Language: I used the conditional or the subjunctive at least twice.",
+        "Language: I corrected myself at most a few times and went on."
+      ],
+      "modelAnswer": "Vous me demandez s'il faudrait un cours obligatoire sur les médias et les fausses informations. J'y suis plutôt favorable, et cela pour deux raisons : les jeunes s'informent surtout en ligne, et vérifier une information, cela s'apprend.\n\nD'abord, leur façon de s'informer. Mes parents lisaient un journal, toujours le même. Ma fille, elle, voit passer des dizaines de messages par jour sur son téléphone, sans savoir d'où ils viennent. L'hiver dernier, par exemple, elle m'a annoncé que son école serait fermée pendant un mois. Toute sa classe avait partagé la nouvelle. En réalité, c'était la blague d'un élève. Ce n'était pas grave, mais avec un faux conseil de santé, les conséquences auraient pu être sérieuses.\n\nEnsuite, vérifier, ce n'est pas un talent, c'est une méthode. Qui parle ? Quand ? Est-ce que d'autres sources disent la même chose ? Un enseignant peut montrer ces gestes en quelques heures. À l'école de mon neveu, à Gatineau, les élèves préparent chaque mois un petit journal, et ils doivent trouver deux sources pour chaque article. Depuis, c'est lui qui corrige ses grands-parents quand ils partagent n'importe quoi.\n\nBien sûr, certains diront que le programme est déjà trop chargé et que c'est le rôle des parents. Sur ce point, ils ont en partie raison. Cependant, tous les parents n'ont pas le temps de s'en occuper, et beaucoup se font tromper, eux aussi. De plus, il n'est pas nécessaire d'ajouter une matière. On pourrait en parler en français, en histoire ou en sciences, une heure de temps en temps.\n\nOn me répondra peut-être aussi que ces techniques changent trop vite pour l'école. C'est vrai pour les outils, mais pas pour les bonnes questions. Demander d'où vient une photo, c'était déjà utile à l'époque de mes parents, et ce le sera encore pour mes petits-enfants.\n\nPour conclure, cette mesure me semble à la fois juste et utile, à condition qu'elle reste simple. On apprend aux enfants à traverser la rue avant de les laisser sortir seuls. Il faudrait faire la même chose avant de leur donner un téléphone."
     }
   ],
   "phrases": [
     {
       "fr": "Je t'écris pour te donner de mes nouvelles.",
-      "en": "I'm writing to tell you how I'm doing."
+      "en": "I'm writing to tell you how I'm doing.",
+      "also": [
+        "Je vous écris pour vous donner de mes nouvelles."
+      ]
     },
     {
       "fr": "Les deux auteurs s'opposent sur cette question.",
-      "en": "The two authors disagree on this question."
+      "en": "The two authors disagree on this question.",
+      "also": [
+        "Les deux auteurs ne sont pas d'accord sur cette question.",
+        "Les deux auteures s'opposent sur cette question."
+      ]
     },
     {
       "fr": "Le premier défend cette idée, alors que le second la rejette.",
-      "en": "The first defends this idea, whereas the second rejects it."
+      "en": "The first defends this idea, whereas the second rejects it.",
+      "also": [
+        "Le premier défend cette idée, tandis que le second la rejette.",
+        "Le premier défend cette idée, alors que le deuxième la rejette.",
+        "Le premier défend cette idée, tandis que le deuxième la rejette."
+      ]
     },
     {
       "fr": "Pour ma part, je rejoins plutôt le second auteur.",
-      "en": "For my part, I tend to agree with the second author."
+      "en": "For my part, I tend to agree with the second author.",
+      "also": [
+        "Pour ma part, je rejoins plutôt le deuxième auteur.",
+        "Pour ma part, je suis plutôt d'accord avec le second auteur.",
+        "Pour ma part, je suis plutôt d'accord avec le deuxième auteur."
+      ]
     },
     {
       "fr": "J'aurais quelques questions à vous poser.",
-      "en": "I have a few questions to ask you."
+      "en": "I have a few questions to ask you.",
+      "also": [
+        "J'ai quelques questions à vous poser.",
+        "J'aurais quelques questions à te poser.",
+        "J'ai quelques questions à te poser."
+      ]
     },
     {
       "fr": "Pourriez-vous me dire à qui je dois m'adresser ?",
-      "en": "Could you tell me who I should contact?"
+      "en": "Could you tell me who I should contact?",
+      "also": [
+        "Pourriez-vous me dire à qui m'adresser ?",
+        "Est-ce que vous pourriez me dire à qui je dois m'adresser ?",
+        "Vous pourriez me dire à qui je dois m'adresser ?",
+        "Pourrais-tu me dire à qui je dois m'adresser ?"
+      ]
     },
     {
       "fr": "J'y suis plutôt favorable, et cela pour deux raisons.",
-      "en": "I'm rather in favour, for two reasons."
+      "en": "I'm rather in favour, for two reasons.",
+      "also": [
+        "J'y suis plutôt favorable, pour deux raisons.",
+        "J'y suis plutôt favorable, et ce, pour deux raisons.",
+        "Je suis plutôt pour, et cela pour deux raisons."
+      ]
     },
     {
       "fr": "D'une part, c'est utile ; d'autre part, c'est juste.",
-      "en": "For one thing it's useful; for another, it's fair."
+      "en": "For one thing it's useful; for another, it's fair.",
+      "also": [
+        "D'une part, c'est utile ; d'autre part, c'est équitable."
+      ]
     },
     {
       "fr": "Sur ce point, ils ont en partie raison.",
-      "en": "On this point, they are partly right."
+      "en": "On this point, they are partly right.",
+      "also": [
+        "Sur ce point, elles ont en partie raison.",
+        "Ils ont en partie raison sur ce point.",
+        "Sur ce point, ils ont partiellement raison."
+      ]
     },
     {
       "fr": "C'est pourquoi je suis favorable à cette mesure.",
-      "en": "That is why I'm in favour of this measure."
+      "en": "That is why I'm in favour of this measure.",
+      "also": [
+        "C'est pour cela que je suis favorable à cette mesure.",
+        "C'est pour ça que je suis favorable à cette mesure.",
+        "Voilà pourquoi je suis favorable à cette mesure.",
+        "C'est pourquoi je suis pour cette mesure.",
+        "C'est pourquoi je soutiens cette mesure.",
+        "C'est pourquoi j'appuie cette mesure."
+      ]
     },
     {
       "fr": "Pour conclure, cette mesure me semble juste.",
-      "en": "To conclude, this measure seems fair to me."
+      "en": "To conclude, this measure seems fair to me.",
+      "also": [
+        "En conclusion, cette mesure me semble juste.",
+        "Pour conclure, cette mesure me paraît juste.",
+        "En conclusion, cette mesure me paraît juste.",
+        "Pour conclure, cette mesure me semble équitable."
+      ]
     }
   ]
 }

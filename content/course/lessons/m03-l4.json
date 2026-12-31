@@ -192,7 +192,7 @@
       "type": "explain",
       "title": "Check the whole option",
       "body": [
-        "Some wrong options are right for five words and false for one. You recognise the good part, relax, and choose. Before you decide, read the option again to the last word.",
+        "Some wrong options are right for five words and false for one. You recognize the good part, relax, and choose. Before you decide, read the option again to the last word.",
         "Ask of each part: does the text say this too? Take the option «Les cours sont gratuits pour tous les adultes». The classes, yes. Free, yes. All adults? If the text says «gratuits pour les nouveaux arrivants», the option fails.",
         "Watch the certainty as well. «Un poste pourrait s'ouvrir» is a possibility. An option with «un poste va s'ouvrir» turns it into a fact. Watch «ne… plus que» too: it sets a limit, it does not mean the end."
       ],
@@ -270,43 +270,92 @@
   "phrases": [
     {
       "fr": "La réunion est reportée.",
-      "en": "The meeting is postponed."
+      "en": "The meeting is postponed.",
+      "also": [
+        "La réunion est remise à plus tard.",
+        "La réunion est repoussée.",
+        "La réunion a été reportée."
+      ]
     },
     {
       "fr": "Le concert n'aura pas lieu.",
-      "en": "The concert will not take place."
+      "en": "The concert will not take place.",
+      "also": [
+        "Le concert ne va pas avoir lieu."
+      ]
     },
     {
       "fr": "Il n'y a plus de places.",
-      "en": "There are no places left."
+      "en": "There are no places left.",
+      "also": [
+        "Il n'y a plus de place.",
+        "Il ne reste plus de places.",
+        "Il ne reste plus de place.",
+        "Il ne reste aucune place.",
+        "Il n'y a plus aucune place."
+      ]
     },
     {
       "fr": "On n'a pas le droit de fumer ici.",
-      "en": "You are not allowed to smoke here."
+      "en": "You are not allowed to smoke here.",
+      "also": [
+        "Vous n'avez pas le droit de fumer ici.",
+        "Tu n'as pas le droit de fumer ici.",
+        "Il est interdit de fumer ici.",
+        "Il n'est pas permis de fumer ici."
+      ]
     },
     {
       "fr": "8 $ au lieu de 12 $",
-      "en": "$8 instead of $12"
+      "en": "$8 instead of $12",
+      "also": [
+        "8 dollars au lieu de 12 dollars",
+        "8 dollars au lieu de 12",
+        "huit dollars au lieu de douze"
+      ]
     },
     {
       "fr": "faute de bénévoles",
-      "en": "for lack of volunteers"
+      "en": "for lack of volunteers",
+      "also": [
+        "par manque de bénévoles",
+        "en raison du manque de bénévoles",
+        "à cause du manque de bénévoles"
+      ]
     },
     {
       "fr": "L'atelier n'ouvre plus que le samedi.",
-      "en": "The workshop now opens only on Saturdays."
+      "en": "The workshop now opens only on Saturdays.",
+      "also": [
+        "L'atelier n'est plus ouvert que le samedi.",
+        "Maintenant, l'atelier n'ouvre que le samedi.",
+        "L'atelier ouvre maintenant seulement le samedi."
+      ]
     },
     {
       "fr": "Il suffit de répondre à ce message.",
-      "en": "All you need to do is reply to this message."
+      "en": "All you need to do is reply to this message.",
+      "also": [
+        "Il vous suffit de répondre à ce message.",
+        "Il te suffit de répondre à ce message.",
+        "Vous n'avez qu'à répondre à ce message.",
+        "Tu n'as qu'à répondre à ce message."
+      ]
     },
     {
       "fr": "L'horaire pourrait changer.",
-      "en": "The schedule might change."
+      "en": "The schedule might change.",
+      "also": [
+        "Les horaires pourraient changer.",
+        "Il se peut que l'horaire change."
+      ]
     },
     {
       "fr": "à votre disposition",
-      "en": "available for you to use"
+      "en": "available for you to use",
+      "also": [
+        "à ta disposition"
+      ]
     }
   ]
 }

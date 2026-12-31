@@ -1,0 +1,419 @@
+{
+  "id": "m13-l4",
+  "minutes": 40,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "«Ce» stands for an idea",
+      "body": [
+        "In sentences such as «le livre que je lis», «qui», «que» and «dont» point back to a noun. When there is no noun to point to, put «ce» in its place. «Ce qui», «ce que» and «ce dont» mean \"what\" or \"the thing that\".",
+        "Choose as you do for «qui», «que» and «dont». Verb next, with no subject: «ce qui». New subject next, and the verb has no preposition: «ce que», or «ce qu'» before a vowel. Verb or adjective with «de»: «ce dont». With «à», use «ce à quoi»: «ce à quoi je m'attendais».",
+        "First use: put your main point forward. «Ce qui m'inquiète, c'est le prix.» This is a strong opening in speaking task 3.",
+        "Second use: comment on a whole sentence. «Le loyer a doublé, ce qui nous oblige à partir.» Here \"which\" is not the rent, but the fact that it doubled. English has one word, \"which\"; French needs «ce»."
+      ],
+      "examples": [
+        {
+          "fr": "Ce que j'apprécie ici, c'est le calme.",
+          "en": "What I like here is the quiet.",
+          "note": "«j'apprécie» lacks its object: «ce que»"
+        },
+        {
+          "fr": "Ce dont je rêve, c'est d'un petit jardin.",
+          "en": "What I dream of is a small garden.",
+          "note": "«rêver de»"
+        },
+        {
+          "fr": "Il a menti au juge, ce qui est grave.",
+          "en": "He lied to the judge, which is serious.",
+          "note": "the whole fact is serious"
+        },
+        {
+          "fr": "Fais tout ce que tu peux.",
+          "en": "Do everything you can.",
+          "note": "after «tout», always «ce»"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Complete with «ce qui», «ce que» or «ce dont».",
+      "sentence": "Les délais sont longs, ___ décourage beaucoup de candidats.",
+      "answers": [
+        "ce qui"
+      ],
+      "why": "A verb, «décourage», comes next and needs a subject: «ce qui». It stands for the whole idea before the comma, the long delays."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "Complete with «ce qui», «ce que» or «ce dont».",
+      "sentence": "Il ne faut pas croire tout ___ les gens partagent en ligne.",
+      "answers": [
+        "ce que"
+      ],
+      "why": "A new subject, «les gens», comes next, and «partager» takes a direct object: «ce que». After «tout», «ce» can't be left out."
+    },
+    {
+      "id": "g3",
+      "type": "gap",
+      "prompt": "Complete with «ce qui», «ce que» or «ce dont».",
+      "sentence": "___ les patients ont besoin, c'est de temps et d'écoute.",
+      "answers": [
+        "Ce dont"
+      ],
+      "why": "It is «avoir besoin de», so «ce dont». In careful French the «de» comes back after «c'est»: «c'est de temps». You will also meet «c'est du temps». «Ce que» is the usual slip, because English says \"what they need\"."
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "Choose the word or words that complete the sentence.",
+      "context": "L'entrée du musée est devenue gratuite, … a doublé le nombre de visiteurs.",
+      "options": [
+        "ce qui",
+        "ce que",
+        "qui",
+        "ce dont"
+      ],
+      "answer": 0,
+      "why": "The free entry as a fact doubled the visitors, so «ce» sums up the whole sentence. «Qui» alone would point back to one noun, not to the whole fact. «Ce que» needs a new subject, and nothing here takes «de»."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Put your main point forward, as in speaking task 3.",
+      "words": [
+        "Ce qui",
+        "me surprend",
+        "le plus",
+        "c'est",
+        "la patience",
+        "des enseignants"
+      ],
+      "en": "What surprises me most is the teachers' patience.",
+      "why": "«Ce qui» is the subject of «me surprend». Then «c'est» introduces the point itself. In writing, a comma goes before «c'est»."
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Match each beginning with the only ending that fits.",
+      "pairs": [
+        {
+          "left": "Dis-moi ce qui",
+          "right": "te fait peur."
+        },
+        {
+          "left": "Dis-moi ce que",
+          "right": "tu en penses."
+        },
+        {
+          "left": "Dis-moi ce dont",
+          "right": "tu te souviens."
+        },
+        {
+          "left": "Dis-moi ce à quoi",
+          "right": "tu t'attends."
+        }
+      ]
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "«Aucun» and «nul»: not a single one",
+      "body": [
+        "«Aucun» is stronger than «pas de». «Je n'ai pas de réponse» is neutral; «je n'ai aucune réponse» means not a single one. It agrees in gender, «aucun, aucune», and is nearly always singular.",
+        "It needs «ne», but never «pas», because it already holds the negative: «Il n'a aucune preuve». In fast speech «ne» may disappear. In the writing paper, keep it.",
+        "It can be the subject, with a singular verb: «Aucun témoin n'a parlé». It can also stand without a noun: «aucun de mes collègues», «je n'en ai trouvé aucun».",
+        "«Nul» is formal. You will read it more than you will say it: «Nul ne peut entrer sans autorisation» means that nobody can. Before a noun it means the same as «aucun»: «nul besoin de réserver», no need to book. «Nulle part» (nowhere) is an everyday expression."
+      ],
+      "examples": [
+        {
+          "fr": "Cette étude ne donne aucun chiffre.",
+          "en": "This study gives no figures at all.",
+          "note": "«ne», no «pas»"
+        },
+        {
+          "fr": "Aucune de ces solutions ne me convient.",
+          "en": "None of these solutions suits me.",
+          "note": "singular verb"
+        },
+        {
+          "fr": "J'ai cherché des preuves, je n'en ai vu aucune.",
+          "en": "I looked for evidence, I didn't see any.",
+          "note": "«en… aucune»"
+        },
+        {
+          "fr": "Je ne trouve mes papiers nulle part.",
+          "en": "I can't find my papers anywhere.",
+          "note": "«ne… nulle part»"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "You want to say that you have had no news at all. Which sentence is correct?",
+      "options": [
+        "Je n'ai reçu aucune nouvelle.",
+        "Je n'ai pas reçu aucune nouvelle.",
+        "Je n'ai reçu aucun nouvelle.",
+        "Je n'ai reçu nulle part nouvelle."
+      ],
+      "answer": 0,
+      "why": "«Aucune» agrees with the feminine «nouvelle» and holds the whole negative with «ne». Adding «pas» says it twice: you may hear that in conversation, but it is a mistake in writing. «Nulle part» means \"nowhere\" and can't stand in front of a noun."
+    },
+    {
+      "id": "g4",
+      "type": "gap",
+      "prompt": "Complete with «aucun» in the right form.",
+      "sentence": "— Avez-vous posé des questions au juge ? — Non, je n'en ai posé ___.",
+      "answers": [
+        "aucune"
+      ],
+      "why": "«Aucune» stands for «aucune question», so it is feminine and singular. With «en», the quantity word stays after the verb, as in «j'en ai posé deux»."
+    },
+    {
+      "id": "g5",
+      "type": "gap",
+      "prompt": "Complete with «aucun» in the right form.",
+      "sentence": "___ des voisins n'était au courant des travaux.",
+      "answers": [
+        "Aucun"
+      ],
+      "why": "«Un voisin» gives the masculine «aucun», and the verb stays singular: «n'était». «Ne» is still needed when «aucun» is the subject."
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "You read this principle on a court website. What does it mean?",
+      "context": "Nul n'est censé ignorer la loi.",
+      "options": [
+        "Everyone is expected to know the law.",
+        "No one can know every law.",
+        "It is useless to ignore the law.",
+        "Some people may ignore the law."
+      ],
+      "answer": 0,
+      "why": "«Nul ne» means \"nobody\", and «ignorer» means \"not to know\". Nobody is supposed not to know the law, so not knowing it is no excuse. «Nul» doesn't mean \"useless\" here."
+    },
+    {
+      "id": "m2",
+      "type": "match",
+      "prompt": "Match each expression with its meaning.",
+      "pairs": [
+        {
+          "left": "sans aucun doute",
+          "right": "without question"
+        },
+        {
+          "left": "en aucun cas",
+          "right": "under no circumstances"
+        },
+        {
+          "left": "nulle part",
+          "right": "nowhere"
+        },
+        {
+          "left": "ni l'un ni l'autre",
+          "right": "neither of them"
+        },
+        {
+          "left": "nul besoin de",
+          "right": "no need to"
+        }
+      ]
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "«Ni… ni»: deny two things at once",
+      "body": [
+        "Put «ni» before each thing you deny, and «ne» before the verb: «Il ne boit ni thé ni café». As with «aucun», there is no «pas».",
+        "Watch the articles. «Un», «une», «des», «du» and «de la» disappear: «J'ai un frère et une sœur» becomes «Je n'ai ni frère ni sœur». After «être», they can stay: «Ce n'est ni un succès ni un échec». «Le», «la», «les», «mon» and «ce» always stay: «Je n'aime ni le bruit ni la foule».",
+        "As a subject, start with «ni», and keep «ne» before the verb, which is usually plural: «Ni la police ni la mairie n'ont répondu».",
+        "It works with verbs too: «Je n'ai ni bu ni mangé». In an opinion, it helps you refuse both extremes: «Je ne suis ni pour ni contre»."
+      ],
+      "examples": [
+        {
+          "fr": "Ce contrat n'est ni clair ni juste.",
+          "en": "This contract is neither clear nor fair.",
+          "note": "two adjectives"
+        },
+        {
+          "fr": "Nous n'avons ni voiture ni garage.",
+          "en": "We have neither a car nor a garage.",
+          "note": "«une» and «un» disappear"
+        },
+        {
+          "fr": "Elle ne connaît ni la ville ni la langue.",
+          "en": "She knows neither the city nor the language.",
+          "note": "«la» stays"
+        }
+      ]
+    },
+    {
+      "id": "g6",
+      "type": "gap",
+      "prompt": "Complete the sentence with one word.",
+      "sentence": "Ce logement n'a ni balcon ___ ascenseur.",
+      "answers": [
+        "ni"
+      ],
+      "why": "«Ni» is repeated before each thing you deny. «Et» or «ou» would break the pair. The article «un» has disappeared in both places."
+    },
+    {
+      "id": "c4",
+      "type": "choice",
+      "prompt": "Which sentence says the opposite of this one?",
+      "context": "Elle a des amis et de la famille ici.",
+      "options": [
+        "Elle n'a ni amis ni famille ici.",
+        "Elle n'a pas ni amis ni famille ici.",
+        "Elle n'a ni des amis et ni de la famille ici.",
+        "Elle n'a ni les amis ni la famille ici."
+      ],
+      "answer": 0,
+      "why": "«Des» and «de la» disappear after «ni». «Pas» can't be added, and «et» doesn't join the two parts. «Les» and «la» would speak of precise people already mentioned, and the first sentence has no such people."
+    },
+    {
+      "id": "o2",
+      "type": "order",
+      "prompt": "Build the sentence. It starts with the capital letter.",
+      "words": [
+        "Ni",
+        "le maire",
+        "ni ses conseillers",
+        "n'ont",
+        "répondu",
+        "aux questions",
+        "des citoyens"
+      ],
+      "en": "Neither the mayor nor his councillors answered the citizens' questions.",
+      "why": "The two subjects come first, each with «ni». «Ne» stays before the verb, which is plural because it has two subjects."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen, then write the sentence.",
+      "text": "Je n'ai reçu aucune réponse, ce qui m'inquiète beaucoup.",
+      "en": "I haven't received any reply, which worries me a lot."
+    },
+    {
+      "id": "l1",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "On me demande souvent ce qui rend une fausse nouvelle si efficace. Ce n'est ni le mensonge lui-même ni le talent de celui qui l'invente. C'est l'émotion. Une histoire qui nous met en colère, nous la partageons avant même de la vérifier. Dans notre étude, aucun des participants ne pensait être facile à tromper. Pourtant, deux sur trois avaient déjà transmis une information fausse, ce qu'ils ont découvert avec gêne. Ce dont nous avons besoin, ce n'est donc pas d'une nouvelle loi. C'est d'une habitude très simple : attendre une minute avant de partager."
+        }
+      ],
+      "question": "Selon cette chercheuse, pourquoi les fausses nouvelles circulent-elles si bien ?",
+      "options": [
+        "Elles provoquent une émotion forte.",
+        "Leurs auteurs ont beaucoup de talent.",
+        "Aucune loi ne les interdit.",
+        "Les gens les partagent pour tromper."
+      ],
+      "answer": 0,
+      "why": "She answers her own question: «C'est l'émotion». «Ni le mensonge lui-même ni le talent» rules out the authors' skill. She mentions a law only to say it is not what we need, and the participants had shared false news without knowing it."
+    },
+    {
+      "id": "s1",
+      "type": "speak",
+      "task": 3,
+      "prompt": "Selon vous, peut-on encore faire confiance aux médias ?",
+      "prepSeconds": 0,
+      "seconds": 270,
+      "ideas": [
+        "Open with your position, then «ce qui me rassure, c'est…» or «ce qui m'inquiète, c'est…»",
+        "Two reasons, each with an example: a newspaper, a radio station, a website, your own life",
+        "Comment on a fact: «…, ce qui…» or «…, ce que…»",
+        "What is missing online: «ni date ni source», «aucune preuve»",
+        "Grant one point to the other side, then answer it",
+        "What we need: «ce dont nous avons besoin, c'est de…»"
+      ],
+      "checklist": [
+        "I gave my position in the first two sentences.",
+        "Each reason has an example.",
+        "I used «ce qui», «ce que» or «ce dont» at least twice.",
+        "I used «aucun» or «ni… ni» at least once, without «pas».",
+        "I granted one point and answered it.",
+        "I finished with a closing sentence."
+      ],
+      "modelAnswer": "Oui, je pense qu'on peut encore faire confiance aux médias, mais pas les yeux fermés. Ce qui compte, à mon avis, c'est de savoir d'où vient une information et qui l'a vérifiée.\n\nCe qui me rassure d'abord, c'est que les journalistes sérieux vérifient ce qu'ils publient et corrigent leurs erreurs. Par exemple, le journal de ma ville avait annoncé la fermeture d'une école. Les parents étaient furieux. En fait, c'était faux, et le journal l'a reconnu dès le lendemain, en première page, ce que j'ai beaucoup apprécié. Sur les réseaux sociaux, en revanche, je ne trouve souvent ni date ni source. Quand une histoire est fausse, personne ne s'excuse, et aucun message ne vient la corriger. Je me méfie donc de ce qu'on m'envoie, même quand cela vient d'un ami.\n\nEnsuite, nous avons besoin des journalistes pour comprendre ce qui se passe près de chez nous. Quand je suis arrivé au Canada, je ne connaissais ni les partis politiques ni les services de ma ville. J'écoutais la radio tous les matins en préparant le café. C'est comme ça que j'ai appris qu'il existait des cours de français gratuits dans mon quartier. Aucun de mes voisins ne m'en avait parlé. Un média local, c'est donc aussi un service dont on se sert tous les jours.\n\nJe comprends pourtant ceux qui n'ont plus confiance. Ils disent que les médias cherchent surtout à vendre, et ce n'est pas entièrement faux. Certains titres font peur pour rien, ce qui m'agace moi aussi. Mais ce n'est pas une raison pour tout rejeter. Un médecin peut se tromper, et nous continuons à nous soigner : nous demandons un deuxième avis. Avec les médias, je fais la même chose. Je lis toujours deux articles sur le même sujet avant de me faire une opinion.\n\nCe dont nous avons besoin, finalement, c'est d'un peu de méthode. Ce que je conseille à mes enfants est très simple : regarder la date, chercher la source et attendre avant de partager. Le mois dernier, mon fils m'a montré une vidéo dans laquelle un acteur connu annonçait sa retraite. Nous avons cherché ensemble, et nous n'avons trouvé aucune preuve. Il était déçu, mais il a compris, et maintenant, c'est lui qui me corrige !\n\nPour conclure, je dirais que la confiance n'est ni automatique ni impossible : elle se mérite. Je fais confiance aux médias qui montrent leurs sources et qui reconnaissent leurs erreurs. Quant aux autres, je les lis avec prudence, ou je ne les lis pas du tout."
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "Ce qui m'inquiète, c'est le prix.",
+      "en": "What worries me is the price.",
+      "also": [
+        "Ce qui m'inquiète, c'est le coût."
+      ]
+    },
+    {
+      "fr": "Ce que j'apprécie le plus, c'est la liberté.",
+      "en": "What I value most is freedom."
+    },
+    {
+      "fr": "Ce dont nous avons besoin, c'est de temps.",
+      "en": "What we need is time.",
+      "also": [
+        "Ce dont on a besoin, c'est de temps.",
+        "Ce dont nous avons besoin, c'est du temps.",
+        "Ce dont on a besoin, c'est du temps."
+      ]
+    },
+    {
+      "fr": "Le loyer a doublé, ce qui est inacceptable.",
+      "en": "The rent has doubled, which is unacceptable.",
+      "also": [
+        "Le loyer a doublé, ce qui n'est pas acceptable."
+      ]
+    },
+    {
+      "fr": "C'est exactement ce à quoi je m'attendais.",
+      "en": "It is exactly what I expected."
+    },
+    {
+      "fr": "Je n'en ai aucune idée.",
+      "en": "I have no idea.",
+      "also": [
+        "Je n'ai aucune idée."
+      ]
+    },
+    {
+      "fr": "Aucune de ces solutions ne me convient.",
+      "en": "None of these solutions suits me."
+    },
+    {
+      "fr": "Je ne suis ni pour ni contre.",
+      "en": "I am neither for nor against."
+    },
+    {
+      "fr": "Il n'y a aucune raison d'attendre.",
+      "en": "There is no reason to wait.",
+      "also": [
+        "Il n'y a pas de raison d'attendre."
+      ]
+    },
+    {
+      "fr": "Je ne le trouve nulle part.",
+      "en": "I can't find it anywhere.",
+      "also": [
+        "Je ne la trouve nulle part.",
+        "Je n'arrive à le trouver nulle part.",
+        "Je n'arrive à la trouver nulle part."
+      ]
+    },
+    {
+      "fr": "Il ne faut ni tout croire ni tout rejeter.",
+      "en": "We should neither believe everything nor reject everything.",
+      "also": [
+        "On ne doit ni tout croire ni tout rejeter.",
+        "Nous ne devons ni tout croire ni tout rejeter."
+      ]
+    }
+  ]
+}

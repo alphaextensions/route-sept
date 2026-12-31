@@ -233,43 +233,79 @@
   "phrases": [
     {
       "fr": "C'est un quartier qui me plaît.",
-      "en": "It is a neighbourhood that I like."
+      "en": "It is a neighbourhood that I like.",
+      "also": [
+        "C'est un quartier que j'aime.",
+        "C'est un quartier que j'aime bien."
+      ]
     },
     {
       "fr": "C'est quelqu'un que je connais bien.",
-      "en": "It is someone I know well."
+      "en": "It is someone I know well.",
+      "also": [
+        "C'est une personne que je connais bien."
+      ]
     },
     {
       "fr": "C'est exactement l'aide dont j'ai besoin.",
-      "en": "It is exactly the help I need."
+      "en": "It is exactly the help I need.",
+      "also": [
+        "C'est exactement l'aide qu'il me faut."
+      ]
     },
     {
       "fr": "le projet dont je t'ai parlé",
-      "en": "the project I told you about"
+      "en": "the project I told you about",
+      "also": [
+        "le projet dont je vous ai parlé"
+      ]
     },
     {
       "fr": "une expérience dont je me souviens bien",
-      "en": "an experience I remember well"
+      "en": "an experience I remember well",
+      "also": [
+        "une expérience que je me rappelle bien"
+      ]
     },
     {
       "fr": "le jour où je suis arrivé",
-      "en": "the day I arrived"
+      "en": "the day I arrived",
+      "also": [
+        "le jour où je suis arrivée",
+        "le jour de mon arrivée"
+      ]
     },
     {
       "fr": "l'endroit où je me sens bien",
-      "en": "the place where I feel good"
+      "en": "the place where I feel good",
+      "also": [
+        "le lieu où je me sens bien"
+      ]
     },
     {
       "fr": "la personne qui m'a aidé",
-      "en": "the person who helped me"
+      "en": "the person who helped me",
+      "also": [
+        "la personne qui m'a aidée"
+      ]
     },
     {
       "fr": "C'est une ville où il fait bon vivre.",
-      "en": "It is a good city to live in."
+      "en": "It is a good city to live in.",
+      "also": [
+        "C'est une ville où l'on vit bien.",
+        "C'est une ville où on vit bien.",
+        "C'est une ville agréable à vivre."
+      ]
     },
     {
       "fr": "un travail dont je suis fier",
-      "en": "a job I am proud of"
+      "en": "a job I am proud of",
+      "also": [
+        "un travail dont je suis fière",
+        "un emploi dont je suis fier",
+        "un emploi dont je suis fière"
+      ]
     }
   ]
 }

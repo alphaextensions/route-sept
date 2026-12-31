@@ -255,11 +255,17 @@
     },
     {
       "fr": "On ne peut que saluer cette décision.",
-      "en": "One can only applaud this decision."
+      "en": "One can only applaud this decision.",
+      "also": [
+        "On ne peut qu'applaudir cette décision."
+      ]
     },
     {
       "fr": "se féliciter d'une décision",
-      "en": "to be very pleased about a decision"
+      "en": "to be very pleased about a decision",
+      "also": [
+        "se réjouir d'une décision"
+      ]
     },
     {
       "fr": "Le service laisse à désirer.",
@@ -267,23 +273,45 @@
     },
     {
       "fr": "Le résultat peine à convaincre.",
-      "en": "The result is not very convincing."
+      "en": "The result is not very convincing.",
+      "also": [
+        "Le résultat n'est pas très convaincant.",
+        "Le résultat n'est guère convaincant."
+      ]
     },
     {
       "fr": "On regrettera que le film soit si long.",
-      "en": "It is a pity that the film is so long."
+      "en": "It is a pity that the film is so long.",
+      "also": [
+        "Il est dommage que le film soit si long.",
+        "C'est dommage que le film soit si long.",
+        "On regrettera que le film soit aussi long.",
+        "On regrette que le film soit si long."
+      ]
     },
     {
       "fr": "Il aurait gagné à être plus court.",
-      "en": "It would have been better if it were shorter."
+      "en": "It would have been better if it were shorter.",
+      "also": [
+        "Il aurait été meilleur s'il avait été plus court."
+      ]
     },
     {
       "fr": "malgré quelques réserves",
-      "en": "despite a few reservations"
+      "en": "despite a few reservations",
+      "also": [
+        "en dépit de quelques réserves"
+      ]
     },
     {
       "fr": "Selon la mairie, le projet coûtera moins cher.",
-      "en": "According to city hall, the project will cost less."
+      "en": "According to city hall, the project will cost less.",
+      "also": [
+        "D'après la mairie, le projet coûtera moins cher.",
+        "Selon l'hôtel de ville, le projet coûtera moins cher.",
+        "Selon la Ville, le projet coûtera moins cher.",
+        "Selon la mairie, le projet va coûter moins cher."
+      ]
     },
     {
       "fr": "un effort dérisoire",
@@ -291,7 +319,12 @@
     },
     {
       "fr": "Les commerçants craignent une baisse de la clientèle.",
-      "en": "Shop owners fear a drop in customers."
+      "en": "Shop owners fear a drop in customers.",
+      "also": [
+        "Les commerçants craignent une baisse de clientèle.",
+        "Les commerçants redoutent une baisse de la clientèle.",
+        "Les commerçants redoutent une baisse de clientèle."
+      ]
     }
   ]
 }

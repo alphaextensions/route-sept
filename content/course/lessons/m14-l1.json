@@ -1,0 +1,388 @@
+{
+  "id": "m14-l1",
+  "minutes": 30,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "One subject, two actions",
+      "body": [
+        "The gérondif is «en» and a verb in «-ant». It hangs a second action on the main verb, so one sentence does the work of two: «je conduis» and «j'écoute la radio» become «je conduis en écoutant la radio».",
+        "To build it, take the «nous» form of the present, remove «-ons» and add «-ant»: «nous finissons» gives «en finissant». Only three verbs are irregular: «en étant», «en ayant», «en sachant». The form never changes, whatever the subject.",
+        "It answers one of three questions. When? «En sortant, j'ai vu Paul.» How? «Elle a appris en pratiquant.» On what condition? «En partant tôt, tu éviteras les bouchons.» English uses “while”, “by” or “if”. French uses «en» for all three.",
+        "Pronouns go between «en» and the verb: «en le lisant», «en y allant». A reflexive pronoun matches the subject: «je me détends en me promenant»."
+      ],
+      "examples": [
+        {
+          "fr": "Je révise en marchant.",
+          "en": "I revise while I walk.",
+          "note": "when"
+        },
+        {
+          "fr": "On apprend en faisant des erreurs.",
+          "en": "You learn by making mistakes.",
+          "note": "how"
+        },
+        {
+          "fr": "En réservant tôt, vous paierez moins cher.",
+          "en": "If you book early, you will pay less.",
+          "note": "condition"
+        },
+        {
+          "fr": "En ne répondant pas, vous perdrez votre place.",
+          "en": "If you don't reply, you will lose your place.",
+          "note": "negative: «ne» and «pas» around the verb"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Match each infinitive to its gérondif.",
+      "pairs": [
+        {
+          "left": "faire",
+          "right": "en faisant"
+        },
+        {
+          "left": "choisir",
+          "right": "en choisissant"
+        },
+        {
+          "left": "prendre",
+          "right": "en prenant"
+        },
+        {
+          "left": "avoir",
+          "right": "en ayant"
+        },
+        {
+          "left": "savoir",
+          "right": "en sachant"
+        },
+        {
+          "left": "être",
+          "right": "en étant"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Say how. Put the verb in the «-ant» form.",
+      "sentence": "Nadia a trouvé un logement en ___ à tous ses collègues. (parler)",
+      "answers": [
+        "parlant"
+      ],
+      "why": "The gérondif says how she found it. «Nous parlons» without «-ons», plus «-ant», gives «parlant». After «en», French never uses the infinitive."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "Give the condition. Put the verb in the «-ant» form.",
+      "sentence": "En ___ la demande avant vendredi, vous éviterez les frais de retard. (remplir)",
+      "answers": [
+        "remplissant"
+      ],
+      "why": "Start from «nous remplissons»: the «-iss-» stays, so «remplissant». «En remplissant» means “if you fill in” here, because the result is in the future: «vous éviterez»."
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "What does this sentence from a bank mean?",
+      "context": "En remboursant la totalité du solde, vous ne paierez aucun intérêt.",
+      "options": [
+        "If you pay the whole balance, you owe no interest.",
+        "Although you pay the whole balance, you owe interest.",
+        "You pay the whole balance because you owe no interest.",
+        "You must pay the interest before the balance."
+      ],
+      "answer": 0,
+      "why": "«En remboursant» is the condition and «vous ne paierez aucun intérêt» is the result. A contrast would need «tout en» or «bien que», and «aucun» excludes any interest."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "Check who does the action",
+      "body": [
+        "In careful French, the person who does the «-ant» action is the subject of the main verb. In «j'ai croisé Marc en sortant de la clinique», it is I who was leaving, not Marc.",
+        "So ask “who?” twice. If the two answers differ, don't use the gérondif. Use «pendant que», «quand» or «si» with its own subject: «le téléphone a sonné pendant que je dormais». The sentence «en dormant, le téléphone a sonné» says that the telephone was asleep. You will hear looser sentences in speech, and a few set phrases ignore the rule, such as «l'appétit vient en mangeant». Keep to the rule in your own French.",
+        "«Tout en» makes the link stronger. It stresses that two things last together: «il travaille tout en étudiant». It can also oppose them, like “while” or “although”: «tout en comprenant votre choix, je le regrette». This second use is a good way to concede a point in writing task 3 and speaking task 3.",
+        "To insist on the method, put the gérondif between «c'est» and «que»: «c'est en lisant qu'on apprend des mots»."
+      ],
+      "examples": [
+        {
+          "fr": "Elle suit un cours tout en élevant deux enfants.",
+          "en": "She is taking a course while raising two children.",
+          "note": "two things that last"
+        },
+        {
+          "fr": "Tout en reconnaissant le problème, le maire refuse d'agir.",
+          "en": "While he admits the problem, the mayor refuses to act.",
+          "note": "contrast"
+        },
+        {
+          "fr": "C'est en comparant les offres qu'on économise.",
+          "en": "It is by comparing offers that you save money.",
+          "note": "insists on how"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "You were cooking and the phone rang. Which sentence says this in careful French?",
+      "options": [
+        "Le téléphone a sonné pendant que je cuisinais.",
+        "Le téléphone a sonné en cuisinant.",
+        "En cuisinant, le téléphone a sonné.",
+        "Le téléphone a sonné tout en cuisinant."
+      ],
+      "answer": 0,
+      "why": "There are two subjects, «le téléphone» and «je», so each verb needs its own: «pendant que je cuisinais». With «en cuisinant» or «tout en cuisinant», the telephone would be the cook. People sometimes say such sentences and are understood, but they count as a mistake in careful French."
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "Complete the sentence from a newspaper.",
+      "context": "___ reconnaissant l'utilité de cette étude, la chercheuse critique sa méthode.",
+      "options": [
+        "Tout en",
+        "Afin de",
+        "Avant de",
+        "Au lieu de"
+      ],
+      "answer": 0,
+      "why": "«Reconnaissant» is an «-ant» form, so only «tout en» fits before it. «Afin de», «avant de» and «au lieu de» all need an infinitive: «avant de reconnaître». Here «tout en» marks a contrast between «utilité» and «critique»."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Say how he understood.",
+      "words": [
+        "J'ai",
+        "compris le contrat",
+        "en",
+        "le",
+        "relisant à tête reposée"
+      ],
+      "en": "I understood the contract by rereading it with a clear head.",
+      "why": "The object pronoun «le» stands between «en» and the verb: «en le relisant». The person who understood and the person who reread are the same, so the gérondif is possible."
+    },
+    {
+      "id": "g3",
+      "type": "gap",
+      "prompt": "Write the reflexive verb in the «-ant» form, with its pronoun (two words).",
+      "sentence": "J'ai découvert mon quartier en ___ à pied chaque soir. (se promener)",
+      "answers": [
+        "me promenant",
+        "m'y promenant"
+      ],
+      "why": "The subject is «je», so «se» becomes «me»: «en me promenant». «En se promenant» would go with «il», «elle», «on», «ils» or «elles»."
+    },
+    {
+      "id": "o2",
+      "type": "order",
+      "prompt": "Insist on the method with «c'est… que».",
+      "words": [
+        "C'est",
+        "en",
+        "vérifiant",
+        "la source",
+        "qu'on évite",
+        "de partager une fausse nouvelle"
+      ],
+      "en": "It is by checking the source that you avoid sharing false news.",
+      "why": "«C'est… que» frames the part you insist on, here the method: «en vérifiant la source»."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "«-ant» without «en»: the present participle",
+      "body": [
+        "Without «en», the «-ant» form is the present participle. You will meet it mostly in writing: notices, letters, official texts, the press. You need to recognise it, and one or two uses will help your own formal messages.",
+        "After a noun, read it as «qui» and a verb: «les personnes souhaitant s'inscrire» are «les personnes qui souhaitent s'inscrire». At the start of a sentence, it often gives a cause: «étant malade, elle est restée chez elle» means «comme elle était malade». It can have its own subject: «le bureau étant fermé, je suis reparti».",
+        "For something finished before the main action, use «ayant» or «étant» and a past participle: «ayant perdu ma carte, j'ai appelé la banque».",
+        "Don't confuse it with an adjective in «-ant», which agrees with its noun: «des histoires amusantes». The participle never does: «des histoires amusant les enfants». A few pairs also differ in spelling: «fatigant» is the adjective, «fatiguant» the participle."
+      ],
+      "examples": [
+        {
+          "fr": "Nous cherchons une infirmière parlant français.",
+          "en": "We are looking for a nurse who speaks French.",
+          "note": "= «qui parle»"
+        },
+        {
+          "fr": "N'ayant pas d'enfants, ils voyagent souvent.",
+          "en": "As they have no children, they travel often.",
+          "note": "= «comme ils n'ont pas»"
+        },
+        {
+          "fr": "La salle étant trop petite, la réunion est reportée.",
+          "en": "As the room is too small, the meeting is postponed.",
+          "note": "its own subject, «la salle»"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "type": "choice",
+      "prompt": "Which words could replace «souhaitant» in this official letter without changing the meaning?",
+      "context": "Les locataires souhaitant contester la décision disposent de trente jours.",
+      "options": [
+        "qui souhaitent",
+        "en souhaitant",
+        "pour souhaiter",
+        "même s'ils souhaitent"
+      ],
+      "answer": 0,
+      "why": "After the noun «les locataires», the participle describes them: “tenants who wish to”. «En souhaitant» would explain how they get thirty days, «pour souhaiter» would give a purpose, and «même s'ils souhaitent» a contrast."
+    },
+    {
+      "id": "g4",
+      "type": "gap",
+      "prompt": "Complete the formal message with an «-ant» form.",
+      "sentence": "N'___ pas reçu de réponse de votre part, je me permets de vous écrire de nouveau. (avoir)",
+      "answers": [
+        "ayant"
+      ],
+      "why": "«N'ayant pas reçu» means “as I have not received”. «Avoir» is one of the three irregular verbs: «ayant», not a form built on «nous avons»."
+    },
+    {
+      "id": "c5",
+      "type": "choice",
+      "prompt": "Complete the sentence about a hospital job.",
+      "context": "Les nuits de garde sont intéressantes, mais très ___.",
+      "options": [
+        "fatigantes",
+        "fatigant",
+        "fatiguant",
+        "fatiguants"
+      ],
+      "answer": 0,
+      "why": "After «sont», you need the adjective, and it agrees with «les nuits», feminine plural: «fatigantes». «Fatigant» is masculine singular. The spelling with «gu» belongs to the participle, which describes an action and never takes an «s»."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen for the action in «-ant», then write the sentence.",
+      "text": "En arrivant ici, je ne connaissais personne.",
+      "en": "When I arrived here, I didn't know anyone."
+    },
+    {
+      "id": "r1",
+      "type": "read",
+      "kind": "Article",
+      "text": "Un musée sans vitrines\n\nÀ Rimouski, un petit musée n'expose presque rien : il collectionne des voix. L'idée est venue d'Hélène Caron, une enseignante retraitée ayant grandi dans un village de pêcheurs. « En vidant la maison de ma mère, raconte-t-elle, j'ai trouvé des cassettes où mon grand-père parlait de la mer. J'ai compris que tout cela allait disparaître. »\n\nDepuis cinq ans, des bénévoles enregistrent donc les aînés de la région en leur posant des questions sur leur métier, leurs fêtes ou leurs hivers. Les visiteurs écoutent ensuite ces récits en marchant le long du fleuve, un casque sur les oreilles.\n\nTout en se réjouissant de ce succès, Mme Caron reste prudente. « On ne sauve pas une mémoire en appuyant sur un bouton, dit-elle. Il faut classer, vérifier, transcrire. » Le musée possède aujourd'hui six cents heures d'entretiens, dont la moitié n'a pas encore été transcrite. Plusieurs écoles souhaitant utiliser ces récits en classe, l'équipe cherche maintenant quelqu'un pour les organiser par thème. Les personnes ayant une formation en archives seront reçues en priorité.",
+      "question": "Pourquoi l'équipe veut-elle organiser les récits par thème ?",
+      "options": [
+        "Des enseignants aimeraient s'en servir.",
+        "Les visiteurs trouvent la promenade trop longue.",
+        "La moitié des entretiens a disparu.",
+        "Des spécialistes ont critiqué le musée."
+      ],
+      "answer": 0,
+      "why": "The cause is in a participle: «plusieurs écoles souhaitant utiliser ces récits en classe» means «comme plusieurs écoles souhaitent…». Half of the interviews are not yet written down, which is different from lost. The visitors' walk is described without any complaint, and people trained in archives are wanted, not critical."
+    },
+    {
+      "id": "t1",
+      "type": "tip",
+      "title": "One question from a longer interview",
+      "body": [
+        "In the exam, speaking task 1 is a guided interview of about 2 minutes, with no preparation. Here you answer one question for 75 seconds, so that you can give your attention to the gérondif.",
+        "Use it where two actions truly go together. Three or four in one answer are enough; more would sound forced."
+      ]
+    },
+    {
+      "id": "s1",
+      "type": "speak",
+      "task": 1,
+      "prompt": "Parlez-moi de votre apprentissage du français : comment avez-vous progressé, et que faites-vous encore aujourd'hui ?",
+      "prepSeconds": 0,
+      "seconds": 75,
+      "ideas": [
+        "When and where you began: «en arrivant à…»",
+        "What you did at the same time: «tout en travaillant…»",
+        "What helped you most: «c'est en… que…»",
+        "What you do now, while doing something else",
+        "How you will keep improving: «en continuant à…»"
+      ],
+      "checklist": [
+        "I used at least three gérondifs.",
+        "For each one, the same person does both actions.",
+        "I said «c'est en… que» once to insist on a method.",
+        "I answered both parts: how I progressed, and what I do now.",
+        "I spoke in full sentences, without reading."
+      ],
+      "modelAnswer": "J'ai commencé le français il y a quatre ans, en arrivant à Winnipeg. Au début, je suivais un cours deux soirs par semaine, tout en travaillant à temps plein dans un entrepôt. C'était fatigant, mais j'avais un très bon professeur.\n\nJ'ai surtout progressé en parlant avec mes collègues. Je faisais beaucoup d'erreurs, et c'est en les corrigeant avec eux que j'ai pris confiance.\n\nAujourd'hui, j'écoute les nouvelles en préparant mon café. Je lis aussi des articles sur la santé, parce que ce domaine m'intéresse, et je note deux ou trois expressions en lisant. Le soir, j'aide ma fille à faire ses devoirs, et elle me corrige en riant ! Je pense qu'en gardant ces habitudes, je vais encore m'améliorer."
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "C'est en parlant qu'on progresse.",
+      "en": "It is by speaking that you make progress.",
+      "also": [
+        "C'est en parlant que l'on progresse."
+      ]
+    },
+    {
+      "fr": "J'écoute les nouvelles en préparant le café.",
+      "en": "I listen to the news while I make coffee.",
+      "also": [
+        "J'écoute les nouvelles en préparant du café.",
+        "J'écoute les nouvelles en faisant le café.",
+        "J'écoute les nouvelles en faisant du café."
+      ]
+    },
+    {
+      "fr": "En arrivant ici, je ne connaissais personne.",
+      "en": "When I arrived here, I didn't know anyone."
+    },
+    {
+      "fr": "En réservant tôt, vous paierez moins cher.",
+      "en": "If you book early, you will pay less.",
+      "also": [
+        "En réservant tôt, tu paieras moins cher.",
+        "En réservant tôt, vous payerez moins cher."
+      ]
+    },
+    {
+      "fr": "Elle étudie tout en travaillant.",
+      "en": "She studies while working.",
+      "also": [
+        "Elle étudie en travaillant."
+      ]
+    },
+    {
+      "fr": "Tout en comprenant votre choix, je le regrette.",
+      "en": "While I understand your choice, I regret it.",
+      "also": [
+        "Tout en comprenant ton choix, je le regrette."
+      ]
+    },
+    {
+      "fr": "J'ai compris le contrat en le relisant.",
+      "en": "I understood the contract by rereading it."
+    },
+    {
+      "fr": "Les personnes souhaitant s'inscrire doivent téléphoner.",
+      "en": "People who wish to register must phone.",
+      "also": [
+        "Les personnes désirant s'inscrire doivent téléphoner.",
+        "Les personnes qui souhaitent s'inscrire doivent téléphoner."
+      ]
+    },
+    {
+      "fr": "N'ayant pas reçu de réponse, je vous écris de nouveau.",
+      "en": "As I have not received an answer, I am writing to you again.",
+      "also": [
+        "N'ayant pas reçu de réponse, je vous écris à nouveau.",
+        "N'ayant pas reçu de réponse, je t'écris de nouveau.",
+        "N'ayant pas reçu de réponse, je t'écris à nouveau."
+      ]
+    },
+    {
+      "fr": "Étant malade, je ne pourrai pas venir.",
+      "en": "As I am ill, I won't be able to come."
+    }
+  ]
+}

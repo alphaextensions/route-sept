@@ -52,7 +52,7 @@
       "type": "explain",
       "title": "Work, technology, environment",
       "body": [
-        "Work: «Faut-il passer à la semaine de quatre jours ?» For: rested staff, fewer commutes, more time for the family. Against: longer days, and hard to organise in a shop or a hospital.",
+        "Work and settling in: «Faut-il reconnaître plus facilement les diplômes obtenus à l'étranger ?» For: many employers need staff, and newcomers can use their skills sooner. Against: each job has its rules, and skills must be checked, above all in health care.",
         "Technology: «Les réseaux sociaux nous rapprochent-ils vraiment ?» Yes: family abroad, people who share an interest. No: less time face to face, and people compare their lives.",
         "Environment: «Les gestes de chacun suffisent-ils à protéger l'environnement ?» Yes: small actions add up, and shops follow their customers. No: companies and governments have more power.",
         "Learn words inside sentences, like the ones below. Say each one aloud, then change one part so that it becomes true for you. You will record a short answer on work and on technology soon, and on the environment at the end of the lesson."
@@ -92,6 +92,11 @@
           "fr": "Le covoiturage permet de moins polluer.",
           "en": "Carpooling makes it possible to pollute less.",
           "note": "Environment"
+        },
+        {
+          "fr": "Il m'a fallu un an pour faire reconnaître mon diplôme.",
+          "en": "It took me a year to get my diploma recognized.",
+          "note": "Work and settling in"
         }
       ]
     },
@@ -166,34 +171,42 @@
       "script": [
         {
           "voice": "F",
-          "text": "Chez nous, dans une petite imprimerie de Moncton, on a essayé la semaine de quatre jours pendant six mois. J'étais contre, je l'avoue. Je pensais qu'on n'arriverait jamais à finir les commandes. En réalité, on a supprimé les réunions inutiles, et on livre toujours à temps. Pourtant, ce n'est pas ça qui m'a convaincue. C'est que plus personne ne cherche à partir. Avant, on perdait deux ou trois employés par an, et il fallait tout réexpliquer aux nouveaux. Les journées sont plus longues, c'est vrai, et le jeudi soir, je suis épuisée. Mais je ne reviendrais pas en arrière."
+          "text": "Chez nous, dans une petite entreprise de construction de Moncton, on a embauché un ingénieur qui avait étudié au Maroc. J'hésitais, je l'avoue. Je pensais qu'il faudrait tout lui expliquer : les normes, le climat, les habitudes d'ici. En réalité, il a suivi une courte formation, et au bout de trois mois, il connaissait les règles mieux que moi. Pourtant, ce n'est pas ça qui m'a convaincue. C'est qu'il pose des questions que personne ne posait plus. Grâce à lui, on isole mieux les maisons, et nos clients dépensent moins en chauffage. Les démarches ont été longues, c'est vrai, et j'ai rempli des dizaines de formulaires. Mais je recommencerais demain."
         }
       ],
-      "question": "Qu'est-ce qui a surtout convaincu cette femme ?",
+      "question": "Qu'est-ce qui a surtout convaincu cette femme qu'elle avait fait le bon choix ?",
       "options": [
-        "Les employés restent dans l'entreprise.",
-        "Les commandes sont livrées plus vite.",
-        "Les journées de travail sont plus courtes.",
-        "Les réunions sont devenues plus utiles."
+        "Il porte un regard neuf sur leur travail.",
+        "Il a vite appris les règles du pays.",
+        "Il accepte un salaire moins élevé.",
+        "Il a rempli lui-même les formulaires."
       ],
       "answer": 0,
-      "why": "After «ce n'est pas ça qui m'a convaincue», she gives the real reason: «plus personne ne cherche à partir». Orders are on time as before, not faster, and the days are longer."
+      "why": "After «ce n'est pas ça qui m'a convaincue», she gives the real reason: «il pose des questions que personne ne posait plus». Learning the rules fast is true, but it is what «ça» sets aside. She filled in the forms herself, and she says nothing about his salary."
     },
     {
       "id": "s4",
       "type": "speak",
       "task": 3,
-      "prompt": "Faut-il passer à la semaine de quatre jours ?",
+      "prompt": "Faut-il reconnaître plus facilement les diplômes obtenus à l'étranger ?",
       "prepSeconds": 0,
       "seconds": 60,
       "ideas": [
         "Position: for every job, or only for some?",
-        "Reason 1: rest, with someone you know as an example",
-        "Reason 2: time for private life",
-        "Grant: shops and hospitals, then answer the point",
-        "Close: what you would choose"
+        "Reason 1: employers need staff, with someone you know as an example",
+        "Reason 2: how a job at the right level helps people settle in",
+        "Grant: skills must be checked, then answer the point",
+        "Close: what you would change first"
       ],
-      "modelAnswer": "Oui, à mon avis, la semaine de quatre jours est une bonne idée dans beaucoup de métiers. D'abord, un employé reposé travaille mieux. Ma cousine, par exemple, est comptable à Regina. Depuis qu'elle a son vendredi libre, elle fait moins d'erreurs et elle revient motivée le lundi. Ensuite, on gagne du temps pour sa vie privée. On peut voir ses enfants, faire du sport ou aller chez le dentiste sans demander un congé. Certes, c'est plus difficile à organiser dans un hôpital ou un magasin. Cependant, les équipes peuvent se relayer pour que le service reste ouvert toute la semaine. Voilà pourquoi, si mon employeur me proposait cet horaire, j'accepterais tout de suite."
+      "checklist": [
+        "I gave my position in the first two sentences.",
+        "I gave two reasons, and one has an example.",
+        "I granted one point and answered it.",
+        "I finished inside the minute, with a closing sentence.",
+        "Language: I used at least two words from this lesson about work.",
+        "Language: I used «il faut» or «il faudrait» with an infinitive, as in «il faut vérifier»."
+      ],
+      "modelAnswer": "Oui, à mon avis, il faudrait les reconnaître plus vite, sans supprimer les contrôles. D'abord, beaucoup d'employeurs manquent de personnel. Ma cousine, par exemple, était infirmière en Tunisie. Pendant deux ans, elle a travaillé dans un entrepôt à Regina, alors que l'hôpital cherchait des infirmières. Ensuite, un emploi à son niveau aide à trouver sa place : on parle avec ses collègues, on apprend les habitudes du pays et on reprend confiance. Certes, il faut vérifier les compétences, surtout dans la santé. Cependant, un stage de quelques mois permet de le faire aussi bien qu'une pile de formulaires. Voilà pourquoi je suis pour des démarches plus courtes et plus claires."
     },
     {
       "id": "s5",
@@ -208,6 +221,14 @@
         "Reason 2: people who share an interest",
         "Grant: less time face to face, then answer the point",
         "Close: your position in new words"
+      ],
+      "checklist": [
+        "I gave my position in the first two sentences.",
+        "I gave two reasons, and one has an example.",
+        "I granted one point and answered it.",
+        "I closed with my position in new words.",
+        "Language: I used at least two words from this lesson about technology or keeping in touch.",
+        "Language: I used «ils» for «les réseaux sociaux» and made the verb plural."
       ],
       "modelAnswer": "Je dirais que oui, si on les utilise bien. D'abord, ils permettent de garder le contact avec des proches qui vivent loin. Mes parents, par exemple, habitent à Casablanca. Grâce aux photos et aux appels vidéo, ils voient grandir leur petite-fille presque chaque jour. Ensuite, on rencontre des gens qui partagent nos intérêts. Moi, j'ai trouvé mon groupe de randonnée en ligne, et nous marchons ensemble tous les dimanches. Il est vrai que certaines personnes regardent leur écran au lieu de parler à leurs amis. Cependant, je ne pense pas que ce soit la faute des réseaux : cela dépend de nos habitudes. En somme, un bon réseau social nous donne envie de nous voir en personne."
     },
@@ -293,6 +314,14 @@
         "Grant: parents understand grades easily",
         "Close: what you would do first"
       ],
+      "checklist": [
+        "I said for which age my answer is true.",
+        "I gave two reasons, and one has an example.",
+        "I granted what grades do well, then answered it.",
+        "I closed with what I would do first.",
+        "Language: I used «en revanche» or «cependant» to turn.",
+        "Language: I used the conditional for my proposal, as in «je commencerais» or «il faudrait»."
+      ],
       "modelAnswer": "À l'école primaire, oui, je pense qu'il faudrait supprimer les notes. Au secondaire, c'est différent, et je garderais un système plus classique.\n\nD'abord, les notes créent beaucoup de pression chez les plus jeunes. Mon neveu, qui a huit ans, pleurait le dimanche soir parce qu'il avait peur des évaluations de mathématiques. L'année suivante, son enseignante a remplacé les notes par des commentaires. Il a recommencé à poser des questions, et il a progressé.\n\nEnsuite, un chiffre n'explique rien. Si un élève reçoit cinq sur dix, il sait qu'il a mal réussi, mais il ne sait pas quoi travailler. En revanche, une phrase comme « tu as compris la méthode, mais fais attention aux calculs » lui donne une direction.\n\nBien sûr, certains parents aiment les notes parce qu'elles sont faciles à comprendre, et c'est normal. Cependant, une courte rencontre avec l'enseignante leur en dirait bien plus.\n\nVoilà pourquoi je commencerais sans notes au primaire, pour que les enfants aient d'abord envie d'apprendre."
     },
     {
@@ -309,6 +338,14 @@
         "Grant: small actions add up",
         "Turn: who else must act",
         "Close: citizens, companies, governments"
+      ],
+      "checklist": [
+        "I gave my position in the first two sentences.",
+        "My two reasons come from different angles.",
+        "I gave an example from the place where I live.",
+        "I granted that small actions help, then said who else must act.",
+        "Language: I used at least three words from this lesson about the environment.",
+        "Language: I used «si» with the imparfait and the conditional once."
       ],
       "modelAnswer": "Non, à mon avis, les gestes de chacun ne suffisent pas, mais ils restent indispensables.\n\nLa première raison, c'est que nos choix dépendent souvent de ce qui existe autour de nous. Moi, par exemple, je voudrais bien laisser ma voiture au garage. Or, j'habite en banlieue de Halifax, et l'arrêt d'autobus le plus proche est à vingt minutes de marche. En janvier, avec deux enfants, ce n'est pas réaliste. Si la ville ajoutait une ligne, des centaines de personnes pourraient changer leurs habitudes en même temps.\n\nLa deuxième raison, c'est que les entreprises décident de ce qu'on trouve dans les magasins. Je peux trier mes déchets avec soin, mais si chaque fruit est vendu dans du plastique, ma poubelle sera toujours pleine. Une loi sur les emballages aurait donc beaucoup plus d'effet que mes efforts seuls.\n\nIl est vrai que les petits gestes s'additionnent. Quand beaucoup de clients refusent un produit, le magasin finit par changer. Et puis, un enfant qui voit ses parents réparer un vélo apprend à ne pas jeter. Je continue donc à faire ma part. Cependant, ces gestes ne doivent pas servir d'excuse à ceux qui polluent le plus.\n\nEn somme, il faut que chacun agisse à son niveau : les citoyens, les entreprises et les gouvernements. C'est seulement ensemble qu'on obtiendra des résultats durables."
     },
@@ -327,13 +364,25 @@
         "Answer the point: how you find a balance",
         "Close: today, and perhaps later in life"
       ],
+      "checklist": [
+        "I chose one place in the first two sentences.",
+        "I gave two reasons, with an example from my own routine.",
+        "I granted what the other place does better, then answered it.",
+        "I closed without a new reason.",
+        "Language: I compared with «plus», «moins» or «mieux».",
+        "Language: I used «y» at least once to replace the place."
+      ],
       "modelAnswer": "Pour ma part, je préfère vivre en ville, du moins à cette étape de ma vie.\n\nMa première raison est très concrète : tout est proche. Je vais au travail à pied, l'épicerie est au coin de la rue et la clinique se trouve à deux stations de métro. Je n'ai pas besoin de voiture, et cela change mon budget. Quand j'habitais dans un village, au contraire, il fallait conduire pour tout, même pour acheter du pain.\n\nEnsuite, la ville offre des rencontres et des occasions qu'on trouve plus difficilement ailleurs. Par exemple, je me suis inscrite à une chorale de quartier dès mon arrivée. J'y ai rencontré des gens d'une dizaine de pays, et c'est grâce à l'un d'eux que j'ai trouvé mon emploi actuel.\n\nCertes, la campagne a de vrais avantages. On y respire mieux, on a plus d'espace et les maisons coûtent souvent moins cher. Bien que j'aime la ville, le bruit me pèse parfois. Cela dit, on peut trouver un équilibre. J'habite près d'un grand parc, et je quitte la ville une fin de semaine par mois.\n\nAu fond, il n'y a pas une seule bonne réponse pour toute la vie. Plus tard, j'aurai peut-être envie d'un jardin et de silence. Mais pour le moment, si je devais choisir de nouveau, je choisirais la ville sans hésiter."
     }
   ],
   "phrases": [
     {
       "fr": "un équilibre entre le travail et la vie privée",
-      "en": "a balance between work and private life"
+      "en": "a balance between work and private life",
+      "also": [
+        "un équilibre entre la vie professionnelle et la vie privée",
+        "un équilibre entre le travail et la vie personnelle"
+      ]
     },
     {
       "fr": "la charge de travail",
@@ -341,7 +390,10 @@
     },
     {
       "fr": "garder le contact avec ses proches",
-      "en": "to keep in touch with family and close friends"
+      "en": "to keep in touch with family and close friends",
+      "also": [
+        "rester en contact avec ses proches"
+      ]
     },
     {
       "fr": "protéger ses données personnelles",
@@ -349,11 +401,17 @@
     },
     {
       "fr": "lutter contre le gaspillage",
-      "en": "to fight waste"
+      "en": "to fight waste",
+      "also": [
+        "combattre le gaspillage"
+      ]
     },
     {
       "fr": "réduire ses déchets",
-      "en": "to cut down on one's garbage"
+      "en": "to cut down on one's garbage",
+      "also": [
+        "diminuer ses déchets"
+      ]
     },
     {
       "fr": "trier ses déchets",
@@ -361,15 +419,29 @@
     },
     {
       "fr": "donner les mêmes chances à tous",
-      "en": "to give everyone the same chances"
+      "en": "to give everyone the same chances",
+      "also": [
+        "donner les mêmes chances à tout le monde",
+        "donner les mêmes chances à chacun",
+        "offrir les mêmes chances à tous"
+      ]
     },
     {
       "fr": "avoir besoin d'encouragements",
-      "en": "to need encouragement"
+      "en": "to need encouragement",
+      "also": [
+        "avoir besoin d'encouragement",
+        "avoir besoin d'être encouragé",
+        "avoir besoin d'être encouragée"
+      ]
     },
     {
       "fr": "avoir tous les services à proximité",
-      "en": "to have all services close by"
+      "en": "to have all services close by",
+      "also": [
+        "avoir tous les services tout près",
+        "avoir tous les services près de chez soi"
+      ]
     },
     {
       "fr": "le coût de la vie",

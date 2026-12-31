@@ -9,22 +9,22 @@
       "body": [
         "Keep the last two minutes of task 1 to check your message. Reading it once «for everything» finds little, because your eye sees what you meant to write. Read it four times instead, and look for one thing each time.",
         "Pass 1, points and length: tick each point of the prompt, then check the word count. Pass 2, endings: verbs with their subject, adjectives with their noun, past participles. Pass 3, accents and small words: «à», «où», «é» or «er». Pass 4, tone: «tu» or «vous» from the greeting to the sign-off.",
-        "This site counts as one word anything between two spaces, so «j'ai» is one word. Aim for 75 to 110 words, to stay clear of both limits. If you are short, add a detail to a point. If you are long, cut what the prompt did not ask for."
+        "The exam counts as one word anything between two spaces, so «j'ai» is one word and «c'est-à-dire» is one word. Respect the limits: a text that is too short or too long can be refused a level. Aim for 75 to 110 words, to stay clear of both limits. If you are short, add a detail to a point. If you are long, cut what the prompt did not ask for."
       ]
     },
     {
       "id": "c1",
       "type": "choice",
-      "prompt": "The prompt asks you to invite a friend to a concert, describe the programme and explain how to get there. This draft has 26 words. What do you do first?",
+      "prompt": "The prompt asks you to invite a friend to a concert, describe the program and explain how to get there. This draft has 26 words. What do you do first?",
       "context": "Salut Ana, je t'écris pour t'inviter au concert de ma chorale. Il aura lieu samedi à 19 h. J'espère que tu pourras venir ! À bientôt, Luc",
       "options": [
-        "Add the missing points: the programme and the way there",
+        "Add the missing points: the program and the way there",
         "Add two or three polite sentences before the sign-off",
         "Repeat the invitation at the end, in different words",
         "Add a paragraph about your work and your week"
       ],
       "answer": 0,
-      "why": "The draft covers the invitation («t'inviter au concert») but not the programme or the way there. Adding missing points fixes the content and the length at the same time."
+      "why": "The draft covers the invitation («t'inviter au concert») but not the program or the way there. Adding missing points fixes the content and the length at the same time."
     },
     {
       "id": "m1",
@@ -224,7 +224,7 @@
       "id": "w1",
       "type": "write",
       "task": 1,
-      "prompt": "Le chauffage de votre appartement fonctionne mal depuis quelques jours. Vous écrivez à votre propriétaire : vous décrivez le problème, vous expliquez ce que vous avez déjà fait et vous lui demandez d'agir rapidement.",
+      "prompt": "Votre dernière paie contient une erreur : il manque des heures supplémentaires. Vous écrivez à la responsable des ressources humaines : vous décrivez le problème, vous expliquez ce que vous avez déjà fait et vous lui demandez d'agir rapidement.",
       "minWords": 60,
       "maxWords": 120,
       "checklist": [
@@ -235,13 +235,21 @@
         "Pass 4: I use «vous» and «votre» from the greeting to the sign-off.",
         "I linked my ideas with two or three words such as «mais», «donc» or «parce que»."
       ],
-      "modelAnswer": "Bonjour Monsieur Pelletier,\n\nJe vous écris parce que le chauffage de mon appartement fonctionne mal depuis trois jours. Dans le salon, il fait à peine quinze degrés, et la chambre de mon fils est encore plus froide.\n\nJ'ai déjà vérifié le thermostat et j'ai changé les piles, mais le problème continue. J'ai aussi parlé à ma voisine : chez elle, tout est normal.\n\nPourriez-vous envoyer un technicien rapidement, si possible avant la fin de la semaine ? Je suis chez moi tous les jours à partir de 16 heures.\n\nJe vous remercie d'avance.\n\nCordialement,\nElena Marin"
+      "modelAnswer": "Bonjour Madame Roy,\n\nJe me permets de vous écrire, car il y a une erreur sur mon relevé de paie du mois de mars. J'ai fait douze heures supplémentaires pendant l'inventaire, mais elles n'ont pas été comptées.\n\nJ'ai déjà vérifié mes feuilles de temps avec mon superviseur, qui est d'accord avec moi. J'ai aussi téléphoné au service de la paie, mais je n'ai pas obtenu de réponse.\n\nPourriez-vous corriger cette erreur avant le prochain versement ? Vous trouverez ci-joint une copie de mes feuilles de temps.\n\nJe vous remercie d'avance.\n\nCordialement,\nElena Marin"
     }
   ],
   "phrases": [
     {
       "fr": "Où est-ce qu'on se retrouve ?",
-      "en": "Where shall we meet?"
+      "en": "Where shall we meet?",
+      "also": [
+        "On se retrouve où ?",
+        "Où se retrouve-t-on ?",
+        "Où est-ce que nous nous retrouvons ?",
+        "Où nous retrouvons-nous ?",
+        "Où est-ce qu'on se voit ?",
+        "On se voit où ?"
+      ]
     },
     {
       "fr": "Je serai à la gare à midi.",
@@ -249,35 +257,75 @@
     },
     {
       "fr": "Dites-moi quel jour vous convient.",
-      "en": "Tell me which day suits you. (formal)"
+      "en": "Tell me which day suits you. (formal)",
+      "also": [
+        "Dites-moi quel jour vous arrange."
+      ]
     },
     {
       "fr": "Pouvez-vous me rappeler ce soir ?",
-      "en": "Can you call me back this evening? (formal)"
+      "en": "Can you call me back this evening? (formal)",
+      "also": [
+        "Est-ce que vous pouvez me rappeler ce soir ?",
+        "Vous pouvez me rappeler ce soir ?"
+      ]
     },
     {
       "fr": "Répondez-moi avant vendredi, s'il vous plaît.",
-      "en": "Please reply before Friday. (formal)"
+      "en": "Please reply before Friday. (formal)",
+      "also": [
+        "S'il vous plaît, répondez-moi avant vendredi.",
+        "Répondez avant vendredi, s'il vous plaît.",
+        "Merci de me répondre avant vendredi.",
+        "Veuillez me répondre avant vendredi."
+      ]
     },
     {
       "fr": "Je vous serais reconnaissant de bien vouloir me répondre.",
-      "en": "I would be grateful if you would reply. (very formal)"
+      "en": "I would be grateful if you would reply. (very formal)",
+      "also": [
+        "Je vous serais reconnaissante de bien vouloir me répondre.",
+        "Je vous serais reconnaissant de me répondre.",
+        "Je vous serais reconnaissante de me répondre."
+      ]
     },
     {
-      "fr": "Le chauffage fonctionne mal depuis trois jours.",
-      "en": "The heating has not been working properly for three days."
+      "fr": "Il y a une erreur sur mon relevé de paie.",
+      "en": "There is a mistake on my pay stub.",
+      "also": [
+        "Il y a une erreur dans mon relevé de paie.",
+        "Mon relevé de paie contient une erreur.",
+        "Il y a une erreur sur mon talon de paie.",
+        "Il y a une erreur sur ma fiche de paie.",
+        "Il y a une erreur sur mon bulletin de paie."
+      ]
     },
     {
       "fr": "J'ai déjà vérifié, mais le problème continue.",
-      "en": "I've already checked, but the problem is still there."
+      "en": "I've already checked, but the problem is still there.",
+      "also": [
+        "J'ai déjà vérifié, mais le problème persiste.",
+        "J'ai déjà vérifié, mais le problème est toujours là.",
+        "J'ai déjà vérifié, mais le problème est encore là."
+      ]
     },
     {
-      "fr": "Pourriez-vous envoyer un technicien ?",
-      "en": "Could you send a technician? (formal)"
+      "fr": "Pourriez-vous corriger cette erreur ?",
+      "en": "Could you correct this mistake? (formal)",
+      "also": [
+        "Est-ce que vous pourriez corriger cette erreur ?",
+        "Vous pourriez corriger cette erreur ?"
+      ]
     },
     {
-      "fr": "Je suis chez moi à partir de 16 heures.",
-      "en": "I'm at home from 4 p.m."
+      "fr": "Vous trouverez ci-joint une copie du document.",
+      "en": "You will find a copy of the document attached. (formal)",
+      "also": [
+        "Veuillez trouver ci-joint une copie du document.",
+        "Vous trouverez une copie du document ci-jointe.",
+        "Vous trouverez une copie du document en pièce jointe.",
+        "Vous trouverez en pièce jointe une copie du document."
+      ]
     }
   ]
 }
