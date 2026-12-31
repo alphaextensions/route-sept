@@ -27,6 +27,7 @@ insert into access_requests (user_id,note) values ('00000000-0000-0000-0000-0000
 insert into staff (user_id) values ('00000000-0000-0000-0000-00000000000b');
 insert into admin_audit (staff_id,action,target_user) values ('00000000-0000-0000-0000-00000000000b','grant','00000000-0000-0000-0000-00000000000b');
 insert into problem_reports (user_id,lesson_id,step_id,note) values ('00000000-0000-0000-0000-00000000000b','m01-l1','c1','Two right answers');
+insert into staff_used_forms (user_id,request_id) values ('00000000-0000-0000-0000-00000000000b',gen_random_uuid());
 do $$ declare t text; begin
   foreach t in array array['update admin_audit set action = action','delete from admin_audit','truncate admin_audit'] loop
     assert chk.fails(t), 'the record of what staff did cannot be changed, not even by the server: ' || t;
@@ -50,10 +51,10 @@ do $$ declare t text; c text; begin
   assert (select count(*) from drafts) = 1 and (select count(*) from usage_daily) = 1 and (select count(*) from official_results) = 1, 'owner sees own drafts, usage and official results';
   assert (select array_agg(id) from checks) = '{30000000-0000-0000-0000-000000000001}', 'owner sees exactly their own initial test';
   assert (select count(*) from lesson_progress) = 1 and (select count(*) from lesson_work) = 1 and (select count(*) from review_cards) = 1 and (select count(*) from access_requests) = 1, 'owner sees own course rows';
-  foreach t in array array['staff','admin_audit','problem_reports'] loop
+  foreach t in array array['staff','admin_audit','problem_reports','staff_used_forms'] loop
     assert chk.fails(format('select from %I', t)), 'even staff cannot read in the browser: ' || t;
   end loop;
-  foreach t in array array['lesson_progress','lesson_work','review_cards','access_requests','staff','admin_audit','problem_reports'] loop
+  foreach t in array array['lesson_progress','lesson_work','review_cards','access_requests','staff','admin_audit','problem_reports','staff_used_forms'] loop
     c := case t when 'admin_audit' then 'staff_id' else 'user_id' end;
     assert chk.fails(format('insert into %I (%I) values (''00000000-0000-0000-0000-00000000000b'')', t, c)), 'cannot insert into ' || t;
     assert chk.fails(format('update %I set %I = ''00000000-0000-0000-0000-00000000000b''', t, c)), 'cannot change ' || t;
@@ -77,6 +78,7 @@ do $$ declare t text; c text; begin
   assert chk.fails($q$select admin_step_results('m01-l1')$q$), 'even staff cannot call admin_step_results in the browser';
   assert chk.fails($q$select premium_at(now())$q$), 'even staff cannot call premium_at in the browser';
   assert chk.fails($q$select staff_note('x')$q$), 'even staff cannot call staff_note in the browser';
+  assert chk.fails($q$select staff_form_used(gen_random_uuid())$q$), 'even staff cannot call staff_form_used in the browser';
   assert chk.fails($q$select staff_give_premium('00000000-0000-0000-0000-00000000000b','00000000-0000-0000-0000-00000000000b',now() + interval '1 year','',gen_random_uuid(),now())$q$), 'even staff cannot call staff_give_premium with a note in the browser';
   assert chk.fails($q$select staff_end_premium('00000000-0000-0000-0000-00000000000b','00000000-0000-0000-0000-00000000000b','',gen_random_uuid(),now())$q$), 'even staff cannot call staff_end_premium with a note in the browser';
   assert chk.fails($q$select staff_answer_request('00000000-0000-0000-0000-00000000000b','00000000-0000-0000-0000-00000000000b',false,null,'',gen_random_uuid(),now())$q$), 'even staff cannot call staff_answer_request with a note in the browser';
@@ -153,6 +155,7 @@ do $$ declare t text; begin
   assert chk.fails($q$select admin_step_results('m01-l1')$q$), 'a signed-out visitor cannot call admin_step_results';
   assert chk.fails($q$select premium_at(now())$q$), 'a signed-out visitor cannot call premium_at';
   assert chk.fails($q$select staff_note('x')$q$), 'a signed-out visitor cannot call staff_note';
+  assert chk.fails($q$select staff_form_used(gen_random_uuid())$q$), 'a signed-out visitor cannot call staff_form_used';
   assert chk.fails($q$select staff_give_premium('00000000-0000-0000-0000-00000000000b','00000000-0000-0000-0000-00000000000b',now() + interval '1 year','',gen_random_uuid(),now())$q$), 'a signed-out visitor cannot call staff_give_premium with a note';
   assert chk.fails($q$select staff_end_premium('00000000-0000-0000-0000-00000000000b','00000000-0000-0000-0000-00000000000b','',gen_random_uuid(),now())$q$), 'a signed-out visitor cannot call staff_end_premium with a note';
   assert chk.fails($q$select staff_answer_request('00000000-0000-0000-0000-00000000000b','00000000-0000-0000-0000-00000000000b',false,null,'',gen_random_uuid(),now())$q$), 'a signed-out visitor cannot call staff_answer_request with a note';
@@ -210,7 +213,8 @@ do $$ begin
     and not exists (select 1 from review_cards where user_id = '00000000-0000-0000-0000-00000000000b')
     and not exists (select 1 from access_requests where user_id = '00000000-0000-0000-0000-00000000000b')
     and not exists (select 1 from staff where user_id = '00000000-0000-0000-0000-00000000000b')
-    and not exists (select 1 from problem_reports where user_id = '00000000-0000-0000-0000-00000000000b'),
+    and not exists (select 1 from problem_reports where user_id = '00000000-0000-0000-0000-00000000000b')
+    and not exists (select 1 from staff_used_forms where user_id = '00000000-0000-0000-0000-00000000000b'),
     'deleting the account deletes its data';
   assert (select count(*) from admin_audit where target_user = '00000000-0000-0000-0000-00000000000b') = 1, 'the record of what staff did stays';
 end $$;

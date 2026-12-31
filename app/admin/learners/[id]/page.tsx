@@ -43,7 +43,6 @@ export default async function LearnerPage({ params }: PageProps<"/admin/learners
   const progress = courseOverview(course.modules, await getProgress(learner.id), premiumUntil !== null);
   // eslint-disable-next-line react-hooks/purity -- rendered once, on the server
   const now = Date.now();
-  const lastAction = audit.find(({ action }) => action !== "note.remove")?.id;
   const section = "grid gap-4 border-t-2 border-line pt-6";
   const latest = <p className="text-sm text-muted">Only the latest {LATEST} are shown.</p>;
   return (
@@ -97,7 +96,7 @@ export default async function LearnerPage({ params }: PageProps<"/admin/learners
             <ActionForm
               name="Give premium"
               action={givePremium}
-              fields={{ learner: learner.id, form: formKey("premium.give", learner.id, lastAction) }}
+              fields={{ learner: learner.id, form: formKey("premium.give", learner.id, learner.formState) }}
               endDate
               noteLabel="Reason (optional)"
               buttons={[{ label: "Give premium" }]}
@@ -109,7 +108,7 @@ export default async function LearnerPage({ params }: PageProps<"/admin/learners
               <ActionForm
                 name="End premium"
                 action={endPremium}
-                fields={{ learner: learner.id, form: formKey("premium.end", learner.id, lastAction) }}
+                fields={{ learner: learner.id, form: formKey("premium.end", learner.id, learner.formState) }}
                 noteLabel="Reason (optional)"
                 buttons={[
                   {

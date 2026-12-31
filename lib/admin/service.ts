@@ -137,6 +137,19 @@ async function auditOf(userId: string): Promise<AuditEntry[]> {
   return entriesOf(data);
 }
 
+/**
+ * Changes when staff did something about this learner, and when a form of theirs was used up without changing anything. Not when
+ * a note was removed. For the name of a form (form-key.ts): what comes next needs a new one.
+ */
+async function formStateOf(userId: string): Promise<string> {
+  const db = createAdminClient();
+  const lastId = (table: "admin_audit" | "staff_used_forms", learner: string) => db.from(table).select("id").eq(learner, userId).order("id", { ascending: false }).limit(1);
+  const [action, used] = await Promise.all([lastId("admin_audit", "target_user").neq("action", "note.remove"), lastId("staff_used_forms", "user_id")]);
+  if (action.error) throw databaseFault(action.error);
+  if (used.error) throw databaseFault(used.error);
+  return `${action.data[0]?.id ?? 0}/${used.data[0]?.id ?? 0}`;
+}
+
 /** Who did something. `email`: null when that account was deleted. */
 export type By = { email: string | null };
 /** How something was answered. Without a record of it, `granted` or `by` is null. The note is for staff only. */
@@ -274,6 +287,8 @@ export type LearnerDetail = {
   request: { note: string | null; createdAt: string; handledAt: string | null } | null;
   reports: ReportRow[];
   audit: AuditEntry[];
+  /** For the names of the forms about this learner. */
+  formState: string;
 };
 
 /** Null when there is no such account. */
@@ -282,7 +297,7 @@ export async function getLearner(id: string, now = new Date()): Promise<LearnerD
   const [account]: Account[] = await call("admin_learner", { p_user: id });
   if (!account) return null;
   const db = createAdminClient();
-  const [people, access, initialTest, request, reports, audit] = await Promise.all([
+  const [people, access, initialTest, request, reports, audit, formState] = await Promise.all([
     peopleOf([id], now),
     db
       .from("entitlements")
@@ -307,6 +322,7 @@ export async function getLearner(id: string, now = new Date()): Promise<LearnerD
       .limit(LATEST)
       .overrideTypes<ReportFields[], { merge: false }>(),
     auditOf(id),
+    formStateOf(id),
   ]);
   if (access.error) throw databaseFault(access.error);
   if (request.error) throw databaseFault(request.error);
@@ -332,6 +348,7 @@ export async function getLearner(id: string, now = new Date()): Promise<LearnerD
     },
     reports: await reportsOf(reports.data),
     audit,
+    formState,
   };
 }
 

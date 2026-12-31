@@ -149,6 +149,28 @@ test("an old form ends, answers and resolves nothing new", async () => {
   expect(await audited()).toHaveLength(3);
 });
 
+test("a form that found nothing to change does nothing later either", async () => {
+  const [give, end, answer] = [randomUUID(), randomUUID(), randomUUID()];
+  await expect(endAccess(staff, end, learner, NOW)).rejects.toThrow("ALREADY_FINISHED");
+  await givePremium(learner, { expires_at: YEAR.toISOString() });
+  await expect(giveAccess(staff, give, learner, YEAR, NOW)).rejects.toThrow("ALREADY_FINISHED");
+  await askForAccess();
+  await answerRequest(staff, randomUUID(), learner, null, NOW);
+  await expect(answerRequest(staff, answer, learner, YEAR, NOW)).rejects.toThrow("ALREADY_FINISHED");
+
+  expect(await endAccess(staff, end, learner, NOW)).toBe(false);
+  expect(await premiumUntil(learner, NOW)).toEqual(YEAR);
+  await endAccess(staff, randomUUID(), learner, NOW);
+  await db.from("access_requests").update({ handled_at: null, handled_by: null }).eq("user_id", learner).throwOnError();
+  expect(await giveAccess(staff, give, learner, YEAR, NOW)).toBe(false);
+  expect(await answerRequest(staff, answer, learner, YEAR, NOW)).toBe(false);
+  // Nor in the name of another action.
+  expect(await answerRequest(staff, give, learner, YEAR, NOW)).toBe(false);
+  expect(await premiumUntil(learner, NOW)).toBeNull();
+  expect(await request()).toEqual({ handled_at: null, handled_by: null });
+  expect((await audited()).map(({ action }) => action)).toEqual(["request.decline", "premium.end"]);
+});
+
 test("a note can be taken out of the record, which keeps the rest and says who did it", async () => {
   await giveAccess(staff, randomUUID(), learner, YEAR, NOW, "Ann Lee, 555 0100");
   const { data } = await db.from("admin_audit").select("id").eq("target_user", learner).single().throwOnError();

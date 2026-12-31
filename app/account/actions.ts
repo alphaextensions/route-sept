@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { examDateError } from "@/lib/account/exam-date";
 import { deleteAccount, getSettings, saveSettings } from "@/lib/account/service";
 import { DAILY_MINUTES, DELETE_WORD, DELETED_COOKIE, DELETED_PATH } from "@/lib/account/settings";
-import { forgetSearch } from "@/lib/admin/search";
+import { forgetSearch, maySearch } from "@/lib/admin/search";
 import { requireUser } from "@/lib/auth";
 import { nearDays } from "@/lib/course/review";
 import { logFault } from "@/lib/log";
@@ -48,6 +48,7 @@ export async function deleteMyAccount(_previous: DeleteState, form: FormData): P
   if (String(form.get("word") ?? "").trim().toLowerCase() !== DELETE_WORD) {
     return { wordError: `Type the word ${DELETE_WORD} to go on. Nothing has been deleted.` };
   }
+  const isStaff = await maySearch(user.id);
   try {
     await deleteAccount(user.id);
   } catch (error) {
@@ -57,7 +58,7 @@ export async function deleteMyAccount(_previous: DeleteState, form: FormData): P
   // The session ended with the account; this takes its cookies off the device.
   const supabase = await createClient();
   await supabase.auth.signOut({ scope: "local" });
-  await forgetSearch();
+  if (isStaff) await forgetSearch();
   // For the next page alone: it takes this learner's work off the device.
   (await cookies()).set(DELETED_COOKIE, user.id, { path: DELETED_PATH, maxAge: 300, sameSite: "lax" });
   redirect(DELETED_PATH);

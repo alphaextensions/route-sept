@@ -70,6 +70,6 @@ export function Pager({ path, page, more, of }: { path: string; page: number; mo
 /** What the forms on a page have in common, said once. They refer to it by its id. */
 export const NoteHelp = () => (
   <p id="note-help" className="text-muted">
-    Notes and reasons are for staff only. They stay in the audit for good, so leave out names and contact details.
+    Notes and reasons are for staff only. They stay in the audit, also after an account is deleted, unless staff remove them there. Leave out names and contact details.
   </p>
 );

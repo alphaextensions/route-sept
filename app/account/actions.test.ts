@@ -2,9 +2,10 @@ import { beforeEach, expect, test, vi } from "vitest";
 import { deleteMyAccount, saveMySettings } from "./actions";
 
 const mocks = vi.hoisted(() => ({
-  requireUser: vi.fn(), getSettings: vi.fn(), saveSettings: vi.fn(), deleteAccount: vi.fn(), signOut: vi.fn(), setCookie: vi.fn(), deleteCookie: vi.fn(),
+  requireUser: vi.fn(), getSettings: vi.fn(), saveSettings: vi.fn(), deleteAccount: vi.fn(), signOut: vi.fn(), setCookie: vi.fn(), deleteCookie: vi.fn(), isStaff: vi.fn(),
 }));
 vi.mock("@/lib/auth", () => ({ requireUser: mocks.requireUser }));
+vi.mock("@/lib/admin/staff", () => ({ isStaff: mocks.isStaff }));
 vi.mock("@/lib/account/service", () => ({
   getSettings: mocks.getSettings, saveSettings: mocks.saveSettings, deleteAccount: mocks.deleteAccount,
 }));
@@ -33,6 +34,8 @@ beforeEach(() => {
   mocks.saveSettings.mockReset();
   mocks.deleteAccount.mockReset();
   mocks.setCookie.mockReset();
+  mocks.deleteCookie.mockReset();
+  mocks.isStaff.mockReset().mockResolvedValue(false);
   mocks.signOut.mockReset().mockResolvedValue({ error: null });
   logged = vi.spyOn(console, "error").mockImplementation(() => {});
 });
@@ -94,10 +97,26 @@ test("an account is deleted only with the word typed, then signed out", async ()
   await expect(remove({ word: " Delete " })).rejects.toThrow("redirect /account/deleted");
   expect(mocks.deleteAccount.mock.calls).toEqual([["user-1"]]);
   expect(mocks.signOut).toHaveBeenCalledWith({ scope: "local" });
-  // What staff searched for goes with the session.
-  expect(mocks.deleteCookie).toHaveBeenCalledWith({ name: "admin-search", path: "/admin/learners" });
+  // Nothing tells a learner of the staff pages.
+  expect(mocks.deleteCookie).not.toHaveBeenCalled();
   // Tells the next page, and only that one, whose work to take off the device.
   expect(mocks.setCookie.mock.calls).toEqual([["deleted-account", "user-1", { path: "/account/deleted", maxAge: 300, sameSite: "lax" }]]);
+});
+
+test("what staff searched for goes with their account; who they are is asked before it is deleted", async () => {
+  mocks.isStaff.mockResolvedValue(true);
+  await expect(remove({ word: "delete" })).rejects.toThrow("redirect /account/deleted");
+  expect(mocks.isStaff.mock.invocationCallOrder[0]).toBeLessThan(mocks.deleteAccount.mock.invocationCallOrder[0]);
+  expect(mocks.deleteCookie.mock.calls).toEqual([[{ name: "admin-search", path: "/admin/learners" }]]);
+});
+
+test("when nobody can say who is staff, the account is still deleted", async () => {
+  mocks.isStaff.mockRejectedValue(Object.assign(new Error("ann@example.test"), { code: "57014" }));
+  await expect(remove({ word: "delete" })).rejects.toThrow("redirect /account/deleted");
+  expect(mocks.deleteAccount).toHaveBeenCalledOnce();
+  expect(mocks.signOut).toHaveBeenCalledOnce();
+  expect(mocks.deleteCookie).not.toHaveBeenCalled();
+  expect(logged.mock.calls).toEqual([["Couldn't check who is staff:", "57014"]]);
 });
 
 test("when deleting fails the learner stays signed in and is told", async () => {

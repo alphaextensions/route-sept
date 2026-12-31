@@ -65,5 +65,6 @@ async function isStaffHere(supabase: SupabaseClient): Promise<boolean> {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|audio/|favicon.ico).*)"],
+  // _vercel/ belongs to the host.
+  matcher: ["/((?!_vercel/|_next/static|_next/image|audio/|favicon.ico).*)"],
 };

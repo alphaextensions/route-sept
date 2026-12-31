@@ -4,7 +4,7 @@ import { afterAll, beforeAll, expect, test } from "vitest";
 import { givePremium, makeStaff, openSession } from "@/lib/attempts/test-session";
 import { createAdminClient } from "@/lib/supabase/admin";
 import {
-  getLearner, getOverview, lessonResults, listAudit, listLearners, listReports, listRequests, openReportsOf, PER_PAGE, stepResults,
+  getLearner, getOverview, LATEST, lessonResults, listAudit, listLearners, listReports, listRequests, openReportsOf, PER_PAGE, stepResults,
 } from "./service";
 import { answerRequest, endAccess, giveAccess, resolveReport } from "./staff";
 
@@ -107,6 +107,24 @@ test("one learner: account, access, reports and what staff did, and none of thei
   expect(ended?.premiumUntil).toBeNull();
   expect(ended?.access.every(({ revokedAt }) => revokedAt === NOW.toISOString())).toBe(true);
   expect(await getLearner(randomUUID())).toBeNull();
+});
+
+test("a learner's forms are new ones after each action or refused form, but not after notes were removed", async () => {
+  const gus = await account("gus");
+  const forms = async () => (await getLearner(gus, NOW))!.formState;
+  const seen = [await forms()];
+  await giveAccess(staff, randomUUID(), gus, later(90), NOW, "Paid");
+  seen.push(await forms());
+  const removed = { staff_id: staff, action: "note.remove", target_user: gus };
+  await db.from("admin_audit").insert(Array(LATEST + 1).fill(removed)).throwOnError();
+  expect((await getLearner(gus, NOW))!.audit.every(({ action }) => action === "note.remove")).toBe(true);
+  expect(await forms()).toBe(seen[1]);
+  // The next form may ask for longer, so it can't be the one that was refused.
+  await expect(giveAccess(staff, randomUUID(), gus, later(30), NOW)).rejects.toThrow("ALREADY_FINISHED");
+  seen.push(await forms());
+  await endAccess(staff, randomUUID(), gus, NOW);
+  seen.push(await forms());
+  expect(new Set(seen).size).toBe(4);
 });
 
 test("the initial test shows how many were right in listening and reading", async () => {

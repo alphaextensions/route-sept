@@ -6,7 +6,7 @@ import { checkAccessibility } from "./helpers/accessibility";
 import { collectBodies } from "./helpers/bodies";
 import { button, lessonFile } from "./helpers/course";
 import {
-  askLongAgo, givePremium, hasPremium, idOf, openReportsBy, reportStep, requestOf, setStaff, timesGiven, writeText,
+  askLongAgo, givePremium, hasAccount, hasPremium, idOf, openReportsBy, reportStep, requestOf, setStaff, timesGiven, writeText,
 } from "./helpers/database";
 import { newEmail, signIn } from "./helpers/sign-in";
 
@@ -263,6 +263,16 @@ test("a form without a date gives premium once, from two tabs and when it is sen
   expect(await again.text()).toContain("Nothing changed: this form was sent before");
   expect(timesGiven(other.email)).toBe(1);
   await expect(second.getByRole("region", { name: "What staff did" }).getByRole("listitem")).toHaveCount(1);
+
+  // A form that changed nothing is used up too, and the next one, with a later date, is a new form.
+  const year = new Date().getFullYear();
+  await page.getByLabel("Last day of premium").fill(`${year + 1}-01-15`);
+  await button(page, "Give premium").click();
+  await told(page, "Nothing changed: this learner already has premium at least that long.");
+  await page.getByLabel("Last day of premium").fill(`${year + 2}-11-20`);
+  await button(page, "Give premium").click();
+  await told(page, "Premium given. The whole course is open to this learner now.");
+  expect(timesGiven(other.email)).toBe(2);
 });
 
 test("before the page's script runs, no form puts its fields in the address", async ({ page, browser }) => {
@@ -303,6 +313,45 @@ test("a search is forgotten when staff sign out", async ({ page }) => {
   await button(page, "Sign out on this device").click();
   await expect(page).toHaveURL(/\/sign-in/);
   expect(await kept()).toBeUndefined();
+});
+
+test("a learner who signs out or deletes the account is told nothing of the staff pages", async ({ page, browser }) => {
+  const other = await learner(browser);
+  /** The whole answer to the action that this press sends. */
+  const answerTo = async (visitor: Page, press: () => Promise<void>) => {
+    let request: Request | undefined;
+    await visitor.route("**/account", async (route) => {
+      if (route.request().method() !== "POST") return route.fallback();
+      request = route.request();
+      await route.abort();
+    });
+    await press();
+    await expect.poll(() => !!request).toBe(true);
+    await visitor.unroute("**/account");
+    const { "next-action": action, "content-type": type } = request!.headers();
+    const response = await visitor.request.post(request!.url(), {
+      headers: { "next-action": action, "content-type": type, origin: "http://localhost:3100" }, data: request!.postDataBuffer()!, maxRedirects: 0,
+    });
+    return JSON.stringify([response.headersArray(), await response.text()]);
+  };
+  const signOut = (visitor: Page) => async () => {
+    await visitor.goto("/account");
+    await button(visitor, "Sign out on this device").click();
+  };
+  const second = await learner(browser);
+  const left = await answerTo(other.page, signOut(other.page));
+  const deleted = await answerTo(second.page, async () => {
+    await button(second.page, "Delete my account").click();
+    await second.page.getByLabel("To confirm, type the word delete").fill("delete");
+    await button(second.page, "Delete everything").click();
+  });
+  expect(hasAccount(second.email)).toBe(false);
+  for (const answer of [left, deleted]) {
+    expect(answer).toMatch(/set-cookie/i); // the session's cookies go
+    expect(answer.toLowerCase()).not.toContain("admin");
+  }
+  await staff(page);
+  expect(await answerTo(page, signOut(page))).toContain("admin-search=;");
 });
 
 test("staff accept a request and decline another, and the audit has both", async ({ page, browser }) => {

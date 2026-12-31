@@ -1,8 +1,11 @@
 import { existsSync, readdirSync } from "node:fs";
+import type { NextConfig } from "next";
+import { unstable_doesMiddlewareMatch } from "next/experimental/testing/server";
 import { NextRequest } from "next/server";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { KNOWN, STAFF } from "./lib/addresses";
-import { proxy } from "./proxy";
+import nextConfig from "./next.config";
+import { config, proxy } from "./proxy";
 
 const isStaff = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/admin/staff", () => ({ isStaff }));
@@ -100,4 +103,26 @@ test("every address of the site is known here", () => {
   // The proxy doesn't run for audio/.
   const files = readdirSync("public").filter((name) => name !== "audio").map((name) => name.split(".")[0]);
   expect([...first("app"), ...files, "", "_next"].sort()).toEqual([...KNOWN, STAFF].sort());
+});
+
+/** The addresses that next.config.ts adds and nothing here knows. */
+async function unknownIn({ rewrites, redirects }: NextConfig): Promise<string[]> {
+  const rewritten = (await rewrites?.()) ?? [];
+  const all = [...((await redirects?.()) ?? []), ...(Array.isArray(rewritten) ? rewritten : Object.values(rewritten).flatMap((some) => some ?? []))];
+  return all.map(({ source }) => source).filter((source) => !KNOWN.has(source.split("/")[1].split(".")[0]));
+}
+
+test("every address that next.config.ts rewrites or redirects is known here", async () => {
+  expect(await unknownIn(nextConfig)).toEqual([]);
+  // And if it had some:
+  const to = (source: string) => ({ source, destination: "/today", permanent: false });
+  expect(await unknownIn({ redirects: async () => [to("/old"), to("/learn/old")] })).toEqual(["/old"]);
+  expect(await unknownIn({ rewrites: async () => [to("/:any*")] })).toEqual(["/:any*"]);
+  expect(await unknownIn({ rewrites: async () => ({ beforeFiles: [to("/a")], afterFiles: [to("/b/:c")], fallback: [to("/start")] }) })).toEqual(["/a", "/b/:c"]);
+});
+
+test("the host's own addresses are left alone, and those that only look like them are not", () => {
+  const runs = (url: string) => unstable_doesMiddlewareMatch({ config, nextConfig, url });
+  for (const url of ["/_vercel/insights/script.js", "/_vercel/speed-insights/vitals", "/_next/static/a.js", "/audio/a.mp3"]) expect(runs(url), url).toBe(false);
+  for (const url of ["/", "/admin", "/admin/audit", "/_vercelx", "/nope/_vercel/a"]) expect(runs(url), url).toBe(true);
 });

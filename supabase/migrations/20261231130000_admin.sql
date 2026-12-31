@@ -21,6 +21,19 @@ create index problem_reports_open on public.problem_reports (lesson_id, step_id)
 -- Which form did it, so that the same form does it once however often it is sent. Null for scripts.
 alter table public.admin_audit add column request_id uuid unique;
 
+-- Forms about a learner that found nothing to change: admin_audit has no row for those, yet the same form must do nothing later
+-- either, when there is something to change again.
+create table public.staff_used_forms (
+  id bigint generated always as identity primary key,
+  user_id uuid not null references auth.users (id) on delete cascade,
+  request_id uuid not null unique
+);
+create index staff_used_forms_user on public.staff_used_forms (user_id, id desc);
+alter table public.staff_used_forms enable row level security; -- no policy: no browser role reads it
+revoke all on public.staff_used_forms from public, anon, authenticated, service_role;
+revoke all on sequence public.staff_used_forms_id_seq from public, anon, authenticated;
+grant select, insert on public.staff_used_forms to service_role;
+
 -- Each time that a learner did something: signed in, or worked on a lesson, a text, the review or a test.
 -- It holds everybody's rows, so nobody reads it but the functions below.
 create view public.learner_activity as
@@ -127,8 +140,8 @@ $$;
 -- What staff do, with a note for the record: '' for none, at most 500 characters. Otherwise as the functions of the same names
 -- in the migration of the course: the change and its row in admin_audit together or neither, 'finished' when nothing was left to
 -- change, 'missing' also when p_staff isn't staff. No argument may be null, unless it says so. Learners can read their own row in
--- access_requests, so the note is kept in admin_audit alone. p_request names the form: once it has done something it does nothing
--- more, and the answer is 'repeated'.
+-- access_requests, so the note is kept in admin_audit alone. p_request names the form: once it was answered 'ok' or
+-- 'finished' it does nothing more, and the answer is 'repeated'. (A report that is resolved stays so, and needs no such memory.)
 
 create function public.staff_note(p_note text) returns jsonb
 language plpgsql immutable set search_path = public, pg_temp as $$
@@ -136,6 +149,11 @@ begin
   if p_note is null or char_length(p_note) > 500 then raise exception 'bad value' using errcode = 'invalid_parameter_value'; end if;
   return case when p_note = '' then '{}' else jsonb_build_object('note', p_note) end;
 end $$;
+
+create function public.staff_form_used(p_request uuid) returns boolean
+language sql stable set search_path = public, pg_temp as $$
+  select exists (select from admin_audit where request_id = p_request) or exists (select from staff_used_forms where request_id = p_request)
+$$;
 
 create function public.staff_give_premium(p_staff uuid, p_user uuid, p_until timestamptz, p_note text, p_request uuid, p_now timestamptz) returns text
 language plpgsql set search_path = public, pg_temp as $$
@@ -149,13 +167,16 @@ begin
   -- One at a time for each learner, so that a double click gives access once.
   perform from profiles where id = p_user for update;
   if not found then return 'missing'; end if;
-  if exists (select from admin_audit where request_id = p_request) then return 'repeated'; end if;
+  if staff_form_used(p_request) then return 'repeated'; end if;
   insert into entitlements (user_id, product, starts_at, expires_at)
     select p_user, 'course', p_now, p_until where not exists (
       select from entitlements where user_id = p_user and product = 'course' and revoked_at is null
         and starts_at <= p_now and expires_at >= p_until
     );
-  if not found then return 'finished'; end if;
+  if not found then
+    insert into staff_used_forms (user_id, request_id) values (p_user, p_request);
+    return 'finished';
+  end if;
   insert into admin_audit (staff_id, action, target_user, request_id, detail)
     values (p_staff, 'premium.give', p_user, p_request, jsonb_build_object('until', p_until) || v_note);
   return 'ok';
@@ -170,10 +191,13 @@ begin
   if not found then return 'missing'; end if;
   perform from profiles where id = p_user for update;
   if not found then return 'missing'; end if;
-  if exists (select from admin_audit where request_id = p_request) then return 'repeated'; end if;
+  if staff_form_used(p_request) then return 'repeated'; end if;
   update entitlements set revoked_at = p_now
     where user_id = p_user and product = 'course' and revoked_at is null and expires_at > p_now;
-  if not found then return 'finished'; end if;
+  if not found then
+    insert into staff_used_forms (user_id, request_id) values (p_user, p_request);
+    return 'finished';
+  end if;
   insert into admin_audit (staff_id, action, target_user, request_id, detail) values (p_staff, 'premium.end', p_user, p_request, v_note);
   return 'ok';
 end $$;
@@ -193,8 +217,11 @@ begin
   perform from profiles where id = p_user for update;
   select * into v from access_requests where user_id = p_user for update;
   if not found then return 'missing'; end if;
-  if exists (select from admin_audit where request_id = p_request) then return 'repeated'; end if;
-  if v.handled_at is not null then return 'finished'; end if;
+  if staff_form_used(p_request) then return 'repeated'; end if;
+  if v.handled_at is not null then
+    insert into staff_used_forms (user_id, request_id) values (p_user, p_request);
+    return 'finished';
+  end if;
   update access_requests set handled_at = p_now, handled_by = p_staff where user_id = p_user;
   if p_grant then
     insert into entitlements (user_id, product, starts_at, expires_at) values (p_user, 'course', p_now, p_until);
@@ -251,6 +278,7 @@ revoke all on function
   public.admin_open_reports(text),
   public.admin_step_results(text),
   public.staff_note(text),
+  public.staff_form_used(uuid),
   public.staff_give_premium(uuid, uuid, timestamptz, text, uuid, timestamptz),
   public.staff_end_premium(uuid, uuid, text, uuid, timestamptz),
   public.staff_answer_request(uuid, uuid, boolean, timestamptz, text, uuid, timestamptz),
@@ -267,6 +295,7 @@ grant execute on function
   public.admin_open_reports(text),
   public.admin_step_results(text),
   public.staff_note(text),
+  public.staff_form_used(uuid),
   public.staff_give_premium(uuid, uuid, timestamptz, text, uuid, timestamptz),
   public.staff_end_premium(uuid, uuid, text, uuid, timestamptz),
   public.staff_answer_request(uuid, uuid, boolean, timestamptz, text, uuid, timestamptz),

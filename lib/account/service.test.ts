@@ -41,6 +41,7 @@ async function fill(userId: string, mark: string): Promise<string> {
   await insert("access_requests", { user_id, note: `request ${mark}` });
   await insert("problem_reports", { user_id, lesson_id: "m01-l1", step_id: "c1", note: `report ${mark}` });
   await insert("staff", { user_id });
+  await insert("staff_used_forms", { user_id, request_id: randomUUID() });
   await givePremium(userId);
   return running;
 }
@@ -91,7 +92,8 @@ test("the download has every kind of row of the learner, and nothing of another'
 });
 
 test("a table added later can't be left out of the download unnoticed", async () => {
-  const known = [...exportedTables, "staff"].sort();
+  // These two say what staff may do and which of their forms were used, nothing about the learner.
+  const known = [...exportedTables, "staff", "staff_used_forms"].sort();
   expect((await learnerTables()).map(([table]) => table).sort()).toEqual(known);
 });
 
