@@ -616,11 +616,12 @@ test("in a narrow window with a scrollbar, the button's bar is as wide as the pa
     await expect(button(page, "Continue")).toBeVisible();
     // One that takes its own room, on every system.
     await page.addStyleTag({ content: "html { overflow-y: scroll } ::-webkit-scrollbar { width: 16px }" });
-    const widths = await page.evaluate(() => {
+    // The scrollbar may take its room only in the next frame.
+    const widths = () => page.evaluate(() => {
       const { clientWidth, scrollWidth } = document.documentElement;
       return { page: clientWidth, content: scrollWidth, bar: document.querySelector(".step-main")!.getBoundingClientRect().width };
     });
-    expect(widths).toEqual({ page: 484, content: 484, bar: 484 });
+    await expect.poll(widths).toEqual({ page: 484, content: 484, bar: 484 });
   } finally {
     await browser.close();
   }
