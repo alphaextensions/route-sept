@@ -64,13 +64,17 @@ export default async function AccountPage({ searchParams }: PageProps<"/account"
           Signing in
         </h2>
         <p className="max-w-full break-words">
-          You sign in with <strong>{user.email}</strong>. We send a link to it each time, so there is no password.
+          You sign in with <strong>{user.email}</strong>. We send a link to it each time, so there is no password. Signing in on
+          another device signs you out here.
         </p>
         <form action={signOut} className="max-sm:w-full">
           <button type="submit" className="btn btn-quiet max-sm:w-full">
             Sign out on this device
           </button>
         </form>
+        <p className="text-sm text-muted">
+          Texts you wrote stay in this browser after you sign out. On a shared computer, clear this site’s data in the browser’s settings too.
+        </p>
       </section>
 
       <section aria-labelledby="data" className={section}>

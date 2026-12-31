@@ -38,7 +38,7 @@ export function StandardLink({ next }: { next: string }) {
   }
   return (
     <>
-      <p>Press the button to finish signing in.</p>
+      <p>Press the button to finish signing in. This signs you out on your other devices. What you wrote there stays on them.</p>
       {/* The session must not stay behind in the browser's history. */}
       <form
         method="post"

@@ -4,7 +4,8 @@ import { POST } from "./route";
 
 const verifyOtp = vi.fn();
 const setSession = vi.fn();
-vi.mock("@/lib/supabase/server", () => ({ createClient: async () => ({ auth: { verifyOtp, setSession } }) }));
+const signOut = vi.fn();
+vi.mock("@/lib/supabase/server", () => ({ createClient: async () => ({ auth: { verifyOtp, setSession, signOut } }) }));
 
 const from = "http://localhost:3100/auth/callback?next=%2Fprogress%3Ftab%3D2";
 const post = (
@@ -24,6 +25,7 @@ let logged: ReturnType<typeof vi.spyOn>;
 beforeEach(() => {
   verifyOtp.mockReset().mockResolvedValue({ error: null });
   setSession.mockReset().mockResolvedValue({ error: null });
+  signOut.mockReset().mockResolvedValue({ error: null });
   logged = vi.spyOn(console, "error").mockImplementation(() => {});
   vi.stubEnv("SITE_URL", "http://localhost:3100");
 });
@@ -106,4 +108,20 @@ test("a session that Supabase refuses, or that another site sends, signs nobody 
   setSession.mockResolvedValue({ error: new AuthApiError("invalid JWT", 403, "bad_jwt") });
   expect(await location(post(sameOrigin, standard))).toBe("/sign-in?expired=1&next=%2Fprogress%3Ftab%3D2");
   expect(logged).toHaveBeenLastCalledWith("Session from a sign-in link refused:", "bad_jwt");
+});
+
+test.each([["our link", undefined], ["Supabase's standard link", standard]])("signing in by %s ends the account's other sessions, and only then goes on", async (_, body) => {
+  expect(await location(post(sameOrigin, body))).toBe("/progress?tab=2");
+  expect(signOut.mock.calls).toEqual([[{ scope: "others" }]]);
+  // Tried twice. If they stay open, nobody is signed in here.
+  signOut.mockReset().mockImplementation(async ({ scope }) => ({ error: scope === "others" ? new AuthApiError("boom", 500, "unexpected_failure") : null }));
+  expect(await location(post(sameOrigin, body))).toBe("/sign-in?expired=1&next=%2Fprogress%3Ftab%3D2");
+  expect(signOut.mock.calls).toEqual([[{ scope: "others" }], [{ scope: "others" }], [{ scope: "local" }]]);
+  expect(logged.mock.calls).toEqual([["Other sessions could not be ended:", "unexpected_failure"]]);
+});
+
+test("a link that doesn't sign in ends no session", async () => {
+  verifyOtp.mockResolvedValue({ error: new AuthApiError("Token has expired or is invalid", 403, "otp_expired") });
+  await post();
+  expect(signOut).not.toHaveBeenCalled();
 });

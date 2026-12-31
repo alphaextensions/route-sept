@@ -85,6 +85,8 @@ To change a lesson, or to write one that the outline already names:
 
 Keep the ids of steps when you change them: learners' answers and texts are stored under them. The format wants exactly four lessons in a module; another number needs a change in `schema.ts`.
 
+**Extra time** is 25% or 50% on every clock, in tests, mock exams and lessons, and there is no pause. The accessibility rule (WCAG 2.2.1) asks for ten times the limit unless the limit is essential. It is here: the mock exams rehearse the exam's own times, and the initial test places a learner by what they do within them. Steps of a lesson that aren't exam tasks have no limit.
+
 ## Staff and access
 
 Staff see the pages under `/admin`; for everyone else those addresses don't exist. To make someone staff on your computer, let them sign in once, then:
@@ -138,11 +140,11 @@ Decide the site's address first (called `https://ADDRESS` here). Sign-in works a
    Don't run `supabase config push`: it would send the local settings.
 
    The hosted project doesn't give the server access to new tables by itself, but the local one does. So every migration that adds a table or a function must `grant` what `service_role` needs, or it works here and fails online.
-3. **Email sign-in:** keep the email provider and new sign-ups on.
+3. **Email sign-in:** keep the email provider and new sign-ups on, and keep **"Confirm email" on** (it is by default). Check it before launch, and after any change to these settings. With it off, anyone who has the publishable key can register someone else's address with a password and is signed in to that account at once, without the mailbox. When the owner signs in by link, the site ends every other session of the account. That is the second line of defence, not the first: Supabase's own database address goes on taking an ended session's token until it runs out, an hour by default. The local Supabase has the setting off, only to suit the tests.
 4. **Email template** (can wait: Supabase's standard email signs people in too, but its link is used up as soon as anything opens it, mail scanners included): a first sign-in uses the "Confirm signup" template, later ones "Magic link". Give both the subject `Your Route Sept sign-in link` and, as the body, all of `supabase/templates/sign-in.html`.
 5. **Site URL:** `https://ADDRESS`, with no slash at the end.
 6. **Redirect allow list:** `https://ADDRESS/**`. Without it, sign-in forgets which page the learner came from.
-7. **Email link settings:** choose how long a link stays valid and how long someone must wait before asking for another. The wait is 5 seconds locally, only to suit the tests; use a longer one here, such as 60 seconds.
+7. **Email link settings:** keep a link valid for an hour, no less: someone can use up another person's 10 links of the hour, and then the newest one in the inbox is the owner's way in. Choose how long someone must wait before asking for another. The wait is 5 seconds locally, only to suit the tests; use a longer one here, such as 60 seconds.
 8. **Email sender:** connect your own SMTP service. Supabase's built-in one is only for trying things out. Turn off link tracking there, because the link holds a one-time token and must arrive unchanged.
 9. **Rate limits:** look at the limits for sent emails, sign-ups and sign-ins, and token checks. Requests reach Supabase from our server, so a limit per IP address can be shared by all learners. Don't copy the local value of 1000. The site itself allows 10 links an hour for one address and 30 for one visitor (and, on their own, 20 and 60 that Supabase refused to send), so keep the hourly limit for sent emails well above 30, or one visitor could use it up for everyone. The site's limit doesn't cover Supabase's own sign-in address, which anyone can call with the public key.
    **Leave CAPTCHA protection off.** The sign-in form doesn't send a CAPTCHA token yet, so turning it on in Supabase would refuse every sign-in until the form passes one.

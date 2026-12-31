@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { expect, test, type Page } from "@playwright/test";
 import { emailedLink, newEmail, openLink, requestLink, signIn } from "./helpers/sign-in";
 
@@ -106,6 +107,32 @@ test("Supabase's standard link signs in too, the first time and later, in any br
     await expect(other).toHaveURL("/sign-in?expired=1&next=%2Fprogress%3Ftab%3D2");
     await context.close();
   }
+});
+
+test("whoever registered the address first, without its mailbox, is out once the owner signs in", async ({ page, browser }) => {
+  const email = newEmail();
+  // The local Supabase has "Confirm email" off, as the hosted one must not.
+  const key = /^PUBLISHABLE_KEY="(.*)"$/m.exec(execFileSync("npx", ["--no-install", "supabase", "status", "-o", "env"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }))![1];
+  const session = await (
+    await page.request.post("http://127.0.0.1:54321/auth/v1/signup", {
+      headers: { apikey: key }, data: { email, password: `A-${crypto.randomUUID()}` },
+    })
+  ).json();
+  /** Signed out, the download leads to the sign-in page. */
+  const download = async (who: Page) => (await who.request.get("/api/account/export", { maxRedirects: 0 })).status();
+  const stranger = await (await browser.newContext()).newPage();
+  const { access_token, refresh_token } = session;
+  await stranger.request.post("/auth/confirm", { headers: { origin: "http://localhost:3100" }, form: { access_token, refresh_token, next: "/today" } });
+  expect(await download(stranger)).toBe(200);
+
+  await signIn(page, email);
+  expect(await download(page)).toBe(200);
+  expect(await download(stranger)).toBe(303);
+  // Nor is there a way back with what they kept.
+  const again = await stranger.request.post("/auth/confirm", { headers: { origin: "http://localhost:3100" }, form: { access_token, refresh_token, next: "/today" } });
+  expect(again.url()).toContain("/sign-in?expired=1");
+  expect(await download(page)).toBe(200);
+  await stranger.context().close();
 });
 
 test("a callback address with no token shows the expired page", async ({ page }) => {
