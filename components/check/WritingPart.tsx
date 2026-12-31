@@ -140,7 +140,7 @@ export function WritingPart({
         <div role="status" className="empty:hidden">
           {notice && !submitNotice && <Notice notice={notice}>{messages[notice] ?? FAULT}</Notice>}
         </div>
-        <div role="alert" className="empty:hidden">
+        <div role="alert" className="empty:sr-only">
           {submitNotice && <Notice notice={submitNotice}>{submitMessages[submitNotice] ?? FAULT}</Notice>}
         </div>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-3">

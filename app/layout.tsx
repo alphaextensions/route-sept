@@ -54,7 +54,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Link href="/progress" className="link">
               Your progress
             </Link>
-            <Link href="/practice/listening" className="btn landing-start">
+            <Link href="/start" className="btn landing-start">
               Take the test
             </Link>
           </div>

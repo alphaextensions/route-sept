@@ -26,7 +26,8 @@ async function openWriting(page: Page, email = newEmail()) {
 async function write(page: Page, text: string) {
   const done = saved(page);
   await box(page).fill(text);
-  await done;
+  // Read here, because a page that is left or loaded again drops it.
+  await (await done).text();
 }
 
 test.use({ viewport: { width: 390, height: 844 } });

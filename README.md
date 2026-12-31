@@ -1,6 +1,6 @@
 # Route Sept
 
-Preparation for TCF Canada, for learners of French on the road to NCLC 7. This is the first slice: sign in by emailed link, take a 12-question listening test, and find the result on any device. Every level it shows is an estimate.
+Preparation for TCF Canada, for learners of French on the road to NCLC 7. Sign in by emailed link, take the initial test across four skills (about 25 minutes) or the 12-question listening test, and find the result on any device. Every level it shows is an estimate. In the initial test, listening and reading get a rough level; writing and speaking get automatic tips and no score.
 
 Independent. Not affiliated with France Éducation international or the Government of Canada. Not immigration advice.
 
@@ -40,7 +40,8 @@ No mail leaves your computer. Sign-in links arrive at http://127.0.0.1:54324.
 ## Where things are
 
 - `app/`: pages and API routes. `components/test-runner/` is the test screen, `components/results/` the parts of a result.
-- `lib/exam/`: scoring, shuffling and timing, as plain functions. `lib/attempts/`: running and finished tests.
+- `app/start/` and `components/check/`: the initial test, its four parts and its result.
+- `lib/exam/`: scoring, shuffling, timing and the automatic checks, as plain functions. `lib/attempts/`: running and finished tests. `lib/checks/`: initial tests.
 - `lib/supabase/`, `lib/auth.ts`, `proxy.ts`: the database clients and sign-in.
 - `content/tcf-canada.json`: the questions, answers and transcripts. `public/audio/`: the recordings.
 - `supabase/`: migrations, access checks, the sign-in email and the local settings.
@@ -108,5 +109,11 @@ Use a real iPhone (Safari), a real Android phone (Chrome) and a laptop. Deployme
 5. On the laptop, open the site, choose "Your progress" and sign in with the same email. The test must be there, with the same result and the same answers.
 6. Do steps 1 to 5 again on the Android phone.
 7. Sign in with another email and open the address of that result. It must say that the page can't be found.
+8. **The microphone, on the iPhone and on the Android phone.** Start the initial test at `/start` and go on to speaking:
+   - Refuse the microphone first. The page must say so, and let you answer aloud and go on.
+   - Allow it, record, play it back and record again. The playback must be loud enough to hear.
+   - Record once in a quiet room, once with background noise (a street, a café, a fan) and once in a quiet voice. Each time, count your long pauses yourself: the speaking time and the pauses in the feedback must be about right.
+   - While recording, lock the phone or open another app. The recording must stop and keep what you said.
+9. Finish the initial test on the phone, then open `/start` on the laptop with the same email. The result must be the same.
 
 Write the outcome in `docs/DEVELOPMENT_PLAN.md`.

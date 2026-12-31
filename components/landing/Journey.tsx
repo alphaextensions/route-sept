@@ -1,7 +1,7 @@
 const stops = [
   {
     title: "Find where you stand",
-    text: "Take the listening test and get an estimate of your NCLC level, with every question explained.",
+    text: "Take the initial test in all four skills. You get a rough NCLC level for listening and reading, and tips, not a score, for writing and speaking.",
     ready: true,
   },
   {

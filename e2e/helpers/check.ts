@@ -1,6 +1,6 @@
 import { expect, type Page } from "@playwright/test";
 import type { AttemptResult } from "@/lib/attempts/types";
-import type { Part } from "@/lib/checks/types";
+import type { Part, SpeakingInput } from "@/lib/checks/types";
 import content from "../../content/tcf-canada.json" with { type: "json" };
 import { probe } from "./bodies";
 import { finishByApi } from "./listening";
@@ -34,21 +34,37 @@ export async function finishLevelByApi(page: Page, paper: "L" | "R", right: numb
   return (await finishByApi(page, outcomes, { id, paper, setKind: "level" })).result;
 }
 
-/** The test whose writing part is open now, out of that part's page. */
-async function checkIdOf(page: Page): Promise<string> {
-  const html = await (await page.request.get("/start/writing")).text();
+/** The test whose writing or speaking part is open now, out of that part's page. */
+async function checkIdOf(page: Page, part: "writing" | "speaking"): Promise<string> {
+  const html = await (await page.request.get(`/start/${part}`)).text();
   const id = /checkId\\?":\\?"([0-9a-f-]{36})/.exec(html)?.[1];
-  if (!id) throw new Error("The page of writing names no test: is it the current part?");
+  if (!id) throw new Error(`The page of ${part} names no test: is it the current part?`);
   return id;
+}
+
+async function finishByCheckApi(page: Page, part: "writing" | "speaking", data: object): Promise<void> {
+  const response = await page.request.post(`/api/checks/${await checkIdOf(page, part)}/${part}`, { data });
+  if (!response.ok()) throw new Error(`Could not finish ${part}: ${response.status()}`);
 }
 
 /** Opens a part of a test just begun, after finishing the ones before it through the API: 3 right each, and a short text. */
 export async function goToPart(page: Page, part: Part): Promise<void> {
   if (part !== "listening") await finishLevelByApi(page, "L", 3);
   if (part === "writing" || part === "speaking") await finishLevelByApi(page, "R", 3);
-  if (part === "speaking") {
-    const response = await page.request.post(`/api/checks/${await checkIdOf(page)}/writing`, { data: { body: "Salut Nora" } });
-    if (!response.ok()) throw new Error(`Could not finish writing: ${response.status()}`);
-  }
+  if (part === "speaking") await finishByCheckApi(page, "writing", { body: "Salut Nora" });
   await page.goto(`/start/${part}`);
+}
+
+/** Finishes a test just begun through the API, with this many of 6 right in listening and reading. Gives their attempts. */
+export async function finishCheck(
+  page: Page,
+  right: { listening: number; reading: number },
+  speaking: SpeakingInput = { skipped: true },
+  body = "Salut Nora",
+): Promise<{ listening: AttemptResult; reading: AttemptResult }> {
+  const listening = await finishLevelByApi(page, "L", right.listening);
+  const reading = await finishLevelByApi(page, "R", right.reading);
+  await finishByCheckApi(page, "writing", { body });
+  await finishByCheckApi(page, "speaking", speaking);
+  return { listening, reading };
 }

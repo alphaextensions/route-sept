@@ -24,17 +24,17 @@ const sampleOrder = [1, 3, 0, 2];
 const lastFar = forest({ seed: 61, from: -20, to: 1460, foot: 262, tall: 70, ground: (x) => 214 + Math.sin(x / 170) * 16 });
 const lastNear = forest({ seed: 72, from: -20, to: 1460, foot: 262, tall: 120, ground: (x) => 256 + Math.sin(x / 210 + 2) * 12, size: (x) => 0.35 + 0.65 * Math.min(1, Math.abs(x - 720) / 600) });
 
-const facts = ["Each recording plays once", "Canadian and French voices", "Every question explained", "Free, no card needed"];
+const facts = ["Listening plays only once", "Canadian and French voices", "Listening and reading explained", "Free, no card needed"];
 
 const inside = [
   {
     title: "Practise under exam rules",
-    text: "The clock runs and each recording plays once, so exam day holds fewer surprises. If your connection drops, your answers are kept.",
+    text: "In listening and reading the clock runs, and in listening each recording plays once, so exam day holds fewer surprises. If your connection drops, your answers are kept.",
     Demo: ExamDemo,
   },
   {
     title: "See why, not just what",
-    text: "You get an estimate of your NCLC level, then a reason for every question, with the words that were said.",
+    text: "In listening and reading you get an estimate of your NCLC level, then a reason for every question, with the words that give the answer.",
     Demo: ReasonDemo,
   },
   {
@@ -46,8 +46,8 @@ const inside = [
 
 const questions: [string, ReactNode][] = [
   ["Is my result official?", "No. It’s an estimate to help you prepare. Only the real exam gives an official score, and nobody can promise you one."],
-  ["How exact is the listening test?", "Twelve questions give a hint of your level, not a verdict. Harder questions count for more, as they do in the exam."],
-  ["What does it cost?", "The listening test is free. We plan a paid course that covers all four papers, and you’ll see its price before you decide anything."],
+  ["How exact is the initial test?", "It has six questions each for listening and reading, so it gives a rough level, not a verdict. Writing and speaking aren’t scored: you get simple automatic tips, such as the length of your text or how long you spoke. They don’t judge your French."],
+  ["What does it cost?", "The initial test and the listening test are free. We plan a paid course that covers all four papers, and you’ll see its price before you decide anything."],
   ["Why do I need to sign in?", "So your result is saved and you can open it on another device. We email you a link, so there’s no password to remember."],
   ["Which exam is this for?", "TCF Canada, the French exam whose four papers are converted into NCLC levels. We write our own practice questions; they aren’t taken from the exam."],
 ];
@@ -66,18 +66,18 @@ export default function Home() {
             Your road to <span className="whitespace-nowrap text-maple">NCLC 7</span>
           </h1>
           <p className="mt-5 text-xl leading-snug">
-            Practise for TCF Canada the way the exam runs: one listen, a moving clock, then the reason behind every answer.
+            Practise for TCF Canada the way the exam runs: one listen, a moving clock, then the reason behind every listening and reading answer.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <Link href="/practice/listening" className="btn btn-large">
-              Take the listening test
+            <Link href="/start" className="btn btn-large">
+              Take the initial test
             </Link>
             <a href="#sample" className="btn btn-quiet btn-large btn-frost">
               Try one question
             </a>
           </div>
           <p className="mt-4">
-            Free, 12 questions, about 11 minutes.<br />
+            Free, four skills, about 25 minutes.<br />
             Taken it already? <Link href="/progress" className="font-bold underline underline-offset-4">Open your progress</Link>
           </p>
         </div>
@@ -104,7 +104,7 @@ export default function Home() {
           <p className="mt-4 text-lg">
             Press play, then choose. It’s a B1 question from our own practice set, and you don’t need an account.
           </p>
-          <p className="mt-3 text-muted">In the test each recording plays only once. Here you can listen as often as you like.</p>
+          <p className="mt-3 text-muted">In the listening part each recording plays only once. Here you can listen as often as you like.</p>
         </div>
         <SampleQuestion
           audio={`/${sample.audio}`}
@@ -144,7 +144,10 @@ export default function Home() {
             </p>
           </div>
           <ScoreCompass levels={nclcMinimum.levels} papers={papers} />
-          <p className="mt-12 text-muted">You can practise listening today. Reading, writing and speaking are being built.</p>
+          <p className="mt-12 max-w-2xl text-muted">
+            The free initial test covers all four skills. It gives a rough level for listening and reading; writing and speaking get
+            tips and aren’t scored. For more practice, there is a listening test today. We’re building the rest.
+          </p>
         </div>
       </section>
 
@@ -179,9 +182,9 @@ export default function Home() {
           <path d={lastNear} fill="#061f25" />
         </svg>
         <div className="relative">
-          <h2>Twelve questions to find your start</h2>
-          <Link href="/practice/listening" className="btn btn-large btn-snow mt-7">
-            Take the listening test
+          <h2>Four skills, one place to start</h2>
+          <Link href="/start" className="btn btn-large btn-snow mt-7">
+            Take the initial test
           </Link>
         </div>
       </section>
