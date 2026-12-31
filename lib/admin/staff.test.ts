@@ -142,7 +142,7 @@ test("a problem report is closed once", async () => {
   await expect(resolveReport(staff, -1, NOW)).rejects.toThrow("NOT_FOUND");
   const { data } = await db.from("problem_reports").select("resolved_at").eq("id", id).single().throwOnError();
   expect(new Date(data!.resolved_at)).toEqual(NOW);
-  expect(await audited()).toEqual([record("report.resolve", { report: id })]);
+  expect(await audited()).toEqual([record("report.resolve", { report: id, lesson: "m01-l1", step: "c1" })]);
 });
 
 test("someone who isn't staff, or isn't any more, changes nothing", async () => {
@@ -162,6 +162,83 @@ test("someone who isn't staff, or isn't any more, changes nothing", async () => 
   const { data } = await db.from("problem_reports").select("resolved_at").eq("id", id).single().throwOnError();
   expect(data).toEqual({ resolved_at: null });
   expect(await audited()).toEqual([]);
+});
+
+test("a note goes into the record and nowhere else", async () => {
+  const note = "Paid by transfer";
+  await askForAccess();
+  await answerRequest(staff, learner, YEAR, NOW, note);
+  await endAccess(staff, learner, NOW, note);
+  await giveAccess(staff, learner, YEAR, NOW, note);
+  await resolveReport(staff, await reportProblem(), NOW, note);
+  expect((await audited()).map(({ action, detail }) => [action, detail.note])).toEqual([
+    ["request.grant", note], ["premium.end", note], ["premium.give", note], ["report.resolve", note],
+  ]);
+  // The learner may read this row.
+  const { data } = await db.from("access_requests").select("*").eq("user_id", learner).single().throwOnError();
+  expect(JSON.stringify(data)).not.toContain(note);
+});
+
+test("a note that is too long stops the action", async () => {
+  await expect(giveAccess(staff, learner, YEAR, NOW, "x".repeat(501))).rejects.toThrow("22023");
+  expect(await premiumUntil(learner, NOW)).toBeNull();
+  expect(await audited()).toEqual([]);
+});
+
+test("no staff function takes null, or a grant without an end date", async () => {
+  await askForAccess();
+  await givePremium(learner);
+  const id = await reportProblem();
+  const [until, now] = [YEAR.toISOString(), NOW.toISOString()];
+  const good: Record<string, Record<string, unknown>> = {
+    staff_give_premium: { p_staff: staff, p_user: learner, p_until: daysOn(900).toISOString(), p_note: "", p_now: now },
+    staff_end_premium: { p_staff: staff, p_user: learner, p_note: "", p_now: now },
+    staff_answer_request: { p_staff: staff, p_user: learner, p_grant: true, p_until: until, p_note: "", p_now: now },
+    staff_resolve_report: { p_staff: staff, p_report: id, p_note: "", p_now: now },
+  };
+  for (const [name, args] of Object.entries(good)) {
+    for (const key of Object.keys(args)) {
+      const { error } = await db.rpc(name, { ...args, [key]: null });
+      expect([name, key, error?.code]).toEqual([name, key, "22023"]);
+    }
+  }
+  const declinedUntil = await db.rpc("staff_answer_request", { ...good.staff_answer_request, p_grant: false });
+  expect(declinedUntil.error?.code).toBe("22023");
+  expect(await audited()).toEqual([]);
+  expect(await request()).toEqual({ handled_at: null, handled_by: null });
+});
+
+test("when the record can't be written, nothing changes", async () => {
+  await askForAccess();
+  await givePremium(learner);
+  const id = await reportProblem();
+  const until = await premiumUntil(learner, NOW);
+  // A record without an action is refused by the table, so this stands for any failure while it is written.
+  const session = await openSession();
+  try {
+    await session.run(`begin;
+      alter table admin_audit add constraint test_refuses check (target_user <> '${learner}') not valid;
+      set local role service_role;
+      create function pg_temp.fails(q text) returns text language plpgsql as $$
+        begin execute q; return 'went through'; exception when check_violation then return 'refused'; end $$;`);
+    const args = `'${staff}', '${learner}'`;
+    for (const query of [
+      `select staff_give_premium(${args}, now() + interval '900 days', '', now())`,
+      `select staff_end_premium(${args}, '', now())`,
+      `select staff_answer_request(${args}, true, now() + interval '900 days', '', now())`,
+      `select staff_answer_request(${args}, false, null, '', now())`,
+      `select staff_resolve_report('${staff}', ${id}, '', now())`,
+    ]) {
+      expect([query, await session.run(`select pg_temp.fails($q$${query}$q$);`)]).toEqual([query, "refused"]);
+    }
+    expect(await session.run(`select count(*) from entitlements where user_id = '${learner}' and revoked_at is null;`)).toBe("1");
+    expect(await session.run(`select count(*) from access_requests where user_id = '${learner}' and handled_at is null;`)).toBe("1");
+    expect(await session.run(`select count(*) from problem_reports where id = ${id} and resolved_at is null;`)).toBe("1");
+    await session.run("rollback;");
+  } finally {
+    session.close();
+  }
+  expect(await premiumUntil(learner, NOW)).toEqual(until);
 });
 
 test("the record outlives both accounts, and the server can't change it", async () => {

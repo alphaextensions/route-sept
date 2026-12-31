@@ -32,6 +32,7 @@ do $$ declare t text; begin
     assert chk.fails(t), 'the record of what staff did cannot be changed, not even by the server: ' || t;
   end loop;
   assert (select count(*) from profiles where id in ('00000000-0000-0000-0000-00000000000a','00000000-0000-0000-0000-00000000000b')) = 2, 'a profile is made for each new user';
+  assert chk.fails('select from learner_activity'), 'everybody''s activity is read only inside the staff functions';
   assert use_quota('00000000-0000-0000-0000-00000000000a','writing',2) and use_quota('00000000-0000-0000-0000-00000000000a','writing',2), 'two uses allowed';
   assert not use_quota('00000000-0000-0000-0000-00000000000a','writing',2), 'third use refused';
   assert (select used from usage_daily where user_id = '00000000-0000-0000-0000-00000000000a') = 2, 'a refused use is not counted';
@@ -67,6 +68,9 @@ do $$ declare t text; c text; begin
   assert chk.fails($q$select staff_answer_request('00000000-0000-0000-0000-00000000000b','00000000-0000-0000-0000-00000000000b',null,now())$q$), 'even staff cannot call staff_answer_request in the browser';
   assert chk.fails($q$select staff_resolve_report('00000000-0000-0000-0000-00000000000b',1,now())$q$), 'even staff cannot call staff_resolve_report in the browser';
   assert chk.fails($q$select report_problem('00000000-0000-0000-0000-00000000000b','m01-l1','c1',null,now(),10)$q$), 'the owner cannot call report_problem';
+  assert chk.fails($q$select admin_overview(now())$q$), 'even staff cannot call admin_overview in the browser';
+  assert chk.fails($q$select admin_learners('','all',1,0,now())$q$), 'even staff cannot call admin_learners in the browser';
+  assert chk.fails($q$select admin_people('{00000000-0000-0000-0000-00000000000b}',now())$q$), 'even staff cannot call admin_people in the browser';
   assert chk.fails($q$select request_access('00000000-0000-0000-0000-00000000000b',null,null,now(),0)$q$), 'the owner cannot call request_access';
   assert chk.fails($q$select set_staff_by_script('00000000-0000-0000-0000-00000000000b',true)$q$), 'even staff cannot call set_staff_by_script in the browser';
   assert chk.fails($q$insert into checks (user_id) values ('00000000-0000-0000-0000-00000000000b')$q$), 'cannot insert an initial test';
