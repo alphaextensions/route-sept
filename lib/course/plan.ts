@@ -2,9 +2,9 @@ import { daysBetween } from "./review";
 
 /** Needing more lessons a week than this is tight, whatever time the learner has. */
 const TIGHT_PER_WEEK = 5;
-const MINUTES_PER_LESSON = 30;
+export const MINUTES_PER_LESSON = 30;
 /** Until the learner says how many minutes a day they have. */
-const USUAL_DAILY_MINUTES = 30;
+export const USUAL_DAILY_MINUTES = 30;
 
 export type Plan = {
   /** The first lesson not done yet that the learner can open. */

@@ -2,7 +2,7 @@ import "server-only";
 import { databaseFault } from "@/lib/attempts/database";
 import { AttemptError } from "@/lib/attempts/errors";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { addDays, nextStage } from "./review";
+import { addDays, nextStage, type DueDay } from "./review";
 
 // The admin client skips row level security, so every query names the user.
 // `today` is always the learner's own day, as YYYY-MM-DD.
@@ -34,6 +34,24 @@ export async function countDue(userId: string, today: string): Promise<number> {
     .lte("due", today);
   if (error) throw databaseFault(error);
   return count ?? 0;
+}
+
+/** The days on which the learner's cards come back, in order. Past days are cards that are still waiting. */
+export async function dueDays(userId: string): Promise<DueDay[]> {
+  const { data, error } = await createAdminClient()
+    .from("review_cards")
+    .select("due")
+    .eq("user_id", userId)
+    .order("due")
+    .overrideTypes<{ due: string }[], { merge: false }>();
+  if (error) throw databaseFault(error);
+  const days: DueDay[] = [];
+  for (const { due } of data) {
+    const last = days.at(-1);
+    if (last?.due === due) last.count++;
+    else days.push({ due, count: 1 });
+  }
+  return days;
 }
 
 async function cardOrThrow(userId: string, cardId: string): Promise<Card> {

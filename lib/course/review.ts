@@ -14,3 +14,23 @@ export const addDays = (day: string, days: number) => new Date(Date.parse(day) +
 
 /** Negative when `to` is before `from`. */
 export const daysBetween = (from: string, to: string) => (Date.parse(to) - Date.parse(from)) / MS_PER_DAY;
+
+/** Yesterday, today and tomorrow by the server's clock (UTC). The learner's day is one of them, wherever they are. */
+export function nearDays(now = new Date()): [string, string, string] {
+  const day = now.toISOString().slice(0, 10);
+  return [addDays(day, -1), day, addDays(day, 1)];
+}
+
+/** How many phrases come back on a day. */
+export type DueDay = { due: string; count: number };
+
+/** How many are due on `day` or before. */
+export const dueBy = (days: DueDay[], day: string) => days.reduce((sum, { due, count }) => (due <= day ? sum + count : sum), 0);
+/** The first day after `day` with phrases. `days` in order. */
+export const dueAfter = (days: DueDay[], day: string): DueDay | null => days.find(({ due }) => due > day) ?? null;
+
+/** "tomorrow", "in 3 days". */
+export function whenDue(due: string, today: string): string {
+  const days = daysBetween(today, due);
+  return days <= 0 ? "today" : days === 1 ? "tomorrow" : `in ${days} days`;
+}

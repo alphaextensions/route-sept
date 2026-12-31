@@ -1,0 +1,77 @@
+// Runs against the local Supabase: npm run test:db
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import { saveSettings } from "@/lib/account/service";
+import { givePremium, newUser } from "@/lib/attempts/test-session";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { saveStep } from "./progress";
+import { loadToday } from "./today";
+
+vi.mock("./content", async (original) => {
+  const { loadCourse } = await original<typeof import("./content")>();
+  const { testBundle } = await import("./test-course");
+  return loadCourse(testBundle);
+});
+
+const db = createAdminClient();
+// Noon in Greenwich, so the learner's day is the same almost everywhere.
+const NOW = new Date("2026-03-01T12:00:00Z");
+const [YESTERDAY, TODAY, TOMORROW] = ["2026-02-28", "2026-03-01", "2026-03-02"];
+
+let a: string;
+let b: string;
+beforeEach(async () => {
+  [a, b] = await Promise.all([newUser(), newUser()]);
+});
+afterEach(async () => {
+  await Promise.all([a, b].map((id) => db.auth.admin.deleteUser(id)));
+});
+const finish = (userId: string, lessonId: string) =>
+  saveStep(userId, lessonId, { run: 1, step: 1, answers: {}, done: true }, TODAY, NOW);
+
+test("a new learner: the initial test first, the first lesson next, nothing due", async () => {
+  const data = await loadToday(a, NOW);
+  expect(data).toMatchObject({ test: "new", testFirst: true, testDate: null, dailyMinutes: null, finished: [] });
+  expect(data.lessons.map(({ id, state }) => [id, state])).toEqual([["m01-l1", "new"], ["m01-check", "new"]]);
+  expect(Object.keys(data.plans)).toEqual([YESTERDAY, TODAY, TOMORROW]);
+  expect(data.plans[TODAY]).toMatchObject({ reviews: 0, pace: "none", lessonsLeft: 2, lockedLeft: 1 });
+});
+
+test("after a lesson, its phrases are due on the learner's next day, whichever day the server has", async () => {
+  await finish(a, "m01-l1");
+  await finish(b, "m01-l1");
+  const data = await loadToday(a, NOW);
+  expect(data).toMatchObject({ test: "new", testFirst: false });
+  expect(data.finished).toEqual([{ title: "How TCF Canada works", minutes: expect.any(Number), doneAt: NOW.toISOString() }]);
+  const reviews = [YESTERDAY, TODAY, TOMORROW].map((day) => data.plans[day].reviews);
+  expect(reviews[0]).toBe(0);
+  expect(reviews[1]).toBe(0);
+  expect(reviews[2]).toBeGreaterThan(0);
+  expect(data.dueDays).toEqual([{ due: TOMORROW, count: reviews[2] }]);
+});
+
+test("a lesson that was begun comes first, with what is left of it", async () => {
+  await saveStep(a, "m01-check", { run: 1, step: 2, answers: {}, done: false }, TODAY, NOW);
+  const { lessons } = await loadToday(a, NOW);
+  expect(lessons.map(({ id, state }) => [id, state])).toEqual([["m01-check", "begun"], ["m01-l1", "new"]]);
+  expect(lessons[0].minutes).toBeLessThan(15);
+});
+
+test("the pace follows the exam date and the learner's day", async () => {
+  await givePremium(a);
+  await saveSettings(a, { testDate: "2026-03-31", dailyMinutes: 15 });
+  const data = await loadToday(a, NOW);
+  expect(data).toMatchObject({ testDate: "2026-03-31", dailyMinutes: 15 });
+  expect([YESTERDAY, TODAY, TOMORROW].map((day) => data.plans[day].daysLeft)).toEqual([31, 30, 29]);
+  expect(data.plans[TODAY]).toMatchObject({ lessonsLeft: 3, lockedLeft: 0 });
+});
+
+test("a free learner who has finished every open lesson has only locked ones left", async () => {
+  await finish(a, "m01-l1");
+  // Nothing right: the checkpoint is done but not passed, so it is still open to take again.
+  await finish(a, "m01-check");
+  expect((await loadToday(a, NOW)).lessons.map(({ id, state }) => [id, state])).toEqual([["m01-check", "failed"]]);
+  await db.from("lesson_progress").update({ first_right: 12, marked: 12 }).eq("user_id", a).eq("lesson_id", "m01-check").throwOnError();
+  const data = await loadToday(a, NOW);
+  expect(data.lessons).toEqual([]);
+  expect(data.plans[TODAY]).toMatchObject({ next: null, lessonsLeft: 0, lockedLeft: 1 });
+});

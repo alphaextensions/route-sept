@@ -2,7 +2,7 @@
 import { afterEach, beforeEach, expect, test } from "vitest";
 import { atOnce, newUser } from "@/lib/attempts/test-session";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { answerCard, countDue, dueCards } from "./cards";
+import { answerCard, countDue, dueCards, dueDays } from "./cards";
 
 const db = createAdminClient();
 const TODAY = "2026-03-02";
@@ -38,6 +38,12 @@ test("at most 20 cards come at once, but all are counted", async () => {
   expect(await dueCards(a, TODAY)).toHaveLength(20);
   expect(await dueCards(a, TODAY, 5)).toHaveLength(5);
   expect(await countDue(a, TODAY)).toBe(25);
+});
+
+test("the days on which cards come back, in order, each with its number, and only the learner's own", async () => {
+  await addCards(a, { c1: { due: "2026-03-05" }, c2: { due: "2026-02-20" }, c3: { due: "2026-03-05" } });
+  await addCards(b, { b1: { due: TODAY } });
+  expect(await dueDays(a)).toEqual([{ due: "2026-02-20", count: 1 }, { due: "2026-03-05", count: 2 }]);
 });
 
 test("a remembered card comes back after 3, 7, 16, 35 and 35 days", async () => {

@@ -20,3 +20,6 @@ export const restartSchema = z.strictObject({ run });
 /** The text itself is checked as a draft: see `draftSchema`. */
 export const workStepSchema = stepId;
 export const reportSchema = z.strictObject({ stepId, note: z.string().trim().max(NOTE_MAX_LENGTH) });
+export const cardAnswerSchema = z.strictObject({ remembered: z.boolean(), today });
+/** The md5 of the French text: see `save_lesson` in the database. */
+export const cardIdSchema = z.string().regex(/^[0-9a-f]{32}$/);

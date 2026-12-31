@@ -5,6 +5,7 @@ const path = (relative: string) => fileURLToPath(new URL(relative, import.meta.u
 
 // These need the local Supabase: npm run test:db
 const needsDatabase = [
+  "lib/account/service.test.ts",
   "lib/admin/staff.test.ts",
   "lib/attempts/service.test.ts",
   "lib/checks/service.test.ts",
@@ -12,6 +13,7 @@ const needsDatabase = [
   "lib/course/cards.test.ts",
   "lib/course/progress.test.ts",
   "lib/course/reports.test.ts",
+  "lib/course/today.test.ts",
   "lib/supabase/passwords.test.ts",
 ];
 
