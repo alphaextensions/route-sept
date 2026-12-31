@@ -1,6 +1,6 @@
 // Runs against the local Supabase: npm run test:db
 import { afterEach, beforeEach, expect, test } from "vitest";
-import { newUser } from "@/lib/attempts/test-session";
+import { atOnce, newUser } from "@/lib/attempts/test-session";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { answerCard, countDue, dueCards } from "./cards";
 
@@ -53,6 +53,16 @@ test("a late answer counts from the day it is given, and a forgotten card starts
   await addCards(a, { c1: { due: "2026-02-01", stage: 1 }, c2: { due: TODAY, stage: 3 } });
   expect(await answerCard(a, "c1", true, TODAY)).toMatchObject({ stage: 2, due: "2026-03-09" });
   expect(await answerCard(a, "c2", false, TODAY)).toMatchObject({ stage: 0, due: "2026-03-03" });
+});
+
+test("of two different answers at the same moment one counts, and both devices are told the same", async () => {
+  await addCards(a, { c1: { due: TODAY, stage: 2 } });
+  const [one, other] = await atOnce(`review_cards where user_id = '${a}'`, "review_cards", [
+    () => answerCard(a, "c1", true, TODAY),
+    () => answerCard(a, "c1", false, TODAY),
+  ]);
+  expect(one).toEqual(other);
+  expect([[3, "2026-03-18"], [0, "2026-03-03"]]).toContainEqual([one.stage, one.due]);
 });
 
 test("the same answer sent again, or many at once, moves the card one step", async () => {

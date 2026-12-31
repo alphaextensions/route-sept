@@ -8,7 +8,7 @@ const plan = (input: Partial<Parameters<typeof today>[0]> = {}) =>
   });
 
 test("without an exam date there is a next lesson but no pace", () => {
-  expect(plan({ dueCards: 7 })).toEqual({ next: "l1", reviews: 7, pace: "none", lessonsLeft: 10, daysLeft: null, perWeek: null });
+  expect(plan({ dueCards: 7 })).toEqual({ next: "l1", reviews: 7, pace: "none", lessonsLeft: 10, lockedLeft: 0, daysLeft: null, perWeek: null });
 });
 
 test("next is the first lesson that is open and not done, even after one done out of order", () => {
@@ -16,8 +16,19 @@ test("next is the first lesson that is open and not done, even after one done ou
   expect(plan({ done: new Set(["l1"]), open: (id) => id !== "l2" })).toMatchObject({ next: "l3", lessonsLeft: 8 });
 });
 
-test("lessons the learner can't open are not counted as left", () => {
-  expect(plan({ done: new Set(["l1"]), open: (id) => id === "l1" || id === "l2" })).toMatchObject({ next: "l2", lessonsLeft: 1 });
+test("lessons the learner can't open are counted apart", () => {
+  const open = (id: string) => id === "l1" || id === "l2";
+  expect(plan({ done: new Set(["l1"]), open })).toMatchObject({ next: "l2", lessonsLeft: 1, lockedLeft: 8 });
+  // One finished while it was open is neither.
+  expect(plan({ done: new Set(["l1", "l9"]), open })).toMatchObject({ lessonsLeft: 1, lockedLeft: 7 });
+});
+
+test("with only locked lessons left there is no pace", () => {
+  const free = { done: new Set(["l1", "l2"]), open: (id: string) => id === "l1" || id === "l2" };
+  expect(plan({ ...free, testDate: "2026-06-01" })).toEqual({
+    next: null, reviews: 0, pace: "none", lessonsLeft: 0, lockedLeft: 8, daysLeft: 92, perWeek: null,
+  });
+  expect(plan({ ...free, testDate: "2026-02-01" }).pace).toBe("past");
 });
 
 test("a lesson that is no longer in the course changes nothing", () => {
@@ -44,11 +55,11 @@ test("much time every day doesn't make more than 5 a week less tight", () => {
 
 test("the day of the exam is not past yet; the day after is", () => {
   expect(plan({ testDate: "2026-03-01" })).toMatchObject({ pace: "tight", daysLeft: 0, perWeek: 70 });
-  expect(plan({ testDate: "2026-02-28" })).toEqual({ next: "l1", reviews: 0, pace: "past", lessonsLeft: 10, daysLeft: null, perWeek: null });
+  expect(plan({ testDate: "2026-02-28" })).toEqual({ next: "l1", reviews: 0, pace: "past", lessonsLeft: 10, lockedLeft: 0, daysLeft: null, perWeek: null });
 });
 
 test("with nothing left there is no next lesson, and the learner is ahead", () => {
   const done = new Set(lessonOrder);
-  expect(plan({ done, testDate: "2026-03-01" })).toEqual({ next: null, reviews: 0, pace: "ahead", lessonsLeft: 0, daysLeft: 0, perWeek: 0 });
+  expect(plan({ done, testDate: "2026-03-01" })).toEqual({ next: null, reviews: 0, pace: "ahead", lessonsLeft: 0, lockedLeft: 0, daysLeft: 0, perWeek: 0 });
   expect(plan({ done })).toMatchObject({ next: null, pace: "none" });
 });

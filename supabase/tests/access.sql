@@ -21,13 +21,16 @@ insert into official_results (user_id,taken_on,listening,reading,writing,speakin
 insert into checks (id,user_id,submission_id) values ('30000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-00000000000b','20000000-0000-0000-0000-000000000001');
 insert into checks (user_id) values ('00000000-0000-0000-0000-00000000000a');
 insert into lesson_progress (user_id,lesson_id) values ('00000000-0000-0000-0000-00000000000b','m01-l1');
-insert into lesson_work (user_id,lesson_id,step_id,body) values ('00000000-0000-0000-0000-00000000000b','m01-l1','w1','Salut');
+insert into lesson_work (user_id,lesson_id,step_id,body,rev,writer) values ('00000000-0000-0000-0000-00000000000b','m01-l1','w1','Salut',1,gen_random_uuid());
 insert into review_cards (user_id,card_id,fr,en,due) values ('00000000-0000-0000-0000-00000000000b','c1','Salut','Hi','2026-03-02');
 insert into access_requests (user_id,note) values ('00000000-0000-0000-0000-00000000000b','Please');
 insert into staff (user_id) values ('00000000-0000-0000-0000-00000000000b');
 insert into admin_audit (staff_id,action,target_user) values ('00000000-0000-0000-0000-00000000000b','grant','00000000-0000-0000-0000-00000000000b');
 insert into problem_reports (user_id,lesson_id,step_id,note) values ('00000000-0000-0000-0000-00000000000b','m01-l1','c1','Two right answers');
-do $$ begin
+do $$ declare t text; begin
+  foreach t in array array['update admin_audit set action = action','delete from admin_audit','truncate admin_audit'] loop
+    assert chk.fails(t), 'the record of what staff did cannot be changed, not even by the server: ' || t;
+  end loop;
   assert (select count(*) from profiles where id in ('00000000-0000-0000-0000-00000000000a','00000000-0000-0000-0000-00000000000b')) = 2, 'a profile is made for each new user';
   assert use_quota('00000000-0000-0000-0000-00000000000a','writing',2) and use_quota('00000000-0000-0000-0000-00000000000a','writing',2), 'two uses allowed';
   assert not use_quota('00000000-0000-0000-0000-00000000000a','writing',2), 'third use refused';
@@ -56,8 +59,14 @@ do $$ declare t text; c text; begin
     assert chk.fails(format('delete from %I', t)), 'cannot delete from ' || t;
   end loop;
   assert chk.fails($q$update profiles set daily_minutes = 30$q$), 'cannot change the daily minutes';
-  assert chk.fails($q$select save_lesson('00000000-0000-0000-0000-00000000000b','m01-l1',1,'{}',true,'{}','[]','2026-03-01',now())$q$), 'the owner cannot call save_lesson';
-  assert chk.fails($q$select save_lesson_work('00000000-0000-0000-0000-00000000000b','m01-l1','w1','x',1,now())$q$), 'the owner cannot call save_lesson_work';
+  assert chk.fails($q$select save_lesson('00000000-0000-0000-0000-00000000000b','m01-l1',1,1,'{}',true,'{}','[]','2026-03-01',now())$q$), 'the owner cannot call save_lesson';
+  assert chk.fails($q$select save_lesson_work('00000000-0000-0000-0000-00000000000b','m01-l1','w1','x',1,0,gen_random_uuid(),now())$q$), 'the owner cannot call save_lesson_work';
+  assert chk.fails($q$select restart_lesson('00000000-0000-0000-0000-00000000000b','m01-l1',1,now())$q$), 'the owner cannot call restart_lesson';
+  assert chk.fails($q$select staff_give_premium('00000000-0000-0000-0000-00000000000b','00000000-0000-0000-0000-00000000000b',now() + interval '1 year',now())$q$), 'even staff cannot call staff_give_premium in the browser';
+  assert chk.fails($q$select staff_end_premium('00000000-0000-0000-0000-00000000000b','00000000-0000-0000-0000-00000000000b',now())$q$), 'even staff cannot call staff_end_premium in the browser';
+  assert chk.fails($q$select staff_answer_request('00000000-0000-0000-0000-00000000000b','00000000-0000-0000-0000-00000000000b',null,now())$q$), 'even staff cannot call staff_answer_request in the browser';
+  assert chk.fails($q$select staff_resolve_report('00000000-0000-0000-0000-00000000000b',1,now())$q$), 'even staff cannot call staff_resolve_report in the browser';
+  assert chk.fails($q$select set_staff_by_script('00000000-0000-0000-0000-00000000000b',true)$q$), 'even staff cannot call set_staff_by_script in the browser';
   assert chk.fails($q$insert into checks (user_id) values ('00000000-0000-0000-0000-00000000000b')$q$), 'cannot insert an initial test';
   assert chk.fails($q$update checks set finished_at = now()$q$), 'cannot change an initial test';
   assert chk.fails($q$delete from checks$q$), 'cannot delete an initial test';
@@ -110,8 +119,14 @@ do $$ declare t text; begin
   assert chk.fails($q$select merge_answers('10000000-0000-0000-0000-000000000001','[]')$q$), 'a signed-out visitor cannot call merge_answers';
   assert chk.fails($q$select submit_check_writing('00000000-0000-0000-0000-00000000000b','30000000-0000-0000-0000-000000000001','A1','x',1,now())$q$), 'a signed-out visitor cannot call submit_check_writing';
   assert chk.fails($q$select save_check_draft('00000000-0000-0000-0000-00000000000b','30000000-0000-0000-0000-000000000001','A1','x',1,0,gen_random_uuid(),now())$q$), 'a signed-out visitor cannot call save_check_draft';
-  assert chk.fails($q$select save_lesson('00000000-0000-0000-0000-00000000000b','m01-l1',1,'{}',true,'{}','[]','2026-03-01',now())$q$), 'a signed-out visitor cannot call save_lesson';
-  assert chk.fails($q$select save_lesson_work('00000000-0000-0000-0000-00000000000b','m01-l1','w1','x',1,now())$q$), 'a signed-out visitor cannot call save_lesson_work';
+  assert chk.fails($q$select save_lesson('00000000-0000-0000-0000-00000000000b','m01-l1',1,1,'{}',true,'{}','[]','2026-03-01',now())$q$), 'a signed-out visitor cannot call save_lesson';
+  assert chk.fails($q$select save_lesson_work('00000000-0000-0000-0000-00000000000b','m01-l1','w1','x',1,0,gen_random_uuid(),now())$q$), 'a signed-out visitor cannot call save_lesson_work';
+  assert chk.fails($q$select restart_lesson('00000000-0000-0000-0000-00000000000b','m01-l1',1,now())$q$), 'a signed-out visitor cannot call restart_lesson';
+  assert chk.fails($q$select staff_give_premium('00000000-0000-0000-0000-00000000000b','00000000-0000-0000-0000-00000000000b',now() + interval '1 year',now())$q$), 'a signed-out visitor cannot call staff_give_premium';
+  assert chk.fails($q$select staff_end_premium('00000000-0000-0000-0000-00000000000b','00000000-0000-0000-0000-00000000000b',now())$q$), 'a signed-out visitor cannot call staff_end_premium';
+  assert chk.fails($q$select staff_answer_request('00000000-0000-0000-0000-00000000000b','00000000-0000-0000-0000-00000000000b',null,now())$q$), 'a signed-out visitor cannot call staff_answer_request';
+  assert chk.fails($q$select staff_resolve_report('00000000-0000-0000-0000-00000000000b',1,now())$q$), 'a signed-out visitor cannot call staff_resolve_report';
+  assert chk.fails($q$select set_staff_by_script('00000000-0000-0000-0000-00000000000b',true)$q$), 'a signed-out visitor cannot call set_staff_by_script';
 end $$;
 
 -- The schema as a whole.

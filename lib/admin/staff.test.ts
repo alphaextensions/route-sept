@@ -1,9 +1,10 @@
 // Runs against the local Supabase: npm run test:db
 import { spawnSync } from "node:child_process";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
-import { makeStaff, newUser } from "@/lib/attempts/test-session";
+import { atOnce, givePremium, makeStaff, newUser, openSession } from "@/lib/attempts/test-session";
+import { premiumUntil } from "@/lib/course/access";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { audit, isStaff, requireStaff } from "./staff";
+import { answerRequest, endAccess, giveAccess, isStaff, requireStaff, resolveReport } from "./staff";
 
 const verifiedUser = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/auth", () => ({ verifiedUser }));
@@ -14,28 +15,59 @@ vi.mock("next/navigation", () => ({
 }));
 
 const db = createAdminClient();
-let a: string;
-let b: string;
+const NOW = new Date();
+const daysOn = (days: number) => new Date(NOW.getTime() + days * 24 * 60 * 60 * 1000);
+const YEAR = daysOn(365);
+
+let staff: string;
+let learner: string;
 beforeEach(async () => {
-  [a, b] = await Promise.all([newUser(), newUser()]);
+  [staff, learner] = await Promise.all([newUser(), newUser()]);
+  await makeStaff(staff);
 });
 afterEach(async () => {
-  await Promise.all([a, b].map((id) => db.auth.admin.deleteUser(id)));
+  await Promise.all([staff, learner].map((id) => db.auth.admin.deleteUser(id)));
+  // The server can't delete these, and they outlive the accounts.
+  const session = await openSession();
+  await session.run(`delete from admin_audit where target_user in ('${staff}', '${learner}');`);
+  session.close();
 });
 
-test("only those in the staff table are staff, and only while they are in it", async () => {
-  await makeStaff(a);
-  expect(await isStaff(a)).toBe(true);
-  expect(await isStaff(b)).toBe(false);
+async function audited() {
+  const { data } = await db
+    .from("admin_audit")
+    .select("staff_id, action, target_user, detail")
+    .in("target_user", [staff, learner])
+    .order("id")
+    .throwOnError();
+  return data;
+}
+const record = (action: string, detail = {}) => ({ staff_id: staff, action, target_user: learner, detail });
 
-  verifiedUser.mockResolvedValue({ id: a, email: "staff@example.test" });
-  expect(await requireStaff()).toEqual({ id: a, email: "staff@example.test" });
-  await db.from("staff").delete().eq("user_id", a).throwOnError();
+async function askForAccess() {
+  await db.from("access_requests").insert({ user_id: learner, note: "Please" }).throwOnError();
+}
+async function request() {
+  const { data } = await db.from("access_requests").select("handled_at, handled_by").eq("user_id", learner).single().throwOnError();
+  return data;
+}
+async function reportProblem(): Promise<number> {
+  const row = { user_id: learner, lesson_id: "m01-l1", step_id: "c1", note: "Two right answers" };
+  const { data } = await db.from("problem_reports").insert(row).select("id").single().throwOnError();
+  return data!.id;
+}
+
+test("only those in the staff table are staff, and only while they are in it", async () => {
+  expect(await isStaff(staff)).toBe(true);
+  expect(await isStaff(learner)).toBe(false);
+  verifiedUser.mockResolvedValue({ id: staff, email: "staff@example.test" });
+  expect(await requireStaff()).toEqual({ id: staff, email: "staff@example.test" });
+  await db.from("staff").delete().eq("user_id", staff).throwOnError();
   await expect(requireStaff()).rejects.toThrow("not found");
 });
 
 test("a learner and a signed-out visitor get not found", async () => {
-  verifiedUser.mockResolvedValue({ id: b, email: "learner@example.test" });
+  verifiedUser.mockResolvedValue({ id: learner, email: "learner@example.test" });
   await expect(requireStaff()).rejects.toThrow("not found");
   verifiedUser.mockResolvedValue(null);
   await expect(requireStaff()).rejects.toThrow("not found");
@@ -46,31 +78,116 @@ test("when sign-in can't be checked it is an error, not 'not found'", async () =
   await expect(requireStaff()).rejects.toThrow("Couldn't check who is signed in");
 });
 
-test("an action is recorded with who did it, to whom, and outlives both accounts", async () => {
-  await makeStaff(a);
-  await audit(a, "premium.give", b, { months: 12 });
-  await audit(a, "report.resolve", null);
-  await Promise.all([a, b].map((id) => db.auth.admin.deleteUser(id)));
-  const { data } = await db.from("admin_audit").select("staff_id, action, target_user, detail").eq("staff_id", a).order("id").throwOnError();
-  expect(data).toEqual([
-    { staff_id: a, action: "premium.give", target_user: b, detail: { months: 12 } },
-    { staff_id: a, action: "report.resolve", target_user: null, detail: {} },
-  ]);
-  await db.from("admin_audit").delete().eq("staff_id", a).throwOnError();
+test("giving and ending access are recorded, and access follows at once", async () => {
+  await giveAccess(staff, learner, YEAR, NOW);
+  expect(await premiumUntil(learner, NOW)).toEqual(YEAR);
+  await endAccess(staff, learner, NOW);
+  expect(await premiumUntil(learner, NOW)).toBeNull();
+  expect(await audited()).toEqual([record("premium.give", { until: expect.any(String) }), record("premium.end")]);
+  expect(new Date((await audited())[0].detail.until)).toEqual(YEAR);
 });
 
-test("the staff command adds and removes by email", async () => {
-  const { data } = await db.auth.admin.getUserById(a);
+test("ending access also ends what hasn't started yet", async () => {
+  await givePremium(learner, { starts_at: daysOn(10).toISOString() });
+  await endAccess(staff, learner, NOW);
+  expect(await premiumUntil(learner, daysOn(20))).toBeNull();
+});
+
+test("what changes nothing is refused and not recorded", async () => {
+  await expect(endAccess(staff, learner, NOW)).rejects.toThrow("ALREADY_FINISHED");
+  await givePremium(learner, { expires_at: YEAR.toISOString() });
+  await expect(giveAccess(staff, learner, YEAR, NOW)).rejects.toThrow("ALREADY_FINISHED");
+  await expect(giveAccess(staff, learner, NOW, NOW)).rejects.toThrow("INVALID");
+  await expect(giveAccess(staff, learner, new Date(NaN), NOW)).rejects.toThrow("INVALID");
+  await expect(giveAccess(staff, "00000000-0000-4000-8000-000000000000", YEAR, NOW)).rejects.toThrow("NOT_FOUND");
+  expect(await audited()).toEqual([]);
+});
+
+test("a double click gives access once", async () => {
+  const give = () => giveAccess(staff, learner, YEAR, NOW).then(() => "ok", (error: Error) => error.message);
+  const outcomes = await atOnce(`profiles where id = '${learner}'`, "staff_give_premium", [give, give]);
+  expect(outcomes.sort()).toEqual(["ALREADY_FINISHED", "ok"]);
+  expect(await audited()).toHaveLength(1);
+});
+
+test("a request is granted or declined once, and granting gives the access", async () => {
+  await expect(answerRequest(staff, learner, YEAR, NOW)).rejects.toThrow("NOT_FOUND");
+  await askForAccess();
+  await answerRequest(staff, learner, YEAR, NOW);
+  expect(await premiumUntil(learner, NOW)).toEqual(YEAR);
+  expect(await request()).toEqual({ handled_at: expect.any(String), handled_by: staff });
+  await expect(answerRequest(staff, learner, null, NOW)).rejects.toThrow("ALREADY_FINISHED");
+  expect(await audited()).toEqual([record("request.grant", { until: expect.any(String) })]);
+});
+
+test("a declined request gives nothing", async () => {
+  await askForAccess();
+  await answerRequest(staff, learner, null, NOW);
+  expect(await premiumUntil(learner, NOW)).toBeNull();
+  expect((await request())?.handled_by).toBe(staff);
+  expect(await audited()).toEqual([record("request.decline")]);
+});
+
+test("granting a request never shortens access the learner has", async () => {
+  await givePremium(learner, { expires_at: YEAR.toISOString() });
+  await askForAccess();
+  await answerRequest(staff, learner, daysOn(30), NOW);
+  expect(await premiumUntil(learner, NOW)).toEqual(YEAR);
+});
+
+test("a problem report is closed once", async () => {
+  const id = await reportProblem();
+  await resolveReport(staff, id, NOW);
+  await expect(resolveReport(staff, id, NOW)).rejects.toThrow("ALREADY_FINISHED");
+  await expect(resolveReport(staff, -1, NOW)).rejects.toThrow("NOT_FOUND");
+  const { data } = await db.from("problem_reports").select("resolved_at").eq("id", id).single().throwOnError();
+  expect(new Date(data!.resolved_at)).toEqual(NOW);
+  expect(await audited()).toEqual([record("report.resolve", { report: id })]);
+});
+
+test("someone who isn't staff, or isn't any more, changes nothing", async () => {
+  await askForAccess();
+  await givePremium(learner);
+  const id = await reportProblem();
+  const until = await premiumUntil(learner, NOW);
+  await db.from("staff").delete().eq("user_id", staff).throwOnError();
+  for (const actor of [staff, learner]) {
+    await expect(giveAccess(actor, learner, daysOn(900), NOW)).rejects.toThrow("NOT_FOUND");
+    await expect(endAccess(actor, learner, NOW)).rejects.toThrow("NOT_FOUND");
+    await expect(answerRequest(actor, learner, daysOn(900), NOW)).rejects.toThrow("NOT_FOUND");
+    await expect(resolveReport(actor, id, NOW)).rejects.toThrow("NOT_FOUND");
+  }
+  expect(await premiumUntil(learner, NOW)).toEqual(until);
+  expect(await request()).toEqual({ handled_at: null, handled_by: null });
+  const { data } = await db.from("problem_reports").select("resolved_at").eq("id", id).single().throwOnError();
+  expect(data).toEqual({ resolved_at: null });
+  expect(await audited()).toEqual([]);
+});
+
+test("the record outlives both accounts, and the server can't change it", async () => {
+  await giveAccess(staff, learner, YEAR, NOW);
+  await Promise.all([staff, learner].map((id) => db.auth.admin.deleteUser(id)));
+  expect((await db.from("admin_audit").delete().eq("target_user", learner)).error?.code).toBe("42501");
+  expect((await db.from("admin_audit").update({ action: "x" }).eq("target_user", learner)).error?.code).toBe("42501");
+  expect(await audited()).toEqual([record("premium.give", { until: expect.any(String) })]);
+});
+
+test("the staff command adds and removes by email, and records each change", async () => {
+  const { data } = await db.auth.admin.getUserById(learner);
   const run = (...args: string[]) => spawnSync(process.execPath, ["scripts/staff.ts", ...args], { encoding: "utf8" });
   const email = data.user!.email!;
-  for (const [args, status, staff] of [
+  for (const [args, status, after] of [
     [["add", email.toUpperCase()], 0, true],
     [["add", email], 0, true],
+    [["remove", email], 0, false],
     [["remove", email], 0, false],
     [["add", "nobody@example.test"], 1, false],
     [["promote", email], 1, false],
   ] as const) {
     expect([args[0], run(...args).status]).toEqual([args[0], status]);
-    expect(await isStaff(a)).toBe(staff);
+    expect(await isStaff(learner)).toBe(after);
   }
+  expect(await audited()).toEqual(
+    ["scripts/staff.ts add", "scripts/staff.ts remove"].map((action) => ({ ...record(action), staff_id: null })),
+  );
 });

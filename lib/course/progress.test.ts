@@ -1,11 +1,22 @@
 // Runs against the local Supabase: npm run test:db
+import { randomUUID } from "node:crypto";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
-import { givePremium, newUser, openSession } from "@/lib/attempts/test-session";
+import type { Step } from "@/content/course/steps";
+import { call } from "@/lib/attempts/database";
+import { atOnce, givePremium, newUser } from "@/lib/attempts/test-session";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { getProgress, getWork, saveStep, saveWork, type Answers } from "./progress";
+import { getProgress, getWork, restartLesson, saveStep, saveWork, type Answers } from "./progress";
 
-vi.mock("./content", async (original) =>
-  (await original<typeof import("./content")>()).loadCourse((await import("./test-course")).testBundle));
+/** Changes the lessons' steps, as an edited file does. */
+const edit = vi.hoisted(() => ({ steps: undefined as ((steps: Step[]) => Step[]) | undefined }));
+vi.mock("./content", async (original) => {
+  const loaded = (await original<typeof import("./content")>()).loadCourse((await import("./test-course")).testBundle);
+  const getLesson: typeof loaded.getLesson = (id) => {
+    const lesson = loaded.getLesson(id);
+    return lesson && { ...lesson, steps: edit.steps?.(lesson.steps) ?? lesson.steps };
+  };
+  return { ...loaded, getLesson };
+});
 
 const db = createAdminClient();
 const NOW = new Date("2026-03-01T22:00:00.000Z");
@@ -21,41 +32,28 @@ beforeEach(async () => {
 });
 // Everything they stored goes with them.
 afterEach(async () => {
+  edit.steps = undefined;
   await Promise.all([a, b].map((id) => db.auth.admin.deleteUser(id)));
 });
 
 const save = (step: number, answers: Answers = {}, done = false, day = DAY, now = NOW) =>
-  saveStep(a, LESSON, { step, answers, done }, day, now);
+  saveStep(a, LESSON, { run: 1, step, answers, done }, day, now);
+const rowOf = (table: string) => `${table} where user_id = '${a}'`;
+/** The first `right` marked steps right first time, the other ones wrong. */
+const scored = (ids: string[], right: number): Answers =>
+  Object.fromEntries(ids.map((id, i) => [id, { right: i < right, tries: 1 }]));
 async function cards(userId = a) {
   const { data } = await db.from("review_cards").select("card_id, fr, en, due, stage").eq("user_id", userId).order("fr").throwOnError();
   return data;
 }
 
-/** Runs these while another session holds a lock on the learner's row, and lets go once all of them wait for it. */
-async function atOnce<T>(rowOf: string, requests: (() => Promise<T>)[]): Promise<T[]> {
-  const session = await openSession();
-  try {
-    await session.run(`begin; select from ${rowOf} where user_id = '${a}' for update;`);
-    const results = Promise.all(requests.map((request) => request()));
-    await vi.waitUntil(
-      async () =>
-        (await session.run(
-          "select from pg_stat_clear_snapshot(); select count(*) from pg_stat_activity where cardinality(pg_blocking_pids(pid)) > 0 and query like '%save_lesson%';",
-        )) === String(requests.length),
-      { timeout: 10_000 },
-    );
-    await session.run("commit;");
-    return await results;
-  } finally {
-    session.close();
-  }
-}
-
 test("progress is kept per learner and per lesson", async () => {
   expect(await getProgress(a)).toEqual(new Map());
   const saved = await save(3, { c1: FIRST_TRY });
-  expect(saved).toEqual({ step: 3, answers: { c1: FIRST_TRY }, firstRight: null, marked: null, doneAt: null });
-  await saveStep(a, "m01-check", { step: 1, answers: {}, done: false }, DAY, NOW);
+  expect(saved).toEqual({
+    run: 1, step: 3, answers: { c1: FIRST_TRY }, runFirstRight: null, runMarked: null, firstRight: null, marked: null, doneAt: null,
+  });
+  await saveStep(a, "m01-check", { run: 1, step: 1, answers: {}, done: false }, DAY, NOW);
   const all = await getProgress(a);
   expect([...all.keys()].sort()).toEqual(["m01-check", LESSON]);
   expect(all.get(LESSON)).toEqual(saved);
@@ -82,7 +80,7 @@ test.each([
 
 test("two devices saving at the same moment lose nothing", async () => {
   await save(1);
-  await atOnce("lesson_progress", [() => save(4, { c1: FIRST_TRY }), () => save(3, { g1: FIRST_TRY }), () => save(2, { o1: FIRST_TRY })]);
+  await atOnce(rowOf("lesson_progress"), "save_lesson", [() => save(4, { c1: FIRST_TRY }), () => save(3, { g1: FIRST_TRY }), () => save(2, { o1: FIRST_TRY })]);
   expect((await getProgress(a)).get(LESSON)).toMatchObject({ step: 4, answers: { c1: FIRST_TRY, g1: FIRST_TRY, o1: FIRST_TRY } });
 });
 
@@ -96,7 +94,7 @@ test("finishing counts the marked steps right first time and adds the phrases fo
   await save(10, { c1: FIRST_TRY, g1: { right: true, tries: 2 } });
   expect(await cards()).toEqual([]);
   expect(await save(11, { o1: FIRST_TRY, m1: { right: false, tries: 1 } }, true)).toMatchObject({
-    step: 11, firstRight: 2, marked: 7, doneAt: NOW.toISOString(),
+    step: 11, runFirstRight: 2, runMarked: 7, firstRight: 2, marked: 7, doneAt: NOW.toISOString(),
   });
   const added = await cards();
   expect(added.map(({ fr }) => fr)).toEqual(["Cinq", "Deux", "Quatre", "Six", "Trois", "Un"]);
@@ -120,7 +118,7 @@ test("an answer that arrives after the lesson was finished still counts", async 
 
 test("two devices finishing at the same moment finish once", async () => {
   await save(1);
-  const [one, other] = await atOnce("lesson_progress", [() => save(11, {}, true), () => save(11, {}, true, "2026-03-02", LATER)]);
+  const [one, other] = await atOnce(rowOf("lesson_progress"), "save_lesson", [() => save(11, {}, true), () => save(11, {}, true, "2026-03-02", LATER)]);
   expect(one.doneAt).toBe(other.doneAt);
   const added = await cards();
   expect(added).toHaveLength(6);
@@ -132,36 +130,157 @@ test("a phrase that two lessons share is one card, and keeps its schedule", asyn
   await save(11, {}, true);
   await db.from("review_cards").update({ due: "2026-04-01", stage: 3 }).eq("user_id", a).throwOnError();
   const before = await cards();
-  await saveStep(a, "m02-l1", { step: 11, answers: {}, done: true }, DAY, NOW);
+  await saveStep(a, "m02-l1", { run: 1, step: 11, answers: {}, done: true }, DAY, NOW);
   expect(await cards()).toEqual(before);
 });
 
 test("nothing is saved in a lesson the learner can't open", async () => {
   for (const lesson of ["m02-l1", "m02-l2", "m99-l1"]) {
-    await expect(saveStep(a, lesson, { step: 11, answers: {}, done: true }, DAY, NOW)).rejects.toThrow("NOT_FOUND");
-    await expect(saveWork(a, lesson, "w1", "Salut", 1, NOW)).rejects.toThrow("NOT_FOUND");
+    await expect(saveStep(a, lesson, { run: 1, step: 11, answers: {}, done: true }, DAY, NOW)).rejects.toThrow("NOT_FOUND");
+    await expect(saveWork(a, lesson, "w1", from(LAPTOP, "Salut", 1), NOW)).rejects.toThrow("NOT_FOUND");
+    await expect(restartLesson(a, lesson, 1, NOW)).rejects.toThrow("NOT_FOUND");
     expect(await getWork(a, lesson, "w1")).toBeNull();
   }
   expect(await getProgress(a)).toEqual(new Map());
   expect(await cards()).toEqual([]);
 });
 
-test("the text with the highest revision is kept, and the learner gets the kept one back", async () => {
+const steps = ["c1", "g1", "o1", "m1", "d1", "l1", "r1"];
+const extra = (id: string): Step => ({ id, type: "gap", prompt: "Complete it.", sentence: "Je ___ là.", answers: ["suis"], why: "x" });
+
+test.each<[string, (steps: Step[]) => Step[]]>([
+  ["added", (all) => [...all, extra("new1"), extra("new2")]],
+  ["removed", (all) => all.filter(({ id }) => id !== "c1")],
+  ["renamed", (all) => all.map((step) => (step.id === "c1" ? { ...step, id: "c1-new" } : step))],
+])("a step %s after the lesson was done takes nothing away from the result", async (_, change) => {
+  const before = await save(11, scored(steps, 5), true);
+  expect(before).toMatchObject({ firstRight: 5, marked: 7 });
+  edit.steps = change;
+  for (const done of [false, true]) {
+    const after = await save(11, scored(steps, 5), done, DAY, LATER);
+    expect(after).toMatchObject({ firstRight: 5, marked: 7, runFirstRight: 5, runMarked: 7, doneAt: NOW.toISOString() });
+  }
+});
+
+test("a new run starts empty at the first step and keeps the date and the best result", async () => {
+  await save(11, scored(steps, 4), true);
+  expect(await restartLesson(a, LESSON, 1, LATER)).toEqual({
+    run: 2, step: 0, answers: {}, runFirstRight: null, runMarked: null, firstRight: 4, marked: 7, doneAt: NOW.toISOString(),
+  });
+  // While the run goes on it has no result of its own.
+  const half = await saveStep(a, LESSON, { run: 2, step: 5, answers: scored(steps, 5), done: false }, DAY, LATER);
+  expect(half).toMatchObject({ step: 5, runFirstRight: null, firstRight: 4 });
+});
+
+test("two runs under 70% don't add up to a pass; the best single run counts", async () => {
+  const [firstHalf, secondHalf] = [steps.slice(0, 4), steps.slice(4)];
+  await save(11, { ...scored(firstHalf, 4), ...scored(secondHalf, 0) }, true);
+  await restartLesson(a, LESSON, 1, LATER);
+  const second = { ...scored(firstHalf, 0), ...scored(secondHalf, 3) };
+  expect(await saveStep(a, LESSON, { run: 2, step: 11, answers: second, done: true }, DAY, LATER)).toMatchObject({
+    runFirstRight: 3, runMarked: 7, firstRight: 4, marked: 7,
+  });
+  await restartLesson(a, LESSON, 2, LATER);
+  expect(await saveStep(a, LESSON, { run: 3, step: 11, answers: scored(steps, 6), done: true }, DAY, LATER)).toMatchObject({
+    runFirstRight: 6, runMarked: 7, firstRight: 6, marked: 7, doneAt: NOW.toISOString(),
+  });
+});
+
+test("the best run is the one with the best share, also when the lesson had another length", async () => {
+  await save(11, scored(steps, 5), true);
+  await restartLesson(a, LESSON, 1, LATER);
+  edit.steps = (all) => all.filter(({ id }) => !["d1", "l1", "r1"].includes(id));
+  const done = await saveStep(a, LESSON, { run: 2, step: 8, answers: scored(steps.slice(0, 4), 4), done: true }, DAY, LATER);
+  expect(done).toMatchObject({ firstRight: 4, marked: 4 });
+});
+
+test("a device that is still in the run before changes nothing, and is told the run that goes on", async () => {
+  await save(11, scored(steps, 4), true);
+  await restartLesson(a, LESSON, 1, LATER);
+  const now = await saveStep(a, LESSON, { run: 2, step: 2, answers: { c1: { right: false, tries: 1 } }, done: false }, DAY, LATER);
+  expect(await save(11, scored(steps, 7), true, DAY, LATER)).toEqual(now);
+  expect((await getProgress(a)).get(LESSON)).toEqual(now);
+  await expect(saveStep(a, LESSON, { run: 3, step: 1, answers: {}, done: false }, DAY, LATER)).rejects.toThrow("INVALID");
+  await expect(saveStep(a, "m01-check", { run: 2, step: 1, answers: {}, done: false }, DAY, LATER)).rejects.toThrow("INVALID");
+  expect((await getProgress(a)).has("m01-check")).toBe(false);
+});
+
+test("starting again twice, even at the same moment, starts one run", async () => {
+  await expect(restartLesson(a, LESSON, 1, NOW)).rejects.toThrow("NOT_FOUND");
+  await save(11, {}, true);
+  const runs = await atOnce(rowOf("lesson_progress"), "restart_lesson", [1, 2].map(() => () => restartLesson(a, LESSON, 1, LATER)));
+  expect(runs.map(({ run }) => run)).toEqual([2, 2]);
+  expect((await restartLesson(a, LESSON, 1, LATER)).run).toBe(2);
+});
+
+/** Two devices of one learner, and a text that one of them sends. */
+const [LAPTOP, PHONE] = [randomUUID(), randomUUID()];
+const from = (writer: string, body: string, rev: number, base = 0) => ({ body, rev, base, writer });
+const kept = (writer: string, body: string, rev: number, conflict = false) => ({ body, rev, writer, conflict });
+const saveText = (input: ReturnType<typeof from>) => saveWork(a, LESSON, "w1", input, NOW);
+
+test("of one device's texts the last is kept, whichever arrives first", async () => {
   expect(await getWork(a, LESSON, "w1")).toBeNull();
-  expect(await saveWork(a, LESSON, "w1", "Salut Nora", 2, NOW)).toEqual({ body: "Salut Nora", rev: 2 });
-  expect(await saveWork(a, LESSON, "w1", "Salut", 1, LATER)).toEqual({ body: "Salut Nora", rev: 2 });
-  expect(await saveWork(a, LESSON, "w1", "Autre", 2, LATER)).toEqual({ body: "Salut Nora", rev: 2 });
-  expect(await saveWork(a, LESSON, "w1", "", 3, LATER)).toEqual({ body: "", rev: 3 });
-  expect(await getWork(a, LESSON, "w1")).toEqual({ body: "", rev: 3 });
+  expect(await saveText(from(LAPTOP, "Salut Nora", 2))).toEqual(kept(LAPTOP, "Salut Nora", 2));
+  expect(await saveText(from(LAPTOP, "Salut", 1))).toEqual(kept(LAPTOP, "Salut Nora", 2));
+  expect(await saveText(from(LAPTOP, "Salut Nora", 2))).toEqual(kept(LAPTOP, "Salut Nora", 2));
+  expect(await saveText(from(LAPTOP, "", 3))).toEqual(kept(LAPTOP, "", 3));
+  expect(await getWork(a, LESSON, "w1")).toEqual({ body: "", rev: 3, writer: LAPTOP });
   expect(await getWork(b, LESSON, "w1")).toBeNull();
 });
 
-test("of texts saved at the same moment the highest revision is kept", async () => {
-  await saveWork(a, LESSON, "w1", "one", 1, NOW);
-  await atOnce("lesson_work", [4, 2, 3].map((rev) => () => saveWork(a, LESSON, "w1", `rev ${rev}`, rev, NOW)));
-  expect(await getWork(a, LESSON, "w1")).toEqual({ body: "rev 4", rev: 4 });
+test("another device's text is never replaced unseen, however high the revision", async () => {
+  await saveText(from(LAPTOP, "laptop", 3));
+  for (const rev of [1, 3, 9]) expect(await saveText(from(PHONE, "phone", rev))).toEqual(kept(LAPTOP, "laptop", 3, true));
+  // The learner has seen it and chooses the phone's text; then the laptop is the one that is behind.
+  expect(await saveText(from(PHONE, "phone", 4, 3))).toEqual(kept(PHONE, "phone", 4));
+  expect(await saveText(from(LAPTOP, "laptop again", 5, 3))).toEqual(kept(PHONE, "phone", 4, true));
+});
+
+test("of texts that two devices save at the same moment one is kept and the other is told", async () => {
+  await saveText(from(LAPTOP, "one", 1));
+  const results = await atOnce(rowOf("lesson_work"), "save_lesson_work", [
+    () => saveText(from(LAPTOP, "laptop", 2, 1)),
+    () => saveText(from(PHONE, "phone", 2, 1)),
+  ]);
+  expect(results.map(({ conflict }) => conflict).sort()).toEqual([false, true]);
+  expect(results[0].body).toBe(results[1].body);
 });
 
 test("a text belongs to a writing step", async () => {
-  for (const step of ["c1", "s1", "gone"]) await expect(saveWork(a, LESSON, step, "Salut", 1, NOW)).rejects.toThrow("INVALID");
+  for (const step of ["c1", "s1", "gone"]) {
+    await expect(saveWork(a, LESSON, step, from(LAPTOP, "Salut", 1), NOW)).rejects.toThrow("INVALID");
+  }
+});
+
+const INVALID_PARAMETER = "22023";
+test.each<[string, unknown]>([
+  ["no right", { tries: 1 }],
+  ["right null", { right: null, tries: 1 }],
+  ["right as text", { right: "true", tries: 1 }],
+  ["no tries", { right: true }],
+  ["0 tries", { right: true, tries: 0 }],
+  ["half a try", { right: true, tries: 1.5 }],
+  ["tries as text", { right: true, tries: "1" }],
+  ["no object", true],
+  ["a list", [{ right: true, tries: 1 }]],
+])("the database refuses an answer with %s and stores nothing of that save", async (_, answer) => {
+  await save(1, { g1: FIRST_TRY });
+  await expect(save(4, { o1: FIRST_TRY, c1: answer } as Answers)).rejects.toThrow(INVALID_PARAMETER);
+  expect((await getProgress(a)).get(LESSON)).toMatchObject({ step: 1, answers: { g1: FIRST_TRY } });
+});
+
+test("the database refuses a negative step, missing values and a revision that isn't newer than its base", async () => {
+  const good = {
+    p_user: a, p_lesson: LESSON, p_run: 1, p_step: 1, p_answers: {}, p_done: false, p_marked: ["c1"], p_phrases: [], p_today: DAY, p_now: NOW,
+  };
+  const bad = [{ p_step: -1 }, { p_run: 0 }, { p_answers: [] }, ...Object.keys(good).slice(2).map((name) => ({ [name]: null }))];
+  for (const change of bad) {
+    await expect(call("save_lesson", { ...good, ...change }), JSON.stringify(change)).rejects.toThrow(INVALID_PARAMETER);
+  }
+  expect(await getProgress(a)).toEqual(new Map());
+  for (const [rev, base] of [[0, 0], [-1, -2], [2, 2], [2, 3], [1, -1]]) {
+    await expect(saveText(from(LAPTOP, "Salut", rev, base))).rejects.toThrow(INVALID_PARAMETER);
+  }
+  expect(await getWork(a, LESSON, "w1")).toBeNull();
 });

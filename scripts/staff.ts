@@ -28,9 +28,6 @@ async function findUser(): Promise<User | undefined> {
 
 const user = await findUser();
 if (!user) fail("Nobody has signed in with this email yet.");
-const { error } =
-  action === "add"
-    ? await db.from("staff").upsert({ user_id: user.id }, { ignoreDuplicates: true })
-    : await db.from("staff").delete().eq("user_id", user.id);
+const { error } = await db.rpc("set_staff_by_script", { p_user: user.id, p_staff: action === "add" });
 if (error) fail(`Could not change the staff list: ${error.message}`);
 console.log(action === "add" ? "They are staff now." : "They are not staff any more.");
