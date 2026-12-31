@@ -32,6 +32,28 @@ export function voiceFor(voices: SpeechSynthesisVoice[], kind?: "F" | "M"): { vo
 export const sentencesOf = (text: string) =>
   text.split(/(?<=[.!?…])(?<!(?<!\p{L})(?:M|Dr|St)\.)\s+(?=[\p{Lu}«—–-])|\n+/u).map((sentence) => sentence.trim()).filter(Boolean);
 
+/** Runs `then` once the device has listed its voices, or at once when it has. Gives up waiting after a while. Returns a way to stop. */
+function whenListed(device: SpeechSynthesis, then: () => void): () => void {
+  const listed = () => device.getVoices().length > 0;
+  // At once: some phones only speak in answer to a press.
+  if (listed()) {
+    then();
+    return () => {};
+  }
+  const stop = () => {
+    clearTimeout(timer);
+    device.removeEventListener("voiceschanged", look);
+  };
+  const go = () => {
+    stop();
+    then();
+  };
+  const look = () => listed() && go();
+  const timer = setTimeout(go, VOICES_MS);
+  device.addEventListener("voiceschanged", look);
+  return stop;
+}
+
 /** One thing at a time: reading something new stops what is being read. */
 export function createSpeaker(synth: () => SpeechSynthesis | undefined) {
   let finish: ((outcome: Outcome) => void) | null = null;
@@ -43,32 +65,38 @@ export function createSpeaker(synth: () => SpeechSynthesis | undefined) {
   function speak(lines: Line[], rate = 1): Promise<Outcome> {
     stop();
     const device = synth();
-    const voices = frenchVoices(device?.getVoices() ?? []);
-    if (!device || !voices.length) return Promise.resolve("failed");
+    if (!device) return Promise.resolve("failed");
     return new Promise((resolve) => {
-      const utterances = lines.flatMap(({ text, voice: kind }) =>
-        sentencesOf(text).map((sentence) => {
-          const { voice, pitch } = voiceFor(voices, kind);
-          return Object.assign(new SpeechSynthesisUtterance(sentence), { voice, lang: voice.lang.replace("_", "-"), pitch, rate });
-        }),
-      );
+      let late: ReturnType<typeof setTimeout> | undefined;
+      let stopWaiting = () => {};
       const settle = (outcome: Outcome) => {
         if (finish !== settle) return;
         finish = null;
         clearTimeout(late);
+        stopWaiting();
         if (outcome !== "ended") device.cancel();
         resolve(outcome);
       };
-      const late = setTimeout(() => settle("failed"), START_MS);
       finish = settle;
-      utterances.forEach((utterance, i) => {
-        utterance.onstart = () => clearTimeout(late);
-        utterance.onerror = () => settle("failed");
-        if (i === utterances.length - 1) utterance.onend = () => settle("ended");
-        device.speak(utterance);
+      stopWaiting = whenListed(device, () => {
+        const voices = frenchVoices(device.getVoices());
+        if (!voices.length) return settle("failed");
+        late = setTimeout(() => settle("failed"), START_MS);
+        const utterances = lines.flatMap(({ text, voice: kind }) =>
+          sentencesOf(text).map((sentence) => {
+            const { voice, pitch } = voiceFor(voices, kind);
+            return Object.assign(new SpeechSynthesisUtterance(sentence), { voice, lang: voice.lang.replace("_", "-"), pitch, rate });
+          }),
+        );
+        utterances.forEach((utterance, i) => {
+          utterance.onstart = () => clearTimeout(late);
+          utterance.onerror = () => settle("failed");
+          if (i === utterances.length - 1) utterance.onend = () => settle("ended");
+          device.speak(utterance);
+        });
+        // Chrome can stay paused after an earlier page.
+        device.resume();
       });
-      // Chrome can stay paused after an earlier page.
-      device.resume();
     });
   }
   return { speak, stop };

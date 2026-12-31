@@ -227,3 +227,54 @@ test("answers to steps that the lesson no longer marks are left behind", async (
   expect(api.calls).toHaveLength(1);
   expect(api.calls[0].answers).toEqual({});
 });
+
+test("a second tab is done waiting once the first one has saved", async () => {
+  const api = server();
+  const device = memoryStorage();
+  const one = open(api, null, device).session;
+  const two = open(api, null, device).session;
+  one.next();
+  two.refresh(); // The browser tells the other tabs about each change in its storage.
+  expect(two.getState().unsaved).toBe(true);
+  await settle();
+  two.refresh();
+  await settle();
+  expect(two.getState()).toMatchObject({ step: 1, unsaved: false });
+});
+
+test("a second tab sends what the first one couldn't, when that one is gone", async () => {
+  const api = server();
+  const device = memoryStorage();
+  const one = open(api, null, device).session;
+  const two = open(api, null, device).session;
+  one.next();
+  one.stop();
+  two.refresh();
+  await settle();
+  expect(two.getState().unsaved).toBe(false);
+  expect(api.row().step).toBe(1);
+});
+
+test("the one slip with accents that a step allows is remembered for this run, and never sent", async () => {
+  const { session, api, device } = open();
+  expect(session.getState().slips).toEqual([]);
+  session.slip("c1");
+  await settle();
+  expect(api.calls).toEqual([]);
+  expect(session.getState()).toMatchObject({ slips: ["c1"], answers: {}, unsaved: false });
+  session.stop();
+  // After a reload, and in another tab.
+  const again = open(api, null, device).session;
+  expect(again.getState().slips).toEqual(["c1"]);
+  const tab = open(api, null, device).session;
+  again.slip("c2");
+  tab.refresh();
+  expect(tab.getState().slips).toEqual(["c1", "c2"]);
+  again.answer("c1", true);
+  await settle();
+  expect(Object.keys(api.calls[0]).sort()).toEqual(["answers", "done", "run", "step"]);
+  expect(api.row().answers.c1).toEqual(FIRST);
+  for (let i = 0; i < steps; i++) again.next();
+  await again.restart();
+  expect(again.getState()).toMatchObject({ run: 2, slips: [] });
+});

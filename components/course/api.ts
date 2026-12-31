@@ -37,9 +37,11 @@ export function createCourseApi(userId: string, lessonId: string) {
       loadDraft: (stepId: string) => requestWork("GET", stepId),
       saveDraft: (stepId: string, input: DraftInput) => requestWork("PUT", stepId, input),
     },
-    async report(stepId: string, note: string): Promise<void> {
-      const { status } = await request("POST", `${path}/report`, { stepId, note });
-      if (status !== 204) throw new ApiError("unreachable");
+    /** "open": the learner has an open report about this step already, so nothing was added. */
+    async report(stepId: string, note: string): Promise<"ok" | "open"> {
+      const { outcome } = (await request("POST", `${path}/report`, { stepId, note })).json;
+      if (outcome !== "ok" && outcome !== "open") throw new ApiError("unreachable");
+      return outcome;
     },
   };
 }

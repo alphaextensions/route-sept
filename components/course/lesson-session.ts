@@ -5,6 +5,7 @@ import { createRetrier } from "@/components/test-runner/retrier";
 import type { Answers, Progress, StepInput } from "@/lib/course/progress";
 import { betterResult, rightFirstTime, type Result } from "@/lib/course/result";
 import { MAX_TRIES } from "@/lib/course/limits";
+import { lessonKey } from "./outbox";
 
 type Answer = Answers[string];
 export type LessonState = {
@@ -16,6 +17,8 @@ export type LessonState = {
   step: number;
   run: number;
   answers: Answers;
+  /** Typed steps where the learner had one free try to correct the accents, in this run. Kept on this device only. */
+  slips: string[];
   /** Every step of this run was passed. */
   done: boolean;
   /** This run's result. */
@@ -88,7 +91,7 @@ export function createLessonSession({
   storage: KeyValue;
   api: SessionApi;
 }) {
-  const key = `lesson:${lessonId}`;
+  const key = lessonKey(lessonId);
   /** The server drops answers to other steps, so they would never count as sent. */
   const known = (answers: Answers): Answers =>
     Object.fromEntries(markedIds.filter((id) => Object.hasOwn(answers, id)).map((id) => [id, answers[id]]));
@@ -99,13 +102,14 @@ export function createLessonSession({
   let best = saved && bestOf(saved);
   /** What is on the device but not known to be on the server. */
   let unsaved = false;
+  let slips: string[] = [];
 
   /** The lesson may have changed since: `step` can be past its end, and a finished one can have more steps now. */
   const place = () => (current.done ? steps : Math.min(current.step, steps - 1));
   function view() {
     const result = rightFirstTime(markedIds, current.answers);
     const { run, step, answers, done } = current;
-    return { run, step, answers, done, result, best: done ? betterResult(best, result) : best, unsaved };
+    return { run, step, answers, slips, done, result, best: done ? betterResult(best, result) : best, unsaved };
   }
   let state: LessonState = {
     ...view(), started: false, position: place(), notice: null, restarting: false, restartNotice: null, startedElsewhere: false,
@@ -116,27 +120,33 @@ export function createLessonSession({
     listeners.forEach((listener) => listener());
   }
 
-  function read(): (StepInput & { unsaved: boolean }) | null {
-    const { run, step, answers, done, unsaved } = readObject(storage, key) as Partial<StepInput & { unsaved: boolean }>;
+  type Stored = StepInput & { unsaved: boolean; slips: string[] };
+  function read(): Stored | null {
+    const { run, step, answers, done, unsaved, slips } = readObject(storage, key) as Partial<Stored>;
     if (typeof run !== "number" || typeof step !== "number" || !answers) return null;
-    return { run, step, answers: known(answers), done: !!done, unsaved: !!unsaved };
+    return { run, step, answers: known(answers), done: !!done, unsaved: !!unsaved, slips: Array.isArray(slips) ? slips : [] };
   }
-  const store = () => storage.setItem(key, JSON.stringify({ ...current, unsaved }));
+  const store = () => storage.setItem(key, JSON.stringify({ ...current, unsaved, slips }));
 
   /** Takes over what this browser has stored: from before, or from another tab. */
   function refresh() {
     const stored = read();
     if (!stored || stored.run < current.run) return;
-    const { unsaved: waits, ...input } = stored;
+    const { unsaved: waits, slips: theirs, ...input } = stored;
     if (stored.run > current.run) {
       current = input;
       unsaved = waits;
+      slips = theirs;
       return update({ position: place() });
     }
-    if (!adds(current, input)) return;
+    /** Another tab has sent all that is here. */
+    const sent = unsaved && !waits && !adds(input, current);
+    const slipped = theirs.some((id) => !slips.includes(id));
+    if (!sent && !slipped && !adds(current, input)) return;
     current = merge(current, input);
-    unsaved ||= waits;
-    update();
+    slips = [...new Set([...slips, ...theirs])];
+    unsaved = !sent && (unsaved || waits);
+    update(sent ? { notice: null } : {});
   }
   function change(changes: Partial<StepInput>, shown: Partial<LessonState> = {}) {
     refresh();
@@ -159,6 +169,7 @@ export function createLessonSession({
     if (theirs.run > current.run) {
       current = theirs;
       unsaved = false;
+      slips = [];
       store();
       return update({ position: place(), notice: null, startedElsewhere: !!sent });
     }
@@ -197,24 +208,38 @@ export function createLessonSession({
         // Only what the server lacked when it made the page still has to be sent.
         unsaved = adds(current, stored);
         current = merge(current, stored);
+        slips = stored.slips;
       } else if (stored && stored.run > current.run) {
         // The browser brought back a page from before this run.
-        const { unsaved: waits, ...input } = stored;
+        const { unsaved: waits, slips: theirs, ...input } = stored;
         current = input;
         unsaved = waits;
+        slips = theirs;
       }
       update({ started: true, position: place() });
       saves.start();
       if (unsaved) saves.run();
     },
     stop: saves.stop,
-    refresh,
+    /** Another tab has stored something, or the learner is back. That tab may be gone, so this one sends what is left. */
+    refresh() {
+      refresh();
+      if (unsaved) saves.run();
+    },
     /** The first try counts, and once a step is right, practising it again changes nothing. */
     answer(stepId: string, right: boolean) {
       refresh();
       const before = current.answers[stepId];
       if (before?.right) return;
       change({ answers: { [stepId]: { right, tries: Math.min((before?.tries ?? 0) + 1, MAX_TRIES) } } });
+    },
+    /** The first time that only the accents of a typed answer are wrong: it isn't recorded, and can be corrected. */
+    slip(stepId: string) {
+      refresh();
+      if (slips.includes(stepId)) return;
+      slips = [...slips, stepId];
+      store();
+      update();
     },
     next() {
       const position = Math.min(state.position + 1, steps);

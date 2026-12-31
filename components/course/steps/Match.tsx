@@ -10,7 +10,10 @@ import { CheckButtons, Feedback, StepTitle, useMark, type MarkedProps } from "./
 const Item = ({ text, language }: { text: string; language: Language }) =>
   language === "fr" ? <span lang="fr">{unbroken(text)}</span> : <span>{withFrench(text)}</span>;
 
-/** One left item is open at a time, with the right items that are still free under it. Pressing one opens the next. */
+/**
+ * One left item is open at a time, with the right items under it. Pressing one opens the next left item. One that another
+ * left item has can be taken from it, so any answer can still change until it is checked.
+ */
 export function Match({ step, seed, answered, onAnswer, onNext }: MarkedProps<Extract<Step, { type: "match" }>>) {
   const { mark, round, check, again } = useMark(onAnswer);
   const rights = shuffled(step.pairs.map(({ right }) => right), seed);
@@ -29,11 +32,15 @@ export function Match({ step, seed, answered, onAnswer, onNext }: MarkedProps<Ex
   const isRight = (i: number) => given[i] !== null && rights[given[i]] === step.pairs[i].right;
   const complete = given.every((position) => position !== null);
   function give(i: number, position: number) {
-    const all = given.with(i, position);
+    const all = given.map((other) => (other === position ? null : other)).with(i, position);
     const after = all.findIndex((other, j) => other === null && j > i);
     const next = after >= 0 ? after : all.indexOf(null);
     setGiven(all);
     setOpen(next >= 0 ? next : null);
+    setMoved(moved + 1);
+  }
+  function clear(i: number) {
+    setGiven(given.with(i, null));
     setMoved(moved + 1);
   }
 
@@ -98,19 +105,35 @@ export function Match({ step, seed, answered, onAnswer, onNext }: MarkedProps<Ex
               </button>
               {active && (
                 <ul className="grid gap-2 px-3 pb-3 sm:px-4 sm:pb-4">
-                  {rights.map(
-                    (text, j) =>
-                      (!given.includes(j) || j === position) && (
-                        <li key={j}>
-                          <button
-                            type="button"
-                            onClick={() => give(i, j)}
-                            className="min-h-12 w-full cursor-pointer rounded-xl border-2 border-line bg-background px-3.5 py-2 text-left hover:border-spruce"
-                          >
-                            <Item text={text} language={languages.right[j]} />
-                          </button>
-                        </li>
-                      ),
+                  {rights.map((text, j) => {
+                    const holder = given.indexOf(j);
+                    const taken = holder >= 0 && holder !== i;
+                    return (
+                      <li key={j}>
+                        <button
+                          type="button"
+                          onClick={() => give(i, j)}
+                          className={`min-h-12 w-full cursor-pointer rounded-xl border-2 px-3.5 py-2 text-left hover:border-spruce ${taken ? "border-dashed border-control" : holder === i ? "border-spruce bg-background" : "border-line bg-background"}`}
+                        >
+                          <Item text={text} language={languages.right[j]} />
+                          {taken && (
+                            <>
+                              {" "}
+                              <span className="block text-sm text-muted">
+                                Now with: <Item text={step.pairs[holder].left} language={languages.left[holder]} />
+                              </span>
+                            </>
+                          )}
+                        </button>
+                      </li>
+                    );
+                  })}
+                  {position !== null && (
+                    <li>
+                      <button type="button" onClick={() => clear(i)} className="link cursor-pointer">
+                        Clear this answer
+                      </button>
+                    </li>
                   )}
                 </ul>
               )}

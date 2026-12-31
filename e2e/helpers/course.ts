@@ -10,7 +10,8 @@ export const lessonFile = (id: string): LessonFile =>
 
 export const stepTitle = (page: Page) => page.getByRole("main").locator("h2").first();
 export const button = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
-export const result = (page: Page) => page.getByRole("group", { name: "Result" });
+/** What the learner hears back. In a lesson its name is its heading; in the review it is "Result". */
+export const result = (page: Page) => page.getByRole("group", { name: /^(Right|Not yet|Result)$/ });
 export const place = (page: Page, number: number, total: number) => page.getByText(`Step ${number} of ${total}`, { exact: true });
 
 /** Signs in a new learner with premium. Returns the email. */
@@ -24,17 +25,23 @@ export async function premiumLearner(page: Page, path = "/learn"): Promise<strin
 
 /**
  * Gives the page a device that reads aloud, in place of the browser's own: the test browser has no voices. What it reads
- * is in `spoken(page)`. `voices` are their languages. `slow`: a sentence lasts until `endSpeech`. Call before the page is opened.
+ * is in `spoken(page)`. `voices` are their languages. `slow`: a sentence never ends by itself. `late`: the device lists its
+ * voices only after this many milliseconds. Call before the page is opened.
  */
-export async function useVoices(page: Page, voices: string[], slow = false): Promise<void> {
+export async function useVoices(page: Page, voices: string[], { slow = false, late = 0 } = {}): Promise<void> {
   await page.addInitScript(
-    ({ voices, slow }) => {
+    ({ voices, slow, late }) => {
       type Utterance = { text: string; onstart?: () => void; onend?: () => void; onerror?: (event: { error: string }) => void };
       const spoken: string[] = [];
+      let listed = !late;
+      setTimeout(() => {
+        listed = true;
+        device.dispatchEvent(new Event("voiceschanged"));
+      }, late);
       let queue: Utterance[] = [];
       const device = Object.assign(new EventTarget(), {
         spoken,
-        getVoices: () => voices.map((lang) => ({ lang, name: lang })),
+        getVoices: () => (listed ? voices : []).map((lang) => ({ lang, name: lang })),
         speak(utterance: Utterance) {
           queue.push(utterance);
           if (queue.length === 1) begin();
@@ -66,7 +73,7 @@ export async function useVoices(page: Page, voices: string[], slow = false): Pro
         },
       });
     },
-    { voices, slow },
+    { voices, slow, late },
   );
 }
 type Device = { spoken: string[]; busy: () => boolean };

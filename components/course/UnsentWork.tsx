@@ -1,0 +1,70 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { learnerStorage } from "@/components/test-runner/learner-storage";
+import { PlaceContext } from "@/components/test-runner/place";
+import { createCourseApi } from "./api";
+import { createOutbox, emptyOutbox, type OutboxItem } from "./outbox";
+import { SaveNotice } from "./SaveNotice";
+
+export function createCourseOutbox(userId: string, onSent?: () => void) {
+  return createOutbox({
+    storage: learnerStorage(userId),
+    api(lesson) {
+      const { session, work } = createCourseApi(userId, lesson);
+      return { save: session.save, ...work };
+    },
+    onSent,
+  });
+}
+
+/** What of earlier lessons isn't saved yet, and what the learner can do about it. */
+export function UnsentNotice({ items }: { items: OutboxItem[] }) {
+  const isGone = ({ notice }: OutboxItem) => notice === "locked" || notice === "missing";
+  const notice = items.find((item) => item.notice && !isGone(item))?.notice;
+  return (
+    <>
+      {items.some(isGone) && (
+        <p className="note">
+          Some work from an earlier lesson can’t be saved, because that lesson isn’t open to you any more. It is still on this device.
+        </p>
+      )}
+      {notice && <SaveNotice notice={notice} work="Work from an earlier lesson is" />}
+      {items
+        .filter(({ conflict }) => conflict)
+        .map(({ lesson, step }) => (
+          <div key={`${lesson} ${step}`} className="note">
+            <p>A text of yours was also changed on another device. Both are safe, and this one is not saved until you choose.</p>
+            {/* A full load: the lesson asks the server for the other text. */}
+            <a href={`/learn/${lesson}#${step}`} className="link">
+              Choose which text to keep
+            </a>
+          </div>
+        ))}
+    </>
+  );
+}
+
+/** For the course page: sends what lessons have left on this device. Nothing shows when all is saved. */
+export function UnsentWork({ userId }: { userId: string }) {
+  const router = useRouter();
+  const [outbox] = useState(() => createCourseOutbox(userId, () => router.refresh()));
+  const { items } = useSyncExternalStore(outbox.subscribe, outbox.getState, () => emptyOutbox);
+  useEffect(() => {
+    outbox.start();
+    const look = () => outbox.look();
+    addEventListener("storage", look);
+    return () => {
+      removeEventListener("storage", look);
+      outbox.stop();
+    };
+  }, [outbox]);
+  return (
+    <PlaceContext value={{ home: "/learn", stillRunning: "", lastButton: "", done: "", ready: { text: "", link: "" }, after: () => "/learn" }}>
+      <div role="status" className="grid gap-3 empty:sr-only">
+        <UnsentNotice items={items} />
+      </div>
+    </PlaceContext>
+  );
+}

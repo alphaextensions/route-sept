@@ -16,5 +16,5 @@ const messages: Record<Reason, (work: string) => string> = {
 export function SaveNotice({ notice, work }: { notice: Reason; work: string }) {
   const text = messages[notice](work);
   // The runner's own notice offers a new test when something is missing. There is none here.
-  return notice === "missing" ? <p className="note">{text}</p> : <Notice notice={notice}>{text}</Notice>;
+  return notice === "missing" || notice === "locked" ? <p className="note">{text}</p> : <Notice notice={notice}>{text}</Notice>;
 }

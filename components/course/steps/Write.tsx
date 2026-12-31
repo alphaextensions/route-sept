@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { ChooseText, TextConflict } from "@/components/check/ChooseText";
 import { createDraft } from "@/components/check/draft";
 import { TextBox } from "@/components/check/TextBox";
@@ -13,7 +13,9 @@ import type { Draft } from "@/lib/checks/types";
 import { countWords } from "@/lib/exam/words";
 import type { CourseApi } from "../api";
 import { LessonText } from "../LessonText";
+import { workKey } from "../outbox";
 import { SaveNotice } from "../SaveNotice";
+import { saveText } from "../save-text";
 import { stepNames } from "../step-names";
 import { Continue, StepTitle, type StepProps } from "./parts";
 
@@ -26,6 +28,7 @@ export function Write({
   saved,
   storage,
   api,
+  onDraft,
   onNext,
 }: StepProps<Extract<Step, { type: "write" }>> & {
   lessonId: string;
@@ -33,8 +36,10 @@ export function Write({
   saved: Draft;
   storage: LearnerStorage;
   api: CourseApi["work"];
+  /** The text or its way to the server has changed. `stuck`: it doesn't get there for now. */
+  onDraft: (stuck: boolean) => void;
 }) {
-  const [draft, state] = useDraft(() => createDraft({ checkId: step.id, saved, storage, api, key: `work:${lessonId}:${step.id}` }));
+  const [draft, state] = useDraft(() => createDraft({ checkId: step.id, saved, storage, api, key: workKey(lessonId, step.id) }));
   const [done, setDone] = useState(false);
   const [empty, setEmpty] = useState(false);
   const box = useRef<HTMLTextAreaElement>(null);
@@ -47,7 +52,11 @@ export function Write({
   }, [done, wasDone]);
 
   const text = state?.text ?? saved.text;
-  const { notice = null, other = null } = state ?? {};
+  const { notice = null, other = null, unsent = false } = state ?? {};
+  const stuck = !!notice || !!other;
+  const tell = useEffectEvent(onDraft);
+  useEffect(() => tell(stuck), [state, stuck]);
+  useEffect(() => () => tell(false), []);
 
   function finish() {
     if (other) return conflict.current?.focus();
@@ -81,7 +90,7 @@ export function Write({
         </section>
       ) : (
         <TextBox ref={box} text={text} onChange={draft.change} readOnly={!state} minWords={step.minWords} maxWords={step.maxWords}>
-          <p className="text-muted">Saved as you type</p>
+          <p className="text-muted">{saveText(unsent, stuck)}</p>
         </TextBox>
       )}
       <div role="status" className="empty:sr-only">

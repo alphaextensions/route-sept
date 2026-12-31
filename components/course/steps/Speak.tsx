@@ -50,7 +50,7 @@ export function Speak({ step, onNext }: StepProps<Extract<Step, { type: "speak" 
     return (
       <>
         <StepTitle kind={title}>Prepare, then speak</StepTitle>
-        <p lang="fr" className="note py-5 text-2xl font-bold text-balance">
+        <p lang="fr" className="note py-5 text-2xl font-bold text-balance whitespace-pre-line">
           {unbroken(step.prompt)}
         </p>
         <p className="text-lg">

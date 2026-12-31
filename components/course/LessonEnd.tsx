@@ -9,9 +9,6 @@ import { PhraseList } from "./PhraseList";
 import { SaveNotice } from "./SaveNotice";
 import { stepNames, stepText } from "./step-names";
 
-/** A checkpoint asks three questions about each of the module's four lessons, in their order. */
-const QUESTIONS_PER_LESSON = 3;
-
 /** The end of a run: what was right first time, what comes next, and the way to do it again. */
 export function LessonEnd({
   lesson,
@@ -32,11 +29,9 @@ export function LessonEnd({
   const { result, best, answers } = state;
   const checkpoint = lesson.kind === "checkpoint";
   const good = !checkpoint || passed(result);
-  const missed = lesson.steps
-    .map((step, position) => ({ step, position }))
-    .filter(({ step }) => isMarked(step) && !isFirstTime(answers, step.id));
+  const missed = lesson.steps.flatMap((step, position) => (isMarked(step) && !isFirstTime(answers, step.id) ? [{ step, position }] : []));
   const revisit = covers
-    .map((covered, i) => ({ ...covered, count: missed.filter(({ position }) => Math.floor(position / QUESTIONS_PER_LESSON) === i).length }))
+    .map((covered) => ({ ...covered, count: missed.filter(({ step }) => step.lesson === covered.id).length }))
     .filter(({ count }) => count > 0);
   const passedBefore = !good && best !== null && passed(best);
 
@@ -74,7 +69,7 @@ export function LessonEnd({
         {checkpoint && (
           <p className="text-lg">
             {good
-              ? `You need ${neededToPass(result.marked)} to pass, and you have them. Go on to the next module.`
+              ? `You need ${neededToPass(result.marked)} to pass, and you have them.${next ? " Go on to the next module." : ""}`
               : passedBefore
                 ? `You passed this checkpoint before, with ${best.firstRight} of ${best.marked}. That result is kept.`
                 : `You need ${neededToPass(result.marked)} to pass. Look at the lessons below again, then take the checkpoint once more. Your best result is kept.`}
@@ -160,7 +155,34 @@ export function LessonEnd({
             {next.locked && " It is part of premium."}
           </p>
         )}
-        {!next && <p className="text-lg">This was the last one in the course.</p>}
+        {!next && good && (
+          <div className="grid gap-3 text-lg">
+            <p>
+              You have reached the end of the course. Well done: the French you have built here is yours. To keep it fresh:
+            </p>
+            <ul className="grid gap-1">
+              <li>
+                <Link href="/review" prefetch={false} className="link">
+                  Review your phrases
+                </Link>{" "}
+                for a few minutes on most days.
+              </li>
+              <li>
+                <Link href="/start" prefetch={false} className="link">
+                  Take the initial test again
+                </Link>{" "}
+                to see where you stand now.
+              </li>
+              <li>
+                <Link href="/progress" prefetch={false} className="link">
+                  Look at your progress
+                </Link>{" "}
+                and choose the skill to work on next.
+              </li>
+            </ul>
+          </div>
+        )}
+        {!next && !good && <p className="text-lg">This is the last checkpoint of the course. Take it again when you are ready.</p>}
         <div className="flex flex-wrap gap-3">
           {good ? [onward, again] : [again, onward]}
           <Link href="/learn" prefetch={false} className="link px-2 max-sm:w-full max-sm:justify-center">

@@ -4,10 +4,10 @@ import type { Step } from "@/content/course/steps";
 import { checkTyped } from "@/lib/course/answers";
 import { LessonText } from "../LessonText";
 import { stepNames } from "../step-names";
-import { CheckButtons, Feedback, RightAnswer, StepTitle, useMark, type MarkedProps } from "./parts";
+import { Almost, CheckButtons, Feedback, RightAnswer, StepTitle, useMark, type TypedProps } from "./parts";
 
-export function Gap({ step, answered, onAnswer, onNext }: MarkedProps<Extract<Step, { type: "gap" }>>) {
-  const { mark, round, check, again } = useMark(onAnswer);
+export function Gap({ step, answered, slipped, onSlip, onAnswer, onNext }: TypedProps<Extract<Step, { type: "gap" }>>) {
+  const { mark, round, almost, check, again } = useMark(onAnswer, { answered, slipped, onSlip });
   const [typed, setTyped] = useState("");
   const input = useRef<HTMLInputElement>(null);
   useEffect(() => {
@@ -19,7 +19,9 @@ export function Gap({ step, answered, onAnswer, onNext }: MarkedProps<Extract<St
       className="grid gap-5"
       onSubmit={(event) => {
         event.preventDefault();
-        if (typed.trim() && !mark) check(checkTyped(typed, step.answers));
+        if (!typed.trim() || mark) return;
+        check(checkTyped(typed, step.answers));
+        input.current!.focus(); // to correct it; a result takes the focus itself
       }}
     >
       <StepTitle kind={stepNames.gap}>
@@ -36,6 +38,8 @@ export function Gap({ step, answered, onAnswer, onNext }: MarkedProps<Extract<St
           value={typed}
           onChange={({ target }) => setTyped(target.value)}
           readOnly={!!mark}
+          aria-invalid={almost || undefined}
+          aria-describedby={almost ? "almost" : undefined}
           autoComplete="off"
           autoCorrect="off"
           autoCapitalize="none"
@@ -50,6 +54,7 @@ export function Gap({ step, answered, onAnswer, onNext }: MarkedProps<Extract<St
           Hint: <LessonText>{step.hint}</LessonText>
         </p>
       )}
+      <Almost show={almost} counts={!answered && round === 0} />
       {mark ? (
         <Feedback
           mark={mark}

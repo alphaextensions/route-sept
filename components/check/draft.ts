@@ -16,6 +16,8 @@ type Stored = Version & { seen: Version; startedAt: number | null };
 export type DraftState = {
   text: string;
   startedAt: number | null;
+  /** The server doesn't have this text yet. */
+  unsent: boolean;
   /** Why the server doesn't have the text yet; null when nothing is wrong. */
   notice: Notice | null;
   /** Why the text couldn't be submitted; null when nothing is wrong. */
@@ -30,6 +32,12 @@ export type DraftState = {
 const PREFIX = "draft:";
 const draftKey = (checkId: string) => PREFIX + checkId;
 export const forgetDraft = (storage: KeyValue, checkId: string) => storage.removeItem(draftKey(checkId));
+
+/** Whether the text that is stored under this name still has to reach the server. */
+export function isUnsent(storage: KeyValue, key: string): boolean {
+  const { rev, seen } = readObject(storage, key) as Partial<Stored>;
+  return typeof rev === "number" && !!seen && rev > seen.rev;
+}
 
 /**
  * Removes the texts of this learner's earlier tests, which may have been finished on another device. One typed after this
@@ -82,6 +90,7 @@ export function createDraft({
   let state: DraftState = {
     text: current.text,
     startedAt: current.startedAt,
+    unsent: unsent(),
     notice: null,
     submitNotice: null,
     submitting: false,
@@ -91,6 +100,7 @@ export function createDraft({
   const listeners = new Set<() => void>();
   function update(changes: Partial<DraftState>) {
     state = { ...state, ...changes };
+    state.unsent = !state.done && unsent();
     listeners.forEach((listener) => listener());
   }
 

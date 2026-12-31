@@ -4,7 +4,7 @@ import { learnerStorage } from "@/components/test-runner/learner-storage";
 import { memoryStorage } from "@/components/test-runner/test-storage";
 import type { Draft, DraftInput } from "@/lib/checks/types";
 import type { CheckApi } from "./api";
-import { createDraft, forgetOtherDrafts } from "./draft";
+import { createDraft, forgetOtherDrafts, isUnsent } from "./draft";
 
 /** What the server holds. */
 let server: Draft;
@@ -585,4 +585,17 @@ test("drafts of earlier tests go from the device; this one's and a newer one's s
   forgetOtherDrafts(learner, "this", begun);
   expect(learner.keys().toSorted()).toEqual(["device", "draft:newer", "draft:this"]);
   expect(other.keys()).toEqual(["draft:earlier"]);
+});
+
+test("it says whether the server lacks something, on the screen and from outside", async () => {
+  const draft = open();
+  expect([draft.getState().unsent, isUnsent(storage, "draft:c1")]).toEqual([false, false]);
+  api.saveDraft.mockImplementation(fails("unreachable"));
+  draft.change("Salut");
+  expect([draft.getState().unsent, isUnsent(storage, "draft:c1")]).toEqual([true, true]);
+  await wait(1_000);
+  expect(draft.getState().unsent).toBe(true);
+  api.saveDraft.mockImplementation(async (_, input) => store(input));
+  await wait(2_000);
+  expect([draft.getState().unsent, isUnsent(storage, "draft:c1")]).toEqual([false, false]);
 });

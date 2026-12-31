@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { withFrench } from "@/components/French";
 import type { courseOverview, LessonRow, ModuleRow } from "@/lib/course/overview";
 import { neededToPass } from "@/lib/course/result";
@@ -69,7 +70,7 @@ function Lesson({ lesson, locked, current }: { lesson: LessonRow; locked: boolea
 }
 
 /** The whole course with the learner's progress, and one way on. */
-export function CourseMap({ overview }: { overview: ReturnType<typeof courseOverview> }) {
+export function CourseMap({ overview, children }: { overview: ReturnType<typeof courseOverview>; children?: ReactNode }) {
   const { modules, current, done, total } = overview;
   const locked = modules.filter((module) => module.locked).length;
   /** The one to go on with; when all that is open is done, the last open one. */
@@ -85,6 +86,7 @@ export function CourseMap({ overview }: { overview: ReturnType<typeof courseOver
             you need.
           </p>
         </div>
+        {children}
         <section aria-label="Where you are" className="panel grid gap-4 p-5 sm:p-7">
           <div>
             <p className="font-bold">

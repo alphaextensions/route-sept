@@ -36,18 +36,19 @@ export function SpeakButton({
       <path d={playing ? "M6 6h12v12H6z" : "M8 5v14l11-7z"} />
     </svg>
   );
-  // The name stays the same: a screen reader would read a new one over the voice.
+  // The name stays the same: a screen reader would read a new one over the voice. That it is playing is the pressed state.
   return small ? (
     <button
       type="button"
       onClick={press}
+      aria-pressed={playing}
       className={`grid size-11 shrink-0 cursor-pointer place-items-center rounded-full border-2 border-line text-spruce hover:bg-soft ${className}`}
     >
       {icon}
       <span className="sr-only">{children}</span>
     </button>
   ) : (
-    <button type="button" onClick={press} className={`btn gap-2 ${className}`}>
+    <button type="button" onClick={press} aria-pressed={playing} className={`btn gap-2 ${className}`}>
       {icon}
       {children}
     </button>

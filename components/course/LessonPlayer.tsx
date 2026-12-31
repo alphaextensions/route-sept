@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useEffectEvent, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useEffectEvent, useRef, useState, useSyncExternalStore } from "react";
 import { withFrench } from "@/components/French";
 import { learnerStorage } from "@/components/test-runner/learner-storage";
 import { PlaceContext } from "@/components/test-runner/place";
@@ -11,7 +11,9 @@ import type { Progress } from "@/lib/course/progress";
 import { createCourseApi, type CourseApi } from "./api";
 import { createLessonSession, type LessonSession, type LessonState } from "./lesson-session";
 import { LessonEnd } from "./LessonEnd";
+import { emptyOutbox } from "./outbox";
 import { ReportProblem } from "./ReportProblem";
+import { saveText } from "./save-text";
 import { SaveNotice } from "./SaveNotice";
 import { speaker } from "./speak-text";
 import { Choice } from "./steps/Choice";
@@ -24,6 +26,7 @@ import { Read } from "./steps/Read";
 import { Speak } from "./steps/Speak";
 import { Teach } from "./steps/Teach";
 import { Write } from "./steps/Write";
+import { createCourseOutbox, UnsentNotice } from "./UnsentWork";
 
 export type LessonForPlayer = {
   id: string;
@@ -40,6 +43,7 @@ export type NextLesson = LessonLink & { kind: "lesson" | "checkpoint"; locked: b
 /** One lesson, one step at a time. The state lives in the session; this shows it and moves the focus. */
 export function LessonPlayer({
   userId,
+  seed,
   lesson,
   moduleTitle,
   covers,
@@ -48,6 +52,8 @@ export function LessonPlayer({
   texts,
 }: {
   userId: string;
+  /** This learner's own, so that options stand in another order for someone else. */
+  seed: string;
   lesson: LessonForPlayer;
   moduleTitle: string;
   /** The lessons that a checkpoint asks about, in order. */
@@ -68,25 +74,46 @@ export function LessonPlayer({
   );
   const [atFirst] = useState(session.getState);
   const state = useSyncExternalStore(session.subscribe, session.getState, () => atFirst);
+  const [outbox] = useState(() => createCourseOutbox(userId));
+  const left = useSyncExternalStore(outbox.subscribe, outbox.getState, () => emptyOutbox);
+  /** The text on the screen can't be sent for now. */
+  const [stuck, setStuck] = useState(false);
   const screen = useRef<HTMLDivElement>(null);
   const { started, position, run, notice, unsaved } = state;
 
+  const openStep = useCallback(() => ({ lesson: id, step: steps[session.getState().position]?.id ?? null }), [id, steps, session]);
   useEffect(() => {
+    /** A link to one step of this lesson, which the learner has been at. */
+    const followLink = () => {
+      const at = steps.findIndex((step) => `#${step.id}` === location.hash);
+      if (at < 0) return;
+      history.replaceState(history.state, "", location.pathname);
+      if (at <= session.getState().step) session.goTo(at);
+    };
     session.start();
+    followLink();
+    outbox.start(openStep());
     const onVisibility = () => {
       if (document.visibilityState === "hidden") speaker.stop();
       else session.refresh();
     };
-    addEventListener("storage", session.refresh);
+    const onStorage = () => {
+      session.refresh();
+      outbox.look();
+    };
+    addEventListener("storage", onStorage);
+    addEventListener("hashchange", followLink);
     addEventListener("pagehide", speaker.stop);
     document.addEventListener("visibilitychange", onVisibility);
     return () => {
-      removeEventListener("storage", session.refresh);
+      removeEventListener("storage", onStorage);
+      removeEventListener("hashchange", followLink);
       removeEventListener("pagehide", speaker.stop);
       document.removeEventListener("visibilitychange", onVisibility);
       session.stop();
+      outbox.stop();
     };
-  }, [session]);
+  }, [session, outbox, openStep, steps]);
 
   // A new step starts at its top, in silence. Not when the page opens, where nothing has moved yet.
   const shown = useRef<string>(null);
@@ -100,10 +127,13 @@ export function LessonPlayer({
   useEffect(() => {
     if (!started) return;
     onStep(`${run} ${position}`);
+    // A text that was just left may not have reached the server.
+    outbox.look(openStep());
     return () => speaker.stop();
-  }, [started, run, position]);
+  }, [started, run, position, outbox, openStep]);
 
   const step = position < steps.length ? steps[position] : null;
+  const unsent = unsaved || left.unsent;
   return (
     <PlaceContext value={{ home: `/learn/${id}`, stillRunning: "", lastButton: "", done: "", ready: { text: "", link: "" }, after: () => "/learn" }}>
       <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-5 pt-3 pb-10">
@@ -113,7 +143,11 @@ export function LessonPlayer({
               The course
             </Link>
             {/* Nothing to save yet when the lesson has only just been opened. */}
-            {(unsaved || state.step > 0 || Object.keys(state.answers).length > 0) && <SaveState unsaved={unsaved} notice={notice} />}
+            {(unsent || state.step > 0 || Object.keys(state.answers).length > 0) && (
+              <p className="text-sm text-muted">
+                {saveText(unsent, stuck || !!notice || left.items.some((item) => item.notice || item.conflict))}
+              </p>
+            )}
           </div>
           <div>
             <p className="text-sm text-muted">{moduleTitle}</p>
@@ -141,18 +175,33 @@ export function LessonPlayer({
           )}
         </header>
 
-        <div role="status" className="empty:hidden">
+        <div role="status" className="grid gap-3 empty:sr-only">
           {state.startedElsewhere && (
             <p className="note">You started this lesson again on another device, so this page now shows that new run.</p>
           )}
           {step && notice && <SaveNotice notice={notice} work="Your answers are" />}
+          {/* Not the same reason twice. */}
+          <UnsentNotice items={notice ? left.items.filter(({ conflict }) => conflict) : left.items} />
         </div>
 
         <div ref={screen} inert={!started} className="flex flex-col gap-6">
           {step ? (
             <>
               <div key={`${run} ${step.id} ${started}`} className="flex flex-col gap-5">
-                <StepScreen step={step} lessonId={id} state={state} session={session} storage={storage} texts={texts} work={api.work} />
+                <StepScreen
+                  step={step}
+                  lessonId={id}
+                  seed={seed}
+                  state={state}
+                  session={session}
+                  storage={storage}
+                  texts={texts}
+                  work={api.work}
+                  onDraft={(stuck) => {
+                    setStuck(stuck);
+                    outbox.look();
+                  }}
+                />
               </div>
               <div className="mt-4 grid gap-1 border-t-2 border-line pt-3">
                 <div className="flex flex-wrap items-center justify-between gap-x-6">
@@ -179,36 +228,37 @@ export function LessonPlayer({
   );
 }
 
-function SaveState({ unsaved, notice }: { unsaved: boolean; notice: LessonState["notice"] }) {
-  return <p className="text-sm text-muted">{!unsaved ? "Saved" : notice ? "Not saved yet" : "Saving…"}</p>;
-}
-
 function StepScreen({
   step,
   lessonId,
+  seed,
   state,
   session,
   storage,
   texts,
   work,
+  onDraft,
 }: {
   step: Step;
   lessonId: string;
+  seed: string;
   state: LessonState;
   session: LessonSession;
   storage: ReturnType<typeof learnerStorage>;
   texts: Record<string, Draft>;
   work: CourseApi["work"];
+  onDraft: (stuck: boolean) => void;
 }) {
   // An answer given before this step was opened, not the one that is being given.
   const [answered] = useState(step.id in state.answers);
   const onNext = session.next;
   const marked = {
     answered,
-    seed: `${lessonId} ${step.id} ${state.run}`,
+    seed: `${seed} ${lessonId} ${step.id} ${state.run}`,
     onAnswer: (right: boolean) => session.answer(step.id, right),
     onNext,
   };
+  const typed = { ...marked, slipped: state.slips.includes(step.id), onSlip: () => session.slip(step.id) };
   switch (step.type) {
     case "explain":
     case "tip":
@@ -216,19 +266,19 @@ function StepScreen({
     case "choice":
       return <Choice step={step} {...marked} />;
     case "gap":
-      return <Gap step={step} {...marked} />;
+      return <Gap step={step} {...typed} />;
     case "order":
       return <Order step={step} {...marked} />;
     case "match":
       return <Match step={step} {...marked} />;
     case "dictation":
-      return <Dictation step={step} {...marked} />;
+      return <Dictation step={step} {...typed} />;
     case "listen":
       return <Listen step={step} {...marked} />;
     case "read":
       return <Read step={step} {...marked} />;
     case "write":
-      return <Write step={step} lessonId={lessonId} saved={texts[step.id] ?? noText} storage={storage} api={work} onNext={onNext} />;
+      return <Write step={step} lessonId={lessonId} saved={texts[step.id] ?? noText} storage={storage} api={work} onDraft={onDraft} onNext={onNext} />;
     case "speak":
       return <Speak step={step} onNext={onNext} />;
   }

@@ -69,3 +69,19 @@ export function reportsOf(email: string): string[] {
 /** How many phrases this learner has in review. */
 export const cardsOf = (email: string): number =>
   Number(run("select count(*) from review_cards where user_id = (select id from auth.users where email = :'email');", { email }));
+
+/** The learner's answers in the current run of a lesson, by step id. */
+export const answersOf = (email: string, lesson: string): Record<string, { right: boolean; tries: number }> =>
+  JSON.parse(
+    run(
+      "select coalesce((select answers from lesson_progress where lesson_id = :'lesson' and user_id = (select id from auth.users where email = :'email')), '{}');",
+      { email, lesson },
+    ),
+  );
+
+/** What the server has of the text in a writing step. */
+export const textOf = (email: string, lesson: string, step: string): string =>
+  run(
+    "select body from lesson_work where lesson_id = :'lesson' and step_id = :'step' and user_id = (select id from auth.users where email = :'email');",
+    { email, lesson, step },
+  );

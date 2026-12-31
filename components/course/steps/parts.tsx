@@ -14,13 +14,19 @@ export type MarkedProps<S> = StepProps<S> & {
   answered: boolean;
   onAnswer: (right: boolean) => void;
 };
+/** For steps that are typed. The first time that only the accents are wrong, the learner may correct them. */
+export type TypedProps<S> = MarkedProps<S> & {
+  /** That one time is used up, in this run. */
+  slipped: boolean;
+  onSlip: () => void;
+};
 
 /** The step's title or question. It gets the focus when the step opens. */
-export function StepTitle({ kind, id, lang, children }: { kind: string; id?: string; lang?: "fr"; children: ReactNode }) {
+export function StepTitle({ kind, id, children }: { kind: string; id?: string; children: ReactNode }) {
   return (
     <div>
       <p className="font-bold text-muted">{kind}</p>
-      <h2 id={id} lang={lang} tabIndex={-1} className="mt-1 text-[1.375rem] sm:text-2xl">
+      <h2 id={id} tabIndex={-1} className="mt-1 text-[1.375rem] sm:text-2xl">
         {children}
       </h2>
     </div>
@@ -34,22 +40,43 @@ export const Continue = ({ onNext }: { onNext: () => void }) => (
 );
 
 /** The state of a marked step: null until it is checked. */
-export function useMark(onAnswer: (right: boolean) => void) {
+export function useMark(onAnswer: (right: boolean) => void, typed?: Pick<TypedProps<unknown>, "answered" | "slipped" | "onSlip">) {
   const [mark, setMark] = useState<Mark | null>(null);
   /** Goes up with each new try. */
   const [round, setRound] = useState(0);
+  /** The learner is asked to correct the accents. Still so after a reload. */
+  const [almost, setAlmost] = useState(!!typed?.slipped && !typed.answered);
   return {
     mark,
     round,
+    almost,
+    /** "accents" is almost right the first time, and wrong after that. */
     check(mark: Mark) {
+      const slip = mark === "accents" && !!typed && !typed.slipped;
+      setAlmost(slip);
+      if (slip) return typed.onSlip();
       setMark(mark);
-      onAnswer(mark !== "wrong");
+      onAnswer(mark === "right");
     },
     again() {
       setMark(null);
       setRound(round + 1);
     },
   };
+}
+
+/** Asks for the accents, without showing them. Always there, so that a screen reader doesn't miss the message. */
+export function Almost({ show, counts }: { show: boolean; counts: boolean }) {
+  return (
+    <div id="almost" role="status" className="empty:sr-only">
+      {show && (
+        <p className="note">
+          <strong>Almost.</strong> Only the accents or special letters are not right yet. Correct them, then check again.
+          {counts && " It still counts as your first try."}
+        </p>
+      )}
+    </div>
+  );
 }
 
 /** The buttons under a question that isn't checked yet. `ready`: there is an answer to check. */
@@ -102,7 +129,7 @@ export function CheckButtons({
   );
 }
 
-const titles: Record<Mark, string> = { right: "Right", accents: "Right, but check the spelling", wrong: "Not yet" };
+const titles: Record<Mark, string> = { right: "Right", accents: "Not yet", wrong: "Not yet" };
 
 /** What the learner hears back. It takes the focus, which also reads it out. */
 export function Feedback({
@@ -123,17 +150,18 @@ export function Feedback({
 }) {
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => box.current!.focus(), []);
-  const right = mark !== "wrong";
+  const right = mark === "right";
   return (
     <div className="grid gap-5">
       <div
         ref={box}
         tabIndex={-1}
         role="group"
-        aria-label="Result"
+        aria-labelledby="result"
+        aria-describedby="explanation"
         className={`grid scroll-my-6 gap-3 rounded-2xl border-2 bg-soft px-4 py-4 sm:px-5 ${right ? "border-spruce" : "border-control"}`}
       >
-        <h3 className="flex items-center gap-2.5 font-display text-xl font-extrabold">
+        <h3 id="result" className="flex items-center gap-2.5 font-display text-xl font-extrabold">
           <span aria-hidden="true" className={`grid size-7 place-items-center rounded-full border-2 ${right ? "border-spruce bg-spruce text-on-spruce" : "border-text"}`}>
             <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round">
               <path d={right ? "m5 12.5 5 5 9-11" : "M6 12h12"} />
@@ -141,13 +169,15 @@ export function Feedback({
           </span>
           {titles[mark]}
         </h3>
-        {answer}
-        {children}
-        {why && (
-          <p>
-            <LessonText>{why}</LessonText>
-          </p>
-        )}
+        <div id="explanation" className="grid gap-3 empty:hidden">
+          {answer}
+          {children}
+          {why && (
+            <p>
+              <LessonText>{why}</LessonText>
+            </p>
+          )}
+        </div>
       </div>
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
         <Continue onNext={onNext} />

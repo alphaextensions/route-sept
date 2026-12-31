@@ -248,7 +248,7 @@ export function SpeakingQuestion({
         </p>
       </div>
       <div className="note flex flex-col items-start gap-4 py-5">
-        <p lang="fr" className="text-2xl font-bold text-balance">
+        <p lang="fr" className="text-2xl font-bold text-balance whitespace-pre-line">
           {unbroken(question.text)}
         </p>
         {/* Keeps its room while the learner speaks, so that nothing moves. */}

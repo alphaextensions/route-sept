@@ -7,6 +7,7 @@ import type { Draft } from "@/lib/checks/types";
 import { canOpen } from "@/lib/course/access";
 import { course, getLesson, lessonOrder, type Lesson } from "@/lib/course/content";
 import { getProgress, getWork } from "@/lib/course/progress";
+import { learnerSeed } from "@/lib/course/seed";
 
 /** What the outline says about a lesson. It holds nothing of the lesson itself, so anyone may see it. */
 function outlineOf(id: string) {
@@ -52,6 +53,7 @@ export default async function LessonPage({ params }: PageProps<"/learn/[lesson]"
     <LessonPlayer
       key={id}
       userId={user.id}
+      seed={learnerSeed(user.id)}
       lesson={{ id, kind, title, goal, minutes, steps, phrases }}
       moduleTitle={module.title}
       covers={kind === "checkpoint" ? module.lessons.filter((other) => other.kind === "lesson").map(({ id, title }) => ({ id, title })) : []}

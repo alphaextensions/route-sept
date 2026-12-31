@@ -1,0 +1,183 @@
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import { createDraft } from "@/components/check/draft";
+import { ApiError } from "@/components/test-runner/api";
+import { learnerStorage } from "@/components/test-runner/learner-storage";
+import { memoryStorage } from "@/components/test-runner/test-storage";
+import type { Draft, DraftInput } from "@/lib/checks/types";
+import type { Progress, StepInput } from "@/lib/course/progress";
+import { createOutbox } from "./outbox";
+
+const none = { runFirstRight: null, runMarked: null, firstRight: null, marked: null, doneAt: null };
+const ANSWERS = { c1: { right: true, tries: 1 } };
+const empty: Draft = { text: "", rev: 0, writer: null };
+
+let down: ApiError | null;
+let texts: Record<string, Draft>;
+let saves: [string, StepInput][];
+let storage: ReturnType<typeof learnerStorage>;
+const boxes: { stop(): void }[] = [];
+const settle = (ms = 0) => vi.advanceTimersByTimeAsync(ms);
+
+/** The server's side of one lesson. */
+const api = (lesson: string) => ({
+  async save(input: StepInput): Promise<Progress> {
+    if (down) throw down;
+    saves.push([lesson, input]);
+    const { run, step, answers } = input;
+    return { run, step, answers, ...none };
+  },
+  async loadDraft(step: string): Promise<Draft> {
+    if (down) throw down;
+    return texts[`${lesson} ${step}`] ?? empty;
+  },
+  async saveDraft(step: string, { body, rev, base, writer }: DraftInput): Promise<Draft> {
+    if (down) throw down;
+    const kept = texts[`${lesson} ${step}`] ?? empty;
+    if (rev > kept.rev && (kept.rev <= base || kept.writer === writer)) texts[`${lesson} ${step}`] = { text: body, rev, writer };
+    return texts[`${lesson} ${step}`] ?? kept;
+  },
+});
+function open(...now: Parameters<ReturnType<typeof createOutbox>["start"]>) {
+  const onSent = vi.fn();
+  const outbox = createOutbox({ storage, api, onSent });
+  outbox.start(...now);
+  boxes.push(outbox);
+  return { outbox, onSent };
+}
+/** A text typed in a lesson while there was no connection. */
+async function writeOffline(text: string, lesson = "m01-l3", step = "w1") {
+  down = new ApiError("unreachable");
+  const draft = createDraft({ checkId: step, saved: empty, storage, api: api(lesson), key: `work:${lesson}:${step}` });
+  draft.start();
+  draft.change(text);
+  await settle(1_000);
+  draft.stop();
+  await settle();
+}
+const unsentProgress = { run: 1, step: 4, answers: ANSWERS, done: false, unsaved: true, slips: ["g1"] };
+
+beforeEach(() => {
+  vi.useFakeTimers();
+  vi.stubGlobal("window", new EventTarget());
+  vi.stubGlobal("document", Object.assign(new EventTarget(), { visibilityState: "visible" }));
+  const device = memoryStorage();
+  storage = learnerStorage("a", () => device);
+  down = null;
+  texts = {};
+  saves = [];
+});
+afterEach(() => {
+  boxes.splice(0).forEach((box) => box.stop());
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+});
+
+test("with nothing unsent, it sends nothing", async () => {
+  storage.setItem("lesson:m01-l1", JSON.stringify({ ...unsentProgress, unsaved: false }));
+  const { outbox, onSent } = open();
+  await settle();
+  expect(outbox.getState()).toEqual({ unsent: false, items: [] });
+  expect(saves).toEqual([]);
+  expect(onSent).not.toHaveBeenCalled();
+});
+
+test("a text written offline and left there is sent from any page of the course", async () => {
+  await writeOffline("Bonjour Clara");
+  down = null;
+  const { outbox } = open();
+  expect(outbox.getState().unsent).toBe(true);
+  await settle();
+  expect(texts["m01-l3 w1"].text).toBe("Bonjour Clara");
+  expect(outbox.getState()).toEqual({ unsent: false, items: [] });
+});
+
+test("still offline, it says so, and sends it when the connection returns", async () => {
+  await writeOffline("Bonjour Clara");
+  storage.setItem("lesson:m01-l1", JSON.stringify(unsentProgress));
+  const { outbox, onSent } = open();
+  await settle();
+  expect(outbox.getState()).toEqual({
+    unsent: true,
+    items: expect.arrayContaining([
+      { lesson: "m01-l3", step: "w1", notice: "unreachable", conflict: false },
+      { lesson: "m01-l1", step: null, notice: "unreachable", conflict: false },
+    ]),
+  });
+  down = null;
+  window.dispatchEvent(new Event("online"));
+  await settle(2_000);
+  expect(outbox.getState()).toEqual({ unsent: false, items: [] });
+  expect(saves).toEqual([["m01-l1", { run: 1, step: 4, answers: ANSWERS, done: false }]]);
+  expect(texts["m01-l3 w1"].text).toBe("Bonjour Clara");
+  expect(onSent).toHaveBeenCalled();
+  // It isn't sent a second time, and nothing else on the device is lost.
+  expect(JSON.parse(storage.getItem("lesson:m01-l1")!)).toEqual({ ...unsentProgress, unsaved: false });
+});
+
+test("what the open page sends itself is left to it, but still counts as unsent", async () => {
+  await writeOffline("Bonjour");
+  storage.setItem("lesson:m01-l3", JSON.stringify(unsentProgress));
+  down = null;
+  const { outbox } = open({ lesson: "m01-l3", step: "w1" });
+  await settle(5_000);
+  expect(saves).toEqual([]);
+  expect(outbox.getState()).toEqual({ unsent: true, items: [] });
+  // The learner goes on to the next step.
+  outbox.look({ lesson: "m01-l3", step: "c2" });
+  await settle();
+  expect(texts["m01-l3 w1"].text).toBe("Bonjour");
+  expect(outbox.getState().unsent).toBe(false);
+});
+
+test("a text that another device has changed too waits for the learner's choice", async () => {
+  await writeOffline("From the laptop");
+  down = null;
+  texts["m01-l3 w1"] = { text: "From the phone", rev: 5, writer: "phone" };
+  const { outbox } = open();
+  await settle(60_000);
+  expect(outbox.getState()).toEqual({ unsent: true, items: [{ lesson: "m01-l3", step: "w1", notice: null, conflict: true }] });
+  expect(texts["m01-l3 w1"].text).toBe("From the phone");
+});
+
+test("a lesson that is locked by now is asked once, and stays unsent", async () => {
+  storage.setItem("lesson:m02-l1", JSON.stringify(unsentProgress));
+  storage.setItem("lesson:m01-l1", JSON.stringify(unsentProgress));
+  const asked: string[] = [];
+  const outbox = createOutbox({
+    storage,
+    api: (lesson) => ({
+      ...api(lesson),
+      save: async (input) => {
+        asked.push(lesson);
+        if (lesson === "m02-l1") throw new ApiError("locked");
+        return api(lesson).save(input);
+      },
+    }),
+  });
+  outbox.start();
+  boxes.push(outbox);
+  await settle(120_000);
+  expect(asked.sort()).toEqual(["m01-l1", "m02-l1"]);
+  expect(outbox.getState()).toEqual({ unsent: true, items: [{ lesson: "m02-l1", step: null, notice: "locked", conflict: false }] });
+});
+
+test("an answer given in another tab while its lesson is on its way is not taken as sent", async () => {
+  storage.setItem("lesson:m01-l1", JSON.stringify(unsentProgress));
+  let first = true;
+  const outbox = createOutbox({
+    storage,
+    api: (lesson) => ({
+      ...api(lesson),
+      async save(input) {
+        if (first) storage.setItem("lesson:m01-l1", JSON.stringify({ ...unsentProgress, step: 5 }));
+        first = false;
+        return api(lesson).save(input);
+      },
+    }),
+  });
+  outbox.start();
+  boxes.push(outbox);
+  await settle();
+  expect(saves.map(([, { step }]) => step)).toEqual([4, 5]);
+  expect(outbox.getState().unsent).toBe(false);
+});

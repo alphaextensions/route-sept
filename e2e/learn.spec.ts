@@ -5,13 +5,14 @@ import { collectBodies, probe } from "./helpers/bodies";
 import {
   button, finishLesson, giveAnswer, isSpeaking, lessonFile, openStep, passStep, place, premiumLearner, result, spoken, stepTitle, useVoices,
 } from "./helpers/course";
-import { cardsOf, endPremium, givePremium, reportsOf } from "./helpers/database";
+import { answersOf, cardsOf, endPremium, givePremium, reportsOf, textOf } from "./helpers/database";
 import { newEmail, signIn } from "./helpers/sign-in";
 
 const FREE = "m01-l1";
 const PREMIUM = "m02-l1";
 const main = (page: Page) => page.getByRole("main");
-const saved = (page: Page) => expect(page.getByText("Saved", { exact: true })).toBeVisible();
+/** At the top of the lesson. A writing step says it at the text too. */
+const saved = (page: Page) => expect(page.getByText("Saved", { exact: true }).first()).toBeVisible();
 const status = (page: Page, text: string) => expect(main(page).getByRole("status").filter({ hasText: text })).toBeVisible();
 
 async function learner(page: Page, path = `/learn/${FREE}`) {
@@ -21,6 +22,9 @@ async function learner(page: Page, path = `/learn/${FREE}`) {
 }
 
 test.use({ viewport: { width: 390, height: 844 } });
+
+/** For use in a RegExp. */
+const literal = (text: string) => text.replaceAll(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 test.describe("the course page", () => {
   test("lists the 12 modules with their lessons and one way on", async ({ page }) => {
@@ -121,7 +125,7 @@ test.describe("premium", () => {
       await Promise.all(answers.map((answer) => answer.text()));
       return answers.map(({ status }) => status);
     }, PREMIUM);
-    expect(statuses.slice(0, 3)).toEqual([404, 404, 404]);
+    expect(statuses.slice(0, 3)).toEqual([403, 403, 403]);
 
     sent.push(...(await bodies()));
     expect(sent.some(({ request }) => request.includes("/_next/static/"))).toBe(true);
@@ -169,8 +173,9 @@ test.describe("each kind of step", () => {
       await checkAccessibility(page, `${step.type}, open`);
       await giveAnswerAfterPlaying(page, step, false);
       await expect(result(page)).toBeFocused();
+      await expect(result(page)).toHaveAccessibleName("Not yet");
       const why = "why" in step && step.why;
-      if (why) await expect(result(page)).toContainText(why.replaceAll(/\s+/g, " ").split("«")[0].trim());
+      if (why) await expect(result(page)).toHaveAccessibleDescription(new RegExp(literal(why.split("«")[0].trim())));
       await checkAccessibility(page, `${step.type}, answered wrong`);
       await button(page, "Try again").click();
       await expect(result(page)).toHaveCount(0);
@@ -194,15 +199,87 @@ test.describe("each kind of step", () => {
     await expect(result(page).getByRole("heading")).toHaveText(right ? "Right" : "Not yet");
   }
 
-  test("missing accents are right, with the spelling shown", async ({ page }) => {
+  const SENTENCE = "Pendant l'écoute, je ne peux pas revenir en arrière.";
+  const UNACCENTED = "Pendant l'ecoute je ne peux pas revenir en arriere";
+  test("accents that are missing can be corrected once, and the first try still counts", async ({ page }) => {
     await useVoices(page, ["fr-CA"]);
-    await learner(page, "/learn");
+    const email = await learner(page, "/learn");
     await openStep(page, FREE, "d1");
-    await page.getByRole("textbox", { name: "What you hear" }).fill("Pendant l'ecoute je ne peux pas revenir en arriere");
+    const box = page.getByRole("textbox", { name: "What you hear" });
+    await box.fill(UNACCENTED);
+    await button(page, "Check").click();
+    await status(page, "Almost. Only the accents or special letters are not right yet.");
+    await expect(result(page)).toHaveCount(0);
+    await expect(main(page)).not.toContainText("écoute");
+    await expect(box).toBeFocused();
+    await expect(box).toHaveValue(UNACCENTED);
+    await checkAccessibility(page, "a slip with accents");
+    expect(answersOf(email, FREE)).toEqual({});
+    // Loading the page again gives no second chance, but takes nothing away either.
+    await page.reload();
+    await status(page, "Almost.");
+    await expect(box).toHaveAccessibleDescription(/^Almost\./);
+    await box.fill(SENTENCE);
     await page.keyboard.press("Enter");
-    await expect(result(page).getByRole("heading")).toHaveText("Right, but check the spelling");
-    await expect(result(page)).toContainText("Pendant l'écoute, je ne peux pas revenir en arrière.");
-    await expect(result(page)).toContainText("l'écoute (check the accents)");
+    await expect(result(page)).toHaveAccessibleName("Right");
+    await expect.poll(() => answersOf(email, FREE)).toEqual({ d1: { right: true, tries: 1 } });
+  });
+
+  test("a second slip with accents on the same step is wrong, also after a reload", async ({ page }) => {
+    await useVoices(page, ["fr-CA"]);
+    const email = await learner(page, "/learn");
+    await openStep(page, "m01-l4", "g1");
+    const step = lessonFile("m01-l4").steps.find(({ id }) => id === "g1")!;
+    if (step.type !== "gap") throw new Error("Not a gap step");
+    const slip = "finalément"; // for "finalement"
+    const box = page.getByRole("textbox", { name: "Missing word or words" });
+    await box.fill(slip);
+    await button(page, "Check").click();
+    await status(page, "Almost.");
+    await page.reload();
+    await box.fill(slip);
+    await button(page, "Check").click();
+    await expect(result(page)).toHaveAccessibleName("Not yet");
+    await expect(result(page)).toContainText("Only the accents or special letters differ.");
+    await expect(result(page)).toContainText(step.answers[0]);
+    await expect.poll(() => answersOf(email, "m01-l4")).toEqual({ g1: { right: false, tries: 1 } });
+  });
+
+  test("a match can change until it is checked: taken from another item, or cleared, by tap and by keyboard", async ({ page }) => {
+    const email = await learner(page, "/learn");
+    const step = await openStep(page, FREE, "m1");
+    if (step.type !== "match") throw new Error("Not a match step");
+    const { pairs } = step;
+    const row = (i: number) => page.getByRole("button", { name: new RegExp(`^${literal(pairs[i].left)}`) });
+    const choices = (i: number) => main(page).locator("li").filter({ has: row(i) }).getByRole("listitem").getByRole("button");
+    // Everything one place off, so nothing is right.
+    for (let i = 0; i < pairs.length; i++) {
+      await expect(row(i)).toHaveAttribute("aria-expanded", "true");
+      await choices(i).filter({ hasText: pairs[(i + 1) % pairs.length].right }).click();
+    }
+    await expect(button(page, "Check")).toBeFocused();
+    // By tap: the first item takes its answer from the last one, which opens because it is empty now.
+    await row(0).click();
+    const taken = choices(0).filter({ hasText: pairs[0].right });
+    await expect(taken).toContainText(`Now with: ${pairs.at(-1)!.left}`);
+    await checkAccessibility(page, "a match being changed");
+    await taken.click();
+    await expect(row(pairs.length - 1)).toBeFocused();
+    await expect(row(pairs.length - 1)).not.toContainText(pairs[0].right);
+    // By keyboard: the second one is cleared, then answered.
+    await row(1).focus();
+    await page.keyboard.press("Enter");
+    await main(page).getByRole("button", { name: "Clear this answer" }).focus();
+    await page.keyboard.press("Enter");
+    await expect(row(1)).toBeFocused();
+    await expect(row(1)).toHaveAccessibleName(pairs[1].left);
+    for (let i = 1; i < pairs.length; i++) {
+      if ((await row(i).getAttribute("aria-expanded")) === "false") await row(i).press("Enter");
+      await choices(i).filter({ hasText: pairs[i].right }).press("Enter");
+    }
+    await button(page, "Check").press("Enter");
+    await expect(result(page)).toHaveAccessibleName("Right");
+    await expect.poll(() => answersOf(email, FREE)).toEqual({ m1: { right: true, tries: 1 } });
   });
 
   test("an extra word in a dictation has its own message", async ({ page }) => {
@@ -215,13 +292,15 @@ test.describe("each kind of step", () => {
   });
 
   test("a recording is heard once, then the question, and its text comes after the answer", async ({ page }) => {
-    await useVoices(page, ["en-US", "fr-FR", "fr-CA"], true);
+    await useVoices(page, ["en-US", "fr-FR", "fr-CA"], { slow: true });
     await learner(page, "/learn");
     const step = await openStep(page, "m01-l4", "l1");
     if (step.type !== "listen") throw new Error("Not a listening step");
     const text = step.script[0].text.slice(0, 20);
+    await expect(button(page, "Play the recording")).toHaveAttribute("aria-pressed", "false");
     await button(page, "Play the recording").click();
     expect(await isSpeaking(page)).toBe(true);
+    await expect(button(page, "Play the recording")).toHaveAttribute("aria-pressed", "true");
     await expect(main(page).getByRole("radio")).toHaveCount(0);
     await expect(main(page)).not.toContainText(text);
     // Only French is read, and leaving the step ends it.
@@ -246,6 +325,37 @@ test.describe("each kind of step", () => {
       document.dispatchEvent(new Event("visibilitychange"));
     });
     expect(await isSpeaking(page)).toBe(false);
+  });
+
+  test("played before the device has listed its voices, a recording waits for them and its text stays hidden", async ({ page }) => {
+    await useVoices(page, ["fr-FR"], { late: 1_200 });
+    await learner(page, "/learn");
+    const step = await openStep(page, "m01-l4", "l1");
+    if (step.type !== "listen") throw new Error("Not a listening step");
+    await button(page, "Play the recording").click();
+    expect(await spoken(page)).toEqual([]);
+    await expect(main(page).getByRole("radio")).toHaveCount(4);
+    expect((await spoken(page)).length).toBeGreaterThan(0);
+    await expect(main(page)).not.toContainText(step.script[0].text.slice(0, 20));
+  });
+
+  test("the text of a recording shows before the answer only when the learner asks for it", async ({ page }) => {
+    await useVoices(page, ["fr-FR"]);
+    await learner(page, "/learn");
+    const step = await openStep(page, "m01-l4", "l1");
+    if (step.type !== "listen") throw new Error("Not a listening step");
+    const text = step.script[0].text.slice(0, 20);
+    // The sound fails: it says so, and the text stays hidden.
+    await page.evaluate(() => {
+      speechSynthesis.speak = (utterance) => void setTimeout(() => utterance.onerror!({ error: "synthesis-failed" } as SpeechSynthesisErrorEvent));
+    });
+    await button(page, "Play the recording").click();
+    await status(page, "The sound didn’t play.");
+    await expect(main(page)).not.toContainText(text);
+    await expect(main(page)).toContainText("The exam has no text");
+    await button(page, "I can’t listen right now: show the text").click();
+    await expect(main(page)).toContainText(text);
+    await expect(main(page).getByRole("radio")).toHaveCount(4);
   });
 
   test("without a French voice, listening and dictation show the text with a note", async ({ page }) => {
@@ -394,14 +504,85 @@ test.describe("saving", () => {
     await phone.context().close();
   });
 
+  test("a text written offline and left behind is never called saved, and is sent from any page of the course", async ({ page }) => {
+    const email = await learner(page, "/learn");
+    await openStep(page, "m01-l3", "w1");
+    await page.route("**/api/course/**", (route) => route.abort());
+    await page.getByRole("textbox", { name: "Your text" }).fill("Bonjour Clara");
+    await expect(page.getByText("Saving…").or(page.getByText("Not saved yet")).first()).toBeVisible();
+    await expect(page.getByText("Saved", { exact: true })).toHaveCount(0);
+    await button(page, "Previous step").click();
+    await expect(page.getByText("Not saved yet")).toBeVisible();
+    await status(page, "Work from an earlier lesson is safe on this device");
+    await page.goto("/learn");
+    await status(page, "Work from an earlier lesson is safe on this device");
+    await checkAccessibility(page, "the course page with unsent work");
+    expect(textOf(email, "m01-l3", "w1")).toBe("");
+    // Back later, with a connection.
+    await page.unroute("**/api/course/**");
+    await page.goto("/learn");
+    await expect.poll(() => textOf(email, "m01-l3", "w1")).toBe("Bonjour Clara");
+    await expect(main(page).getByRole("status")).toBeEmpty();
+  });
+
+  test("answers left in one lesson are sent from another, and then the course page shows them", async ({ page }) => {
+    const email = await learner(page);
+    await page.route("**/api/course/m01-l1/**", (route) => route.abort());
+    await passStep(page, lessonFile(FREE).steps[0]);
+    await passStep(page, lessonFile(FREE).steps[1]);
+    await expect(page.getByText("Not saved yet")).toBeVisible();
+    await page.goto("/learn/m01-l2");
+    await expect(page.getByText("Not saved yet")).toBeVisible();
+    expect(answersOf(email, FREE)).toEqual({});
+    await page.unroute("**/api/course/m01-l1/**");
+    await page.goto("/learn");
+    await expect(main(page)).toContainText("You are in the middle of");
+    expect(answersOf(email, FREE)).toEqual({ m1: { right: true, tries: 1 } });
+  });
+
+  test("a text that was changed on two devices leads from the course page to the choice", async ({ page, browser }) => {
+    const email = await learner(page, "/learn");
+    await openStep(page, "m01-l3", "w1");
+    await page.route("**/api/course/**", (route) => route.abort());
+    await page.getByRole("textbox", { name: "Your text" }).fill("From the laptop");
+    await button(page, "Previous step").click();
+    const phone = await (await browser.newContext()).newPage();
+    await signIn(phone, email, "/learn/m01-l3");
+    await phone.getByRole("textbox", { name: "Your text" }).fill("From the phone");
+    await expect.poll(() => textOf(email, "m01-l3", "w1")).toBe("From the phone");
+    await phone.context().close();
+    await page.unroute("**/api/course/**");
+    await page.goto("/learn");
+    await page.getByRole("link", { name: "Choose which text to keep" }).click();
+    await button(page, "Keep the text on this screen").click();
+    await expect.poll(() => textOf(email, "m01-l3", "w1")).toBe("From the laptop");
+    await saved(page);
+  });
+
   test("a problem report is stored with its step and note", async ({ page }) => {
     const email = await learner(page);
     await button(page, "Continue").click();
     await main(page).getByText("Report a problem with this step").click();
     await page.getByLabel("What is wrong?").fill("Two right answers");
     await button(page, "Send the report").click();
-    await status(page, "Thank you. Your report is saved");
+    const thanks = page.getByText("Thank you. Your report is saved");
+    await expect(thanks).toBeFocused();
     expect(reportsOf(email)).toEqual([`${FREE} m1: Two right answers`]);
+    // Once for each step until staff have looked at it.
+    await page.reload();
+    await main(page).getByText("Report a problem with this step").click();
+    await button(page, "Send the report").click();
+    await expect(page.getByText("You have already reported this step")).toBeFocused();
+    expect(reportsOf(email)).toHaveLength(1);
+    // Signed out in another tab.
+    await button(page, "Previous step").click();
+    await main(page).getByText("Report a problem with this step").click();
+    await page.getByLabel("What is wrong?").fill("A typo");
+    await page.context().clearCookies();
+    await button(page, "Send the report").click();
+    await status(page, "You are signed out, so we couldn’t send your report.");
+    await expect(page.getByLabel("What is wrong?")).toHaveValue("A typo");
+    await expect(main(page).getByRole("link", { name: "Sign in again" })).toBeVisible();
   });
 });
 

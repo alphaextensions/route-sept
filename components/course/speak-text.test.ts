@@ -15,11 +15,19 @@ class Utterance {
 }
 /** A device that says what it is told only when the test lets it. */
 function device(voices = [voice("fr-CA")]) {
+  const events = new EventTarget();
   let queue: Utterance[] = [];
   const spoken: Utterance[] = [];
   return {
     spoken,
     getVoices: () => voices,
+    addEventListener: events.addEventListener.bind(events),
+    removeEventListener: events.removeEventListener.bind(events),
+    /** Some devices list their voices only after a moment. */
+    list(more: SpeechSynthesisVoice[]) {
+      voices = more;
+      events.dispatchEvent(new Event("voiceschanged"));
+    },
     speak(utterance: Utterance) {
       queue.push(utterance);
       spoken.push(utterance);
@@ -103,4 +111,31 @@ test("it fails when the device reports an error, never starts, or has no French 
   const english = device([voice("en-CA")]);
   await expect(speakerOn(english).speak([{ text: "Un." }])).resolves.toBe("failed");
   expect(english.spoken).toEqual([]);
+});
+
+test("pressed before the device has listed its voices, it waits for them", async () => {
+  const slow = device([]);
+  const done = speakerOn(slow).speak([{ text: "Un." }]);
+  await vi.advanceTimersByTimeAsync(1_000);
+  expect(slow.spoken).toEqual([]);
+  slow.list([voice("en-CA"), voice("fr-FR")]);
+  await vi.advanceTimersByTimeAsync(0);
+  expect(slow.spoken.map(({ lang }) => lang)).toEqual(["fr-FR"]);
+  slow.start();
+  slow.end();
+  await expect(done).resolves.toBe("ended");
+});
+
+test("while it waits for voices it can be stopped, and it gives up when none come", async () => {
+  const slow = device([]);
+  const speaker = speakerOn(slow);
+  const first = speaker.speak([{ text: "Un." }]);
+  speaker.stop();
+  await expect(first).resolves.toBe("stopped");
+  const second = speaker.speak([{ text: "Un." }]);
+  await vi.advanceTimersByTimeAsync(2_500);
+  await expect(second).resolves.toBe("failed");
+  slow.list([voice("fr-FR")]);
+  await vi.advanceTimersByTimeAsync(0);
+  expect(slow.spoken).toEqual([]);
 });
