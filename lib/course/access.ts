@@ -1,7 +1,8 @@
 import "server-only";
 import { databaseFault } from "@/lib/attempts/database";
+import { AttemptError } from "@/lib/attempts/errors";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { course, getLesson } from "./content";
+import { course, getLesson, type Lesson } from "./content";
 
 /** When the learner's premium access ends. Null without access now: not started, expired or revoked. */
 export async function premiumUntil(userId: string, now = new Date()): Promise<Date | null> {
@@ -31,4 +32,11 @@ export async function canOpen(userId: string, lessonId: string, now = new Date()
   const lesson = getLesson(lessonId);
   if (!lesson) return "missing";
   return freeModules.has(lesson.moduleId) || (await hasPremium(userId, now)) ? "ok" : "premium";
+}
+
+/** The lesson, for a learner who may open it. Otherwise NOT_FOUND, or LOCKED when it needs premium. */
+export async function lessonOrThrow(userId: string, lessonId: string, now: Date): Promise<Lesson> {
+  const access = await canOpen(userId, lessonId, now);
+  if (access !== "ok") throw new AttemptError(access === "premium" ? "LOCKED" : "NOT_FOUND");
+  return getLesson(lessonId)!;
 }

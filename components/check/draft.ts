@@ -159,7 +159,7 @@ export function createDraft({
         }
         if (!waiting()) return true;
         update({ notice: reason });
-        return reason === "other-account" || reason === "missing" || reason === "rejected";
+        return reason === "other-account" || reason === "missing" || reason === "locked" || reason === "rejected";
       } finally {
         if (sending === rev) sending = 0;
       }

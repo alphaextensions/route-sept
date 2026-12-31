@@ -135,10 +135,10 @@ test("a phrase that two lessons share is one card, and keeps its schedule", asyn
 });
 
 test("nothing is saved in a lesson the learner can't open", async () => {
-  for (const lesson of ["m02-l1", "m02-l2", "m99-l1"]) {
-    await expect(saveStep(a, lesson, { run: 1, step: 11, answers: {}, done: true }, DAY, NOW)).rejects.toThrow("NOT_FOUND");
-    await expect(saveWork(a, lesson, "w1", from(LAPTOP, "Salut", 1), NOW)).rejects.toThrow("NOT_FOUND");
-    await expect(restartLesson(a, lesson, 1, NOW)).rejects.toThrow("NOT_FOUND");
+  for (const [lesson, code] of [["m02-l1", "LOCKED"], ["m02-l2", "NOT_FOUND"], ["m99-l1", "NOT_FOUND"]]) {
+    await expect(saveStep(a, lesson, { run: 1, step: 11, answers: {}, done: true }, DAY, NOW)).rejects.toThrow(code);
+    await expect(saveWork(a, lesson, "w1", from(LAPTOP, "Salut", 1), NOW)).rejects.toThrow(code);
+    await expect(restartLesson(a, lesson, 1, NOW)).rejects.toThrow(code);
     expect(await getWork(a, lesson, "w1")).toBeNull();
   }
   expect(await getProgress(a)).toEqual(new Map());

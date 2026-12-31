@@ -4,8 +4,7 @@ import { call, databaseFault } from "@/lib/attempts/database";
 import { AttemptError } from "@/lib/attempts/errors";
 import type { DraftInput } from "@/lib/checks/types";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { canOpen } from "./access";
-import { getLesson, type Lesson } from "./content";
+import { lessonOrThrow } from "./access";
 
 // The admin client skips row level security, so every query and function call names the user.
 
@@ -63,12 +62,6 @@ export async function getProgress(userId: string): Promise<Map<string, Progress>
     .overrideTypes<(Row & { lesson_id: string })[], { merge: false }>();
   if (error) throw databaseFault(error);
   return new Map(data.map((row) => [row.lesson_id, progressOf(row)]));
-}
-
-async function lessonOrThrow(userId: string, lessonId: string, now: Date): Promise<Lesson> {
-  const lesson = (await canOpen(userId, lessonId, now)) === "ok" && getLesson(lessonId);
-  if (!lesson) throw new AttemptError("NOT_FOUND");
-  return lesson;
 }
 
 /**

@@ -89,10 +89,18 @@ test("loading a text: the kept one, or an empty one", async () => {
   await expectError(await load("?step=w1"), 401, "SIGNED_OUT");
 });
 
-test("a report: 204, with its note trimmed", async () => {
-  expect((await call("report", { stepId: "c1", note: "  Two right answers " })).status).toBe(204);
-  expect((await call("report", { stepId: "c1", note: "" })).status).toBe(204);
+test("a report: its note is trimmed, and the answer says whether the step had an open one", async () => {
+  reportProblem.mockResolvedValueOnce("ok");
+  const response = await call("report", { stepId: "c1", note: "  Two right answers " });
+  expect([response.status, await response.json()]).toEqual([200, { outcome: "ok" }]);
+  reportProblem.mockResolvedValueOnce("open");
+  expect(await (await call("report", { stepId: "c1", note: "" })).json()).toEqual({ outcome: "open" });
   expect(reportProblem.mock.calls).toEqual([["user-1", lesson, "c1", "Two right answers"], ["user-1", lesson, "c1", ""]]);
+});
+
+test("a report too many: 429", async () => {
+  reportProblem.mockRejectedValue(new AttemptError("TOO_MANY_REPORTS"));
+  await expectError(await call("report"), 429, "TOO_MANY_REPORTS");
 });
 
 const answers = (answer: unknown) => ({ ...input, today: day(0), answers: { c1: answer } });
@@ -127,9 +135,11 @@ test.each(names)("%s: refused when signed out, and for another account than the 
   expect(routes[name].service).not.toHaveBeenCalled();
 });
 
-test.each(names)("%s: 404 for a lesson that is missing or locked, 500 without details for a fault", async (name) => {
+test.each(names)("%s: 404 for a missing lesson, 403 for a locked one, 500 without details for a fault", async (name) => {
   routes[name].service.mockRejectedValue(new AttemptError("NOT_FOUND"));
   await expectError(await call(name), 404, "NOT_FOUND");
+  routes[name].service.mockRejectedValue(new AttemptError("LOCKED"));
+  await expectError(await call(name), 403, "LOCKED");
   routes[name].service.mockRejectedValue(Object.assign(new Error(text), { code: "23514" }));
   await expectError(await call(name), 500, "SERVER_ERROR");
   expect(logged()).toEqual([["Attempt request failed:", "23514"]]);

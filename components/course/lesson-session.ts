@@ -178,7 +178,7 @@ export function createLessonSession({
       } catch (error) {
         const reason = reasonOf(error);
         update({ notice: reason });
-        return reason === "other-account" || reason === "missing" || reason === "rejected";
+        return reason === "other-account" || reason === "missing" || reason === "locked" || reason === "rejected";
       }
     }
     return true;

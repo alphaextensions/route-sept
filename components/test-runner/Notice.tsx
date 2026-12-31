@@ -17,6 +17,7 @@ const FAULT = "Something went wrong on our side. Your answers are safe on this d
 const messages: Record<Reason, string> = {
   server: FAULT,
   rejected: FAULT,
+  locked: FAULT, // Only lessons are locked, and they have their own words.
   unreachable: "No connection right now. Your answers are safe on this device and will be sent when it returns.",
   "too-many": "You have started 20 tests in the last 24 hours, which is the most we allow. Please come back later. Your results are kept under “Your progress”.",
   "signed-out": "You are signed out. Your answers are safe on this device.",

@@ -23,6 +23,8 @@ test("tells apart why a request failed", async () => {
     [404, "NOT_FOUND", "missing"],
     [409, "ALREADY_FINISHED", "finished"],
     [403, "OTHER_ACCOUNT", "other-account"],
+    [403, "LOCKED", "locked"],
+    [429, "TOO_MANY_REPORTS", "too-many"],
     [400, "INVALID", "rejected"],
     [429, "TOO_MANY_TESTS", "too-many"],
     [500, "SERVER_ERROR", "server"],
