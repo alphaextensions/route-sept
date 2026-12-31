@@ -1,12 +1,12 @@
 import { expect, test } from "vitest";
 import type { LessonInfo, Module } from "./content";
-import { courseOverview, focusLater, skillResults } from "./overview";
+import { courseOverview, focusLater, overTime, skillResults, taskCounts } from "./overview";
 import type { Progress } from "./progress";
 
 const moduleOf = (id: string, free: boolean, skill: Module["skill"] = "exam"): Module => ({
   id, title: id, summary: "", skill, level: "B1", free,
   lessons: ["l1", "l2", "check"].map((name): LessonInfo => ({
-    id: `${id}-${name}`, kind: name === "check" ? "checkpoint" : "lesson", title: name, goal: "", moduleId: id, written: true, minutes: 20, markedSteps: 10, tasks: ["w1", "s1"],
+    id: `${id}-${name}`, kind: name === "check" ? "checkpoint" : "lesson", title: name, goal: "", moduleId: id, written: true, minutes: 20, markedSteps: 10, tasks: ["w1", "s1"], texts: ["w1"],
   })),
 });
 const modules = [moduleOf("m01", true), moduleOf("m02", false)];
@@ -78,6 +78,22 @@ test("results by skill add up the best runs of its lessons and checkpoints", () 
     { skill: "exam", lessons: { done: 0, total: 2 }, checkpoints: { done: 0, total: 1 }, right: 0, marked: 0 },
     { skill: "reading", lessons: { done: 2, total: 4 }, checkpoints: { done: 0, total: 2 }, right: 23, marked: 30 },
   ]);
+});
+
+test("texts and recordings are counted as tasks, apart from the exercises", () => {
+  const [did, not] = [{ right: true, tries: 1 }, { right: false, tries: 1 }];
+  const { modules: rows } = overview({
+    "m01-l1": { ...done(), runFirstRight: 10, runMarked: 10, answers: { c1: did, w1: not, s1: did } },
+    "m01-l2": { ...begun, answers: { w1: did } },
+  });
+  expect(taskCounts(rows)).toEqual({ writing: { done: 1, total: 6 }, speaking: { done: 1, total: 6 }, toFinish: 1 });
+});
+
+test("the last seven days stand beside what came before", () => {
+  const at = (doneAt: string, firstRight: number) => ({ ...done(firstRight), doneAt });
+  const { modules: rows } = overview({ "m01-l1": at("2026-03-01T12:00:00Z", 6), "m01-l2": at("2026-03-09T12:00:00Z", 9), "m01-check": at("2026-03-10T12:00:00Z", 8), "m02-l1": begun });
+  expect(overTime(rows, new Date("2026-03-10T13:00:00Z"))).toEqual({ week: { lessons: 2, right: 17, marked: 20 }, before: { lessons: 1, right: 6, marked: 10 } });
+  expect(overTime([], new Date())).toEqual({ week: { lessons: 0, right: 0, marked: 0 }, before: { lessons: 0, right: 0, marked: 0 } });
 });
 
 test("the plan goes to the weaker skill later only while module 1 is still to do and that module is open and new", () => {

@@ -478,6 +478,7 @@ test.describe("each kind of step", () => {
     expect((await spoken(page)).join(" ")).toContain(step.questions[0].text.slice(0, 15));
     await checkAccessibility(page, "speaking with an examiner");
     await button(page, "Stop").click();
+    await expect(main(page)).toContainText(`You stopped at reply 1 of ${step.questions.length}, so the others didn’t come.`);
     await expect(page.getByRole("group", { name: "Check your recording" }).getByRole("checkbox")).toHaveCount(step.checklist!.length);
   });
 
@@ -534,11 +535,30 @@ test.describe("each kind of step", () => {
     await learner(page, "/learn");
     await openStep(page, FREE, "s1");
     await button(page, "Skip this task for now").click();
-    await expect(page.getByRole("region", { name: "The task you skipped" })).toBeVisible();
+    await expect(page.getByRole("region", { name: "A task to finish" })).toBeVisible();
     await expect(main(page)).not.toContainText("Every answer was right");
     await saved(page);
     await page.goto("/today");
-    await expect(page.getByRole("region", { name: "Tasks you skipped" }).getByRole("link")).toHaveAttribute("href", `/learn/${FREE}`);
+    await expect(page.getByRole("region", { name: "Tasks to finish" }).getByRole("link")).toHaveAttribute("href", `/learn/${FREE}`);
+  });
+
+  test("a text shorter than its task asks for is only started: the lesson, Today and the progress page say so", async ({ page }) => {
+    await premiumLearner(page);
+    await openStep(page, "m05-l1", "w1");
+    await page.getByRole("textbox", { name: "Your text" }).fill("Bonjour, j'ai allé au parc.");
+    await button(page, "I’m done writing").click();
+    await expect(page.getByRole("region", { name: "Tips, not a score" })).toContainText(/je suis allé.*not.*j'ai allé/);
+    await expect(main(page)).toContainText(/Started, not done yet: the task asks for at least \d+ words/);
+    await button(page, "Continue").click();
+    await expect(page.getByRole("region", { name: "A task to finish" })).toBeVisible();
+    await saved(page);
+    await page.goto("/progress");
+    await expect(main(page)).toContainText(/Writing tasks done: 0 of \d+/);
+    await expect(main(page)).toContainText(/\d tasks? skipped or only started/);
+    await expect(main(page)).toContainText(/Last 7 days: 1 lesson or checkpoint finished/);
+    await expect(main(page)).toContainText("Before that: nothing finished");
+    await expect(main(page).getByRole("region", { name: "The course" })).not.toContainText("%");
+    await checkAccessibility(page, "the progress page");
   });
 
   test("a report that isn't sent yet waits while the learner looks at another step", async ({ page }) => {

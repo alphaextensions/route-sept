@@ -6,3 +6,6 @@ export function splitWords(text: string): string[] {
 export function countWords(text: string): number {
   return splitWords(text).length;
 }
+
+/** Shorter than the task's lower limit, a text is only started. */
+export const isLongEnough = (text: string, { minWords }: { minWords: number }): boolean => countWords(text) >= minWords;

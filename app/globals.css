@@ -300,6 +300,25 @@ html[data-signed-in] .site-nav-link[aria-current] {
   }
 }
 
+/* The clock of a mock paper stays in sight while the page scrolls. On a low screen it would cover too much of the text. */
+@media (min-height: 32rem) {
+  .paper-clock {
+    position: sticky;
+    z-index: 10;
+    top: 0;
+    margin: -0.75rem -1.25rem;
+    padding: 0.75rem 1.25rem;
+    background: var(--background);
+  }
+}
+/* The task and the text of a mock paper, side by side and wider than the column where there is room. */
+@media (min-width: 64rem) {
+  .beside {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    margin-inline: calc((100% - min(72rem, 100vw - 3rem)) / 2);
+  }
+}
+
 /* Where the browser puts its own colours in place of ours, the current place needs another sign. */
 @media (forced-colors: active) {
   html[data-signed-in] .site-nav-link[aria-current],

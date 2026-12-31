@@ -82,7 +82,7 @@ export function LessonEnd({
         )}
         {skipped.length > 0 && (
           <p className="text-lg">
-            You skipped {skipped.length === 1 ? "one task" : `${skipped.length} tasks`}. {skipped.length === 1 ? "It waits" : "They wait"} for you below, for when you have
+            {skipped.length === 1 ? "One task isn’t" : `${skipped.length} tasks aren’t`} done yet: skipped, or shorter than asked. {skipped.length === 1 ? "It waits" : "They wait"} for you below, for when you have
             the time and a quiet place.
           </p>
         )}
@@ -116,7 +116,7 @@ export function LessonEnd({
       {skipped.length > 0 && (
         <section aria-labelledby="skipped" className="grid gap-4">
           <h2 id="skipped" className="text-2xl">
-            {skipped.length === 1 ? "The task you skipped" : "Tasks you skipped"}
+            {skipped.length === 1 ? "A task to finish" : "Tasks to finish"}
           </h2>
           <StepList steps={skipped} onGoTo={onGoTo} />
         </section>

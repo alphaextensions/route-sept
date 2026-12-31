@@ -139,6 +139,8 @@ test.each([
 
 test.each([
   "À très bientôt",
+  "J’espère de te voir.",
+  "Au plaisir de vous lire,",
   "Bonne journée !",
   "Bonne soirée,",
   "À la prochaine",

@@ -16,6 +16,8 @@ export type LessonInfo = {
   markedSteps: number;
   /** The ids of its writing and speaking steps. */
   tasks: string[];
+  /** Those of them that are written. */
+  texts: string[];
 };
 export type Module = Omit<CourseFile["modules"][number], "lessons"> & {
   /** Four lessons, then the checkpoint. */
@@ -38,7 +40,7 @@ export function loadCourse(raw: unknown) {
 
   function info(entry: Pick<LessonInfo, "id" | "kind" | "title" | "goal" | "moduleId">): LessonInfo {
     const file = written.get(entry.id);
-    return { ...entry, written: !!file, minutes: file?.minutes ?? null, markedSteps: file?.steps.filter(isMarked).length ?? 0, tasks: file?.steps.filter(isTask).map(({ id }) => id) ?? [] };
+    return { ...entry, written: !!file, minutes: file?.minutes ?? null, markedSteps: file?.steps.filter(isMarked).length ?? 0, tasks: file?.steps.filter(isTask).map(({ id }) => id) ?? [], texts: file?.steps.filter(({ type }) => type === "write").map(({ id }) => id) ?? [] };
   }
   const modules = outline.modules.map((module): Module => ({
     ...module,
@@ -67,7 +69,17 @@ export function loadCourse(raw: unknown) {
   );
   const infos = new Map(modules.flatMap((module) => module.lessons).map((lesson) => [lesson.id, lesson]));
 
+  /** Where the examiner replies to the learner's own questions, as in task 2 of the speaking exam: the module with the most of it. */
+  const replies = modules
+    .map(({ lessons }, i) => {
+      const those = lessons.filter(({ id }) => written.get(id)?.steps.some((step) => step.type === "speak" && step.task === 2 && step.questions?.length));
+      return { number: i + 1, lesson: those[0]?.id ?? "", count: those.length };
+    })
+    .reduce((most, module) => (module.count > most.count ? module : most), { number: 0, lesson: "", count: 0 });
+
   return {
+    /** Null while no lesson has it. */
+    withReplies: replies.count ? { number: replies.number, lesson: replies.lesson } : null,
     /** The outline. It carries no lesson content, so any page may show it. */
     course: { title: outline.title, modules, mocks },
     /** Every lesson id, checkpoints included, in course order. */
@@ -85,4 +97,4 @@ export function loadCourse(raw: unknown) {
   };
 }
 
-export const { course, lessonOrder, getLesson, getPaper, alsoOf } = loadCourse(bundle);
+export const { course, withReplies, lessonOrder, getLesson, getPaper, alsoOf } = loadCourse(bundle);

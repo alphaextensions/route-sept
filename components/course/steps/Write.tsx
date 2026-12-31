@@ -9,7 +9,7 @@ import { unbroken } from "@/components/French";
 import type { LearnerStorage } from "@/components/test-runner/learner-storage";
 import type { Step } from "@/content/course/steps";
 import type { Draft } from "@/lib/checks/types";
-import { countWords } from "@/lib/exam/words";
+import { countWords, isLongEnough } from "@/lib/exam/words";
 import type { CourseApi } from "../api";
 import { Checklist } from "../Checklist";
 import { workKey } from "../outbox";
@@ -32,7 +32,7 @@ export function Write({
   backTo,
   onNext,
   onSkip,
-}: StepProps<Extract<Step, { type: "write" }>> & {
+}: Omit<StepProps<Extract<Step, { type: "write" }>>, "onNext"> & {
   lessonId: string;
   /** The text that the server had when it made the page. */
   saved: Draft;
@@ -42,6 +42,8 @@ export function Write({
   onDraft: (stuck: boolean) => void;
   /** The learner is here only for the text, before their run has come this far: the number of the step they go back to. */
   backTo: number | null;
+  /** `enough`: the text is as long as the task asks for at least, so the task counts as done. */
+  onNext: (enough: boolean) => void;
   onSkip: () => void;
 }) {
   const [draft, state] = useDraft(() => createDraft({ checkId: step.id, saved, storage, api, key: workKey(lessonId, step.id) }));
@@ -58,6 +60,7 @@ export function Write({
 
   const text = state?.text ?? saved.text;
   const { notice = null, other = null, unsent = false } = state ?? {};
+  const enough = isLongEnough(text, step);
   const stuck = !!notice || !!other;
   const tell = useEffectEvent(onDraft);
   useEffect(() => tell(stuck), [state, stuck]);
@@ -110,7 +113,8 @@ export function Write({
           </Tips>
           <Checklist title="Check your text" items={step.checklist} />
           <ModelAnswer text={step.modelAnswer}>One good way to do this task, to compare with yours.</ModelAnswer>
-          <Continue onNext={onNext}>{backTo ? `Go back to step ${backTo}` : "Continue"}</Continue>
+          {!enough && <p className="note">Started, not done yet: the task asks for at least {step.minWords} words. It waits for you at the end of the lesson and on Today.</p>}
+          <Continue onNext={() => onNext(enough)}>{backTo ? `Go back to step ${backTo}` : "Continue"}</Continue>
         </>
       ) : (
         <div className="step-row flex flex-wrap items-center gap-x-5 gap-y-2">

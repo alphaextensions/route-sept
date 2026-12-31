@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { describe, expect, test } from "vitest";
 import outline from "@/content/course/course.json";
 import { testCheckpoint, testLesson, testPaper } from "@/content/course/test-lesson";
-import { course, lessonOrder, loadCourse } from "./content";
+import { course, getLesson, lessonOrder, loadCourse, withReplies } from "./content";
 
 describe("the course as bundled", () => {
   test("has every lesson in the order of course.json, which isn't the order of the ids", () => {
@@ -12,6 +12,13 @@ describe("the course as bundled", () => {
     expect(new Set(lessonOrder).size).toBe(lessonOrder.length);
     expect(lessonOrder.slice(0, 6)).toEqual(["m01-l1", "m01-l2", "m01-l3", "m01-l4", "m01-check", "m02-l1"]);
     expect(lessonOrder.at(-1)).toBe("m12-check");
+  });
+
+  test("knows which module has an examiner who replies in task 2", () => {
+    const { number, lesson } = withReplies!;
+    expect(course.modules[number - 1].lessons.map(({ id }) => id)).toContain(lesson);
+    expect(getLesson(lesson)!.steps.some((step) => step.type === "speak" && step.task === 2 && step.questions?.length)).toBe(true);
+    expect(loadCourse({ course: outline, lessons: {} }).withReplies).toBeNull();
   });
 
   test("opens only the first module for free", () => {
@@ -27,7 +34,7 @@ describe("with some lessons written", () => {
 
   test("a written lesson has its minutes and marked steps", () => {
     expect(first).toEqual({
-      id: "m01-l1", kind: "lesson", moduleId: "m01", written: true, minutes: 25, markedSteps: 7, tasks: ["w1", "s1"],
+      id: "m01-l1", kind: "lesson", moduleId: "m01", written: true, minutes: 25, markedSteps: 7, tasks: ["w1", "s1"], texts: ["w1"],
       title: outline.modules[0].lessons[0].title, goal: outline.modules[0].lessons[0].goal,
     });
     expect(some.getLesson("m01-l1")).toEqual({ ...first, steps: lesson.steps, phrases: lesson.phrases });
@@ -35,7 +42,7 @@ describe("with some lessons written", () => {
 
   test("the module ends with its checkpoint", () => {
     expect(last).toEqual({
-      id: "m01-check", kind: "checkpoint", moduleId: "m01", written: true, minutes: 15, markedSteps: 12, tasks: [],
+      id: "m01-check", kind: "checkpoint", moduleId: "m01", written: true, minutes: 15, markedSteps: 12, tasks: [], texts: [],
       title: "Checkpoint", goal: "Check what you have learned in “Start here”.",
     });
     expect(some.getLesson("m01-check")?.steps).toEqual(checkpoint.steps);

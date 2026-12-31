@@ -22,7 +22,7 @@ function page(skill: Skill, answers: Answers | null = null, extra: 25 | null = n
   const result = marked ? right : 0;
   return renderToStaticMarkup(
     <PaperPlayer
-      userId="u" seed="s" texts={{ w1: { text: "Salut Nora", rev: 1, writer: null } }} extra={extra} modules={skillModules(outline.modules as Module[], skill)}
+      userId="u" seed="s" texts={{ w1: { text: "Salut Nora", rev: 1, writer: null } }} extra={extra} modules={skillModules(outline.modules as Module[], skill)} withReplies={{ number: 17, lesson: "m18-l2" }}
       paper={{ id, mockId: "x01", skill, title: "Mock exam 1", minutes: papers[skill], steps: testPaper(id).steps }}
       saved={answers && { run: 1, step: 39, answers, runFirstRight: result, runMarked: marked, firstRight: result, marked, doneAt: "2026-03-01T00:00:00Z" }}
     />,
@@ -31,7 +31,7 @@ function page(skill: Skill, answers: Answers | null = null, extra: 25 | null = n
 /** A paper that ended without a word. */
 const Nothing = ({ skill }: { skill: Skill }) => (
   <PaperPlayer
-    userId="u" seed="s" texts={{}} extra={null} modules={[]}
+    userId="u" seed="s" texts={{}} extra={null} modules={[]} withReplies={null}
     paper={{ id: `x01-${skill}`, mockId: "x01", skill, title: "Mock exam 1", minutes: papers[skill], steps: testPaper(`x01-${skill}`).steps }}
     saved={{ run: 1, step: 3, answers: {}, runFirstRight: 0, runMarked: 0, firstRight: 0, marked: 0, doneAt: "2026-03-01T00:00:00Z" }}
   />
@@ -59,6 +59,7 @@ test("a result counts what was right, by thirds, and never gives points or a lev
   expect(html).toMatch(/The easier third, questions 1 to 13: <strong>2 of 13/);
   expect(html).toMatch(/The harder third, questions 27 to 39: <strong>0 of 13/);
   expect(html).toContain("36 questions had no answer");
+  expect(html).toMatch(/Why no level\?.*a level would be a guess.*What the thirds do tell you/);
   expect(html.match(/<details/g)).toHaveLength(39);
   expect(html).toContain(INVENTED);
   expect(html).toContain(NO_LEVEL);
@@ -68,6 +69,8 @@ test("a result counts what was right, by thirds, and never gives points or a lev
 test("writing ends with the texts, their checks, the checklist and a model answer", () => {
   const html = page("writing", { w1: { right: true, tries: 1 }, w2: { right: false, tries: 1 } });
   expect(html).toContain("1 of 3 tasks done");
+  // Two words in place of sixty.
+  expect(html).toMatch(/Started, not done: the task asks for at least \d+ words\./);
   expect(html).toContain("Salut Nora");
   expect(html).toContain("Check your text for task 1");
   expect(html.match(/There is no text for this task/g)).toHaveLength(2);
@@ -79,6 +82,7 @@ test("speaking ends with the checklist of each task that was done", () => {
   expect(html).toContain("Check your answer to task 1");
   expect(html).not.toContain("Check your answer to task 2");
   expect(html).toContain("You skipped this task.");
+  expect(html.match(/This is one possible exchange, written by the course/g)).toHaveLength(1);
 });
 
 test("the page of a mock exam lists its papers with how they went, and says the same", () => {
@@ -104,7 +108,7 @@ test("each third of a result says what to do next, and never points or a level",
 });
 
 test("every model answer says who wrote it, also when the learner did nothing", () => {
-  const line = /written by the course, at about the level to aim for\. It isn’t a marked answer of a real candidate\./g;
+  const line = /written by the course,? at about the level to aim for/g;
   for (const skill of ["writing", "speaking"] as const) {
     const html = renderToStaticMarkup(<Nothing skill={skill} />);
     expect(html.match(/A model answer/g)).toHaveLength(3);
@@ -124,9 +128,11 @@ test("the start of a speaking paper says that task 2 has no replies, unless it h
   const start = (questions?: { text: string; seconds: number }[]) => {
     const steps = testPaper("x01-speaking").steps.map((step) => (step.id === "s2" ? { ...step, questions } : step)) as ReturnType<typeof testPaper>["steps"];
     return renderToStaticMarkup(
-      <PaperPlayer userId="u" seed="s" texts={{}} extra={null} modules={[]} paper={{ id: "x01-speaking", mockId: "x01", skill: "speaking", title: "Mock exam 1", minutes: 12, steps }} saved={null} />,
+      <PaperPlayer userId="u" seed="s" texts={{}} extra={null} modules={[]} withReplies={null} paper={{ id: "x01-speaking", mockId: "x01", skill: "speaking", title: "Mock exam 1", minutes: 12, steps }} saved={null} />,
     );
   };
-  expect(start()).toContain("In task 2 you ask the questions. This page can’t answer you.");
-  expect(start([{ text: "Oui ?", seconds: 20 }, { text: "Non ?", seconds: 20 }])).not.toContain("can’t answer you");
+  expect(start()).toContain("In task 2 you find the questions yourself, as in the exam, so nobody here can know what to reply");
+  expect(start()).not.toContain("To practise with an examiner who replies");
+  expect(start([{ text: "Oui ?", seconds: 20 }, { text: "Non ?", seconds: 20 }])).not.toContain("nobody here can know");
+  expect(page("speaking")).toMatch(/To practise with an examiner who replies, do <a[^>]*href="\/learn\/m18-l2"[^>]*>module 17<\/a>/);
 });

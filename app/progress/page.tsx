@@ -66,7 +66,7 @@ export default async function ProgressPage({ searchParams }: PageProps<"/progres
                 <div className="h-full rounded-full bg-spruce" style={{ width: `${(inCourse.done / inCourse.total) * 100}%` }} />
               </div>
             </div>
-            <SkillResults modules={inCourse.modules} mocks={mockRows(course.mocks, lessons)} />
+            <SkillResults modules={inCourse.modules} mocks={mockRows(course.mocks, lessons)} now={new Date()} />
             <Link href="/learn" prefetch={false} className="link">
               See every lesson
             </Link>

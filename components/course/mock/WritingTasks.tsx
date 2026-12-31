@@ -98,12 +98,15 @@ function Task({ step, ...props }: PartProps & { step: WriteStep }) {
       <h2 tabIndex={-1} className="text-2xl">
         Task {step.task}
       </h2>
-      <p lang="fr" className="note py-4 text-lg leading-relaxed whitespace-pre-line">
-        {unbroken(step.prompt)}
-      </p>
-      <TextBox ref={box} text={text} onChange={draft.change} readOnly={!state} minWords={step.minWords} maxWords={step.maxWords}>
-        <p className="text-muted">{state && saveText(state.unsent, !!state.notice || !!state.other)}</p>
-      </TextBox>
+      {/* On a wide screen what to answer stays beside the text: the documents of task 3 are long. */}
+      <div className="beside grid gap-6">
+        <p lang="fr" className="note self-start py-4 text-lg leading-relaxed whitespace-pre-line">
+          {unbroken(step.prompt)}
+        </p>
+        <TextBox ref={box} text={text} onChange={draft.change} readOnly={!state} minWords={step.minWords} maxWords={step.maxWords}>
+          <p className="text-muted">{state && saveText(state.unsent, !!state.notice || !!state.other)}</p>
+        </TextBox>
+      </div>
       <TextTrouble draft={draft} state={state} text={text} box={box} conflict={conflict} />
     </>
   );

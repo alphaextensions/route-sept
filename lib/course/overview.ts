@@ -9,19 +9,25 @@ export type LessonRow = LessonInfo & {
   state: LessonStanding;
   /** The best run's result. */
   result: Result | null;
-  /** Writing and speaking tasks that the learner skipped, in a lesson they have done. */
+  /** Writing and speaking tasks that aren't done, in a lesson that is: skipped, or a text shorter than asked. */
   skipped: number;
+  /** The writing and speaking tasks that are done, in the run at hand. */
+  tasksDone: { writing: number; speaking: number };
+  doneAt: string | null;
 };
 export type ModuleRow = Omit<Module, "lessons"> & { lessons: LessonRow[]; done: number; locked: boolean };
 
 function rowOf(lesson: LessonInfo, progress: Progress | undefined): LessonRow {
-  if (!progress) return { ...lesson, state: "new", result: null, skipped: 0 };
+  if (!progress) return { ...lesson, state: "new", result: null, skipped: 0, tasksDone: { writing: 0, speaking: 0 }, doneAt: null };
   const { doneAt, firstRight, marked, runMarked, answers } = progress;
   const result = firstRight !== null && marked !== null ? { firstRight, marked } : null;
-  if (!doneAt) return { ...lesson, state: "begun", result, skipped: 0 };
+  const did = lesson.tasks.filter((id) => answers[id]?.right);
+  const writing = did.filter((id) => lesson.texts.includes(id)).length;
+  const own = { ...lesson, tasksDone: { writing, speaking: did.length - writing }, doneAt };
+  if (!doneAt) return { ...own, state: "begun", result, skipped: 0 };
   // Of the run that is done now. One that has begun again shows them at its end.
   const skipped = runMarked === null ? 0 : lesson.tasks.filter((id) => answers[id]?.right === false).length;
-  return { ...lesson, skipped, state: lesson.kind === "checkpoint" && result && !passed(result) ? "failed" : "done", result };
+  return { ...own, skipped, state: lesson.kind === "checkpoint" && result && !passed(result) ? "failed" : "done", result };
 }
 
 const untouched = ({ lessons }: ModuleRow) => lessons.some(({ state }) => state === "new" || state === "begun");
@@ -52,6 +58,30 @@ export function skillResults(rows: ModuleRow[]) {
       right: results.reduce((sum, { firstRight }) => sum + firstRight, 0), marked: results.reduce((sum, { marked }) => sum + marked, 0),
     };
   });
+}
+
+/** The writing and speaking tasks of the whole course, whatever module they stand in. */
+export function taskCounts(rows: ModuleRow[]) {
+  const lessons = rows.flatMap((module) => module.lessons);
+  const sum = (count: (row: LessonRow) => number) => lessons.reduce((all, row) => all + count(row), 0);
+  return {
+    writing: { done: sum(({ tasksDone }) => tasksDone.writing), total: sum(({ texts }) => texts.length) },
+    speaking: { done: sum(({ tasksDone }) => tasksDone.speaking), total: sum(({ tasks, texts }) => tasks.length - texts.length) },
+    toFinish: sum(({ skipped }) => skipped),
+  };
+}
+
+const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+/** What was finished for the first time in the last seven days, and before that. With its best results: the first ones aren't kept. */
+export function overTime(rows: ModuleRow[], now: Date) {
+  const finished = rows.flatMap((module) => module.lessons).filter(({ doneAt }) => doneAt !== null);
+  const sum = (those: LessonRow[]) => ({
+    lessons: those.length,
+    right: those.reduce((all, { result }) => all + (result?.firstRight ?? 0), 0),
+    marked: those.reduce((all, { result }) => all + (result?.marked ?? 0), 0),
+  });
+  const isNew = ({ doneAt }: LessonRow) => Date.parse(doneAt!) > now.getTime() - WEEK_MS;
+  return { week: sum(finished.filter(isNew)), before: sum(finished.filter((row) => !isNew(row))) };
 }
 
 /**

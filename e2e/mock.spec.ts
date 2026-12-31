@@ -49,6 +49,9 @@ test("the reading paper: any order, kept over a reload, then the result by third
   await expectNoLevel(page);
   await checkAccessibility(page, "a mock exam");
   await main(page).getByRole("link", { name: /^Reading/ }).click();
+  // The line above is on both pages, so wait for the next one.
+  await expect(button(page, "Start the paper")).toBeVisible();
+  await expect(page).toHaveTitle(/: reading/);
   await expect(main(page)).toContainText(INVENTED);
   await checkAccessibility(page, "the start of a paper");
   await button(page, "Start the paper").click();
@@ -101,6 +104,34 @@ test("the reading paper: any order, kept over a reload, then the result by third
   await page.goto(paper("reading"));
   await button(page, "Take this paper again").click();
   await expect(button(page, "Start the paper")).toBeVisible();
+});
+
+test("without a French voice the start of a paper says so before the clock starts, with how to add one and a test", async ({ page }) => {
+  await useVoices(page, ["en-US"]);
+  await premiumLearner(page, paper("listening"));
+  const check = page.getByRole("region", { name: "No French voice found on this device" });
+  await expect(check).toContainText("Without a voice, this paper gives you the texts to read instead");
+  await expect(button(page, "Start the paper")).toBeVisible();
+  await check.getByText("How to add a French voice").click();
+  for (const device of ["Windows", "Mac", "Android", "iPhone or iPad", "Chromebook"]) await expect(check.getByRole("term").filter({ hasText: device })).toBeVisible();
+  await checkAccessibility(page, "how to add a French voice");
+  await button(page, "Test the French voice").click();
+  await expect(check.getByRole("status")).toContainText("Still no French voice.");
+  await page.goto(paper("speaking"));
+  await expect(check).toContainText("you read the examiner’s questions instead of hearing them");
+  await page.goto(paper("reading"));
+  await expect(button(page, "Start the paper")).toBeVisible();
+  await page.waitForTimeout(2_500);
+  await expect(check).toHaveCount(0);
+});
+
+test("with a French voice it can be tried before the paper", async ({ page }) => {
+  await useVoices(page, ["fr-CA"]);
+  await premiumLearner(page, paper("listening"));
+  const check = page.getByRole("region", { name: "Test the sound first" });
+  await button(page, "Test the French voice").click();
+  await expect(check.getByRole("status")).toContainText("That was the French voice.");
+  expect((await spoken(page)).length).toBeGreaterThan(0);
 });
 
 test("the listening paper plays each recording once and never goes back, also after a reload", async ({ page }) => {
@@ -218,7 +249,7 @@ test("a text of a finished paper that was changed on two devices can be chosen a
   await button(page, "Task 3").click();
   await button(page, "Finish the paper").click();
   await page.getByRole("dialog").getByRole("button", { name: "Finish" }).click();
-  await expect(page.getByRole("heading", { name: "1 of 3 tasks done" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "0 of 3 tasks done" })).toBeVisible();
   await page.unroute("**/api/course/**/work**");
   await page.goto("/learn");
   await page.getByRole("link", { name: "Choose which text to keep" }).click();
@@ -280,13 +311,15 @@ test("the writing paper keeps the three texts, and ends with checks and model an
   const { steps } = lessonFile(`${mock.id}-writing`);
   await button(page, "Start the paper").click();
   const box = page.getByRole("textbox", { name: "Your text" });
-  await box.fill("Bonjour Clara");
+  // As long as the task asks for. The second one is only started.
+  const long = `Bonjour Clara ${Array.from({ length: 70 }, () => "ici").join(" ")}`;
+  await box.fill(long);
   await button(page, "Go on to task 2").click();
   await expect(page.getByRole("heading", { name: "Task 2" })).toBeFocused();
   await expect(box).toHaveValue("");
   await box.fill("Mon opinion");
   await button(page, "Task 1").click();
-  await expect(box).toHaveValue("Bonjour Clara");
+  await expect(box).toHaveValue(long);
   await checkAccessibility(page, "the writing paper");
   // Where the browser puts its own colours in place of ours, the current task still shows.
   await page.emulateMedia({ forcedColors: "active" });
@@ -294,12 +327,25 @@ test("the writing paper keeps the three texts, and ends with checks and model an
   expect([await line("Task 1"), await line("Task 2")]).toEqual(["underline", "none"]);
   await page.emulateMedia({ forcedColors: "none" });
   await button(page, "Task 3").click();
+  // The two documents are long: beside the text on a wide screen, and the clock is always in sight.
+  const edges = () => page.evaluate(() => [document.querySelector("textarea")!, document.querySelector(".beside > p")!].map((element) => element.getBoundingClientRect()).map(({ top, left }) => [Math.round(top), Math.round(left)]));
+  await page.setViewportSize({ width: 1280, height: 800 });
+  const [[boxTop, boxLeft], [taskTop, taskLeft]] = await edges();
+  expect(boxLeft).toBeGreaterThan(taskLeft + 400);
+  expect(boxTop - taskTop).toBeLessThan(120);
+  for (const [width, height] of [[1280, 800], [390, 844]]) {
+    await page.setViewportSize({ width, height });
+    await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+    await expect(page.getByRole("timer")).toBeInViewport({ ratio: 1 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  }
   await button(page, "Finish the paper").click();
   await expect(page.getByRole("dialog")).toContainText("1 task has no text yet");
   await page.getByRole("dialog").getByRole("button", { name: "Finish" }).click();
-  await expect(page.getByRole("heading", { name: "2 of 3 tasks done" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "1 of 3 tasks done" })).toBeVisible();
   await expect(main(page)).toContainText("Bonjour Clara");
   await expect(main(page)).toContainText("2 words");
+  await expect(main(page).getByText(/^Started, not done: the task asks for at least/)).toHaveCount(1);
   await expect(main(page)).toContainText("There is no text for this task.");
   for (const step of steps) if (step.type === "write") await expect(main(page)).toContainText(step.modelAnswer.split("\n")[0].slice(0, 12));
   await expectNoLevel(page);

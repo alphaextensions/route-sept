@@ -11,6 +11,7 @@ const signOffs = [
   "à tout à l'heure", "à tout de suite", "à ce soir", "à demain", "à la semaine prochaine",
   "à lundi", "à mardi", "à mercredi", "à jeudi", "à vendredi", "à samedi", "à dimanche",
   "bonne journée", "bonne fin de journée", "bonne soirée", "bonne nuit", "bonne semaine", "bon week-end", "bon weekend",
+  "j'espère te voir", "j'espère vous voir", "j'espère de te voir", "j'espère de vous voir", "hâte de te voir", "hâte de vous voir", "au plaisir de te", "au plaisir de vous",
   "je t'embrasse", "je vous embrasse", "bise", "bises", "bisous", "bien à toi", "bien à vous",
   "amitiés", "amicalement", "cordialement", "salutations",
 ];

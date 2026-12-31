@@ -61,7 +61,7 @@ test("skipped tasks are offered again, and not hidden behind praise", () => {
   expect(all).not.toContain("skipped");
   const some = end({ ...Object.fromEntries(right), w1: { right: false, tries: 1 }, s1: { right: false, tries: 1 } });
   expect(some).not.toContain("Every answer");
-  expect(some).toContain("You skipped 2 tasks");
+  expect(some).toContain("2 tasks aren’t done yet: skipped, or shorter than asked");
   const list = some.slice(some.indexOf('id="skipped"'));
   expect(list).toContain("Écrivez à un ami.");
   expect(list).toContain("Présentez-vous.");

@@ -97,6 +97,8 @@ export function SpeakingQuestion({
   const [ending, setEnding] = useState<"limit" | "hidden" | null>(null);
 
   const [asking, setAsking] = useState<InterviewState | null>(null);
+  /** The question that was being answered when the interview stopped before its last one. */
+  const [stoppedAt, setStoppedAt] = useState<number | null>(null);
 
   const words = interview && interviewWords(interview, replies);
 
@@ -150,6 +152,7 @@ export function SpeakingQuestion({
 
   const onAsked = useEffectEvent(() => {
     complete.current = true;
+    setStoppedAt(null);
     if (phase === "answering") stopAloud(true);
     else void current.current?.stop();
   });
@@ -157,7 +160,10 @@ export function SpeakingQuestion({
   useEffect(() => {
     if (!speakingNow || !interview) return;
     complete.current = false;
-    const talk = createInterview({ questions: interview, ask: askAloud, onChange: setAsking, onEnd: onAsked });
+    const talk = createInterview({ questions: interview, ask: askAloud, onChange: (state) => {
+      setAsking(state);
+      setStoppedAt(state.index + 1);
+    }, onEnd: onAsked });
     talk.start();
     return () => {
       talk.stop();
@@ -256,6 +262,7 @@ export function SpeakingQuestion({
       : ending === "hidden"
         ? "The recording stopped when this page was out of sight. "
         : "";
+  const early = interview && stoppedAt !== null && stoppedAt < interview.length ? `You stopped at ${replies ? "reply" : "question"} ${stoppedAt} of ${interview.length}, so the others didn’t come. ` : "";
   function messageText(): string {
     if (waiting && !microphone) {
       return canRecord()
@@ -265,11 +272,11 @@ export function SpeakingQuestion({
     if (phase === "recorded") {
       if (lost) return "We can’t use your microphone now. Your last recording is still here.";
       if (!take?.url) return `${ended}Nothing was recorded. You can record it again or go on.`;
-      return ended + (take.speech ? "Your answer is recorded." : "We couldn’t measure this one. You can record it again or go on.");
+      return ended + early + (take.speech ? "Your answer is recorded." : "We couldn’t measure this one. You can record it again or go on.");
     }
     if (phase === "answered") {
       if (lost) return "We can’t use your microphone. You can still go on with the answer you gave aloud.";
-      return ended || "You answered aloud.";
+      return ended + early || "You answered aloud.";
     }
     return "";
   }

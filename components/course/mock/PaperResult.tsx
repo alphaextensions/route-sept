@@ -14,7 +14,7 @@ import { languagesOf } from "@/lib/course/language";
 import { byThird, type NextModule } from "@/lib/course/mocks";
 import type { Answers } from "@/lib/course/progress";
 import type { Result } from "@/lib/course/result";
-import { countWords } from "@/lib/exam/words";
+import { countWords, isLongEnough } from "@/lib/exam/words";
 import { Checklist } from "../Checklist";
 import { LessonText } from "../LessonText";
 import { ReportProblem } from "../ReportProblem";
@@ -24,7 +24,7 @@ import { questionLang, questionText, ReadingText, Script } from "../Script";
 import { ModelAnswer } from "../steps/Write";
 import type { PaperRun } from "./paper-run";
 import type { PartProps } from "./PaperPlayer";
-import { INVENTED, MODEL, NO_LEVEL } from "./words";
+import { EXCHANGE, INVENTED, MODEL, NO_LEVEL, WHY_NO_LEVEL } from "./words";
 import { useTaskText } from "./WritingTasks";
 
 /** What comes of a paper. Never a score in exam points or a level. */
@@ -91,6 +91,7 @@ export function PaperResult(props: PartProps & {
           </>
         )}
         <p>{NO_LEVEL}</p>
+        {marked && <p>{WHY_NO_LEVEL}</p>}
         <p className="text-muted">{INVENTED}</p>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
           <Link href={`/learn/${paper.mockId}`} prefetch={false} className="btn max-sm:w-full">
@@ -188,6 +189,7 @@ function Written({ step, ...props }: PartProps & { step: Extract<Step, { type: "
             {text}
           </p>
           <p className="text-muted">{wordsText(countWords(text))}. Not scored.</p>
+          {!isLongEnough(text, step) && <p className="font-bold">Started, not done: the task asks for at least {step.minWords} words.</p>}
           <Tips tips={tipsForWriting(text, step)} looked={checksMade(text, step)} of={id}>
             {checksLimit(true)}
           </Tips>
@@ -239,7 +241,7 @@ function Spoken({ step, did, recording }: { step: Extract<Step, { type: "speak" 
           ))}
         </ul>
       </section>
-      <ModelAnswer id={`model-${step.id}`} of={id} text={step.modelAnswer}>{`${MODEL} Yours can be different: compare the ideas.`}</ModelAnswer>
+      <ModelAnswer id={`model-${step.id}`} of={id} text={step.modelAnswer}>{step.task === 2 ? EXCHANGE : `${MODEL} Yours can be different: compare the ideas.`}</ModelAnswer>
     </section>
   );
 }

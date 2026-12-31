@@ -30,6 +30,7 @@ import { Speak } from "./steps/Speak";
 import { Teach } from "./steps/Teach";
 import { Write } from "./steps/Write";
 import { createCourseOutbox, UnsentNotice } from "./UnsentWork";
+import { usesVoice, VoiceCheck } from "./VoiceCheck";
 
 export type LessonForPlayer = {
   id: string;
@@ -194,6 +195,9 @@ export function LessonPlayer({
           {step && notice && <SaveNotice notice={notice} work="Your answers are" />}
         </UnsentNotice>
 
+        {started && step && position === 0 && usesVoice(steps) && (
+          <VoiceCheck without="Parts of this lesson are read aloud. Without a voice you get their text to read instead, so you don’t practise listening." />
+        )}
         <div ref={screen} inert={!started} className="flex flex-col gap-6">
           {step ? (
             <>
@@ -299,7 +303,7 @@ function StepScreen({
     case "read":
       return <Read step={step} {...marked} />;
     case "write":
-      return <Write step={step} lessonId={lessonId} saved={texts[step.id] ?? noText} storage={storage} api={work} backTo={backTo} onDraft={onDraft} onNext={() => leave(true)} onSkip={() => leave(false)} />;
+      return <Write step={step} lessonId={lessonId} saved={texts[step.id] ?? noText} storage={storage} api={work} backTo={backTo} onDraft={onDraft} onNext={leave} onSkip={() => leave(false)} />;
     case "speak":
       return <Speak step={step} extra={extra} onNext={() => leave(true)} onSkip={() => leave(false)} />;
   }

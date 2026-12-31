@@ -16,7 +16,7 @@ const stops = [
   {
     title: "Sit the whole exam",
     text: "Take full practice exams, all four papers against the clock, until the real one feels familiar.",
-    ready: null,
+    ready: `${all.mocks} mock exams, open with premium`,
   },
 ];
 
@@ -48,7 +48,7 @@ export function Journey() {
             <div>
               <h3 className="font-display text-2xl font-extrabold">{title}</h3>
               <p className="mt-2">{text}</p>
-              <p className={`mt-2 font-bold ${ready ? "text-spruce" : "text-muted"}`}>{ready ?? "We’re building this"}</p>
+              <p className={`mt-2 font-bold text-spruce`}>{ready}</p>
             </div>
           </li>
         ))}

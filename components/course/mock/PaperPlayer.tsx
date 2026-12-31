@@ -10,8 +10,8 @@ import { learnerStorage, readObject } from "@/components/test-runner/learner-sto
 import { PlaceContext } from "@/components/test-runner/place";
 import { isMarked, isTask } from "@/content/course/steps";
 import { minutesText } from "@/lib/course/time";
+import { isLongEnough } from "@/lib/exam/words";
 import { withExtra } from "@/lib/exam/extra-time";
-import { NO_REPLIES } from "../interview";
 import { createCourseApi } from "../api";
 import { createLessonSession } from "../lesson-session";
 import { isLost, emptyOutbox, workKey } from "../outbox";
@@ -24,14 +24,15 @@ import { answersOf, createPaperRun, isResultOf } from "./paper-run";
 import { PaperResult } from "./PaperResult";
 import { ListeningQuestions, ReadingQuestions } from "./Questions";
 import { SpeakingTasks } from "./SpeakingTasks";
-import { HOW, INVENTED, NO_LEVEL, noText, type PaperProps } from "./words";
+import { VoiceCheck } from "../VoiceCheck";
+import { HOW, INVENTED, NO_LEVEL, NO_VOICE, noText, type PaperProps } from "./words";
 import { OldText, WritingTasks } from "./WritingTasks";
 
 /** How long a warning of the clock stays in sight. */
 const WARNING_MS = 15_000;
 
 /** One paper of a mock exam: its start, the paper itself against its clock, and what comes of it. */
-export function PaperPlayer({ userId, seed, paper, saved, texts, extra, modules }: PaperProps) {
+export function PaperPlayer({ userId, seed, paper, saved, texts, extra, modules, withReplies }: PaperProps) {
   const { id, skill, steps, title, mockId } = paper;
   const [api] = useState(() => createCourseApi(userId, id));
   const [storage] = useState(() => learnerStorage(userId));
@@ -65,8 +66,9 @@ export function PaperPlayer({ userId, seed, paper, saved, texts, extra, modules 
     const { choices } = sitting.getState()!;
     sitting.end(timeUp);
     const written = (step: string) => ((readObject(storage, workKey(id, step)) as { text?: string }).text ?? texts[step]?.text ?? "").trim();
-    // A task is done when there is something of it.
-    session.finish(answersOf(steps, skill === "writing" ? Object.fromEntries(steps.map(({ id }) => [id, written(id) ? 0 : 1])) : choices));
+    // As in the lessons, a text is done when it is as long as the task asks for at least.
+    const texted = steps.flatMap((step) => (step.type === "write" ? [[step.id, isLongEnough(written(step.id), step) ? 0 : 1]] : []));
+    session.finish(answersOf(steps, skill === "writing" ? Object.fromEntries(texted) : choices));
   }
   const checkTime = useEffectEvent(() => {
     if (phase === "paper" && sitting.isOver()) end(true);
@@ -168,7 +170,8 @@ export function PaperPlayer({ userId, seed, paper, saved, texts, extra, modules 
   return (
     <PlaceContext value={{ home: `/learn/${id}`, stillRunning: "", lastButton: "", done: "", ready: { text: "", link: "" }, after: () => "/learn" }}>
       <main className="lesson mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-5 pt-3 pb-10">
-        <header>
+        {/* The clock stays in sight, unless the screen is so low that it would cover the text. */}
+        <header className={phase === "paper" && run!.endsAt !== null ? "paper-clock" : undefined}>
           {phase !== "paper" && (
             <Link href={`/learn/${mockId}`} prefetch={false} className="link">
               {title}
@@ -193,7 +196,7 @@ export function PaperPlayer({ userId, seed, paper, saved, texts, extra, modules 
         </UnsentNotice>
         <div ref={screen} inert={!state.started} className="flex flex-col gap-6">
           {phase === "start" ? (
-            <Start {...props} extra={extra} onBegin={begin} />
+            <Start {...props} extra={extra} withReplies={withReplies} onBegin={begin} />
           ) : phase === "result" ? (
             <PaperResult
               {...props}
@@ -241,23 +244,38 @@ export type PartProps = Pick<PaperProps, "paper" | "seed" | "texts"> & {
   troubles: Troubles;
 };
 
-function Start({ extra, onBegin, ...props }: PartProps & Pick<PaperProps, "extra"> & { onBegin: () => void }) {
+function Start({ extra, withReplies, onBegin, ...props }: PartProps & Pick<PaperProps, "extra" | "withReplies"> & { onBegin: () => void }) {
   const { skill, minutes, steps } = props.paper;
   const time = Math.round(withExtra(minutes * 60, extra) / 60);
   const alone = steps.some((step) => step.type === "speak" && step.task === 2 && !step.questions);
-  const how = alone ? [...HOW[skill], `In task 2 you ask the questions. ${NO_REPLIES}`] : HOW[skill];
   return (
     <>
       <h2 tabIndex={-1} className="text-2xl sm:text-3xl">
         {skill === "speaking" ? `About ${minutesText(time)}, with a clock for each task` : `${minutesText(time)}, against the clock`}
       </h2>
       <ul className="grid list-disc gap-2 pl-5 text-lg">
-        {how.map((line) => (
+        {HOW[skill].map((line) => (
           <li key={line}>{line}</li>
         ))}
+        {alone && (
+          <li>
+            In task 2 you find the questions yourself, as in the exam, so nobody here can know what to reply: pause after each one and imagine the answer.
+            {withReplies && (
+              <>
+                {" "}
+                To practise with an examiner who replies, do{" "}
+                <Link href={`/learn/${withReplies.lesson}`} prefetch={false} className="font-bold text-spruce underline underline-offset-4">
+                  module {withReplies.number}
+                </Link>
+                .
+              </>
+            )}
+          </li>
+        )}
         {skill !== "speaking" && <li>The clock doesn’t stop when you close the page. You can come back on this device until the time is up.</li>}
         <li>{skill === "listening" || skill === "reading" ? "You see what was right only at the end, with an explanation for every question." : "Choose a quiet time: it is best done in one sitting."}</li>
       </ul>
+      {NO_VOICE[skill] && <VoiceCheck always without={NO_VOICE[skill]} />}
       <p className="note">{INVENTED}</p>
       <p>{NO_LEVEL}</p>
       <ExtraTimeNote extra={extra} />
