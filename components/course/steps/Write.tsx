@@ -17,7 +17,7 @@ import { workKey } from "../outbox";
 import { SaveNotice } from "../SaveNotice";
 import { saveText } from "../save-text";
 import { stepNames } from "../step-names";
-import { Continue, StepTitle, type StepProps } from "./parts";
+import { Continue, MainAction, StepTitle, type StepProps } from "./parts";
 
 const forms = { 1: "A message", 2: "An article", 3: "Two opinions, then yours" };
 
@@ -90,7 +90,8 @@ export function Write({
         </section>
       ) : (
         <TextBox ref={box} text={text} onChange={draft.change} readOnly={!state} minWords={step.minWords} maxWords={step.maxWords}>
-          <p className="text-muted">{saveText(unsent, stuck)}</p>
+          {/* Before the device has been read, there may be a text that isn't saved. */}
+          <p className="text-muted">{state && saveText(unsent, stuck)}</p>
         </TextBox>
       )}
       <div role="status" className="empty:sr-only">
@@ -132,15 +133,15 @@ export function Write({
             </ul>
           </fieldset>
           <ModelAnswer text={step.modelAnswer}>One good way to do this task, to compare with yours.</ModelAnswer>
-          <div>
-            <Continue onNext={onNext} />
-          </div>
+          <Continue onNext={onNext} />
         </>
       ) : (
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-          <button type="button" onClick={finish} disabled={!state} className="btn max-sm:w-full">
-            I’m done writing
-          </button>
+        <div className="step-row flex flex-wrap items-center gap-x-5 gap-y-2">
+          <MainAction>
+            <button type="button" onClick={finish} disabled={!state} className="btn max-sm:w-full">
+              I’m done writing
+            </button>
+          </MainAction>
           <button type="button" onClick={onNext} className="link cursor-pointer">
             Skip this task for now
           </button>

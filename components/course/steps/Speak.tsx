@@ -5,7 +5,7 @@ import { unbroken } from "@/components/French";
 import type { Step } from "@/content/course/steps";
 import { LessonText } from "../LessonText";
 import { stepNames } from "../step-names";
-import { StepTitle, type StepProps } from "./parts";
+import { MainAction, StepTitle, type StepProps } from "./parts";
 import { ModelAnswer } from "./Write";
 
 /** A speaking task with the initial test's recorder. The recording stays in this page's memory. Not scored. */
@@ -57,10 +57,12 @@ export function Speak({ step, onNext }: StepProps<Extract<Step, { type: "speak" 
           You have {timeText(step.prepSeconds)} to prepare, then up to {timeText(step.seconds)} to speak.
         </p>
         {ideas}
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-          <button type="button" onClick={() => setStarted(true)} className="btn max-sm:w-full">
-            Start preparing
-          </button>
+        <div className="step-row flex flex-wrap items-center gap-x-5 gap-y-2">
+          <MainAction>
+            <button type="button" onClick={() => setStarted(true)} className="btn max-sm:w-full">
+              Start preparing
+            </button>
+          </MainAction>
           {skip}
         </div>
       </>

@@ -7,7 +7,7 @@ export type Mark = "right" | "accents" | "wrong";
 
 /** One form for the apostrophes, hyphens and split accents that keyboards write in several ways. */
 const sameSigns = (text: string) =>
-  text.normalize("NFC").replace(/[‘’ʼ´`′]/g, "'").replace(/'\s+/g, "'").replace(/[‐‑–]/g, "-");
+  text.normalize("NFC").replace(/[‘’ʼ´`′]/g, "'").replace(/'\s+/g, "'").replace(/[‐‑]/g, "-");
 
 const withoutAccents = (text: string) =>
   text.normalize("NFD").replace(/\p{M}/gu, "").replace(/œ/g, "oe").replace(/æ/g, "ae");
@@ -18,9 +18,11 @@ function compare(given: string, right: string): Mark {
   return withoutAccents(given) === withoutAccents(right) ? "accents" : "wrong";
 }
 
+const trimmed = (text: string) => text.replace(/^[\s«"“”]+|[\s.,;:!?…»"“”]+$/g, "");
+/** Without single quotation marks, which look like apostrophes: only when there is one at each end. */
+const unquoted = (text: string) => /^'([^]*)'$/.exec(text)?.[1] ?? text;
 /** Without the quotation marks around an answer and the punctuation after it. */
-const answerOf = (text: string) =>
-  sameSigns(text).toLowerCase().replace(/\s+/g, " ").replace(/^[\s«"“”]+|[\s.,;:!?…»"“”]+$/g, "");
+const answerOf = (text: string) => trimmed(unquoted(trimmed(sameSigns(text).toLowerCase().replace(/–/g, "-").replace(/\s+/g, " "))));
 
 export function checkTyped(given: string, accepted: string[]): Mark {
   const answer = answerOf(given);
@@ -30,15 +32,19 @@ export function checkTyped(given: string, accepted: string[]): Mark {
 }
 
 const wordsOf = (text: string) =>
-  sameSigns(text).split(/[\s.,;:!?…«»“”"()—]+/).filter((word) => /[\p{L}\p{N}]/u.test(word));
+  unquoted(trimmed(sameSigns(text))).split(/[\s.,;:!?…«»“”"()—]+/).filter((word) => /[\p{L}\p{N}]/u.test(word));
 
 /**
  * `words` are the words of the dictated text, without punctuation, each marked by what the learner typed for it.
  * A missing or extra word makes the result wrong but doesn't shift the words after it.
  */
 export function checkDictation(given: string, text: string): { result: Mark; words: { word: string; ok: Mark }[] } {
-  const target = wordsOf(text);
-  const typed = wordsOf(given).map((word) => word.toLowerCase());
+  const target = wordsOf(text).flatMap((word) => word.split("–")).filter(Boolean);
+  // An en dash stands between words, but some keyboards write it for the hyphen inside one.
+  const typed = wordsOf(given.toLowerCase()).flatMap((word) => {
+    const joined = word.replace(/–/g, "-");
+    return target.some((other) => compare(joined, other.toLowerCase()) !== "wrong") ? [joined] : word.split("–").filter(Boolean);
+  });
   const mark = (i: number, j: number) => compare(typed[j], target[i].toLowerCase());
 
   // best[i][j]: the best pairing, in order, of target[i] and typed[j] on. More pairs win, then more exact ones.

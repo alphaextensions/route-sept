@@ -33,10 +33,15 @@ export function StepTitle({ kind, id, children }: { kind: string; id?: string; c
   );
 }
 
+/** Holds the button that leads on. In a lesson on a phone it stays in sight above the bar, however long the step is: see globals.css. */
+export const MainAction = ({ children }: { children: ReactNode }) => <div className="step-main max-sm:w-full">{children}</div>;
+
 export const Continue = ({ onNext }: { onNext: () => void }) => (
-  <button type="button" onClick={onNext} className="btn max-sm:w-full sm:min-w-40">
-    Continue
-  </button>
+  <MainAction>
+    <button type="button" onClick={onNext} className="btn max-sm:w-full sm:min-w-40">
+      Continue
+    </button>
+  </MainAction>
 );
 
 /** The state of a marked step: null until it is checked. */
@@ -97,19 +102,21 @@ export function CheckButtons({
 }) {
   const [asked, setAsked] = useState(false);
   return (
-    <div className="grid gap-3">
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-        <button
-          type="submit"
-          aria-disabled={!ready}
-          onClick={(event) => {
-            setAsked(!ready);
-            if (!ready) event.preventDefault();
-          }}
-          className="btn max-sm:w-full sm:min-w-40"
-        >
-          Check
-        </button>
+    <div className="step-row grid gap-3">
+      <div className="step-row flex flex-wrap items-center gap-x-5 gap-y-2">
+        <MainAction>
+          <button
+            type="submit"
+            aria-disabled={!ready}
+            onClick={(event) => {
+              setAsked(!ready);
+              if (!ready) event.preventDefault();
+            }}
+            className="btn max-sm:w-full sm:min-w-40"
+          >
+            Check
+          </button>
+        </MainAction>
         {onShow && (
           <button type="button" onClick={onShow} className="link cursor-pointer">
             Show me the answer
@@ -152,7 +159,7 @@ export function Feedback({
   useEffect(() => box.current!.focus(), []);
   const right = mark === "right";
   return (
-    <div className="grid gap-5">
+    <div className="flex flex-col gap-5">
       <div
         ref={box}
         tabIndex={-1}
@@ -179,7 +186,7 @@ export function Feedback({
           )}
         </div>
       </div>
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+      <div className="step-row flex flex-wrap items-center gap-x-5 gap-y-2">
         <Continue onNext={onNext} />
         {!right && (
           <button type="button" onClick={onAgain} className="btn btn-quiet max-sm:w-full">

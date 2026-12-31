@@ -23,9 +23,7 @@ export function Teach({ step, onNext }: StepProps<Extract<Step, { type: "explain
           <PhraseList phrases={step.examples} />
         </section>
       )}
-      <div>
-        <Continue onNext={onNext} />
-      </div>
+      <Continue onNext={onNext} />
     </>
   );
 }

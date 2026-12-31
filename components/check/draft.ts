@@ -149,12 +149,14 @@ export function createDraft({
   let timer: ReturnType<typeof setTimeout> | undefined;
   /** The revision on its way to the server; 0 when there is none. */
   let sending = 0;
+  /** The newest revision that was sent, or has its time set. */
+  let planned = 0;
   /** True when there is nothing more to send for now, or no point in trying again by itself. */
   async function save(): Promise<boolean> {
     refresh();
     while (waiting()) {
       const { text, rev, seen } = current;
-      sending = rev;
+      sending = planned = rev;
       try {
         const stored = await api.saveDraft(checkId, { body: text, rev, base: seen.rev, writer: deviceId(storage) });
         receive(stored, text);
@@ -182,6 +184,16 @@ export function createDraft({
   function flush() {
     clearTimeout(timer);
     if (waiting()) saves.run();
+  }
+  function sendAfterPause() {
+    planned = current.rev;
+    clearTimeout(timer);
+    timer = setTimeout(saves.run, PAUSE_MS);
+  }
+  /** Takes over what another tab has typed since, and sends it once that tab pauses: it may be gone by then. */
+  function follow() {
+    refresh();
+    if (waiting() && current.rev > planned) sendAfterPause();
   }
   /** The page may be gone in a moment, so the newest text doesn't wait for a save that is on its way. */
   function leave() {
@@ -222,7 +234,10 @@ export function createDraft({
       leave();
       saves.stop();
     },
+    /** The text is gone from the device, and nothing more of it is sent. */
+    forget: close,
     refresh,
+    follow,
     leave,
     look: () => void look(),
     change(text: string) {
@@ -230,8 +245,7 @@ export function createDraft({
       refresh();
       keep({ text, rev: current.rev + 1, startedAt: current.startedAt ?? Date.now() });
       update({ submitNotice: null });
-      clearTimeout(timer);
-      timer = setTimeout(saves.run, PAUSE_MS);
+      sendAfterPause();
     },
     /** Keeps the text here or the other device's, as a change to both. */
     choose(choice: "mine" | "other") {

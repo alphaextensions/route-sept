@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useEffectEvent, useRef, useState, useSyncExternalStore } from "react";
 import { withFrench } from "@/components/French";
+import { isUnsent } from "@/components/check/draft";
 import { learnerStorage } from "@/components/test-runner/learner-storage";
 import { PlaceContext } from "@/components/test-runner/place";
 import { isMarked, type LessonFile, type Step } from "@/content/course/steps";
@@ -11,7 +12,7 @@ import type { Progress } from "@/lib/course/progress";
 import { createCourseApi, type CourseApi } from "./api";
 import { createLessonSession, type LessonSession, type LessonState } from "./lesson-session";
 import { LessonEnd } from "./LessonEnd";
-import { emptyOutbox } from "./outbox";
+import { emptyOutbox, isLost, workKey } from "./outbox";
 import { ReportProblem } from "./ReportProblem";
 import { saveText } from "./save-text";
 import { SaveNotice } from "./SaveNotice";
@@ -83,12 +84,12 @@ export function LessonPlayer({
 
   const openStep = useCallback(() => ({ lesson: id, step: steps[session.getState().position]?.id ?? null }), [id, steps, session]);
   useEffect(() => {
-    /** A link to one step of this lesson, which the learner has been at. */
+    /** A link to one step of this lesson: one that the learner has been at, or has a text for, from before they started it again. */
     const followLink = () => {
       const at = steps.findIndex((step) => `#${step.id}` === location.hash);
       if (at < 0) return;
       history.replaceState(history.state, "", location.pathname);
-      if (at <= session.getState().step) session.goTo(at);
+      if (at <= session.getState().step || isUnsent(storage, workKey(id, steps[at].id))) session.goTo(at);
     };
     session.start();
     followLink();
@@ -113,7 +114,7 @@ export function LessonPlayer({
       session.stop();
       outbox.stop();
     };
-  }, [session, outbox, openStep, steps]);
+  }, [session, outbox, openStep, steps, id, storage]);
 
   // A new step starts at its top, in silence. Not when the page opens, where nothing has moved yet.
   const shown = useRef<string>(null);
@@ -136,16 +137,16 @@ export function LessonPlayer({
   const unsent = unsaved || left.unsent;
   return (
     <PlaceContext value={{ home: `/learn/${id}`, stillRunning: "", lastButton: "", done: "", ready: { text: "", link: "" }, after: () => "/learn" }}>
-      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-5 pt-3 pb-10">
+      <main className="lesson mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-5 pt-3 pb-10">
         <header className="grid gap-2">
           <div className="flex items-center justify-between gap-4">
             <Link href="/learn" prefetch={false} className="link">
               The course
             </Link>
-            {/* Nothing to save yet when the lesson has only just been opened. */}
-            {(unsent || state.step > 0 || Object.keys(state.answers).length > 0) && (
+            {/* Not before the device has been read. And there is nothing to save yet when the lesson has only just been opened. */}
+            {started && (unsent || state.step > 0 || Object.keys(state.answers).length > 0) && (
               <p className="text-sm text-muted">
-                {saveText(unsent, stuck || !!notice || left.items.some((item) => item.notice || item.conflict))}
+                {saveText(unsent, stuck || !!notice || left.items.some((item) => !isLost(item) && (item.notice || item.conflict)))}
               </p>
             )}
           </div>
@@ -167,7 +168,7 @@ export function LessonPlayer({
                 {steps.map((other, i) => (
                   <span
                     key={other.id}
-                    className={`h-1.5 flex-1 rounded-full ${i === position ? "bg-text" : i < Math.max(position, state.step) ? "bg-spruce" : "bg-line"}`}
+                    className={`h-1.5 flex-1 rounded-full ${i === position ? "bg-text" : i < state.step ? "bg-spruce" : "bg-line"}`}
                   />
                 ))}
               </div>
@@ -175,14 +176,13 @@ export function LessonPlayer({
           )}
         </header>
 
-        <div role="status" className="grid gap-3 empty:sr-only">
+        {/* Not the same reason twice. */}
+        <UnsentNotice outbox={outbox} items={left.items} hide={!!notice}>
           {state.startedElsewhere && (
             <p className="note">You started this lesson again on another device, so this page now shows that new run.</p>
           )}
           {step && notice && <SaveNotice notice={notice} work="Your answers are" />}
-          {/* Not the same reason twice. */}
-          <UnsentNotice items={notice ? left.items.filter(({ conflict }) => conflict) : left.items} />
-        </div>
+        </UnsentNotice>
 
         <div ref={screen} inert={!started} className="flex flex-col gap-6">
           {step ? (
@@ -210,7 +210,7 @@ export function LessonPlayer({
                       Previous step
                     </button>
                   )}
-                  {position < state.step && (
+                  {position !== state.step && (
                     <button type="button" onClick={() => session.goTo(state.done ? steps.length : state.step)} className="link cursor-pointer">
                       {state.done ? "Back to the result" : "Back to where I was"}
                     </button>

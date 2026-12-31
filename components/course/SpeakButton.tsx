@@ -1,10 +1,10 @@
 "use client";
 
 import { useState, useSyncExternalStore, type ReactNode } from "react";
-import { onVoices, speaker, voiceStatus, type Line, type Outcome } from "./speak-text";
+import { speaker, type Line, type Outcome } from "./speak-text";
 
 /** Whether the device can read French aloud. The server can't know. */
-export const useVoice = () => useSyncExternalStore(onVoices, voiceStatus, () => "unknown" as const);
+export const useVoice = () => useSyncExternalStore(speaker.onVoices, speaker.voiceStatus, () => "unknown" as const);
 
 /** Reads French aloud. Pressed while it reads, it stops. `onDone`: how it ended. */
 export function SpeakButton({

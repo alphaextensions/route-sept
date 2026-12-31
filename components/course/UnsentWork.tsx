@@ -1,11 +1,12 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { learnerStorage } from "@/components/test-runner/learner-storage";
 import { PlaceContext } from "@/components/test-runner/place";
 import { createCourseApi } from "./api";
-import { createOutbox, emptyOutbox, type OutboxItem } from "./outbox";
+import { LostWork, WorkRemoved } from "./LostWork";
+import { createOutbox, emptyOutbox, isLost, type Outbox, type OutboxItem } from "./outbox";
 import { createReviewApi } from "./review-api";
 import { SaveNotice } from "./SaveNotice";
 
@@ -21,31 +22,47 @@ export function createCourseOutbox(userId: string, onSent?: () => void) {
   });
 }
 
-/** What of earlier lessons isn't saved yet, and what the learner can do about it. */
-export function UnsentNotice({ items }: { items: OutboxItem[] }) {
-  const isGone = ({ notice }: OutboxItem) => notice === "locked" || notice === "missing";
-  const failed = items.find((item) => item.notice && !isGone(item));
+/**
+ * What of earlier lessons isn't saved yet, and what the learner can do about it. `children`: what the page has to say about its
+ * own work, before that. `hide`: the page gives the reason already, so only a choice between two texts is left to show.
+ */
+export function UnsentNotice({ outbox, items: all, hide, children }: { outbox: Outbox; items: OutboxItem[]; hide?: boolean; children?: ReactNode }) {
+  const [removed, setRemoved] = useState(false);
+  const items = hide ? all.filter(({ conflict }) => conflict) : all;
+  const lost = items.some(isLost);
+  const failed = items.find((item) => item.notice && !isLost(item));
   return (
     <>
-      {items.some(isGone) && (
-        <p className="note">
-          Some work from an earlier lesson can’t be saved, because that lesson isn’t open to you any more. It is still on this device.
-        </p>
+      <div role="status" className="grid gap-3 empty:sr-only">
+        {children}
+        {lost && (
+          <p className="note">
+            Some work from an earlier lesson can’t be saved, because that lesson has changed or isn’t open to you any more. It is still
+            on this device, and is sent if the lesson opens to you again.
+          </p>
+        )}
+        {failed && (
+          <SaveNotice notice={failed.notice!} work={failed.lesson === null ? "Your answers from the review are" : "Work from an earlier lesson is"} />
+        )}
+        {items
+          .filter(({ conflict }) => conflict)
+          .map(({ lesson, step }) => (
+            <div key={`${lesson} ${step}`} className="note">
+              <p>A text of yours was also changed on another device. Both are safe, and this one is not saved until you choose.</p>
+              {/* A full load: the lesson asks the server for the other text. */}
+              <a href={`/learn/${lesson}#${step}`} className="link">
+                Choose which text to keep
+              </a>
+            </div>
+          ))}
+      </div>
+      {lost ? (
+        <div>
+          <LostWork outbox={outbox} onGone={() => setRemoved(true)} />
+        </div>
+      ) : (
+        removed && <WorkRemoved />
       )}
-      {failed && (
-        <SaveNotice notice={failed.notice!} work={failed.lesson === null ? "Your answers from the review are" : "Work from an earlier lesson is"} />
-      )}
-      {items
-        .filter(({ conflict }) => conflict)
-        .map(({ lesson, step }) => (
-          <div key={`${lesson} ${step}`} className="note">
-            <p>A text of yours was also changed on another device. Both are safe, and this one is not saved until you choose.</p>
-            {/* A full load: the lesson asks the server for the other text. */}
-            <a href={`/learn/${lesson}#${step}`} className="link">
-              Choose which text to keep
-            </a>
-          </div>
-        ))}
     </>
   );
 }
@@ -66,9 +83,7 @@ export function UnsentWork({ userId }: { userId: string }) {
   }, [outbox]);
   return (
     <PlaceContext value={{ home: "/learn", stillRunning: "", lastButton: "", done: "", ready: { text: "", link: "" }, after: () => "/learn" }}>
-      <div role="status" className="grid gap-3 empty:sr-only">
-        <UnsentNotice items={items} />
-      </div>
+      <UnsentNotice outbox={outbox} items={items} />
     </PlaceContext>
   );
 }

@@ -227,6 +227,31 @@ html[data-signed-in] .site-nav-link[aria-current] {
   }
 }
 
+/*
+ * In a lesson on a phone, the button that leads on stays in sight above the bar until its own place in the step is reached.
+ * It moves within its parent, so the rows between it and the step are taken out of the layout. Not on a screen that is too low.
+ */
+@media (max-width: 47.99rem) and (min-height: 32rem) {
+  html[data-signed-in] .lesson .step-row {
+    display: contents;
+  }
+  html[data-signed-in] .lesson .step-main {
+    position: sticky;
+    z-index: 10;
+    /* A little under the bar, or a line of text shows between them. */
+    bottom: calc(4rem + env(safe-area-inset-bottom));
+    /* From edge to edge of the screen, so that no text shows beside it. */
+    width: 100vw;
+    align-self: start;
+    margin: -0.5rem -1.25rem;
+    padding: 1rem 1.25rem 0.5rem;
+    background: linear-gradient(transparent, var(--background) 0.75rem);
+  }
+  html[data-signed-in]:has(.lesson .step-main) {
+    scroll-padding-bottom: calc(10rem + env(safe-area-inset-bottom));
+  }
+}
+
 /* On the landing page the header stays in view, with its sections and the way into the test. */
 .landing-nav,
 .landing-start {

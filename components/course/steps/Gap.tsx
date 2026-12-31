@@ -16,7 +16,7 @@ export function Gap({ step, answered, slipped, onSlip, onAnswer, onNext }: Typed
   const [before, after] = unbroken(step.sentence).split("___");
   return (
     <form
-      className="grid gap-5"
+      className="flex flex-col gap-5"
       onSubmit={(event) => {
         event.preventDefault();
         if (!typed.trim() || mark) return;

@@ -109,7 +109,9 @@ test("it fails when the device reports an error, never starts, or has no French 
   await expect(silent).resolves.toBe("failed");
 
   const english = device([voice("en-CA")]);
-  await expect(speakerOn(english).speak([{ text: "Un." }])).resolves.toBe("failed");
+  const none = speakerOn(english).speak([{ text: "Un." }]);
+  await vi.advanceTimersByTimeAsync(2_000);
+  await expect(none).resolves.toBe("failed");
   expect(english.spoken).toEqual([]);
 });
 
@@ -138,4 +140,44 @@ test("while it waits for voices it can be stopped, and it gives up when none com
   slow.list([voice("fr-FR")]);
   await vi.advanceTimersByTimeAsync(0);
   expect(slow.spoken).toEqual([]);
+});
+
+test("a device that lists its other voices first is given time for the French ones", async () => {
+  const slow = device([voice("en-CA")]);
+  const speaker = speakerOn(slow);
+  const stop = speaker.onVoices(() => {});
+  expect(speaker.voiceStatus()).toBe("unknown");
+  const done = speaker.speak([{ text: "Un." }]);
+  await vi.advanceTimersByTimeAsync(1_500);
+  slow.list([voice("en-CA"), voice("fr-FR")]);
+  expect(speaker.voiceStatus()).toBe("yes");
+  slow.start();
+  slow.end();
+  await expect(done).resolves.toBe("ended");
+  stop();
+});
+
+test("while a press waits for the voices, the page isn't told that there are none", async () => {
+  const slow = device([]);
+  const speaker = speakerOn(slow);
+  const told: string[] = [];
+  const stop = speaker.onVoices(() => void told.push(speaker.voiceStatus()));
+  await vi.advanceTimersByTimeAsync(1_500);
+  const press = speaker.speak([{ text: "Un." }]);
+  // The page has waited 2 seconds by now, but the press has not.
+  await vi.advanceTimersByTimeAsync(1_000);
+  expect(speaker.voiceStatus()).toBe("unknown");
+  expect(told).not.toContain("no");
+  await vi.advanceTimersByTimeAsync(1_000);
+  await expect(press).resolves.toBe("failed");
+  expect(speaker.voiceStatus()).toBe("no");
+  expect(told.at(-1)).toBe("no");
+  // A voice that comes later is still welcome.
+  slow.list([voice("fr-CA")]);
+  expect(told.at(-1)).toBe("yes");
+  stop();
+});
+
+test("a device that can't read aloud has no voice from the start", () => {
+  expect(createSpeaker(() => undefined).voiceStatus()).toBe("no");
 });

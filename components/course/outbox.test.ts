@@ -146,7 +146,7 @@ test("a text that another device has changed too waits for the learner's choice"
   expect(texts["m01-l3 w1"].text).toBe("From the phone");
 });
 
-test("a lesson that is locked by now is asked once, and stays unsent", async () => {
+test("a lesson that is locked by now is asked once, and stays on the device", async () => {
   storage.setItem("lesson:m02-l1", JSON.stringify(unsentProgress));
   storage.setItem("lesson:m01-l1", JSON.stringify(unsentProgress));
   const asked: string[] = [];
@@ -166,7 +166,8 @@ test("a lesson that is locked by now is asked once, and stays unsent", async () 
   boxes.push(outbox);
   await settle(120_000);
   expect(asked.sort()).toEqual(["m01-l1", "m02-l1"]);
-  expect(outbox.getState()).toEqual({ unsent: true, items: [{ lesson: "m02-l1", step: null, notice: "locked", conflict: false }] });
+  expect(outbox.getState()).toEqual({ unsent: false, items: [{ lesson: "m02-l1", step: null, notice: "locked", conflict: false }] });
+  expect(storage.keys()).toContain("lesson:m02-l1");
 });
 
 test("an answer given in another tab while its lesson is on its way is not taken as sent", async () => {
@@ -265,4 +266,115 @@ test("without a connection one request is enough to know it", async () => {
   boxes.push(outbox);
   await settle();
   expect(asked).toHaveLength(1);
+});
+
+test("a text that another tab goes on typing is sent too, once that tab has paused", async () => {
+  await writeOffline("Bonjour");
+  down = null;
+  // The first save takes a while, and the learner types on in the other tab meanwhile.
+  let arrive = () => {};
+  const sent: string[] = [];
+  const outbox = createOutbox({
+    storage,
+    review,
+    api: (lesson) => ({
+      ...api(lesson),
+      async saveDraft(step, input) {
+        sent.push(input.body);
+        if (sent.length === 1) await new Promise<void>((resolve) => (arrive = resolve));
+        return api(lesson).saveDraft(step, input);
+      },
+    }),
+  });
+  outbox.start();
+  boxes.push(outbox);
+  await settle();
+  const type = (text: string) => {
+    const stored = JSON.parse(storage.getItem("work:m01-l3:w1")!);
+    storage.setItem("work:m01-l3:w1", JSON.stringify({ ...stored, text, rev: stored.rev + 1 }));
+    outbox.look(); // what a storage event does
+  };
+  for (const text of ["Bonjour C", "Bonjour Cl", "Bonjour Clara"]) type(text);
+  arrive();
+  await settle(1_000);
+  expect(texts["m01-l3 w1"].text).toBe("Bonjour Clara");
+  expect(sent).toEqual(["Bonjour", "Bonjour Clara"]);
+  expect(outbox.getState()).toEqual({ unsent: false, items: [] });
+});
+
+test("looking again and again sends nothing before its time, but something new goes at once", async () => {
+  storage.setItem("lesson:m01-l1", JSON.stringify(unsentProgress));
+  const asked: string[] = [];
+  const outbox = createOutbox({
+    storage,
+    review,
+    api: (lesson) => ({
+      ...api(lesson),
+      async save() {
+        asked.push(lesson);
+        throw new ApiError("server");
+      },
+    }),
+  });
+  outbox.start();
+  boxes.push(outbox);
+  await settle();
+  // As many changes to a text on the page.
+  for (let i = 0; i < 50; i++) {
+    outbox.look();
+    await settle(10);
+  }
+  expect(asked).toEqual(["m01-l1"]);
+  await settle(500);
+  expect(asked).toEqual(["m01-l1", "m01-l1"]);
+  storage.setItem("lesson:m01-l2", JSON.stringify(unsentProgress));
+  outbox.look();
+  await settle();
+  expect(asked).toContain("m01-l2");
+});
+
+test("work of a lesson that is locked or gone can be read, and let go for good", async () => {
+  await writeOffline("Mon texte", "m02-l1", "w1");
+  await writeOffline("Un pas qui n'existe plus", "m01-l2", "w9");
+  await writeOffline("Encore ouvert", "m01-l3", "w1");
+  storage.setItem("lesson:m02-l1", JSON.stringify(unsentProgress));
+  storage.setItem("lesson:m99-l1", JSON.stringify(unsentProgress));
+  down = null;
+  const refuse = (lesson: string) => {
+    if (lesson === "m02-l1") throw new ApiError("locked");
+    if (lesson === "m99-l1") throw new ApiError("missing");
+    if (lesson === "m01-l2") throw new ApiError("rejected");
+    throw new ApiError("unreachable");
+  };
+  const asked: string[] = [];
+  const refusing = (lesson: string) => ({
+    ...api(lesson),
+    save: async () => (asked.push(lesson), refuse(lesson)),
+    saveDraft: async () => (asked.push(lesson), refuse(lesson)),
+  });
+  const outbox = createOutbox({ storage, review, api: refusing });
+  outbox.start();
+  boxes.push(outbox);
+  await settle();
+  expect(outbox.lost().sort((a, b) => a.lesson.localeCompare(b.lesson))).toEqual([
+    { lesson: "m01-l2", step: "w9", text: "Un pas qui n'existe plus" },
+    { lesson: "m02-l1", step: "w1", text: "Mon texte" },
+  ]);
+  const before = asked.length;
+  outbox.letGo();
+  await settle();
+  expect(asked).toHaveLength(before);
+  expect(outbox.lost()).toEqual([]);
+  // What can still be sent is left alone.
+  expect(outbox.getState().items).toEqual([{ lesson: "m01-l3", step: "w1", notice: "unreachable", conflict: false }]);
+  expect(storage.keys().filter((key) => key !== "device")).toEqual(["work:m01-l3:w1"]);
+});
+
+test("what can never be saved doesn't make other lessons unsaved", async () => {
+  storage.setItem("lesson:m02-l1", JSON.stringify(unsentProgress));
+  const outbox = createOutbox({ storage, review, api: (lesson) => ({ ...api(lesson), save: async () => { throw new ApiError("locked"); } }) });
+  outbox.start();
+  boxes.push(outbox);
+  await settle();
+  expect(outbox.getState()).toMatchObject({ unsent: false, items: [{ lesson: "m02-l1", notice: "locked" }] });
 });

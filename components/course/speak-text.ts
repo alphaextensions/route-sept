@@ -32,9 +32,12 @@ export function voiceFor(voices: SpeechSynthesisVoice[], kind?: "F" | "M"): { vo
 export const sentencesOf = (text: string) =>
   text.split(/(?<=[.!?…])(?<!(?<!\p{L})(?:M|Dr|St)\.)\s+(?=[\p{Lu}«—–-])|\n+/u).map((sentence) => sentence.trim()).filter(Boolean);
 
-/** Runs `then` once the device has listed its voices, or at once when it has. Gives up waiting after a while. Returns a way to stop. */
+/** "unknown" while the device is still listing its voices, which some do a moment after the page opens. */
+export type VoiceStatus = "unknown" | "yes" | "no";
+
+/** Runs `then` once the device has listed a French voice, or at once when it has: some list the others first. Gives up waiting after a while. Returns a way to stop. */
 function whenListed(device: SpeechSynthesis, then: () => void): () => void {
-  const listed = () => device.getVoices().length > 0;
+  const listed = () => frenchVoices(device.getVoices()).length > 0;
   // At once: some phones only speak in answer to a press.
   if (listed()) {
     then();
@@ -57,6 +60,12 @@ function whenListed(device: SpeechSynthesis, then: () => void): () => void {
 /** One thing at a time: reading something new stops what is being read. */
 export function createSpeaker(synth: () => SpeechSynthesis | undefined) {
   let finish: ((outcome: Outcome) => void) | null = null;
+  /** A press waits for the device to list its voices. */
+  let waiting = false;
+  /** The device has had its time to list them. */
+  let waited = false;
+  const listeners = new Set<() => void>();
+  const tell = () => listeners.forEach((listener) => listener());
 
   function stop() {
     finish?.("stopped");
@@ -74,11 +83,15 @@ export function createSpeaker(synth: () => SpeechSynthesis | undefined) {
         finish = null;
         clearTimeout(late);
         stopWaiting();
+        waiting = false;
         if (outcome !== "ended") device.cancel();
         resolve(outcome);
+        tell();
       };
       finish = settle;
+      waiting = true;
       stopWaiting = whenListed(device, () => {
+        waiting = false;
         const voices = frenchVoices(device.getVoices());
         if (!voices.length) return settle("failed");
         late = setTimeout(() => settle("failed"), START_MS);
@@ -99,29 +112,31 @@ export function createSpeaker(synth: () => SpeechSynthesis | undefined) {
       });
     });
   }
-  return { speak, stop };
+
+  /** "no" only once a press, or else the page, has waited long enough. A voice may still come later. */
+  function voiceStatus(): VoiceStatus {
+    const device = synth();
+    if (!device) return "no";
+    if (frenchVoices(device.getVoices()).length) return "yes";
+    return waited && !waiting ? "no" : "unknown";
+  }
+  /** Tells when the status may have changed. */
+  function onVoices(listener: () => void) {
+    const device = synth();
+    listeners.add(listener);
+    device?.addEventListener?.("voiceschanged", listener);
+    const timer = setTimeout(() => {
+      waited = true;
+      listener();
+    }, VOICES_MS);
+    return () => {
+      clearTimeout(timer);
+      listeners.delete(listener);
+      device?.removeEventListener?.("voiceschanged", listener);
+    };
+  }
+  return { speak, stop, voiceStatus, onVoices };
 }
 
 const synth = () => (typeof speechSynthesis === "undefined" ? undefined : speechSynthesis);
 export const speaker = createSpeaker(synth);
-
-/** "unknown" while the device is still listing its voices, which some do a moment after the page opens. */
-export type VoiceStatus = "unknown" | "yes" | "no";
-let waited = false;
-export function voiceStatus(): VoiceStatus {
-  const voices = synth()?.getVoices() ?? [];
-  if (frenchVoices(voices).length) return "yes";
-  return waited || voices.length || !synth() ? "no" : "unknown";
-}
-export function onVoices(listener: () => void) {
-  const device = synth();
-  device?.addEventListener?.("voiceschanged", listener);
-  const timer = setTimeout(() => {
-    waited = true;
-    listener();
-  }, VOICES_MS);
-  return () => {
-    clearTimeout(timer);
-    device?.removeEventListener?.("voiceschanged", listener);
-  };
-}

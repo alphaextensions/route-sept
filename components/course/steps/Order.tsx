@@ -24,7 +24,7 @@ export function Order({ step, seed, answered, onAnswer, onNext }: MarkedProps<Ex
   const toggle = (position: number) => setLine(line.includes(position) ? line.filter((other) => other !== position) : [...line, position]);
   return (
     <form
-      className="grid gap-5"
+      className="flex flex-col gap-5"
       onSubmit={(event) => {
         event.preventDefault();
         if (line.length === words.length && !mark) check(sentence === step.words.join(" ") ? "right" : "wrong");

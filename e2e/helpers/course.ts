@@ -158,5 +158,5 @@ export async function finishLesson(page: Page, lessonId: string, wrong: number[]
     await expect(place(page, i + 1, steps.length)).toBeVisible();
     await passStep(page, step, !(marked.has(step.type) && wrong.includes(count++)));
   }
-  await expect(page.getByText("right first time")).toBeVisible();
+  await expect(page.getByText(/^\d+ of \d+ right first time$/)).toBeVisible();
 }

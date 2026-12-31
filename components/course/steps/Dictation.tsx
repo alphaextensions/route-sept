@@ -29,7 +29,7 @@ export function Dictation({ step, answered, slipped, onSlip, onAnswer, onNext }:
   const play = (rate: number) => ({ lines: [{ text: step.text }], rate, onDone: (outcome: string) => setFailed(outcome === "failed") });
   return (
     <form
-      className="grid gap-5"
+      className="flex flex-col gap-5"
       onSubmit={(event) => {
         event.preventDefault();
         if (!typed.trim() || mark) return;

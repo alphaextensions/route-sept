@@ -106,6 +106,19 @@ test("going back doesn't lose the furthest step", async () => {
   expect(api.row().step).toBe(2);
 });
 
+test("from a step ahead of the run, going on leads back to where the learner was, and counts nothing", async () => {
+  const { session, api } = open();
+  session.next();
+  await settle();
+  session.goTo(3);
+  session.next();
+  await settle();
+  expect(session.getState()).toMatchObject({ position: 1, step: 1, done: false, unsaved: false });
+  expect(api.calls).toHaveLength(1);
+  session.next();
+  expect(session.getState()).toMatchObject({ position: 2, step: 2 });
+});
+
 test("passing the last step ends the run with its result, also without a connection", async () => {
   const { session, api, device } = open();
   api.fail("unreachable");

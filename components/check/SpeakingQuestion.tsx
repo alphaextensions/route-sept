@@ -295,7 +295,7 @@ export function SpeakingQuestion({
             {tryAgain}
           </div>
           {afterwards?.(take?.speech ?? null)}
-          <div>
+          <div className="step-main">
             <button
               type="button"
               onClick={() => {
@@ -309,11 +309,13 @@ export function SpeakingQuestion({
           </div>
         </>
       ) : (
-        <div className="flex flex-wrap items-center gap-3">
-          {/* One button through all of this, so that it keeps the focus. */}
-          <button ref={main} type="button" onClick={press} aria-disabled={waits} className="btn aria-disabled:cursor-default max-sm:w-full">
-            {name}
-          </button>
+        <div className="step-row flex flex-wrap items-center gap-3">
+          <div className="step-main max-sm:w-full">
+            {/* One button through all of this, so that it keeps the focus. */}
+            <button ref={main} type="button" onClick={press} aria-disabled={waits} className="btn aria-disabled:cursor-default max-sm:w-full">
+              {name}
+            </button>
+          </div>
           {waiting && tryAgain}
           {phase === "asking" && (
             <button type="button" onClick={withoutMicrophone} className="btn btn-quiet max-sm:w-full">

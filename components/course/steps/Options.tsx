@@ -30,7 +30,7 @@ export function Options({
   const right = shown.indexOf(options[0]);
   return (
     <form
-      className="grid gap-5"
+      className="flex flex-col gap-5"
       onSubmit={(event) => {
         event.preventDefault();
         if (chosen !== null && !mark) check(chosen === right ? "right" : "wrong");

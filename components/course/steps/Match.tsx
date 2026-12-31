@@ -47,7 +47,7 @@ export function Match({ step, seed, answered, onAnswer, onNext }: MarkedProps<Ex
   return (
     <form
       ref={form}
-      className="grid gap-5"
+      className="flex flex-col gap-5"
       onSubmit={(event) => {
         event.preventDefault();
         if (complete && !mark) check(step.pairs.every((_, i) => isRight(i)) ? "right" : "wrong");

@@ -242,10 +242,12 @@ export function createLessonSession({
       update();
     },
     next() {
+      // The learner came here for a text of an earlier run, and hasn't reached this step in this one.
+      if (state.position > current.step) return update({ position: place(), startedElsewhere: false });
       const position = Math.min(state.position + 1, steps);
       change({ step: position, done: position === steps }, { position, startedElsewhere: false });
     },
-    /** To a step the learner has been at. */
+    /** To a step the learner has been at, in this run or an earlier one. */
     goTo(position: number) {
       update({ position, startedElsewhere: false });
     },

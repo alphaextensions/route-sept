@@ -1,4 +1,5 @@
-import { expect, test, type Page } from "@playwright/test";
+import { readFileSync } from "node:fs";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import outline from "../content/course/course.json" with { type: "json" };
 import { checkAccessibility } from "./helpers/accessibility";
 import { collectBodies, probe } from "./helpers/bodies";
@@ -463,6 +464,57 @@ test.describe("each kind of step", () => {
   });
 });
 
+test("on a phone the button that leads on is in sight at every step, above the bar", async ({ page }) => {
+  test.setTimeout(120_000);
+  await useVoices(page, ["fr-CA"]);
+  await premiumLearner(page);
+  // As on a phone with a bar of its own at the bottom of the screen.
+  await page.setViewportSize({ width: 390, height: 664 });
+  await (await page.context().newCDPSession(page)).send("Emulation.setSafeAreaInsetsOverride", { insets: { bottom: 34 } });
+  const bar = page.getByRole("navigation", { name: "Your pages" });
+  const inSight = async (action: Locator, where: string) => {
+    await expect(action, where).toBeInViewport({ ratio: 1 });
+    await expect(async () => {
+      const [box, below] = [(await action.boundingBox())!, (await bar.boundingBox())!];
+      expect(box.y + box.height, where).toBeLessThanOrEqual(below.y);
+      // Nothing lies over it.
+      expect(await action.evaluate((element, [x, y]) => element.contains(document.elementFromPoint(x, y)), [box.x + box.width / 2, box.y + box.height / 2]), where).toBe(true);
+    }).toPass({ timeout: 5_000 });
+  };
+  const steps = [
+    ["m03-l1", "explain"], ["m03-l1", "choice"], [FREE, "gap"], [FREE, "order"], [FREE, "match"], [FREE, "dictation"], ["m09-l1", "listen"], ["m10-l1", "read"],
+    ["m08-l3", "write"], ["m06-l2", "speak"],
+  ] as const;
+  const placeOf = ([lessonId, type]: readonly [string, string]) => lessonFile(lessonId).steps.findIndex((step) => step.type === type);
+  // A lesson never goes back by itself, so its steps are opened in their order.
+  for (const [lessonId, type] of steps.toSorted((a, b) => placeOf(a) - placeOf(b))) {
+    const where = `${lessonId} ${type}`;
+    const step = await openStep(page, lessonId, lessonFile(lessonId).steps[placeOf([lessonId, type])].id);
+    if (step.type === "explain" || step.type === "tip") {
+      await inSight(button(page, "Continue"), where);
+      continue;
+    }
+    if (step.type === "speak") {
+      await inSight(button(page, "Start preparing"), where);
+      await button(page, "Start preparing").click();
+      await inSight(button(page, "Record").or(button(page, "Start answering")), where);
+      continue;
+    }
+    if (step.type === "write") {
+      await inSight(button(page, "I’m done writing"), where);
+      await page.getByRole("textbox", { name: "Your text" }).fill(step.modelAnswer);
+      await button(page, "I’m done writing").click();
+      await inSight(button(page, "Continue"), `${where}, done`);
+      continue;
+    }
+    // The question comes after the text or the recording, and its button with it.
+    if (step.type === "read") await main(page).getByRole("radio").first().scrollIntoViewIfNeeded();
+    await inSight(button(page, step.type === "listen" ? "Play the recording" : "Check"), where);
+    await giveAnswer(page, step, false);
+    await inSight(button(page, "Continue"), `${where}, answered`);
+  }
+});
+
 test.describe("saving", () => {
   test("a lesson goes on at its step after a reload and on another device", async ({ page, browser }) => {
     const email = await learner(page);
@@ -535,9 +587,10 @@ test.describe("saving", () => {
     await expect(page.getByText("Not saved yet")).toBeVisible();
     expect(answersOf(email, FREE)).toEqual({});
     await page.unroute("**/api/course/m01-l1/**");
+    await page.evaluate(() => void dispatchEvent(new Event("online")));
+    await expect.poll(() => answersOf(email, FREE)).toEqual({ m1: { right: true, tries: 1 } });
     await page.goto("/learn");
     await expect(main(page)).toContainText("You are in the middle of");
-    expect(answersOf(email, FREE)).toEqual({ m1: { right: true, tries: 1 } });
   });
 
   test("a text that was changed on two devices leads from the course page to the choice", async ({ page, browser }) => {
@@ -557,6 +610,63 @@ test.describe("saving", () => {
     await button(page, "Keep the text on this screen").click();
     await expect.poll(() => textOf(email, "m01-l3", "w1")).toBe("From the laptop");
     await saved(page);
+  });
+
+  test("the choice between two texts can be reached after the lesson was started again", async ({ page, browser }) => {
+    const email = await learner(page, "/learn");
+    await openStep(page, "m01-l3", "w1");
+    await page.route("**/api/course/**", (route) => route.abort());
+    await page.getByRole("textbox", { name: "Your text" }).fill("From the laptop");
+    await button(page, "Previous step").click();
+    const phone = await (await browser.newContext()).newPage();
+    await signIn(phone, email, "/learn/m01-l3");
+    await phone.getByRole("textbox", { name: "Your text" }).fill("From the phone");
+    await expect.poll(() => textOf(email, "m01-l3", "w1")).toBe("From the phone");
+    expect((await phone.request.post("/api/course/m01-l3/progress", { data: { run: 1 } })).ok()).toBe(true);
+    await phone.context().close();
+    await page.unroute("**/api/course/**");
+    await page.goto("/learn/m01-l3");
+    await expect(place(page, 1, lessonFile("m01-l3").steps.length)).toBeVisible();
+    await page.getByRole("link", { name: "Choose which text to keep" }).click();
+    await button(page, "Keep the text on this screen").click();
+    await expect.poll(() => textOf(email, "m01-l3", "w1")).toBe("From the laptop");
+    await button(page, "Back to where I was").click();
+    await expect(place(page, 1, lessonFile("m01-l3").steps.length)).toBeVisible();
+  });
+
+  test("a text in a lesson that is locked by now can be kept as a file, then taken off this device", async ({ page }) => {
+    const email = await premiumLearner(page);
+    const lessonId = "m05-l1";
+    await openStep(page, lessonId, lessonFile(lessonId).steps.find(({ type }) => type === "write")!.id);
+    await page.route("**/api/course/**", (route) => route.abort());
+    await page.getByRole("textbox", { name: "Your text" }).fill("Bonjour Clara");
+    await button(page, "Previous step").click();
+    endPremium(email);
+    await page.unroute("**/api/course/**");
+    await page.goto(`/learn/${FREE}`);
+    await status(page, "Some work from an earlier lesson can’t be saved");
+    // It says nothing about the work in this lesson.
+    await expect(page.getByText("Not saved yet")).toHaveCount(0);
+    await button(page, "Continue").click();
+    await saved(page);
+
+    await button(page, "See it, or remove it from this device").click();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toContainText("Module 5, lesson 1");
+    await expect(dialog).toContainText("Bonjour Clara");
+    await checkAccessibility(page, "work that can't be saved");
+    const waiting = page.waitForEvent("download");
+    await dialog.getByRole("button", { name: "Download a copy" }).click();
+    expect(readFileSync(await (await waiting).path(), "utf8")).toBe("Module 5, lesson 1\n\nBonjour Clara\n");
+    await dialog.getByRole("button", { name: "Leave it here" }).click();
+    await status(page, "Some work from an earlier lesson can’t be saved");
+    await button(page, "See it, or remove it from this device").click();
+    await dialog.getByRole("button", { name: "Remove it for good" }).click();
+    await expect(page.getByText("Removed from this device.")).toBeFocused();
+    await page.goto("/learn");
+    await expect(place(page, 1, 1)).toHaveCount(0);
+    await expect(main(page)).toContainText("0 of 60 done");
+    await expect(main(page)).not.toContainText("can’t be saved");
   });
 
   test("a problem report is stored with its step and note", async ({ page }) => {

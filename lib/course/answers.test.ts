@@ -20,6 +20,11 @@ describe("checkTyped", () => {
     ["« suis »", ["suis"]],
     ['"suis."', ["suis"]],
     ["“suis”", ["suis"]],
+    ["'suis'", ["suis"]],
+    ["‘suis’", ["suis"]],
+    ["‘ Suis. ’", ["suis"]],
+    ["'l'ai'.", ["l'ai"]],
+    ["l'", ["l'"]],
   ])("%j is right for %j", (given, accepted) => {
     expect(checkTyped(given, accepted)).toBe("right");
   });
@@ -37,7 +42,12 @@ describe("checkTyped", () => {
     expect(checkTyped("a", ["à", "a"])).toBe("right");
   });
 
-  test.each(["", " . ", "es", "je suis", "sui s"])("%j is wrong for suis", (given) => {
+  test("an apostrophe that belongs to the answer is not a quotation mark", () => {
+    expect(checkTyped("l", ["l'"])).toBe("wrong");
+    expect(checkTyped("'suis", ["suis"])).toBe("wrong");
+  });
+
+  test.each(["", " . ", "'", "''", "es", "je suis", "sui s"])("%j is wrong for suis", (given) => {
     expect(checkTyped(given, ["suis"])).toBe("wrong");
   });
 });
@@ -56,6 +66,24 @@ describe("checkDictation", () => {
       result: "right",
       words: ["Bonjour", "j'ai", "peut-être", "froid"].map((word) => ({ word, ok: "right" })),
     });
+  });
+
+  test.each([
+    ["Oui – non", "Oui, non."],
+    ["Oui–non", "Oui, non."],
+    ["Oui non", "Oui – non."],
+    ["Oui, non", "Oui–non."],
+    ["Il a peut-être raison", "Il a peut\u2011être raison."],
+    ["Il a peut\u2011être raison", "Il a peut-être raison."],
+    // Some keyboards write it for a hyphen.
+    ["Il a peut–être raison–non", "Il a peut-être raison, non ?"],
+    ["‘Oui, c'est ça’", "Oui, c'est ça."],
+  ])("%j is right for %j", (given, text) => {
+    expect(checkDictation(given, text).result).toBe("right");
+  });
+
+  test("a hyphen is part of its word", () => {
+    expect(slips("Il a peut être raison", "Il a peut-être raison.")).toEqual(["peut-être: wrong"]);
   });
 
   test("marks the one wrong word", () => {
