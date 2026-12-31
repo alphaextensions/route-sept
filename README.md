@@ -1,6 +1,6 @@
 # Route Sept
 
-Preparation for TCF Canada, for learners of French on the road to NCLC 7. Sign in by emailed link, take the initial test across four skills (about 25 minutes) or the 12-question listening test, and find the result on any device. Every level it shows is an estimate. In the initial test, listening and reading get a rough level; writing and speaking get automatic tips and no score.
+Preparation for TCF Canada, for learners of French on the road to NCLC 7. Sign in by emailed link, take the initial test across four skills (about 25 minutes) or the 12-question listening test, and find the result on any device. Then follow the course: a lesson player, a daily page and spaced review. Its first module is free; premium opens the rest, and staff give it on request, which learners send from `/pricing`. There are no payments yet. Every level it shows is an estimate. In the initial test, listening and reading get a rough level; writing and speaking get automatic tips and no score.
 
 Independent. Not affiliated with France Éducation international or the Government of Canada. Not immigration advice.
 

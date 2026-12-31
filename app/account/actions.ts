@@ -2,11 +2,11 @@
 
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { z } from "zod";
+import { examDateError } from "@/lib/account/exam-date";
 import { deleteAccount, getSettings, saveSettings } from "@/lib/account/service";
 import { DAILY_MINUTES, DELETE_WORD, DELETED_COOKIE, DELETED_PATH } from "@/lib/account/settings";
 import { requireUser } from "@/lib/auth";
-import { addDays, nearDays } from "@/lib/course/review";
+import { nearDays } from "@/lib/course/review";
 import { logFault } from "@/lib/log";
 import { createClient } from "@/lib/supabase/server";
 
@@ -14,16 +14,7 @@ import { createClient } from "@/lib/supabase/server";
 export type SettingsState = { testDate: string; dailyMinutes: string; saved?: true; dateError?: string; error?: string };
 export type DeleteState = { wordError?: string; error?: string };
 
-/** Nobody plans further ahead, so a later year is a slip of the finger. */
-const DAYS_AHEAD = 3 * 366;
 const OTHER_ACCOUNT = "Another account is signed in now. Load the page again, then try once more.";
-
-function dateErrorOf(testDate: string, today: string): string | undefined {
-  if (!z.iso.date().safeParse(testDate).success || testDate > addDays(today, DAYS_AHEAD)) {
-    return "This doesn’t look like an exam date. Check the day, the month and the year.";
-  }
-  if (testDate < today) return "This day has already passed. Choose your next exam date, or leave it empty.";
-}
 
 export async function saveMySettings(_previous: SettingsState, form: FormData): Promise<SettingsState> {
   const user = await requireUser();
@@ -37,7 +28,7 @@ export async function saveMySettings(_previous: SettingsState, form: FormData): 
   const today = near.find((day) => day === form.get("today")) ?? near[1];
   try {
     if (typed.testDate) {
-      const dateError = dateErrorOf(typed.testDate, today);
+      const dateError = examDateError(typed.testDate, today);
       // The stored date may have passed since. That is no reason to refuse a change of the minutes.
       if (dateError && typed.testDate !== (await getSettings(user.id)).testDate) return { ...typed, dateError };
     }
