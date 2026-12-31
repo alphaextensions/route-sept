@@ -35,17 +35,20 @@ function speakingOf({ speaking_skipped, speaking }: Row): SpeakingInput | null {
 }
 
 /** Runs a query of `checksOf` and adds the state of the two attempts. */
-async function read(userId: string, query: ReturnType<typeof checksOf>): Promise<Check | null> {
+async function read(userId: string, query: ReturnType<typeof checksOf>, now = new Date()): Promise<Check | null> {
   const { data: row, error } = await query.maybeSingle<Row>();
   if (error) throw databaseFault(error);
   if (!row) return null;
 
   const { data: attempts, error: attemptsError } = await createAdminClient()
     .from("attempts")
-    .select("id, finished_at, responses(correct)")
+    .select("id, finished_at, deadline_at, responses(correct)")
     .eq("user_id", userId)
     .in("id", [row.listening_id, row.reading_id])
-    .overrideTypes<{ id: string; finished_at: string | null; responses: { correct: boolean }[] }[], { merge: false }>();
+    .overrideTypes<
+      { id: string; finished_at: string | null; deadline_at: string; responses: { correct: boolean }[] }[],
+      { merge: false }
+    >();
   if (attemptsError) throw databaseFault(attemptsError);
   const attemptOf = (id: string) => attempts.find((attempt) => attempt.id === id);
   const levelPart = (id: string) => {
@@ -59,12 +62,14 @@ async function read(userId: string, query: ReturnType<typeof checksOf>): Promise
   const speaking = speakingOf(row);
   const done = { listening: listening.right !== null, reading: reading.right !== null, writing: !!writing, speaking: !!speaking };
   const current = row.finished_at ? null : (PARTS.find((part) => !done[part]) ?? null);
+  const attempt = current === "listening" || current === "reading" ? attemptOf({ listening, reading }[current].attemptId) : undefined;
   return {
     id: row.id,
     startedAt: new Date(row.started_at).toISOString(),
     finishedAt: row.finished_at && new Date(row.finished_at).toISOString(),
     current,
-    running: (current === "listening" && !!attemptOf(row.listening_id)) || (current === "reading" && !!attemptOf(row.reading_id)),
+    running: !!attempt,
+    outOfTime: !!attempt && now.getTime() > Date.parse(attempt.deadline_at),
     listening,
     reading,
     writing,
@@ -125,8 +130,8 @@ export async function beginCheck(userId: string, now = new Date()): Promise<Chec
 }
 
 /** The open test, else the last finished one. */
-export async function latestCheck(userId: string): Promise<Check | null> {
-  return read(userId, checksOf(userId).order("finished_at", { ascending: false, nullsFirst: true }).limit(1));
+export async function latestCheck(userId: string, now = new Date()): Promise<Check | null> {
+  return read(userId, checksOf(userId).order("finished_at", { ascending: false, nullsFirst: true }).limit(1), now);
 }
 
 export async function latestFinishedCheck(userId: string): Promise<Check | null> {

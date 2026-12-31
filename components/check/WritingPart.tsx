@@ -8,15 +8,13 @@ import { Clock } from "@/components/test-runner/Clock";
 import { learnerStorage } from "@/components/test-runner/learner-storage";
 import { Notice } from "@/components/test-runner/Notice";
 import { PlaceContext } from "@/components/test-runner/place";
-import { WRITING_MAX_LENGTH, type Draft } from "@/lib/checks/types";
+import { WRITING_MAX_LENGTH, WRITING_MINUTES, type Draft } from "@/lib/checks/types";
 import { countWords } from "@/lib/exam/words";
 import { createCheckApi } from "./api";
 import { createDraft } from "./draft";
 import { partPath } from "./parts";
 import { useFeedbackOnce } from "./use-feedback";
 import { wordsText } from "./words-text";
-
-const MINUTES = 8;
 
 const FAULT = "Something went wrong on our side. Your text is safe on this device.";
 const messages: Partial<Record<Reason, string>> = {
@@ -132,9 +130,9 @@ export function WritingPart({
               Your text
             </label>
             {startedAt === null ? (
-              <p className="text-muted">{MINUTES} minutes, from your first key</p>
+              <p className="text-muted">{WRITING_MINUTES} minutes, from your first key</p>
             ) : (
-              <Countdown deadline={startedAt + MINUTES * 60_000} />
+              <Countdown deadline={startedAt + WRITING_MINUTES * 60_000} />
             )}
           </div>
           <textarea
@@ -162,7 +160,7 @@ export function WritingPart({
             </span>
           </p>
         </div>
-        <div role="status" className="empty:hidden">
+        <div role="status" className="empty:sr-only">
           {notice && !submitNotice && <Notice notice={notice}>{messages[notice] ?? FAULT}</Notice>}
         </div>
         <div role="alert" className="empty:sr-only">
@@ -238,7 +236,7 @@ function Countdown({ deadline }: { deadline: number }) {
   return (
     <>
       <div role="status" className={up ? "text-muted" : "sr-only"}>
-        {up ? `${MINUTES} minutes are up. Take the time you need to finish.` : warning}
+        {up ? `${WRITING_MINUTES} minutes are up. Take the time you need to finish.` : warning}
       </div>
       {!up && <Clock deadline={deadline} now={Date.now} onWarning={setWarning} onEnd={() => setUp(true)} />}
     </>

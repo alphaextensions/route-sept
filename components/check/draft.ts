@@ -1,6 +1,6 @@
 import { ApiError } from "@/components/test-runner/api";
 import type { Notice } from "@/components/test-runner/attempt-session";
-import { readObject, type KeyValue } from "@/components/test-runner/learner-storage";
+import { readObject, type KeyValue, type LearnerStorage } from "@/components/test-runner/learner-storage";
 import { createRetrier } from "@/components/test-runner/retrier";
 import type { Draft } from "@/lib/checks/types";
 import type { CheckApi } from "./api";
@@ -27,8 +27,21 @@ export type DraftState = {
   done: boolean;
 };
 
-const draftKey = (checkId: string) => `draft:${checkId}`;
+const PREFIX = "draft:";
+const draftKey = (checkId: string) => PREFIX + checkId;
 export const forgetDraft = (storage: KeyValue, checkId: string) => storage.removeItem(draftKey(checkId));
+
+/**
+ * Removes the texts of this learner's earlier tests, which may have been finished on another device. One typed after this
+ * test began is kept: it belongs to a newer test, and this page is an old one.
+ */
+export function forgetOtherDrafts(storage: LearnerStorage, checkId: string, begunAt: string) {
+  for (const key of storage.keys()) {
+    if (!key.startsWith(PREFIX) || key === draftKey(checkId)) continue;
+    const { startedAt } = readObject(storage, key) as Partial<Stored>;
+    if (!startedAt || startedAt < Date.parse(begunAt)) storage.removeItem(key);
+  }
+}
 
 /** Tells this browser apart from the learner's other devices. All its tabs share it, and the text. */
 function deviceId(storage: KeyValue): string {

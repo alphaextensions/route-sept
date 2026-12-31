@@ -1,10 +1,10 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { ApiError, type FailureReason } from "@/components/test-runner/api";
-import type { KeyValue } from "@/components/test-runner/learner-storage";
+import { learnerStorage } from "@/components/test-runner/learner-storage";
 import { memoryStorage } from "@/components/test-runner/test-storage";
 import type { Draft, DraftInput } from "@/lib/checks/types";
 import type { CheckApi } from "./api";
-import { createDraft } from "./draft";
+import { createDraft, forgetOtherDrafts } from "./draft";
 
 /** What the server holds. */
 let server: Draft;
@@ -15,7 +15,7 @@ function store({ body, rev, base, writer }: DraftInput): Draft {
 }
 /** Another device has written this. */
 const phone = (text: string, rev: number) => (server = { text, rev, writer: "phone" });
-let storage: KeyValue;
+let storage: ReturnType<typeof memoryStorage>;
 let page: EventTarget & { visibilityState?: string };
 const api = {
   loadDraft: vi.fn<CheckApi["loadDraft"]>(),
@@ -569,4 +569,20 @@ test("the clock starts with the first key, and a reload doesn't start it again",
   expect(draft.getState().startedAt).toBe(1_005_000);
   draft.stop();
   expect(open().getState().startedAt).toBe(1_005_000);
+});
+
+test("drafts of earlier tests go from the device; this one's and a newer one's stay", () => {
+  const begun = "2026-03-01T10:00:00.000Z";
+  const at = (iso: string) => JSON.stringify({ text: "x", startedAt: Date.parse(iso) });
+  const learner = learnerStorage("ana", () => storage);
+  learner.setItem("draft:earlier", at("2026-02-01T10:00:00.000Z"));
+  learner.setItem("draft:never-typed-here", JSON.stringify({ text: "x", startedAt: null }));
+  learner.setItem("draft:this", at("2026-02-28T10:00:00.000Z")); // by a clock that is a day behind
+  learner.setItem("draft:newer", at("2026-03-02T10:00:00.000Z")); // an old page of this test is still open
+  learner.setItem("device", "laptop");
+  const other = learnerStorage("ben", () => storage);
+  other.setItem("draft:earlier", at("2026-02-01T10:00:00.000Z"));
+  forgetOtherDrafts(learner, "this", begun);
+  expect(learner.keys().toSorted()).toEqual(["device", "draft:newer", "draft:this"]);
+  expect(other.keys()).toEqual(["draft:earlier"]);
 });

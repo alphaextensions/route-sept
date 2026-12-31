@@ -251,6 +251,28 @@ test("a text submitted elsewhere leaves no copy on this device", async ({ page }
   await expect.poll(() => kept(page)).toEqual([]);
 });
 
+test("a text of an earlier test is removed from the device when writing or its feedback opens", async ({ page }) => {
+  await openWriting(page);
+  await write(page, "Salut Nora");
+  const [name] = await kept(page);
+  const plant = () =>
+    page.evaluate((name) => {
+      const old = JSON.stringify({ text: "Ancien", rev: 1, seen: { text: "", rev: 0 }, startedAt: 0 });
+      localStorage.setItem(name.replace(/[^:]*$/, "an-earlier-test"), old);
+      localStorage.setItem("route-sept:somebody-else:draft:an-earlier-test", old);
+    }, name);
+  await plant();
+  await page.reload();
+  await expect(box(page)).toHaveValue("Salut Nora");
+  const others = "route-sept:somebody-else:draft:an-earlier-test";
+  await expect.poll(async () => (await kept(page)).toSorted()).toEqual([name, others].toSorted());
+  await finish(page).click();
+  await expect(feedback(page)).toBeVisible();
+  await plant();
+  await page.reload();
+  await expect.poll(() => kept(page)).toEqual([others]);
+});
+
 test("the browser's back and forward buttons don't bring back an older text", async ({ page }) => {
   await openWriting(page);
   await page.goto("/start");

@@ -3,7 +3,8 @@ import type { SpeakingInput } from "@/lib/checks/types";
 import content from "../content/tcf-canada.json" with { type: "json" };
 import { checkAccessibility } from "./helpers/accessibility";
 import { probe } from "./helpers/bodies";
-import { finishCheck, ideas, startCheck } from "./helpers/check";
+import { attemptIdOf, finishCheck, ideas, startCheck } from "./helpers/check";
+import { deleteTexts, shiftBack } from "./helpers/database";
 import { finishByApi, heading } from "./helpers/listening";
 import { newEmail, signIn } from "./helpers/sign-in";
 
@@ -170,6 +171,34 @@ test("/progress says that the clock of a part under way doesn't wait", async ({ 
   await expect(heading(page, 1, 6)).toBeVisible();
   await page.goto("/progress");
   await expect(main(page)).toContainText("Your initial test is under way. The clock for listening has started and doesn’t wait.");
+
+  shiftBack(await attemptIdOf(page, "listening"), 3 * 24 * 60 * 60);
+  await page.reload();
+  await expect(main(page)).toContainText("Your initial test is under way. The time for listening is up: your saved answers count.");
+  await expect(main(page)).not.toContainText("doesn’t wait");
+  // As it says, the test then goes on with reading.
+  await page.goto("/start/listening");
+  await expect(main(page)).toContainText("The time for listening ran out");
+  await expect(page.getByRole("link", { name: "Go on to reading" })).toBeVisible();
+});
+
+test('a deleted text says "Text deleted", and the test stays finished', async ({ page }) => {
+  const email = newEmail();
+  await startCheck(page, email);
+  await finishCheck(page, { listening: 3, reading: 5 }, SPOKEN);
+  deleteTexts(email);
+  for (const address of ["/start", "/progress"]) {
+    await page.goto(address);
+    await expect(row(page, "Writing")).toContainText("Text deleted");
+    await expect(row(page, "Writing")).not.toContainText(/Not scored|Tips|Nothing to flag/);
+    await expect(row(page, "Writing").getByRole("link")).toHaveCount(0);
+    await expect(row(page, "Speaking")).toContainText("Not scored");
+  }
+  // An old address leads back to the result.
+  await page.goto("/start/writing");
+  await expect(page).toHaveURL("/start");
+  await expect(next(page)).toContainText("For speaking, start with the tips above.");
+  await expect(again(page)).toBeVisible();
 });
 
 test("a learner with only listening results is offered the initial test", async ({ page }) => {

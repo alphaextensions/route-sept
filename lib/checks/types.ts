@@ -12,6 +12,8 @@ export const WRITING_MAX_LENGTH = 9_000;
 export type Draft = { text: string; rev: number; writer: string | null };
 /** A changed text from the device `writer`. `base`: the revision of the last text from the server that this device has seen. */
 export type DraftInput = { body: string; rev: number; base: number; writer: string };
+/** What the exam gives for the writing task. Only shown: the text can be finished later. */
+export const WRITING_MINUTES = 8;
 /** How long the learner may speak for each question. */
 export const SPEAKING_SECONDS = { i3: 45, t1: 90 } as const;
 /** The most long pauses that an answer is said to have. More than 90 seconds have room for. */
@@ -27,10 +29,12 @@ export type Check = {
   current: Part | null;
   /** Whether the current part's clock has started. Only listening and reading have one here. */
   running: boolean;
+  /** That clock has run out, but the part hasn't been closed yet. */
+  outOfTime: boolean;
   /** `right` is null until that part is finished. */
   listening: { attemptId: string; right: number | null };
   reading: { attemptId: string; right: number | null };
-  /** The submitted text. */
+  /** The submitted text. Null before that, and when it was deleted later. */
   writing: { text: string } | null;
   speaking: SpeakingInput | null;
 };

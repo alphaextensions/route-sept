@@ -44,7 +44,7 @@ export function CheckSummary({
   /** No newer test is under way, so the pages of writing and speaking are about this one. */
   latest: boolean;
 }) {
-  const writing = tipsForWriting(check.writing!.text, task);
+  const { writing } = check;
   const speaking = check.speaking!;
   const finishedAt = check.finishedAt!;
   return (
@@ -75,10 +75,10 @@ export function CheckSummary({
         })}
         <Row
           name={partNames.writing}
-          result="Not scored"
-          link={latest ? { href: partPath("writing"), text: "See your text and a model answer" } : undefined}
+          result={writing ? "Not scored" : "Text deleted"}
+          link={writing && latest ? { href: partPath("writing"), text: "See your text and a model answer" } : undefined}
         >
-          <TipsIn tips={writing} />
+          {writing && <TipsIn tips={tipsForWriting(writing.text, task)} />}
         </Row>
         <Row
           name={partNames.speaking}

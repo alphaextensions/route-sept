@@ -9,6 +9,7 @@ const atReading: Check = {
   finishedAt: null,
   current: "reading",
   running: false,
+  outOfTime: false,
   listening: { attemptId: "a1", right: 3 },
   reading: { attemptId: "a2", right: null },
   writing: null,

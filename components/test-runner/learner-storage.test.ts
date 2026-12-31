@@ -34,3 +34,17 @@ test("when the device storage is full, the newer value wins over the one stored 
   storage.setItem("answers", "newest");
   expect([storage.getItem("answers"), device.getItem("route-sept:dan:answers")]).toEqual(["newest", "newest"]);
 });
+
+test("the keys are only this learner's, also those that the device refused to store", () => {
+  const device = memoryStorage();
+  learnerStorage("eve", () => device).setItem("draft:1", "x");
+  learnerStorage("eve2", () => device).setItem("draft:2", "x");
+  const storage = learnerStorage("eve", () => device);
+  device.setItem = () => {
+    throw new Error("QuotaExceededError");
+  };
+  storage.setItem("draft:1", "y");
+  storage.setItem("draft:3", "x");
+  learnerStorage("eve2", () => device).setItem("draft:4", "x");
+  expect(storage.keys().toSorted()).toEqual(["draft:1", "draft:3"]);
+});

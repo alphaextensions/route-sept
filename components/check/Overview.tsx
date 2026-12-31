@@ -12,10 +12,10 @@ const discs: Record<Part, string> = {
 /** The part before each one, where that part has a clock that can end it. */
 const endedByClock: Partial<Record<Part, string>> = { reading: "listening", writing: "reading" };
 
-function stateOf(part: Part, check: Check | null, started: boolean): "To do" | "In progress" | "Done" {
-  if (!check) return "To do";
-  if (part === check.current) return started ? "In progress" : "To do";
-  return check.current && PARTS.indexOf(part) > PARTS.indexOf(check.current) ? "To do" : "Done";
+/** `current` is missing before the first test. */
+function stateOf(part: Part, current: Part | null | undefined, started: boolean): "To do" | "In progress" | "Done" {
+  if (part === current && started) return "In progress";
+  return current && PARTS.indexOf(part) < PARTS.indexOf(current) ? "Done" : "To do";
 }
 
 /** The four parts with their states, and the one way on. */
@@ -26,7 +26,7 @@ export function Overview({
   timeUp,
   begin,
 }: {
-  /** Null before the learner's first test. */
+  /** The test under way. Null before the learner's first one. */
   check: Check | null;
   /** The learner has begun the current part. */
   started: boolean;
@@ -48,7 +48,7 @@ export function Overview({
         <p className="text-lg">Four parts, about 25 minutes. Stop after any part and carry on later, on any device.</p>
         <ol className="grid">
           {PARTS.map((part, i) => {
-            const state = stateOf(part, check, started);
+            const state = stateOf(part, current, started);
             return (
               <li key={part} className="group relative flex items-center gap-3 py-3 sm:gap-4">
                 {/* The road from one part to the next. */}

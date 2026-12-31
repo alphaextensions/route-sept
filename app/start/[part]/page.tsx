@@ -45,27 +45,27 @@ export default async function PartPage({ params }: PageProps<"/start/[part]">) {
 }
 
 async function Writing({ userId, check }: { userId: string; check: Check }) {
+  // Also when the test is finished and its text was deleted.
+  if (!check.writing && check.current !== "writing") redirect("/start");
   const task = getWritingTask(WRITING_TASK)!;
-  if (check.writing) {
-    return (
-      <>
-        <ForgetDraft userId={userId} checkId={check.id} />
-        <WritingFeedback text={check.writing.text} task={task} speakingNext={check.current === "speaking"} />
-      </>
-    );
-  }
-  if (check.current !== "writing") redirect("/start");
-  // The browser gets only what it shows: the model answer comes after the text.
   return (
-    <WritingPart
-      key={check.id}
-      userId={userId}
-      checkId={check.id}
-      saved={await getDraft(userId, check.id)}
-      prompt={task.prompt}
-      minWords={task.minWords}
-      maxWords={task.maxWords}
-    />
+    <>
+      <ForgetDraft userId={userId} checkId={check.id} begunAt={check.startedAt} submitted={!!check.writing} />
+      {check.writing ? (
+        <WritingFeedback text={check.writing.text} task={task} speakingNext={check.current === "speaking"} />
+      ) : (
+        // The browser gets only what it shows: the model answer comes after the text.
+        <WritingPart
+          key={check.id}
+          userId={userId}
+          checkId={check.id}
+          saved={await getDraft(userId, check.id)}
+          prompt={task.prompt}
+          minWords={task.minWords}
+          maxWords={task.maxWords}
+        />
+      )}
+    </>
   );
 }
 

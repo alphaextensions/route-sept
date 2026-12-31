@@ -101,6 +101,7 @@ test("a new test is at listening, with nothing running", async () => {
     finishedAt: null,
     current: "listening",
     running: false,
+    outOfTime: false,
     listening: { attemptId: expect.any(String), right: null },
     reading: { attemptId: expect.any(String), right: null },
     writing: null,
@@ -353,6 +354,29 @@ test("the latest test is the open one, else the last finished", async () => {
   await finishSpeaking(a, second.id, { skipped: true }, at(1900));
   expect((await latestCheck(a))!.id).toBe(second.id);
   expect((await latestFinishedCheck(a))!.id).toBe(second.id);
+});
+
+test("a running part says when its time is up, although nobody has closed it", async () => {
+  const check = await beginCheck(a, START);
+  expect(await latestCheck(a, at(400))).toMatchObject({ running: false, outOfTime: false });
+  await start(check, "L"); // 324 seconds
+  expect(await latestCheck(a, at(323))).toMatchObject({ current: "listening", running: true, outOfTime: false });
+  expect(await latestCheck(a, at(325))).toMatchObject({ current: "listening", running: true, outOfTime: true });
+  await finishAttempt(a, check.listening.attemptId, [], at(326));
+  expect(await latestCheck(a, at(400))).toMatchObject({ current: "reading", running: false, outOfTime: false });
+});
+
+test("a finished test stays finished when its text is deleted", async () => {
+  const { id } = await checkAt("speaking");
+  await finishSpeaking(a, id, SPOKEN, at(900));
+  const { error } = await db.from("submissions").delete().eq("user_id", a);
+  expect(error).toBeNull();
+  const finished = { id, current: null, finishedAt: at(900).toISOString(), writing: null, speaking: SPOKEN };
+  expect(await latestCheck(a)).toMatchObject(finished);
+  expect(await latestFinishedCheck(a)).toMatchObject(finished);
+  await expect(openDraft(a, id)).rejects.toThrow("ALREADY_FINISHED");
+  await expect(submitWriting(a, id, "x")).rejects.toThrow("ALREADY_FINISHED");
+  expect((await beginCheck(a)).id).not.toBe(id);
 });
 
 test("another learner's test is NOT_FOUND for every function", async () => {

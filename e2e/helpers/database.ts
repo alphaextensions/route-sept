@@ -38,3 +38,8 @@ export function skipSpeaking(email: string): void {
     { email },
   );
 }
+
+/** Deletes everything that this learner has submitted, as when a text is removed on request. */
+export function deleteTexts(email: string): void {
+  run("delete from submissions where user_id = (select id from auth.users where email = :'email');", { email });
+}

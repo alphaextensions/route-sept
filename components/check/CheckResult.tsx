@@ -9,7 +9,7 @@ function NextStep({ check, task }: { check: Check; task: TaskLimits }) {
   const { listening, reading, writing, speaking } = check;
   const right = { L: listening.right!, R: reading.right! };
   const tipped = [
-    tipsForWriting(writing!.text, task).length > 0 && "writing",
+    writing && tipsForWriting(writing.text, task).length > 0 && "writing",
     !speaking!.skipped && (speaking!.i3 || speaking!.t1) && "speaking",
   ].filter(Boolean);
   return (
