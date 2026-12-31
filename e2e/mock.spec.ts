@@ -230,6 +230,53 @@ test("a text of a finished paper that was changed on two devices can be chosen a
   await expect(page.getByRole("link", { name: "Choose which text to keep" })).toHaveCount(0);
 });
 
+test("several texts of a paper changed on two devices: each has its own choice, one notice, and starting settles them all", async ({ page, browser }) => {
+  const email = await premiumLearner(page, paper("writing"));
+  const write = async (page: Page, words: string) => {
+    const box = page.getByRole("textbox", { name: "Your text" });
+    await button(page, "Task 1").click();
+    await box.fill(`${words} 1`);
+    await button(page, "Task 2").click();
+    await box.fill(`${words} 2`);
+  };
+  const stored = (text: string) => expect.poll(() => [textOf(email, `${mock.id}-writing`, "w1"), textOf(email, `${mock.id}-writing`, "w2")]).toEqual([`${text} 1`, `${text} 2`]);
+  await button(page, "Start the paper").click();
+  await write(page, "First");
+  await stored("First");
+  const phone = await (await browser.newContext()).newPage();
+  await signIn(phone, email, paper("writing"));
+  await button(phone, "Start the paper").click();
+  // This page ends its sitting without a connection for texts, and comes to the start of the next one.
+  await page.route("**/api/course/**/work**", (route) => route.abort());
+  await write(page, "Laptop");
+  await write(phone, "Phone");
+  await stored("Phone");
+  await phone.context().close();
+  await button(page, "Task 3").click();
+  await button(page, "Finish the paper").click();
+  await page.getByRole("dialog").getByRole("button", { name: "Finish" }).click();
+  const offline = main(page).getByText(/No connection right now/);
+  await expect(offline).toHaveCount(1);
+  await button(page, "Take this paper again").click();
+  await expect(button(page, "Start the paper")).toBeVisible();
+  await expect(offline).toHaveCount(1);
+  // The other texts are found only now, after the page has come.
+  await page.unroute("**/api/course/**/work**");
+  await page.evaluate(() => void dispatchEvent(new Event("online")));
+  for (const task of [1, 2]) await expect(main(page).getByRole("heading", { name: `This text for task ${task} was also changed on another device` })).toBeVisible();
+  await expect(main(page).getByRole("link", { name: "Choose which text to keep" })).toHaveCount(0);
+  const ids = await page.locator("[id]").evaluateAll((all) => all.map(({ id }) => id));
+  expect(ids.filter((id, i) => ids.indexOf(id) !== i)).toEqual([]);
+  await checkAccessibility(page, "two choices at the start of a writing paper");
+  await button(page, "Start the paper").click();
+  await expect.poll(() => textOf(email, `${mock.id}-writing`, "w1") + textOf(email, `${mock.id}-writing`, "w2")).toBe("");
+  for (const task of ["Task 2", "Task 1"]) {
+    await button(page, task).click();
+    await expect(page.getByRole("textbox", { name: "Your text" })).toHaveValue("");
+    await expect(main(page)).not.toContainText("also changed on another device");
+  }
+});
+
 test("the writing paper keeps the three texts, and ends with checks and model answers", async ({ page }) => {
   await premiumLearner(page, paper("writing"));
   const { steps } = lessonFile(`${mock.id}-writing`);

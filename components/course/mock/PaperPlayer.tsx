@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useEffectEvent, useRef, useState, useSyncExternalStore } from "react";
-import { createDraft } from "@/components/check/draft";
+import { createDraft, type DraftState } from "@/components/check/draft";
 import type { KeptRecording } from "@/components/check/SpeakingQuestion";
 import { ExtraTimeNote } from "@/components/ExtraTimeNote";
 import { Clock } from "@/components/test-runner/Clock";
@@ -11,9 +11,10 @@ import { PlaceContext } from "@/components/test-runner/place";
 import { isMarked, isTask } from "@/content/course/steps";
 import { minutesText } from "@/lib/course/time";
 import { withExtra } from "@/lib/exam/extra-time";
+import { NO_REPLIES } from "../interview";
 import { createCourseApi } from "../api";
 import { createLessonSession } from "../lesson-session";
-import { emptyOutbox, workKey } from "../outbox";
+import { isLost, emptyOutbox, workKey } from "../outbox";
 import { SaveNotice } from "../SaveNotice";
 import { skillNames } from "../skills";
 import { speaker } from "../speak-text";
@@ -30,7 +31,7 @@ import { OldText, WritingTasks } from "./WritingTasks";
 const WARNING_MS = 15_000;
 
 /** One paper of a mock exam: its start, the paper itself against its clock, and what comes of it. */
-export function PaperPlayer({ userId, seed, paper, saved, texts, extra }: PaperProps) {
+export function PaperPlayer({ userId, seed, paper, saved, texts, extra, modules }: PaperProps) {
   const { id, skill, steps, title, mockId } = paper;
   const [api] = useState(() => createCourseApi(userId, id));
   const [storage] = useState(() => learnerStorage(userId));
@@ -49,6 +50,12 @@ export function PaperPlayer({ userId, seed, paper, saved, texts, extra }: PaperP
   /** By task. They live as long as this page does. */
   const [recordings, setRecordings] = useState<Record<string, KeptRecording>>({});
   const [warning, setWarning] = useState("");
+  const [troubles, setTroubles] = useState<Troubles>({});
+  function onText(step: string, state: DraftState | null) {
+    outbox.look();
+    const { notice = null, other = null } = state ?? {};
+    setTroubles((all) => (all[step]?.notice === notice && all[step]?.other === other ? all : { ...all, [step]: { notice, other } }));
+  }
 
   const run = stored?.run === state.run ? stored : null;
   const phase = state.done ? "result" : run ? "paper" : "start";
@@ -140,7 +147,9 @@ export function PaperPlayer({ userId, seed, paper, saved, texts, extra }: PaperP
     if (skill === "writing") {
       // A new sitting starts with empty pages.
       for (const step of steps) {
-        const draft = createDraft({ checkId: step.id, saved: texts[step.id] ?? noText, storage, api: api.work, key: workKey(id, step.id) });
+        // The other text may have come after the page did.
+        const other = troubles[step.id]?.other;
+        const draft = createDraft({ checkId: step.id, saved: other ? { ...other, writer: null } : (texts[step.id] ?? noText), storage, api: api.work, key: workKey(id, step.id) });
         draft.start();
         // The learner has just seen both and agreed to empty them.
         if (draft.getState().other) draft.choose("mine");
@@ -151,7 +160,9 @@ export function PaperPlayer({ userId, seed, paper, saved, texts, extra }: PaperP
     sitting.begin(state.run, skill === "speaking" ? null : withExtra(paper.minutes * 60, extra), extra);
   }
 
-  const props = { paper, seed: `${seed} ${id}`, storage, texts, api, sitting, onText: outbox.look };
+  const props = { paper, seed: `${seed} ${id}`, storage, texts, api, sitting, troubles, onText };
+  // The start and the result say themselves what each text of this paper waits for.
+  const elsewhere = phase === "paper" ? left.items : left.items.filter((item) => item.lesson !== id || item.step === null || isLost(item));
   const own = run && isResultOf(run, steps, state.answers) ? run : null;
   const notice = state.notice;
   return (
@@ -177,7 +188,7 @@ export function PaperPlayer({ userId, seed, paper, saved, texts, extra }: PaperP
             </p>
           )}
         </header>
-        <UnsentNotice outbox={outbox} items={left.items} hide={!!notice}>
+        <UnsentNotice outbox={outbox} items={elsewhere} hide={!!notice}>
           {phase === "result" && notice && <SaveNotice notice={notice} work="Your result is" />}
         </UnsentNotice>
         <div ref={screen} inert={!state.started} className="flex flex-col gap-6">
@@ -186,6 +197,7 @@ export function PaperPlayer({ userId, seed, paper, saved, texts, extra }: PaperP
           ) : phase === "result" ? (
             <PaperResult
               {...props}
+              modules={modules}
               answers={state.answers}
               result={state.result}
               best={state.best}
@@ -218,24 +230,29 @@ export function PaperPlayer({ userId, seed, paper, saved, texts, extra }: PaperP
     </PlaceContext>
   );
 }
+/** Why the server lacks a text, and another device's text to choose between, by task. Only of the tasks on the page. */
+type Troubles = Record<string, Pick<DraftState, "notice" | "other">>;
 export type PartProps = Pick<PaperProps, "paper" | "seed" | "texts"> & {
   storage: ReturnType<typeof learnerStorage>;
   api: ReturnType<typeof createCourseApi>;
   sitting: ReturnType<typeof createPaperRun>;
   /** A text or its way to the server has changed. */
-  onText: () => void;
+  onText: (step: string, state: DraftState | null) => void;
+  troubles: Troubles;
 };
 
 function Start({ extra, onBegin, ...props }: PartProps & Pick<PaperProps, "extra"> & { onBegin: () => void }) {
   const { skill, minutes, steps } = props.paper;
   const time = Math.round(withExtra(minutes * 60, extra) / 60);
+  const alone = steps.some((step) => step.type === "speak" && step.task === 2 && !step.questions);
+  const how = alone ? [...HOW[skill], `In task 2 you ask the questions. ${NO_REPLIES}`] : HOW[skill];
   return (
     <>
       <h2 tabIndex={-1} className="text-2xl sm:text-3xl">
         {skill === "speaking" ? `About ${minutesText(time)}, with a clock for each task` : `${minutesText(time)}, against the clock`}
       </h2>
       <ul className="grid list-disc gap-2 pl-5 text-lg">
-        {HOW[skill].map((line) => (
+        {how.map((line) => (
           <li key={line}>{line}</li>
         ))}
         {skill !== "speaking" && <li>The clock doesn’t stop when you close the page. You can come back on this device until the time is up.</li>}

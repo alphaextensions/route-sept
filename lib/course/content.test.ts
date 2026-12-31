@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { describe, expect, test } from "vitest";
 import outline from "@/content/course/course.json";
@@ -76,7 +77,7 @@ describe("mock exams", () => {
   test("one appears once its four papers are written, without their content in the outline", () => {
     const { course, getPaper, getLesson, lessonOrder } = load(papers);
     expect(course.mocks).toEqual([{
-      id: "x01", title: "Mock exam 1", after: "m08",
+      ...outline.mocks.find(({ id }) => id === "x01"),
       papers: skills.map((skill, i) => ({ id: `x01-${skill}`, skill, minutes: [35, 60, 60, 12][i] })),
     }]);
     expect(getPaper("x01-reading")).toMatchObject({ mockId: "x01", skill: "reading", minutes: 60, phrases: [], steps: papers["x01-reading"].steps });
@@ -92,6 +93,11 @@ describe("mock exams", () => {
     const both = { ...papers, ...Object.fromEntries(skills.map((skill) => [`x02-${skill}`, testPaper(`x02-${skill}`)])) };
     const mocks = [{ id: "x01", title: "The later one", after: "m12" }, { id: "x02", title: "The earlier one", after: "m08" }];
     expect(loadCourse({ course: { ...outline, mocks }, lessons: {}, papers: both }).course.mocks.map(({ id }) => id)).toEqual(["x02", "x01"]);
+  });
+
+  test("the guide names every mock exam of the outline", () => {
+    const guide = readFileSync("content/course/GUIDE.md", "utf8").split("## Mock exams")[1];
+    for (const { id } of outline.mocks) expect(guide).toContain(`\`${id}\``);
   });
 
   test("every mock exam of the outline is written", () => {

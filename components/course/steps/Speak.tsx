@@ -5,7 +5,7 @@ import { unbroken } from "@/components/French";
 import type { Step } from "@/content/course/steps";
 import type { ExtraTime } from "@/lib/exam/extra-time";
 import { Checklist } from "../Checklist";
-import { interviewWords, timeText } from "../interview";
+import { interviewWords, NO_REPLIES, timeText } from "../interview";
 import { LessonText } from "../LessonText";
 import { stepNames } from "../step-names";
 import { speakingTime } from "../speaking-time";
@@ -63,6 +63,7 @@ export function Speak({ step, extra, onNext, onSkip }: StepProps<Extract<Step, {
           You have {timeText(prepSeconds)} to prepare
           {questions ? `. ${interviewWords(questions, step.task === 2).intro}` : `, then up to ${timeText(seconds)} to speak.`}
         </p>
+        {step.task === 2 && !questions && <p className="note">{NO_REPLIES}</p>}
         {ideas}
         <div className="step-row flex flex-wrap items-center gap-x-5 gap-y-2">
           <MainAction>

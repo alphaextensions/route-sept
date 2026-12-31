@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
-import { createDraft } from "@/components/check/draft";
+import { createDraft, type DraftState } from "@/components/check/draft";
 import { TextBox } from "@/components/check/TextBox";
 import { useDraft } from "@/components/check/use-draft";
 import { unbroken } from "@/components/French";
@@ -16,13 +16,16 @@ import { noText } from "./words";
 
 type WriteStep = Extract<Step, { type: "write" }>;
 
-/** The learner's text of one task, kept on the device and sent as in a lesson. */
-export function useTaskText(step: Step, { paper, texts, storage, api, onText }: PartProps) {
+/** The learner's text of one task, kept on the device and sent as in a lesson. What keeps several tasks on the page from being sent is said at the first one only. */
+export function useTaskText(step: Step, { paper, texts, storage, api, troubles, onText }: PartProps) {
   const draft = useDraft(() => createDraft({ checkId: step.id, saved: texts[step.id] ?? noText, storage, api: api.work, key: workKey(paper.id, step.id) }));
-  const [, state] = draft;
-  const tell = useEffectEvent(onText);
-  useEffect(() => tell(), [state]);
-  return draft;
+  const [actions, state] = draft;
+  const tell = useEffectEvent((state: DraftState | null) => onText(step.id, state));
+  useEffect(() => tell(state), [state]);
+  useEffect(() => () => tell(null), []);
+  const earlier = paper.steps.slice(0, paper.steps.findIndex(({ id }) => id === step.id));
+  const said = !!state?.notice && earlier.some(({ id }) => troubles[id]?.notice === state.notice);
+  return [actions, said ? { ...state!, notice: null } : state] as const;
 }
 
 /** On the start page: what the learner wrote last time, as it is now, because a new sitting empties it. Nothing when there is no text. */
@@ -31,18 +34,19 @@ export function OldText({ step, ...props }: PartProps & { step: WriteStep }) {
   const summary = useRef<HTMLElement>(null);
   const conflict = useRef<HTMLHeadingElement>(null);
   const text = state?.text ?? props.texts[step.id]?.text ?? "";
-  if (!text.trim() && !state?.other) return null;
+  const shown = !!text.trim() || !!state?.other;
+  if (!shown && !state?.notice) return null;
   return (
     <>
-      <details className="note">
+      {shown && <details className="note">
         <summary ref={summary} id={`task-${step.id}`} className="flex min-h-11 cursor-pointer items-center font-bold">
           Your text for task {step.task} is emptied when you start. Copy it first if you want to keep it.
         </summary>
         <p lang="fr" className="pt-2 wrap-anywhere whitespace-pre-wrap">
           {text}
         </p>
-      </details>
-      <TextTrouble draft={draft} state={state} text={text} box={summary} conflict={conflict} />
+      </details>}
+      <TextTrouble draft={draft} state={state} text={text} box={summary} conflict={conflict} name={`text for task ${step.task}`} />
     </>
   );
 }

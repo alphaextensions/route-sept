@@ -24,6 +24,9 @@ function eachTime(questions: ExaminerQuestion[]): string {
 export const totalSeconds = (questions: ExaminerQuestion[]) =>
   Math.round(questions.reduce((sum, { text, seconds }) => sum + readingSeconds(text) + seconds, 0) / 10) * 10;
 
+/** For a task 2 with the situation only: the learner asks, and nobody replies. */
+export const NO_REPLIES = "This page can’t answer you. After each question, pause and imagine the reply, then go on.";
+
 /**
  * What the page says about the interview. `replies`: in task 2 the learner asks, so what the examiner says are replies, and the time
  * after each one is for the next question.

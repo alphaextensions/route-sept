@@ -1,5 +1,5 @@
 import type { Answers, Progress } from "./progress";
-import type { Mock, Paper } from "./content";
+import type { Mock, Module, Paper } from "./content";
 import type { Result } from "./result";
 
 export type PaperRow = Mock["papers"][number] & {
@@ -37,11 +37,24 @@ export function paperStanding({ skill, done, result, tasks, minutes }: PaperRow)
 }
 
 export const THIRDS = ["The easier third", "The middle third", "The harder third"] as const;
-/** The questions go from easier to harder, so each third of the paper says something of its own. */
-export function byThird(steps: Pick<Paper["steps"][number], "id">[], answers: Answers) {
+/** A module to go over, with its place in the course. */
+export type NextModule = { id: string; number: number; title: string };
+/** The modules that teach a skill, from easier to harder as the course has them. */
+export const skillModules = (modules: Pick<Module, "id" | "title" | "skill">[], skill: Module["skill"]): NextModule[] =>
+  modules.flatMap((module, i) => (module.skill === skill ? [{ id: module.id, number: i + 1, title: module.title }] : []));
+
+/** From this share on, a third needs no module of its own. Only for the advice: it says nothing about the exam. */
+const MOST = 0.7;
+/**
+ * The questions go from easier to harder, so each third of the paper says something of its own. `next`: the module to go over, the
+ * first one of the skill for the easier third and so on; null when most answers were right.
+ */
+export function byThird(steps: Pick<Paper["steps"][number], "id">[], answers: Answers, modules: NextModule[] = []) {
   const size = Math.ceil(steps.length / 3);
   return THIRDS.map((name, i) => {
     const own = steps.slice(i * size, (i + 1) * size);
-    return { name, first: i * size + 1, last: i * size + own.length, right: own.filter(({ id }) => answers[id]?.right).length, total: own.length };
+    const right = own.filter(({ id }) => answers[id]?.right).length;
+    const next = right < MOST * own.length ? (modules[Math.min(i, modules.length - 1)] ?? null) : null;
+    return { name, first: i * size + 1, last: i * size + own.length, right, total: own.length, next };
   });
 }

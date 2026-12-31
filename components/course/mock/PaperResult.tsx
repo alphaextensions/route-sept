@@ -11,7 +11,7 @@ import type { Notice } from "@/components/test-runner/attempt-session";
 import type { Step } from "@/content/course/steps";
 import { shuffled } from "@/lib/course/answers";
 import { languagesOf } from "@/lib/course/language";
-import { byThird } from "@/lib/course/mocks";
+import { byThird, type NextModule } from "@/lib/course/mocks";
 import type { Answers } from "@/lib/course/progress";
 import type { Result } from "@/lib/course/result";
 import { countWords } from "@/lib/exam/words";
@@ -24,7 +24,7 @@ import { questionLang, questionText, ReadingText, Script } from "../Script";
 import { ModelAnswer } from "../steps/Write";
 import type { PaperRun } from "./paper-run";
 import type { PartProps } from "./PaperPlayer";
-import { INVENTED, NO_LEVEL } from "./words";
+import { INVENTED, MODEL, NO_LEVEL } from "./words";
 import { useTaskText } from "./WritingTasks";
 
 /** What comes of a paper. Never a score in exam points or a level. */
@@ -33,6 +33,7 @@ export function PaperResult(props: PartProps & {
   /** Of this sitting, and of the best one. */
   result: Result;
   best: Result | null;
+  modules: NextModule[];
   /** What this device knows of the sitting. Null when it was on another one. */
   run: PaperRun | null;
   /** A sitting ended here too, after the one that counts. */
@@ -42,7 +43,7 @@ export function PaperResult(props: PartProps & {
   restartNotice: Notice | null;
   onRestart: () => void;
 }) {
-  const { paper, answers, result, best, run, elsewhere, recordings, restarting, restartNotice, onRestart } = props;
+  const { paper, answers, result, best, modules, run, elsewhere, recordings, restarting, restartNotice, onRestart } = props;
   const { steps, skill } = paper;
   const marked = result.marked > 0;
   const empty = steps.filter(({ id }) => !answers[id]).length;
@@ -58,13 +59,26 @@ export function PaperResult(props: PartProps & {
         {run?.extra && <p>You had {run.extra}% extra time.</p>}
         {marked && (
           <>
-            <ul className="grid gap-1 text-lg">
-              {byThird(steps, answers).map(({ name, first, last, right, total }) => (
+            <ul className="grid gap-3 text-lg">
+              {byThird(steps, answers, modules).map(({ name, first, last, right, total, next }) => (
                 <li key={name}>
                   {name}, questions {first} to {last}:{" "}
                   <strong>
                     {right} of {total}
                   </strong>
+                  <span className="block text-base text-muted">
+                    {next ? (
+                      <>
+                        To work on this, go over{" "}
+                        <Link href={`/learn/${next.id}-l1`} prefetch={false} className="font-bold text-spruce underline underline-offset-4">
+                          module {next.number}, {next.title}
+                        </Link>
+                        .
+                      </>
+                    ) : (
+                      right < total ? "Most were right, so nothing to go over here. Read why the others were wrong." : "All were right, so nothing to go over here."
+                    )}
+                  </span>
                 </li>
               ))}
             </ul>
@@ -167,7 +181,7 @@ function Written({ step, ...props }: PartProps & { step: Extract<Step, { type: "
       <p lang="fr" className="text-lg whitespace-pre-line">
         {unbroken(step.prompt)}
       </p>
-      <TextTrouble draft={draft} state={state} text={text} box={heading} conflict={conflict} />
+      <TextTrouble draft={draft} state={state} text={text} box={heading} conflict={conflict} name={`text for task ${step.task}`} />
       {text.trim() ? (
         <>
           <p lang="fr" className="note text-lg wrap-anywhere whitespace-pre-wrap">
@@ -182,7 +196,7 @@ function Written({ step, ...props }: PartProps & { step: Extract<Step, { type: "
       ) : (
         <p className="note">There is no text for this task.</p>
       )}
-      <ModelAnswer id={`model-${step.id}`} of={id} text={step.modelAnswer}>One good way to do this task, to compare with yours.</ModelAnswer>
+      <ModelAnswer id={`model-${step.id}`} of={id} text={step.modelAnswer}>{`${MODEL} It shows one good way to do the task.`}</ModelAnswer>
     </section>
   );
 }
@@ -225,7 +239,7 @@ function Spoken({ step, did, recording }: { step: Extract<Step, { type: "speak" 
           ))}
         </ul>
       </section>
-      <ModelAnswer id={`model-${step.id}`} of={id} text={step.modelAnswer}>One way to answer. Yours can be different: compare the ideas.</ModelAnswer>
+      <ModelAnswer id={`model-${step.id}`} of={id} text={step.modelAnswer}>{`${MODEL} Yours can be different: compare the ideas.`}</ModelAnswer>
     </section>
   );
 }

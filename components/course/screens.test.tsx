@@ -6,6 +6,7 @@ import { testCheckpoint, testLesson } from "@/content/course/test-lesson";
 import type { Progress } from "@/lib/course/progress";
 import { LessonPlayer } from "./LessonPlayer";
 import { copyOf, LostList } from "./LostWork";
+import { SpeakingQuestion } from "@/components/check/SpeakingQuestion";
 import { SampleQuestion } from "@/components/landing/SampleQuestion";
 import { lessonPlace, MOCKS, MODULES } from "./places";
 import { PhraseList } from "./PhraseList";
@@ -160,4 +161,21 @@ test("a speaking task of a lesson gives the learner their extra time, for each a
   const questions = [{ text: "Oui ?", seconds: 20 }, { text: "Non ?", seconds: 20 }];
   expect(show(null, { questions })).toContain("After each reply you have 20 seconds");
   expect(show(50, { questions })).toContain("After each reply you have 30 seconds");
+});
+
+test("a speaking task 2 without replies says before it starts that the page can't answer", () => {
+  const line = "This page can’t answer you. After each question, pause and imagine the reply, then go on.";
+  const task = { id: "s2", type: "speak", task: 2, prompt: "Sujet", prepSeconds: 120, seconds: 210, ideas: ["Une idée"], modelAnswer: "Voilà." };
+  const lesson = (more: object) =>
+    renderToStaticMarkup(<Speak step={{ ...task, ...more } as unknown as Extract<Step, { type: "speak" }>} extra={null} onNext={() => {}} onSkip={() => {}} />);
+  // Before the time to prepare, and where there is none.
+  expect(lesson({})).toContain(line);
+  expect(lesson({ prepSeconds: 0 })).toContain(line);
+  expect(lesson({ questions: [{ text: "Oui ?", seconds: 20 }, { text: "Non ?", seconds: 20 }] })).not.toContain(line);
+  expect(lesson({ task: 3 })).not.toContain(line);
+  // As a mock exam shows it: in sight while the learner prepares.
+  const exam = renderToStaticMarkup(
+    <SpeakingQuestion exam replies title="Task 2 of 3" question={{ text: "Sujet" }} maxSeconds={210} prepareSeconds={120} microphone onMicrophone={() => {}} busy={false} next="Go on" onNext={() => {}} />,
+  );
+  expect(exam).toContain(line);
 });

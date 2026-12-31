@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from "react";
 import { unbroken } from "@/components/French";
-import { createInterview, interviewWords, timeText, type ExaminerQuestion, type InterviewState } from "@/components/course/interview";
+import { createInterview, interviewWords, NO_REPLIES, timeText, type ExaminerQuestion, type InterviewState } from "@/components/course/interview";
 import { speaker } from "@/components/course/speak-text";
 import type { Speech } from "@/lib/exam/speech";
 import { canRecord, createRecorder, type Recorder, type Take } from "./recorder";
@@ -59,7 +59,7 @@ export function SpeakingQuestion({
   question: { text: string; audio?: string };
   /** The examiner's questions, asked one after the other while the learner is recorded. Each has its own time, so `maxSeconds` isn't used. */
   interview?: ExaminerQuestion[];
-  /** The learner is the one who asks, so these are the examiner's replies. */
+  /** The learner is the one who asks, so `interview` holds the examiner's replies. Without it nobody replies, and the page says so. */
   replies?: boolean;
   maxSeconds: number;
   /** 0: no time to prepare. */
@@ -293,6 +293,7 @@ export function SpeakingQuestion({
             ? words.intro
             : `Speak for up to ${timeText(maxSeconds)}.`}
         </p>
+        {replies && !words && <p className="note mt-3">{NO_REPLIES}</p>}
       </div>
       <div className="note flex flex-col items-start gap-4 py-5">
         <p lang="fr" className="text-2xl font-bold text-balance whitespace-pre-line">

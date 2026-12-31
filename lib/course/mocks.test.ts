@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
-import type { Mock } from "./content";
-import { byThird, mockRows, paperStanding } from "./mocks";
+import type { Mock, Module } from "./content";
+import { byThird, mockRows, paperStanding, skillModules } from "./mocks";
 import type { Progress } from "./progress";
 
 const mock: Mock = {
@@ -36,4 +36,17 @@ test("a paper that was started again keeps its best result, but its page is a st
   expect(paper).toMatchObject({ done: true, hasResult: false });
   expect(paperStanding(paper)).toBe("Done: 24 of 39 right");
   expect(mockRows([mock], new Map([["x01-listening", done({})]]))[0].papers[0].hasResult).toBe(true);
+});
+
+test("each third points to a module of its skill, by the place in the course, and to none once most of it is right", () => {
+  const modules = [["m01", "exam"], ["m05", "reading"], ["m03", "listening"], ["m07", "reading"], ["m02", "reading"]].map(([id, skill]) => ({ id, skill, title: `T ${id}` })) as Module[];
+  const reading = skillModules(modules, "reading");
+  expect(reading.map(({ id, number }) => [id, number])).toEqual([["m05", 2], ["m07", 4], ["m02", 5]]);
+  const steps = Array.from({ length: 39 }, (_, i) => ({ id: `q${i + 1}` }));
+  const right = (count: number) => Object.fromEntries(steps.slice(0, count).map(({ id }) => [id, task(true)]));
+  expect(byThird(steps, right(9), reading).map(({ next }) => next?.id)).toEqual(["m05", "m07", "m02"]);
+  expect(byThird(steps, right(10), reading).map(({ next }) => next?.id)).toEqual([undefined, "m07", "m02"]);
+  // With fewer modules than thirds, the hardest one serves for the rest.
+  expect(byThird(steps, {}, reading.slice(0, 2)).map(({ next }) => next?.id)).toEqual(["m05", "m07", "m07"]);
+  expect(byThird(steps, {}).map(({ next }) => next)).toEqual([null, null, null]);
 });

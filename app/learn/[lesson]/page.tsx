@@ -9,7 +9,7 @@ import { requireUser } from "@/lib/auth";
 import type { Draft } from "@/lib/checks/types";
 import { accessTo, hasPremium } from "@/lib/course/access";
 import { course, getLesson, getPaper, lessonOrder, type Lesson, type Mock, type Paper } from "@/lib/course/content";
-import { mockRows } from "@/lib/course/mocks";
+import { mockRows, skillModules } from "@/lib/course/mocks";
 import { getLessonProgress, getProgress, getWorks } from "@/lib/course/progress";
 import { learnerSeed } from "@/lib/course/seed";
 
@@ -89,6 +89,7 @@ async function MockExam({ userId, mock, paper }: { userId: string; mock: Mock; p
       saved={saved}
       texts={texts}
       extra={extraTime}
+      modules={skillModules(course.modules, skill)}
     />
   );
 }

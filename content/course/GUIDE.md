@@ -67,7 +67,7 @@ A checkpoint has exactly 12 marked steps and nothing else. It samples all four l
 
 ## Mock exams
 
-A mock exam is a whole practice exam: four papers with the exam's numbers and times. `course.json` lists them as `x01` (after module 8) and `x02` (after the last module). Don't change it. Each paper is one file:
+A mock exam is a whole practice exam: four papers with the exam's numbers and times. `course.json` lists them, `x01`, `x02` and `x03`, each with its title and the module it stands `after`. Learners see them in the order of those places, and their titles count in that order: the number in an id says nothing about it, so `x03` can be "Mock exam 2". Don't change `course.json`. Each paper is one file:
 
 | File | Steps | Time on the page |
 |---|---|---|
@@ -86,12 +86,12 @@ On the page, listening plays each recording once, then speaks and shows the ques
 - Most words of one recording, by third: 60, 120, 200. All 39 together at most 2,800, or the 35 minutes would not leave time to answer. Aim for about 30, 65 and 110 on average.
 - Most words of one text, by third: 120, 200, 300. All 39 together at most 4,800. Aim for about 50, 110 and 180 on average.
 - One question for each recording or text. The question must make sense when it is heard once after the recording. Options are short, at most about 12 words, because the learner looks at them while listening.
-- New subjects and sentences: nothing copied from a lesson, from the other mock exam or from a published test. Vary the documents, the voices (`F` and `M`) and the subjects, and don't ask the same kind of question twice in a row.
+- New subjects and sentences: nothing copied from a lesson, from another mock exam or from a published test. Vary the documents, the voices (`F` and `M`) and the subjects, and don't ask the same kind of question twice in a row.
 
-**Writing.** Task 1 has `minWords` 60 and `maxWords` 120, task 2 has 120 and 150, task 3 has 120 and 180, in this order. The `prompt` is in French and complete, as on an exam paper. For task 3 it holds the question and the two documents, 80 to 100 words each, with opposed opinions, and the instruction in two parts (the two opinions in 40 to 60 words, then the learner's own in 80 to 120). Each has a `checklist` and a `modelAnswer` within the limits.
+**Writing.** Task 1 has `minWords` 60 and `maxWords` 120, task 2 has 120 and 150, task 3 has 120 and 180, in this order. The `prompt` is in French and complete, as on an exam paper. For task 3 it holds the question and the two documents, 80 to 100 words each, and the instruction in two parts (the two opinions in 40 to 60 words, then the learner's own in 80 to 120). The two documents may oppose each other plainly, one for and one against, or differ in a subtler way: they agree on the aim but not on the means, or one sets a condition that the other doesn't see. Don't use the plain kind in every mock exam. Each task has a `checklist` and a `modelAnswer` within the limits, at about the level to aim for.
 
 **Speaking.** Every task has a `checklist`, `ideas` and a `modelAnswer`.
 
 - `s1`: task 1, `prepSeconds` 0, `seconds` 120, with `questions`: 5 or 6 of the examiner's. Their seconds plus 5 for asking each one come to at most 120, for example 6 questions of 15 seconds.
-- `s2`: task 2, `prepSeconds` 120, `seconds` 210. The `prompt` gives the situation and who the examiner plays. `questions` is optional: then each is a reply that ends with a question, fits whatever the learner asked, and the same sum of at most 210 holds.
+- `s2`: task 2, `prepSeconds` 120, `seconds` 210. The `prompt` gives the situation only, and who the examiner plays: no list of what to ask, because finding the questions is the task. No `questions` either: the page says before the task that it can't answer, and that the learner imagines each reply.
 - `s3`: task 3, `prepSeconds` 0, `seconds` 270. `questions` is optional: 5 of at most 49 seconds, the first asking for the learner's view, the others interrupting with an objection or a request for an example. The sum of at most 270 holds.
