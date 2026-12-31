@@ -21,7 +21,7 @@ export async function requireStaff(): Promise<{ id: string; email: string }> {
 // What staff do. Each is one database function, which refuses anyone who isn't staff (NOT_FOUND, as for a learner or report
 // that doesn't exist) and records the action in admin_audit together with the change. ALREADY_FINISHED: nothing was left to change.
 // `note` is for that record only: why, in a few words. The learner doesn't see it. Empty for none, at most NOTE_MAX_LENGTH.
-// `form` names the form that was sent (lib/admin/form-key.ts). They return false when that form did its work before.
+// `form` names the form that was sent (lib/admin/form-key.ts). They return false when that form was sent before, whatever came of it.
 
 type Outcome = Parameters<typeof refuseUnlessOk>[0] | "repeated";
 function wasDone(outcome: Outcome): boolean {

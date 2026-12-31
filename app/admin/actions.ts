@@ -38,7 +38,7 @@ function endOf(form: FormData, now: Date): Date | { dateError: string } {
 /** Runs a staff action and says what came of it. `unchanged`: what to say when nothing was left to change. */
 async function outcome(run: () => Promise<boolean | void>, done: string, unchanged: string): Promise<ActionState> {
   try {
-    if ((await run()) === false) done = "Nothing changed: this form was sent before, and did its work then.";
+    if ((await run()) === false) done = "This form was sent before. Check what the page shows now, then try again.";
   } catch (error) {
     if (!(error instanceof AttemptError)) {
       logFault("Staff action failed:", error);

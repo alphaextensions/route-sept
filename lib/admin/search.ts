@@ -16,16 +16,27 @@ export async function forgetSearch(): Promise<void> {
   (await cookies()).delete({ name: SEARCH_COOKIE, path: SEARCH_PATH });
 }
 
+const LONGEST_WAIT_MS = 2_000;
+
 /**
- * Whether there may be a search to forget: ask before the session or the account ends. It never throws, because a fault here is
- * no reason to stay signed in. The search is then left to run out.
+ * Whether there may be a search to forget: ask before the session or the account ends. It never throws and never takes long,
+ * because a database that is down or stalls is no reason to stay signed in. The search is then left to run out.
  */
 export async function maySearch(userId?: string): Promise<boolean> {
-  try {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const tooLong = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(Object.assign(new Error("No answer in time"), { code: "timeout" })), LONGEST_WAIT_MS);
+  });
+  const check = async () => {
     const id = userId ?? (await verifiedUser())?.id;
     return !!id && (await isStaff(id));
+  };
+  try {
+    return await Promise.race([check(), tooLong]);
   } catch (error) {
     logFault("Couldn't check who is staff:", error);
     return false;
+  } finally {
+    clearTimeout(timer);
   }
 }

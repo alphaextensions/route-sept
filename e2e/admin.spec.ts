@@ -260,12 +260,12 @@ test("a form without a date gives premium once, from two tabs and when it is sen
   const [request] = await Promise.all([page.waitForRequest((request) => !!request.headers()["next-action"]), button(page, "Give premium").click()]);
   await told(page, "Premium given. The whole course is open to this learner now.");
   await button(second, "Give premium").click();
-  await told(second, "Nothing changed: this form was sent before, and did its work then.");
+  await told(second, "This form was sent before. Check what the page shows now, then try again.");
   const { "next-action": action, "content-type": type } = request.headers();
   const again = await page.request.post(request.url(), {
     headers: { "next-action": action, "content-type": type, origin: "http://localhost:3100" }, data: request.postDataBuffer()!,
   });
-  expect(await again.text()).toContain("Nothing changed: this form was sent before");
+  expect(await again.text()).toContain("This form was sent before.");
   expect(timesGiven(other.email)).toBe(1);
   await expect(second.getByRole("region", { name: "What staff did" }).getByRole("listitem")).toHaveCount(1);
 

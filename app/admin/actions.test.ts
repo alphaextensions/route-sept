@@ -74,12 +74,12 @@ test.each(["2027-03-09", "2027-02-30", "2027-05-01T00:00:00Z", "soon", "2032-03-
   for (const write of writes) expect(write).not.toHaveBeenCalled();
 });
 
-test("a form that did its work before says so, and shows the page as it is", async () => {
+test("a form that was sent before says so and no more, and shows the page as it is", async () => {
   for (const write of writes.slice(0, 4)) write.mockResolvedValue(false);
   const states = [
     await give({}), await endPremium({}, form({ learner: LEARNER })), await answer({ answer: "accept" }), await resolveProblemReport({}, form({ report: "7" })),
   ];
-  for (const state of states) expect(state).toEqual({ done: expect.stringContaining("this form was sent before") });
+  for (const state of states) expect(state).toEqual({ done: "This form was sent before. Check what the page shows now, then try again." });
   expect(mocks.refresh).toHaveBeenCalledTimes(4);
 });
 
