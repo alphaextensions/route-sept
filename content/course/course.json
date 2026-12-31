@@ -1,0 +1,126 @@
+{
+  "version": 1,
+  "title": "Route Sept: the road to NCLC 7",
+  "modules": [
+    {
+      "id": "m01", "title": "Start here", "skill": "exam", "level": "B1", "free": true,
+      "summary": "How TCF Canada works, what NCLC 7 asks of you, and how to study with this course.",
+      "lessons": [
+        { "id": "m01-l1", "title": "How TCF Canada works", "goal": "You can name the four papers, their timing and what each one asks you to do." },
+        { "id": "m01-l2", "title": "What NCLC 7 looks like", "goal": "You can describe what a learner at NCLC 7 does in each skill, and where you stand today." },
+        { "id": "m01-l3", "title": "The French of exam instructions", "goal": "You understand the instructions and question words the exam uses, without translating." },
+        { "id": "m01-l4", "title": "Your first timed questions", "goal": "You can work through a listening and a reading question with a method, not a guess." }
+      ]
+    },
+    {
+      "id": "m02", "title": "Listening 1: everyday messages", "skill": "listening", "level": "B1", "free": false,
+      "summary": "Announcements, voicemails and short exchanges: catch the point on a single listen.",
+      "lessons": [
+        { "id": "m02-l1", "title": "Catch the gist of an announcement", "goal": "You can say who is speaking, where, and why, after hearing a short announcement once." },
+        { "id": "m02-l2", "title": "Numbers, times, dates and prices", "goal": "You can note numbers, times, dates and prices by ear, including 70 to 99." },
+        { "id": "m02-l3", "title": "Voicemails: who wants what", "goal": "You can pick out the caller, the request and what to do next in a voicemail." },
+        { "id": "m02-l4", "title": "How French sounds when people talk", "goal": "You recognise dropped «ne», shortened words and liaisons in everyday speech." }
+      ]
+    },
+    {
+      "id": "m03", "title": "Reading 1: notices, emails and ads", "skill": "reading", "level": "B1", "free": false,
+      "summary": "Short practical texts: find the one fact the question asks for, fast.",
+      "lessons": [
+        { "id": "m03-l1", "title": "Scan a notice for one fact", "goal": "You can find a date, a place or a rule in a notice without reading every word." },
+        { "id": "m03-l2", "title": "Emails and letters: purpose and tone", "goal": "You can tell why a message was written and how formal it is." },
+        { "id": "m03-l3", "title": "Ads and offers: conditions and exceptions", "goal": "You can spot the conditions, limits and exceptions in an ad or an offer." },
+        { "id": "m03-l4", "title": "Same idea, other words", "goal": "You can match an answer that rewords the text, and reject one that only repeats its words." }
+      ]
+    },
+    {
+      "id": "m04", "title": "Grammar 1: telling what happened", "skill": "grammar", "level": "B1", "free": false,
+      "summary": "The past tenses and pronouns you need to tell a clear story in writing and speaking.",
+      "lessons": [
+        { "id": "m04-l1", "title": "Passé composé or imparfait", "goal": "You can choose between passé composé and imparfait when you tell a story." },
+        { "id": "m04-l2", "title": "Plus-que-parfait: what had happened before", "goal": "You can put two past events in order with the plus-que-parfait." },
+        { "id": "m04-l3", "title": "Pronouns that save words: le, lui, y, en", "goal": "You can replace a noun with le, la, les, lui, leur, y or en, in the right place." },
+        { "id": "m04-l4", "title": "Linking with qui, que, dont, où", "goal": "You can join two sentences with qui, que, dont or où." }
+      ]
+    },
+    {
+      "id": "m05", "title": "Writing task 1: messages", "skill": "writing", "level": "B1", "free": false,
+      "summary": "The short message: say everything the task asks, in the right tone, in 60 to 120 words.",
+      "lessons": [
+        { "id": "m05-l1", "title": "What task 1 asks", "goal": "You can read a task 1 prompt and list what your message must contain." },
+        { "id": "m05-l2", "title": "Invite, inform, thank, apologise", "goal": "You can write the four most common moves of a message with set phrases." },
+        { "id": "m05-l3", "title": "Describe a place, a person, an event", "goal": "You can describe something in three or four precise sentences." },
+        { "id": "m05-l4", "title": "The two-minute check", "goal": "You can check your own message for length, agreements, accents and tone." }
+      ]
+    },
+    {
+      "id": "m06", "title": "Speaking tasks 1 and 2", "skill": "speaking", "level": "B1", "free": false,
+      "summary": "Talk about yourself, then lead an exchange by asking good questions.",
+      "lessons": [
+        { "id": "m06-l1", "title": "Task 1: talk about yourself", "goal": "You can speak about your life, work and plans for two minutes without long silences." },
+        { "id": "m06-l2", "title": "Task 2: ask good questions", "goal": "You can ask clear questions in three forms to get the information you need." },
+        { "id": "m06-l3", "title": "Task 2: keep the exchange going", "goal": "You can react, follow up and check what you understood." },
+        { "id": "m06-l4", "title": "Sound clear under pressure", "goal": "You can gain time, correct yourself and keep going when a word is missing." }
+      ]
+    },
+    {
+      "id": "m07", "title": "Grammar 2: opinions and conditions", "skill": "grammar", "level": "B2", "free": false,
+      "summary": "The structures that make an opinion sound like NCLC 7: subjunctive, conditional and connectors.",
+      "lessons": [
+        { "id": "m07-l1", "title": "The subjunctive you really need", "goal": "You can use the subjunctive after «il faut que», «bien que», «pour que» and verbs of wish or doubt." },
+        { "id": "m07-l2", "title": "Conditional and «si»", "goal": "You can make polite requests and talk about what would happen with «si»." },
+        { "id": "m07-l3", "title": "Connectors: cause, result, contrast", "goal": "You can link ideas with connectors of cause, result, contrast and concession." },
+        { "id": "m07-l4", "title": "Nuance: compare, limit, generalise", "goal": "You can compare, limit a statement with «ne… que» and generalise with «on» and the passive." }
+      ]
+    },
+    {
+      "id": "m08", "title": "Writing tasks 2 and 3", "skill": "writing", "level": "B2", "free": false,
+      "summary": "Tell an experience in an article, then compare two opinions and give your own.",
+      "lessons": [
+        { "id": "m08-l1", "title": "Task 2: tell an experience", "goal": "You can write a short article that tells an experience and what you think of it." },
+        { "id": "m08-l2", "title": "Task 3: report two opinions fairly", "goal": "You can sum up two opposite opinions from documents in your own words." },
+        { "id": "m08-l3", "title": "Task 3: give your own position", "goal": "You can add your position with two reasons and an example." },
+        { "id": "m08-l4", "title": "Sixty minutes, three tasks", "goal": "You can split your time across the three tasks and still check each one." }
+      ]
+    },
+    {
+      "id": "m09", "title": "Listening 2: interviews and radio", "skill": "listening", "level": "B2", "free": false,
+      "summary": "Longer recordings: follow an interview, hear opinions, and understand what is implied.",
+      "lessons": [
+        { "id": "m09-l1", "title": "Follow an interview", "goal": "You can use the interviewer's questions to follow a longer recording." },
+        { "id": "m09-l2", "title": "For, against or undecided", "goal": "You can tell whether a speaker agrees, disagrees or hesitates." },
+        { "id": "m09-l3", "title": "What is meant, not said", "goal": "You can answer a question whose answer is implied in the recording." },
+        { "id": "m09-l4", "title": "French from Québec and elsewhere", "goal": "You recognise common Québec words and sounds, and stay calm with a new accent." }
+      ]
+    },
+    {
+      "id": "m10", "title": "Reading 2: articles and arguments", "skill": "reading", "level": "B2", "free": false,
+      "summary": "Longer texts: the main idea, the line of argument and the author's attitude.",
+      "lessons": [
+        { "id": "m10-l1", "title": "The main idea, fast", "goal": "You can state the main idea of an article from its title, first lines and last lines." },
+        { "id": "m10-l2", "title": "Follow an argument", "goal": "You can tell the thesis from its reasons and examples." },
+        { "id": "m10-l3", "title": "The author's attitude", "goal": "You can tell whether an author approves, criticises or stays neutral." },
+        { "id": "m10-l4", "title": "Words you don't know", "goal": "You can work out an unknown word from its context and its family." }
+      ]
+    },
+    {
+      "id": "m11", "title": "Speaking task 3: give your view", "skill": "speaking", "level": "B2", "free": false,
+      "summary": "Take a position, defend it with reasons and examples, and answer the other side.",
+      "lessons": [
+        { "id": "m11-l1", "title": "Build an answer", "goal": "You can answer an opinion question with a position, two reasons, an example and a close." },
+        { "id": "m11-l2", "title": "Concede and counter", "goal": "You can grant a point to the other side and still defend your own." },
+        { "id": "m11-l3", "title": "Topics you can expect", "goal": "You have ideas and vocabulary ready for work, environment, technology, school and city life." },
+        { "id": "m11-l4", "title": "Speak for four minutes", "goal": "You can keep speaking with structure for the whole task, without repeating yourself." }
+      ]
+    },
+    {
+      "id": "m12", "title": "Exam ready", "skill": "exam", "level": "B2", "free": false,
+      "summary": "Put it together under the clock, plan the last week, and know what happens on the day.",
+      "lessons": [
+        { "id": "m12-l1", "title": "Listening and reading under the clock", "goal": "You can keep your pace across a full paper and recover after a hard question." },
+        { "id": "m12-l2", "title": "Writing and speaking under the clock", "goal": "You can start each productive task quickly and finish it inside its time." },
+        { "id": "m12-l3", "title": "The last week and exam day", "goal": "You have a plan for the last seven days and know what to expect on the day." },
+        { "id": "m12-l4", "title": "After your result", "goal": "You can read your result against NCLC 7 and choose what to work on next." }
+      ]
+    }
+  ]
+}
