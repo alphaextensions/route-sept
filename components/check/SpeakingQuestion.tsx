@@ -17,6 +17,8 @@ type Phase =
   | "answering"
   | "answered";
 
+const HIDDEN_START_MS = 2_000;
+
 const soon = (seconds: number) => performance.now() + seconds * 1000;
 
 /**
@@ -50,15 +52,17 @@ export function SpeakingQuestion({
 }) {
   const [phase, setPhase] = useState<Phase>("ready");
   const [take, setTake] = useState<Take | null>(null);
-  /** The microphone failed, but there is an earlier recording. */
+  /** The learner has answered without a microphone. */
+  const [aloud, setAloud] = useState(false);
+  /** The microphone failed, but there is an earlier answer. */
   const [lost, setLost] = useState(false);
   const [soundFailed, setSoundFailed] = useState(false);
   const [sounding, setSounding] = useState(false);
   const [preparing, setPreparing] = useState(prepareSeconds > 0);
   const [prepareUntil] = useState(() => soon(prepareSeconds));
   const [speakUntil, setSpeakUntil] = useState(0);
-  /** The last answer went on to the limit. */
-  const [timeUp, setTimeUp] = useState(false);
+  /** Why the last answer ended, unless the learner stopped it. */
+  const [ending, setEnding] = useState<"limit" | "hidden" | null>(null);
 
   const box = useRef<HTMLDivElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -83,6 +87,21 @@ export function SpeakingQuestion({
     else if (phase === "refused" || phase === "recorded" || phase === "answered") message.current!.focus();
   }, [phase]);
 
+  useEffect(() => {
+    if (phase !== "recording") return;
+    // The microphone never runs on unseen.
+    const stopUnseen = () => {
+      if (document.visibilityState === "hidden") void current.current?.stop();
+    };
+    document.addEventListener("visibilitychange", stopUnseen);
+    // On some phones the question for the microphone hides the page, until a moment after it is answered.
+    const timer = setTimeout(stopUnseen, HIDDEN_START_MS);
+    return () => {
+      document.removeEventListener("visibilitychange", stopUnseen);
+      clearTimeout(timer);
+    };
+  }, [phase]);
+
   const sounds = () => [...box.current!.querySelectorAll("audio")];
   const silence = () => sounds().forEach((sound) => sound.pause());
 
@@ -91,14 +110,14 @@ export function SpeakingQuestion({
     silence();
     let until = 0;
     const recorder = createRecorder(maxSeconds, async () => {
-      const full = until <= soon(1);
+      const why = until <= soon(1) ? "limit" : document.visibilityState === "hidden" ? "hidden" : null;
       setPhase("saving");
       const made = await recorder.stop();
       if (current.current !== recorder) return;
       current.current = null;
       kept.current = recorder;
       setTake(made);
-      setTimeUp(full);
+      setEnding(why);
       setPhase("recorded");
     });
     current.current = recorder;
@@ -112,6 +131,7 @@ export function SpeakingQuestion({
       kept.current?.release();
       kept.current = null;
       setTake(null);
+      setAloud(false);
       setSpeakUntil(until);
       onMicrophone(true);
       setPhase("recording");
@@ -123,9 +143,9 @@ export function SpeakingQuestion({
   function withoutMicrophone() {
     current.current?.release();
     current.current = null;
-    if (take?.url) {
+    if (take?.url || aloud) {
       setLost(true);
-      setPhase("recorded");
+      setPhase(aloud ? "answered" : "recorded");
     } else {
       onMicrophone(false);
       setPhase("refused");
@@ -135,11 +155,13 @@ export function SpeakingQuestion({
   function answerAloud() {
     if (busy) return;
     silence();
+    setLost(false);
     setSpeakUntil(soon(maxSeconds));
     setPhase("answering");
   }
   function stopAloud(full: boolean) {
-    setTimeUp(full);
+    setEnding(full ? "limit" : null);
+    setAloud(true);
     setPhase("answered");
   }
 
@@ -155,16 +177,27 @@ export function SpeakingQuestion({
     else if (waiting) (microphone ? record : answerAloud)();
   }
 
-  const limitUp = timeUp ? `The ${maxSeconds} seconds are up. ` : "";
+  const ended =
+    ending === "limit"
+      ? `The ${maxSeconds} seconds are up. `
+      : ending === "hidden"
+        ? "The recording stopped when this page was out of sight. "
+        : "";
   function messageText(): string {
     if (waiting && !microphone) {
       return canRecord()
         ? "We can’t use your microphone. You can still answer aloud with the same time limits, but there is no playback and no feedback. To record, allow the microphone for this site in your browser’s settings, check that no other app is using it, then try again."
         : "This browser can’t record here. You can still answer aloud with the same time limits, but there is no playback and no feedback. To record, open this site in an up-to-date browser, at an address that starts with https.";
     }
-    if (lost) return "We can’t use your microphone now. Your last recording is still here.";
-    if (phase === "recorded") return limitUp + (take?.url ? "Your answer is recorded." : "Nothing was recorded. You can try again, or go on.");
-    if (phase === "answered") return limitUp || "You answered aloud.";
+    if (phase === "recorded") {
+      if (lost) return "We can’t use your microphone now. Your last recording is still here.";
+      if (!take?.url) return `${ended}Nothing was recorded. You can record it again or go on.`;
+      return ended + (take.speech ? "Your answer is recorded." : "We couldn’t measure this one. You can record it again or go on.");
+    }
+    if (phase === "answered") {
+      if (lost) return "We can’t use your microphone. You can still go on with the answer you gave aloud.";
+      return ended || "You answered aloud.";
+    }
     return "";
   }
   const text = messageText();
@@ -200,10 +233,11 @@ export function SpeakingQuestion({
         </p>
         {/* Keeps its room while the learner speaks, so that nothing moves. */}
         <div className={waiting || over ? "" : "invisible"}>
-          <SoundButton src={question.audio} label="Listen to the question" onFail={() => setSoundFailed(true)} />
+          <SoundButton src={question.audio} label="Listen to the question" onFail={setSoundFailed} />
         </div>
       </div>
-      <div role="status" className="empty:hidden">
+      {/* Always there, or a screen reader could miss the first message. Empty, it takes no room. */}
+      <div role="status" className="empty:sr-only">
         {soundFailed && !speaking && <p>The sound didn’t play. You can try again.</p>}
         {/* Not over the question's recording. */}
         {waiting && prepareSeconds > 0 && !preparing && !sounding && (
@@ -231,7 +265,7 @@ export function SpeakingQuestion({
       {over ? (
         <>
           <div className="flex flex-wrap gap-3">
-            {take?.url && <SoundButton key={take.url} src={take.url} label="Play my recording" onFail={() => setSoundFailed(true)} />}
+            {take?.url && <SoundButton key={take.url} src={take.url} label="Play my recording" onFail={setSoundFailed} />}
             <button type="button" onClick={microphone ? record : answerAloud} className="btn btn-quiet px-4">
               {microphone ? "Record again" : "Answer again"}
             </button>

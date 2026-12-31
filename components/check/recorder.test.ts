@@ -105,6 +105,14 @@ test("a recording that ran a moment over counts no more than the limit", async (
   expect((await recorder.stop()).speech).toEqual({ seconds: 4, pauses: 0 });
 });
 
+test("more pauses than the server takes are sent as the most it takes", async () => {
+  // 32 words, each followed by a pause of 3.2 seconds.
+  channels = [Float32Array.from({ length: 32 * 3.4 * RATE }, (_, i) => (i % (3.4 * RATE) < 0.2 * RATE ? 0.5 : 0.001) * (i % 2 ? 1 : -1))];
+  const recorder = createRecorder(90);
+  await recorder.start();
+  expect((await recorder.stop()).speech?.pauses).toBe(30);
+});
+
 test("the channels are averaged", async () => {
   // Heard on one side for 5 seconds, and on the other for the 5 seconds after.
   const quiet = new Float32Array(6 * RATE);
@@ -144,6 +152,20 @@ test("sound that can't be decoded can still be played, without numbers", async (
   await recorder.start();
   expect(await recorder.stop()).toEqual({ url: "blob:1", speech: null });
   expect(closeContext).toHaveBeenCalledOnce();
+});
+
+test("decoding that never ends is given up after 10 seconds, and the sound can still be played", async () => {
+  decodeAudioData.mockReturnValue(new Promise(() => {}));
+  const recorder = createRecorder(45);
+  await recorder.start();
+  const done = vi.fn();
+  void recorder.stop().then(done);
+  await vi.advanceTimersByTimeAsync(9_000);
+  expect(done).not.toHaveBeenCalled();
+  await vi.advanceTimersByTimeAsync(1_500);
+  expect(done.mock.calls).toEqual([[{ url: "blob:1", speech: null }]]);
+  expect(closeContext).toHaveBeenCalledOnce();
+  expect(vi.getTimerCount()).toBe(0);
 });
 
 test("an empty recording gives nothing to play and no numbers", async () => {

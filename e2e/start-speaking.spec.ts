@@ -15,7 +15,7 @@ const skip = (page: Page) => button(page, "Skip speaking");
 const noFeedback = "There is no feedback for this one: nothing was recorded, or we couldn’t measure it.";
 const shown = async (page: Page) => (await main(page).innerText()).replaceAll("\u00a0", " ");
 
-type Watched = { asked: number; tracks: MediaStreamTrack[]; urls: Set<string> };
+type Watched = { silent: boolean; asked: number; tracks: MediaStreamTrack[]; urls: Set<string> };
 declare global {
   interface Window {
     watched: Watched;
@@ -29,7 +29,7 @@ declare global {
  */
 const watch = (page: Page) =>
   page.addInitScript(() => {
-    const watched: Watched = (window.watched = { asked: 0, tracks: [], urls: new Set() });
+    const watched: Watched = (window.watched = { silent: false, asked: 0, tracks: [], urls: new Set() });
     navigator.mediaDevices.getUserMedia = async () => {
       watched.asked++;
       const context = new AudioContext();
@@ -37,7 +37,7 @@ const watch = (page: Page) =>
       const words = context.createGain();
       const { stream } = voice.connect(words).connect(context.createMediaStreamDestination()) as MediaStreamAudioDestinationNode;
       for (let time = 0; time < 100; time += 0.6) {
-        words.gain.setValueAtTime(0.5, time);
+        words.gain.setValueAtTime(watched.silent ? 0 : 0.5, time);
         words.gain.setValueAtTime(0, time + 0.4);
       }
       voice.start();
@@ -60,6 +60,13 @@ const asked = (page: Page) => page.evaluate(() => window.watched.asked);
 const microphones = (page: Page) => page.evaluate(() => window.watched.tracks.map(({ readyState }) => readyState));
 const addresses = (page: Page) => page.evaluate(() => window.watched.urls.size);
 
+/** Says that the page is in sight, or behind another app or tab. */
+const show = (page: Page, visible: boolean) =>
+  page.evaluate((state) => {
+    Object.defineProperty(document, "visibilityState", { configurable: true, value: state });
+    document.dispatchEvent(new Event("visibilitychange"));
+  }, visible ? "visible" : "hidden");
+
 /** From now on the browser refuses the microphone, for the reason named. */
 const refuse = (page: Page, name = "NotAllowedError") =>
   page.addInitScript((reason) => {
@@ -77,7 +84,7 @@ async function openQuestion(page: Page, email?: string) {
   await expect(question(page, 1)).toBeFocused();
 }
 /** Records for this long, in real time: the recorder doesn't follow the clock of a test. */
-async function record(page: Page, ms = 1_500, name = "Record") {
+async function record(page: Page, ms = 2_000, name = "Record") {
   await button(page, name).click();
   await expect(main(page).getByText("Recording", { exact: true })).toBeVisible();
   await page.waitForTimeout(ms);
@@ -130,6 +137,30 @@ test("the question can be heard as often as the learner likes, and stops for the
   await expect(listen).toHaveCount(0);
 });
 
+test("a sound that didn't play is said again each time, and forgotten once it plays", async ({ page }) => {
+  await page.route("**/audio/i3.mp3", (route) => route.abort());
+  await openQuestion(page);
+  const status = main(page).getByRole("status");
+  // Empty but there, so that a screen reader follows it from the start.
+  await expect(status).toHaveText("");
+  expect(await status.evaluate((element) => getComputedStyle(element).display)).not.toBe("none");
+  await status.evaluate((element) => {
+    document.body.dataset.said = "0";
+    new MutationObserver(() => {
+      if (element.textContent) document.body.dataset.said = String(Number(document.body.dataset.said) + 1);
+    }).observe(element, { childList: true });
+  });
+  for (const times of ["1", "2"]) {
+    await button(page, "Listen to the question").click();
+    await expect(page.locator("body")).toHaveAttribute("data-said", times);
+    await expect(status).toHaveText("The sound didn’t play. You can try again.");
+  }
+  await page.unroute("**/audio/i3.mp3");
+  await button(page, "Listen to the question").click();
+  await expect.poll(() => main(page).locator("audio").evaluate((element: HTMLAudioElement) => element.currentTime)).toBeGreaterThan(0);
+  await expect(status).toHaveText("");
+});
+
 test("record, play back, record again, go on to the second question", async ({ page }) => {
   await openQuestion(page);
   await button(page, "Record").click();
@@ -138,7 +169,7 @@ test("record, play back, record again, go on to the second question", async ({ p
   await expect(button(page, "Stop")).toBeFocused();
   expect(await microphones(page)).toEqual(["live"]);
   await expect(main(page).locator("[role=status], [role=alert]").filter({ hasText: /\S/ })).toHaveCount(0);
-  await page.waitForTimeout(1_000);
+  await page.waitForTimeout(2_000);
   await button(page, "Stop").click();
   await expect(main(page).getByText("Your answer is recorded.")).toBeFocused();
   expect(await microphones(page)).toEqual(["ended"]);
@@ -149,7 +180,7 @@ test("record, play back, record again, go on to the second question", async ({ p
   await button(page, "Play my recording").click();
   await expect.poll(() => mine.evaluate((element: HTMLAudioElement) => element.currentTime)).toBeGreaterThan(0);
 
-  await record(page, 500, "Record again");
+  await record(page, 2_000, "Record again");
   expect(await mine.getAttribute("src")).not.toBe(first);
   expect(await microphones(page)).toEqual(["ended", "ended"]);
   expect(await addresses(page)).toBe(1);
@@ -165,9 +196,10 @@ test("a recording stops by itself at the limit", async ({ page }) => {
   await openQuestion(page);
   await button(page, "Record").click();
   await expect(button(page, "Stop")).toBeVisible();
-  await page.clock.runFor(44_000);
+  await page.waitForTimeout(2_000);
+  await page.clock.runFor(41_000);
   await expect(button(page, "Stop")).toBeVisible();
-  await page.clock.runFor(1_500);
+  await page.clock.runFor(3_000);
   await expect(main(page).getByText("The 45 seconds are up. Your answer is recorded.")).toBeFocused();
   expect(await microphones(page)).toEqual(["ended"]);
 });
@@ -184,6 +216,7 @@ test("the second question gives 30 seconds to prepare, which can be cut short", 
   await expect(main(page).getByText("Recording", { exact: true })).toBeVisible();
   await expect(main(page)).not.toContainText("Time to prepare");
   await expect(main(page).getByRole("timer")).toHaveText(/1:(30|2\d)/);
+  await page.waitForTimeout(2_000);
   await page.clock.runFor(91_000);
   await expect(main(page).getByText("The 90 seconds are up. Your answer is recorded.")).toBeFocused();
 });
@@ -199,6 +232,66 @@ test("when the time to prepare is over, the learner still chooses when to record
   await expect(main(page).getByRole("status")).toHaveText("Your time to prepare is over. Start when you are ready.");
   await expect(main(page).getByRole("timer")).toHaveCount(0);
   await expect(button(page, "Start answering")).toBeVisible();
+});
+
+for (const [kind, silent, ms] of [["silent", true, 2_500], ["instantly stopped", false, 0]] as const) {
+  test(`a ${kind} recording can't be measured: the learner hears so in time, and can go on`, async ({ page }) => {
+    await openQuestion(page);
+    await page.evaluate((value) => void (window.watched.silent = value), silent);
+    for (const next of ["Go on to question 2", "Finish speaking"]) {
+      await button(page, "Record").click();
+      await expect(button(page, "Stop")).toBeVisible();
+      await page.waitForTimeout(ms);
+      await button(page, "Stop").click();
+      await expect(main(page).getByText("We couldn’t measure this one. You can record it again or go on.")).toBeFocused();
+      await expect(button(page, "Record again")).toBeVisible();
+      if (next === "Finish speaking") break;
+      await button(page, next).click();
+    }
+    expect(await sent(page, () => button(page, "Finish speaking").click())).toEqual({ skipped: false, i3: null, t1: null });
+    await expect(tips(page)).toHaveText([`Question 1: ${noFeedback}`, `Question 2: ${noFeedback}`]);
+  });
+}
+
+test("a page out of sight stops the recording and keeps what was said", async ({ page }) => {
+  await openQuestion(page);
+  await button(page, "Record").click();
+  await expect(button(page, "Stop")).toBeVisible();
+  await page.waitForTimeout(2_000);
+  await show(page, false);
+  await expect.poll(() => microphones(page)).toEqual(["ended"]);
+  await show(page, true);
+  await expect(main(page).getByText("The recording stopped when this page was out of sight. Your answer is recorded.")).toBeFocused();
+  await expect(button(page, "Play my recording")).toBeVisible();
+});
+
+test("a question for the microphone that hides the page doesn't stop the recording, unless the page stays hidden", async ({ page }) => {
+  await page.clock.install();
+  await page.addInitScript(() => {
+    const ask = navigator.mediaDevices.getUserMedia;
+    navigator.mediaDevices.getUserMedia = async (constraints) => {
+      await new Promise((allow) => addEventListener("allow", allow, { once: true }));
+      return ask(constraints);
+    };
+  });
+  await openQuestion(page);
+  await button(page, "Record").click();
+  await show(page, false);
+  await expect(button(page, "Waiting for the microphone…")).toBeVisible();
+  await page.evaluate(() => dispatchEvent(new Event("allow")));
+  await expect(button(page, "Stop")).toBeVisible();
+  await show(page, true);
+  await page.clock.runFor(5_000);
+  await expect(button(page, "Stop")).toBeVisible();
+  expect(await microphones(page)).toEqual(["live"]);
+
+  await button(page, "Stop").click();
+  await button(page, "Record again").click();
+  await show(page, false);
+  await page.evaluate(() => dispatchEvent(new Event("allow")));
+  await expect(button(page, "Stop")).toBeVisible();
+  await page.clock.runFor(5_000);
+  await expect.poll(() => microphones(page)).toEqual(["ended", "ended"]);
 });
 
 test("no recording is sent or stored, only the numbers", async ({ page }) => {
@@ -326,7 +419,7 @@ test("a microphone allowed only after the page was left goes off at once", async
 
 test("a reload starts speaking again from the first question", async ({ page }) => {
   await openQuestion(page);
-  await record(page, 300);
+  await record(page);
   await button(page, "Go on to question 2").click();
   await expect(question(page, 2)).toBeVisible();
   await page.reload();
@@ -375,6 +468,18 @@ test("a browser that never answers doesn't hold the learner up", async ({ page }
   await expect(button(page, "Start answering")).toBeVisible();
 });
 
+test("trying the microphone again keeps the answer given aloud", async ({ page }) => {
+  await refuse(page);
+  await openQuestion(page);
+  await button(page, "Record").click();
+  await answerAloud(page);
+  await button(page, "Try the microphone again").click();
+  await expect(main(page).getByText("We can’t use your microphone. You can still go on with the answer you gave aloud.")).toBeFocused();
+  await expect(button(page, "Answer again")).toBeVisible();
+  await button(page, "Go on to question 2").click();
+  await expect(question(page, 2)).toBeFocused();
+});
+
 test("a microphone allowed after all can be used at once", async ({ page }) => {
   await page.addInitScript(() => {
     const ask = navigator.mediaDevices.getUserMedia;
@@ -387,13 +492,13 @@ test("a microphone allowed after all can be used at once", async ({ page }) => {
   });
   await openQuestion(page);
   await button(page, "Record").click();
-  await record(page, 300, "Try the microphone again");
+  await record(page, 2_000, "Try the microphone again");
   await expect(button(page, "Play my recording")).toBeVisible();
 });
 
 test("a microphone lost before recording again keeps the recording there is", async ({ page }) => {
   await openQuestion(page);
-  await record(page, 1_500);
+  await record(page);
   await page.evaluate(() => {
     navigator.mediaDevices.getUserMedia = () => Promise.reject(new DOMException("", "NotFoundError"));
   });

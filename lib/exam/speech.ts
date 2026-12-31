@@ -4,21 +4,28 @@ const frameSeconds = 0.05;
 const minRunSeconds = 0.1;
 const longPauseSeconds = 3;
 const minFloor = 0.0005;
+const minSoundSeconds = 1;
 
-/** RMS of each whole frame. */
+/** Without the digital silence at both ends, from before the microphone was on: it says nothing about the room's noise. */
+function withoutZeros(samples: Float32Array): Float32Array {
+  const start = samples.findIndex((sample) => sample !== 0);
+  return start < 0 ? new Float32Array() : samples.subarray(start, samples.findLastIndex((sample) => sample !== 0) + 1);
+}
+
+/** RMS of each frame. The last one counts when it is at least half full. */
 function loudness(samples: Float32Array, frameLength: number): number[] {
-  return Array.from({ length: Math.floor(samples.length / frameLength) }, (_, i) => {
-    let sum = 0;
-    for (let j = i * frameLength; j < (i + 1) * frameLength; j++) sum += samples[j] ** 2;
-    return Math.sqrt(sum / frameLength);
+  return Array.from({ length: Math.round(samples.length / frameLength) }, (_, i) => {
+    const frame = samples.subarray(i * frameLength, (i + 1) * frameLength);
+    return Math.sqrt(frame.reduce((sum, sample) => sum + sample ** 2, 0) / frame.length);
   });
 }
 
 /** Approximate speaking time and long pauses, judged against the recording's own noise. Null: can't be measured. */
-export function measureSpeech(samples: Float32Array, sampleRate: number): Speech | null {
+export function measureSpeech(recording: Float32Array, sampleRate: number): Speech | null {
+  const samples = withoutZeros(recording);
+  if (samples.length < minSoundSeconds * sampleRate) return null;
   const frameLength = Math.round(sampleRate * frameSeconds);
   const frames = loudness(samples, frameLength);
-  if (!frames.length) return null;
 
   const sorted = [...frames].sort((a, b) => a - b);
   const percentile = (p: number) => sorted[Math.floor(p * (sorted.length - 1))];

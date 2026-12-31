@@ -1,3 +1,4 @@
+import { MAX_PAUSES } from "@/lib/checks/types";
 import { measureSpeech, type Speech } from "@/lib/exam/speech";
 
 /** `url`: where the recording can be played from, on this page only. Empty when nothing was recorded. */
@@ -7,18 +8,34 @@ const nothing: Take = { url: "", speech: null };
 /** Whether this browser can record at all. Not on plain http, where it offers no microphone. */
 export const canRecord = () => typeof MediaRecorder !== "undefined" && !!navigator.mediaDevices?.getUserMedia;
 
+const DECODE_SECONDS = 10;
+
+/** Fails after this long. Counted second by second, so that a phone asleep in between doesn't use the time up. */
+function giveUpAfter(seconds: number) {
+  let timer: ReturnType<typeof setInterval>;
+  let left = seconds;
+  const late = new Promise<never>((_, reject) => {
+    timer = setInterval(() => {
+      if (--left === 0) reject(new Error("Too slow"));
+    }, 1000);
+  });
+  return { late, cancel: () => clearInterval(timer) };
+}
+
 /** Null: can't be measured. */
 async function measure(recording: Blob): Promise<Speech | null> {
   try {
     const context = new AudioContext();
+    const { late, cancel } = giveUpAfter(DECODE_SECONDS);
     try {
-      const sound = await context.decodeAudioData(await recording.arrayBuffer());
+      const sound = await Promise.race([recording.arrayBuffer().then((data) => context.decodeAudioData(data)), late]);
       const samples = new Float32Array(sound.length);
       for (let channel = 0; channel < sound.numberOfChannels; channel++) {
         sound.getChannelData(channel).forEach((sample, i) => (samples[i] += sample / sound.numberOfChannels));
       }
       return measureSpeech(samples, sound.sampleRate);
     } finally {
+      cancel();
       void context.close();
     }
   } catch {
@@ -50,7 +67,9 @@ export function createRecorder(maxSeconds: number, onStop?: () => void) {
     const speech = await measure(recording);
     if (released) return nothing;
     url = URL.createObjectURL(recording);
-    return { url, speech: speech && { ...speech, seconds: Math.min(speech.seconds, maxSeconds) } };
+    if (!speech) return { url, speech };
+    // The server takes no more than this.
+    return { url, speech: { seconds: Math.min(speech.seconds, maxSeconds), pauses: Math.min(speech.pauses, MAX_PAUSES) } };
   }
 
   return {

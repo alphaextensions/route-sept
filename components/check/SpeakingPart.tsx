@@ -149,7 +149,7 @@ export function SpeakingPart({
             </div>
           </>
         )}
-        <div role="alert" className="empty:hidden">
+        <div role="alert" className="empty:sr-only">
           {notice && <Notice notice={notice}>{messages[notice] ?? FAULT}</Notice>}
         </div>
         <div className="flex flex-wrap items-center gap-x-5 border-t-2 border-line pt-4">

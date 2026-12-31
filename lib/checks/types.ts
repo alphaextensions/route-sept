@@ -11,6 +11,8 @@ export type Draft = { text: string; rev: number };
 export type DraftSaved = { saved: boolean; rev: number };
 /** How long the learner may speak for each question. */
 export const SPEAKING_SECONDS = { i3: 45, t1: 90 } as const;
+/** The most long pauses that an answer is said to have. More than 90 seconds have room for. */
+export const MAX_PAUSES = 30;
 /** What the browser measured for each question, never the recording. Null: not measured. */
 export type SpeakingInput = { skipped: true } | { skipped: false; i3: Speech | null; t1: Speech | null };
 /** One initial test across four skills. */

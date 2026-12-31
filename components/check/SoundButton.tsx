@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
-/** Plays a recording from its start, as often as the learner likes. Pressed while it plays, it stops. */
-export function SoundButton({ src, label, onFail }: { src: string; label: string; onFail: () => void }) {
+/** Plays a recording from its start, as often as the learner likes. Pressed while it plays, it stops. `onFail`: whether it failed. */
+export function SoundButton({ src, label, onFail }: { src: string; label: string; onFail: (failed: boolean) => void }) {
   const audio = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
   useEffect(() => {
@@ -13,10 +13,15 @@ export function SoundButton({ src, label, onFail }: { src: string; label: string
   function press() {
     const element = audio.current!;
     if (!element.paused) return element.pause();
+    // Said again if it fails again.
+    onFail(false);
+    if (element.error) element.load();
     element.currentTime = 0;
     element.play().catch((error: Error) => {
       // Stopped before it began.
-      if (error.name !== "AbortError") onFail();
+      if (error.name === "AbortError") return;
+      element.pause();
+      onFail(true);
     });
   }
   return (
