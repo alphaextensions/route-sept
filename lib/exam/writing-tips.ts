@@ -21,6 +21,8 @@ const linkingWords = [
   "lorsque", "lorsqu'", "puisqu'", "comme", "afin de", "afin d'", "afin que", "afin qu'", "tandis que", "tandis qu'",
   "alors que", "alors qu'", "en outre", "dès que", "dès qu'", "pendant que", "pendant qu'", "malgré",
 ];
+// With their accents: "où" is not "ou".
+const simpleLinkingWord = /(?<![\p{L}\p{N}])(?:et|mais|ou|ni|si|s'ils?|quand|alors)(?![\p{L}\p{N}])/iu;
 const smallWords = new Set(
   [
     // articles, and the pieces left by splitting at apostrophes
@@ -65,7 +67,8 @@ const wordPattern = /(?:aujourd'hui|quelqu'une?|presqu'îles?)|[\p{L}\p{N}]+(?:-
 export type WritingTip =
   | { kind: "length"; words: number; min: number; max: number }
   | { kind: "paragraphs" }
-  | { kind: "linking" }
+  /** `simple`: there are simple ones, such as "et". */
+  | { kind: "linking"; simple: boolean }
   | { kind: "repeated"; word: string; times: number }
   | { kind: "greeting" }
   | { kind: "sign-off" };
@@ -107,7 +110,7 @@ export function writingTips(
   if (!clean) return tips;
 
   if (!clean.includes("\n")) tips.push({ kind: "paragraphs" });
-  if (!hasAny(clean, linkingWords)) tips.push({ kind: "linking" });
+  if (!hasAny(clean, linkingWords)) tips.push({ kind: "linking", simple: simpleLinkingWord.test(clean) });
   for (const [word, times] of repeatedWords(clean)) tips.push({ kind: "repeated", word, times });
   if (task.message) {
     const [firstLine] = clean.split("\n");

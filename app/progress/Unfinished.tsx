@@ -1,8 +1,8 @@
 import Link from "next/link";
+import { LocalDate } from "@/components/LocalDate";
 import type { UnfinishedAttempt } from "@/lib/attempts/types";
 import { formatDate } from "@/lib/format-date";
 import { scoreNow } from "./actions";
-import { LocalDate } from "@/components/LocalDate";
 import { OnThisDevice } from "./OnThisDevice";
 
 const When = ({ iso }: { iso: string }) => <LocalDate iso={iso} utc={`${formatDate(iso, "UTC")} UTC`} />;

@@ -80,6 +80,18 @@ test.each(["En plus, viens.", "Viens donc.", "Il part parce qu’il pleut.", "Pa
   (text) => expect(kinds(text)).not.toContain("linking"),
 );
 
+test.each([
+  ["Salut Nora", false],
+  ["Où es-tu ? Je suis là.", false],
+  ["Je lis et je dors.", true],
+  ["Mais viens !", true],
+  ["Thé ou café ?", true],
+  ["Viens s’il fait beau.", true],
+  ["Appelle QUAND tu arrives.", true],
+])("%s: simple linking words found: %s", (text, simple) => {
+  expect(tips(text)).toContainEqual({ kind: "linking", simple });
+});
+
 test("no greeting or sign-off tip when the task is not a message", () => {
   expect(writingTips("Je suis là.", { ...task, message: false }).map((tip) => tip.kind)).toEqual(["length", "paragraphs", "linking"]);
 });

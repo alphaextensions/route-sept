@@ -2,7 +2,7 @@
 
 28 December 2026 · Source: [developer brief](https://claude.ai/artifact/MVX7WaCPUcpyRJqxpVAYXc), [live prototype](https://claude.ai/artifact/4z4aA5YTAKkzGPtJCX9pkZ), `route-sept-starter.zip` · Repository: `alphaextensions/route-sept` (private, empty)
 
-Route Sept takes French learners from intermediate level to NCLC 7 on TCF Canada by their test date. This plan turns the prototype into a product with accounts, payments and AI feedback, in the brief's three gated releases. The order differs from the brief in one way, agreed on 28 December: the level test comes first and drives everything after it. A free initial test across four skills moves into release 1, with an adaptive version of it to follow; the full check and a simple "Today" page move into release 2.
+Route Sept takes French learners from intermediate level to NCLC 7 on TCF Canada by their test date. This plan turns the prototype into a product with accounts, payments and AI feedback, in the brief's three gated releases. The order differs from the brief in one way, agreed on 28 December: the level test comes first and drives everything after it. The full check and a simple "Today" page move into release 2. The free quick check agreed that day for release 1 was replaced on 31 December by an initial test across four skills, with an adaptive version of it to follow.
 
 The first piece is specified task by task in [the thin-slice plan](superpowers/plans/2026-12-28-thin-slice.md); each later milestone gets its own detailed plan when it starts.
 

@@ -3,8 +3,8 @@ import type { SpeakingInput } from "@/lib/checks/types";
 import content from "../content/tcf-canada.json" with { type: "json" };
 import { checkAccessibility } from "./helpers/accessibility";
 import { probe } from "./helpers/bodies";
-import { finishCheck, startCheck } from "./helpers/check";
-import { finishByApi } from "./helpers/listening";
+import { finishCheck, ideas, startCheck } from "./helpers/check";
+import { finishByApi, heading } from "./helpers/listening";
 import { newEmail, signIn } from "./helpers/sign-in";
 
 const task = content.writing.flatMap(({ tasks }) => tasks).find(({ id }) => id === "A1")!;
@@ -106,18 +106,29 @@ test("taking it again warns that the questions are the same, starts at listening
   await startCheck(page);
   const first = await finishCheck(page, { listening: 3, reading: 5 }, SPOKEN);
   await page.goto("/start");
-  await expect(again(page)).toHaveAccessibleDescription(/The questions are the same/);
+  await expect(again(page)).toHaveAccessibleDescription(
+    "The questions are the same, and you may have seen the answers, so a second result is less reliable. Until you finish the new test, your levels, tips and explanations stay on your progress page. Once it starts, you can’t open your text any more: copy it first if you want to keep it.",
+  );
   await again(page).click();
   await expect(page).toHaveURL("/start/listening");
   await expect(page.getByRole("button", { name: "Start listening" })).toBeEnabled();
   await page.goto("/start");
   await expect(page.getByRole("link", { name: "Start with listening" })).toBeVisible();
   await expect(summary(page)).toHaveCount(0);
+  for (const part of ["writing", "speaking"]) {
+    await page.goto(`/start/${part}`);
+    await expect(page).toHaveURL("/start");
+    const html = await page.content();
+    for (const secret of [...task.modelAnswer.split("\n").filter(Boolean).map(probe), ...ideas]) expect(html).not.toContain(secret);
+  }
 
   await page.goto("/progress");
+  await expect(main(page)).toContainText("A new initial test is under way.");
+  await expect(main(page)).not.toContainText("doesn’t wait");
   await expect(row(page, "Listening")).toContainText("3 of 6 right");
   await expect(row(page, "Reading").getByRole("link")).toHaveAttribute("href", `/results/${first.reading.id}`);
   await expect(row(page, "Writing")).toContainText("2 words. The task asks for 60 to 120.");
+  await expect(row(page, "Writing")).toContainText("We didn’t find any linking words.");
   // Their pages belong to the new test now.
   for (const skill of ["Writing", "Speaking"] as const) await expect(row(page, skill).getByRole("link")).toHaveCount(0);
   await expect(main(page).getByRole("link", { name: "Carry on with the initial test" })).toHaveAttribute("href", "/start");
@@ -151,6 +162,14 @@ test("/progress shows the latest finished initial test above the listening resul
   await main(page).getByRole("link", { name: "See your next step" }).click();
   await expect(page).toHaveURL("/start");
   await expect(next(page)).toBeVisible();
+});
+
+test("/progress says that the clock of a part under way doesn't wait", async ({ page }) => {
+  await startCheck(page);
+  await page.getByRole("button", { name: "Start listening" }).click();
+  await expect(heading(page, 1, 6)).toBeVisible();
+  await page.goto("/progress");
+  await expect(main(page)).toContainText("Your initial test is under way. The clock for listening has started and doesn’t wait.");
 });
 
 test("a learner with only listening results is offered the initial test", async ({ page }) => {

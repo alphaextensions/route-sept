@@ -12,11 +12,15 @@ test("each tip is worded as something counted or not found, with its French mark
   expect(tips(`Je suis ${"bien ".repeat(6)}`)).toEqual([
     "8 words. The task asks for 60 to 120.",
     "All in one block. Try separating your ideas.",
-    'We found only simple linking words. Try <span lang="fr">« en plus »</span>, <span lang="fr">« donc »</span> or <span lang="fr">« par contre »</span>.',
+    'We didn’t find any linking words. Try <span lang="fr">« en plus »</span>, <span lang="fr">« donc »</span> or <span lang="fr">« par contre »</span>.',
     'You used <span lang="fr">« bien »</span> 6 times.',
     'We didn’t find a greeting, such as <span lang="fr">« Salut »</span>.',
     'We didn’t find a sign-off, such as <span lang="fr">« À bientôt »</span>.',
   ]);
+  // Here there is a simple one, and above there is none.
+  expect(tips("Je lis et je dors.")).toContain(
+    'We found only simple linking words. Try <span lang="fr">« en plus »</span>, <span lang="fr">« donc »</span> or <span lang="fr">« par contre »</span>.',
+  );
   expect(tips("Salut")[0]).toBe("1 word. The task asks for 60 to 120.");
 });
 

@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { LocalDate } from "@/components/LocalDate";
 import type { Check } from "@/lib/checks/types";
 import { bandText, roughBand } from "@/lib/exam/rough-level";
+import { itemIds } from "@/lib/exam/sets";
 import { formatDate } from "@/lib/format-date";
 import { partNames, partPath } from "./parts";
 import { tipsForSpeaking, tipsForWriting, type TaskLimits } from "./tip-text";
@@ -59,7 +60,7 @@ export function CheckSummary({
         level, not an official score.
       </p>
       <ul>
-        {(["listening", "reading"] as const).map((part) => {
+        {([["listening", "L"], ["reading", "R"]] as const).map(([part, paper]) => {
           const { attemptId, right } = check[part];
           return (
             <Row
@@ -68,7 +69,7 @@ export function CheckSummary({
               result={`Rough level: ${bandText[roughBand(right!)]}`}
               link={{ href: `/results/${attemptId}`, text: `See the ${part} explanations` }}
             >
-              <p className="text-muted">{right} of 6 right</p>
+              <p className="text-muted">{right} of {itemIds(paper, "level").length} right</p>
             </Row>
           );
         })}

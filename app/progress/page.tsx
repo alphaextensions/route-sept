@@ -53,7 +53,10 @@ export default async function ProgressPage({ searchParams }: PageProps<"/progres
         )}
         {underWay && (
           <div className="note grid justify-items-start gap-3">
-            <p>{finished ? "A new initial test is under way." : "Your initial test is under way."}</p>
+            <p>
+              {finished ? "A new initial test is under way." : "Your initial test is under way."}
+              {latest.running && ` The clock for ${latest.current} has started and doesn’t wait.`}
+            </p>
             <Link href="/start" className="btn">
               Carry on with the initial test
             </Link>

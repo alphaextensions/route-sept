@@ -62,7 +62,8 @@ export function CheckResult({ check, task, begin }: { check: Check; task: TaskLi
         </div>
         <p id="again" className="text-sm text-pretty text-muted">
           The questions are the same, and you may have seen the answers, so a second result is less reliable. Until you finish the
-          new test, this result stays on your progress page.
+          new test, your levels, tips and explanations stay on your progress page. Once it starts, you can’t open your text any more:
+          copy it first if you want to keep it.
         </p>
       </div>
     </main>

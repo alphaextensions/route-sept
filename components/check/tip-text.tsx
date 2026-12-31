@@ -13,7 +13,7 @@ function writingTipText(tip: WritingTip): string {
     case "paragraphs":
       return "All in one block. Try separating your ideas.";
     case "linking":
-      return "We found only simple linking words. Try « en plus », « donc » or « par contre ».";
+      return `${tip.simple ? "We found only simple linking words." : "We didn’t find any linking words."} Try « en plus », « donc » or « par contre ».`;
     case "repeated":
       return `You used « ${tip.word} » ${tip.times} times.`;
     case "greeting":
