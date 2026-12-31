@@ -1,0 +1,56 @@
+{
+  "id": "x03-writing",
+  "steps": [
+    {
+      "id": "w1",
+      "type": "write",
+      "task": 1,
+      "prompt": "Votre collègue Hélène quitte bientôt l'entreprise. Vous organisez un repas de midi pour lui dire au revoir. Vous écrivez un message à vos collègues : vous les invitez, vous leur donnez les informations pratiques (jour, heure, lieu) et vous leur dites ce qu'ils peuvent faire pour vous aider.\n\nÉcrivez un message de 60 à 120 mots.",
+      "minWords": 60,
+      "maxWords": 120,
+      "checklist": [
+        "Task: I said why we are having this lunch, invited my colleagues, gave the day, time and place, and asked for help with something precise.",
+        "Limits: my message has 60 to 120 words, counted.",
+        "Structure: I opened with a greeting to the whole group, gave each subject its own paragraph, and signed off.",
+        "Register: I wrote to several colleagues, with «vous» all the way through, in a warm and polite tone.",
+        "Language: I joined ideas with at least two words such as «pour», «parce que», «comme» or «si».",
+        "Language: I checked that each verb with «vous» has the right ending, as in «vous pouvez» or «répondez»."
+      ],
+      "modelAnswer": "Bonjour à toutes et à tous,\n\nComme vous le savez, Hélène nous quitte à la fin du mois : elle a trouvé un poste à Victoria, près de sa famille. Pour la remercier de ces huit années avec nous, je vous invite à un repas le jeudi 17 juin, à midi, au restaurant Le Jardin, juste en face du bureau.\n\nJ'ai besoin de votre aide pour deux choses. D'abord, répondez-moi avant le 10 juin, parce que je dois réserver la table. Ensuite, si vous voulez participer au cadeau, passez me voir. J'ai pensé à un beau sac de voyage, mais j'attends vos idées !\n\nJ'espère que vous serez nombreux.\n\nÀ bientôt,\nThomas"
+    },
+    {
+      "id": "w2",
+      "type": "write",
+      "task": 2,
+      "prompt": "Vous avez assisté à un spectacle (théâtre, danse, humour, cirque, etc.). Vous écrivez un article pour le site culturel de votre ville : vous racontez cette sortie, vous dites ce qui vous a plu ou déplu et vous donnez aux lecteurs des raisons d'aller voir un spectacle, eux aussi.\n\nÉcrivez un article de 120 à 150 mots.",
+      "minWords": 120,
+      "maxWords": 150,
+      "checklist": [
+        "Task: I told what happened, said what I liked or didn't like, and gave readers at least one reason to go and see a show.",
+        "Limits: my article has 120 to 150 words, counted.",
+        "Structure: my article has a title, an opening that says what, when and where, and an ending addressed to the readers.",
+        "Connectors: I put the events in order with words such as «au début», «d'abord» and «puis», and marked a contrast with «mais» or «pourtant».",
+        "Register: I wrote for readers I don't know, with «vous» if I spoke to them, and complete sentences.",
+        "Language: I used the passé composé for the events and the imparfait for the scene, and I checked each past participle after «être»."
+      ],
+      "modelAnswer": "Une panne de courant inoubliable\n\nVendredi dernier, une amie m'a emmené voir une troupe d'humoristes dans un petit théâtre de Moncton. Je n'avais pas très envie d'y aller : j'avais peur de ne pas comprendre les blagues.\n\nAu début, en effet, tout le monde riait, sauf moi. Puis, vers neuf heures, les lumières se sont éteintes. Nous avons d'abord cru que c'était prévu. En réalité, il n'y avait plus d'électricité dans le quartier ! Les spectateurs ont allumé leurs téléphones et les artistes ont continué sans micro. C'était magique.\n\nBien sûr, tout ne m'a pas plu : les sièges étaient durs et certaines histoires, trop longues. Pourtant, je suis rentré ravi.\n\nUn film, on peut le voir chez soi. Un spectacle, lui, n'est jamais deux fois le même. Alors, réservez une place : même sans tout comprendre, vous rirez avec les autres !"
+    },
+    {
+      "id": "w3",
+      "type": "write",
+      "task": 3,
+      "prompt": "Porter un uniforme à l'école ?\n\nDocument 1\nDirectrice d'une école secondaire à Drummondville, Nathalie Gervais a rendu l'uniforme obligatoire il y a trois ans. « Avant, certains élèves se moquaient de ceux qui n'avaient pas les bonnes chaussures, se souvient-elle. Aujourd'hui, on ne voit plus qui a de l'argent et qui n'en a pas. » Elle remarque aussi que les retards sont plus rares, car personne ne passe vingt minutes à choisir un chandail. Quant aux parents, ils achètent deux pantalons en août et n'y pensent plus. D'après elle, un jeune s'exprime mieux par ses idées que par ses vêtements.\n\nDocument 2\nPère de deux adolescents à Fredericton, Rachid Benali n'est pas convaincu. L'an dernier, il a payé près de trois cents dollars pour des chemises que ses enfants ne mettent jamais la fin de semaine. « Et les moqueries n'ont pas disparu, observe-t-il : on rit maintenant du téléphone ou du sac. » Selon lui, choisir ses vêtements aide un jeune à savoir qui il est. Il préférerait que l'école fixe quelques règles simples, puis qu'elle parle franchement du respect en classe. S'habiller tous de la même façon, conclut-il, n'a jamais rendu personne plus gentil.\n\nFaut-il, selon vous, rendre l'uniforme obligatoire à l'école ?\n\nRédigez un texte de 120 à 180 mots, en deux parties.\nPremière partie : présentez les deux opinions avec vos propres mots (40 à 60 mots).\nDeuxième partie : donnez votre position sur le sujet (80 à 120 mots).",
+      "minWords": 120,
+      "maxWords": 180,
+      "checklist": [
+        "Task: my first part gives both opinions, one reason for each, and nothing of what I think.",
+        "Limits: I counted each part, 40 to 60 words and then 80 to 120.",
+        "Structure: my second part answers the question clearly, with two different reasons and an example of my own.",
+        "Connectors and register: I linked my ideas with at least four words such as «d'abord», «ensuite», «certes» or «cependant», in a neutral, written style.",
+        "Language: I copied no sentence from the documents. I changed the verbs and nouns, not only the order of the words.",
+        "Language: I checked that each verb agrees with its subject, and that any verb after «il faut que» or «je préférerais que» is in the subjunctive."
+      ],
+      "modelAnswer": "Les deux documents portent sur la tenue des élèves. Nathalie Gervais, qui dirige un établissement, défend l'uniforme : il cache les différences de revenus et simplifie la vie des familles. Rachid Benali, père de famille, y est au contraire opposé, car cette solution lui paraît chère, inefficace contre les insultes et contraire à la liberté des jeunes.\n\nPour ma part, je ne suis pas favorable à l'uniforme obligatoire. D'abord, il ne supprime pas les inégalités. Dans mon ancienne école, par exemple, nous portions tous la même chemise bleue, mais chacun savait qui partait en vacances et qui travaillait l'été. Un camarade mangeait souvent seul à midi, et sa chemise n'y changeait rien. Ensuite, l'école doit préparer les élèves à faire des choix. S'ils apprennent à s'habiller selon la situation, ils seront plus à l'aise à leur premier entretien d'embauche. Certes, une tenue unique fait gagner du temps le matin. Cependant, il suffirait d'interdire quelques vêtements et d'aider discrètement les familles modestes. Il faut surtout que les adultes interviennent dès qu'un élève est humilié."
+    }
+  ]
+}

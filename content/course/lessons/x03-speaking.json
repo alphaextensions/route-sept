@@ -1,0 +1,153 @@
+{
+  "id": "x03-speaking",
+  "steps": [
+    {
+      "id": "s1",
+      "type": "speak",
+      "task": 1,
+      "prompt": "Je vais vous poser quelques questions sur vous, vos journées, vos goûts et vos envies. Répondez à chaque question en quelques phrases.",
+      "prepSeconds": 0,
+      "seconds": 120,
+      "ideas": [
+        "Yourself: your name, where you live, and who you live with or what you do",
+        "An ordinary day: morning, afternoon and evening, with one time and one habit",
+        "Free time: one activity, how often, and what it gives you",
+        "A happy moment: when, where, who was there, and how it ended",
+        "A year somewhere else: the place, and what you would do there"
+      ],
+      "checklist": [
+        "Task: I answered each question that was asked, not a different one that I had prepared.",
+        "Time: I gave at least two sentences to each question, and I wasn't still speaking when the next one came.",
+        "Structure: I gave the answer first, then a detail, a reason or an example.",
+        "Connectors and register: I joined my sentences with words such as «parce que», «ensuite» or «alors», and I didn't sound as if I was reciting.",
+        "Language: I used the present for my usual day, and the passé composé to tell the happy moment.",
+        "Language: I used at least one conditional, such as «j'irais» or «j'aimerais», for the year somewhere else."
+      ],
+      "questions": [
+        {
+          "text": "Bonjour. Pour faire connaissance, parlez-moi un peu de vous.",
+          "seconds": 19
+        },
+        {
+          "text": "À quoi ressemble une journée ordinaire pour vous, du matin au soir ?",
+          "seconds": 19
+        },
+        {
+          "text": "Qu'est-ce que vous aimez faire pendant votre temps libre, et pourquoi ?",
+          "seconds": 19
+        },
+        {
+          "text": "Racontez-moi un moment de ces derniers mois qui vous a fait plaisir.",
+          "seconds": 19
+        },
+        {
+          "text": "Si vous pouviez vivre un an dans un autre endroit, où iriez-vous, et pour quoi faire ?",
+          "seconds": 19
+        }
+      ],
+      "modelAnswer": "Bonjour. Je m'appelle Minh, j'ai quarante et un ans et je suis né au Vietnam. Je vis à Winnipeg avec ma femme et nos deux garçons, et je suis cuisinier dans un hôtel.\n\nJe me lève vers sept heures et j'emmène les enfants à l'école. Ensuite, je fais les courses. Je travaille de quatorze heures à vingt-deux heures, alors le soir, je rentre quand tout le monde dort !\n\nJ'aime beaucoup réparer de vieux vélos. J'en trouve dans des ventes de garage, et je les donne à des amis. Ça me détend, parce que je travaille avec mes mains et que je ne pense plus à rien.\n\nEn septembre, mon frère est venu nous voir. On ne s'était pas vus depuis cinq ans ! Je suis allé le chercher à l'aéroport, puis on a parlé jusqu'à trois heures du matin.\n\nJ'irais au bord de la mer, à Gaspé, par exemple. J'apprendrais à pêcher, et j'aimerais travailler dans un petit restaurant de poisson. En plus, là-bas, je parlerais français tous les jours."
+    },
+    {
+      "id": "s2",
+      "type": "speak",
+      "task": 2,
+      "prompt": "Je chante dans une chorale d'amateurs. Aujourd'hui, les associations du quartier présentent leurs activités, et vous venez me voir à notre table, parce que vous aimeriez peut-être chanter avec nous. Interrogez-moi dans cet ordre :\n1. les répétitions\n2. le niveau demandé\n3. les chansons\n4. le prix\n5. les concerts\n6. l'inscription\nRéagissez à chacune de mes réponses, puis passez au point suivant.",
+      "prepSeconds": 120,
+      "seconds": 210,
+      "ideas": [
+        "Open: say hello, say why a choir interests you, then ask about the rehearsals",
+        "The rehearsals and the level: day, place, missing a week, reading music, your voice",
+        "The songs: languages, styles, who chooses, how you learn them",
+        "The price and the concerts: what is included, clothes, missing a date",
+        "Answer the short question at the end of each reply, then ask yours",
+        "Close: say what you decide, then thank the person"
+      ],
+      "checklist": [
+        "Task: I asked about all six points, in the order given.",
+        "Task: I answered what the person asked me before I asked my next question.",
+        "Time: I spoke in every turn, and I had asked my question before the next reply came.",
+        "Structure: I greeted the person and said why I was there. At the end I said what I had decided and thanked them.",
+        "Register: I said «vous» all the way through, and I reacted with words such as «parfait», «ça me rassure» or «je comprends».",
+        "Language: I asked in at least three ways, for example with «est-ce que», «combien» and «pourriez-vous»."
+      ],
+      "questions": [
+        {
+          "text": "Bonjour, bienvenue à la table de la chorale ! Qu'est-ce qui vous amène ?",
+          "seconds": 25
+        },
+        {
+          "text": "Nous répétons le jeudi, de dix-neuf à vingt et une heures, au centre communautaire. Vous êtes libre ?",
+          "seconds": 25
+        },
+        {
+          "text": "La moitié du groupe débute, et on cherche toutes les voix. Vous avez déjà chanté en groupe ?",
+          "seconds": 25
+        },
+        {
+          "text": "Nous apprenons douze chansons par an, presque toutes en français. Quel genre de musique aimez-vous ?",
+          "seconds": 25
+        },
+        {
+          "text": "C'est quatre-vingts dollars par an, partitions comprises. Est-ce que ça vous paraît raisonnable ?",
+          "seconds": 25
+        },
+        {
+          "text": "Nous chantons en public en décembre et en juin, au théâtre du quartier. Ça vous fait peur ?",
+          "seconds": 25
+        },
+        {
+          "text": "Vous essayez une fois gratuitement, puis vous remplissez une fiche. Je note votre nom pour un essai ?",
+          "seconds": 25
+        }
+      ],
+      "modelAnswer": "Bonjour ! Je me suis installée dans le quartier il y a six mois et j'aimerais rencontrer du monde. Pour l'instant, je chante seulement dans ma cuisine ! Pourriez-vous me dire quand et où ont lieu les répétitions ?\n\nOui, le jeudi, c'est parfait, je termine à dix-sept heures. Est-ce que c'est grave si on manque une semaine ? J'ai aussi une petite inquiétude : est-ce qu'il faut avoir un certain niveau pour chanter avec vous ?\n\nOui, à l'école, il y a très longtemps. Ça me rassure, parce que je ne sais pas lire la musique. Comment est-ce que vous apprenez les mélodies ? Et quelles sortes de chansons est-ce que vous chantez ?\n\nJ'écoute surtout du jazz et de vieilles chansons françaises, alors ça tombe bien. Est-ce que tout le monde peut proposer un titre ? Et pour le prix, combien est-ce qu'il faut payer ?\n\nOui, tout à fait. Est-ce qu'il y a autre chose à acheter, une tenue noire, par exemple ? J'aimerais aussi savoir si vous donnez des concerts, et où.\n\nUn peu, je l'avoue ! Mais en groupe, c'est sûrement plus facile. Est-ce qu'on est obligé de participer aux deux ? En décembre, je serai peut-être en voyage. Et si je me décide, comment est-ce que je m'inscris ?\n\nAvec plaisir ! Un essai gratuit, c'est une très bonne idée. J'ai une amie qui hésite encore : est-ce que je peux l'amener ? En tout cas, moi, je viendrai jeudi, un peu avant dix-neuf heures. Merci beaucoup pour votre accueil, et à bientôt !"
+    },
+    {
+      "id": "s3",
+      "type": "speak",
+      "task": 3,
+      "prompt": "À votre avis, faudrait-il fermer les zoos ? Donnez votre opinion et défendez-la. Je peux vous interrompre pour vous poser des questions.",
+      "prepSeconds": 0,
+      "seconds": 270,
+      "ideas": [
+        "Position: yes, no, or only some of them",
+        "The animals: space, boredom, care, species that are disappearing",
+        "The visitors: what people learn there, or don't, and what a ticket pays for",
+        "An example: an animal or a place you know or have seen on a screen, and what it made you think",
+        "The other side: grant them a point, then answer it",
+        "Other ways to see animals: films, parks, a walk in the forest"
+      ],
+      "checklist": [
+        "Task: I gave my position in the first two sentences, and I still held it, or explained why it changed, at the end.",
+        "Task: I answered each interruption directly before I went on with my own ideas.",
+        "Structure: I gave two different reasons and one precise example that says who, what happened and with what result.",
+        "Connectors: I marked my reasons and a contrast, for example with «d'abord», «ensuite», «mais» or «par contre».",
+        "Register: I granted a point to the other side politely, for example with «c'est vrai, mais», and I sounded as if I was talking, not reading.",
+        "Language: I heard myself use at least one conditional, such as «on pourrait» or «il faudrait»."
+      ],
+      "questions": [
+        {
+          "text": "À votre avis, faudrait-il fermer les zoos ?",
+          "seconds": 49
+        },
+        {
+          "text": "Je vous interromps. Pouvez-vous me donner un exemple, un animal ou un lieu que vous connaissez ?",
+          "seconds": 49
+        },
+        {
+          "text": "Une autre personne vient de me dire exactement le contraire. Comment pourriez-vous la convaincre ?",
+          "seconds": 49
+        },
+        {
+          "text": "Pensez aux enfants. Comment peuvent-ils apprendre à connaître les animaux sauvages, selon vous ?",
+          "seconds": 49
+        },
+        {
+          "text": "Et un oiseau en cage, dans un appartement, est-ce vraiment différent d'un animal dans un zoo ?",
+          "seconds": 49
+        }
+      ],
+      "modelAnswer": "Non, je ne les fermerais pas, mais j'en changerais beaucoup. D'abord, un bon zoo peut protéger des animaux qui n'ont plus d'endroit où vivre. S'ils sont nés là, ils auraient du mal à trouver leur nourriture dehors. Ensuite, quand on voit un animal de près, on a envie de le défendre. Moi, j'ai grandi dans une grande ville, et sans le zoo, je n'aurais jamais vu de loup. Par contre, je suis contre les petites cages et contre les spectacles où des animaux font des tours.\n\nOui, je pense à un zoo que j'ai visité avec ma fille il y a deux ans. Il y avait un vieil ours qui marchait sans arrêt le long d'un mur. Ma fille m'a demandé s'il était malade, et je n'ai pas su quoi répondre. Elle a écrit une lettre à la direction. L'année suivante, on y est retournés : l'ours avait un grand terrain, avec des arbres et un bassin, et il dormait au soleil. Pour moi, ça montre qu'un zoo peut s'améliorer.\n\nJe lui dirais d'abord que je la comprends. C'est vrai, un animal sauvage est fait pour vivre libre, et aucun zoo ne remplace une forêt. Mais je lui poserais une question : si on ferme tout demain, où vont les animaux ? On ne peut pas ouvrir les portes et leur souhaiter bonne chance ! Je lui proposerais donc un compromis : on garde ceux qui sont déjà là, on leur donne plus de place, et on n'en capture plus dans la nature.\n\nIl y a plusieurs façons. Dans un bon film, on voit l'animal chez lui, et c'est très beau. On peut aussi emmener les enfants en forêt, tôt le matin, pour chercher des traces. Mais ce n'est pas facile pour tout le monde : il faut du temps et souvent une voiture. Au zoo, c'est plus simple, à condition que quelqu'un leur explique ce qu'ils voient. S'ils courent d'un animal à l'autre en mangeant une glace, ils n'apprennent rien.\n\nUn peu, oui, mais pas autant qu'on le croit. Un oiseau né dans une maison est habitué aux gens. Pourtant, s'il reste seul toute la journée dans une petite cage, je pense qu'il s'ennuie, lui aussi. Ma voisine, par exemple, laisse voler ses deux perruches dans le salon. Pour moi, la question est donc la même : est-ce que l'animal vit bien ? En conclusion, je garde ma position : je ne fermerais pas les zoos, mais je serais plus sévère avec ceux qui traitent mal leurs animaux."
+    }
+  ]
+}

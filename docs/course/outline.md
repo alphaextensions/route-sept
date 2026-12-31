@@ -2,7 +2,7 @@
 
 # Route Sept: the road to NCLC 7
 
-18 modules and 72 lessons. Each module ends with a checkpoint of 12 questions on its lessons. Mock exams: 2.
+18 modules and 72 lessons. Each module ends with a checkpoint of 12 questions on its lessons. Mock exams: 3.
 
 ## 1. Start here
 
@@ -178,6 +178,15 @@ Read the longest texts of the reading paper: literary extracts, science writing,
 3. **Administrative and official texts.** You can find the rule, the condition and the exception in an official text, and say what a person must do.
 4. **Essays and reports with figures.** You can follow an argument built on figures, and judge whether a conclusion follows from them.
 
+## Mock exam 2
+
+All four papers with the exam's times · Premium
+
+- **Listening.** 39 questions, 35 minutes
+- **Reading.** 39 questions, 60 minutes
+- **Writing.** 3 tasks, 60 minutes
+- **Speaking.** 3 tasks, 12 minutes
+
 ## 16. Writing 3: tasks 2 and 3 in full
 
 Writing · B2 · Premium
@@ -211,7 +220,7 @@ Put it together under the clock, plan the last week, and know what happens on th
 3. **The last week and exam day.** You have a plan for the last seven days and know what to expect on the day.
 4. **After your result.** You can read your result against NCLC 7 and choose what to work on next.
 
-## Mock exam 2
+## Mock exam 3
 
 All four papers with the exam's times · Premium
 
