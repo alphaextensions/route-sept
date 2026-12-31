@@ -84,3 +84,11 @@ test("a checkpoint that wasn't passed is told apart, and skipped tasks wait", as
   expect(finished.map(({ failed }) => failed)).toEqual([undefined, { firstRight: expect.any(Number), marked: 12 }]);
   expect(skipped).toEqual([{ id: "m01-l1", title: expect.any(String), count: 1 }]);
 });
+
+test("skipped tasks of a lesson that is locked by now are not offered", async () => {
+  await givePremium(a);
+  await saveStep(a, "m02-l1", { run: 1, step: 11, answers: { w1: { right: false, tries: 1 } }, done: true }, TODAY, NOW);
+  expect((await loadToday(a, NOW)).skipped).toHaveLength(1);
+  await db.from("entitlements").delete().eq("user_id", a).throwOnError();
+  expect((await loadToday(a, NOW)).skipped).toEqual([]);
+});

@@ -1,6 +1,6 @@
 # Route Sept
 
-Preparation for TCF Canada, for learners of French on the road to NCLC 7. Sign in by emailed link, take the initial test across four skills (about 25 minutes) or the 12-question listening test, and find the result on any device. Then follow the course: 12 modules and 48 lessons, a daily page and spaced review. Its first module is free; premium opens the rest, and staff give it on request, which learners send from `/pricing`. There are no payments yet. Every level it shows is an estimate. In the initial test, listening and reading get a rough level; writing and speaking get automatic tips and no score.
+Preparation for TCF Canada, for learners of French working toward NCLC 7. Sign in by emailed link, take the initial test across four skills (about 25 minutes) or the 12-question listening test, and find the result on any device. Then follow the course: 18 modules and 72 lessons, three mock exams, a daily page and spaced review. Its first module is free; premium opens the rest, and staff give it on request, which learners send from `/pricing`. There are no payments yet. Every level it shows is an estimate. In the initial test, listening and reading get a rough level; writing and speaking get automatic tips and no score.
 
 Independent. Not affiliated with France Éducation international or the Government of Canada. Not immigration advice.
 
@@ -144,7 +144,8 @@ Decide the site's address first (called `https://ADDRESS` here). Sign-in works a
 6. **Redirect allow list:** `https://ADDRESS/**`. Without it, sign-in forgets which page the learner came from.
 7. **Email link settings:** choose how long a link stays valid and how long someone must wait before asking for another. The wait is 5 seconds locally, only to suit the tests; use a longer one here, such as 60 seconds.
 8. **Email sender:** connect your own SMTP service. Supabase's built-in one is only for trying things out. Turn off link tracking there, because the link holds a one-time token and must arrive unchanged.
-9. **Rate limits:** look at the limits for sent emails, sign-ups and sign-ins, and token checks. Requests reach Supabase from our server, so a limit per IP address can be shared by all learners. Don't copy the local value of 1000.
+9. **Rate limits:** look at the limits for sent emails, sign-ups and sign-ins, and token checks. Requests reach Supabase from our server, so a limit per IP address can be shared by all learners. Don't copy the local value of 1000. The site itself allows 10 links an hour for one address and 30 for one visitor, so keep the hourly limit for sent emails well above 30, or one visitor could use it up for everyone. The site's limit doesn't cover Supabase's own sign-in address, which anyone can call with the public key.
+   **Leave CAPTCHA protection off.** The sign-in form doesn't send a CAPTCHA token yet, so turning it on in Supabase would refuse every sign-in until the form passes one.
 
 ### 2. Vercel
 

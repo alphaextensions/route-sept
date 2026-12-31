@@ -2,7 +2,7 @@
 import { randomUUID } from "node:crypto";
 import { afterAll, expect, test } from "vitest";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { clientOf, LINKS_PER_ADDRESS, LINKS_PER_CLIENT, mayAskForLink } from "./sign-in-limit";
+import { clientOf, giveBackLink, LINKS_PER_ADDRESS, LINKS_PER_CLIENT, mayAskForLink } from "./sign-in-limit";
 
 const db = createAdminClient();
 // Far from the times of real links, so that the clean-up of old ones takes none of those away.
@@ -46,4 +46,17 @@ test.each([
   ["2001:db8:1:2:3:4:5:6", "2001:db8:1:2"], ["2001:0DB8:0001::9", "2001:db8:1:0"], ["127.0.0.1", null], ["::1", null], ["", null],
 ])("a visitor from %s counts as %s", (address, client) => {
   expect(clientOf(new Headers({ "x-forwarded-for": address }))).toBe(client);
+});
+
+test("a link that was not sent after all doesn't count", async () => {
+  const [email, visitor] = [someone(), from()];
+  for (let i = 0; i < LINKS_PER_ADDRESS + 5; i++) {
+    const asked = later(i / 60);
+    expect(await mayAskForLink(email, visitor, asked)).toBe(true);
+    await giveBackLink(email.toUpperCase(), asked);
+  }
+  // What was sent still does.
+  for (let i = 0; i < LINKS_PER_ADDRESS; i++) expect(await mayAskForLink(email, visitor, later(1 + i / 60))).toBe(true);
+  await giveBackLink(someone(), later(1));
+  expect(await mayAskForLink(email, visitor, later(2))).toBe(false);
 });

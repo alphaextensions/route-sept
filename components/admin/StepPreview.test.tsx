@@ -27,7 +27,8 @@ test("every step of the course shows all that its file has", () => {
     if (step.type === "gap") expect(text).toContain(step.sentence.replace("___", step.answers[0]).replace(/\s/g, ""));
     if (step.type === "order") expect(text).toContain(step.words.join("/").replace(/\s/g, ""));
   }
-});
+  // It renders more than a thousand steps: about a second alone, several beside a hundred other files on a slow machine.
+}, 60_000);
 
 test("a question that most get wrong stands out, once enough learners have answered it", () => {
   const step = steps.find(({ type }) => type === "choice")!;

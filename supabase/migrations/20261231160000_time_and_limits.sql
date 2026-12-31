@@ -10,7 +10,7 @@ grant select (user_id, note, created_at, handled_at) on public.access_requests t
 -- The site writes both through the server. From the browser there would be no limit on how much.
 revoke insert, update, delete on public.drafts, public.official_results from authenticated;
 
--- Sign-in links asked for in the last day. Both keys are keyed hashes made by the server: of the email address, and of the
+-- Sign-in links that were sent. The next one that is asked for clears those older than a day away. Both keys are keyed hashes made by the server: of the email address, and of the
 -- network address of whoever asked, which is null when it isn't known.
 create table public.sign_in_links (
   id bigint generated always as identity primary key,
@@ -28,7 +28,8 @@ grant all on public.sign_in_links to service_role;
 
 -- Counts a sign-in link that is about to be sent, unless p_address_limit went to this address in the hour before p_now, or
 -- p_client_limit were asked for by this client. One after another, so that asking for many at once doesn't get past a limit.
--- Returns 'ok' or 'too many'. One that is refused isn't counted, so nobody can keep a learner out by asking on.
+-- Returns 'ok' or 'too many'. One that is refused isn't counted, so the limit ends an hour after the links that were sent.
+-- Someone who asks for another person's address can use up its links; the newest one in that inbox still works.
 create function public.take_sign_in_link(p_address text, p_client text, p_now timestamptz, p_address_limit int, p_client_limit int) returns text
 language plpgsql set search_path = public, pg_temp as $$
 begin

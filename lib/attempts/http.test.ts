@@ -1,5 +1,6 @@
 import { afterEach, expect, test, vi } from "vitest";
-import { respond } from "./http";
+import { z } from "zod";
+import { readBody, respond } from "./http";
 
 const apiUser = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/auth", () => ({ apiUser }));
@@ -31,4 +32,12 @@ test.each<Record<string, string>>([
 
 test("reading changes nothing, so a link from elsewhere may ask", async () => {
   expect((await ask("GET", { "sec-fetch-site": "cross-site" })).status).toBe(200);
+});
+
+test("a body that says it is far too large isn't read", async () => {
+  const request = (size: number) => new Request("http://localhost:3100/api", { method: "POST", body: '{"a":1}', headers: { "content-length": String(size) } });
+  await expect(readBody(request(7), z.object({ a: z.number() }))).resolves.toEqual({ a: 1 });
+  const large = request(10_000_000);
+  await expect(readBody(large, z.object({ a: z.number() }))).rejects.toMatchObject({ code: "INVALID" });
+  expect(large.bodyUsed).toBe(false);
 });

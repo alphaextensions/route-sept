@@ -53,7 +53,12 @@ export async function respond(request: Request, work: (userId: string) => Promis
   }
 }
 
+/** Far above the longest text or answers that a page sends. */
+const MAX_BODY_BYTES = 256_000;
+
 export async function readBody<T>(request: Request, schema: z.ZodType<T>): Promise<T> {
+  // Browsers always say it. Without it, what the host lets through is the limit.
+  if (Number(request.headers.get("content-length")) > MAX_BODY_BYTES) throw new AttemptError("INVALID");
   const parsed = schema.safeParse(await request.json().catch(() => undefined));
   if (!parsed.success) throw new AttemptError("INVALID");
   return parsed.data;

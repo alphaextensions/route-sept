@@ -11,7 +11,8 @@ export const readingSeconds = (text: string) => Math.max(3, Math.ceil(text.split
 export function timeText(seconds: number): string {
   if (seconds <= 90) return `${seconds} seconds`;
   const rest = seconds % 60;
-  return `${Math.floor(seconds / 60)} minutes${rest ? ` ${rest}` : ""}`;
+  const minutes = Math.floor(seconds / 60);
+  return `${minutes} minute${minutes === 1 ? "" : "s"}${rest ? ` ${rest}` : ""}`;
 }
 /** "15 seconds", or "15 to 25 seconds". */
 function eachTime(questions: ExaminerQuestion[]): string {

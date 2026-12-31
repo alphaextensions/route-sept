@@ -13,28 +13,34 @@ export function usedText(seconds: number): string {
  * step is answered, so it says the time used. `hint`: how long the exam gives.
  */
 export function StepClock({ over, hint }: { over: boolean; hint: string }) {
-  const [startedAt, setStartedAt] = useState<number | null>(null);
-  const [now, setNow] = useState(0);
+  const [running, setRunning] = useState(false);
+  /** In milliseconds. The time in which the step stands answered isn't in it. */
+  const [used, setUsed] = useState(0);
   useEffect(() => {
-    if (startedAt === null || over) return;
-    const timer = setInterval(() => setNow(performance.now()), 250);
+    if (!running || over) return;
+    let last = performance.now();
+    const timer = setInterval(() => {
+      const now = performance.now();
+      const passed = now - last;
+      last = now;
+      setUsed((used) => used + passed);
+    }, 250);
     return () => clearInterval(timer);
-  }, [startedAt, over]);
-  const seconds = startedAt === null ? 0 : Math.max(0, Math.floor((now - startedAt) / 1000));
-  if (startedAt === null && over) return null;
+  }, [running, over]);
+  const seconds = Math.floor(used / 1000);
+  if (!running && over) return null;
   return (
     <div className="flex min-h-11 flex-wrap items-center gap-x-4 gap-y-1">
       {over ? (
         <p>
           You used <strong>{usedText(seconds)}</strong>. {hint}
         </p>
-      ) : startedAt === null ? (
+      ) : !running ? (
         <button
           type="button"
           onClick={() => {
-            const start = performance.now();
-            setStartedAt(start);
-            setNow(start);
+            setUsed(0);
+            setRunning(true);
           }}
           className="link cursor-pointer"
         >
@@ -46,13 +52,13 @@ export function StepClock({ over, hint }: { over: boolean; hint: string }) {
             <span className="sr-only">Time used </span>
             {clock(seconds)}
           </span>
-          <button type="button" onClick={() => setStartedAt(null)} className="link cursor-pointer">
+          <button type="button" onClick={() => setRunning(false)} className="link cursor-pointer">
             Stop timing
           </button>
         </>
       )}
       <p role="status" className={over ? "sr-only" : "text-sm text-muted empty:sr-only"}>
-        {!over && startedAt !== null && `The clock is running. ${hint}`}
+        {!over && running && `The clock is running. ${hint}`}
       </p>
     </div>
   );

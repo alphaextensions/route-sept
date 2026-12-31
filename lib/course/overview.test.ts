@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import type { LessonInfo, Module } from "./content";
-import { courseOverview, skillResults } from "./overview";
+import { courseOverview, focusLater, skillResults } from "./overview";
 import type { Progress } from "./progress";
 
 const moduleOf = (id: string, free: boolean, skill: Module["skill"] = "exam"): Module => ({
@@ -78,4 +78,16 @@ test("results by skill add up the best runs of its lessons and checkpoints", () 
     { skill: "exam", lessons: { done: 0, total: 2 }, checkpoints: { done: 0, total: 1 }, right: 0, marked: 0 },
     { skill: "reading", lessons: { done: 2, total: 4 }, checkpoints: { done: 0, total: 2 }, right: 23, marked: 30 },
   ]);
+});
+
+test("the plan goes to the weaker skill later only while module 1 is still to do and that module is open and new", () => {
+  const course = [moduleOf("m01", true), moduleOf("m03", false, "reading")];
+  const later = (progress: Record<string, Progress>, premium = true) =>
+    focusLater(courseOverview(course, new Map(Object.entries(progress)), premium).modules, "reading");
+  const reading = { "m03-l1": done(), "m03-l2": done(), "m03-check": done() };
+  expect(later({})).toBe(true);
+  expect(later({}, false)).toBe(false);
+  // Module 1 has only its checkpoint to pass, and the other module is over: nothing is left to go to.
+  expect(later({ "m01-l1": done(), "m01-l2": done(), "m01-check": done(2), ...reading })).toBe(false);
+  expect(later({ "m01-l1": done(), ...reading })).toBe(false);
 });

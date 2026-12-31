@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
-import { createInterview, interviewWords, readingSeconds, totalSeconds, type InterviewState } from "./interview";
+import { createInterview, interviewWords, readingSeconds, timeText, totalSeconds, type InterviewState } from "./interview";
 import type { Outcome } from "./speak-text";
 
 const questions = [{ text: "Où habitez-vous ?", seconds: 15 }, { text: "Que faites-vous dans la vie ?", seconds: 20 }];
@@ -75,4 +75,8 @@ test("the total counts the examiner's own time on top of the time to answer", ()
   const eight = Array.from({ length: 8 }, () => ({ text: "La plupart des rencontres ont lieu dans nos bureaux, au centre-ville.", seconds: 25 }));
   expect(totalSeconds(eight)).toBe(240); // 200 to answer
   expect(interviewWords(eight, true).intro).toContain("It takes about 4 minutes in all");
+});
+
+test("times are said as the exam says them", () => {
+  expect([20, 90, 100, 113, 120, 330].map(timeText)).toEqual(["20 seconds", "90 seconds", "1 minute 40", "1 minute 53", "2 minutes", "5 minutes 30"]);
 });

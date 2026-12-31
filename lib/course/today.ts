@@ -8,7 +8,7 @@ import { course, getLesson } from "./content";
 import type { DayLesson } from "./day";
 import { focusSkill, modulesFor, type FocusSkill } from "./focus";
 import { mockRows } from "./mocks";
-import { courseOverview, focusModule, type LessonRow, type LessonStanding } from "./overview";
+import { courseOverview, focusLater, focusModule, type LessonRow, type LessonStanding } from "./overview";
 import { today, type Plan } from "./plan";
 import { getProgress, type Progress } from "./progress";
 import type { Result } from "./result";
@@ -98,9 +98,9 @@ export async function loadToday(userId: string, now = new Date()): Promise<Today
     dueDays: days,
     lessons,
     finished,
-    skipped: rows.filter(({ skipped }) => skipped > 0).map(({ id, title, skipped }) => ({ id, title, count: skipped })),
+    skipped: rows.filter(({ skipped, locked }) => skipped > 0 && !locked).map(({ id, title, skipped }) => ({ id, title, count: skipped })),
     focus: skill && taught.some(({ done, lessons }) => done < lessons.length)
-      ? { skill, modules: taught.map(({ number, title, locked }) => ({ number, title, locked })), next: target !== null, later: modules[0].done < modules[0].lessons.length }
+      ? { skill, modules: taught.map(({ number, title, locked }) => ({ number, title, locked })), next: target !== null, later: focusLater(modules, skill) }
       : null,
     mock: mock ? { id: mock.id, title: mock.title, done: mock.done, total: mock.papers.length } : null,
     test: finishedCheck ? null : latest ? "begun" : "new",

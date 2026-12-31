@@ -479,6 +479,20 @@ test.describe("each kind of step", () => {
     await expect(page.getByRole("group", { name: "Check your recording" }).getByRole("checkbox")).toHaveCount(step.checklist!.length);
   });
 
+  test("the clock of a writing step leaves out the time spent on the feedback", async ({ page }) => {
+    await page.clock.install();
+    await learner(page, "/learn");
+    await openStep(page, "m01-l3", "w1");
+    await button(page, "Time myself on this step").click();
+    await page.getByRole("textbox", { name: "Your text" }).fill("Bonjour Clara");
+    await page.clock.runFor("02:00");
+    await button(page, "I’m done writing").click();
+    await expect(main(page)).toContainText(/You used 2 minutes/);
+    await page.clock.runFor("05:00");
+    await button(page, "Change my text").click();
+    await expect(page.getByRole("timer")).toHaveText(/2:\d\d$/);
+  });
+
   test("a reading step can be timed, and says the time that was used", async ({ page }) => {
     await premiumLearner(page);
     const { id, steps } = lessonFile("m03-l1");

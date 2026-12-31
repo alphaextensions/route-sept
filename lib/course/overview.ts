@@ -24,12 +24,18 @@ function rowOf(lesson: LessonInfo, progress: Progress | undefined): LessonRow {
   return { ...lesson, skipped, state: lesson.kind === "checkpoint" && result && !passed(result) ? "failed" : "done", result };
 }
 
+const untouched = ({ lessons }: ModuleRow) => lessons.some(({ state }) => state === "new" || state === "begun");
 /** The module that comes next because of the initial test: the skill's first, until its lessons are done. Null while module 1 isn't. */
 export function focusModule(rows: ModuleRow[], focus: FocusSkill): string | null {
-  const untouched = ({ lessons }: ModuleRow) => lessons.some(({ state }) => state === "new" || state === "begun");
   if (!rows.length || untouched(rows[0])) return null;
   const first = rows.find(({ skill }) => skill === focus);
   return first && !first.locked && untouched(first) ? first.id : null;
+}
+
+/** Whether the plan goes to the first module of the skill once module 1 is over. */
+export function focusLater(rows: ModuleRow[], focus: FocusSkill): boolean {
+  const first = rows.find(({ skill }) => skill === focus);
+  return rows.length > 0 && untouched(rows[0]) && !!first && !first.locked && untouched(first);
 }
 
 /** What the learner has done in the lessons and checkpoints of each skill, by their best results. In the order of the course. */
