@@ -2,7 +2,7 @@ import Link from "next/link";
 import { languagesOf } from "@/lib/course/language";
 import { isFirstTime, neededToPass, passed } from "@/lib/course/result";
 import { unbroken, withFrench } from "@/components/French";
-import { isMarked } from "@/content/course/steps";
+import { isMarked, isTask, type Step } from "@/content/course/steps";
 import type { LessonState } from "./lesson-session";
 import type { LessonForPlayer, LessonLink, NextLesson } from "./LessonPlayer";
 import { PhraseList } from "./PhraseList";
@@ -30,6 +30,8 @@ export function LessonEnd({
   const checkpoint = lesson.kind === "checkpoint";
   const good = !checkpoint || passed(result);
   const missed = lesson.steps.flatMap((step, position) => (isMarked(step) && !isFirstTime(answers, step.id) ? [{ step, position }] : []));
+  /** Writing and speaking tasks that wait for another time. */
+  const skipped = lesson.steps.flatMap((step, position) => (isTask(step) && answers[step.id]?.right === false ? [{ step, position }] : []));
   const revisit = covers
     .map((covered) => ({ ...covered, count: missed.filter(({ step }) => step.lesson === covered.id).length }))
     .filter(({ count }) => count > 0);
@@ -75,7 +77,15 @@ export function LessonEnd({
                 : `You need ${neededToPass(result.marked)} to pass. Look at the lessons below again, then take the checkpoint once more. Your best result is kept.`}
           </p>
         )}
-        {!checkpoint && missed.length === 0 && <p className="text-lg">Every answer was right first time.</p>}
+        {!checkpoint && missed.length === 0 && (
+          <p className="text-lg">Every {skipped.length > 0 ? "question you answered" : "answer"} was right first time.</p>
+        )}
+        {skipped.length > 0 && (
+          <p className="text-lg">
+            You skipped {skipped.length === 1 ? "one task" : `${skipped.length} tasks`}. {skipped.length === 1 ? "It waits" : "They wait"} for you below, for when you have
+            the time and a quiet place.
+          </p>
+        )}
         {state.unsaved && state.notice && <SaveNotice notice={state.notice} work="Your answers are" />}
       </section>
 
@@ -103,33 +113,21 @@ export function LessonEnd({
         </section>
       )}
 
+      {skipped.length > 0 && (
+        <section aria-labelledby="skipped" className="grid gap-4">
+          <h2 id="skipped" className="text-2xl">
+            {skipped.length === 1 ? "The task you skipped" : "Tasks you skipped"}
+          </h2>
+          <StepList steps={skipped} onGoTo={onGoTo} />
+        </section>
+      )}
+
       {!checkpoint && missed.length > 0 && (
         <section aria-labelledby="missed" className="grid gap-4">
           <h2 id="missed" className="text-2xl">
             Steps to look at again
           </h2>
-          <ul className="panel divide-y-2 divide-line">
-            {missed.map(({ step, position }) => {
-              const text = stepText(step);
-              const french = languagesOf([text])[0] === "fr";
-              return (
-                <li key={step.id}>
-                  <button
-                    type="button"
-                    onClick={() => onGoTo(position)}
-                    className="grid min-h-14 w-full cursor-pointer gap-0.5 px-5 py-3 text-left first:rounded-t-3xl last:rounded-b-3xl hover:bg-soft"
-                  >
-                    <span className="text-sm text-muted">
-                      Step {position + 1}: {stepNames[step.type]}
-                    </span>
-                    <span lang={french ? "fr" : undefined} className="font-bold text-spruce underline underline-offset-4">
-                      {french ? unbroken(text) : withFrench(text)}
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
+          <StepList steps={missed} onGoTo={onGoTo} />
         </section>
       )}
 
@@ -200,5 +198,33 @@ export function LessonEnd({
         </div>
       </section>
     </div>
+  );
+}
+
+/** Steps of this lesson, to go to. */
+function StepList({ steps, onGoTo }: { steps: { step: Step; position: number }[]; onGoTo: (position: number) => void }) {
+  return (
+    <ul className="panel divide-y-2 divide-line">
+      {steps.map(({ step, position }) => {
+        const text = stepText(step);
+        const french = languagesOf([text])[0] === "fr";
+        return (
+          <li key={step.id}>
+            <button
+              type="button"
+              onClick={() => onGoTo(position)}
+              className="grid min-h-14 w-full cursor-pointer gap-0.5 px-5 py-3 text-left first:rounded-t-3xl last:rounded-b-3xl hover:bg-soft"
+            >
+              <span className="text-sm text-muted">
+                Step {position + 1}: {stepNames[step.type]}
+              </span>
+              <span lang={french ? "fr" : undefined} className="font-bold text-spruce underline underline-offset-4">
+                {french ? unbroken(text) : withFrench(text)}
+              </span>
+            </button>
+          </li>
+        );
+      })}
+    </ul>
   );
 }

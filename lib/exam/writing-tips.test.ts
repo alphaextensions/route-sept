@@ -217,8 +217,8 @@ test("common words without their accents are shown, and « a » before a time", 
 });
 
 test("nothing in the course's own French is taken for a slip", () => {
-  const lessons = readdirSync("content/course/lessons").map((name) => JSON.parse(readFileSync(`content/course/lessons/${name}`, "utf8")) as LessonFile);
-  const french = lessons.flatMap(({ steps, phrases }) => [
+  const lessons = readdirSync("content/course/lessons").map((name) => JSON.parse(readFileSync(`content/course/lessons/${name}`, "utf8")) as Pick<LessonFile, "steps"> & Partial<LessonFile>);
+  const french = lessons.flatMap(({ steps, phrases = [] }) => [
     ...phrases.map(({ fr }) => fr),
     ...steps.flatMap((step) =>
       step.type === "write" || step.type === "speak" ? [step.modelAnswer, step.prompt] : step.type === "read" ? [step.text] : step.type === "listen" ? step.script.map(({ text }) => text) : [],

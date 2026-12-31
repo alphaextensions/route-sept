@@ -1,7 +1,7 @@
 import "server-only";
 import bundle from "@/content/course/bundle.json";
 import { courseBundle, type CourseFile, type LessonFile, type Step } from "@/content/course/schema";
-import { isMarked } from "@/content/course/steps";
+import { isMarked, isTask } from "@/content/course/steps";
 
 export type LessonInfo = {
   id: string;
@@ -13,6 +13,8 @@ export type LessonInfo = {
   /** Null until the lesson is written. */
   minutes: number | null;
   markedSteps: number;
+  /** The ids of its writing and speaking steps. */
+  tasks: string[];
 };
 export type Module = Omit<CourseFile["modules"][number], "lessons"> & {
   /** Four lessons, then the checkpoint. */
@@ -27,7 +29,7 @@ export function loadCourse(raw: unknown) {
 
   function info(entry: Pick<LessonInfo, "id" | "kind" | "title" | "goal" | "moduleId">): LessonInfo {
     const file = written.get(entry.id);
-    return { ...entry, written: !!file, minutes: file?.minutes ?? null, markedSteps: file?.steps.filter(isMarked).length ?? 0 };
+    return { ...entry, written: !!file, minutes: file?.minutes ?? null, markedSteps: file?.steps.filter(isMarked).length ?? 0, tasks: file?.steps.filter(isTask).map(({ id }) => id) ?? [] };
   }
   const modules = outline.modules.map((module): Module => ({
     ...module,

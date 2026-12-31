@@ -6,7 +6,7 @@ import { withFrench } from "@/components/French";
 import { isUnsent } from "@/components/check/draft";
 import { learnerStorage } from "@/components/test-runner/learner-storage";
 import { PlaceContext } from "@/components/test-runner/place";
-import { isMarked, type LessonFile, type Step } from "@/content/course/steps";
+import { isMarked, isTask, type LessonFile, type Step } from "@/content/course/steps";
 import type { Draft } from "@/lib/checks/types";
 import type { Progress } from "@/lib/course/progress";
 import { minutesText } from "@/lib/course/time";
@@ -71,7 +71,8 @@ export function LessonPlayer({
   const [storage] = useState(() => learnerStorage(userId));
   const [session] = useState(() =>
     createLessonSession({
-      lessonId: id, steps: steps.length, markedIds: steps.filter(isMarked).map((step) => step.id), saved, storage, api: api.session,
+      lessonId: id, steps: steps.length, markedIds: steps.filter(isMarked).map((step) => step.id),
+      taskIds: steps.filter(isTask).map((step) => step.id), saved, storage, api: api.session,
     }),
   );
   const [atFirst] = useState(session.getState);
@@ -264,6 +265,11 @@ function StepScreen({
     onAnswer: (right: boolean) => session.answer(step.id, right),
     onNext,
   };
+  /** Leaves a writing or speaking task. */
+  const leave = (did: boolean) => {
+    session.task(step.id, did);
+    onNext();
+  };
   const typed = { ...marked, slipped: state.slips.includes(step.id), onSlip: () => session.slip(step.id) };
   switch (step.type) {
     case "explain":
@@ -284,9 +290,9 @@ function StepScreen({
     case "read":
       return <Read step={step} {...marked} />;
     case "write":
-      return <Write step={step} lessonId={lessonId} saved={texts[step.id] ?? noText} storage={storage} api={work} backTo={backTo} onDraft={onDraft} onNext={onNext} />;
+      return <Write step={step} lessonId={lessonId} saved={texts[step.id] ?? noText} storage={storage} api={work} backTo={backTo} onDraft={onDraft} onNext={() => leave(true)} onSkip={() => leave(false)} />;
     case "speak":
-      return <Speak step={step} onNext={onNext} />;
+      return <Speak step={step} onNext={() => leave(true)} onSkip={() => leave(false)} />;
   }
 }
 const noText: Draft = { text: "", rev: 0, writer: null };

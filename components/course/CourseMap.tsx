@@ -8,9 +8,9 @@ import { ModulePanel } from "./ModulePanel";
 
 const icon = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 3, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true } as const;
 
-function standing({ kind, state, result, minutes }: LessonRow): string {
+function standing({ kind, state, result, minutes, skipped }: LessonRow): string {
   const score = result && `${result.firstRight} of ${result.marked}`;
-  if (state === "done") return `${kind === "checkpoint" ? "Passed" : "Done"}: ${score} right first time`;
+  if (state === "done") return `${kind === "checkpoint" ? "Passed" : "Done"}: ${score} right first time${skipped ? `. ${skipped} ${skipped === 1 ? "task" : "tasks"} skipped, to do when you like` : ""}`;
   if (state === "failed") return `Not passed yet: ${score}, and ${neededToPass(result!.marked)} pass`;
   return `${state === "begun" ? "In progress, about" : "About"} ${minutesText(minutes!)}`;
 }

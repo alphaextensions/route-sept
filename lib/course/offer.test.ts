@@ -7,7 +7,7 @@ import { courseFacts, durationText, exampleDay, premiumModules, sampleLesson, sk
 type File = { minutes: number; steps: { id: string; type: string }[]; phrases: unknown[] };
 // Counted here from the files themselves, not from what the site loads.
 const folder = new URL("../../content/course/lessons/", import.meta.url);
-const files = readdirSync(folder).map((name): [string, File] => [name.replace(".json", ""), JSON.parse(readFileSync(new URL(name, folder), "utf8"))]);
+const files = readdirSync(folder).filter((name) => name.startsWith("m")).map((name): [string, File] => [name.replace(".json", ""), JSON.parse(readFileSync(new URL(name, folder), "utf8"))]);
 const sum = (list: typeof files, of: (file: File) => number) => list.reduce((total, [, file]) => total + of(file), 0);
 const steps = (type: string) => (file: File) => file.steps.filter((step) => step.type === type).length;
 
@@ -37,13 +37,15 @@ test("the free part is counted from the free modules alone", () => {
     writing: sum(own, steps("write")),
     speaking: sum(own, steps("speak")),
   });
-  expect(premiumModules).toBe("2 to 12");
+  expect(premiumModules).toBe(`${free.length + 1} to ${outline.modules.length}`);
 });
 
 test("the time of each skill adds up to the whole, and every module is in one of them", () => {
   expect(skillTimes.reduce((total, { minutes }) => total + minutes, 0)).toBe(courseFacts.all.minutes);
   expect(skillTimes.flatMap(({ modules }) => modules).sort((a, b) => a - b)).toEqual(outline.modules.map((_, i) => i + 1));
-  expect(skillTimes.find(({ skill }) => skill === "listening")!.modules).toEqual([2, 9]);
+  expect(skillTimes.find(({ skill }) => skill === "listening")!.modules).toEqual(
+    outline.modules.flatMap(({ skill }, i) => (skill === "listening" ? [i + 1] : [])),
+  );
 });
 
 test("what a visitor can try is an explanation and a question of a free lesson, and nothing else of it", () => {

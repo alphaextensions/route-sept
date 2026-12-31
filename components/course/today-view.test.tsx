@@ -11,7 +11,7 @@ const plan = { next: null, reviews: 0, pace: "none", lessonsLeft: 0, lockedLeft:
 function page(changes: Partial<TodayData>, planned: Partial<TodayData["plans"][string]> = {}) {
   const data: TodayData = {
     testDate: null, dailyMinutes: null, extraTime: null, serverDay: DAY, plans: { [DAY]: { ...plan, ...planned } }, dueDays: [], lessons: [],
-    finished: [{ title: "The last one", minutes: 25, doneAt: "2026-03-01T12:00:00Z" }], test: null, testFirst: false, shown: {}, ...changes,
+    finished: [{ title: "The last one", minutes: 25, doneAt: "2026-03-01T12:00:00Z" }], test: null, testFirst: false, skipped: [], focus: null, shown: {}, ...changes,
   };
   return renderToStaticMarkup(<TodayView data={data}>{null}</TodayView>).replaceAll(/<[^>]+>/g, " ").replaceAll(/\s+/g, " ");
 }
@@ -30,6 +30,28 @@ test("a lesson longer than the day says over how many days to spread it", () => 
   expect(page({ lessons: [lesson], dailyMinutes: 15 })).toContain("About 1 hour 30 minutes: 6 days at 15 minutes a day. Stop when you like, it keeps your place");
   expect(page({ lessons: [{ ...lesson, state: "begun", minutes: 40 }] })).toContain("About 40 minutes left: 2 days at 30 minutes a day.");
   expect(page({ lessons: [{ ...lesson, minutes: 25 }], finished: [] })).toMatch(/About 25 minutes Start/);
+});
+
+test("a checkpoint that wasn't passed was tried today, not done", () => {
+  const text = page({ finished: [{ title: "Checkpoint: Start here", minutes: 15, doneAt: "2026-03-01T12:00:00Z", failed: { firstRight: 7, marked: 12 } }] });
+  expect(text).toContain("Tried today Checkpoint: Start here : 7 of 12 right first time, and 9 pass.");
+  expect(text).not.toContain("Done today");
+  expect(page({})).toContain("Done today");
+});
+
+test("the weakest skill is named with its modules, and where the plan goes", () => {
+  const modules = [{ number: 3, title: "R", locked: false }, { number: 10, title: "R", locked: false }];
+  const focus = { skill: "reading", modules, next: false, later: true } as const;
+  expect(page({ focus })).toContain("modules 3 and 10 teach it. Everyone starts with module 1; after it, your plan goes to module 3.");
+  expect(page({ focus: { ...focus, next: true, later: false } })).toContain("So your plan goes to module 3 now");
+  expect(page({ focus: { ...focus, modules: modules.map((module) => ({ ...module, locked: true })) } })).toContain("They are part of premium.");
+});
+
+test("skipped tasks wait on the daily page, three lessons at most", () => {
+  const skipped = [1, 2, 3, 4].map((n) => ({ id: `m0${n}-l1`, title: `Lesson ${n}`, count: n }));
+  const text = page({ skipped });
+  expect(text).toContain("Tasks you skipped");
+  expect(text).toMatch(/Lesson 1 1 task Lesson 2 2 tasks Lesson 3 3 tasks The course page/);
 });
 
 test("one locked lesson and one phrase are not said in the plural", () => {

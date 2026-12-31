@@ -1,12 +1,15 @@
 import { readObject, type LearnerStorage } from "@/components/test-runner/learner-storage";
-import type { Progress, StepInput } from "@/lib/course/progress";
+import type { Answers, Progress, StepInput } from "@/lib/course/progress";
 import { lessonKey } from "./outbox";
+
+/** Goes up with every answer, and when a wrong one is put right or a skipped task is done. */
+const weight = (answers: Answers) => Object.values(answers).reduce((sum, { right }) => sum + (right ? 2 : 1), 0);
 
 /** How far the learner is in each lesson they have begun, by lesson, as the server had it when it made the page. */
 export type Shown = Record<string, { run: number; step: number; done: boolean; answers: number }>;
 export const shownOf = (progress: Map<string, Progress>): Shown =>
   Object.fromEntries(
-    [...progress].map(([id, { run, step, runMarked, answers }]) => [id, { run, step, done: runMarked !== null, answers: Object.keys(answers).length }]),
+    [...progress].map(([id, { run, step, runMarked, answers }]) => [id, { run, step, done: runMarked !== null, answers: weight(answers) }]),
   );
 
 /**
@@ -22,6 +25,6 @@ export function isBehind(storage: LearnerStorage, shown: Shown): boolean {
     if (unsaved) return false;
     const page = shown[key.slice(prefix.length)] ?? { run: 1, step: 0, done: false, answers: 0 };
     if (run !== page.run) return run > page.run;
-    return step > page.step || (done && !page.done) || Object.keys(answers).length > page.answers;
+    return step > page.step || (done && !page.done) || weight(answers) > page.answers;
   });
 }

@@ -6,9 +6,11 @@ import { hasPremium } from "./access";
 import { dueDays } from "./cards";
 import { course, getLesson } from "./content";
 import type { DayLesson } from "./day";
-import { courseOverview, type LessonRow, type LessonStanding } from "./overview";
+import { focusSkill, modulesFor, type FocusSkill } from "./focus";
+import { courseOverview, focusModule, type LessonRow, type LessonStanding } from "./overview";
 import { today, type Plan } from "./plan";
 import { getProgress, type Progress } from "./progress";
+import type { Result } from "./result";
 import { dueBy, nearDays, type DueDay } from "./review";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -25,7 +27,11 @@ export type TodayData = Settings & {
   /** The next open lessons, the one to go on with first. */
   lessons: DayLesson[];
   /** Lessons finished in the last two days. */
-  finished: { title: string; minutes: number; doneAt: string }[];
+  finished: { title: string; minutes: number; doneAt: string; /** A checkpoint that wasn't passed. */ failed?: Result }[];
+  /** Lessons with writing or speaking tasks that were skipped. */
+  skipped: { id: string; title: string; count: number }[];
+  /** The skill that the initial test found weakest, while its modules aren't all done. `next`: the plan goes to the first of them now. */
+  focus: { skill: FocusSkill; modules: { number: number; title: string; locked: boolean }[]; next: boolean; /** Module 1 isn't done yet. */ later: boolean } | null;
   /** The initial test: never begun, begun, or finished once (null). */
   test: "new" | "begun" | null;
   /** The learner has done nothing yet, so the test comes before the course. */
@@ -47,25 +53,32 @@ export async function loadToday(userId: string, now = new Date()): Promise<Today
   ]);
   const finishedCheck = latest?.finishedAt ? latest : latest && (await latestFinishedCheck(userId));
   const { modules } = courseOverview(course.modules, progress, premium);
+  const skill = focusSkill(finishedCheck);
+  const target = skill && focusModule(modules, skill);
   const rows = modules.flatMap((module) =>
     module.lessons.map((lesson) => ({ ...lesson, moduleTitle: module.title, locked: module.locked })),
   );
   const open = new Set(rows.filter(({ locked }) => !locked).map(({ id }) => id));
   const doneIds = new Set(rows.filter(({ state }) => state === "done").map(({ id }) => id));
 
+  /** What was begun, then the module that the initial test points at. */
+  const rank = ({ state, moduleId }: { state: LessonStanding; moduleId: string }) => (state === "begun" ? 0 : state === "new" && moduleId === target ? 1 : 2);
   // As on the course page: what was begun, then what is new, then checkpoints to pass.
   const lessons = (["begun", "new", "failed"] as const)
     .flatMap((wanted) => rows.filter(({ state, locked }) => state === wanted && !locked).map((row) => ({ ...row, state: wanted })))
+    // The sort keeps the order of the rest.
+    .sort((one, two) => rank(one) - rank(two))
     .slice(0, LESSONS)
     .map((row): DayLesson => {
       const { id, kind, title, goal, moduleTitle, state } = row;
       return { id, kind, title, goal, moduleTitle, state, minutes: minutesLeft(row, progress.get(id), state) };
     });
-  const finished = rows.flatMap(({ id, title, moduleTitle, kind, minutes }) => {
+  const finished = rows.flatMap(({ id, title, moduleTitle, kind, minutes, state, result }) => {
     const doneAt = progress.get(id)?.doneAt;
     if (!doneAt || Date.parse(doneAt) < now.getTime() - 2 * DAY_MS) return [];
-    return [{ title: kind === "checkpoint" ? `Checkpoint: ${moduleTitle}` : title, minutes: minutes!, doneAt }];
+    return [{ title: kind === "checkpoint" ? `Checkpoint: ${moduleTitle}` : title, minutes: minutes!, doneAt, ...(state === "failed" && { failed: result! }) }];
   });
+  const taught = skill ? modulesFor(modules, skill) : [];
 
   const planFor = (day: string) =>
     today({
@@ -80,6 +93,10 @@ export async function loadToday(userId: string, now = new Date()): Promise<Today
     dueDays: days,
     lessons,
     finished,
+    skipped: rows.filter(({ skipped }) => skipped > 0).map(({ id, title, skipped }) => ({ id, title, count: skipped })),
+    focus: skill && taught.some(({ done, lessons }) => done < lessons.length)
+      ? { skill, modules: taught.map(({ number, title, locked }) => ({ number, title, locked })), next: target !== null, later: modules[0].done < modules[0].lessons.length }
+      : null,
     test: finishedCheck ? null : latest ? "begun" : "new",
     testFirst: !finishedCheck && progress.size === 0,
     shown: shownOf(progress),

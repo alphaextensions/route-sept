@@ -17,6 +17,7 @@ import { courseOverview } from "@/lib/course/overview";
 import { getProgress } from "@/lib/course/progress";
 import { formatDate } from "@/lib/format-date";
 import { signOut } from "./actions";
+import { SkillResults } from "./SkillResults";
 import { Unfinished } from "./Unfinished";
 
 export const metadata: Metadata = { title: "Your progress · Route Sept" };
@@ -64,6 +65,7 @@ export default async function ProgressPage({ searchParams }: PageProps<"/progres
                 <div className="h-full rounded-full bg-spruce" style={{ width: `${(inCourse.done / inCourse.total) * 100}%` }} />
               </div>
             </div>
+            <SkillResults modules={inCourse.modules} />
             <Link href="/learn" prefetch={false} className="link">
               See every lesson
             </Link>

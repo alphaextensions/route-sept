@@ -41,7 +41,7 @@ function server(row: Progress = progress()) {
 }
 const steps = 4;
 function open(api = server(), saved: Progress | null = null, device = memoryStorage()) {
-  const session = createLessonSession({ lessonId: "m01-l1", steps, markedIds, saved, storage: learnerStorage("a", () => device), api });
+  const session = createLessonSession({ lessonId: "m01-l1", steps, markedIds, taskIds: ["w1"], saved, storage: learnerStorage("a", () => device), api });
   session.start();
   sessions.push(session);
   return { session, api, device };
@@ -290,4 +290,18 @@ test("the one slip with accents that a step allows is remembered for this run, a
   for (let i = 0; i < steps; i++) again.next();
   await again.restart();
   expect(again.getState()).toMatchObject({ run: 2, slips: [] });
+});
+
+test("a task that was skipped is remembered, and doing it later puts that right; it never counts toward the result", async () => {
+  const { session, api } = open();
+  session.task("w1", false);
+  await settle();
+  expect(api.row().answers).toEqual({ w1: WRONG });
+  session.task("w1", false);
+  expect(session.getState().answers.w1).toEqual(WRONG);
+  session.task("w1", true);
+  session.task("w1", false);
+  await settle();
+  expect(api.row().answers).toEqual({ w1: { right: true, tries: 2 } });
+  expect(session.getState().result).toEqual({ firstRight: 0, marked: 2 });
 });

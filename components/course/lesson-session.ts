@@ -80,6 +80,7 @@ export function createLessonSession({
   lessonId,
   steps,
   markedIds,
+  taskIds = [],
   saved,
   storage,
   api,
@@ -87,6 +88,8 @@ export function createLessonSession({
   lessonId: string;
   steps: number;
   markedIds: string[];
+  /** The writing and speaking steps. */
+  taskIds?: string[];
   saved: Progress | null;
   storage: KeyValue;
   api: SessionApi;
@@ -94,7 +97,7 @@ export function createLessonSession({
   const key = lessonKey(lessonId);
   /** The server drops answers to other steps, so they would never count as sent. */
   const known = (answers: Answers): Answers =>
-    Object.fromEntries(markedIds.filter((id) => Object.hasOwn(answers, id)).map((id) => [id, answers[id]]));
+    Object.fromEntries([...markedIds, ...taskIds].filter((id) => Object.hasOwn(answers, id)).map((id) => [id, answers[id]]));
   const inputOf = ({ run, step, answers, runMarked }: Progress): StepInput => ({ run, step, answers: known(answers), done: runMarked !== null });
   const bestOf = ({ firstRight, marked }: Progress): Result | null => (firstRight !== null && marked !== null ? { firstRight, marked } : null);
 
@@ -232,6 +235,11 @@ export function createLessonSession({
       const before = current.answers[stepId];
       if (before?.right) return;
       change({ answers: { [stepId]: { right, tries: Math.min((before?.tries ?? 0) + 1, MAX_TRIES) } } });
+    },
+    /** A writing or speaking task was done, or skipped for now. Doing it later puts that right; skipping it later changes nothing. */
+    task(stepId: string, did: boolean) {
+      if (!did && current.answers[stepId]) return;
+      this.answer(stepId, did);
     },
     /** The first time that only the accents of a typed answer are wrong: it isn't recorded, and can be corrected. */
     slip(stepId: string) {

@@ -32,6 +32,7 @@ export function Write({
   onDraft,
   backTo,
   onNext,
+  onSkip,
 }: StepProps<Extract<Step, { type: "write" }>> & {
   lessonId: string;
   /** The text that the server had when it made the page. */
@@ -42,6 +43,7 @@ export function Write({
   onDraft: (stuck: boolean) => void;
   /** The learner is here only for the text, before their run has come this far: the number of the step they go back to. */
   backTo: number | null;
+  onSkip: () => void;
 }) {
   const [draft, state] = useDraft(() => createDraft({ checkId: step.id, saved, storage, api, key: workKey(lessonId, step.id) }));
   const [done, setDone] = useState(false);
@@ -133,7 +135,7 @@ export function Write({
             </button>
           </MainAction>
           {!backTo && (
-            <button type="button" onClick={onNext} className="link cursor-pointer">
+            <button type="button" onClick={onSkip} className="link cursor-pointer">
               Skip this task for now
             </button>
           )}

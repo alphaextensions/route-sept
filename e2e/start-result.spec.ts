@@ -70,13 +70,17 @@ test("the lower skill is the next step, and equal results offer the 12-question 
   await startCheck(page);
   let last = await finishCheck(page, { listening: 5, reading: 4 }, SPOKEN);
   await page.goto("/start");
-  await expect(next(page)).toContainText("Reading was the lower of the two");
+  await expect(next(page)).toContainText("reading was the lower of listening and reading");
   await expect(next(page)).toContainText("For writing and speaking, start with the tips above.");
-  await expect(next(page).getByRole("link", { name: "See the reading explanations" })).toHaveAttribute("href", `/results/${last.reading.id}`);
+  await expect(next(page).getByRole("link", { name: "the reading explanations" })).toHaveAttribute("href", `/results/${last.reading.id}`);
   await expect(next(page).getByRole("link", { name: "Open the course" })).toHaveAttribute("href", "/learn");
+  // The course follows it: the modules are named, and after module 1 the first of them comes next.
+  await expect(next(page)).toContainText(/modules 3, 10 and \d+ teach it\. Start with module 1/);
+  await page.goto("/today");
+  await expect(main(page).getByRole("region", { name: "Give reading more of your time" })).toContainText("after it, your plan goes to module 3");
 
   for (const [right, reason] of [
-    [{ listening: 2, reading: 5 }, "Listening was the lower of the two"],
+    [{ listening: 2, reading: 5 }, "listening was the lower of listening and reading"],
     [{ listening: 4, reading: 4 }, "Listening and reading came out level"],
   ] as const) {
     await again(page).click();
@@ -84,7 +88,7 @@ test("the lower skill is the next step, and equal results offer the 12-question 
     last = await finishCheck(page, right);
     await page.goto("/start");
     await expect(next(page)).toContainText(reason);
-    await expect(next(page).getByRole("link", { name: "Take the listening test" })).toHaveAttribute("href", "/practice/listening");
+    await expect(next(page).getByRole("link", { name: "the listening test" })).toHaveAttribute("href", "/practice/listening");
   }
 });
 

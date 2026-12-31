@@ -5,7 +5,7 @@ import { learnerStorage } from "@/components/test-runner/learner-storage";
 import { memoryStorage } from "@/components/test-runner/test-storage";
 import type { Draft, DraftInput } from "@/lib/checks/types";
 import type { Progress, StepInput } from "@/lib/course/progress";
-import { isBehind } from "./behind";
+import { isBehind, shownOf } from "./behind";
 import { createOutbox, isAnswered } from "./outbox";
 
 const none = { runFirstRight: null, runMarked: null, firstRight: null, marked: null, doneAt: null };
@@ -431,7 +431,7 @@ test("only what was listed is let go: what came later, or has changed since, sta
 });
 
 test("a page is behind when this device has seen the server take more than the page knows", () => {
-  const known = { run: 2, step: 4, done: false, answers: 1 };
+  const known = shownOf(new Map([["m01-l1", { run: 2, step: 4, answers: ANSWERS, runMarked: null } as unknown as Progress]]))["m01-l1"];
   const holds = (changes: object) => storage.setItem("lesson:m01-l1", JSON.stringify({ ...unsentProgress, unsaved: false, run: 2, ...changes }));
   const behind = (shown: Parameters<typeof isBehind>[1]) => isBehind(storage, shown);
   expect(behind({})).toBe(false);
@@ -445,6 +445,10 @@ test("a page is behind when this device has seen the server take more than the p
     holds({ ...more, unsaved: true });
     expect(behind({ "m01-l1": known })).toBe(false);
   }
+  // A skipped task was done since.
+  const skipped = shownOf(new Map([["m01-l1", { run: 2, step: 4, answers: { w1: { right: false, tries: 1 } }, runMarked: null } as unknown as Progress]]));
+  holds({ answers: { w1: { right: true, tries: 2 } } });
+  expect(behind(skipped)).toBe(true);
   // Another device is further on.
   holds({ run: 1, step: 9, done: true });
   expect(behind({ "m01-l1": known })).toBe(false);

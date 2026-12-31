@@ -45,6 +45,22 @@ test("the last checkpoint ends the course, with what to do next and no next modu
   expect(failed).not.toContain("end of the course");
 });
 
+test("skipped tasks are offered again, and not hidden behind praise", () => {
+  const { steps } = testLesson("m12-l1");
+  const right = steps.map(({ id }) => [id, { right: true, tries: 1 }] as const);
+  const end = (answers: Progress["answers"]) =>
+    player({ steps }, "lesson", { run: 1, step: steps.length, answers, runFirstRight: 7, runMarked: 7, firstRight: 7, marked: 7, doneAt: "2026-03-01T00:00:00Z" });
+  const all = end(Object.fromEntries(right));
+  expect(all).toContain("Every answer was right first time.");
+  expect(all).not.toContain("skipped");
+  const some = end({ ...Object.fromEntries(right), w1: { right: false, tries: 1 }, s1: { right: false, tries: 1 } });
+  expect(some).not.toContain("Every answer");
+  expect(some).toContain("You skipped 2 tasks");
+  const list = some.slice(some.indexOf('id="skipped"'));
+  expect(list).toContain("Écrivez à un ami.");
+  expect(list).toContain("Présentez-vous.");
+});
+
 test("the options stand in another order for another learner, and in the same one for the same learner", () => {
   const lesson = testLesson("m12-l1");
   const steps = lesson.steps.filter(({ type }) => type === "choice");

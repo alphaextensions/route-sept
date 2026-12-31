@@ -5,10 +5,12 @@ import { useRouter } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
 import { withFrench } from "@/components/French";
 import { daysFor, planDay, type DayItem, type DayLesson } from "@/lib/course/day";
+import { modulesText } from "@/lib/course/focus";
 import { paceText } from "@/lib/course/pace";
 import { dueAfter, nextBack, phrases } from "@/lib/course/review";
 import { USUAL_DAILY_MINUTES } from "@/lib/course/plan";
 import { minutesText } from "@/lib/course/time";
+import { neededToPass } from "@/lib/course/result";
 import type { TodayData } from "@/lib/course/today";
 import { formatDay } from "@/lib/format-date";
 import { dayOf, useLocalDay } from "./use-local-day";
@@ -103,6 +105,7 @@ function Lead({ label, title, children }: { label: string; title: ReactNode; chi
 function DayPlan({ data, day }: { data: TodayData; day: string }) {
   const plan = data.plans[day];
   const finished = data.finished.filter(({ doneAt }) => dayOf(doneAt, Object.keys(data.plans)) === day);
+  const [tried, done] = [finished.filter(({ failed }) => failed), finished.filter(({ failed }) => !failed)];
   const { items, minutes, enough, more } = planDay({
     due: plan.reviews,
     testFirst: data.testFirst,
@@ -172,6 +175,23 @@ function DayPlan({ data, day }: { data: TodayData; day: string }) {
         </section>
       )}
 
+      {data.focus && <Focus focus={data.focus} />}
+
+      {data.skipped.length > 0 && (
+        <section aria-labelledby="skipped" className="grid gap-3">
+          <div>
+            <h2 id="skipped" className="text-2xl">
+              Tasks you skipped
+            </h2>
+            <p className="mt-1 text-muted">Writing and speaking are half of the exam. Take one when you have the time and a quiet place.</p>
+          </div>
+          <Rows
+            rows={data.skipped.slice(0, MOST_SKIPPED).map(({ id, title, count }) => ({ href: `/learn/${id}`, title, time: count === 1 ? "1 task" : `${count} tasks` }))}
+          />
+          {data.skipped.length > MOST_SKIPPED && <p className="text-muted">The course page shows the others.</p>}
+        </section>
+      )}
+
       {more && (
         <section aria-labelledby="more" className="grid gap-3">
           <h2 id="more" className="text-2xl">
@@ -193,13 +213,29 @@ function DayPlan({ data, day }: { data: TodayData; day: string }) {
         </section>
       )}
 
-      {finished.length > 0 && (
+      {tried.length > 0 && (
+        <section aria-labelledby="tried" className="grid gap-3">
+          <h2 id="tried" className="text-2xl">
+            Tried today
+          </h2>
+          <ul className="grid gap-2">
+            {tried.map(({ title, failed }) => (
+              <li key={title}>
+                <strong>{withFrench(title)}</strong>: {failed!.firstRight} of {failed!.marked} right first time, and {neededToPass(failed!.marked)} pass. Look at its
+                lessons again, then take it once more.
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {done.length > 0 && (
         <section aria-labelledby="done" className="grid gap-3">
           <h2 id="done" className="text-2xl">
             Done today
           </h2>
           <ul className="grid gap-2">
-            {finished.map(({ title }) => (
+            {done.map(({ title }) => (
               <li key={title} className="flex items-center gap-3">
                 <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded-full bg-spruce text-on-spruce">
                   <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
@@ -234,6 +270,28 @@ function DayPlan({ data, day }: { data: TodayData; day: string }) {
         )}
       </section>
     </>
+  );
+}
+
+const MOST_SKIPPED = 3;
+
+/** What the initial test says about the way through the course. */
+function Focus({ focus: { skill, modules, next, later } }: { focus: NonNullable<TodayData["focus"]> }) {
+  const locked = modules.filter(({ locked }) => locked).length;
+  return (
+    <section aria-labelledby="focus" className="note grid gap-1">
+      <h2 id="focus" className="font-bold">
+        Give {skill} more of your time
+      </h2>
+      <p>
+        It came out lowest in your initial test. In the course, {modulesText(modules.map(({ number }) => number))} {modules.length === 1 ? "teaches" : "teach"} it.{" "}
+        {next
+          ? `So your plan goes to module ${modules[0].number} now, then back to the usual order.`
+          : locked === modules.length
+            ? `${locked === 1 ? "It is" : "They are"} part of premium.`
+            : later && `Everyone starts with module 1; after it, your plan goes to module ${modules[0].number}.`}
+      </p>
+    </section>
   );
 }
 

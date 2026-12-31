@@ -27,12 +27,11 @@ function count(modules: Module[]) {
 const all = count(course.modules);
 export const courseFacts = { all, free: count(course.modules.filter(({ free }) => free)), hours: Math.round(all.minutes / 60) };
 
-/** The numbers of the modules that need premium, as "2 to 12". They follow the free ones. */
+/** The numbers of the modules that need premium, as "2 to 18". They follow the free ones. */
 export const premiumModules = `${courseFacts.free.modules + 1} to ${all.modules}`;
 
 /** Each module with its time, in course order. */
 export const moduleTimes = course.modules.map((module, i) => ({ number: i + 1, skill: module.skill, minutes: minutesOf([module]) }));
-export type ModuleTime = (typeof moduleTimes)[number];
 
 /** The time for each skill and the numbers of its modules. */
 export const skillTimes = (["listening", "reading", "writing", "speaking", "grammar", "exam"] as const).map((skill) => {

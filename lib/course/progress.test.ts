@@ -47,6 +47,13 @@ async function cards(userId = a) {
   return data;
 }
 
+test("a writing or speaking task is kept as done or skipped, outside the result", async () => {
+  const skipped = { right: false, tries: 1 };
+  expect((await save(3, { w1: skipped, s1: skipped, e1: skipped })).answers).toEqual({ w1: skipped, s1: skipped });
+  const later = { right: true, tries: 2 };
+  expect(await save(11, { w1: later, c1: FIRST_TRY }, true)).toMatchObject({ answers: { w1: later, s1: skipped }, firstRight: 1, marked: 7 });
+});
+
 test("progress is kept per learner and per lesson", async () => {
   expect(await getProgress(a)).toEqual(new Map());
   const saved = await save(3, { c1: FIRST_TRY });

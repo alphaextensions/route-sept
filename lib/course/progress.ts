@@ -1,5 +1,5 @@
 import "server-only";
-import { isMarked } from "@/content/course/steps";
+import { isMarked, isTask } from "@/content/course/steps";
 import { call, databaseFault } from "@/lib/attempts/database";
 import { AttemptError } from "@/lib/attempts/errors";
 import type { DraftInput } from "@/lib/checks/types";
@@ -8,7 +8,10 @@ import { lessonOrThrow } from "./access";
 
 // The admin client skips row level security, so every query and function call names the user.
 
-/** By step id. `tries` counts from 1; `right` says whether the last of them was. */
+/**
+ * By step id. `tries` counts from 1; `right` says whether the last of them was. For a writing or speaking task `right`
+ * means that it was done, and wrong that it was skipped. These never count toward a result.
+ */
 export type Answers = Record<string, { right: boolean; tries: number }>;
 /** What a device knows about the run it is in. */
 export type StepInput = { run: number; step: number; answers: Answers; done: boolean };
@@ -79,12 +82,13 @@ export async function saveStep(
 ): Promise<Progress> {
   const { steps, phrases } = await lessonOrThrow(userId, lessonId, now);
   const marked = steps.filter(isMarked).map(({ id }) => id);
+  const kept = steps.filter((step) => isMarked(step) || isTask(step)).map(({ id }) => id);
   const row: Row | null = await call("save_lesson", {
     p_user: userId,
     p_lesson: lessonId,
     p_run: run,
     p_step: Math.min(step, steps.length),
-    p_answers: Object.fromEntries(marked.filter((id) => Object.hasOwn(answers, id)).map((id) => [id, answers[id]])),
+    p_answers: Object.fromEntries(kept.filter((id) => Object.hasOwn(answers, id)).map((id) => [id, answers[id]])),
     p_done: done,
     p_marked: marked,
     p_phrases: phrases,

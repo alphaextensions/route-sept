@@ -6,6 +6,7 @@ import { requireUser } from "@/lib/auth";
 import { getDraft, latestCheck, WRITING_TASK } from "@/lib/checks/service";
 import { getWritingTask } from "@/lib/content";
 import { WRITING_MINUTES } from "@/lib/checks/types";
+import { course } from "@/lib/course/content";
 import { withExtra } from "@/lib/exam/extra-time";
 import { durationSeconds } from "@/lib/exam/sets";
 import { begin } from "./actions";
@@ -15,7 +16,7 @@ export const metadata: Metadata = { title: "Initial test · Route Sept" };
 export default async function StartPage({ searchParams }: PageProps<"/start">) {
   const user = await requireUser();
   const check = await latestCheck(user.id);
-  if (check?.finishedAt) return <CheckResult check={check} task={getWritingTask(WRITING_TASK)!} begin={begin} />;
+  if (check?.finishedAt) return <CheckResult check={check} task={getWritingTask(WRITING_TASK)!} begin={begin} modules={course.modules.map(({ id, title, skill }) => ({ id, title, skill }))} />;
   const extra = await getExtraTime(user.id);
   const minutes = (seconds: number) => Math.round(withExtra(seconds, extra) / 60);
   // Writing has no clock on the server: a text shows that it was begun.

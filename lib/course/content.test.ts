@@ -25,7 +25,7 @@ describe("with some lessons written", () => {
 
   test("a written lesson has its minutes and marked steps", () => {
     expect(first).toEqual({
-      id: "m01-l1", kind: "lesson", moduleId: "m01", written: true, minutes: 25, markedSteps: 7,
+      id: "m01-l1", kind: "lesson", moduleId: "m01", written: true, minutes: 25, markedSteps: 7, tasks: ["w1", "s1"],
       title: outline.modules[0].lessons[0].title, goal: outline.modules[0].lessons[0].goal,
     });
     expect(some.getLesson("m01-l1")).toEqual({ ...first, steps: lesson.steps, phrases: lesson.phrases });
@@ -33,7 +33,7 @@ describe("with some lessons written", () => {
 
   test("the module ends with its checkpoint", () => {
     expect(last).toEqual({
-      id: "m01-check", kind: "checkpoint", moduleId: "m01", written: true, minutes: 15, markedSteps: 12,
+      id: "m01-check", kind: "checkpoint", moduleId: "m01", written: true, minutes: 15, markedSteps: 12, tasks: [],
       title: "Checkpoint", goal: "Check what you have learned in “Start here”.",
     });
     expect(some.getLesson("m01-check")?.steps).toEqual(checkpoint.steps);

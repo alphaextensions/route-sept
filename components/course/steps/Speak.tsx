@@ -11,7 +11,7 @@ import { MainAction, StepTitle, type StepProps } from "./parts";
 import { ModelAnswer } from "./Write";
 
 /** A speaking task with the initial test's recorder. The recording stays in this page's memory. Not scored. */
-export function Speak({ step, onNext }: StepProps<Extract<Step, { type: "speak" }>>) {
+export function Speak({ step, onNext, onSkip }: StepProps<Extract<Step, { type: "speak" }>> & { onSkip: () => void }) {
   // Time to prepare runs only once the learner has asked for it.
   const [started, setStarted] = useState(step.prepSeconds === 0);
   const [microphone, setMicrophone] = useState(true);
@@ -43,7 +43,7 @@ export function Speak({ step, onNext }: StepProps<Extract<Step, { type: "speak" 
     </section>
   );
   const skip = (
-    <button type="button" onClick={onNext} className="link cursor-pointer">
+    <button type="button" onClick={onSkip} className="link cursor-pointer">
       Skip this task for now
     </button>
   );

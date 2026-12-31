@@ -1,3 +1,4 @@
+import { modulesText } from "@/lib/course/focus";
 import { durationText, moduleTimes, skillTimes } from "@/lib/course/offer";
 import { skillNames, type CourseSkill } from "./skills";
 
@@ -9,9 +10,8 @@ const fills: Record<CourseSkill, string> = {
   writing: "bg-writing",
   speaking: "bg-speaking",
 };
-const list = (numbers: number[]) => `${numbers.length === 1 ? "Module" : "Modules"} ${numbers.join(" and ")}`;
 
-/** The course as a road of twelve stretches, each as long as its module takes, and the time that goes to each skill. */
+/** The course as a road with a stretch for each module, as long as the module takes, and the time that goes to each skill. */
 export function CourseRoute() {
   return (
     <div className="grid gap-6">
@@ -20,7 +20,7 @@ export function CourseRoute() {
           <span
             key={number}
             style={{ flexGrow: minutes }}
-            className={`grid h-11 basis-0 place-items-center font-display text-sm font-extrabold text-background first:rounded-l-xl last:rounded-r-xl sm:h-14 sm:text-lg ${fills[skill]}`}
+            className={`grid h-11 basis-0 place-items-center font-display text-xs font-extrabold text-background first:rounded-l-xl last:rounded-r-xl sm:h-14 sm:text-lg ${fills[skill]}`}
           >
             {number}
           </span>
@@ -34,7 +34,7 @@ export function CourseRoute() {
               {skillNames[skill]}
             </dt>
             <dd>{durationText(minutes)}</dd>
-            <dd className="text-sm text-muted">{list(modules)}</dd>
+            <dd className="text-sm text-muted"><span className="inline-block first-letter:uppercase">{modulesText(modules)}</span></dd>
           </div>
         ))}
       </dl>
