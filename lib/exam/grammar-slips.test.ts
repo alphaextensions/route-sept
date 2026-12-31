@@ -32,7 +32,7 @@ test.each([
   ["Si j'aurais pas faim, je partirais.", "si: Si j'aurais"],
   ["Il faut que il est là.", "subjunctive: faut que il est"],
   ["J'espere de venir.", "espérer: espere de venir"],
-  ["J'ai rencontré beaucoup des hommes.", "quantity: beaucoup des hommes"],
+  ["Il a beaucoup du travail.", "quantity: beaucoup du travail"],
   ["Marie a allé au marché.", "auxiliary: a allé"],
   ["Ils a venu.", "auxiliary: Ils a venu"],
   ["Mon frère et elles ont venu.", "auxiliary: elles ont venu"],
@@ -55,7 +55,6 @@ test.each([
   ["Je vais mangé chez toi.", "infinitive: vais mangé"],
   ["Je suis pas d'accord.", "negation: Je suis pas"],
   ["Il y a pas de bus.", "negation: Il y a pas"],
-  ["Beaucoup des gens pensent ça.", "quantity: Beaucoup des gens"],
   ["J'ai trop des amis.", "quantity: trop des amis"],
   ["Je vais à le travail.", "contraction: à le travail"],
   ["Je parle de les vacances.", "contraction: de les vacances"],
@@ -138,6 +137,8 @@ test.each([
   "Cette semaine est arrivé un nouveau collègue. Une fois est arrivé un accident. La veille est arrivé mon oncle.",
   "J'ai beaucoup des mêmes livres que toi. J'ai trop du travail de ma collègue à faire. Elle a tombé la veste.",
   "C'est tout ce qu'il faut que j'ai déjà. C'est le livre que je préfère que tu as lu.",
+  "Beaucoup des personnes présentes étaient jeunes. Beaucoup des gens présents étaient jeunes. J'ai rencontré beaucoup des personnes présentes.",
+  "Il y a beaucoup des personnes invitées ici. Si je ferais mieux de partir ? Je ne sais pas.",
   "Nous étions contentes. Nous sommes allées au parc. Elle n'est pas contente.",
 ])("right French is left alone: %s", (text) => {
   expect(found(text, true)).toEqual([]);

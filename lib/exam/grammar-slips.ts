@@ -58,8 +58,12 @@ const having = "(?:j'ai|tu\\s+as|il\\s+a|elle\\s+a|on\\s+a|nous\\s+avons|vous\\s
 const participle = rx(`${having}(?:\\s+(?:pas|déjà|beaucoup|bien|aussi|toujours))?\\s+${oneOf(erVerbs)}er`);
 const infinitive = rx(`(?:vais|vas|va|allons|allez|vont|peux|peut|pouvons|pouvez|peuvent|veux|veut|voulons|voulez|veulent|dois|doit|devons|devez|doivent|voudrais|pourrais)\\s+${oneOf(erVerbs)}ée?s?`);
 
-/** « J'en ai assez des bruits », « on parle beaucoup des élections » is right, so only after these, or with these nouns. */
-const quantity = rx(`(?:(?<=${HEAD}(?:ai|as|a|avons|avez|ont|avais|avait|avions|avaient|avec|acheté|mangé|vu|rencontré|connais|connaît)\\s+)(?:beaucoup|trop|tellement)\\s+(?:des\\s+(?!(?:meilleur|principa|plus|autres|mêmes|premi|derni))\\p{L}+(?!(?:\\s+\\p{L}+)?\\s+(?:(?:de|du|des)${END}|d'))|du\\s+(?:temps|travail|bruit|monde|trafic|stress|plaisir|soleil|vent)(?!\\s+(?:(?:de|du|des)${END}|d')))|(?<!(?:parl|occup|dépend|rêv|souci|souvien|discut)\\p{L}*\\s+)beaucoup\\s+des\\s+(?:gens|personnes|choses)(?!\\s+(?:de|d'|du|des|avec|dans)))(?!\\s+(?:que|qu'|qui))`);
+/**
+ * « On parle beaucoup des élections » and « beaucoup des personnes présentes » (many of those) are right, so only what somebody
+ * has, or there is, and only when nothing after it says which ones.
+ */
+const plainly = `(?=\\s*(?:[.,;:!?\\n]|$)|\\s+(?:ici|hier|et|mais|pour|parce|car|à|au|aux|en|chez|dans|sur|cette|ce|aujourd'hui)${END})`;
+const quantity = rx(`(?<=${HEAD}(?:ai|as|a|avons|avez|ont|avais|avait|avions|avaient|avec)\\s+)(?:beaucoup|trop|tellement)\\s+(?:des\\s+(?!(?:meilleur|principa|plus|autres|mêmes|premi|derni))\\p{L}+|du\\s+(?:temps|travail|bruit|monde|trafic|stress|plaisir|soleil|vent))${plainly}`);
 
 /** « à le faire » and « de les voir » are right: a verb comes after. « à le hôtel » is flagged as a missing apostrophe. */
 const nounsLikeVerbs = "quartier|métier|soir|centre|théâtre|livre|papier|dernier|premier|ministre|cadre|lecteur";
@@ -69,7 +73,7 @@ const contraction = new RegExp(`${START}(?:[àÀ]|[dD]e)\\s+(?:les|le(?!\\s+[aei
 const conditional = `(?:ser|aur|pourr|voudr|devr|fer|ir|saur|viendr|verr|faudr|prendr|${erVerbs.map((stem) => `${stem}er`).join("|")})(?:ais|ait|ions|iez|aient)`;
 const future = "serai|seras|sera|serons|serez|seront|aurai|auras|aura|aurons|aurez|auront|pourrai|pourras|pourra|pourrons|pourrez|pourront|ferai|feras|fera|irai|iras|ira|viendrai|viendras|viendra|viendrez";
 /** Verbs in « -er » only from the list: « si je recuperais » without its accents is an imparfait, not a conditional. */
-const si = rx(`(?<=(?:^|[.!?\\n]|${START}(?:mais|car|donc|parce\\s+que),?)\\s*)(?:si\\s+|s')${who}(?:n'|ne\\s+)?(?:${conditional}|${future})`);
+const si = rx(`(?<=(?:^|[.!?\\n]|${START}(?:mais|car|donc|parce\\s+que),?)\\s*)(?:si\\s+|s')${who}(?:n'|ne\\s+)?(?!fer\\p{L}+\\s+mieux${END})(?:${conditional}|${future})`);
 
 const indicative = "suis|es|est|sommes|êtes|sont|ai|as|a|avons|avez|ont|vais|vas|va|allons|allez|vont|fait|faisons|faites|font|peut|pouvons|pouvez|peuvent|sait|savez|savent|vient|venez|prend|prenez|part|partez|comprend|dit|finit|fais|peux|sais|viens|prends|pars|comprends|dis|finis";
 const asking = "(?:veux|veut|voulons|voulez|veulent|voudrais|voudrait|aimerais|aimerait|faut|faudrait|souhaite|(?<!que\\s+je\\s+)préfère|(?:est|était|serait)\\s+(?:très\\s+|plus\\s+)?(?:important|nécessaire)|pour|avant|afin|(?<=(?:^|[.!?,\\n])\\s*)bien)";

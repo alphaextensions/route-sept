@@ -79,8 +79,12 @@ const short = "je|me|te|se|ne|de|le|la|que|jusque|lorsque|puisque|parce que";
 /** Before these, and before other words with a silent h, too. "onze", "oui" and the like take no elision. */
 const vowelStart = "(?!(?:onz|oui|ouistiti|un(?:e)?(?![\\p{L}])|y(?=[aeiouo])))(?:[aeiouàâéèêëîïôûœæ]|y(?![\\p{L}])|h(?:abit|eure|omme|istoire|ôpital|ôtel|iver|ier|umain|uile|ygiène|erbe|éberg|ésit))[\\p{L}-]*";
 const missedElision = new RegExp(`(?<![\\p{L}\\p{N}'-])(?:(${short})\\s+(${vowelStart})|(ce)\\s+(est|était|étaient)|(si)\\s+(ils?))(?![\\p{L}])`, "giu");
-/** "a 18 heures", "a 18 h 30". */
-const missedAt = /(?<![\p{L}\p{N}'-])a\s+(\d{1,2}\s?h(?:eures?)?)(?![\p{L}])/giu;
+/** « rendez-vous a 18 heures », « on commence a 18 h 30 ». Only after these: « il y a 2 heures » and « on a 3 heures de cours » are right. */
+const missedAt = new RegExp(
+  "(?<=(?<![\\p{L}\\p{N}'-])(?:rendez-vous|rdv|commence|commencera|finit|finira|ouvre|ferme|arrive|arriverai|viens|venir|arriver|partir|demain|(?:lun|mar|mercre|jeu|vendre|same)di|dimanche)\\s+)" +
+  "a\\s+\\d{1,2}\\s?h(?:eures?)?(?![\\p{L}])(?!\\s+(?:de(?![\\p{L}])|d'|pour(?![\\p{L}])))",
+  "giu",
+);
 
 // The apostrophe is part of these words, so they aren't split there.
 const wordPattern = /(?:aujourd'hui|quelqu'une?|presqu'îles?)|[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)*/gu;

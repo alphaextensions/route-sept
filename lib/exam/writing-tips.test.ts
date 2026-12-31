@@ -215,7 +215,15 @@ test("common words without their accents are shown, and « a » before a time", 
   expect(slips("La semaine derniere etait tres belle. Rendez-vous a 18 heures.", "accents")).toEqual([
     "derniere", "etait", "tres", "a 18 heures",
   ]);
-  expect(slips("Il a 18 ans et il a mangé à 18 h.", "accents")).toEqual([]);
+  expect(slips("On commence a 9 h 30. Je viens samedi a 14 heures.", "accents")).toEqual(["a 9 h", "a 14 heures"]);
+  for (const right of [
+    "Il a 18 ans et il a mangé à 18 h.",
+    "Il est arrivé il y a 2 heures. Je t'ai appelé il y a 3 heures. Le train est parti il y a 1 heure.",
+    "Il y a 3 heures de route. Il y en a 18 heures de cours. On a 3 heures de cours le lundi. On a 2 h de retard.",
+    "Il a 3 heures de libre. Elle a 24 heures pour répondre. Le magasin a 2 heures de retard. Le cours a 2 heures.",
+    "Le train qui arrive a 2 heures de retard. Mon rendez-vous a 1 heure de retard.",
+    "Il est parti il y a deux heures. On a trois heures de cours. Il y a une heure, je dormais.",
+  ]) expect(slips(right, "accents"), right).toEqual([]);
 });
 
 test("nothing in the course's own French is taken for a slip", { timeout: 30_000 }, () => {
