@@ -9,7 +9,8 @@ const text = z.string().trim().min(1);
 const stepId = z.string().regex(/^[a-z0-9-]+$/);
 const skill = z.enum(["exam", "listening", "reading", "writing", "speaking", "grammar"]);
 const pair = z.object({ fr: text, en: text }).strict();
-const choice = { options: z.array(text).length(4), answer: z.literal(0), why: text };
+const allDifferent = (items: string[]) => new Set(items).size === items.length;
+const choice = { options: z.array(text).length(4).refine(allDifferent, "Two options are the same"), answer: z.literal(0), why: text };
 const task = z.union([z.literal(1), z.literal(2), z.literal(3)]);
 
 const step = z.discriminatedUnion("type", [
@@ -32,7 +33,8 @@ const step = z.discriminatedUnion("type", [
   /** Match each left item to its right item. */
   z.object({
     id: stepId, type: z.literal("match"), prompt: text,
-    pairs: z.array(z.object({ left: text, right: text }).strict()).min(4).max(6),
+    pairs: z.array(z.object({ left: text, right: text }).strict()).min(4).max(6)
+      .refine((pairs) => allDifferent(pairs.map((p) => p.left)), "Two left items are the same"),
   }).strict(),
   /** The device reads `text` aloud; the learner types it. */
   z.object({ id: stepId, type: z.literal("dictation"), prompt: text, text: text.max(140), en: text }).strict(),
@@ -47,7 +49,7 @@ const step = z.discriminatedUnion("type", [
   z.object({
     id: stepId, type: z.literal("write"), task, prompt: text, minWords: z.number().int().min(20), maxWords: z.number().int().max(200),
     checklist: z.array(text).min(3).max(6), modelAnswer: text,
-  }).strict(),
+  }).strict().refine((s) => s.minWords <= s.maxWords, { path: ["maxWords"], message: "maxWords is below minWords" }),
   /** A speaking task. Recorded on the device only. Not scored: time, ideas and a sample answer. */
   z.object({
     id: stepId, type: z.literal("speak"), task, prompt: text, prepSeconds: z.number().int().min(0).max(120),
@@ -105,7 +107,10 @@ export const courseFile = z
   })
   .strict()
   .superRefine((course, ctx) => {
+    const seen = new Set<string>();
     course.modules.forEach((module, m) => {
+      if (seen.has(module.id)) ctx.addIssue({ code: "custom", path: ["modules", m, "id"], message: `Duplicate module id "${module.id}"` });
+      seen.add(module.id);
       module.lessons.forEach((lesson, l) => {
         if (lesson.id !== `${module.id}-l${l + 1}`) {
           ctx.addIssue({ code: "custom", path: ["modules", m, "lessons", l, "id"], message: `Expected ${module.id}-l${l + 1}` });
@@ -114,3 +119,6 @@ export const courseFile = z
     });
   });
 export type CourseFile = z.infer<typeof courseFile>;
+
+/** `bundle.json`, written by `scripts/build-course.ts`: the outline and every lesson written so far, by id. */
+export const courseBundle = z.object({ course: courseFile, lessons: z.record(z.string(), lessonFile) }).strict();

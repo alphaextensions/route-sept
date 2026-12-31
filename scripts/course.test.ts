@@ -1,0 +1,108 @@
+import { spawnSync } from "node:child_process";
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { afterEach, beforeEach, describe, expect, test } from "vitest";
+import { testCheckpoint, testLesson } from "../content/course/test-lesson";
+
+let dir: string;
+beforeEach(() => {
+  dir = mkdtempSync(join(tmpdir(), "course-"));
+  copyFileSync("content/course/course.json", join(dir, "course.json"));
+  mkdirSync(join(dir, "lessons"));
+});
+afterEach(() => rmSync(dir, { recursive: true }));
+
+function run(script: string, ...args: string[]) {
+  const { status, stdout, stderr } = spawnSync(process.execPath, [`scripts/${script}.ts`, ...args], { encoding: "utf8" });
+  return { status, stdout, stderr };
+}
+function write(name: string, data: unknown) {
+  writeFileSync(join(dir, "lessons", name), typeof data === "string" ? data : JSON.stringify(data));
+}
+const bundle = () => readFileSync(join(dir, "bundle.json"), "utf8");
+
+describe("check-course", () => {
+  const check = (...args: string[]) => run("check-course", ...args, "--lessons", join(dir, "lessons"));
+
+  test("lists what isn't written yet, and fails on it only with --all", () => {
+    write("m02-l1.json", testLesson("m02-l1"));
+    const result = check("m02");
+    expect(result).toMatchObject({ status: 0, stderr: "" });
+    expect(result.stdout).toBe("Not written yet (4): m02-l2, m02-l3, m02-l4, m02-check\nCourse OK: 1 lesson files checked.\n");
+    expect(check("m02", "--all").status).toBe(1);
+  });
+
+  test("names the file and the problem", () => {
+    write("m02-l1.json", testLesson("m02-l2"));
+    write("m02-l2.json", "{");
+    write("m02-l3.json", { ...testLesson("m02-l3"), minutes: 5 });
+    write("m02-l9.json", testLesson());
+    const { status, stderr } = check();
+    expect(status).toBe(1);
+    expect(stderr).toContain('lessons/m02-l1.json: id: Expected "m02-l1"');
+    expect(stderr).toContain("lessons/m02-l2.json: (root): not valid JSON");
+    expect(stderr).toContain("lessons/m02-l3.json: minutes:");
+    expect(stderr).toContain("lessons/m02-l9.json: (root): not in course.json");
+  });
+
+  test("a module's check leaves out the files of other modules", () => {
+    write("m03-l1.json", "{");
+    write("m03-notes.json", "{}");
+    expect(check("m02").status).toBe(0);
+    expect(check("m03").status).toBe(1);
+  });
+
+  test("fails on a module or a folder that doesn't exist", () => {
+    const unknown = { status: 1, stderr: 'No lesson starts with "m99".\n' };
+    expect(check("m99")).toMatchObject(unknown);
+    expect(run("check-course", "m99")).toMatchObject(unknown);
+    expect(run("check-course", "--lessons", join(dir, "nope"))).toMatchObject({ status: 1, stderr: `No such folder: ${join(dir, "nope")}\n` });
+  });
+});
+
+describe("build-course", () => {
+  const build = (...args: string[]) => run("build-course", "--course", dir, ...args);
+
+  test("bundles the outline and the written lessons, the same whatever the order of keys", () => {
+    write("m01-check.json", testCheckpoint());
+    write("m01-l1.json", testLesson());
+    expect(build()).toMatchObject({ status: 0, stderr: "" });
+    const first = bundle();
+    expect(JSON.parse(first)).toEqual({
+      course: JSON.parse(readFileSync("content/course/course.json", "utf8")),
+      lessons: { "m01-check": testCheckpoint(), "m01-l1": testLesson() },
+    });
+    expect(Object.keys(JSON.parse(first).lessons["m01-l1"])).toEqual(["id", "minutes", "phrases", "steps"]);
+
+    write("m01-l1.json", Object.fromEntries(Object.entries(testLesson()).reverse()));
+    build();
+    expect(bundle()).toBe(first);
+  });
+
+  test("--check passes on a fresh bundle and fails on a missing or stale one, without writing it", () => {
+    expect(build("--check").status).toBe(1);
+    build();
+    expect(build("--check").status).toBe(0);
+    const old = bundle();
+    write("m01-l1.json", testLesson());
+    expect(build("--check")).toMatchObject({ status: 1, stderr: "bundle.json is out of date. Run: npm run course:build\n" });
+    expect(bundle()).toBe(old);
+  });
+
+  test("works without a lessons folder, which git doesn't keep when empty", () => {
+    rmSync(join(dir, "lessons"), { recursive: true });
+    expect(build().status).toBe(0);
+    expect(JSON.parse(bundle()).lessons).toEqual({});
+  });
+
+  test("writes nothing when a lesson is broken", () => {
+    build();
+    const old = bundle();
+    write("m01-l1.json", { ...testLesson(), minutes: 5 });
+    const { status, stderr } = build();
+    expect(status).toBe(1);
+    expect(stderr).toContain("lessons/m01-l1.json: minutes:");
+    expect(bundle()).toBe(old);
+  });
+});

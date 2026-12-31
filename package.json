@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "build": "npm run content:check && next build",
+    "build": "npm run content:check && npm run course:check && npm run course:build -- --check && next build",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
@@ -13,6 +13,8 @@
     "test:db": "node scripts/with-local-env.ts vitest run --project db",
     "test:e2e": "playwright test",
     "content:check": "node scripts/check-content.ts",
+    "course:check": "node scripts/check-course.ts",
+    "course:build": "node scripts/build-course.ts",
     "db:start": "supabase start -x studio,imgproxy,realtime,storage-api,edge-runtime,logflare,vector,postgres-meta,supavisor",
     "db:stop": "supabase stop",
     "db:reset": "supabase db reset",

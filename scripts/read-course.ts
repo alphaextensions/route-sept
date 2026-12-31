@@ -1,0 +1,66 @@
+// Reads and checks the course files, for check-course.ts and build-course.ts.
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { courseFile, lessonFile, type CourseFile, type LessonFile } from "../content/course/schema.ts";
+
+export const courseFolder = fileURLToPath(new URL("../content/course", import.meta.url));
+
+type Result = {
+  course?: CourseFile;
+  lessons: Record<string, LessonFile>;
+  /** Lessons in the outline without a file. */
+  missing: string[];
+  /** One line each, naming the file. */
+  problems: string[];
+};
+
+/** `only` keeps to the lessons whose id starts with it, such as one module's. */
+export function readCourse(folder: string, lessonsFolder = join(folder, "lessons"), only = ""): Result {
+  const result: Result = { lessons: {}, missing: [], problems: [] };
+  function report(file: string, issues: { path: PropertyKey[]; message: string }[]) {
+    for (const { path, message } of issues) result.problems.push(`${file}: ${path.join(".") || "(root)"}: ${message}`);
+  }
+  function read(path: string, file: string): unknown {
+    try {
+      return JSON.parse(readFileSync(path, "utf8"));
+    } catch (error) {
+      report(file, [{ path: [], message: `not valid JSON: ${(error as Error).message}` }]);
+      return undefined;
+    }
+  }
+
+  const outline = read(join(folder, "course.json"), "course.json");
+  if (outline === undefined) return result;
+  const course = courseFile.safeParse(outline);
+  if (!course.success) {
+    report("course.json", course.error.issues);
+    return result;
+  }
+  result.course = course.data;
+
+  const ids = course.data.modules.flatMap((module) => [...module.lessons.map((lesson) => lesson.id), `${module.id}-check`]);
+  const wanted = ids.filter((id) => id.startsWith(only));
+  if (!wanted.length) result.problems.push(`No lesson starts with "${only}".`);
+  for (const id of wanted) {
+    const file = `lessons/${id}.json`;
+    const path = join(lessonsFolder, `${id}.json`);
+    if (!existsSync(path)) {
+      result.missing.push(id);
+      continue;
+    }
+    const raw = read(path, file);
+    if (raw === undefined) continue;
+    const lesson = lessonFile.safeParse(raw);
+    if (!lesson.success) report(file, lesson.error.issues);
+    else if (lesson.data.id !== id) report(file, [{ path: ["id"], message: `Expected "${id}"` }]);
+    else result.lessons[id] = lesson.data;
+  }
+  // Git doesn't keep an empty folder, so there may be none before the first lesson.
+  for (const name of existsSync(lessonsFolder) ? readdirSync(lessonsFolder) : []) {
+    if (name.endsWith(".json") && name.startsWith(only) && !ids.includes(name.slice(0, -5))) {
+      report(`lessons/${name}`, [{ path: [], message: "not in course.json" }]);
+    }
+  }
+  return result;
+}
