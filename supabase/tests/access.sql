@@ -40,6 +40,29 @@ do $$ declare t text; begin
   assert (select set_id = '1' and heard = '{}' and current_index = 0 from attempts where id = '10000000-0000-0000-0000-000000000001'), 'new attempt defaults';
 end $$;
 
+-- Still the server, as B, who is staff: nothing is done at a time that is missing, or for a missing yes or no.
+do $$ declare q text; b text := $q$'00000000-0000-0000-0000-00000000000b'$q$; begin
+  foreach q in array array[
+    format('staff_end_premium(%s,%s,null)', b, b),
+    format('staff_answer_request(%s,%s,null,null)', b, b),
+    format('staff_answer_request(%s,%s,now() + interval ''1 year'',null)', b, b),
+    format('staff_resolve_report(%s,(select id from problem_reports where user_id = %s),null)', b, b),
+    format('staff_end_premium(%s,%s,'''',gen_random_uuid(),null)', b, b),
+    format('staff_answer_request(%s,%s,false,null,'''',gen_random_uuid(),null)', b, b),
+    format('staff_resolve_report(%s,(select id from problem_reports where user_id = %s),'''',gen_random_uuid(),null)', b, b),
+    format('set_staff_by_script(%s,null)', b),
+    'set_staff_by_script(null,false)'
+  ] loop
+    begin
+      execute 'select ' || q;
+      raise assert_failure using message = 'a null went through: ' || q;
+    exception when invalid_parameter_value then null;
+    end;
+  end loop;
+  assert (select count(*) from staff where user_id = '00000000-0000-0000-0000-00000000000b') = 1, 'staff stay staff';
+  assert (select count(*) from admin_audit where staff_id = '00000000-0000-0000-0000-00000000000b') = 1, 'nothing is recorded';
+end $$;
+
 -- B, who owns both attempts.
 reset role; set local role authenticated; set local request.jwt.claims = '{"sub":"00000000-0000-0000-0000-00000000000b","role":"authenticated"}';
 do $$ declare t text; c text; begin

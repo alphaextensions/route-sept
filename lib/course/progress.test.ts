@@ -125,6 +125,21 @@ test("two devices finishing at the same moment finish once", async () => {
   expect(new Set(added.map(({ due }) => due)).size).toBe(1);
 });
 
+test("a save that meets a restart lands in its own run, or nowhere", async () => {
+  await save(11, { c1: { right: true, tries: 2 } }, true);
+  // Another device still holds a better answer from the run that is over, while this one starts the next.
+  const [saved, restarted] = await atOnce(rowOf("lesson_progress"), "_lesson", [
+    () => save(11, { g1: FIRST_TRY }, true),
+    () => restartLesson(a, LESSON, 1, LATER),
+  ]);
+  expect(restarted).toMatchObject({ run: 2, step: 0, answers: {} });
+  const now = (await getProgress(a)).get(LESSON)!;
+  expect(now).toMatchObject({ run: 2, step: 0, answers: {}, runFirstRight: null, marked: 7, doneAt: NOW.toISOString() });
+  // Whichever came first, that device hears the truth: its answer counted in run 1, or run 2 goes on without it.
+  if (saved.run === 1) expect([saved.answers.g1, now.firstRight]).toEqual([FIRST_TRY, 1]);
+  else expect([saved, now.firstRight]).toEqual([now, 0]);
+});
+
 test("a phrase that two lessons share is one card, and keeps its schedule", async () => {
   await givePremium(a);
   await save(11, {}, true);
