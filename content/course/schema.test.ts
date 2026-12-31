@@ -131,6 +131,21 @@ describe("a checkpoint file", () => {
   });
 });
 
+describe("the lesson that a checkpoint step is about", () => {
+  test("every step names one of its own module", () => {
+    const checkpoint = testCheckpoint("m02-check");
+    Object.assign(checkpoint.steps[0], { lesson: undefined });
+    Object.assign(checkpoint.steps[1], { lesson: "m01-l2" });
+    Object.assign(checkpoint.steps[2], { lesson: "m02-check" });
+    expect(issues(checkpoint)).toEqual([0, 1, 2].map((i) => `steps.${i}.lesson: A checkpoint step names a lesson of its module, such as m02-l1`));
+  });
+
+  test("a lesson's own steps have none", () => {
+    const { lesson, index } = withStep("gap", { lesson: "m01-l1" });
+    expect(issues(lesson)).toEqual([`steps.${index}.lesson: Only checkpoint steps name a lesson`]);
+  });
+});
+
 describe("the course outline", () => {
   test("course.json passes", () => {
     expect(courseFile.safeParse(rawCourse).success).toBe(true);

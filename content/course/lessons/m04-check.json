@@ -5,6 +5,7 @@
     {
       "id": "q1",
       "type": "choice",
+      "lesson": "m04-l1",
       "prompt": "Choose the right verb.",
       "context": "Nous … tranquillement quand l'alarme a sonné.",
       "options": [
@@ -19,6 +20,7 @@
     {
       "id": "q2",
       "type": "gap",
+      "lesson": "m04-l1",
       "prompt": "Put the verb in the right past tense.",
       "sentence": "L'été dernier, elle ___ (passer) trois semaines à Moncton, puis elle est rentrée chez elle.",
       "answers": [
@@ -29,6 +31,7 @@
     {
       "id": "q3",
       "type": "read",
+      "lesson": "m04-l1",
       "kind": "Blog post",
       "text": "Dimanche, je suis allée à la patinoire avec mon fils. Il y avait beaucoup de monde et la glace était en mauvais état. Nous avons patiné dix minutes, puis il est tombé. Il pleurait, mais il n'avait rien de grave. Nous avons pris un chocolat chaud et nous sommes rentrés en métro. La prochaine fois, nous irons le matin.",
       "question": "Qu'ont-ils fait après la chute de l'enfant ?",
@@ -44,6 +47,7 @@
     {
       "id": "q4",
       "type": "choice",
+      "lesson": "m04-l2",
       "prompt": "What does this sentence tell you?",
       "context": "Quand la réunion a commencé, Omar avait déjà distribué les documents.",
       "options": [
@@ -58,6 +62,7 @@
     {
       "id": "q5",
       "type": "gap",
+      "lesson": "m04-l2",
       "prompt": "Put the verb in the right past tense.",
       "sentence": "Quand j'ai sonné chez mes cousins, un voisin m'a dit qu'ils ___ (partir) la veille.",
       "answers": [
@@ -68,6 +73,7 @@
     {
       "id": "q6",
       "type": "dictation",
+      "lesson": "m04-l2",
       "prompt": "Listen and type the sentence.",
       "text": "Elle avait déjà mangé quand nous avons téléphoné.",
       "en": "She had already eaten when we phoned."
@@ -75,6 +81,7 @@
     {
       "id": "q7",
       "type": "gap",
+      "lesson": "m04-l3",
       "prompt": "Replace the words in the question with a pronoun.",
       "sentence": "— Tu as expliqué le problème à tes collègues ? — Oui, je ___ ai tout expliqué.",
       "answers": [
@@ -85,6 +92,7 @@
     {
       "id": "q8",
       "type": "choice",
+      "lesson": "m04-l3",
       "prompt": "Choose the correct answer to the question.",
       "context": "Vous voulez des pommes ?",
       "options": [
@@ -99,6 +107,7 @@
     {
       "id": "q9",
       "type": "listen",
+      "lesson": "m04-l3",
       "script": [
         {
           "voice": "M",
@@ -122,6 +131,7 @@
     {
       "id": "q10",
       "type": "gap",
+      "lesson": "m04-l4",
       "prompt": "Complete with «qui», «que», «dont» or «où».",
       "sentence": "La personne ___ m'a répondu au téléphone était très patiente.",
       "answers": [
@@ -132,6 +142,7 @@
     {
       "id": "q11",
       "type": "choice",
+      "lesson": "m04-l4",
       "prompt": "Choose the word that completes the sentence.",
       "context": "Elle a obtenu un résultat … elle est très fière.",
       "options": [
@@ -146,6 +157,7 @@
     {
       "id": "q12",
       "type": "order",
+      "lesson": "m04-l4",
       "prompt": "Build the sentence. It starts with the capital letter.",
       "words": [
         "C'est",

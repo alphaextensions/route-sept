@@ -37,7 +37,7 @@ export function testCheckpoint(id = "m01-check"): LessonFile {
     id,
     minutes: 15,
     steps: Array.from({ length: 12 }, (_, i) => ({
-      id: `g${i + 1}`, type: "gap", prompt: "Complete it.", sentence: "Je ___ là.", answers: ["suis"], why: "«je» takes «suis».",
+      id: `g${i + 1}`, type: "gap", lesson: `${id.slice(0, 3)}-l${(i % 4) + 1}`, prompt: "Complete it.", sentence: "Je ___ là.", answers: ["suis"], why: "«je» takes «suis».",
     })),
     phrases: [],
   };

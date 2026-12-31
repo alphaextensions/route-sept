@@ -5,6 +5,7 @@
     {
       "id": "c1",
       "type": "choice",
+      "lesson": "m10-l1",
       "prompt": "You have only the title, the first line and the last line. What is the main idea?",
       "context": "Titre : Les toits blancs, une fraîcheur bon marché. Début : L'été, un toit noir peut atteindre soixante-dix degrés. Fin : Quelques pots de peinture blanche suffisent donc à rendre un immeuble plus agréable.",
       "options": [
@@ -19,6 +20,7 @@
     {
       "id": "r1",
       "type": "choice",
+      "lesson": "m10-l1",
       "prompt": "What is the main idea of this text?",
       "context": "L'ordinateur permet de presque tout noter : un étudiant rapide tape deux fois plus de mots qu'il n'en écrit à la main. On pourrait donc croire qu'il apprend mieux. Or, d'après une enquête récente, ceux qui écrivent à la main expliquent mieux les idées du cours une semaine plus tard. Comme ils ne peuvent pas tout copier, ils doivent choisir, résumer et reformuler.",
       "options": [
@@ -33,6 +35,7 @@
     {
       "id": "c2",
       "type": "choice",
+      "lesson": "m10-l1",
       "prompt": "What is the writer's main point?",
       "context": "Samira a mis neuf mois à trouver un médecin de famille. Son cousin attend encore. Leur histoire est banale : dans la région, une personne sur cinq n'a pas de médecin. Il faudra en former davantage, mais aussi confier plus de soins aux infirmières et aux pharmaciens.",
       "options": [
@@ -47,6 +50,7 @@
     {
       "id": "m1",
       "type": "match",
+      "lesson": "m10-l2",
       "prompt": "These sentences come from one opinion piece. Match each one with its role.",
       "pairs": [
         {
@@ -70,6 +74,7 @@
     {
       "id": "g1",
       "type": "gap",
+      "lesson": "m10-l2",
       "prompt": "Complete the link between the reason and the conclusion.",
       "sentence": "Cette ligne de train relie dix villages. C'est ___ il faut la conserver.",
       "answers": [
@@ -81,6 +86,7 @@
     {
       "id": "r2",
       "type": "read",
+      "lesson": "m10-l2",
       "kind": "Opinion piece",
       "text": "Louer aux touristes ou loger les habitants ?\n\nDans notre quartier, une porte sur cinq a sa boîte à clés. Derrière, il n'y a plus de voisins, mais des voyageurs qui restent trois nuits.\n\nLes propriétaires se défendent : le tourisme fait vivre les restaurants, et chacun est libre de louer son bien. Le premier argument est juste. Le second l'est moins, car cette liberté a un prix que d'autres paient. Quand un appartement rapporte plus en une semaine de festival qu'en un mois de bail, il quitte le marché, et les loyers voisins montent. L'école du quartier a ainsi perdu une classe entière en deux ans.\n\nIl ne s'agit pas de chasser les visiteurs. Mais une limite s'impose : que chacun puisse louer le logement où il habite, pendant ses vacances, et rien de plus.",
       "question": "Quelle est la thèse de l'auteur ?",
@@ -96,6 +102,7 @@
     {
       "id": "c3",
       "type": "choice",
+      "lesson": "m10-l3",
       "prompt": "What is the writer doing?",
       "context": "Le site de la Ville est un modèle de simplicité : il ne faut que onze clics et trois mots de passe pour signaler un trou dans la rue. Bravo !",
       "options": [
@@ -110,6 +117,7 @@
     {
       "id": "r3",
       "type": "read",
+      "lesson": "m10-l3",
       "kind": "Article",
       "text": "Emprunter une perceuse comme on emprunte un roman\n\nUne perceuse ne sert souvent que quelques minutes par an. Faut-il vraiment que chaque famille possède la sienne ? Depuis un an, la « bibliothèque d'objets » de notre quartier répond que non, et on ne peut que s'en réjouir.\n\nPour 30 $ par année, les membres empruntent des outils, des tentes ou des machines à coudre. Le local est minuscule, et les heures d'ouverture gagneraient à être élargies. Mais ce sont là les défauts d'un succès : l'équipe attendait 100 inscriptions, elle en a reçu 600.\n\nSurtout, on y rencontre des gens qu'on n'aurait jamais croisés ailleurs. Un retraité y montre à une étudiante comment poser une étagère ; elle lui explique son téléphone. Souhaitons à ce service d'être imité partout.",
       "question": "Quelle est l'attitude de l'auteure envers ce service ?",
@@ -125,6 +133,7 @@
     {
       "id": "o1",
       "type": "order",
+      "lesson": "m10-l3",
       "prompt": "Put the words in order.",
       "words": [
         "Cette réforme",
@@ -140,6 +149,7 @@
     {
       "id": "c4",
       "type": "choice",
+      "lesson": "m10-l4",
       "prompt": "What does this sentence tell you?",
       "context": "Une centaine d'élèves ont assisté à la conférence sur le climat.",
       "options": [
@@ -154,6 +164,7 @@
     {
       "id": "g2",
       "type": "gap",
+      "lesson": "m10-l4",
       "prompt": "Complete with a noun from the family of «lent».",
       "sentence": "Les habitants se plaignent de la ___ des travaux, qui durent depuis trois ans.",
       "answers": [
@@ -165,6 +176,7 @@
     {
       "id": "r4",
       "type": "choice",
+      "lesson": "m10-l4",
       "prompt": "What does «engouement» mean here?",
       "context": "Il y a quinze ans, la Ville cherchait des volontaires pour cultiver ses terrains vides. Aujourd'hui, l'engouement pour les jardins partagés est tel que 900 personnes sont inscrites sur la liste d'attente, et certaines patientent depuis quatre ans. La Ville promet d'ouvrir trois nouveaux terrains.",
       "options": [

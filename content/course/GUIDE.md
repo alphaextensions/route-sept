@@ -17,7 +17,7 @@ One lesson teaches the one ability named in its goal. 12 to 16 steps, about 25 m
 3. **Do it as in the exam** (the last 1 or 2 steps): a `listen` or `read` in the exam's form, or a `write` or `speak` task.
 4. **Phrases** (8 to 12): the most reusable French of the lesson, with natural English. They return in spaced review.
 
-A checkpoint has exactly 12 marked steps and nothing else. It samples all four lessons of the module, three questions each, with new sentences, not copies.
+A checkpoint has exactly 12 marked steps and nothing else. It samples all four lessons of the module, three questions each, with new sentences, not copies. Every step has a `lesson`, the id of the lesson whose goal the question tests, such as `"lesson": "m02-l3"`: the learner who misses it is sent back there. Only checkpoint steps have it.
 
 ## Rules for the French
 

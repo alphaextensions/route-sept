@@ -5,6 +5,7 @@
     {
       "id": "k1",
       "type": "listen",
+      "lesson": "m02-l1",
       "script": [
         {
           "voice": "F",
@@ -24,6 +25,7 @@
     {
       "id": "k2",
       "type": "listen",
+      "lesson": "m02-l1",
       "script": [
         {
           "voice": "M",
@@ -43,6 +45,7 @@
     {
       "id": "k3",
       "type": "order",
+      "lesson": "m02-l1",
       "prompt": "Put the announcement in order.",
       "words": [
         "Les visiteurs",
@@ -57,6 +60,7 @@
     {
       "id": "k4",
       "type": "listen",
+      "lesson": "m02-l2",
       "script": [
         {
           "voice": "M",
@@ -76,6 +80,7 @@
     {
       "id": "k5",
       "type": "listen",
+      "lesson": "m02-l2",
       "script": [
         {
           "voice": "F",
@@ -95,6 +100,7 @@
     {
       "id": "k6",
       "type": "gap",
+      "lesson": "m02-l2",
       "prompt": "Write the amount in figures.",
       "sentence": "Le billet coûte « soixante-dix-sept dollars », donc ___ $.",
       "answers": [
@@ -105,6 +111,7 @@
     {
       "id": "k7",
       "type": "listen",
+      "lesson": "m02-l3",
       "script": [
         {
           "voice": "F",
@@ -124,6 +131,7 @@
     {
       "id": "k8",
       "type": "listen",
+      "lesson": "m02-l3",
       "script": [
         {
           "voice": "M",
@@ -143,6 +151,7 @@
     {
       "id": "k9",
       "type": "dictation",
+      "lesson": "m02-l3",
       "prompt": "Listen, then write the caller's request.",
       "text": "Pourriez-vous nous rappeler au sujet de votre commande ?",
       "en": "Could you call us back about your order?"
@@ -150,6 +159,7 @@
     {
       "id": "k10",
       "type": "match",
+      "lesson": "m02-l4",
       "prompt": "Match what you hear to its full form.",
       "pairs": [
         {
@@ -181,6 +191,7 @@
     {
       "id": "k11",
       "type": "choice",
+      "lesson": "m02-l4",
       "prompt": "You hear «Le film commence à deu-zeur». What time does it start?",
       "options": [
         "Deux heures.",
@@ -194,6 +205,7 @@
     {
       "id": "k12",
       "type": "listen",
+      "lesson": "m02-l4",
       "script": [
         {
           "voice": "M",

@@ -5,6 +5,7 @@
     {
       "id": "c1",
       "type": "choice",
+      "lesson": "m06-l1",
       "prompt": "The examiner asks «Qu'est-ce que vous faites pendant votre temps libre ?» Which reply has all three moves: answer, detail and reason?",
       "options": [
         "Je fais de la photo, surtout au bord du lac. J'aime ça parce que ça m'oblige à sortir, même en hiver.",
@@ -18,6 +19,7 @@
     {
       "id": "g1",
       "type": "gap",
+      "lesson": "m06-l1",
       "prompt": "You started last autumn and you are still learning. Complete the sentence with one word.",
       "sentence": "J'apprends l'espagnol ___ l'automne dernier.",
       "answers": [
@@ -28,6 +30,7 @@
     {
       "id": "l1",
       "type": "listen",
+      "lesson": "m06-l1",
       "script": [
         {
           "voice": "M",
@@ -47,6 +50,7 @@
     {
       "id": "o1",
       "type": "order",
+      "lesson": "m06-l2",
       "prompt": "Put the words in order to make a question. Start with «À partir de».",
       "words": [
         "À partir de",
@@ -62,6 +66,7 @@
     {
       "id": "g2",
       "type": "gap",
+      "lesson": "m06-l2",
       "prompt": "Ask which documents are needed. Complete the question with one word.",
       "sentence": "___ sont les documents à fournir pour l'inscription ?",
       "answers": [
@@ -72,6 +77,7 @@
     {
       "id": "m1",
       "type": "match",
+      "lesson": "m06-l2",
       "prompt": "Match each question with its answer.",
       "pairs": [
         {
@@ -99,6 +105,7 @@
     {
       "id": "c2",
       "type": "choice",
+      "lesson": "m06-l3",
       "prompt": "The employee says the sentence below. Which follow-up question uses the answer and moves the exchange forward?",
       "context": "Le stationnement est gratuit pour nos clients, mais il est fermé les jours de match.",
       "options": [
@@ -113,6 +120,7 @@
     {
       "id": "l2",
       "type": "listen",
+      "lesson": "m06-l3",
       "script": [
         {
           "voice": "F",
@@ -132,6 +140,7 @@
     {
       "id": "g3",
       "type": "gap",
+      "lesson": "m06-l3",
       "prompt": "Imagine a problem. Complete the question with one word.",
       "sentence": "Et si le vol est annulé, qu'est-ce ___ se passe ?",
       "answers": [
@@ -142,6 +151,7 @@
     {
       "id": "c3",
       "type": "choice",
+      "lesson": "m06-l4",
       "prompt": "A speaker has forgotten a word and describes it. Which word is it?",
       "context": "C'est un objet qui sert à rester au sec. On l'ouvre et on le tient au-dessus de sa tête quand il pleut.",
       "options": [
@@ -156,6 +166,7 @@
     {
       "id": "c4",
       "type": "choice",
+      "lesson": "m06-l4",
       "prompt": "You said that you have two brothers, but you have three. Which sentence repairs the mistake and goes on?",
       "options": [
         "J'ai deux frères, pardon, je veux dire trois, et ils vivent à Laval.",
@@ -169,6 +180,7 @@
     {
       "id": "d1",
       "type": "dictation",
+      "lesson": "m06-l4",
       "prompt": "Listen, then type the sentence you hear.",
       "text": "Laissez-moi réfléchir un instant avant de répondre.",
       "en": "Let me think for a moment before answering."

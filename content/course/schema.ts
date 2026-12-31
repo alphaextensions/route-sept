@@ -20,6 +20,8 @@ function quotesPair(value: string) {
 const text = z.string().trim().min(1).refine(quotesPair, "« and » don't pair up");
 const stepId = z.string().regex(/^[a-z0-9-]+$/);
 const skill = z.enum(["exam", "listening", "reading", "writing", "speaking", "grammar"]);
+/** Only in checkpoints: the id of the lesson that the step tests, so the result can say what to revisit. */
+const lesson = z.string().optional();
 const pair = z.object({ fr: text, en: text }).strict();
 const allDifferent = (items: string[]) => new Set(items).size === items.length;
 const allSame = (items: string[]) => new Set(items).size === 1;
@@ -35,38 +37,38 @@ const step = z.discriminatedUnion("type", [
   /** A short piece of exam or study advice. */
   z.object({ id: stepId, type: z.literal("tip"), title: text, body: z.array(text).min(1).max(4) }).strict(),
   /** One right answer of four. `context` is French shown above the question. */
-  z.object({ id: stepId, type: z.literal("choice"), prompt: text, context: text.optional(), ...choice }).strict(),
+  z.object({ id: stepId, type: z.literal("choice"), lesson, prompt: text, context: text.optional(), ...choice }).strict(),
   /** Type the missing word or words. `sentence` has one ___; every accepted spelling is in `answers`. */
   z.object({
-    id: stepId, type: z.literal("gap"), prompt: text, sentence: text.regex(/^[^_]*___[^_]*$/, "needs exactly one ___"),
+    id: stepId, type: z.literal("gap"), lesson, prompt: text, sentence: text.regex(/^[^_]*___[^_]*$/, "needs exactly one ___"),
     answers: z.array(text.regex(/[\p{L}\p{N}]/u, "needs a letter or a digit")).min(1), hint: text.optional(), why: text,
   }).strict(),
   /** Put the words in order. `words` is the right order; the page shuffles them. */
   z.object({
-    id: stepId, type: z.literal("order"), prompt: text,
+    id: stepId, type: z.literal("order"), lesson, prompt: text,
     words: z.array(text).min(3).max(12).refine((words) => !allSame(words), "The words are all the same"),
     en: text, why: text.optional(),
   }).strict(),
   /** Match each left item to its right item. */
   z.object({
-    id: stepId, type: z.literal("match"), prompt: text,
+    id: stepId, type: z.literal("match"), lesson, prompt: text,
     pairs: z.array(z.object({ left: text, right: text }).strict()).min(4).max(6)
       .refine((pairs) => allDifferent(pairs.map((p) => p.left)), "Two left items are the same")
       .refine((pairs) => !allSame(pairs.map((p) => p.right)), "The right items are all the same"),
   }).strict(),
   /** The device reads `text` aloud; the learner types it. */
   z.object({
-    id: stepId, type: z.literal("dictation"), prompt: text,
+    id: stepId, type: z.literal("dictation"), lesson, prompt: text,
     text: text.max(140).regex(/\p{L}/u, "needs a letter").regex(/^\P{N}*$/u, "has a number: leave numbers out of dictations"),
     en: text,
   }).strict(),
   /** The device reads `script` aloud, once as in the exam; then one question. */
   z.object({
-    id: stepId, type: z.literal("listen"), script: z.array(z.object({ voice: z.enum(["F", "M"]), text }).strict()).min(1),
+    id: stepId, type: z.literal("listen"), lesson, script: z.array(z.object({ voice: z.enum(["F", "M"]), text }).strict()).min(1),
     question: text, ...choice,
   }).strict(),
   /** A French text, then one question. `kind` names the document, such as "Email". */
-  z.object({ id: stepId, type: z.literal("read"), kind: text, text, question: text, ...choice }).strict(),
+  z.object({ id: stepId, type: z.literal("read"), lesson, kind: text, text, question: text, ...choice }).strict(),
   /** A writing task in the exam's form. Not scored: tips, a checklist and a model answer. */
   z.object({
     id: stepId, type: z.literal("write"), task, prompt: text, minWords: z.number().int().min(20), maxWords: z.number().int().max(200),
@@ -103,10 +105,21 @@ export const lessonFile = z
     });
     const count = lesson.steps.filter(isMarked).length;
     if (lesson.id.endsWith("check")) {
+      const moduleId = lesson.id.slice(0, 3);
+      lesson.steps.forEach((s, i) => {
+        if (isMarked(s) && !(s.lesson?.startsWith(`${moduleId}-l`) && /^m\d\d-l[1-4]$/.test(s.lesson))) {
+          ctx.addIssue({ code: "custom", path: ["steps", i, "lesson"], message: `A checkpoint step names a lesson of its module, such as ${moduleId}-l1` });
+        }
+      });
       if (count < lesson.steps.length) ctx.addIssue({ code: "custom", path: ["steps"], message: "A checkpoint has only marked steps" });
       if (count !== 12) ctx.addIssue({ code: "custom", path: ["steps"], message: "A checkpoint has exactly 12 marked steps" });
       if (lesson.phrases.length) ctx.addIssue({ code: "custom", path: ["phrases"], message: "A checkpoint has no phrases" });
     } else {
+      lesson.steps.forEach((s, i) => {
+        if (isMarked(s) && s.lesson !== undefined) {
+          ctx.addIssue({ code: "custom", path: ["steps", i, "lesson"], message: "Only checkpoint steps name a lesson" });
+        }
+      });
       if (!lesson.steps.some((s) => s.type === "explain")) ctx.addIssue({ code: "custom", path: ["steps"], message: "A lesson needs an explain step" });
       if (count < 6) ctx.addIssue({ code: "custom", path: ["steps"], message: "A lesson needs at least 6 marked steps" });
       if (lesson.phrases.length < 6) ctx.addIssue({ code: "custom", path: ["phrases"], message: "A lesson needs at least 6 phrases" });

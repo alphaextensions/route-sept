@@ -5,6 +5,7 @@
     {
       "id": "g1",
       "type": "gap",
+      "lesson": "m12-l1",
       "prompt": "Say how far you have got in the paper.",
       "sentence": "J'en suis ___ la question vingt, donc je suis dans les temps.",
       "answers": [
@@ -15,6 +16,7 @@
     {
       "id": "l1",
       "type": "listen",
+      "lesson": "m12-l1",
       "script": [
         {
           "voice": "F",
@@ -34,6 +36,7 @@
     {
       "id": "r1",
       "type": "read",
+      "lesson": "m12-l1",
       "kind": "Chronique",
       "text": "Répondre tout de suite ?\n\nUn courriel arrive, et déjà on se sent en faute. Dans bien des bureaux, la rapidité est devenue une preuve de sérieux : celui qui répond en cinq minutes passe pour un collègue engagé, celui qui attend le lendemain, pour quelqu'un de négligent. J'ai longtemps joué à ce jeu, et j'étais même assez fière de mes réflexes.\n\nPuis j'ai relu mes réponses. Elles étaient rapides, certes, mais souvent incomplètes ; il fallait deux ou trois messages de plus pour réparer ce que le premier avait oublié. Je gagnais cinq minutes le matin et j'en perdais trente l'après-midi, sans compter le temps de mes collègues.\n\nDepuis, je lis mes messages deux fois par jour et je réponds à tête reposée. Certains s'impatientent, c'est vrai. La plupart, toutefois, ont cessé de m'écrire trois fois pour la même question.",
       "question": "Que défend l'auteure de ce texte ?",
@@ -49,6 +52,7 @@
     {
       "id": "c1",
       "type": "choice",
+      "lesson": "m12-l2",
       "prompt": "Speaking task 3, no preparation. The question is «Faut-il interdire les téléphones à l'école ?». Which start gives you a position and a plan?",
       "options": [
         "Je pense que oui, et je vous donnerai deux raisons.",
@@ -62,6 +66,7 @@
     {
       "id": "o1",
       "type": "order",
+      "lesson": "m12-l2",
       "prompt": "Put the words in order to start a comparison in writing task 3.",
       "words": [
         "Les deux auteurs",
@@ -77,6 +82,7 @@
     {
       "id": "g2",
       "type": "gap",
+      "lesson": "m12-l2",
       "prompt": "Finish the comparison of the two documents with the word that answers «le premier».",
       "sentence": "Le premier auteur est favorable au projet ; le ___, au contraire, s'y oppose.",
       "answers": [
@@ -88,6 +94,7 @@
     {
       "id": "m1",
       "type": "match",
+      "lesson": "m12-l3",
       "prompt": "It is the week of the exam. Match each situation to the best action.",
       "pairs": [
         {
@@ -115,6 +122,7 @@
     {
       "id": "l2",
       "type": "listen",
+      "lesson": "m12-l3",
       "script": [
         {
           "voice": "M",
@@ -154,6 +162,7 @@
     {
       "id": "d1",
       "type": "dictation",
+      "lesson": "m12-l3",
       "prompt": "You ask for directions at the test centre. Type the answer.",
       "text": "La salle d'examen se trouve au bout du couloir, à gauche.",
       "en": "The exam room is at the end of the hall, on the left."
@@ -161,6 +170,7 @@
     {
       "id": "r2",
       "type": "read",
+      "lesson": "m12-l4",
       "kind": "Courriel",
       "text": "Bonjour Mei,\n\nMerci de m'avoir transmis tes résultats. Tu me demandes s'il faut reprendre les quatre compétences. À mon avis, non. Tu as atteint ton objectif en lecture, en expression écrite et en expression orale ; un peu de pratique chaque semaine suffira pour ne pas perdre ces acquis.\n\nEn revanche, la compréhension orale te résiste encore. Tu me dis que tu manques de vocabulaire, mais j'en doute : quand je te donne la transcription, tu comprends tout. Ce sont plutôt les mots enchaînés, à vitesse normale, que tu ne reconnais pas. Des listes de mots n'y changeront rien.\n\nJe te propose donc un exercice de dix minutes par jour. Écoute un court extrait sans le texte, note ce que tu as saisi, puis vérifie avec la transcription. On en reparle dans trois semaines.\n\nBien à toi,\nLaurence",
       "question": "D'après Laurence, d'où vient la difficulté de Mei ?",
@@ -176,6 +186,7 @@
     {
       "id": "c2",
       "type": "choice",
+      "lesson": "m12-l4",
       "prompt": "Sami's goal is NCLC 7 in each skill. What is the most useful plan for his next month?",
       "context": "Sami dépasse son objectif en compréhension écrite. Il l'atteint en compréhension orale et en expression écrite, mais il est encore en dessous en expression orale.",
       "options": [
@@ -190,6 +201,7 @@
     {
       "id": "g3",
       "type": "gap",
+      "lesson": "m12-l4",
       "prompt": "Say which skill you will work on.",
       "sentence": "Pendant un mois, je vais me concentrer ___ l'expression écrite.",
       "answers": [

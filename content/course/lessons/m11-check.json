@@ -5,6 +5,7 @@
     {
       "id": "m1",
       "type": "match",
+      "lesson": "m11-l1",
       "prompt": "These six sentences make one answer about flexible working hours. Match each one with its step.",
       "pairs": [
         {
@@ -36,6 +37,7 @@
     {
       "id": "c1",
       "type": "choice",
+      "lesson": "m11-l1",
       "prompt": "Which sentence is an example that supports this reason?",
       "context": "Faire du sport en équipe apprend à compter sur les autres.",
       "options": [
@@ -50,6 +52,7 @@
     {
       "id": "g1",
       "type": "gap",
+      "lesson": "m11-l1",
       "prompt": "Close your answer. Complete the phrase with the French for \"reasons\".",
       "sentence": "C'est pour ces ___ que je préfère habiter près de mon travail.",
       "answers": [
@@ -61,6 +64,7 @@
     {
       "id": "c2",
       "type": "choice",
+      "lesson": "m11-l2",
       "prompt": "The speaker wants schools to keep paper books. Which sentence grants a point and still defends that view?",
       "options": [
         "Il est vrai que les livres sont lourds, mais ils aident à se concentrer.",
@@ -74,6 +78,7 @@
     {
       "id": "g2",
       "type": "gap",
+      "lesson": "m11-l2",
       "prompt": "Disagree politely. Complete the sentence with one word.",
       "sentence": "Je ne suis pas tout à ___ d'accord avec vous.",
       "answers": [
@@ -84,6 +89,7 @@
     {
       "id": "l1",
       "type": "listen",
+      "lesson": "m11-l2",
       "script": [
         {
           "voice": "F",
@@ -103,6 +109,7 @@
     {
       "id": "c3",
       "type": "choice",
+      "lesson": "m11-l3",
       "prompt": "The question is «Faut-il limiter le temps passé devant les écrans ?» Which idea comes from the angle of health?",
       "options": [
         "Les adolescents dorment mieux quand ils éteignent leur téléphone tôt.",
@@ -116,6 +123,7 @@
     {
       "id": "g3",
       "type": "gap",
+      "lesson": "m11-l3",
       "prompt": "Topic: the environment. Complete the sentence with one word.",
       "sentence": "Pour réduire ses ___, on peut refuser les emballages et réparer ses appareils.",
       "answers": [
@@ -127,6 +135,7 @@
     {
       "id": "d1",
       "type": "dictation",
+      "lesson": "m11-l3",
       "prompt": "Listen, then type the sentence you hear.",
       "text": "Les transports en commun réduisent la pollution en ville.",
       "en": "Public transit reduces pollution in the city."
@@ -134,6 +143,7 @@
     {
       "id": "o1",
       "type": "order",
+      "lesson": "m11-l4",
       "prompt": "Put the words in order to look ahead.",
       "words": [
         "Si rien",
@@ -148,6 +158,7 @@
     {
       "id": "c4",
       "type": "choice",
+      "lesson": "m11-l4",
       "prompt": "Which sentence adds a consequence to this reason?",
       "context": "Les loyers sont trop élevés au centre-ville.",
       "options": [
@@ -162,6 +173,7 @@
     {
       "id": "l2",
       "type": "listen",
+      "lesson": "m11-l4",
       "script": [
         {
           "voice": "M",

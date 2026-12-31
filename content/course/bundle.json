@@ -375,6 +375,7 @@
           "answer": 0,
           "context": "J'ai d'abord deux minutes pour préparer mes questions. Ensuite, c'est moi qui interroge l'examinatrice.",
           "id": "q1",
+          "lesson": "m01-l1",
           "options": [
             "Speaking, task 2",
             "Speaking, task 1",
@@ -391,6 +392,7 @@
           ],
           "hint": "The channel is sound. Mind the agreement.",
           "id": "q2",
+          "lesson": "m01-l1",
           "prompt": "Complete the name of the paper.",
           "sentence": "Pendant l'épreuve de compréhension ___, je n'entends chaque document qu'une fois.",
           "type": "gap",
@@ -398,6 +400,7 @@
         },
         {
           "id": "q3",
+          "lesson": "m01-l1",
           "pairs": [
             {
               "left": "Écrivez à un ami pour l'inviter chez vous.",
@@ -427,6 +430,7 @@
           "answer": 0,
           "context": "Préférez-vous travailler seul ou en équipe ?",
           "id": "q4",
+          "lesson": "m01-l2",
           "options": [
             "En équipe, parce qu'on s'entraide. Hier, une collègue m'a aidé à finir un rapport.",
             "En équipe, parce que je préfère vraiment ça. Travailler seul, je n'aime pas du tout.",
@@ -440,6 +444,7 @@
         {
           "answer": 0,
           "id": "q5",
+          "lesson": "m01-l2",
           "options": [
             "S'exprimer devant ses collègues",
             "Suivre une conversation rapide",
@@ -459,6 +464,7 @@
         {
           "en": "I can explain why I don't agree.",
           "id": "q6",
+          "lesson": "m01-l2",
           "prompt": "Put the words in order to say what you can do.",
           "type": "order",
           "why": "«Arriver à» + infinitive says what you manage to do. After «pourquoi» inside a sentence, the subject comes before the verb: «pourquoi je ne suis pas d'accord».",
@@ -476,6 +482,7 @@
           "answer": 0,
           "context": "D'après l'auteur, quel est le principal avantage du vélo ?",
           "id": "q7",
+          "lesson": "m01-l3",
           "options": [
             "The benefit that matters most to the writer",
             "The benefit that matters most to you",
@@ -492,6 +499,7 @@
           ],
           "hint": "It means 'except'. Four letters, starting with s.",
           "id": "q8",
+          "lesson": "m01-l3",
           "prompt": "Add the word that marks the exception.",
           "sentence": "Tous les documents sont obligatoires, ___ la lettre, que vous pouvez envoyer plus tard.",
           "type": "gap",
@@ -500,6 +508,7 @@
         {
           "en": "Compare the opinions, then give your view.",
           "id": "q9",
+          "lesson": "m01-l3",
           "prompt": "Listen to the instruction and type it.",
           "text": "Comparez les opinions, puis donnez votre avis.",
           "type": "dictation"
@@ -507,6 +516,7 @@
         {
           "answer": 0,
           "id": "q10",
+          "lesson": "m01-l4",
           "options": [
             "Demain après-midi",
             "Demain matin",
@@ -527,6 +537,7 @@
           "answer": 0,
           "id": "q11",
           "kind": "Annonce",
+          "lesson": "m01-l4",
           "options": [
             "S'inscrire en ligne avant la date limite",
             "Venir le mercredi soir sans inscription",
@@ -542,6 +553,7 @@
           "answer": 0,
           "context": "Le concert de vendredi est reporté à cause de la neige.",
           "id": "q12",
+          "lesson": "m01-l4",
           "options": [
             "Le concert aura lieu un autre jour.",
             "Le concert de vendredi se fera sous la neige.",
@@ -1806,6 +1818,7 @@
         {
           "answer": 0,
           "id": "k1",
+          "lesson": "m02-l1",
           "options": [
             "Dans un théâtre.",
             "Dans un bar.",
@@ -1825,6 +1838,7 @@
         {
           "answer": 0,
           "id": "k2",
+          "lesson": "m02-l1",
           "options": [
             "De prendre un autobus gratuit.",
             "D'attendre le prochain métro.",
@@ -1844,6 +1858,7 @@
         {
           "en": "Visitors are asked to go to the front desk.",
           "id": "k3",
+          "lesson": "m02-l1",
           "prompt": "Put the announcement in order.",
           "type": "order",
           "why": "«Être prié de» + infinitive is the polite order of announcements. The infinitive here is «se présenter», followed by the place.",
@@ -1858,6 +1873,7 @@
         {
           "answer": 0,
           "id": "k4",
+          "lesson": "m02-l2",
           "options": [
             "74,20 $",
             "64,20 $",
@@ -1877,6 +1893,7 @@
         {
           "answer": 0,
           "id": "k5",
+          "lesson": "m02-l2",
           "options": [
             "Le 11 mars, à 18 h 15.",
             "Le 4 mars, à 18 h 15.",
@@ -1898,6 +1915,7 @@
             "77"
           ],
           "id": "k6",
+          "lesson": "m02-l2",
           "prompt": "Write the amount in figures.",
           "sentence": "Le billet coûte « soixante-dix-sept dollars », donc ___ $.",
           "type": "gap",
@@ -1906,6 +1924,7 @@
         {
           "answer": 0,
           "id": "k7",
+          "lesson": "m02-l3",
           "options": [
             "De venir chercher sa fille.",
             "D'appeler un médecin.",
@@ -1925,6 +1944,7 @@
         {
           "answer": 0,
           "id": "k8",
+          "lesson": "m02-l3",
           "options": [
             "Aller directement à la salle de concert.",
             "Retrouver Félix au café.",
@@ -1944,12 +1964,14 @@
         {
           "en": "Could you call us back about your order?",
           "id": "k9",
+          "lesson": "m02-l3",
           "prompt": "Listen, then write the caller's request.",
           "text": "Pourriez-vous nous rappeler au sujet de votre commande ?",
           "type": "dictation"
         },
         {
           "id": "k10",
+          "lesson": "m02-l4",
           "pairs": [
             {
               "left": "Y a personne.",
@@ -1982,6 +2004,7 @@
         {
           "answer": 0,
           "id": "k11",
+          "lesson": "m02-l4",
           "options": [
             "Deux heures.",
             "Douze heures.",
@@ -1995,6 +2018,7 @@
         {
           "answer": 0,
           "id": "k12",
+          "lesson": "m02-l4",
           "options": [
             "Elle attend encore son ordinateur.",
             "Elle n'aime pas ses collègues.",
@@ -3445,6 +3469,7 @@
           "answer": 0,
           "id": "k1",
           "kind": "City notice",
+          "lesson": "m03-l1",
           "options": [
             "Le mercredi 8 avril à 20 h",
             "Le jeudi 9 avril à 8 h",
@@ -3462,6 +3487,7 @@
           ],
           "hint": "The opposite of «tôt».",
           "id": "k2",
+          "lesson": "m03-l1",
           "prompt": "Complete with one word. 30 April is the last possible day.",
           "sentence": "Envoyez votre dossier le 30 avril au plus ___ : après cette date, il sera refusé.",
           "type": "gap",
@@ -3471,6 +3497,7 @@
           "answer": 0,
           "id": "k3",
           "kind": "Library rules",
+          "lesson": "m03-l1",
           "options": [
             "De ne plus pouvoir utiliser la salle",
             "De devoir payer des frais de retard",
@@ -3486,6 +3513,7 @@
           "answer": 0,
           "id": "k4",
           "kind": "Email from a clinic",
+          "lesson": "m03-l2",
           "options": [
             "Pour fixer une nouvelle date de rendez-vous",
             "Pour lui rappeler son rendez-vous du 12 mars",
@@ -3501,6 +3529,7 @@
           "answer": 0,
           "context": "Merci de ne pas prendre l'ascenseur ce matin : un technicien le vérifie.",
           "id": "k5",
+          "lesson": "m03-l2",
           "options": [
             "Asking people not to use the lift",
             "Thanking people for using the stairs",
@@ -3515,6 +3544,7 @@
           "answer": 0,
           "id": "k6",
           "kind": "Email",
+          "lesson": "m03-l2",
           "options": [
             "Ils ne se connaissent pas encore.",
             "Elle est sa professeure à l'école.",
@@ -3530,6 +3560,7 @@
           "answer": 0,
           "id": "k7",
           "kind": "Service ad",
+          "lesson": "m03-l3",
           "options": [
             "Le lavage extérieur de dix fenêtres",
             "Le lavage de dix fenêtres des deux côtés",
@@ -3545,6 +3576,7 @@
           "answer": 0,
           "context": "Entrée gratuite pour les enfants de moins de 12 ans accompagnés d'un adulte, tous les jours, sauf les jours fériés.",
           "id": "k8",
+          "lesson": "m03-l3",
           "options": [
             "Une fille de 10 ans qui vient un mardi ordinaire avec sa mère",
             "Un garçon de 9 ans qui vient seul un samedi ordinaire",
@@ -3559,6 +3591,7 @@
           "answer": 0,
           "id": "k9",
           "kind": "Job ad",
+          "lesson": "m03-l3",
           "options": [
             "D'un téléphone à lui",
             "D'un vélo en bon état",
@@ -3574,6 +3607,7 @@
           "answer": 0,
           "context": "Faute de neige, la piste de ski ouvrira plus tard que prévu.",
           "id": "k10",
+          "lesson": "m03-l4",
           "options": [
             "On devra patienter avant de pouvoir skier.",
             "On pourra skier plus tard le soir.",
@@ -3586,6 +3620,7 @@
         },
         {
           "id": "k11",
+          "lesson": "m03-l4",
           "pairs": [
             {
               "left": "prolonger un contrat",
@@ -3615,6 +3650,7 @@
           "answer": 0,
           "id": "k12",
           "kind": "Message to neighbours",
+          "lesson": "m03-l4",
           "options": [
             "Elle se tiendra à l'intérieur.",
             "Elle est annulée à cause de la pluie.",
@@ -4892,6 +4928,7 @@
           "answer": 0,
           "context": "Nous … tranquillement quand l'alarme a sonné.",
           "id": "q1",
+          "lesson": "m04-l1",
           "options": [
             "dînions",
             "avons dîné",
@@ -4907,6 +4944,7 @@
             "a passé"
           ],
           "id": "q2",
+          "lesson": "m04-l1",
           "prompt": "Put the verb in the right past tense.",
           "sentence": "L'été dernier, elle ___ (passer) trois semaines à Moncton, puis elle est rentrée chez elle.",
           "type": "gap",
@@ -4916,6 +4954,7 @@
           "answer": 0,
           "id": "q3",
           "kind": "Blog post",
+          "lesson": "m04-l1",
           "options": [
             "Ils ont bu quelque chose, puis ils sont partis.",
             "Ils ont encore patiné pendant dix minutes.",
@@ -4931,6 +4970,7 @@
           "answer": 0,
           "context": "Quand la réunion a commencé, Omar avait déjà distribué les documents.",
           "id": "q4",
+          "lesson": "m04-l2",
           "options": [
             "Omar gave out the documents before the meeting.",
             "Omar gave out the documents after the meeting started.",
@@ -4946,6 +4986,7 @@
             "étaient partis"
           ],
           "id": "q5",
+          "lesson": "m04-l2",
           "prompt": "Put the verb in the right past tense.",
           "sentence": "Quand j'ai sonné chez mes cousins, un voisin m'a dit qu'ils ___ (partir) la veille.",
           "type": "gap",
@@ -4954,6 +4995,7 @@
         {
           "en": "She had already eaten when we phoned.",
           "id": "q6",
+          "lesson": "m04-l2",
           "prompt": "Listen and type the sentence.",
           "text": "Elle avait déjà mangé quand nous avons téléphoné.",
           "type": "dictation"
@@ -4963,6 +5005,7 @@
             "leur"
           ],
           "id": "q7",
+          "lesson": "m04-l3",
           "prompt": "Replace the words in the question with a pronoun.",
           "sentence": "— Tu as expliqué le problème à tes collègues ? — Oui, je ___ ai tout expliqué.",
           "type": "gap",
@@ -4972,6 +5015,7 @@
           "answer": 0,
           "context": "Vous voulez des pommes ?",
           "id": "q8",
+          "lesson": "m04-l3",
           "options": [
             "Oui, j'en voudrais trois.",
             "Oui, je voudrais trois.",
@@ -4985,6 +5029,7 @@
         {
           "answer": 0,
           "id": "q9",
+          "lesson": "m04-l3",
           "options": [
             "Le frère de Karine n'a pas sa voiture.",
             "Karine doit aller au travail samedi.",
@@ -5010,6 +5055,7 @@
             "qui"
           ],
           "id": "q10",
+          "lesson": "m04-l4",
           "prompt": "Complete with «qui», «que», «dont» or «où».",
           "sentence": "La personne ___ m'a répondu au téléphone était très patiente.",
           "type": "gap",
@@ -5019,6 +5065,7 @@
           "answer": 0,
           "context": "Elle a obtenu un résultat … elle est très fière.",
           "id": "q11",
+          "lesson": "m04-l4",
           "options": [
             "dont",
             "qu'",
@@ -5032,6 +5079,7 @@
         {
           "en": "It is an experience I will remember for a long time.",
           "id": "q12",
+          "lesson": "m04-l4",
           "prompt": "Build the sentence. It starts with the capital letter.",
           "type": "order",
           "why": "It is «se souvenir de», so «dont», placed right after «une expérience».",
@@ -6194,6 +6242,7 @@
           "answer": 0,
           "context": "Vous avez perdu votre sac dans l'autobus. Vous écrivez au service des objets trouvés : vous expliquez où et quand vous l'avez perdu, vous décrivez le sac et vous demandez comment le récupérer.",
           "id": "c1",
+          "lesson": "m05-l1",
           "options": [
             "«Vous»; where and when you lost it, what it looks like, how to get it back",
             "«Tu»; where and when you lost it, what it looks like, how to get it back",
@@ -6208,6 +6257,7 @@
           "answer": 0,
           "id": "r1",
           "kind": "Message",
+          "lesson": "m05-l1",
           "options": [
             "The offer to pay for gas",
             "The date of the conference",
@@ -6224,6 +6274,7 @@
             "votre"
           ],
           "id": "g1",
+          "lesson": "m05-l1",
           "prompt": "Complete with the French for «your».",
           "sentence": "Bonjour Monsieur Lam, pourriez-vous me confirmer ___ adresse ?",
           "type": "gap",
@@ -6234,6 +6285,7 @@
             "être"
           ],
           "id": "g2",
+          "lesson": "m05-l2",
           "prompt": "Complete with one word.",
           "sentence": "Merci d'___ restée avec moi à l'hôpital.",
           "type": "gap",
@@ -6242,6 +6294,7 @@
         {
           "en": "Please accept my apologies for my absence.",
           "id": "o1",
+          "lesson": "m05-l2",
           "prompt": "Build a formal apology.",
           "type": "order",
           "why": "The block is «je vous prie de m'excuser», then «pour» and a noun.",
@@ -6255,6 +6308,7 @@
         },
         {
           "id": "m1",
+          "lesson": "m05-l2",
           "pairs": [
             {
               "left": "Ça te dirait de courir avec nous ?",
@@ -6285,6 +6339,7 @@
             "vieil"
           ],
           "id": "g3",
+          "lesson": "m05-l3",
           "prompt": "Put the adjective in the right form.",
           "sentence": "Nous logeons dans un ___ hôtel du centre. (vieux)",
           "type": "gap",
@@ -6293,6 +6348,7 @@
         {
           "answer": 0,
           "id": "c2",
+          "lesson": "m05-l3",
           "options": [
             "C'est un homme patient, et il est toujours de bonne humeur.",
             "Il est un homme patient, et c'est toujours de bonne humeur.",
@@ -6306,6 +6362,7 @@
         {
           "en": "It's a quiet little village by the lake.",
           "id": "d1",
+          "lesson": "m05-l3",
           "prompt": "Listen and write this description of a place.",
           "text": "C'est un petit village tranquille au bord du lac.",
           "type": "dictation"
@@ -6313,6 +6370,7 @@
         {
           "answer": 0,
           "id": "c3",
+          "lesson": "m05-l4",
           "options": [
             "Mes amies sont parties hier, et elles ont adoré la ville.",
             "Mes amies sont partis hier, et elles ont adoré la ville.",
@@ -6328,6 +6386,7 @@
             "Envoyez"
           ],
           "id": "g4",
+          "lesson": "m05-l4",
           "prompt": "Make «Envoie-moi les photos» formal. Keep the command.",
           "sentence": "___-moi les photos, s'il vous plaît.",
           "type": "gap",
@@ -6337,6 +6396,7 @@
           "answer": 0,
           "context": "Salut Paul, merci pour ton message. Je suis d'accord pour jeudi. Pouvez-vous apporter les billets ? Je t'embrasse, Rosa",
           "id": "c4",
+          "lesson": "m05-l4",
           "options": [
             "«Pouvez-vous» must become «Peux-tu»",
             "«Salut Paul» must become «Bonjour Monsieur»",
@@ -7602,6 +7662,7 @@
         {
           "answer": 0,
           "id": "c1",
+          "lesson": "m06-l1",
           "options": [
             "Je fais de la photo, surtout au bord du lac. J'aime ça parce que ça m'oblige à sortir, même en hiver.",
             "Je fais de la photo, surtout au bord du lac. J'y vais le dimanche matin avec mon appareil et un ami.",
@@ -7617,6 +7678,7 @@
             "depuis"
           ],
           "id": "g1",
+          "lesson": "m06-l1",
           "prompt": "You started last autumn and you are still learning. Complete the sentence with one word.",
           "sentence": "J'apprends l'espagnol ___ l'automne dernier.",
           "type": "gap",
@@ -7625,6 +7687,7 @@
         {
           "answer": 0,
           "id": "l1",
+          "lesson": "m06-l1",
           "options": [
             "Ouvrir une entreprise avec un collègue",
             "Changer de métier pour être électricien",
@@ -7644,6 +7707,7 @@
         {
           "en": "From what age can children sign up?",
           "id": "o1",
+          "lesson": "m06-l2",
           "prompt": "Put the words in order to make a question. Start with «À partir de».",
           "type": "order",
           "why": "«À partir de» goes before the question word «quel âge». After «est-ce que», the subject «les enfants» comes before the verb «peuvent».",
@@ -7661,6 +7725,7 @@
             "Quels"
           ],
           "id": "g2",
+          "lesson": "m06-l2",
           "prompt": "Ask which documents are needed. Complete the question with one word.",
           "sentence": "___ sont les documents à fournir pour l'inscription ?",
           "type": "gap",
@@ -7668,6 +7733,7 @@
         },
         {
           "id": "m1",
+          "lesson": "m06-l2",
           "pairs": [
             {
               "left": "Combien de temps dure la visite ?",
@@ -7697,6 +7763,7 @@
           "answer": 0,
           "context": "Le stationnement est gratuit pour nos clients, mais il est fermé les jours de match.",
           "id": "c2",
+          "lesson": "m06-l3",
           "options": [
             "Et ces jours-là, où est-ce que je peux me garer ?",
             "Et est-ce que le stationnement est gratuit ou payant ?",
@@ -7710,6 +7777,7 @@
         {
           "answer": 0,
           "id": "l2",
+          "lesson": "m06-l3",
           "options": [
             "Si j'ai bien compris, je paie la deuxième partie en mars.",
             "Si j'ai bien compris, je dois tout payer à l'inscription.",
@@ -7731,6 +7799,7 @@
             "qui"
           ],
           "id": "g3",
+          "lesson": "m06-l3",
           "prompt": "Imagine a problem. Complete the question with one word.",
           "sentence": "Et si le vol est annulé, qu'est-ce ___ se passe ?",
           "type": "gap",
@@ -7740,6 +7809,7 @@
           "answer": 0,
           "context": "C'est un objet qui sert à rester au sec. On l'ouvre et on le tient au-dessus de sa tête quand il pleut.",
           "id": "c3",
+          "lesson": "m06-l4",
           "options": [
             "un parapluie",
             "un imperméable",
@@ -7753,6 +7823,7 @@
         {
           "answer": 0,
           "id": "c4",
+          "lesson": "m06-l4",
           "options": [
             "J'ai deux frères, pardon, je veux dire trois, et ils vivent à Laval.",
             "J'ai deux frères, c'est-à-dire que j'ai des frères, et ils vivent à Laval.",
@@ -7766,6 +7837,7 @@
         {
           "en": "Let me think for a moment before answering.",
           "id": "d1",
+          "lesson": "m06-l4",
           "prompt": "Listen, then type the sentence you hear.",
           "text": "Laissez-moi réfléchir un instant avant de répondre.",
           "type": "dictation"
@@ -9067,6 +9139,7 @@
           "answer": 0,
           "context": "J'aimerais que mon employeur … mieux mes contraintes familiales.",
           "id": "c1",
+          "lesson": "m07-l1",
           "options": [
             "comprenne",
             "comprend",
@@ -9083,6 +9156,7 @@
           ],
           "hint": "être, in the present",
           "id": "g1",
+          "lesson": "m07-l1",
           "prompt": "Complete with the verb in the right form.",
           "sentence": "Je doute que cette mesure ___ suffisante.",
           "type": "gap",
@@ -9091,6 +9165,7 @@
         {
           "en": "It is normal that customers want to be refunded.",
           "id": "o1",
+          "lesson": "m07-l1",
           "prompt": "Build the sentence. It starts with the capital letter.",
           "type": "order",
           "why": "«Il est normal que» is a judgement, so «vouloir» is in the subjunctive: «veuillent».",
@@ -9107,6 +9182,7 @@
           "answer": 0,
           "context": "Si le billet … moins cher, nous irions plus souvent à Québec.",
           "id": "c2",
+          "lesson": "m07-l2",
           "options": [
             "était",
             "serait",
@@ -9123,6 +9199,7 @@
           ],
           "hint": "avoir",
           "id": "g2",
+          "lesson": "m07-l2",
           "prompt": "Complete with the future or the conditional. Type one word.",
           "sentence": "Si nous achetons cette maison, nous ___ encore des dettes dans vingt ans, c'est certain.",
           "type": "gap",
@@ -9134,6 +9211,7 @@
           ],
           "hint": "être, in the conditional",
           "id": "g3",
+          "lesson": "m07-l2",
           "prompt": "Complete the polite request.",
           "sentence": "Nous vous ___ reconnaissants de nous répondre rapidement.",
           "type": "gap",
@@ -9143,6 +9221,7 @@
           "answer": 0,
           "context": "Le spectacle en plein air est annulé … mauvais temps.",
           "id": "c3",
+          "lesson": "m07-l3",
           "options": [
             "en raison du",
             "parce que le",
@@ -9159,6 +9238,7 @@
           ],
           "hint": "even though",
           "id": "g4",
+          "lesson": "m07-l3",
           "prompt": "Complete with one word.",
           "sentence": "Même ___ mon appartement est petit, je n'ai pas envie de déménager.",
           "type": "gap",
@@ -9168,6 +9248,7 @@
           "answer": 0,
           "id": "r1",
           "kind": "Article",
+          "lesson": "m07-l3",
           "options": [
             "Des clients avaient besoin d'aide le vendredi.",
             "Les projets n'étaient plus livrés à temps.",
@@ -9183,6 +9264,7 @@
           "answer": 0,
           "context": "La vie en colocation n'a pas que des avantages.",
           "id": "c4",
+          "lesson": "m07-l4",
           "options": [
             "Elle a aussi des inconvénients.",
             "Elle n'a aucun avantage réel.",
@@ -9199,6 +9281,7 @@
           ],
           "hint": "ramasser",
           "id": "g5",
+          "lesson": "m07-l4",
           "prompt": "Complete the passive with the past participle.",
           "sentence": "Dans mon quartier, les ordures sont ___ par la ville chaque mardi.",
           "type": "gap",
@@ -9207,6 +9290,7 @@
         {
           "answer": 0,
           "id": "l1",
+          "lesson": "m07-l4",
           "options": [
             "Les relations avec ses voisins",
             "La taille de son appartement",
@@ -10369,6 +10453,7 @@
           "answer": 0,
           "id": "k1",
           "kind": "Article",
+          "lesson": "m08-l1",
           "options": [
             "Une question sur un sujet qu'elle aimait",
             "Les trois phrases qu'elle avait préparées",
@@ -10385,6 +10470,7 @@
             "comprenions"
           ],
           "id": "k2",
+          "lesson": "m08-l1",
           "prompt": "Set the scene of a story. Write the verb in the right tense.",
           "sentence": "Au début, nous ne ___ rien aux règles du jeu. (comprendre)",
           "type": "gap",
@@ -10393,6 +10479,7 @@
         {
           "en": "It is thanks to this meeting that I regained my self-confidence.",
           "id": "k3",
+          "lesson": "m08-l1",
           "prompt": "Say what the experience changed. Put the sentence in order.",
           "type": "order",
           "why": "«C'est… que» puts the spotlight on the cause, «grâce à cette rencontre». Then come the verb and its object.",
@@ -10408,6 +10495,7 @@
           "answer": 0,
           "id": "k4",
           "kind": "Two opinions",
+          "lesson": "m08-l2",
           "options": [
             "Nora trouve que son chien rapproche les collègues ; Luc estime que les animaux gênent une partie de l'équipe.",
             "Nora défend avec raison la présence des chiens ; Luc, lui, exagère les difficultés qu'elle entraîne.",
@@ -10424,6 +10512,7 @@
             "de"
           ],
           "id": "k5",
+          "lesson": "m08-l2",
           "prompt": "Report a positive opinion. Complete the sentence with one word.",
           "sentence": "Amélie se réjouit ___ cette nouvelle ambiance dans l'équipe.",
           "type": "gap",
@@ -10431,6 +10520,7 @@
         },
         {
           "id": "k6",
+          "lesson": "m08-l2",
           "pairs": [
             {
               "left": "C'est beaucoup trop cher pour nous.",
@@ -10455,6 +10545,7 @@
         {
           "answer": 0,
           "id": "k7",
+          "lesson": "m08-l3",
           "options": [
             "Mes voisins, par exemple, y sont entrés pour la première fois lors d'un dimanche gratuit.",
             "Dans ma ville, par exemple, le musée a changé de directeur et de nom l'année dernière.",
@@ -10470,6 +10561,7 @@
             "puisse"
           ],
           "id": "k8",
+          "lesson": "m08-l3",
           "prompt": "Add a condition to your position. Write the verb in the right form.",
           "sentence": "J'accepterais cette règle, à condition que chacun ___ donner son avis. (pouvoir)",
           "type": "gap",
@@ -10479,6 +10571,7 @@
           "answer": 0,
           "context": "Certes, les sacs en papier coûtent plus cher ; …",
           "id": "k9",
+          "lesson": "m08-l3",
           "options": [
             "toutefois, ils polluent beaucoup moins.",
             "de plus, ils se déchirent sous la pluie.",
@@ -10492,6 +10585,7 @@
         {
           "answer": 0,
           "id": "k10",
+          "lesson": "m08-l4",
           "options": [
             "Leave it as it is and start the plan of task 2",
             "Take the time you need from the documents of task 3",
@@ -10507,6 +10601,7 @@
             "passée"
           ],
           "id": "k11",
+          "lesson": "m08-l4",
           "prompt": "Check the agreement. Write the past participle.",
           "sentence": "La semaine que nous avons ___ à la montagne m'a fait du bien. (passer)",
           "type": "gap",
@@ -10516,6 +10611,7 @@
           "answer": 0,
           "context": "Les deux documents portent sur les voyages en avion. Selon Alice, ils ouvrent l'esprit.\n\nPour ma part, je pense qu'il faudrait voyager moins souvent, mais plus longtemps. D'abord, un long séjour permet de mieux connaître un pays…",
           "id": "k12",
+          "lesson": "m08-l4",
           "options": [
             "The first part leaves out the second document",
             "The first part should say which side you prefer",
@@ -11709,6 +11805,7 @@
         {
           "answer": 0,
           "id": "k1",
+          "lesson": "m09-l1",
           "options": [
             "Trouver l'origine des images.",
             "Nettoyer les vieilles bobines.",
@@ -11748,6 +11845,7 @@
         {
           "answer": 0,
           "id": "k2",
+          "lesson": "m09-l1",
           "options": [
             "Il se sert du téléphone à certains moments.",
             "Il vit toujours sans téléphone.",
@@ -11781,6 +11879,7 @@
             "qui"
           ],
           "id": "k3",
+          "lesson": "m09-l1",
           "prompt": "Complete the interviewer's question with one word.",
           "sentence": "Qu'est-ce ___ vous a surprise à votre arrivée au Canada ?",
           "type": "gap",
@@ -11789,6 +11888,7 @@
         {
           "answer": 0,
           "id": "k4",
+          "lesson": "m09-l2",
           "options": [
             "Elle s'oppose au projet pour le moment.",
             "Elle soutient le projet, qui fait gagner du temps.",
@@ -11807,6 +11907,7 @@
         },
         {
           "id": "k5",
+          "lesson": "m09-l2",
           "pairs": [
             {
               "left": "Je n'ai rien à redire à ce projet.",
@@ -11835,6 +11936,7 @@
         {
           "en": "However much you insist, I won't change my mind.",
           "id": "k6",
+          "lesson": "m09-l2",
           "prompt": "Build a firm answer.",
           "type": "order",
           "why": "«Avoir beau» + infinitive grants that the other person insists. The speaker's position comes second: «je ne changerai pas d'avis».",
@@ -11849,6 +11951,7 @@
         {
           "answer": 0,
           "id": "k7",
+          "lesson": "m09-l3",
           "options": [
             "Elle n'obtiendra pas le poste.",
             "Elle a de bonnes chances d'avoir le poste.",
@@ -11888,6 +11991,7 @@
         {
           "answer": 0,
           "id": "k8",
+          "lesson": "m09-l3",
           "options": [
             "Les travaux n'avancent presque pas.",
             "La piscine ouvrira dans peu de temps.",
@@ -11907,6 +12011,7 @@
         {
           "en": "He didn't even bother to answer.",
           "id": "k9",
+          "lesson": "m09-l3",
           "prompt": "Listen for the disappointment, then write the sentence.",
           "text": "Il n'a même pas pris la peine de répondre.",
           "type": "dictation"
@@ -11914,6 +12019,7 @@
         {
           "answer": 0,
           "id": "k10",
+          "lesson": "m09-l4",
           "options": [
             "Le moment du repas : midi, et non le soir.",
             "Le moment du repas : le soir, et non midi.",
@@ -11948,6 +12054,7 @@
         },
         {
           "id": "k11",
+          "lesson": "m09-l4",
           "pairs": [
             {
               "left": "nonante",
@@ -11976,6 +12083,7 @@
         {
           "answer": 0,
           "id": "k12",
+          "lesson": "m09-l4",
           "options": [
             "«Qu'est-ce que tu dis ?»",
             "«Qu'est-ce que tu lis ?»",
@@ -13546,6 +13654,7 @@
           "answer": 0,
           "context": "Titre : Les toits blancs, une fraîcheur bon marché. Début : L'été, un toit noir peut atteindre soixante-dix degrés. Fin : Quelques pots de peinture blanche suffisent donc à rendre un immeuble plus agréable.",
           "id": "c1",
+          "lesson": "m10-l1",
           "options": [
             "Peindre un toit en blanc rafraîchit un immeuble à peu de frais.",
             "Un toit noir peut atteindre soixante-dix degrés en été.",
@@ -13560,6 +13669,7 @@
           "answer": 0,
           "context": "L'ordinateur permet de presque tout noter : un étudiant rapide tape deux fois plus de mots qu'il n'en écrit à la main. On pourrait donc croire qu'il apprend mieux. Or, d'après une enquête récente, ceux qui écrivent à la main expliquent mieux les idées du cours une semaine plus tard. Comme ils ne peuvent pas tout copier, ils doivent choisir, résumer et reformuler.",
           "id": "r1",
+          "lesson": "m10-l1",
           "options": [
             "Écrire à la main aide à mieux comprendre un cours.",
             "Un étudiant rapide tape deux fois plus de mots au clavier.",
@@ -13574,6 +13684,7 @@
           "answer": 0,
           "context": "Samira a mis neuf mois à trouver un médecin de famille. Son cousin attend encore. Leur histoire est banale : dans la région, une personne sur cinq n'a pas de médecin. Il faudra en former davantage, mais aussi confier plus de soins aux infirmières et aux pharmaciens.",
           "id": "c2",
+          "lesson": "m10-l1",
           "options": [
             "Il faut plus de médecins et des soins mieux partagés.",
             "Samira a attendu neuf mois pour trouver un médecin.",
@@ -13586,6 +13697,7 @@
         },
         {
           "id": "m1",
+          "lesson": "m10-l2",
           "pairs": [
             {
               "left": "Les musées devraient être gratuits le dimanche.",
@@ -13613,6 +13725,7 @@
           ],
           "hint": "One word. It is also a question word.",
           "id": "g1",
+          "lesson": "m10-l2",
           "prompt": "Complete the link between the reason and the conclusion.",
           "sentence": "Cette ligne de train relie dix villages. C'est ___ il faut la conserver.",
           "type": "gap",
@@ -13622,6 +13735,7 @@
           "answer": 0,
           "id": "r2",
           "kind": "Opinion piece",
+          "lesson": "m10-l2",
           "options": [
             "La location aux touristes doit être limitée.",
             "Le tourisme fait vivre les restaurants du quartier.",
@@ -13637,6 +13751,7 @@
           "answer": 0,
           "context": "Le site de la Ville est un modèle de simplicité : il ne faut que onze clics et trois mots de passe pour signaler un trou dans la rue. Bravo !",
           "id": "c3",
+          "lesson": "m10-l3",
           "options": [
             "Il se moque d'un site trop compliqué.",
             "Il félicite la Ville pour un site simple.",
@@ -13651,6 +13766,7 @@
           "answer": 0,
           "id": "r3",
           "kind": "Article",
+          "lesson": "m10-l3",
           "options": [
             "Elle l'approuve, malgré quelques défauts.",
             "Elle le critique, car le local est trop petit.",
@@ -13665,6 +13781,7 @@
         {
           "en": "This reform raises more questions than it gives answers.",
           "id": "o1",
+          "lesson": "m10-l3",
           "prompt": "Put the words in order.",
           "type": "order",
           "why": "«Plus de… que» compares two quantities, and the second part often takes a «ne» that has no negative meaning. The sentence is a criticism: the reform does not solve much.",
@@ -13681,6 +13798,7 @@
           "answer": 0,
           "context": "Une centaine d'élèves ont assisté à la conférence sur le climat.",
           "id": "c4",
+          "lesson": "m10-l4",
           "options": [
             "Les élèves étaient présents à la conférence.",
             "Les élèves ont aidé à préparer la conférence.",
@@ -13697,6 +13815,7 @@
           ],
           "hint": "The quality of being slow.",
           "id": "g2",
+          "lesson": "m10-l4",
           "prompt": "Complete with a noun from the family of «lent».",
           "sentence": "Les habitants se plaignent de la ___ des travaux, qui durent depuis trois ans.",
           "type": "gap",
@@ -13706,6 +13825,7 @@
           "answer": 0,
           "context": "Il y a quinze ans, la Ville cherchait des volontaires pour cultiver ses terrains vides. Aujourd'hui, l'engouement pour les jardins partagés est tel que 900 personnes sont inscrites sur la liste d'attente, et certaines patientent depuis quatre ans. La Ville promet d'ouvrir trois nouveaux terrains.",
           "id": "r4",
+          "lesson": "m10-l4",
           "options": [
             "un grand enthousiasme",
             "un manque d'intérêt",
@@ -14930,6 +15050,7 @@
       "steps": [
         {
           "id": "m1",
+          "lesson": "m11-l1",
           "pairs": [
             {
               "left": "Je suis favorable aux horaires flexibles.",
@@ -14963,6 +15084,7 @@
           "answer": 0,
           "context": "Faire du sport en équipe apprend à compter sur les autres.",
           "id": "c1",
+          "lesson": "m11-l1",
           "options": [
             "Dans mon club de volley, quand un joueur est fatigué, un autre prend sa place.",
             "Le sport en équipe est très apprécié, et il existe des clubs dans toutes les villes.",
@@ -14979,6 +15101,7 @@
             "motifs"
           ],
           "id": "g1",
+          "lesson": "m11-l1",
           "prompt": "Close your answer. Complete the phrase with the French for \"reasons\".",
           "sentence": "C'est pour ces ___ que je préfère habiter près de mon travail.",
           "type": "gap",
@@ -14987,6 +15110,7 @@
         {
           "answer": 0,
           "id": "c2",
+          "lesson": "m11-l2",
           "options": [
             "Il est vrai que les livres sont lourds, mais ils aident à se concentrer.",
             "Il est vrai que les livres aident à se concentrer, mais ils sont trop lourds.",
@@ -15002,6 +15126,7 @@
             "fait"
           ],
           "id": "g2",
+          "lesson": "m11-l2",
           "prompt": "Disagree politely. Complete the sentence with one word.",
           "sentence": "Je ne suis pas tout à ___ d'accord avec vous.",
           "type": "gap",
@@ -15010,6 +15135,7 @@
         {
           "answer": 0,
           "id": "l1",
+          "lesson": "m11-l2",
           "options": [
             "Elle propose de réserver un étage aux animaux.",
             "Elle invite les collègues allergiques à rester chez eux.",
@@ -15029,6 +15155,7 @@
         {
           "answer": 0,
           "id": "c3",
+          "lesson": "m11-l3",
           "options": [
             "Les adolescents dorment mieux quand ils éteignent leur téléphone tôt.",
             "Les familles discutent davantage quand personne ne regarde son téléphone.",
@@ -15045,6 +15172,7 @@
           ],
           "hint": "What goes in the garbage. The word starts with «d».",
           "id": "g3",
+          "lesson": "m11-l3",
           "prompt": "Topic: the environment. Complete the sentence with one word.",
           "sentence": "Pour réduire ses ___, on peut refuser les emballages et réparer ses appareils.",
           "type": "gap",
@@ -15053,6 +15181,7 @@
         {
           "en": "Public transit reduces pollution in the city.",
           "id": "d1",
+          "lesson": "m11-l3",
           "prompt": "Listen, then type the sentence you hear.",
           "text": "Les transports en commun réduisent la pollution en ville.",
           "type": "dictation"
@@ -15060,6 +15189,7 @@
         {
           "en": "If nothing changes, young people will no longer be able to find housing in the city.",
           "id": "o1",
+          "lesson": "m11-l4",
           "prompt": "Put the words in order to look ahead.",
           "type": "order",
           "why": "«Si» takes the present, «change», and the result is in the future, «pourront». «Ne… plus» goes around the verb.",
@@ -15075,6 +15205,7 @@
           "answer": 0,
           "context": "Les loyers sont trop élevés au centre-ville.",
           "id": "c4",
+          "lesson": "m11-l4",
           "options": [
             "Du coup, beaucoup d'employés passent deux heures par jour dans le train.",
             "Autrement dit, se loger au centre coûte beaucoup trop cher aujourd'hui.",
@@ -15088,6 +15219,7 @@
         {
           "answer": 0,
           "id": "l2",
+          "lesson": "m11-l4",
           "options": [
             "Ceux qui offrent un vrai service à leurs clients",
             "Ceux qui vendent les mêmes produits qu'en ligne",
@@ -16500,6 +16632,7 @@
             "à"
           ],
           "id": "g1",
+          "lesson": "m12-l1",
           "prompt": "Say how far you have got in the paper.",
           "sentence": "J'en suis ___ la question vingt, donc je suis dans les temps.",
           "type": "gap",
@@ -16508,6 +16641,7 @@
         {
           "answer": 0,
           "id": "l1",
+          "lesson": "m12-l1",
           "options": [
             "Attendre sans rien faire de plus",
             "Renvoyer leur dossier dès demain",
@@ -16528,6 +16662,7 @@
           "answer": 0,
           "id": "r1",
           "kind": "Chronique",
+          "lesson": "m12-l1",
           "options": [
             "Des réponses moins rapides, mais plus complètes",
             "Des messages plus courts entre les collègues",
@@ -16542,6 +16677,7 @@
         {
           "answer": 0,
           "id": "c1",
+          "lesson": "m12-l2",
           "options": [
             "Je pense que oui, et je vous donnerai deux raisons.",
             "C'est une question que beaucoup de gens se posent.",
@@ -16555,6 +16691,7 @@
         {
           "en": "The two authors don't share the same opinion.",
           "id": "o1",
+          "lesson": "m12-l2",
           "prompt": "Put the words in order to start a comparison in writing task 3.",
           "type": "order",
           "why": "«Ne… pas» goes around the verb: «ne partagent pas». «Partager le même avis» is a ready-made way to report agreement or disagreement.",
@@ -16573,6 +16710,7 @@
             "deuxième"
           ],
           "id": "g2",
+          "lesson": "m12-l2",
           "prompt": "Finish the comparison of the two documents with the word that answers «le premier».",
           "sentence": "Le premier auteur est favorable au projet ; le ___, au contraire, s'y oppose.",
           "type": "gap",
@@ -16580,6 +16718,7 @@
         },
         {
           "id": "m1",
+          "lesson": "m12-l3",
           "pairs": [
             {
               "left": "Je ne sais plus à quelle heure me présenter.",
@@ -16608,6 +16747,7 @@
         {
           "answer": 0,
           "id": "l2",
+          "lesson": "m12-l3",
           "options": [
             "Elle travaille ses points faibles en courtes séances.",
             "Elle refait une épreuve complète tous les matins.",
@@ -16647,6 +16787,7 @@
         {
           "en": "The exam room is at the end of the hall, on the left.",
           "id": "d1",
+          "lesson": "m12-l3",
           "prompt": "You ask for directions at the test centre. Type the answer.",
           "text": "La salle d'examen se trouve au bout du couloir, à gauche.",
           "type": "dictation"
@@ -16655,6 +16796,7 @@
           "answer": 0,
           "id": "r2",
           "kind": "Courriel",
+          "lesson": "m12-l4",
           "options": [
             "Elle reconnaît mal les mots à l'écoute.",
             "Elle connaît trop peu de mots en français.",
@@ -16670,6 +16812,7 @@
           "answer": 0,
           "context": "Sami dépasse son objectif en compréhension écrite. Il l'atteint en compréhension orale et en expression écrite, mais il est encore en dessous en expression orale.",
           "id": "c2",
+          "lesson": "m12-l4",
           "options": [
             "Parler tous les jours et entretenir le reste",
             "Lire davantage, puisque c'est son point fort",
@@ -16685,6 +16828,7 @@
             "sur"
           ],
           "id": "g3",
+          "lesson": "m12-l4",
           "prompt": "Say which skill you will work on.",
           "sentence": "Pendant un mois, je vais me concentrer ___ l'expression écrite.",
           "type": "gap",

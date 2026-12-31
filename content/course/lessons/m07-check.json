@@ -5,6 +5,7 @@
     {
       "id": "c1",
       "type": "choice",
+      "lesson": "m07-l1",
       "prompt": "Choose the form that completes the sentence.",
       "context": "J'aimerais que mon employeur … mieux mes contraintes familiales.",
       "options": [
@@ -19,6 +20,7 @@
     {
       "id": "g1",
       "type": "gap",
+      "lesson": "m07-l1",
       "prompt": "Complete with the verb in the right form.",
       "sentence": "Je doute que cette mesure ___ suffisante.",
       "answers": [
@@ -30,6 +32,7 @@
     {
       "id": "o1",
       "type": "order",
+      "lesson": "m07-l1",
       "prompt": "Build the sentence. It starts with the capital letter.",
       "words": [
         "Il est normal",
@@ -45,6 +48,7 @@
     {
       "id": "c2",
       "type": "choice",
+      "lesson": "m07-l2",
       "prompt": "Choose the form that completes the sentence.",
       "context": "Si le billet … moins cher, nous irions plus souvent à Québec.",
       "options": [
@@ -59,6 +63,7 @@
     {
       "id": "g2",
       "type": "gap",
+      "lesson": "m07-l2",
       "prompt": "Complete with the future or the conditional. Type one word.",
       "sentence": "Si nous achetons cette maison, nous ___ encore des dettes dans vingt ans, c'est certain.",
       "answers": [
@@ -70,6 +75,7 @@
     {
       "id": "g3",
       "type": "gap",
+      "lesson": "m07-l2",
       "prompt": "Complete the polite request.",
       "sentence": "Nous vous ___ reconnaissants de nous répondre rapidement.",
       "answers": [
@@ -81,6 +87,7 @@
     {
       "id": "c3",
       "type": "choice",
+      "lesson": "m07-l3",
       "prompt": "Choose the words that complete the sentence.",
       "context": "Le spectacle en plein air est annulé … mauvais temps.",
       "options": [
@@ -95,6 +102,7 @@
     {
       "id": "g4",
       "type": "gap",
+      "lesson": "m07-l3",
       "prompt": "Complete with one word.",
       "sentence": "Même ___ mon appartement est petit, je n'ai pas envie de déménager.",
       "answers": [
@@ -106,6 +114,7 @@
     {
       "id": "r1",
       "type": "read",
+      "lesson": "m07-l3",
       "kind": "Article",
       "text": "La semaine de quatre jours à l'essai\n\nÀ Sherbrooke, une entreprise de logiciels a fait un test pendant six mois : ses quarante employés ont travaillé quatre jours par semaine, sans perdre de salaire. La direction craignait une baisse de la production. Pourtant, les projets ont été livrés à temps, si bien que le nouvel horaire a été adopté pour de bon.\n\nTout n'a pas été facile. Comme les bureaux ferment maintenant le vendredi, certains clients se sont plaints de ne plus pouvoir joindre personne ce jour-là. L'entreprise a donc créé une équipe de garde : chaque semaine, deux employés répondent aux urgences.\n\nMalgré ce succès, la directrice, Maude Gagnon, reste prudente. « Chez nous, cela fonctionne parce que nous travaillons par projets, explique-t-elle. Dans un hôpital ou un restaurant, en revanche, il faut que quelqu'un soit présent tous les jours. »",
       "question": "Pourquoi l'entreprise a-t-elle créé une équipe de garde ?",
@@ -121,6 +130,7 @@
     {
       "id": "c4",
       "type": "choice",
+      "lesson": "m07-l4",
       "prompt": "What does this sentence mean?",
       "context": "La vie en colocation n'a pas que des avantages.",
       "options": [
@@ -135,6 +145,7 @@
     {
       "id": "g5",
       "type": "gap",
+      "lesson": "m07-l4",
       "prompt": "Complete the passive with the past participle.",
       "sentence": "Dans mon quartier, les ordures sont ___ par la ville chaque mardi.",
       "answers": [
@@ -146,6 +157,7 @@
     {
       "id": "l1",
       "type": "listen",
+      "lesson": "m07-l4",
       "script": [
         {
           "voice": "F",
