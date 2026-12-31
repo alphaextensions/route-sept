@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import Link from "next/link";
 import { Disclaimer } from "@/components/Disclaimer";
+import { SiteNav } from "@/components/SiteNav";
+import { SESSION_COOKIE } from "@/lib/supabase/session-cookie";
 import "./globals.css";
 
 const heading = localFont({
@@ -29,9 +31,16 @@ export const viewport: Viewport = {
   ],
 };
 
+/** Runs before the first paint, so that the links of a signed-in learner don't jump in. */
+const markSignedIn = `if(${SESSION_COOKIE}.test(document.cookie))document.documentElement.setAttribute("data-signed-in","")`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${heading.variable} ${text.variable} h-full antialiased`}>
+    // The script below changes this element before React sees it.
+    <html lang="en" suppressHydrationWarning className={`${heading.variable} ${text.variable} h-full antialiased`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: markSignedIn }} />
+      </head>
       <body className="flex min-h-full flex-col font-sans">
         <header className="site-header flex items-center justify-between gap-4 border-b border-line px-5">
           <Link href="/" className="inline-flex min-h-16 items-center gap-2.5 font-display text-xl font-extrabold">
@@ -51,9 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <a href="#questions">Questions</a>
           </nav>
           <div className="flex items-center gap-5">
-            <Link href="/progress" className="link">
-              Your progress
-            </Link>
+            <SiteNav />
             <Link href="/start" className="btn landing-start">
               Take the test
             </Link>

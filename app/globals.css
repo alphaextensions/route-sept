@@ -140,6 +140,93 @@ body:has([data-in-test]) :is(.site-header, .footer-links) {
   display: none;
 }
 
+/* The learner's pages. Signed out, only the link to saved results. */
+.site-nav {
+  display: flex;
+  gap: 0.25rem;
+}
+.site-nav-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  color: var(--spruce);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.site-nav-icon,
+html:not([data-signed-in]) .site-nav-label,
+html:not([data-signed-in]) .site-nav-link:not([href="/progress"]),
+html[data-signed-in] .site-nav-your {
+  display: none;
+}
+html[data-signed-in] .site-nav-link {
+  border-radius: 0.75rem;
+  padding-inline: 0.875rem;
+  color: var(--text);
+  text-decoration: none;
+}
+html[data-signed-in] .site-nav-link:hover {
+  background: var(--soft);
+}
+html[data-signed-in] .site-nav-link[aria-current] {
+  color: var(--spruce);
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.5rem;
+}
+@media (max-width: 47.99rem) {
+  /* On a phone, a bar within reach of the thumb. */
+  html[data-signed-in] .site-nav {
+    position: fixed;
+    z-index: 20;
+    inset: auto 0 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0;
+    border-top: 1px solid var(--line);
+    background: var(--background);
+    padding: 0.25rem 0.25rem calc(0.25rem + env(safe-area-inset-bottom));
+  }
+  html[data-signed-in] .site-nav-link {
+    min-height: 3.5rem;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.125rem;
+    padding-inline: 0;
+    font-size: 0.8125rem;
+    line-height: 1.2;
+  }
+  html[data-signed-in] .site-nav-link:hover {
+    background: none;
+  }
+  html[data-signed-in] .site-nav-link[aria-current] {
+    text-decoration: none;
+  }
+  .site-nav-icon {
+    border-radius: 999px;
+    padding: 0.125rem 0.875rem;
+  }
+  html[data-signed-in] .site-nav-icon {
+    display: block;
+  }
+  .site-nav-icon svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  .site-nav-link[aria-current] .site-nav-icon {
+    background: var(--spruce);
+    color: var(--on-spruce);
+  }
+  /* The end of the page, and whatever has the focus, stay above the bar. */
+  html[data-signed-in] {
+    scroll-padding-bottom: 5.5rem;
+  }
+  html[data-signed-in] body:not(:has([data-in-test])) {
+    padding-bottom: calc(4.125rem + env(safe-area-inset-bottom));
+  }
+}
+
 /* On the landing page the header stays in view, with its sections and the way into the test. */
 .landing-nav,
 .landing-start {
@@ -160,8 +247,12 @@ body:has(.landing) .landing-start {
     display: none;
   }
 }
+/* A learner who is signed in has their own pages there. */
+html[data-signed-in] body:has(.landing) .landing-start {
+  display: none;
+}
 @media (min-width: 64rem) {
-  body:has(.landing) .landing-nav {
+  html:not([data-signed-in]) body:has(.landing) .landing-nav {
     display: flex;
     gap: 0.5rem;
   }
