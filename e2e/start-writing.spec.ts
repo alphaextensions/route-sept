@@ -374,17 +374,17 @@ test("a short single block shows the length, linking and sign-off tips, and the 
     /^We didn’t find a sign-off, such as «.À bientôt.»\.$/,
   ]);
   await expect(main(page)).toContainText("Not scored");
-  await expect(main(page)).toContainText("They look at the shape of your text and a few common slips, not the quality of your French");
+  await expect(main(page)).toContainText("They can’t judge the meaning, or whether your text answers the task");
   expect(await shown(page)).toContain(task.modelAnswer);
   expect(await shown(page)).not.toMatch(/NCLC|correct|well done|you forgot/i);
   await expect(page.getByRole("link", { name: "Go on to speaking" })).toHaveAttribute("href", "/start/speaking");
 });
 
-test('the model answer itself gets "Nothing to flag in these checks"', async ({ page }) => {
+test('the model answer itself isn’t called right: the checks only found nothing', async ({ page }) => {
   await openWriting(page);
   await box(page).fill(task.modelAnswer);
   await finish(page).click();
-  await expect(page.getByRole("heading", { name: "Nothing to flag in these checks" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Nothing found, which doesn’t mean it is right" })).toBeVisible();
   await expect(tips(page)).toHaveCount(0);
 });
 

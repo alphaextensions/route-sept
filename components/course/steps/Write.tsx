@@ -1,7 +1,7 @@
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { createDraft } from "@/components/check/draft";
 import { TextBox } from "@/components/check/TextBox";
-import { passedChecks, tipsForWriting, WRITING_CHECKS_LIMIT } from "@/components/check/tip-text";
+import { checksMade, tipsForWriting, checksLimit } from "@/components/check/tip-text";
 import { Tips } from "@/components/check/Tips";
 import { useDraft } from "@/components/check/use-draft";
 import { wordsText } from "@/components/check/words-text";
@@ -105,8 +105,8 @@ export function Write({
       </TextTrouble>
       {done ? (
         <>
-          <Tips tips={tipsForWriting(text, step)} passed={passedChecks(text, step)}>
-            {WRITING_CHECKS_LIMIT}
+          <Tips tips={tipsForWriting(text, step)} looked={checksMade(text, step)}>
+            {checksLimit(true)}
           </Tips>
           <Checklist title="Check your text" items={step.checklist} />
           <ModelAnswer text={step.modelAnswer}>One good way to do this task, to compare with yours.</ModelAnswer>

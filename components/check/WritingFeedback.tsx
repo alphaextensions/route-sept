@@ -2,7 +2,7 @@ import Link from "next/link";
 import { unbroken } from "@/components/French";
 import { countWords } from "@/lib/exam/words";
 import { partPath } from "./parts";
-import { passedChecks, tipsForWriting, WRITING_CHECKS_LIMIT, type TaskLimits } from "./tip-text";
+import { checksMade, tipsForWriting, checksLimit, type TaskLimits } from "./tip-text";
 import { Tips } from "./Tips";
 import { wordsText } from "./words-text";
 
@@ -36,8 +36,8 @@ export function WritingFeedback({
           <p className="mt-5">You finished without writing anything.</p>
         )}
       </div>
-      <Tips tips={tipsForWriting(text, task)} passed={passedChecks(text, task)}>
-        {WRITING_CHECKS_LIMIT}
+      <Tips tips={tipsForWriting(text, task)} looked={checksMade(text, task)}>
+        {checksLimit(false)}
       </Tips>
       <section aria-labelledby="model" className="panel p-6 sm:p-8">
         <h2 id="model" className="text-2xl">

@@ -1,3 +1,4 @@
+import { grammarSlips, type GrammarSlips } from "./grammar-slips";
 import { countWords, splitWords } from "./words";
 
 // The lists a French teacher should check.
@@ -91,6 +92,7 @@ export type WritingTip =
   | { kind: "repeated"; word: string; times: number }
   | { kind: "greeting" }
   | { kind: "sign-off" }
+  | ({ kind: "grammar" } & GrammarSlips)
   /** `wrote` is the learner's, `write` the right form. */
   | { kind: "elision" | "accents"; found: { wrote: string; write: string }[] };
 
@@ -166,6 +168,7 @@ export function writingTips(
   for (const [kind, found] of [["elision", elisions(clean)], ["accents", lostAccents(clean)]] as const) {
     if (found.length) tips.push({ kind, found });
   }
+  for (const slips of grammarSlips(clean, task.message)) tips.push({ kind: "grammar", ...slips });
   for (const [word, times] of repeatedWords(clean)) tips.push({ kind: "repeated", word, times });
   if (task.message) {
     const [firstLine] = clean.split("\n");

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { SoundButton } from "@/components/check/SoundButton";
 import type { KeptRecording } from "@/components/check/SpeakingQuestion";
-import { passedChecks, tipsForWriting, WRITING_CHECKS_LIMIT } from "@/components/check/tip-text";
+import { checksMade, tipsForWriting, checksLimit } from "@/components/check/tip-text";
 import { Tips } from "@/components/check/Tips";
 import { wordsText } from "@/components/check/words-text";
 import { unbroken, withFrench } from "@/components/French";
@@ -188,8 +188,8 @@ function Written({ step, ...props }: PartProps & { step: Extract<Step, { type: "
             {text}
           </p>
           <p className="text-muted">{wordsText(countWords(text))}. Not scored.</p>
-          <Tips tips={tipsForWriting(text, step)} passed={passedChecks(text, step)} of={id}>
-            {WRITING_CHECKS_LIMIT}
+          <Tips tips={tipsForWriting(text, step)} looked={checksMade(text, step)} of={id}>
+            {checksLimit(true)}
           </Tips>
           <Checklist title={`Check your text for task ${step.task}`} items={step.checklist} />
         </>

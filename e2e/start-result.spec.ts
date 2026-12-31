@@ -195,7 +195,7 @@ test('a deleted text says "Text deleted", and the test stays finished', async ({
   for (const address of ["/start", "/progress"]) {
     await page.goto(address);
     await expect(row(page, "Writing")).toContainText("Text deleted");
-    await expect(row(page, "Writing")).not.toContainText(/Not scored|Tips|Nothing to flag/);
+    await expect(row(page, "Writing")).not.toContainText(/Not scored|Tips|Nothing found/);
     await expect(row(page, "Writing").getByRole("link")).toHaveCount(0);
     await expect(row(page, "Speaking")).toContainText("Not scored");
   }
