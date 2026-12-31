@@ -5,12 +5,14 @@ import { givePremium, newUser } from "@/lib/attempts/test-session";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { answerCard, dueCards } from "./cards";
 import { saveStep } from "./progress";
-import { loadToday } from "./today";
+import { loadToday, type TodayData } from "./today";
 
 vi.mock("./content", async (original) => {
   const { loadCourse } = await original<typeof import("./content")>();
   const { testBundle } = await import("./test-course");
-  return loadCourse(testBundle);
+  const { testLesson } = await import("@/content/course/test-lesson");
+  // One lesson of the last module too, for the last two weeks.
+  return loadCourse({ ...testBundle, lessons: { ...testBundle.lessons, "m12-l1": testLesson("m12-l1") } });
 });
 
 const db = createAdminClient();
@@ -26,15 +28,17 @@ beforeEach(async () => {
 afterEach(async () => {
   await Promise.all([a, b].map((id) => db.auth.admin.deleteUser(id)));
 });
+/** The lessons of the learner's day. */
+const lessonsOf = ({ plans }: TodayData, day = TODAY) => plans[day].lessons;
 const finish = (userId: string, lessonId: string) =>
   saveStep(userId, lessonId, { run: 1, step: 1, answers: {}, done: true }, TODAY, NOW);
 
 test("a new learner: the initial test first, the first lesson next, nothing due", async () => {
   const data = await loadToday(a, NOW);
   expect(data).toMatchObject({ test: "new", testFirst: true, testDate: null, dailyMinutes: null, finished: [] });
-  expect(data.lessons.map(({ id, state }) => [id, state])).toEqual([["m01-l1", "new"], ["m01-check", "new"]]);
+  expect(lessonsOf(data).map(({ id, state }) => [id, state])).toEqual([["m01-l1", "new"], ["m01-check", "new"]]);
   expect(Object.keys(data.plans)).toEqual([YESTERDAY, TODAY, TOMORROW]);
-  expect(data.plans[TODAY]).toMatchObject({ reviews: 0, pace: "none", lessonsLeft: 2, lockedLeft: 1 });
+  expect(data.plans[TODAY]).toMatchObject({ reviews: 0, pace: "none", lessonsLeft: 2, lockedLeft: 2 });
 });
 
 test("after a lesson, its phrases are due on the learner's next day, whichever day the server has", async () => {
@@ -52,7 +56,7 @@ test("after a lesson, its phrases are due on the learner's next day, whichever d
 
 test("a lesson that was begun comes first, with what is left of it", async () => {
   await saveStep(a, "m01-check", { run: 1, step: 2, answers: {}, done: false }, TODAY, NOW);
-  const { lessons } = await loadToday(a, NOW);
+  const lessons = lessonsOf(await loadToday(a, NOW));
   expect(lessons.map(({ id, state }) => [id, state])).toEqual([["m01-check", "begun"], ["m01-l1", "new"]]);
   expect(lessons[0].minutes).toBeLessThan(15);
 });
@@ -63,7 +67,7 @@ test("the pace follows the exam date and the learner's day", async () => {
   const data = await loadToday(a, NOW);
   expect(data).toMatchObject({ testDate: "2026-03-31", dailyMinutes: 15 });
   expect([YESTERDAY, TODAY, TOMORROW].map((day) => data.plans[day].daysLeft)).toEqual([31, 30, 29]);
-  expect(data.plans[TODAY]).toMatchObject({ lessonsLeft: 3, lockedLeft: 0 });
+  expect(data.plans[TODAY]).toMatchObject({ lessonsLeft: 4, lockedLeft: 0 });
 });
 
 test("what is left out comes last and out of the pace, and what was begun stays", async () => {
@@ -71,15 +75,34 @@ test("what is left out comes last and out of the pace, and what was begun stays"
   await saveSettings(a, { testDate: "2026-06-30", dailyMinutes: 30, extraTime: null });
   await saveLeftOut(a, ["m01"]);
   const data = await loadToday(a, NOW);
-  expect(data.lessons.map(({ id }) => id)).toEqual(["m02-l1"]);
-  expect(data.plans[TODAY]).toMatchObject({ lessonsLeft: 1 });
+  expect(lessonsOf(data).map(({ id }) => id)).toEqual(["m02-l1", "m12-l1"]);
+  expect(data.plans[TODAY]).toMatchObject({ lessonsLeft: 2 });
   expect(data.modulesLeft.map(({ id, out }) => [id, out])).toContainEqual(["m01", true]);
   await saveStep(a, "m01-check", { run: 1, step: 2, answers: {}, done: false }, TODAY, NOW);
-  expect((await loadToday(a, NOW)).lessons.map(({ id }) => id)).toEqual(["m01-check", "m02-l1"]);
+  expect(lessonsOf(await loadToday(a, NOW)).map(({ id }) => id)).toEqual(["m01-check", "m02-l1", "m12-l1"]);
   // Everything else is done, so it comes back.
   await finish(a, "m02-l1");
+  await finish(a, "m12-l1");
   await finish(a, "m01-check");
-  expect((await loadToday(a, NOW)).lessons.map(({ id }) => id)).toEqual(["m01-l1", "m01-check"]);
+  expect(lessonsOf(await loadToday(a, NOW)).map(({ id }) => id)).toEqual(["m01-l1", "m01-check"]);
+});
+
+test("the last two weeks begin on the learner's own day, not the server's", async () => {
+  await givePremium(a);
+  await saveSettings(a, { testDate: "2026-03-15", dailyMinutes: 30, extraTime: null });
+  const first = async () => {
+    const data = await loadToday(a, NOW);
+    return [YESTERDAY, TODAY, TOMORROW].map((day) => lessonsOf(data, day)[0].id);
+  };
+  // 15 days left, 14 and 13.
+  expect(await first()).toEqual(["m01-l1", "m12-l1", "m12-l1"]);
+  // A last module that was left out before it was the last one stays in the plan.
+  await saveLeftOut(a, ["m12"]);
+  expect(await first()).toEqual(["m01-l1", "m12-l1", "m12-l1"]);
+  expect((await loadToday(a, NOW)).plans[TODAY]).toMatchObject({ lessonsLeft: 4 });
+  // The one mock exam is offered in the last two weeks too.
+  const { plans } = await loadToday(a, NOW);
+  expect([YESTERDAY, TODAY, TOMORROW].map((day) => plans[day].mock?.id)).toEqual([undefined, "x01", "x01"]);
 });
 
 test("the days on which phrases were answered are known", async () => {
@@ -95,11 +118,11 @@ test("a free learner who has finished every open lesson has only locked ones lef
   await finish(a, "m01-l1");
   // Nothing right: the checkpoint is done but not passed, so it is still open to take again.
   await finish(a, "m01-check");
-  expect((await loadToday(a, NOW)).lessons.map(({ id, state }) => [id, state])).toEqual([["m01-check", "failed"]]);
+  expect(lessonsOf(await loadToday(a, NOW)).map(({ id, state }) => [id, state])).toEqual([["m01-check", "failed"]]);
   await db.from("lesson_progress").update({ first_right: 12, marked: 12 }).eq("user_id", a).eq("lesson_id", "m01-check").throwOnError();
   const data = await loadToday(a, NOW);
-  expect(data.lessons).toEqual([]);
-  expect(data.plans[TODAY]).toMatchObject({ next: null, lessonsLeft: 0, lockedLeft: 1 });
+  expect(lessonsOf(data)).toEqual([]);
+  expect(data.plans[TODAY]).toMatchObject({ next: null, lessonsLeft: 0, lockedLeft: 2 });
 });
 
 test("a checkpoint that wasn't passed is told apart, and skipped tasks wait", async () => {

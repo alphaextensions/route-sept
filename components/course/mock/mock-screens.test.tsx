@@ -104,6 +104,7 @@ test("each third of a result says what to do next, and never points or a level",
   expect(html).toContain("Most were right, so nothing to go over here.");
   expect(html).toContain(`href="/learn/${harder.id}-l1"`);
   expect(html.replace(NO_LEVEL, "")).not.toMatch(/NCLC|points|699/);
+  expect(html.match(/Most were right/g)).toHaveLength(1);
   expect(page("reading", right(1, 39)).match(/nothing to go over here/g)).toHaveLength(3);
 });
 

@@ -49,4 +49,6 @@ test("each third points to a module of its skill, by the place in the course, an
   // With fewer modules than thirds, the hardest one serves for the rest.
   expect(byThird(steps, {}, reading.slice(0, 2)).map(({ next }) => next?.id)).toEqual(["m05", "m07", "m07"]);
   expect(byThird(steps, {}).map(({ next }) => next)).toEqual([null, null, null]);
+  // And none of them says that most was right.
+  expect(byThird(steps, right(10)).map(({ most }) => most)).toEqual([true, false, false]);
 });

@@ -6,12 +6,12 @@ import { TodayView } from "./TodayView";
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: () => {} }) }));
 
 const DAY = "2026-03-01";
-const plan = { next: null, reviews: 0, pace: "none", lessonsLeft: 0, lockedLeft: 0, daysLeft: null, perWeek: null, minutesADay: null, lessonMinutes: 0, mockMinutes: 0 } as const;
+const plan: TodayData["plans"][string] = { next: null, reviews: 0, pace: "none", lessonsLeft: 0, lockedLeft: 0, daysLeft: null, perWeek: null, minutesADay: null, lessonMinutes: 0, mockMinutes: 0, lessons: [], mock: null };
 /** The page as the server sends it: without JavaScript it shows the server's day. */
 function page(changes: Partial<TodayData>, planned: Partial<TodayData["plans"][string]> = {}) {
   const data: TodayData = {
-    userId: "u", answered: [], modulesLeft: [], testDate: null, dailyMinutes: null, extraTime: null, serverDay: DAY, plans: { [DAY]: { ...plan, ...planned } }, dueDays: [], lessons: [],
-    finished: [{ title: "The last one", minutes: 25, doneAt: "2026-03-01T12:00:00Z" }], test: null, testFirst: false, skipped: [], focus: null, mock: null, shown: {}, ...changes,
+    userId: "u", answered: [], modulesLeft: [], testDate: null, dailyMinutes: null, extraTime: null, serverDay: DAY, plans: { [DAY]: { ...plan, ...planned } }, dueDays: [],
+    finished: [{ title: "The last one", minutes: 25, doneAt: "2026-03-01T12:00:00Z" }], test: null, testFirst: false, skipped: [], focus: null, shown: {}, ...changes,
   };
   return renderToStaticMarkup(<TodayView data={data}>{null}</TodayView>).replaceAll(/<[^>]+>/g, " ").replaceAll(/\s+/g, " ");
 }
@@ -27,9 +27,9 @@ test("the finished course: a finish, and what to do now", () => {
 
 test("a lesson longer than the day says over how many days to spread it", () => {
   const lesson = { id: "m13-l1", kind: "lesson", title: "A long one", goal: "", moduleTitle: "M", state: "new", minutes: 90 } as const;
-  expect(page({ lessons: [lesson], dailyMinutes: 15 })).toContain("About 1 hour 30 minutes: 6 days at 15 minutes a day. Stop when you like, it keeps your place");
-  expect(page({ lessons: [{ ...lesson, state: "begun", minutes: 40 }] })).toContain("About 40 minutes left: 2 days at 30 minutes a day.");
-  expect(page({ lessons: [{ ...lesson, minutes: 25 }], finished: [] })).toMatch(/About 25 minutes Start/);
+  expect(page({ dailyMinutes: 15 }, { lessons: [lesson] })).toContain("About 1 hour 30 minutes: 6 days at 15 minutes a day. Stop when you like, it keeps your place");
+  expect(page({}, { lessons: [{ ...lesson, state: "begun", minutes: 40 }] })).toContain("About 40 minutes left: 2 days at 30 minutes a day.");
+  expect(page({ finished: [] }, { lessons: [{ ...lesson, minutes: 25 }] })).toMatch(/About 25 minutes Start/);
 });
 
 test("a checkpoint that wasn't passed was tried today, not done", () => {
@@ -73,6 +73,15 @@ test("only when the time is short, the learner chooses what to leave out, with w
   expect(text).toContain("The mock exams and the last module always stay");
   expect(text).toContain("With this choice: about 45 minutes a day. You have 30.");
   expect(page({ testDate: "2026-03-31", dailyMinutes: 60, modulesLeft: modulesLeft.map((module) => ({ ...module, out: false })) }, { ...planned, pace: "on-track" })).not.toContain("leave out");
+});
+
+test("without an exam to come, what was left out can still be put back", () => {
+  const left = { id: "m07", number: 7, title: "Grammar 2", lessons: 5, minutes: 150, out: true };
+  for (const text of [page({ modulesLeft: [left] }), page({ testDate: "2026-02-01", modulesLeft: [left] }, { pace: "past" })]) {
+    expect(text).toMatch(/Choose what to leave out .*7\. Grammar 2/);
+    expect(text).not.toContain("With this choice");
+  }
+  expect(page({ modulesLeft: [{ ...left, out: false }] })).not.toContain("leave out");
 });
 
 test("one locked lesson and one phrase are not said in the plural", () => {

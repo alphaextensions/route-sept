@@ -60,7 +60,7 @@ export function PaperResult(props: PartProps & {
         {marked && (
           <>
             <ul className="grid gap-3 text-lg">
-              {byThird(steps, answers, modules).map(({ name, first, last, right, total, next }) => (
+              {byThird(steps, answers, modules).map(({ name, first, last, right, total, most, next }) => (
                 <li key={name}>
                   {name}, questions {first} to {last}:{" "}
                   <strong>
@@ -75,6 +75,8 @@ export function PaperResult(props: PartProps & {
                         </Link>
                         .
                       </>
+                    ) : !most ? (
+                      "Read why the wrong ones were wrong, below."
                     ) : (
                       right < total ? "Most were right, so nothing to go over here. Read why the others were wrong." : "All were right, so nothing to go over here."
                     )}

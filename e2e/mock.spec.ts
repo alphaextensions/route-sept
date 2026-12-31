@@ -383,6 +383,8 @@ test("the speaking paper records on this page only, and gives the recordings bac
 test("on any screen, what the examiner asks is in sight while its clock runs", async ({ page }) => {
   test.slow();
   await useMicrophone(page);
+  // The same on every computer, whatever voices it has.
+  await useVoices(page, ["en-US"]);
   await premiumLearner(page, "/learn");
   for (const { id } of course.mocks) {
     const [step] = lessonFile(`${id}-speaking`).steps;

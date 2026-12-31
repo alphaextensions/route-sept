@@ -7,7 +7,7 @@ import { unbroken, withFrench } from "@/components/French";
 import { learnerStorage } from "@/components/test-runner/learner-storage";
 import { PlaceContext } from "@/components/test-runner/place";
 import type { Card } from "@/lib/course/cards";
-import { REVIEW_DAY, REVIEW_SESSION } from "@/lib/course/limits";
+import { REVIEW_SESSION } from "@/lib/course/limits";
 import { checkPhrase } from "@/lib/course/recall";
 import { addDays, dueAfter, dueBy, nextBack, nextStage, phrases, whenDue, type DueDay } from "@/lib/course/review";
 import { formatDay } from "@/lib/format-date";
@@ -27,6 +27,8 @@ type DeckProps = {
   /** Those due by the last day that it can be for the learner now. The browser, which knows the day, takes the ones for it. */
   cards: Phrase[];
   dueDays: DueDay[];
+  /** How many are enough for one day of this learner. */
+  goal: number;
 };
 
 /** `load`: which of the server's pages this shows. The browser tests wait for the next one. */
@@ -61,7 +63,7 @@ const isReview = ({ lesson }: OutboxItem) => lesson === null;
  * One review, from its first phrase to its end. What it is about stays the same from the first letter typed or the first
  * answer, whatever is saved meanwhile. Before and after, it follows the server and the day.
  */
-function Review({ userId, load, cards, dueDays, day, now }: DeckProps & { day: string; now: () => string }) {
+function Review({ userId, load, cards, dueDays, goal, day, now }: DeckProps & { day: string; now: () => string }) {
   const router = useRouter();
   const [storage] = useState(() => learnerStorage(userId));
   const take = () => {
@@ -178,7 +180,7 @@ function Review({ userId, load, cards, dueDays, day, now }: DeckProps & { day: s
         ) : empty ? (
           <Nothing next={review.next} day={review.day} waiting={review.waiting} more={review.total} />
         ) : (
-          <End results={results} more={review.total - review.cards.length} unsent={unsent} />
+          <End results={results} goal={goal} more={review.total - review.cards.length} unsent={unsent} />
         )}
       </Shell>
     </PlaceContext>
@@ -424,7 +426,7 @@ function Answer({ mark, form, card, last, onNext, onAnswer }: {
 
 const capital = (text: string) => text[0].toUpperCase() + text.slice(1);
 
-function End({ results, more, unsent }: { results: Result[]; more: number; unsent: boolean }) {
+function End({ results, more, goal, unsent }: { results: Result[]; more: number; goal: number; unsent: boolean }) {
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => heading.current!.focus(), []);
   const { day } = results.at(-1)!;
@@ -449,7 +451,7 @@ function End({ results, more, unsent }: { results: Result[]; more: number; unsen
         </p>
         {more > 0 && (
           <p>
-            {phrases(more)} more {more === 1 ? "is" : "are"} waiting. More today? {REVIEW_DAY} a day are plenty, and what is left can wait until tomorrow.
+            {phrases(more)} more {more === 1 ? "is" : "are"} waiting. More today? {goal} a day are plenty, and what is left can wait until tomorrow.
           </p>
         )}
         <div className="flex flex-wrap gap-3 max-sm:w-full">

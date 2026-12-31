@@ -180,6 +180,22 @@ test.describe("today", () => {
     await page.reload();
     await expect(exam.getByRole("checkbox", { name: /^12\. / })).toBeChecked();
     expect(await minutes()).toBe(after);
+
+    // Without an exam date it can still be put back, and the choice stays there to say so.
+    await page.goto("/account");
+    await page.getByLabel("Exam date").fill("");
+    await button(page, "Save").click();
+    await expect(main(page)).toContainText("Saved. Your daily page");
+    await page.goto("/today");
+    await expect(exam.getByRole("checkbox", { name: /^12\. / })).toBeChecked();
+    await expect(exam).not.toContainText("With this choice");
+    for (const name of [/^7\. /, /^12\. /, /^13\. /]) await exam.getByRole("checkbox", { name }).uncheck();
+    await button(page, "Save my plan").click();
+    await expect(exam.getByRole("status").filter({ hasText: "Saved." })).toBeVisible();
+    await expect(button(page, "Save my plan")).toBeFocused();
+    await page.reload();
+    await expect(exam).toBeVisible();
+    await expect(exam.locator("summary")).toHaveCount(0);
   });
 
   test("the test under way can be carried on", async ({ page }) => {
@@ -524,7 +540,7 @@ test.describe("review", () => {
       await button(page, "Show me").click();
       await button(page, i < 14 ? "Next phrase" : "Finish the review").click();
     }
-    await expect(main(page)).toContainText("3 phrases more are waiting. More today?");
+    await expect(main(page)).toContainText("3 phrases more are waiting. More today? 30 a day are plenty");
     await page.getByRole("link", { name: "Review 3 more" }).click();
     await expect(main(page)).toContainText("Phrase 1 of 3");
   });

@@ -9,14 +9,14 @@ import { minutesText } from "@/lib/course/time";
 /** A module with lessons to do that the learner may put at the end of the plan. */
 export type LeftModule = { id: string; number: number; title: string; lessons: number; minutes: number; out: boolean };
 
-/** When the time is short: which modules to leave out, and what a day takes then. The mock exams and the last module aren't here, so they stay. */
+/** Which modules to leave out, and what a day takes then, when there is an exam to come. It is there when the time is short, and while a module is out. The mock exams and the last module aren't here, so they stay. */
 export function LeaveOut({ learner, modules, plan, dailyMinutes }: { learner: string; modules: LeftModule[]; plan: Plan; dailyMinutes: number | null }) {
   const [out, setOut] = useState(() => new Set(modules.filter((module) => module.out).map(({ id }) => id)));
   const [open, setOpen] = useState(out.size > 0);
   const [state, action, pending] = useActionState<LeaveOutState, FormData>(leaveOut, {});
   /** What the plan would be: as it is now, with what was put back and without what was taken out. */
   const change = (key: "lessons" | "minutes") => modules.reduce((sum, module) => sum + (module.out ? module[key] : 0) - (out.has(module.id) ? module[key] : 0), 0);
-  const minutes = roundMinutes(
+  const minutes = plan.minutesADay !== null && roundMinutes(
     minutesPerDay({
       lessonsLeft: plan.lessonsLeft + change("lessons"), lessonMinutes: plan.lessonMinutes + change("minutes"), mockMinutes: plan.mockMinutes,
       days: Math.max(plan.daysLeft ?? 1, 1), dailyMinutes,
@@ -65,9 +65,9 @@ export function LeaveOut({ learner, modules, plan, dailyMinutes }: { learner: st
             </label>
           ))}
         </fieldset>
-        <p role="status" className="note">
-          {`With this choice: about ${minutes} minutes a day. ${minutes > own ? `You have ${own}.` : `That fits your ${own}.`}`}
-          {!pending && state.saved && " Saved."}
+        <p role="status" className={minutes !== false || (!pending && state.saved) ? "note" : undefined}>
+          {minutes !== false && `With this choice: about ${minutes} minutes a day. ${minutes > own ? `You have ${own}.` : `That fits your ${own}.`} `}
+          {!pending && state.saved && "Saved."}
         </p>
         {state.error && (
           <p role="alert" className="warning">

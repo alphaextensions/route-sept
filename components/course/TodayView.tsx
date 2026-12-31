@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, type ReactNode, useState } from "react";
 import { withFrench } from "@/components/French";
 import { daysFor, planDay, type DayItem, type DayLesson } from "@/lib/course/day";
 import { modulesText } from "@/lib/course/focus";
@@ -120,14 +120,17 @@ function DayPlan({ data, day }: { data: TodayData; day: string }) {
     reviewed,
     due: plan.reviews,
     testFirst: data.testFirst,
-    lessons: data.lessons,
+    lessons: plan.lessons,
     dailyMinutes: data.dailyMinutes,
     minutesDone: finished.reduce((sum, lesson) => sum + lesson.minutes, 0),
   });
   const [first, ...rest] = items.map((item) => ({ item, ...describe(item, data, plan.reviews) }));
+  // Once there, it stays until the page is loaded again, or it would go at the moment that the last module is put back.
+  const [choosing, setChoosing] = useState(false);
+  if (!choosing && (data.modulesLeft.some(({ out }) => out) || (plan.pace === "tight" && data.modulesLeft.length > 1))) setChoosing(true);
   const next = dueAfter(data.dueDays, day);
   const comeBack = next && `${nextBack(next, day)}.`;
-  const nothingOpen = !data.lessons.length;
+  const nothingOpen = !plan.lessons.length;
   const onlyLocked = nothingOpen && plan.lockedLeft > 0;
   return (
     <>
@@ -196,7 +199,7 @@ function DayPlan({ data, day }: { data: TodayData; day: string }) {
         </section>
       )}
 
-      {data.mock && (
+      {plan.mock && (
         <section aria-labelledby="mock" className="grid gap-3">
           <div>
             <h2 id="mock" className="text-2xl">
@@ -204,7 +207,7 @@ function DayPlan({ data, day }: { data: TodayData; day: string }) {
             </h2>
             <p className="mt-1 text-muted">Four papers against the clock, one at a time if you like. For a day when you have an hour in one piece.</p>
           </div>
-          <Rows rows={[{ href: `/learn/${data.mock.id}`, title: data.mock.title, time: `${data.mock.done} of ${data.mock.total} papers done` }]} />
+          <Rows rows={[{ href: `/learn/${plan.mock.id}`, title: plan.mock.title, time: `${plan.mock.done} of ${plan.mock.total} papers done` }]} />
         </section>
       )}
 
@@ -293,7 +296,7 @@ function DayPlan({ data, day }: { data: TodayData; day: string }) {
         <Link href="/account" prefetch={false} className="link">
           {data.testDate === null ? "Add my exam date" : "Change the date or my daily minutes"}
         </Link>
-        {plan.minutesADay !== null && data.modulesLeft.length > 1 && (plan.pace === "tight" || data.modulesLeft.some(({ out }) => out)) && (
+        {choosing && data.modulesLeft.length > 0 && (
           <LeaveOut learner={data.userId} modules={data.modulesLeft} plan={plan} dailyMinutes={data.dailyMinutes} />
         )}
         {data.test && !data.testFirst && (

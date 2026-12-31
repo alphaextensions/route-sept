@@ -47,14 +47,15 @@ export const skillModules = (modules: Pick<Module, "id" | "title" | "skill">[], 
 const MOST = 0.7;
 /**
  * The questions go from easier to harder, so each third of the paper says something of its own. `next`: the module to go over, the
- * first one of the skill for the easier third and so on; null when most answers were right.
+ * first one of the skill for the easier third and so on; null when most answers were right (`most`), or when no module teaches the skill.
  */
 export function byThird(steps: Pick<Paper["steps"][number], "id">[], answers: Answers, modules: NextModule[] = []) {
   const size = Math.ceil(steps.length / 3);
   return THIRDS.map((name, i) => {
     const own = steps.slice(i * size, (i + 1) * size);
     const right = own.filter(({ id }) => answers[id]?.right).length;
-    const next = right < MOST * own.length ? (modules[Math.min(i, modules.length - 1)] ?? null) : null;
-    return { name, first: i * size + 1, last: i * size + own.length, right, total: own.length, next };
+    const most = right >= MOST * own.length;
+    const next = !most ? (modules[Math.min(i, modules.length - 1)] ?? null) : null;
+    return { name, first: i * size + 1, last: i * size + own.length, right, total: own.length, most, next };
   });
 }
