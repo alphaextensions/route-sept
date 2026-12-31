@@ -547,7 +547,7 @@ test.describe("each kind of step", () => {
     await openStep(page, "m05-l1", "w1");
     await page.getByRole("textbox", { name: "Your text" }).fill("Bonjour, j'ai allé au parc.");
     await button(page, "I’m done writing").click();
-    await expect(page.getByRole("region", { name: "Tips, not a score" })).toContainText(/je suis allé.*not.*j'ai allé/);
+    await expect(page.getByRole("region", { name: "Tips, not a score" })).toContainText("« je suis allé(e) ». Look again at « j'ai allé »");
     await expect(main(page)).toContainText(/Started, not done yet: the task asks for at least \d+ words/);
     await button(page, "Continue").click();
     await expect(page.getByRole("region", { name: "A task to finish" })).toBeVisible();
