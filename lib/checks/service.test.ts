@@ -146,6 +146,20 @@ test("a level attempt can only have the id its learner's open test gave it", asy
   expect(await start(next, "L")).toMatchObject({ status: "running", id: next.listening.attemptId });
 });
 
+test("a short test can't take an id that one of the learner's tests gave to a part", async () => {
+  const first = await checkAt("speaking");
+  await finishSpeaking(a, first.id, { skipped: true });
+  const second = await beginCheck(a);
+  for (const { listening, reading } of [first, second]) {
+    for (const { attemptId } of [listening, reading]) {
+      await expect(startAttempt(a, { id: attemptId, paper: "L", setKind: "short" })).rejects.toThrow("NOT_FOUND");
+    }
+  }
+  expect(await latestCheck(a)).toEqual(second);
+  const id = randomUUID();
+  expect(await startAttempt(a, { id, paper: "L", setKind: "short" })).toMatchObject({ id, setKind: "short" });
+});
+
 test("the same attempt continues on a second device", async () => {
   const check = await beginCheck(a, START);
   const [one, two] = await Promise.all([start(check, "L"), start(check, "L")]);

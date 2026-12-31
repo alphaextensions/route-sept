@@ -6,12 +6,11 @@ import type { Speech } from "@/lib/exam/speech";
 import type { Paper } from "@/lib/exam/types";
 import { countWords } from "@/lib/exam/words";
 import { createAdminClient } from "@/lib/supabase/admin";
-import type { Check, Part, SpeakingInput } from "./types";
+import { PARTS, type Check, type Part, type SpeakingInput } from "./types";
 
 // The admin client skips row level security, so every query and function call names the user.
 // A part that is done never opens again, so a write may check the current part first and store afterwards.
 
-const PARTS: Part[] = ["listening", "reading", "writing", "speaking"];
 const WRITING_TASK = "A1";
 const UNIQUE_VIOLATION = "23505";
 
@@ -93,6 +92,19 @@ export async function refuseUnlessLevelPart(userId: string, attemptId: string, p
   const part = paper === "L" ? "listening" : "reading";
   if (check?.[part].attemptId !== attemptId) throw new AttemptError("NOT_FOUND");
   refuseUnlessCurrent(check, part);
+}
+
+/** Refuses a short test under an id that one of the learner's initial tests gave to a part, which would then never open. */
+export async function refuseIfLevelPart(userId: string, attemptId: string): Promise<void> {
+  if (!z.uuid().safeParse(attemptId).success) throw new AttemptError("NOT_FOUND");
+  const { data, error } = await createAdminClient()
+    .from("checks")
+    .select("id")
+    .eq("user_id", userId)
+    .or(`listening_id.eq.${attemptId},reading_id.eq.${attemptId}`)
+    .limit(1);
+  if (error) throw databaseFault(error);
+  if (data.length) throw new AttemptError("NOT_FOUND");
 }
 
 /** The open test, or a new one. */

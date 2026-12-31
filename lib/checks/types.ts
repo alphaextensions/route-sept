@@ -1,6 +1,8 @@
 import type { Speech } from "@/lib/exam/speech";
 
-export type Part = "listening" | "reading" | "writing" | "speaking";
+/** The parts of the test, in order. */
+export const PARTS = ["listening", "reading", "writing", "speaking"] as const;
+export type Part = (typeof PARTS)[number];
 /** What the browser measured for each question, never the recording. Null: not measured. */
 export type SpeakingInput = { skipped: true } | { skipped: false; i3: Speech | null; t1: Speech | null };
 /** One initial test across four skills. */

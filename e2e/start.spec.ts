@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import content from "../content/tcf-canada.json" with { type: "json" };
 import { checkAccessibility } from "./helpers/accessibility";
+import { collectBodies, probe } from "./helpers/bodies";
 import { attemptIdOf, finishLevelByApi, goToPart, startCheck } from "./helpers/check";
 import { shiftBack } from "./helpers/database";
 import { heading, hear, options, playButton, speedUpRecordings } from "./helpers/listening";
@@ -123,7 +124,7 @@ test("finishing listening leads to reading, and the finished part says done", as
   await expect(page).toHaveURL("/start");
   await expect(parts(page).nth(0)).toContainText("Done");
   await expect(parts(page).nth(1)).toContainText("To do");
-  await expect(page.getByText("Unanswered questions count as wrong")).toHaveCount(0);
+  await expect(page.getByText("ran out")).toHaveCount(0);
   await expect(wayOn(page)).toHaveText(["Go on to reading"]);
   await wayOn(page).click();
   await expect(button(page, "Start reading")).toBeEnabled();
@@ -189,10 +190,18 @@ test("a clock that ran out while away ends the part with the saved answers and o
   const { review } = await (await finished).json();
   expect(review.map(({ chosen }: { chosen: number | null }) => chosen)).toEqual([2, null, null, null, null, null]);
   await expect(page).toHaveURL("/start?time=up");
-  await expect(page.getByText("unanswered questions count as wrong, as in the exam")).toBeVisible();
+  const note = page.getByText("The time for listening ran out");
+  await expect(note).toBeVisible();
   await expect(parts(page).nth(0)).toContainText("Done");
   await expect(wayOn(page)).toHaveText(["Go on to reading"]);
   await checkAccessibility(page, "time up");
+  // The address stays, but once reading runs the note is old news.
+  await wayOn(page).click();
+  await button(page, "Start reading").click();
+  await expect(heading(page, 1, 6)).toBeVisible();
+  await page.goto("/start?time=up");
+  await expect(wayOn(page)).toHaveText(["Carry on with reading"]);
+  await expect(note).toHaveCount(0);
 });
 
 test("a part finished on another device meanwhile leads back to the overview", async ({ page }) => {
@@ -230,13 +239,7 @@ test("signed out before starting: signing in comes back to the part", async ({ p
 });
 
 test("no answer data appears in any response or page before a part is finished", async ({ page }) => {
-  const bodies: Promise<string>[] = [];
-  page.on("response", (response) => {
-    const { pathname } = new URL(response.url());
-    if (pathname.startsWith("/api/") || pathname.startsWith("/start")) bodies.push(response.text().catch(() => ""));
-  });
-  /** The longest piece of a text that is written the same in JSON and in HTML, where French spaces are changed. */
-  const probe = (text: string) => text.split(/["'&<>?!:;\\\n]/).reduce((a, b) => (b.length > a.length ? b : a)).trim();
+  const received = collectBodies(page);
   /** An explanation's own words: what it quotes from a reading text may be seen. */
   const ownWords = (why: string) => probe(why.replace(/«[^»]*»/g, "\n"));
   const level = (ids: string) => (item: { id: string }) => ids.split(" ").includes(item.id);
@@ -244,17 +247,13 @@ test("no answer data appears in any response or page before a part is finished",
   const reading = content.reading.filter(level("r16 r20 r21 r26 r27 r32"));
   const listeningSecrets = listening.flatMap(({ why, script }) => [ownWords(why), ...script.map(({ text }) => probe(text))]);
   const readingSecrets = reading.map(({ why }) => ownWords(why));
-  const take = async () => {
-    bodies.push(page.content());
-    const all = await Promise.all(bodies.splice(0));
-    return all.filter(Boolean);
-  };
   const expectNothing = async () => {
-    const all = await take();
-    expect(all.length).toBeGreaterThan(4);
-    for (const body of all) {
-      expect(body).not.toMatch(/\\?"(answer|why|script|level|option_?order|correct|right|choice)\\?":/i);
-      for (const secret of [...listeningSecrets, ...readingSecrets]) expect(body).not.toContain(secret);
+    const bodies = await received();
+    // The one that brings the questions is among them.
+    expect(bodies.map(({ request }) => request)).toContain("POST /api/attempts");
+    for (const { request, text } of bodies) {
+      expect(text, request).not.toMatch(/\\?"(answer|why|script|level|option_?order|correct|right|choice)\\?":/i);
+      for (const secret of [...listeningSecrets, ...readingSecrets]) expect(text, request).not.toContain(secret);
     }
   };
 
@@ -266,7 +265,7 @@ test("no answer data appears in any response or page before a part is finished",
   await expect(options(page)).toHaveCount(4);
   await expectNothing();
 
-  const { id } = await finishLevelByApi(page, "L", 3);
+  const heard = await finishLevelByApi(page, "L", 3);
   await page.goto("/start/reading");
   await button(page, "Start reading").click();
   await answer(page, 0);
@@ -274,10 +273,19 @@ test("no answer data appears in any response or page before a part is finished",
   await expect(options(page)).toHaveCount(4);
   await expectNothing();
 
-  // The same search does find them once they may be seen.
-  await page.goto(`/results/${id}`);
-  const html = await page.content();
-  for (const { why } of listening) expect(html).toContain(ownWords(why));
+  // The same search does find each of them once they may be seen.
+  const read = await finishLevelByApi(page, "R", 3);
+  for (const [{ id }, secrets, explained] of [
+    [heard, listeningSecrets, listening],
+    [read, readingSecrets, reading],
+  ] as const) {
+    const json = await (await page.request.get(`/api/attempts/${id}`)).text();
+    for (const secret of secrets) expect(json).toContain(secret);
+    // Only the explanations: the page cuts a transcript up, to mark the words that they quote.
+    await page.goto(`/results/${id}`);
+    const html = await page.content();
+    for (const { why } of explained) expect(html).toContain(ownWords(why));
+  }
 });
 
 for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 900 }]) {

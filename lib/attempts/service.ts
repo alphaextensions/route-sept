@@ -1,6 +1,6 @@
 import "server-only";
 import { z } from "zod";
-import { refuseUnlessLevelPart } from "@/lib/checks/service";
+import { refuseIfLevelPart, refuseUnlessLevelPart } from "@/lib/checks/service";
 import { content, getItem } from "@/lib/content";
 import { deal } from "@/lib/exam/deal";
 import { estimateShort } from "@/lib/exam/score";
@@ -180,6 +180,7 @@ export async function startAttempt(
   now = new Date(),
 ): Promise<AttemptView> {
   if (setKind === "level") await refuseUnlessLevelPart(userId, id, paper);
+  else await refuseIfLevelPart(userId, id);
   const ids = itemIds(paper, setKind);
   const outcome: "ok" | "too many" = await call("start_attempt", {
     p_user: userId,

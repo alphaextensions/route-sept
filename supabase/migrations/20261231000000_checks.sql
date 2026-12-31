@@ -14,6 +14,8 @@ create table public.checks (
 );
 create unique index checks_one_open on public.checks (user_id) where finished_at is null;
 create index checks_user on public.checks (user_id, started_at desc);
+-- Deleting an account deletes its texts, and each one looks for its rows here.
+create index checks_submission on public.checks (submission_id);
 
 alter table public.checks enable row level security;
 create policy own_read on public.checks for select to authenticated using (user_id = (select auth.uid()));

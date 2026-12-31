@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Check, Part } from "@/lib/checks/types";
+import { PARTS, type Check, type Part } from "@/lib/checks/types";
 import { partNames, partPath } from "./parts";
 
 const discs: Record<Part, string> = {
@@ -8,12 +8,14 @@ const discs: Record<Part, string> = {
   writing: "border-writing text-writing",
   speaking: "border-speaking text-speaking",
 };
-const order = Object.keys(partNames) as Part[];
+
+/** The part before each one, where that part has a clock that can end it. */
+const endedByClock: Partial<Record<Part, string>> = { reading: "listening", writing: "reading" };
 
 function stateOf(part: Part, check: Check | null): "To do" | "In progress" | "Done" {
   if (!check) return "To do";
   if (part === check.current) return check.running ? "In progress" : "To do";
-  return check.current && order.indexOf(part) > order.indexOf(check.current) ? "To do" : "Done";
+  return check.current && PARTS.indexOf(part) > PARTS.indexOf(check.current) ? "To do" : "Done";
 }
 
 /** The four parts with their states, and the one way on. */
@@ -26,21 +28,23 @@ export function Overview({
   /** Null before the learner's first test. */
   check: Check | null;
   minutes: Record<Part, number>;
-  /** The clock has just ended a part. */
+  /** The clock ended the part before the current one. */
   timeUp: boolean;
   begin: () => Promise<void>;
 }) {
   const current = check?.current;
+  // The address keeps saying so after the learner has gone on.
+  const ranOut = timeUp && current && !check.running && endedByClock[current];
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col justify-center gap-5 px-5 py-10">
-      {timeUp && (
-        <p className="note">The time for that part ran out: your answers are saved, and unanswered questions count as wrong, as in the exam.</p>
+      {ranOut && (
+        <p className="note">The time for {ranOut} ran out: your answers are saved, and unanswered questions count as wrong, as in the exam.</p>
       )}
       <div className="panel flex flex-col gap-6 p-6 sm:p-10">
         <h1 className="text-4xl sm:text-5xl">Initial test</h1>
         <p className="text-lg">Four parts, about 25 minutes. Stop after any part and carry on later, on any device.</p>
         <ol className="grid">
-          {order.map((part, i) => {
+          {PARTS.map((part, i) => {
             const state = stateOf(part, check);
             return (
               <li key={part} className="group relative flex items-center gap-3 py-3 sm:gap-4">

@@ -1,6 +1,5 @@
 import type { Part } from "@/lib/checks/types";
 
-/** In the order of the test. */
 export const partNames: Record<Part, string> = {
   listening: "Listening",
   reading: "Reading",
