@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import content from "../content/tcf-canada.json" with { type: "json" };
 import { checkAccessibility } from "./helpers/accessibility";
 import { collectBodies, probe } from "./helpers/bodies";
-import { goToPart, startCheck } from "./helpers/check";
+import { goToPart, ideas, startCheck } from "./helpers/check";
 import { skipSpeaking } from "./helpers/database";
 import { newEmail, signIn } from "./helpers/sign-in";
 
@@ -232,7 +232,7 @@ test("the model answer is in no response or page before \"Finish writing\"", asy
   expect(scripts.length).toBeGreaterThan(0);
   for (const src of scripts) bodies.push({ request: src, text: await (await page.request.get(src)).text() });
   for (const { request, text } of bodies) {
-    for (const secret of [...secrets, ...task.mustCover, "modelAnswer", "mustCover"]) expect(text, request).not.toContain(secret);
+    for (const secret of [...secrets, ...task.mustCover, ...ideas, "modelAnswer", "mustCover"]) expect(text, request).not.toContain(secret);
   }
 
   // The same search does find it once it may be seen. The points to cover stay on the server.
@@ -243,7 +243,7 @@ test("the model answer is in no response or page before \"Finish writing\"", asy
     expect(after.at(-1)!.text).toContain(secret);
     expect(after.slice(0, -1).some(({ text }) => text.includes(secret))).toBe(true);
   }
-  for (const { request, text } of after) for (const point of task.mustCover) expect(text, request).not.toContain(point);
+  for (const { request, text } of after) for (const point of [...task.mustCover, ...ideas]) expect(text, request).not.toContain(point);
 });
 
 test("a short single block shows the length, paragraph, linking and sign-off tips, and the model answer", async ({ page }) => {

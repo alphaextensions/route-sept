@@ -1,5 +1,5 @@
 import { ApiError, createRequest } from "@/components/test-runner/api";
-import type { DraftSaved } from "@/lib/checks/types";
+import type { DraftSaved, SpeakingInput } from "@/lib/checks/types";
 
 /** Calls to our API about one learner's initial tests. Listening and reading have their own. */
 export function createCheckApi(userId: string) {
@@ -13,6 +13,10 @@ export function createCheckApi(userId: string) {
     },
     async submitWriting(id: string, body: string): Promise<void> {
       const { status } = await request("POST", `/api/checks/${id}/writing`, { body });
+      if (status !== 204) throw new ApiError("unreachable");
+    },
+    async finishSpeaking(id: string, input: SpeakingInput): Promise<void> {
+      const { status } = await request("POST", `/api/checks/${id}/speaking`, input);
       if (status !== 204) throw new ApiError("unreachable");
     },
   };

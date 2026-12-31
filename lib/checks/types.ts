@@ -9,6 +9,8 @@ export const WRITING_MAX_LENGTH = 9_000;
 export type Draft = { text: string; rev: number };
 /** `saved`: the server has this text. If not, it has another one, with a revision as high or higher. `rev`: the stored one. */
 export type DraftSaved = { saved: boolean; rev: number };
+/** How long the learner may speak for each question. */
+export const SPEAKING_SECONDS = { i3: 45, t1: 90 } as const;
 /** What the browser measured for each question, never the recording. Null: not measured. */
 export type SpeakingInput = { skipped: true } | { skipped: false; i3: Speech | null; t1: Speech | null };
 /** One initial test across four skills. */

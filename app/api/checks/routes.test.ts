@@ -1,10 +1,11 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { AttemptError } from "@/lib/attempts/errors";
 import { PUT as DRAFT } from "./[id]/draft/route";
+import { POST as SPEAKING } from "./[id]/speaking/route";
 import { POST as WRITING } from "./[id]/writing/route";
 
 const apiUser = vi.hoisted(() => vi.fn());
-const service = vi.hoisted(() => ({ saveDraft: vi.fn(), submitWriting: vi.fn() }));
+const service = vi.hoisted(() => ({ saveDraft: vi.fn(), submitWriting: vi.fn(), finishSpeaking: vi.fn() }));
 vi.mock("@/lib/auth", () => ({ apiUser }));
 vi.mock("@/lib/checks/service", () => service);
 
@@ -14,9 +15,15 @@ const context = { params: Promise.resolve({ id }) };
 const routes = {
   draft: { handler: DRAFT, service: service.saveDraft, body: { body: text, rev: 3 } },
   writing: { handler: WRITING, service: service.submitWriting, body: { body: text } },
+  speaking: {
+    handler: SPEAKING,
+    service: service.finishSpeaking,
+    body: { skipped: false, i3: { seconds: 32, pauses: 2 }, t1: null },
+  },
 };
 type Name = keyof typeof routes;
 const names = Object.keys(routes) as Name[];
+const textNames = ["draft", "writing"] as const;
 function call(name: Name, body: unknown = routes[name].body, learner = "user-1") {
   const request = new Request("http://localhost:3100/", {
     method: "POST",
@@ -60,8 +67,20 @@ test("writing: 204, with the text given to the service as it was written", async
   expect(logged()).toEqual([]);
 });
 
-test.each(names)("%s: an empty text and one of 9,000 characters are accepted", async (name) => {
+test.each(textNames)("%s: an empty text and one of 9,000 characters are accepted", async (name) => {
   for (const body of ["", "é".repeat(9_000)]) expect((await call(name, { ...routes[name].body, body })).ok).toBe(true);
+});
+
+const answer = { seconds: 32, pauses: 2 };
+test.each([
+  { skipped: true },
+  { skipped: false, i3: null, t1: null },
+  { skipped: false, i3: { seconds: 1, pauses: 0 }, t1: { seconds: 1, pauses: 0 } },
+  { skipped: false, i3: { seconds: 45, pauses: 30 }, t1: { seconds: 90, pauses: 30 } },
+])("speaking: 204, with the numbers given to the service: %j", async (input) => {
+  const response = await call("speaking", input);
+  expect(response.status).toBe(204);
+  expect(service.finishSpeaking.mock.calls).toEqual([["user-1", id, input]]);
 });
 
 test("draft: the first and the last revision are accepted", async () => {
@@ -69,13 +88,37 @@ test("draft: the first and the last revision are accepted", async () => {
 });
 
 const wrong: [Name, unknown][] = [
-  ...names.flatMap((name) => {
+  ...textNames.flatMap((name) => {
     const right = routes[name].body;
     const bodies = [{ ...right, body: "é".repeat(9_001) }, { ...right, body: undefined }, { ...right, body: null }, { ...right, body: 7 }, { ...right, words: 3 }, [text], text];
     return bodies.map((body): [Name, unknown] => [name, body]);
   }),
   ...[undefined, null, "3", 0, -1, 1.5, 1_000_001].map((rev): [Name, unknown] => ["draft", { body: text, rev }]),
   ["writing", { body: text, rev: 3 }],
+  ...[
+    { skipped: true, i3: null, t1: null },
+    { skipped: true, i3: answer },
+    { skipped: false },
+    { skipped: false, i3: answer },
+    { skipped: false, i3: answer, t1: answer, audio: "UklGRg==" },
+    { skipped: "true" },
+    { i3: answer, t1: answer },
+    {},
+    [],
+    ...[
+      { ...answer, seconds: 46 },
+      { ...answer, seconds: 0 },
+      { ...answer, seconds: 1.5 },
+      { ...answer, seconds: "32" },
+      { ...answer, pauses: 31 },
+      { ...answer, pauses: -1 },
+      { ...answer, pauses: 0.5 },
+      { ...answer, url: "blob:x" },
+      { seconds: 32 },
+      32,
+    ].map((i3) => ({ skipped: false, i3, t1: null })),
+    { skipped: false, i3: null, t1: { ...answer, seconds: 91 } },
+  ].map((body): [Name, unknown] => ["speaking", body]),
 ];
 test.each(wrong.map(([name, body], i) => ({ name, i, body })))("$name: 400 for wrong content $i", async ({ name, body }) => {
   await expectError(await call(name, body), 400, "INVALID");

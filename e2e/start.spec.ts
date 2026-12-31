@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import content from "../content/tcf-canada.json" with { type: "json" };
 import { checkAccessibility } from "./helpers/accessibility";
 import { collectBodies, probe } from "./helpers/bodies";
-import { attemptIdOf, finishLevelByApi, goToPart, startCheck } from "./helpers/check";
+import { attemptIdOf, finishLevelByApi, goToPart, ideas, startCheck } from "./helpers/check";
 import { shiftBack } from "./helpers/database";
 import { heading, hear, options, playButton, speedUpRecordings } from "./helpers/listening";
 import { newEmail, signIn } from "./helpers/sign-in";
@@ -253,7 +253,7 @@ test("no answer data appears in any response or page before a part is finished",
     expect(bodies.map(({ request }) => request)).toContain("POST /api/attempts");
     for (const { request, text } of bodies) {
       expect(text, request).not.toMatch(/\\?"(answer|why|script|level|option_?order|correct|right|choice)\\?":/i);
-      for (const secret of [...listeningSecrets, ...readingSecrets]) expect(text, request).not.toContain(secret);
+      for (const secret of [...listeningSecrets, ...readingSecrets, ...ideas]) expect(text, request).not.toContain(secret);
     }
   };
 
@@ -273,7 +273,7 @@ test("no answer data appears in any response or page before a part is finished",
   await expect(options(page)).toHaveCount(4);
   await expectNothing();
 
-  // The same search does find each of them once they may be seen.
+  // The same search does find each of them once they may be seen. For the ideas, start-speaking.spec.ts shows it.
   const read = await finishLevelByApi(page, "R", 3);
   for (const [{ id }, secrets, explained] of [
     [heard, listeningSecrets, listening],

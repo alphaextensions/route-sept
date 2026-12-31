@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useContext, useEffect, useState, useSyncExternalStore } from "react";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { unbroken } from "@/components/French";
@@ -14,6 +13,7 @@ import { countWords } from "@/lib/exam/words";
 import { createCheckApi } from "./api";
 import { createDraft } from "./draft";
 import { partPath } from "./parts";
+import { useFeedbackOnce } from "./use-feedback";
 import { wordsText } from "./words-text";
 
 const MINUTES = 8;
@@ -50,7 +50,6 @@ export function WritingPart({
   minWords: number;
   maxWords: number;
 }) {
-  const router = useRouter();
   const [draft] = useState(() =>
     createDraft({ checkId, saved, storage: learnerStorage(userId), api: createCheckApi(userId) }),
   );
@@ -77,15 +76,7 @@ export function WritingPart({
   }, [draft]);
 
   const done = !!state?.done;
-  useEffect(() => {
-    if (!done) return;
-    router.refresh();
-    // Runs once the feedback has taken the place of this page: a screen reader starts at its top.
-    return () => {
-      scrollTo(0, 0);
-      document.querySelector<HTMLElement>("h1[tabindex]")?.focus({ preventScroll: true });
-    };
-  }, [done, router]);
+  useFeedbackOnce(done);
 
   const text = state?.text ?? saved.text;
   const busy = !!state?.submitting || done;

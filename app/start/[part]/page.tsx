@@ -3,12 +3,14 @@ import { notFound, redirect } from "next/navigation";
 import { ForgetDraft } from "@/components/check/ForgetDraft";
 import { LevelPart } from "@/components/check/LevelPart";
 import { isPart, partNames } from "@/components/check/parts";
+import { SpeakingFeedback } from "@/components/check/SpeakingFeedback";
+import { SpeakingPart } from "@/components/check/SpeakingPart";
 import { WritingFeedback } from "@/components/check/WritingFeedback";
 import { WritingPart } from "@/components/check/WritingPart";
 import { requireUser } from "@/lib/auth";
 import { getDraft, latestCheck, WRITING_TASK } from "@/lib/checks/service";
 import type { Check } from "@/lib/checks/types";
-import { getWritingTask } from "@/lib/content";
+import { getInterview, getOpinion, getWritingTask } from "@/lib/content";
 import { itemIds, levelMinutes } from "@/lib/exam/sets";
 
 export async function generateMetadata({ params }: PageProps<"/start/[part]">): Promise<Metadata> {
@@ -22,8 +24,9 @@ export default async function PartPage({ params }: PageProps<"/start/[part]">) {
   const { part } = await params;
   if (!isPart(part)) notFound();
   const check = await latestCheck(user.id);
-  if (!check || part === "speaking") redirect("/start");
+  if (!check) redirect("/start");
   if (part === "writing") return <Writing userId={user.id} check={check} />;
+  if (part === "speaking") return <Speaking userId={user.id} check={check} />;
 
   const { attemptId, right } = check[part];
   if (right !== null) redirect(`/results/${attemptId}`);
@@ -62,6 +65,25 @@ async function Writing({ userId, check }: { userId: string; check: Check }) {
       prompt={task.prompt}
       minWords={task.minWords}
       maxWords={task.maxWords}
+    />
+  );
+}
+
+function Speaking({ userId, check }: { userId: string; check: Check }) {
+  const interview = getInterview("i3")!;
+  const opinion = getOpinion("t1")!;
+  if (check.speaking) return <SpeakingFeedback speaking={check.speaking} opinion={opinion} />;
+  if (check.current !== "speaking") redirect("/start");
+  // The browser gets only what it shows: the ideas for and against come at the end.
+  return (
+    <SpeakingPart
+      key={check.id}
+      userId={userId}
+      checkId={check.id}
+      questions={{
+        i3: { text: interview.question, audio: `/${interview.audio}` },
+        t1: { text: opinion.question, audio: `/${opinion.audio}` },
+      }}
     />
   );
 }
