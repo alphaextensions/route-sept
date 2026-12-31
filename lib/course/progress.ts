@@ -67,6 +67,18 @@ export async function getProgress(userId: string): Promise<Map<string, Progress>
   return new Map(data.map((row) => [row.lesson_id, progressOf(row)]));
 }
 
+/** One lesson, or null when the learner hasn't begun it. */
+export async function getLessonProgress(userId: string, lessonId: string): Promise<Progress | null> {
+  const { data, error } = await createAdminClient()
+    .from("lesson_progress")
+    .select(COLUMNS)
+    .eq("user_id", userId)
+    .eq("lesson_id", lessonId)
+    .maybeSingle<Row>();
+  if (error) throw databaseFault(error);
+  return data && progressOf(data);
+}
+
 /**
  * Merges what a device knows into the learner's progress: the furthest step and the better of two answers are kept, so
  * a late or repeated save does no harm. One from a run before the current one changes nothing: the learner has started
@@ -152,4 +164,16 @@ export async function getWork(userId: string, lessonId: string, stepId: string):
     .maybeSingle<Work>();
   if (error) throw databaseFault(error);
   return data;
+}
+
+/** Every text of the lesson that is saved, by writing step. */
+export async function getWorks(userId: string, lessonId: string): Promise<Record<string, Work>> {
+  const { data, error } = await createAdminClient()
+    .from("lesson_work")
+    .select("step_id, body, rev, writer")
+    .eq("user_id", userId)
+    .eq("lesson_id", lessonId)
+    .overrideTypes<(Work & { step_id: string })[], { merge: false }>();
+  if (error) throw databaseFault(error);
+  return Object.fromEntries(data.map(({ step_id, body, rev, writer }) => [step_id, { body, rev, writer }]));
 }

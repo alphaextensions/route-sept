@@ -8,7 +8,7 @@ import { stepNames } from "../step-names";
 import { CheckButtons, Feedback, StepTitle, useMark, type MarkedProps } from "./parts";
 
 const Item = ({ text, language }: { text: string; language: Language }) =>
-  language === "fr" ? <span lang="fr">{unbroken(text)}</span> : <span>{withFrench(text)}</span>;
+  language === "fr" ? <span lang="fr">{unbroken(text)}</span> : <span lang="en">{withFrench(text)}</span>;
 
 /**
  * One left item is open at a time, with the right items under it. Pressing one opens the next left item. One that another
@@ -89,6 +89,7 @@ export function Match({ step, seed, answered, onAnswer, onNext }: MarkedProps<Ex
             <li key={i} className={`rounded-xl border-2 ${active ? "border-spruce bg-soft" : "border-control"}`}>
               <button
                 type="button"
+                lang={languages.left[i]}
                 aria-expanded={active}
                 onClick={() => setOpen(active ? null : i)}
                 className="flex min-h-14 w-full cursor-pointer items-center justify-between gap-3 px-4 py-2.5 text-left"
@@ -112,6 +113,8 @@ export function Match({ step, seed, answered, onAnswer, onNext }: MarkedProps<Ex
                       <li key={j}>
                         <button
                           type="button"
+                          // A screen reader says the name of a control in the control's own language.
+                          lang={languages.right[j]}
                           onClick={() => give(i, j)}
                           className={`min-h-12 w-full cursor-pointer rounded-xl border-2 px-3.5 py-2 text-left hover:border-spruce ${taken ? "border-dashed border-control" : holder === i ? "border-spruce bg-background" : "border-line bg-background"}`}
                         >
@@ -119,7 +122,7 @@ export function Match({ step, seed, answered, onAnswer, onNext }: MarkedProps<Ex
                           {taken && (
                             <>
                               {" "}
-                              <span className="block text-sm text-muted">
+                              <span lang="en" className="block text-sm text-muted">
                                 Now with: <Item text={step.pairs[holder].left} language={languages.left[holder]} />
                               </span>
                             </>

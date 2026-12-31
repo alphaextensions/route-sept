@@ -33,6 +33,7 @@ const comparison: [what: string, free: string, premium: string][] = [
   ["Checkpoints", String(free.checkpoints), String(all.checkpoints)],
   ["Writing tasks with a model answer", String(free.writing), String(all.writing)],
   ["Speaking tasks with a sample answer", String(free.speaking), String(all.speaking)],
+  ["Mock exams: four papers each, against the clock", String(free.mocks), String(all.mocks)],
   ["Phrases for spaced review", String(free.phrases), String(all.phrases)],
   ["Daily page and progress", "Yes", "Yes"],
 ];

@@ -17,6 +17,7 @@ import "./landing.css";
 
 const { nclcMinimum } = content;
 const { all, hours } = courseFacts;
+const mockText = all.mocks > 0 && `With premium there ${all.mocks === 1 ? "is a whole mock exam" : `are ${all.mocks} whole mock exams`} too, against the clock.`;
 const papers: Paper[] = [
   { name: "Listening", colour: "var(--listening)", holds: "39 questions in 35 minutes", outOf: 699, minimums: nclcMinimum.listening, example: 470 },
   { name: "Reading", colour: "var(--reading)", holds: "39 questions in 60 minutes", outOf: 699, minimums: nclcMinimum.reading, example: 430 },
@@ -69,7 +70,7 @@ export default function Home() {
         </div>
         <div className="hero-text">
           <h1>
-            Your road to <span className="whitespace-nowrap text-maple">NCLC 7</span>
+            Your road toward <span className="whitespace-nowrap text-maple">NCLC 7</span>
           </h1>
           <p className="mt-5 text-xl leading-snug">
             Practise for TCF Canada the way the exam runs: one listen, a moving clock, then the reason behind every listening and reading answer.
@@ -178,8 +179,9 @@ export default function Home() {
             <h2>The course, one ability at a time</h2>
             <p className="mt-4 text-lg">
               {all.modules} modules and {all.lessons} lessons, about {hours} hours, from B1 toward NCLC 7. Each lesson explains one ability, lets
-              you practise it with instant answers, and ends with a task in the exam’s form.
+              you practise it with instant answers, and ends with a task in the exam’s form.{mockText && ` ${mockText}`}
             </p>
+            <p className="mt-3 text-muted">The course was written and cross-checked with AI assistance, and no French teacher has reviewed it yet.</p>
           </div>
           <CourseRoute />
           <ol className="course-modules mt-10">

@@ -1,15 +1,17 @@
 import "server-only";
+import { cache } from "react";
 import { notFound } from "next/navigation";
 import { call, databaseFault, refuseUnlessOk } from "@/lib/attempts/database";
 import { AttemptError } from "@/lib/attempts/errors";
 import { verifiedUser } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 
-export async function isStaff(userId: string): Promise<boolean> {
+/** Asked once for each page view. */
+export const isStaff = cache(async (userId: string): Promise<boolean> => {
   const { data, error } = await createAdminClient().from("staff").select("user_id").eq("user_id", userId).maybeSingle();
   if (error) throw databaseFault(error);
   return data !== null;
-}
+});
 
 /** For every staff page and every staff action. Anyone else, signed in or not, is told that there is no such page. */
 export async function requireStaff(): Promise<{ id: string; email: string }> {

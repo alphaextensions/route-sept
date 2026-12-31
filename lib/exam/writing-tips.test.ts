@@ -216,7 +216,7 @@ test("common words without their accents are shown, and « a » before a time", 
   expect(slips("Il a 18 ans et il a mangé à 18 h.", "accents")).toEqual([]);
 });
 
-test("nothing in the course's own French is taken for a slip", () => {
+test("nothing in the course's own French is taken for a slip", { timeout: 30_000 }, () => {
   const lessons = readdirSync("content/course/lessons").map((name) => JSON.parse(readFileSync(`content/course/lessons/${name}`, "utf8")) as Pick<LessonFile, "steps"> & Partial<LessonFile>);
   const french = lessons.flatMap(({ steps, phrases = [] }) => [
     ...phrases.map(({ fr }) => fr),

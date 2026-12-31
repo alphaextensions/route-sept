@@ -14,11 +14,12 @@ import { formatDay } from "@/lib/format-date";
 import { emptyOutbox, isAnswered, reviewKey, type OutboxItem, type ReviewAnswer } from "./outbox";
 import { PhraseList } from "./PhraseList";
 import { HearPhrase } from "./SpeakButton";
+import { focusFromTop } from "./show-box";
 import { speaker } from "./speak-text";
 import { createCourseOutbox, UnsentNotice } from "./UnsentWork";
 import { useLearnerDay } from "./use-local-day";
 
-export type Phrase = Pick<Card, "id" | "fr" | "en" | "due" | "stage">;
+export type Phrase = Pick<Card, "id" | "fr" | "en" | "due" | "stage"> & { /** Other forms that are as right. */ also?: string[] };
 type DeckProps = {
   userId: string;
   /** Another one each time the server has made the page. */
@@ -217,6 +218,8 @@ function Question({ card, first, last, onBegin, onAnswer, onNext }: {
   onNext: () => void;
 }) {
   const [mark, setMark] = useState<Mark>("open");
+  /** What the learner's own words are compared with: the phrase, or another right form of it. */
+  const [form, setForm] = useState(card.fr);
   const [typed, setTyped] = useState("");
   const [hint, setHint] = useState("");
   const box = useRef<HTMLTextAreaElement>(null);
@@ -235,7 +238,8 @@ function Question({ card, first, last, onBegin, onAnswer, onNext }: {
     if (answered) return;
     if (!typed.trim()) return setHint("Type what you remember first, or choose “Show me”.");
     setHint("");
-    const given = checkPhrase(typed, card.fr);
+    const { mark: given, form } = checkPhrase(typed, card.fr, card.also);
+    if (given !== "wrong") setForm(form);
     if (mark === "almost") {
       if (given === "right") setMark("corrected");
       else setHint("Not the same yet. Compare it with the phrase above, letter by letter.");
@@ -280,7 +284,7 @@ function Question({ card, first, last, onBegin, onAnswer, onNext }: {
           <div className="note grid gap-1">
             <p className="font-bold">Almost: only the accents are missing or different.</p>
             <p lang="fr" className="text-lg font-bold">
-              {unbroken(card.fr)}
+              {unbroken(form)}
             </p>
             <p>Correct your answer below. It counts as known either way.</p>
           </div>
@@ -319,7 +323,7 @@ function Question({ card, first, last, onBegin, onAnswer, onNext }: {
       </div>
 
       {answered ? (
-        <Answer mark={mark} card={card} last={last} onNext={onNext} onAnswer={onAnswer} />
+        <Answer mark={mark} form={form} card={card} last={last} onNext={onNext} onAnswer={onAnswer} />
       ) : (
         <div className="grid gap-3">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
@@ -348,8 +352,9 @@ function Question({ card, first, last, onBegin, onAnswer, onNext }: {
 const titles = { right: "Right", corrected: "Now it’s right", wrong: "Not the same phrase", shown: "Here it is" };
 
 /** The phrase in French, what happens to it, and the way on. It takes the focus, which also reads it out. */
-function Answer({ mark, card, last, onNext, onAnswer }: {
+function Answer({ mark, form, card, last, onNext, onAnswer }: {
   mark: "right" | "corrected" | "wrong" | "shown";
+  form: string;
   card: Phrase;
   last: boolean;
   onNext: () => void;
@@ -358,9 +363,9 @@ function Answer({ mark, card, last, onNext, onAnswer }: {
   const box = useRef<HTMLDivElement>(null);
   const next = useRef<HTMLButtonElement>(null);
   useEffect(() => {
-    box.current!.focus();
-    // After a long phrase the way on would be out of sight.
+    // The way on first, as after a long phrase it would be out of sight. What was right matters more, so that comes last.
     next.current!.scrollIntoView({ block: "nearest" });
+    focusFromTop(box.current!);
   }, []);
   const known = mark === "right" || mark === "corrected";
   const { days } = nextStage(card.stage, known);
@@ -376,7 +381,6 @@ function Answer({ mark, card, last, onNext, onAnswer }: {
         tabIndex={-1}
         role="group"
         aria-labelledby="result"
-        aria-describedby="answer"
         className={`grid scroll-my-6 gap-3 rounded-2xl border-2 bg-soft px-4 py-4 sm:px-5 ${known ? "border-spruce" : "border-control"}`}
       >
         <h3 id="result" className="flex items-center gap-2.5 font-display text-xl font-extrabold">
@@ -387,13 +391,14 @@ function Answer({ mark, card, last, onNext, onAnswer }: {
           </span>
           {titles[mark]}
         </h3>
-        <div id="answer" className="grid gap-3">
+        <div className="grid gap-3">
           <div className="flex items-center justify-between gap-4">
             <p lang="fr" className="text-xl font-bold">
               {unbroken(card.fr)}
             </p>
             <HearPhrase fr={card.fr} />
           </div>
+          {known && form !== card.fr && <p>Your form is right too. This is the one in the lesson.</p>}
           <p className="text-muted">
             {known
               ? `It comes back in ${days} days.`

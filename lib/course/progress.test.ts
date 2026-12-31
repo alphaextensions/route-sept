@@ -5,7 +5,7 @@ import type { Step } from "@/content/course/steps";
 import { call } from "@/lib/attempts/database";
 import { atOnce, givePremium, newUser } from "@/lib/attempts/test-session";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { getProgress, getWork, restartLesson, saveStep, saveWork, type Answers } from "./progress";
+import { getLessonProgress, getProgress, getWork, getWorks, restartLesson, saveStep, saveWork, type Answers } from "./progress";
 
 /** Changes the lessons' steps, as an edited file does. */
 const edit = vi.hoisted(() => ({ steps: undefined as ((steps: Step[]) => Step[]) | undefined }));
@@ -305,4 +305,23 @@ test("the database refuses a negative step, missing values and a revision that i
     await expect(saveText(from(LAPTOP, "Salut", rev, base))).rejects.toThrow(INVALID_PARAMETER);
   }
   expect(await getWork(a, LESSON, "w1")).toBeNull();
+});
+
+test("a paper of a mock exam is saved like a lesson: its result, its best one, no phrases, and only with premium", async () => {
+  const ids = Array.from({ length: 39 }, (_, i) => `q${i + 1}`);
+  const end = (run: number, right: number) => saveStep(a, "x01-listening", { run, step: 39, answers: scored(ids, right), done: true }, DAY, NOW);
+  await expect(end(1, 20)).rejects.toMatchObject({ code: "LOCKED" });
+  await givePremium(a);
+  expect(await end(1, 20)).toMatchObject({ firstRight: 20, marked: 39, runMarked: 39 });
+  expect(await cards()).toEqual([]);
+  await restartLesson(a, "x01-listening", 1, LATER);
+  expect(await end(2, 11)).toMatchObject({ run: 2, runFirstRight: 11, firstRight: 20 });
+  // Nobody marks writing, so it has no result, only what was done.
+  const done = { right: true, tries: 1 };
+  expect(await saveStep(a, "x01-writing", { run: 1, step: 3, answers: { w1: done }, done: true }, DAY, NOW)).toMatchObject({ answers: { w1: done }, marked: 0 });
+  await saveWork(a, "x01-writing", "w1", { body: "Salut", rev: 1, base: 0, writer: randomUUID() });
+  expect(await getWorks(a, "x01-writing")).toMatchObject({ w1: { body: "Salut", rev: 1 } });
+  expect(await getWorks(b, "x01-writing")).toEqual({});
+  expect(await getLessonProgress(a, "x01-writing")).toMatchObject({ step: 3 });
+  expect(await getLessonProgress(b, "x01-writing")).toBeNull();
 });

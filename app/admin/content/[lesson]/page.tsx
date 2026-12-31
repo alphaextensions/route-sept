@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { isMarked } from "@/content/course/steps";
 import { withFrench } from "@/components/French";
 import { count, Facts, percent } from "@/components/admin/parts";
 import { StepPreview } from "@/components/admin/StepPreview";
@@ -8,18 +9,19 @@ import { lessonName, lessonPath } from "@/lib/admin/lessons";
 import { lessonResults, openReportsOf, stepResults } from "@/lib/admin/service";
 import { requireStaff } from "@/lib/admin/staff";
 import { staffTitle } from "@/lib/admin/title";
-import { getLesson, lessonOrder } from "@/lib/course/content";
+import { getLesson, getPaper, lessonOrder } from "@/lib/course/content";
 
 export const generateMetadata = staffTitle("A lesson");
 
 export default async function LessonPreviewPage({ params }: PageProps<"/admin/content/[lesson]">) {
   await requireStaff();
   const id = (await params).lesson;
-  const lesson = getLesson(id);
+  const paper = getPaper(id);
+  const lesson = getLesson(id) ?? (paper && { ...paper, goal: "One paper of a mock exam, for learners with premium.", markedSteps: paper.steps.filter(isMarked).length });
   if (!lesson) notFound();
   const [results, steps, reports] = await Promise.all([lessonResults([id]), stepResults(id), openReportsOf(id)]);
   const result = results.get(id);
-  const next = lessonOrder.slice(lessonOrder.indexOf(id) + 1).find((other) => getLesson(other));
+  const next = !paper && lessonOrder.slice(lessonOrder.indexOf(id) + 1).find((other) => getLesson(other));
   return (
     <main className="flex flex-col gap-8">
       <div>

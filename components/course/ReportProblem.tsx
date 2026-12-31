@@ -16,8 +16,15 @@ const messages: Partial<Record<FailureReason, string>> = {
 const FAILED = "We couldn’t send your report. Your note is still here: try again in a moment.";
 
 /** A quiet way to say that something in a step is wrong. Mount a new one for each step. */
-export function ReportProblem({ onReport }: { onReport: (note: string) => Promise<"ok" | "open"> }) {
-  const [note, setNote] = useState("");
+export function ReportProblem({ first = "", onNote, onReport }: {
+  /** What the learner had written here before they went to another step. */
+  first?: string;
+  onNote?: (note: string) => void;
+  onReport: (note: string) => Promise<"ok" | "open">;
+}) {
+  const [note, setNote] = useState(first);
+  /** Only at first: the learner opens and closes it from then on. */
+  const [open] = useState(first !== "");
   const [sending, setSending] = useState(false);
   const [outcome, setOutcome] = useState<"ok" | "open" | null>(null);
   const [failure, setFailure] = useState<FailureReason | null>(null);
@@ -30,13 +37,14 @@ export function ReportProblem({ onReport }: { onReport: (note: string) => Promis
     setFailure(null);
     try {
       setOutcome(await onReport(note));
+      onNote?.("");
     } catch (error) {
       setFailure(error instanceof ApiError ? error.reason : "unreachable");
     }
     setSending(false);
   }
   return (
-    <details className="text-muted">
+    <details open={open} className="text-muted">
       <summary className="inline-flex min-h-11 cursor-pointer list-none items-center text-sm underline underline-offset-4 [&::-webkit-details-marker]:hidden">
         Report a problem with this step
       </summary>
@@ -59,7 +67,10 @@ export function ReportProblem({ onReport }: { onReport: (note: string) => Promis
             id="problem"
             rows={3}
             value={note}
-            onChange={({ target }) => setNote(target.value)}
+            onChange={({ target }) => {
+              setNote(target.value);
+              onNote?.(target.value);
+            }}
             maxLength={NOTE_MAX_LENGTH}
             className="field w-full py-2"
           />

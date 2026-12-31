@@ -21,6 +21,8 @@ function count(modules: Module[]) {
     phrases: all.reduce((sum, { phrases }) => sum + phrases.length, 0),
     writing: steps("write"),
     speaking: steps("speak"),
+    /** They are premium, whatever module they stand after. */
+    mocks: modules.some(({ free }) => !free) ? course.mocks.length : 0,
   };
 }
 

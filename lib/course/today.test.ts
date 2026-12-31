@@ -75,3 +75,12 @@ test("a free learner who has finished every open lesson has only locked ones lef
   expect(data.lessons).toEqual([]);
   expect(data.plans[TODAY]).toMatchObject({ next: null, lessonsLeft: 0, lockedLeft: 1 });
 });
+
+test("a checkpoint that wasn't passed is told apart, and skipped tasks wait", async () => {
+  const answers = { ...Object.fromEntries(Array.from({ length: 12 }, (_, i) => [`g${i + 1}`, { right: i < 7, tries: 1 }])) };
+  await saveStep(a, "m01-check", { run: 1, step: 12, answers, done: true }, TODAY, NOW);
+  await saveStep(a, "m01-l1", { run: 1, step: 11, answers: { w1: { right: false, tries: 1 } }, done: true }, TODAY, NOW);
+  const { finished, skipped } = await loadToday(a, NOW);
+  expect(finished.map(({ failed }) => failed)).toEqual([undefined, { firstRight: expect.any(Number), marked: 12 }]);
+  expect(skipped).toEqual([{ id: "m01-l1", title: expect.any(String), count: 1 }]);
+});

@@ -1,5 +1,4 @@
 import { useEffect, useEffectEvent, useRef, useState } from "react";
-import { ChooseText, TextConflict } from "@/components/check/ChooseText";
 import { createDraft } from "@/components/check/draft";
 import { TextBox } from "@/components/check/TextBox";
 import { passedChecks, tipsForWriting, WRITING_CHECKS_LIMIT } from "@/components/check/tip-text";
@@ -14,11 +13,11 @@ import { countWords } from "@/lib/exam/words";
 import type { CourseApi } from "../api";
 import { Checklist } from "../Checklist";
 import { workKey } from "../outbox";
-import { SaveNotice } from "../SaveNotice";
 import { StepClock } from "../StepClock";
 import { saveText } from "../save-text";
 import { stepNames } from "../step-names";
-import { Continue, MainAction, StepTitle, type StepProps } from "./parts";
+import { TextTrouble } from "../TextTrouble";
+import { Continue, StepTitle, type StepProps } from "./parts";
 
 const forms = { 1: "A message", 2: "An article", 3: "Two opinions, then yours" };
 
@@ -101,23 +100,9 @@ export function Write({
           <p className="text-muted">{state && saveText(unsent, stuck)}</p>
         </TextBox>
       )}
-      <div role="status" className="empty:sr-only">
-        {notice && <SaveNotice notice={notice} work="Your text is" />}
-      </div>
-      <div role="alert" className="empty:sr-only">
-        {other && <TextConflict ref={conflict} name="text" />}
+      <TextTrouble draft={draft} state={state} text={text} box={box} conflict={conflict}>
         {empty && !text.trim() && <p>There is no text yet. Write a few sentences first{backTo ? "" : ", or skip this task for now"}.</p>}
-      </div>
-      {other && (
-        <ChooseText
-          text={text}
-          other={other.text}
-          onChoose={(choice) => {
-            draft.choose(choice);
-            box.current?.focus();
-          }}
-        />
-      )}
+      </TextTrouble>
       {done ? (
         <>
           <Tips tips={tipsForWriting(text, step)} passed={passedChecks(text, step)}>
@@ -129,11 +114,10 @@ export function Write({
         </>
       ) : (
         <div className="step-row flex flex-wrap items-center gap-x-5 gap-y-2">
-          <MainAction>
-            <button type="button" onClick={finish} disabled={!state} className="btn max-sm:w-full">
-              I’m done writing
-            </button>
-          </MainAction>
+          {/* It doesn't stay in sight as in other steps: it would cover the task and the text. */}
+          <button type="button" onClick={finish} disabled={!state} className="btn max-sm:w-full">
+            I’m done writing
+          </button>
           {!backTo && (
             <button type="button" onClick={onSkip} className="link cursor-pointer">
               Skip this task for now
@@ -145,9 +129,9 @@ export function Write({
   );
 }
 
-export const ModelAnswer = ({ text, children }: { text: string; children: string }) => (
-  <section aria-labelledby="model" className="panel p-5 sm:p-8">
-    <h3 id="model" className="font-display text-2xl font-extrabold">
+export const ModelAnswer = ({ text, id = "model", of, children }: { text: string; id?: string; /** The id of a heading that says which task this is, when a page has several. */ of?: string; children: string }) => (
+  <section aria-labelledby={of ? `${of} ${id}` : id} className="panel p-5 sm:p-8">
+    <h3 id={id} className="font-display text-2xl font-extrabold">
       A model answer
     </h3>
     <p className="mt-2 text-muted">{children}</p>

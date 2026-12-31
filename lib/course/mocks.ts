@@ -1,0 +1,45 @@
+import type { Answers, Progress } from "./progress";
+import type { Mock, Paper } from "./content";
+import type { Result } from "./result";
+
+export type PaperRow = Mock["papers"][number] & {
+  /** The latest run is finished. */
+  done: boolean;
+  /** The best run's result. Null in writing and speaking, which nobody marks. */
+  result: Result | null;
+  /** Tasks done in the latest finished run, in writing and speaking. */
+  tasks: number | null;
+};
+export type MockRow = Omit<Mock, "papers"> & { papers: PaperRow[]; done: number };
+
+function rowOf(paper: Mock["papers"][number], progress: Progress | undefined): PaperRow {
+  if (!progress?.doneAt) return { ...paper, done: false, result: null, tasks: null };
+  const { firstRight, marked, answers, runMarked } = progress;
+  return {
+    ...paper, done: true,
+    result: marked ? { firstRight: firstRight!, marked } : null,
+    tasks: marked || runMarked === null ? null : Object.values(answers).filter(({ right }) => right).length,
+  };
+}
+export const mockRows = (mocks: Mock[], progress: Map<string, Progress>): MockRow[] =>
+  mocks.map((mock) => {
+    const papers = mock.papers.map((paper) => rowOf(paper, progress.get(paper.id)));
+    return { ...mock, papers, done: papers.filter(({ done }) => done).length };
+  });
+
+/** "31 of 39 right", "3 of 3 tasks done", "35 minutes". */
+export function paperStanding({ skill, done, result, tasks, minutes }: PaperRow): string {
+  if (result) return `Done: ${result.firstRight} of ${result.marked} right`;
+  if (done) return tasks === null ? "Done" : `Done: ${tasks} of 3 tasks`;
+  return skill === "speaking" ? `About ${minutes} minutes` : `${minutes} minutes`;
+}
+
+export const THIRDS = ["The easier third", "The middle third", "The harder third"] as const;
+/** The questions go from easier to harder, so each third of the paper says something of its own. */
+export function byThird(steps: Pick<Paper["steps"][number], "id">[], answers: Answers) {
+  const size = Math.ceil(steps.length / 3);
+  return THIRDS.map((name, i) => {
+    const own = steps.slice(i * size, (i + 1) * size);
+    return { name, first: i * size + 1, last: i * size + own.length, right: own.filter(({ id }) => answers[id]?.right).length, total: own.length };
+  });
+}

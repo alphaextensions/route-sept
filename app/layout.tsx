@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { headers } from "next/headers";
 import Link from "next/link";
 import { Disclaimer } from "@/components/Disclaimer";
+import { SkipLink } from "@/components/SkipLink";
 import { SiteNav } from "@/components/SiteNav";
 import { NONCE_HEADER } from "@/lib/content-policy";
 import { SESSION_FLAG } from "@/lib/supabase/session-cookie";
@@ -48,6 +49,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="flex min-h-full flex-col font-sans">
         <header className="site-header flex items-center justify-between gap-4 border-b border-line px-5">
+          <SkipLink />
           <Link href="/" className="inline-flex min-h-16 items-center gap-2.5 font-display text-xl font-extrabold">
             {/* A compass whose north is NCLC 7. */}
             <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">

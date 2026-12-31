@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { markQuoted, unbroken, withFrench } from "@/components/French";
 import type { Step } from "@/content/course/steps";
-import { languagesOf } from "@/lib/course/language";
+import { questionLang, questionText, Script } from "../Script";
 import { SpeakButton, useVoice } from "../SpeakButton";
 import { speaker } from "../speak-text";
 import { stepNames } from "../step-names";
@@ -26,7 +25,7 @@ export function Listen({ step, seed, answered, onAnswer, onNext }: MarkedProps<E
   const noVoice = voice === "no" && !heard;
   const text = noVoice || reading || checked;
   const open = heard || noVoice || reading;
-  const french = languagesOf([step.question])[0] === "fr";
+  const french = questionLang(step.question) === "fr";
   function goToQuestion() {
     if (asked.current) return;
     asked.current = true;
@@ -46,20 +45,7 @@ export function Listen({ step, seed, answered, onAnswer, onNext }: MarkedProps<E
     goToQuestion();
   }
 
-  const twoVoices = new Set(step.script.map((line) => line.voice)).size > 1;
-  const script = (
-    <div className="note grid gap-3 py-4">
-      {step.script.map(({ voice, text }, i) => (
-        <p key={i} className="text-lg leading-relaxed">
-          {twoVoices && <span className="block text-sm text-muted">{voice === "F" ? "Woman" : "Man"}</span>}
-          <span lang="fr" className="whitespace-pre-line">
-            {checked ? markQuoted(text, step.why) : unbroken(text)}
-          </span>
-        </p>
-      ))}
-      {checked && step.why.includes("«") && <p className="text-sm text-muted">The marked words are the ones quoted in the explanation.</p>}
-    </div>
-  );
+  const script = <Script lines={step.script} why={checked ? step.why : undefined} />;
 
   return (
     <>
@@ -100,7 +86,7 @@ export function Listen({ step, seed, answered, onAnswer, onNext }: MarkedProps<E
         lang={open && french ? "fr" : undefined}
         className={`scroll-mt-6 font-display text-xl font-extrabold ${open ? "" : "text-muted"}`}
       >
-        {!open ? "Four possible answers. The question comes after the recording." : french ? unbroken(step.question) : withFrench(step.question)}
+        {!open ? "Four possible answers. The question comes after the recording." : questionText(step.question)}
       </h3>
       <Options
         id="question"

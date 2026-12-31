@@ -305,3 +305,12 @@ test("a task that was skipped is remembered, and doing it later puts that right;
   expect(api.row().answers).toEqual({ w1: { right: true, tries: 2 } });
   expect(session.getState().result).toEqual({ firstRight: 0, marked: 2 });
 });
+
+test("a paper of a mock exam ends with all its answers at once", async () => {
+  const { session, api } = open();
+  session.finish({ c1: FIRST, c2: WRONG, gone: FIRST });
+  expect(session.getState()).toMatchObject({ position: steps, done: true, result: { firstRight: 1, marked: 2 } });
+  await settle();
+  expect(api.calls).toEqual([{ run: 1, step: steps, answers: { c1: FIRST, c2: WRONG }, done: true }]);
+  expect(session.getState().unsaved).toBe(false);
+});

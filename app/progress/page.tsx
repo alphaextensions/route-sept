@@ -13,6 +13,7 @@ import { latestCheck, latestFinishedCheck, WRITING_TASK } from "@/lib/checks/ser
 import { getWritingTask } from "@/lib/content";
 import { hasPremium } from "@/lib/course/access";
 import { course } from "@/lib/course/content";
+import { mockRows } from "@/lib/course/mocks";
 import { courseOverview } from "@/lib/course/overview";
 import { getProgress } from "@/lib/course/progress";
 import { formatDate } from "@/lib/format-date";
@@ -65,7 +66,7 @@ export default async function ProgressPage({ searchParams }: PageProps<"/progres
                 <div className="h-full rounded-full bg-spruce" style={{ width: `${(inCourse.done / inCourse.total) * 100}%` }} />
               </div>
             </div>
-            <SkillResults modules={inCourse.modules} />
+            <SkillResults modules={inCourse.modules} mocks={mockRows(course.mocks, lessons)} />
             <Link href="/learn" prefetch={false} className="link">
               See every lesson
             </Link>

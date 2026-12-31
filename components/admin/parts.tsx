@@ -16,7 +16,7 @@ export const LastDay = ({ iso }: { iso: string }) => <time dateTime={iso}>{forma
 /** Who did something, as far as the record says. */
 export const ByWhom = ({ by }: { by: By | null }) => by && <> by {by.email ?? "a deleted account"}</>;
 
-export const learnerPath = (id: string) => `/admin/learners/${id}`;
+const learnerPath = (id: string) => `/admin/learners/${id}`;
 /** An email, as the way to that learner's page. */
 export const LearnerLink = ({ id, email }: { id: string; email: string }) => (
   <Link href={learnerPath(id)} prefetch={false} className="link min-w-0 wrap-anywhere">

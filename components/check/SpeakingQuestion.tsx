@@ -19,6 +19,9 @@ type Phase =
   | "answering"
   | "answered";
 
+/** A recording in this page's memory, to play later. */
+export type KeptRecording = { url: string; release: () => void };
+
 const HIDDEN_START_MS = 2_000;
 
 /** More than asking one question can take, so that the recorder never stops before the last answer. */
@@ -47,6 +50,7 @@ export function SpeakingQuestion({
   ideas,
   skip,
   afterwards,
+  exam = false,
 }: {
   title: string;
   /** Its level on the page. */
@@ -67,7 +71,10 @@ export function SpeakingQuestion({
   busy: boolean;
   /** The words on the button that goes on. */
   next: string;
-  onNext: (speech: Speech | null) => void;
+  /** `kept`: in an exam, the recording is now the caller's to release. */
+  onNext: (speech: Speech | null, kept: KeptRecording | null) => void;
+  /** One take, and no playback before the end of the exam. A recording that failed can be made again. */
+  exam?: boolean;
   /** Shown until the learner has answered. */
   ideas?: ReactNode;
   /** A way on without an answer, until there is one. */
@@ -215,6 +222,12 @@ export function SpeakingQuestion({
     setPhase("answered");
   }
 
+  function goOn() {
+    const recorder = exam && take?.url ? kept.current : null;
+    if (recorder) kept.current = null;
+    onNext(take?.speech ?? null, recorder && { url: take!.url, release: recorder.release });
+  }
+
   const waiting = phase === "ready" || phase === "refused";
   const speaking = phase === "recording" || phase === "answering";
   const over = phase === "recorded" || phase === "answered";
@@ -344,19 +357,19 @@ export function SpeakingQuestion({
       )}
       {over ? (
         <>
-          <div className="flex flex-wrap gap-3">
+          {(!exam || (!take?.url && !aloud)) && <div className="flex flex-wrap gap-3">
             {take?.url && <SoundButton key={take.url} src={take.url} label="Play my recording" onFail={setSoundFailed} />}
             <button type="button" onClick={microphone ? record : answerAloud} className="btn btn-quiet px-4">
               {microphone ? "Record again" : "Answer again"}
             </button>
             {tryAgain}
-          </div>
+          </div>}
           {afterwards?.(take?.speech ?? null)}
           <div className="step-main">
             <button
               type="button"
               onClick={() => {
-                if (!busy) onNext(take?.speech ?? null);
+                if (!busy) goOn();
               }}
               aria-disabled={busy}
               className="btn aria-disabled:cursor-default max-sm:w-full"
@@ -367,7 +380,8 @@ export function SpeakingQuestion({
         </>
       ) : (
         <div className="step-row flex flex-wrap items-center gap-3">
-          <div className="step-main max-sm:w-full">
+          {/* In sight while the learner speaks. Before that it would cover the task. */}
+          <div className={speaking || waits ? "step-main max-sm:w-full" : "max-sm:w-full"}>
             {/* One button through all of this, so that it keeps the focus. */}
             <button ref={main} type="button" onClick={press} aria-disabled={waits} className="btn aria-disabled:cursor-default max-sm:w-full">
               {name}

@@ -4,6 +4,7 @@ import { withFrench } from "@/components/French";
 import type { courseOverview, LessonRow } from "@/lib/course/overview";
 import { neededToPass } from "@/lib/course/result";
 import { minutesText } from "@/lib/course/time";
+import type { MockRow } from "@/lib/course/mocks";
 import { ModulePanel } from "./ModulePanel";
 
 const icon = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 3, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true } as const;
@@ -56,7 +57,7 @@ function Lesson({ lesson, locked, current }: { lesson: LessonRow; locked: boolea
 }
 
 /** The whole course with the learner's progress, and one way on. */
-export function CourseMap({ overview, children }: { overview: ReturnType<typeof courseOverview>; children?: ReactNode }) {
+export function CourseMap({ overview, mocks, children }: { overview: ReturnType<typeof courseOverview>; mocks: MockRow[]; children?: ReactNode }) {
   const { modules, current, done, total } = overview;
   const locked = modules.filter((module) => module.locked).length;
   /** The one to go on with; when all that is open is done, the last open one. */
@@ -70,6 +71,10 @@ export function CourseMap({ overview, children }: { overview: ReturnType<typeof 
           <p className="mt-3 text-lg">
             {modules.length} modules toward <strong className="text-maple">NCLC 7</strong> in all four skills. Take them in order, or open the one
             you need.
+          </p>
+          <p className="mt-2 text-muted">
+            The people, documents, studies and figures in the lessons are invented for practice. They are not real facts or rules, unless a lesson
+            is about the exam itself.
           </p>
         </div>
         {children}
@@ -121,6 +126,17 @@ export function CourseMap({ overview, children }: { overview: ReturnType<typeof 
                 ))}
               </ul>
             </ModulePanel>
+            {mocks
+              .filter(({ after }) => after === module.id)
+              .map((mock) => (
+                <Link key={mock.id} href={`/learn/${mock.id}`} prefetch={false} className="panel mt-4 grid min-h-20 content-center border-dashed px-4 py-4 hover:border-spruce hover:bg-soft sm:px-6">
+                  <span className="font-display text-lg font-extrabold sm:text-xl">{mock.title}</span>{" "}
+                  <span className="text-sm text-muted">
+                    Four papers against the clock, as in TCF Canada. {mock.done} of {mock.papers.length} done
+                    {module.locked && ". Premium"}
+                  </span>
+                </Link>
+              ))}
           </li>
         ))}
       </ol>

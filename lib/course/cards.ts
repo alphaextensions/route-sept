@@ -1,8 +1,7 @@
 import "server-only";
-import { databaseFault } from "@/lib/attempts/database";
+import { call, databaseFault } from "@/lib/attempts/database";
 import { AttemptError } from "@/lib/attempts/errors";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { everyRow } from "@/lib/supabase/every-row";
 import { addDays, nextStage, type DueDay } from "./review";
 
 // The admin client skips row level security, so every query names the user.
@@ -27,36 +26,8 @@ export async function dueCards(userId: string, today: string, limit = 20): Promi
   return data;
 }
 
-export async function countDue(userId: string, today: string): Promise<number> {
-  const { count, error } = await createAdminClient()
-    .from("review_cards")
-    .select("*", { count: "exact", head: true })
-    .eq("user_id", userId)
-    .lte("due", today);
-  if (error) throw databaseFault(error);
-  return count ?? 0;
-}
-
 /** The days on which the learner's cards come back, in order. Past days are cards that are still waiting. */
-export async function dueDays(userId: string): Promise<DueDay[]> {
-  const cards = await everyRow((from, to) =>
-    createAdminClient()
-      .from("review_cards")
-      .select("due")
-      .eq("user_id", userId)
-      .order("due")
-      .order("card_id")
-      .range(from, to)
-      .overrideTypes<{ due: string }[], { merge: false }>(),
-  );
-  const days: DueDay[] = [];
-  for (const { due } of cards) {
-    const last = days.at(-1);
-    if (last?.due === due) last.count++;
-    else days.push({ due, count: 1 });
-  }
-  return days;
-}
+export const dueDays = (userId: string): Promise<DueDay[]> => call("due_days", { p_user: userId });
 
 async function cardOrThrow(userId: string, cardId: string): Promise<Card> {
   const { data, error } = await createAdminClient()

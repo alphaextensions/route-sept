@@ -175,6 +175,18 @@ function DayPlan({ data, day }: { data: TodayData; day: string }) {
         </section>
       )}
 
+      {data.mock && (
+        <section aria-labelledby="mock" className="grid gap-3">
+          <div>
+            <h2 id="mock" className="text-2xl">
+              A whole practice exam
+            </h2>
+            <p className="mt-1 text-muted">Four papers against the clock, one at a time if you like. For a day when you have an hour in one piece.</p>
+          </div>
+          <Rows rows={[{ href: `/learn/${data.mock.id}`, title: data.mock.title, time: `${data.mock.done} of ${data.mock.total} papers done` }]} />
+        </section>
+      )}
+
       {data.focus && <Focus focus={data.focus} />}
 
       {data.skipped.length > 0 && (

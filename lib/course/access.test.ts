@@ -65,3 +65,11 @@ test("an unknown lesson and one not written yet are missing for everyone", async
     for (const id of ["m99-l1", "constructor", "", "m02-l2"]) expect(await canOpen(user, id)).toBe("missing");
   }
 });
+
+test("a paper of a mock exam needs premium, and only the ones that are written exist", async () => {
+  await givePremium(b);
+  expect(await canOpen(a, "x01-reading")).toBe("premium");
+  expect(await canOpen(b, "x01-reading")).toBe("ok");
+  expect(await canOpen(b, "x02-reading")).toBe("missing");
+  expect(await canOpen(b, "x01")).toBe("missing");
+});

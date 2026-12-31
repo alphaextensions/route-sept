@@ -21,6 +21,7 @@ test("the whole course is counted from the lesson files", () => {
     phrases: sum(files, ({ phrases }) => phrases.length),
     writing: sum(files, steps("write")),
     speaking: sum(files, steps("speak")),
+    mocks: outline.mocks.length,
   });
   expect(courseFacts.hours).toBe(Math.round(courseFacts.all.minutes / 60));
 });
@@ -36,6 +37,7 @@ test("the free part is counted from the free modules alone", () => {
     phrases: sum(own, ({ phrases }) => phrases.length),
     writing: sum(own, steps("write")),
     speaking: sum(own, steps("speak")),
+    mocks: 0,
   });
   expect(premiumModules).toBe(`${free.length + 1} to ${outline.modules.length}`);
 });

@@ -7,6 +7,7 @@ import { dueDays } from "./cards";
 import { course, getLesson } from "./content";
 import type { DayLesson } from "./day";
 import { focusSkill, modulesFor, type FocusSkill } from "./focus";
+import { mockRows } from "./mocks";
 import { courseOverview, focusModule, type LessonRow, type LessonStanding } from "./overview";
 import { today, type Plan } from "./plan";
 import { getProgress, type Progress } from "./progress";
@@ -32,6 +33,8 @@ export type TodayData = Settings & {
   skipped: { id: string; title: string; count: number }[];
   /** The skill that the initial test found weakest, while its modules aren't all done. `next`: the plan goes to the first of them now. */
   focus: { skill: FocusSkill; modules: { number: number; title: string; locked: boolean }[]; next: boolean; /** Module 1 isn't done yet. */ later: boolean } | null;
+  /** The first whole practice exam that is open, comes after a module that is done, and has papers left. */
+  mock: { id: string; title: string; done: number; total: number } | null;
   /** The initial test: never begun, begun, or finished once (null). */
   test: "new" | "begun" | null;
   /** The learner has done nothing yet, so the test comes before the course. */
@@ -78,6 +81,8 @@ export async function loadToday(userId: string, now = new Date()): Promise<Today
     if (!doneAt || Date.parse(doneAt) < now.getTime() - 2 * DAY_MS) return [];
     return [{ title: kind === "checkpoint" ? `Checkpoint: ${moduleTitle}` : title, minutes: minutes!, doneAt, ...(state === "failed" && { failed: result! }) }];
   });
+  const passed = new Set(modules.filter(({ done, lessons, locked }) => !locked && lessons.length > 0 && done === lessons.length).map(({ id }) => id));
+  const mock = premium ? mockRows(course.mocks, progress).find(({ after, done, papers }) => passed.has(after) && done < papers.length) : undefined;
   const taught = skill ? modulesFor(modules, skill) : [];
 
   const planFor = (day: string) =>
@@ -97,6 +102,7 @@ export async function loadToday(userId: string, now = new Date()): Promise<Today
     focus: skill && taught.some(({ done, lessons }) => done < lessons.length)
       ? { skill, modules: taught.map(({ number, title, locked }) => ({ number, title, locked })), next: target !== null, later: modules[0].done < modules[0].lessons.length }
       : null,
+    mock: mock ? { id: mock.id, title: mock.title, done: mock.done, total: mock.papers.length } : null,
     test: finishedCheck ? null : latest ? "begun" : "new",
     testFirst: !finishedCheck && progress.size === 0,
     shown: shownOf(progress),

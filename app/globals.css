@@ -6,7 +6,7 @@
   --background: #ffffff;
   --soft: #e9f1ee;
   --line: #cbd9d5;
-  --control: #7c918d;
+  --control: #6f8480;
   --text: #0e2326;
   --muted: #45605f;
   --spruce: #134e4a;
@@ -75,6 +75,12 @@
     letter-spacing: -0.015em;
     text-wrap: balance;
   }
+  h1,
+  h2,
+  h3 {
+    /* With wide letter spacing one long word can be wider than a phone. */
+    overflow-wrap: anywhere;
+  }
   h1 {
     font-size: 1.875rem;
   }
@@ -92,6 +98,24 @@
 }
 
 @layer components {
+  /* The first stop on every page, in sight only when it has the focus. */
+  .skip-link {
+    position: absolute;
+    z-index: 30;
+    top: 0.5rem;
+    left: 0.5rem;
+  }
+  .skip-link:not(:focus) {
+    width: 1px;
+    height: 1px;
+    min-height: 0;
+    overflow: hidden;
+    padding: 0;
+    border: 0;
+    margin: 0;
+    box-shadow: none;
+    clip-path: inset(50%);
+  }
   .btn {
     @apply inline-flex min-h-12 cursor-pointer items-center justify-center rounded-2xl border-2 border-spruce bg-spruce px-6 py-2 text-center font-bold text-on-spruce;
     @apply hover:brightness-110 disabled:cursor-default disabled:opacity-60;
@@ -196,6 +220,8 @@ html[data-signed-in] .site-nav-link[aria-current] {
     padding-inline: 0;
     font-size: 0.8125rem;
     line-height: 1.2;
+    text-align: center;
+    overflow-wrap: anywhere;
   }
   html[data-signed-in] .site-nav-link:hover {
     background: none;
@@ -218,12 +244,28 @@ html[data-signed-in] .site-nav-link[aria-current] {
     background: var(--spruce);
     color: var(--on-spruce);
   }
-  /* The end of the page, and whatever has the focus, stay above the bar. */
-  html[data-signed-in] {
-    scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  /* On a very low screen, as at 400% zoom, a fixed bar would take a quarter of the room: there it stands in the header. */
+  @media (max-height: 31.99rem) {
+    html[data-signed-in] .site-nav {
+      position: static;
+      border-top: 0;
+      flex: 1 1 100%;
+    }
+    html[data-signed-in] .site-header {
+      flex-wrap: wrap;
+    }
+    html[data-signed-in] .site-header > :has(.site-nav) {
+      flex: 1 1 100%;
+    }
   }
-  html[data-signed-in] body:not(:has([data-in-test])) {
-    padding-bottom: calc(4.125rem + env(safe-area-inset-bottom));
+  @media (min-height: 32rem) {
+    /* The end of the page, and whatever has the focus, stay above the bar. */
+    html[data-signed-in] {
+      scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+    }
+    html[data-signed-in] body:not(:has([data-in-test])) {
+      padding-bottom: calc(4.125rem + env(safe-area-inset-bottom));
+    }
   }
 }
 

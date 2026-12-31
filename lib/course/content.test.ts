@@ -1,6 +1,7 @@
+import { createHash } from "node:crypto";
 import { describe, expect, test } from "vitest";
 import outline from "@/content/course/course.json";
-import { testCheckpoint, testLesson } from "@/content/course/test-lesson";
+import { testCheckpoint, testLesson, testPaper } from "@/content/course/test-lesson";
 import { course, lessonOrder, loadCourse } from "./content";
 
 describe("the course as bundled", () => {
@@ -65,4 +66,44 @@ test("works with no lesson written", () => {
 
 test("refuses a bundle with a broken lesson", () => {
   expect(() => loadCourse({ course: outline, lessons: { "m01-l1": { ...testLesson(), steps: [] } } })).toThrow();
+});
+
+describe("mock exams", () => {
+  const skills = ["listening", "reading", "writing", "speaking"];
+  const papers = Object.fromEntries(skills.map((skill) => [`x01-${skill}`, testPaper(`x01-${skill}`)]));
+  const load = (papers: object) => loadCourse({ course: outline, lessons: {}, papers });
+
+  test("one appears once its four papers are written, without their content in the outline", () => {
+    const { course, getPaper, getLesson, lessonOrder } = load(papers);
+    expect(course.mocks).toEqual([{
+      id: "x01", title: "Mock exam 1", after: "m08",
+      papers: skills.map((skill, i) => ({ id: `x01-${skill}`, skill, minutes: [35, 60, 60, 12][i] })),
+    }]);
+    expect(getPaper("x01-reading")).toMatchObject({ mockId: "x01", skill: "reading", minutes: 60, phrases: [], steps: papers["x01-reading"].steps });
+    // A paper is no lesson, so nothing that counts lessons counts it.
+    expect(getLesson("x01-reading")).toBeUndefined();
+    expect(lessonOrder).not.toContain("x01-reading");
+    const three = Object.fromEntries(Object.entries(papers).slice(0, 3));
+    expect(load(three).course.mocks).toEqual([]);
+    expect(load(three).getPaper("x01-reading")).toBeUndefined();
+  });
+
+  test("they stand in the order of the course, not of their ids", () => {
+    const both = { ...papers, ...Object.fromEntries(skills.map((skill) => [`x02-${skill}`, testPaper(`x02-${skill}`)])) };
+    const mocks = [{ id: "x01", title: "The later one", after: "m12" }, { id: "x02", title: "The earlier one", after: "m08" }];
+    expect(loadCourse({ course: { ...outline, mocks }, lessons: {}, papers: both }).course.mocks.map(({ id }) => id)).toEqual(["x02", "x01"]);
+  });
+
+  test("every mock exam of the outline is written", () => {
+    expect(course.mocks.map(({ id }) => id)).toEqual(outline.mocks.map(({ id }) => id));
+  });
+});
+
+test("the other right forms of a phrase are found by its card", () => {
+  const lesson = testLesson("m01-l1");
+  const [first, ...rest] = lesson.phrases;
+  const { alsoOf } = loadCourse({ course: outline, lessons: { "m01-l1": { ...lesson, phrases: [{ ...first, also: ["Une autre forme."] }, ...rest] } } });
+  const card = (fr: string) => createHash("md5").update(fr).digest("hex");
+  expect(alsoOf(card(first.fr))).toEqual(["Une autre forme."]);
+  expect(alsoOf(card(rest[0].fr))).toBeUndefined();
 });

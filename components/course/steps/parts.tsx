@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { focusFromTop } from "../show-box";
 import { LessonText } from "../LessonText";
 import type { Mark } from "@/lib/course/answers";
 
@@ -156,7 +157,7 @@ export function Feedback({
   onNext: () => void;
 }) {
   const box = useRef<HTMLDivElement>(null);
-  useEffect(() => box.current!.focus(), []);
+  useEffect(() => focusFromTop(box.current!), []);
   const right = mark === "right";
   return (
     <div className="flex flex-col gap-5">
@@ -165,7 +166,6 @@ export function Feedback({
         tabIndex={-1}
         role="group"
         aria-labelledby="result"
-        aria-describedby="explanation"
         className={`grid scroll-my-6 gap-3 rounded-2xl border-2 bg-soft px-4 py-4 sm:px-5 ${right ? "border-spruce" : "border-control"}`}
       >
         <h3 id="result" className="flex items-center gap-2.5 font-display text-xl font-extrabold">
@@ -176,7 +176,7 @@ export function Feedback({
           </span>
           {titles[mark]}
         </h3>
-        <div id="explanation" className="grid gap-3 empty:hidden">
+        <div className="grid gap-3 empty:hidden">
           {answer}
           {children}
           {why && (

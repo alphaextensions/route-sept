@@ -81,6 +81,8 @@ export function LessonPlayer({
   const left = useSyncExternalStore(outbox.subscribe, outbox.getState, () => emptyOutbox);
   /** The text on the screen can't be sent for now. */
   const [stuck, setStuck] = useState(false);
+  /** Reports that are written and not sent, by step. */
+  const [notes, setNotes] = useState<Record<string, string>>({});
   const screen = useRef<HTMLDivElement>(null);
   const { started, position, run, notice, unsaved } = state;
 
@@ -221,7 +223,7 @@ export function LessonPlayer({
                     </button>
                   )}
                 </div>
-                <ReportProblem key={step.id} onReport={(note) => api.report(step.id, note)} />
+                <ReportProblem key={step.id} first={notes[step.id]} onNote={(note) => setNotes((all) => ({ ...all, [step.id]: note }))} onReport={(note) => api.report(step.id, note)} />
               </div>
             </>
           ) : (

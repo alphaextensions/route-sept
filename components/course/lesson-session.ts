@@ -241,6 +241,10 @@ export function createLessonSession({
       if (!did && current.answers[stepId]) return;
       this.answer(stepId, did);
     },
+    /** Ends a paper of a mock exam: all its answers come at once, because nothing is marked before. */
+    finish(answers: Answers) {
+      change({ answers: known(answers), step: steps, done: true }, { position: steps });
+    },
     /** The first time that only the accents of a typed answer are wrong: it isn't recorded, and can be corrected. */
     slip(stepId: string) {
       refresh();

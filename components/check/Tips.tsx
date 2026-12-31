@@ -15,10 +15,10 @@ export function TipList({ tips }: { tips: ReactNode[] }) {
 }
 
 /** What the automatic checks found, as a section of its own. */
-export function Tips({ tips, passed, children }: { tips: ReactNode[]; /** The checks with nothing to flag, in words. */ passed?: ReactNode; children?: ReactNode }) {
+export function Tips({ tips, passed, of, children }: { tips: ReactNode[]; /** The id of a heading that says which task this is about, when a page has several. */ of?: string; /** The checks with nothing to flag, in words. */ passed?: ReactNode; children?: ReactNode }) {
   const id = useId();
   return (
-    <section aria-labelledby={id} className="panel flex flex-col gap-3 p-6 sm:p-8">
+    <section aria-labelledby={of ? `${of} ${id}` : id} className="panel flex flex-col gap-3 p-6 sm:p-8">
       <h2 id={id} className="text-2xl">
         {tipsTitle(tips)}
       </h2>

@@ -6,7 +6,7 @@ import { testCheckpoint, testLesson } from "@/content/course/test-lesson";
 import type { Progress } from "@/lib/course/progress";
 import { LessonPlayer } from "./LessonPlayer";
 import { copyOf, LostList } from "./LostWork";
-import { lessonPlace, MODULES } from "./places";
+import { lessonPlace, MOCKS, MODULES } from "./places";
 import { Upgrade } from "./Upgrade";
 
 const covers = [1, 2, 3, 4].map((n) => ({ id: `m12-l${n}`, title: `Lesson ${n}` }));
@@ -109,6 +109,9 @@ test("nothing is called saved before the device's own storage has been read", ()
 test("texts that can't be saved are copied with the place they come from", () => {
   // The number is the place in the course, as on the course page, whatever the id.
   expect(MODULES).toEqual(outline.modules.map(({ id }) => id));
+  expect(MOCKS).toEqual(outline.mocks.map(({ id }) => id));
+  // As their titles count them.
+  for (const { id, title } of outline.mocks) expect(lessonPlace(`${id}-reading`)).toBe(`${title}, reading`);
   const last = outline.modules.length;
   expect(["m02-l1", "m13-l4", "m12-check", "x01-writing", "other"].map(lessonPlace)).toEqual([
     "Module 2, lesson 1", "Module 12, lesson 4", `Module ${last}, checkpoint`, "Mock exam 1, writing", "An earlier lesson",
