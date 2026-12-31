@@ -143,9 +143,13 @@ export const hasPremium = (email: string): boolean =>
     { email },
   ) !== "0";
 
-/** Files a request for access that has waited longer than any other, so that it is at the top of the staff's list. */
+/** Files a request for access that has waited longer than any other, those of earlier runs too, so that it is at the top of the staff's list. */
 export function askLongAgo(email: string, note: string): void {
-  run("insert into access_requests (user_id, note, created_at) select id, :'note', '2001-01-01' from auth.users where email = :'email';", { email, note });
+  run(
+    `insert into access_requests (user_id, note, created_at)
+     select id, :'note', timestamptz '2001-01-01' - (now() - timestamptz '2001-01-01') from auth.users where email = :'email';`,
+    { email, note },
+  );
 }
 
 /** Files a problem report about a step. */
