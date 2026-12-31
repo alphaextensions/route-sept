@@ -10,7 +10,8 @@ grant select (user_id, note, created_at, handled_at) on public.access_requests t
 -- The site writes both through the server. From the browser there would be no limit on how much.
 revoke insert, update, delete on public.drafts, public.official_results from authenticated;
 
--- Sign-in links that were sent. The next one that is asked for clears those older than a day away. Both keys are keyed hashes made by the server: of the email address, and of the
+-- Sign-in links that were sent, and under keys of their own those that Supabase refused to send. The next one that is asked for
+-- clears away those older than a day. Both keys are keyed hashes made by the server: of the email address, and of the
 -- network address of whoever asked, which is null when it isn't known.
 create table public.sign_in_links (
   id bigint generated always as identity primary key,

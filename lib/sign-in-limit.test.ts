@@ -2,7 +2,7 @@
 import { randomUUID } from "node:crypto";
 import { afterAll, expect, test } from "vitest";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { clientOf, giveBackLink, LINKS_PER_ADDRESS, LINKS_PER_CLIENT, mayAskForLink } from "./sign-in-limit";
+import { clientOf, countAsRefused, LINKS_PER_ADDRESS, LINKS_PER_CLIENT, mayAskForLink, REFUSALS_PER_ADDRESS, REFUSALS_PER_CLIENT } from "./sign-in-limit";
 
 const db = createAdminClient();
 // Far from the times of real links, so that the clean-up of old ones takes none of those away.
@@ -48,15 +48,31 @@ test.each([
   expect(clientOf(new Headers({ "x-forwarded-for": address }))).toBe(client);
 });
 
-test("a link that was not sent after all doesn't count", async () => {
+test("a link that was refused doesn't count as one that was sent", async () => {
   const [email, visitor] = [someone(), from()];
   for (let i = 0; i < LINKS_PER_ADDRESS + 5; i++) {
     const asked = later(i / 60);
     expect(await mayAskForLink(email, visitor, asked)).toBe(true);
-    await giveBackLink(email.toUpperCase(), asked);
+    await countAsRefused(email.toUpperCase(), visitor, asked);
   }
   // What was sent still does.
   for (let i = 0; i < LINKS_PER_ADDRESS; i++) expect(await mayAskForLink(email, visitor, later(1 + i / 60))).toBe(true);
-  await giveBackLink(someone(), later(1));
+  await countAsRefused(someone(), visitor, later(1));
   expect(await mayAskForLink(email, visitor, later(2))).toBe(false);
+});
+
+test("refusals have a limit of their own, for an address and for a visitor, and it ends after an hour", async () => {
+  /** Asks and is refused, until asking is refused too. */
+  const refusals = async (next: () => [string, Headers]) => {
+    for (let i = 0; ; i++) {
+      const [email, visitor] = next();
+      if (!(await mayAskForLink(email, visitor, later(i / 60)))) return i;
+      await countAsRefused(email, visitor, later(i / 60));
+    }
+  };
+  const [email, visitor] = [someone(), from()];
+  expect(await refusals(() => [email, from()])).toBe(REFUSALS_PER_ADDRESS);
+  expect(await refusals(() => [someone(), visitor])).toBe(REFUSALS_PER_CLIENT);
+  expect(await mayAskForLink(someone(), from(), later(1))).toBe(true);
+  expect(await mayAskForLink(email, visitor, later(63))).toBe(true);
 });

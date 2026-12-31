@@ -6,7 +6,7 @@ import { z } from "zod";
 import { env } from "@/lib/env";
 import { logFault } from "@/lib/log";
 import { safeNext } from "@/lib/next-path";
-import { giveBackLink, mayAskForLink } from "@/lib/sign-in-limit";
+import { countAsRefused, mayAskForLink } from "@/lib/sign-in-limit";
 
 export type SignInState = { email: string; sent?: true; error?: string; invalid?: true };
 
@@ -16,8 +16,9 @@ export async function sendLink(_previous: SignInState, form: FormData): Promise<
 
   // Supabase sees every request come from this server, so its limits can't tell visitors apart.
   const asked = new Date();
+  const from = await headers();
   try {
-    if (!(await mayAskForLink(email, await headers(), asked))) {
+    if (!(await mayAskForLink(email, from, asked))) {
       return {
         email,
         error: "Many links have been asked for in the last hour, so we can’t send another one yet. The newest link in your inbox may still work: look in your spam folder too. Otherwise, please try again in an hour.",
@@ -41,8 +42,8 @@ export async function sendLink(_previous: SignInState, form: FormData): Promise<
   if (error) {
     // The code only: the message can name the address.
     console.error("Sign-in link not sent:", error.code ?? error.status);
-    // Nothing was sent, so it doesn't count. If this fails, the learner has one link less for an hour.
-    await giveBackLink(email, asked).catch((fault) => logFault("Sign-in link still counted:", fault));
+    // Nothing was sent, so it only counts toward the higher limit on refusals. If this fails, the learner has one link less for an hour.
+    await countAsRefused(email, from, asked).catch((fault) => logFault("Sign-in link still counted:", fault));
   }
   if (error?.status === 429) {
     return { email, error: "Too many links have been requested. Please wait a few minutes, then try again." };

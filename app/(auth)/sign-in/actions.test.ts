@@ -8,8 +8,8 @@ vi.mock("@supabase/supabase-js", async (original) => ({
   createClient: () => ({ auth: { signInWithOtp } }),
 }));
 
-const { mayAskForLink, giveBackLink } = vi.hoisted(() => ({ mayAskForLink: vi.fn(), giveBackLink: vi.fn() }));
-vi.mock("@/lib/sign-in-limit", () => ({ mayAskForLink, giveBackLink }));
+const { mayAskForLink, countAsRefused } = vi.hoisted(() => ({ mayAskForLink: vi.fn(), countAsRefused: vi.fn() }));
+vi.mock("@/lib/sign-in-limit", () => ({ mayAskForLink, countAsRefused }));
 vi.mock("next/headers", () => ({ headers: async () => new Headers() }));
 
 const email = "learner@example.test";
@@ -23,7 +23,7 @@ let logged: ReturnType<typeof vi.spyOn>;
 beforeEach(() => {
   signInWithOtp.mockReset();
   mayAskForLink.mockReset().mockResolvedValue(true);
-  giveBackLink.mockReset().mockResolvedValue(undefined);
+  countAsRefused.mockReset().mockResolvedValue(undefined);
   logged = vi.spyOn(console, "error").mockImplementation(() => {});
   vi.stubEnv("SITE_URL", "http://localhost:3100");
   vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "http://127.0.0.1:54321");
@@ -41,8 +41,8 @@ test("asking too often gets a plain message", async () => {
     error: "Too many links have been requested. Please wait a few minutes, then try again.",
   });
   expect(logged.mock.calls).toEqual([["Sign-in link not sent:", "over_email_send_rate_limit"]]);
-  // It wasn't sent, so it isn't counted: the same moment that was counted is given back.
-  expect(giveBackLink.mock.calls).toEqual([[email, mayAskForLink.mock.calls[0][2]]]);
+  // It wasn't sent, so what was counted, by the same visitor at the same moment, counts as refused.
+  expect(countAsRefused.mock.calls).toEqual([mayAskForLink.mock.calls[0]]);
 });
 
 test("another failure is logged by status, without the address", async () => {
@@ -67,5 +67,5 @@ test("when the limit can't be checked nothing is sent, and the fault is logged b
 test("a link that was sent stays counted", async () => {
   signInWithOtp.mockResolvedValue({ error: null });
   await expect(send()).resolves.toEqual({ email, sent: true });
-  expect(giveBackLink).not.toHaveBeenCalled();
+  expect(countAsRefused).not.toHaveBeenCalled();
 });
