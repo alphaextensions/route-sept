@@ -1,5 +1,6 @@
 import { AuthApiError, AuthSessionMissingError, AuthRetryableFetchError } from "@supabase/supabase-js";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import { markOf } from "@/lib/first-sign-in";
 import { POST } from "./route";
 
 const verifyOtp = vi.fn();
@@ -12,12 +13,13 @@ const generateLink = vi.fn();
 vi.mock("@/lib/supabase/admin", () => ({ createAdminClient: () => ({ auth: { admin: { updateUserById, signOut: endOthers, generateLink } } }) }));
 
 /** What Supabase answers with for a good link. `method`: how it says the session was opened. */
-const session = (name: string, app_metadata = {}, method = "otp") => {
+const session = (name: string, app_metadata = {}, method = "otp", dates = {}) => {
   const access_token = `a.${Buffer.from(JSON.stringify({ name, amr: [{ method, timestamp: 1 }] })).toString("base64url")}.c`;
-  return { data: { session: { access_token, user: { id: "u1", email: "a@example.test", app_metadata } } }, error: null };
+  return { data: { session: { access_token, user: { id: "u1", email: "a@example.test", app_metadata, ...dates } } }, error: null };
 };
 const token = (name: string) => session(name).data.session.access_token;
-const known = { secured_at: "2026-12-31T00:00:00.000Z" };
+vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "key");
+const known = { secured_for: markOf("A@example.test") };
 
 const from = "http://localhost:3100/auth/callback?next=%2Fprogress%3Ftab%3D2";
 const post = (
@@ -43,6 +45,7 @@ beforeEach(() => {
   signOut.mockReset().mockResolvedValue({ error: null });
   logged = vi.spyOn(console, "error").mockImplementation(() => {});
   vi.stubEnv("SITE_URL", "http://localhost:3100");
+  vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "key");
 });
 afterEach(() => {
   logged.mockRestore();
@@ -130,7 +133,7 @@ const first = () => {
   verifyOtp.mockResolvedValue(session("link"));
   setSession.mockResolvedValue(session("link"));
 };
-const recorded = ["u1", { app_metadata: { secured_at: expect.any(String) } }];
+const recorded = ["u1", { app_metadata: known }];
 const expired = "/sign-in?expired=1&next=%2Fprogress%3Ftab%3D2";
 
 test.each(ways)("the first sign-in by %s sets a password nobody knows, ends the other sessions, and is recorded", async (_, body) => {
@@ -148,6 +151,27 @@ test.each(ways)("the first sign-in by %s sets a password nobody knows, ends the 
 test.each(ways)("a later sign-in by %s leaves the other devices and the password alone", async (_, body) => {
   expect(await location(post(sameOrigin, body))).toBe("/progress?tab=2");
   for (const call of [updateUserById, endOthers, generateLink, signOut]) expect(call).not.toHaveBeenCalled();
+});
+
+test.each([
+  ["for another address", { secured_for: markOf("attacker@example.test") }],
+  ["with no address, as before", { secured_at: "2026-12-31T00:00:00.000Z" }],
+])("an account that was made safe %s is made safe again", async (_, marker) => {
+  verifyOtp.mockResolvedValue(session("link", marker));
+  expect(await location(post())).toBe("/progress?tab=2");
+  expect(updateUserById.mock.calls).toEqual([["u1", { password: expect.any(String) }], recorded]);
+  expect(endOthers).toHaveBeenCalledOnce();
+});
+
+test("only a learner whose account was open before is told that other devices were signed out", async () => {
+  const at = "2026-12-31T12:00:00Z";
+  const elsewhere = "/auth/signed-out-elsewhere?next=%2Fprogress%3Ftab%3D2";
+  verifyOtp.mockResolvedValue(session("link", {}, "otp", { email_confirmed_at: "2026-12-01T12:00:00Z", last_sign_in_at: at }));
+  expect(await location(post())).toBe(elsewhere);
+  verifyOtp.mockResolvedValue(session("link", known, "otp", { email_confirmed_at: "2026-12-01T12:00:00Z", last_sign_in_at: at }));
+  expect(await location(post())).toBe("/progress?tab=2");
+  verifyOtp.mockResolvedValue(session("link", {}, "otp", { email_confirmed_at: at, last_sign_in_at: at }));
+  expect(await location(post())).toBe("/progress?tab=2");
 });
 
 /** What the client makes of "session_not_found". */

@@ -1,5 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { expect, test, type Page } from "@playwright/test";
+import { createClient } from "@supabase/supabase-js";
+import { checkAccessibility } from "./helpers/accessibility";
 import { emailedLink, newEmail, openLink, requestLink, signIn } from "./helpers/sign-in";
 
 const yourProgress = (page: Page) => page.getByRole("heading", { name: "Your progress" });
@@ -141,6 +143,33 @@ test("whoever registered the address first, without its mailbox, is out once the
   expect((await auth("token?grant_type=password", { email, password })).status()).toBe(400);
   expect(await download(page)).toBe(200);
   await stranger.context().close();
+});
+
+test("whoever moved their own account to an address is out once the owner of the address signs in", async ({ page, browser }) => {
+  test.slow();
+  const [theirs, email] = [newEmail(), newEmail()];
+  const attacker = await (await browser.newContext()).newPage();
+  await signIn(attacker, theirs);
+  expect(await download(attacker)).toBe(200);
+  const key = /^SERVICE_ROLE_KEY="(.*)"$/m.exec(execFileSync("npx", ["--no-install", "supabase", "status", "-o", "env"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }))![1];
+  const { admin } = createClient("http://127.0.0.1:54321", key, { auth: { persistSession: false, autoRefreshToken: false } }).auth;
+  const token = JSON.parse(Buffer.from((await attacker.context().cookies()).filter(({ name }) => /^sb-.*-auth-token/.test(name)).sort((a, b) => a.name.localeCompare(b.name)).map(({ value }) => value).join("").replace("base64-", ""), "base64url").toString()) as { user: { id: string } };
+  // What Supabase does once the change of address is confirmed.
+  expect((await admin.updateUserById(token.user.id, { email, email_confirm: true })).error).toBeNull();
+  expect(await download(attacker)).toBe(200);
+
+  await page.waitForTimeout(5_500);
+  await requestLink(page, email, "/progress");
+  await openLink(page, await emailedLink(page, email));
+  // They are told, once, and go on to where they were going.
+  await expect(page.getByRole("heading", { name: "You are signed in" })).toBeVisible();
+  await expect(page.getByRole("main")).toContainText("we signed it out on every other device");
+  await checkAccessibility(page, "signed out elsewhere");
+  expect(await download(attacker)).toBe(303);
+  expect(await download(page)).toBe(200);
+  await page.getByRole("link", { name: "Continue" }).click();
+  await expect(page).toHaveURL("/progress");
+  await attacker.context().close();
 });
 
 test("signing in on another device later leaves this one signed in", async ({ page, browser }) => {

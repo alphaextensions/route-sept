@@ -20,9 +20,10 @@ function fromThisSite(headers: Headers): boolean {
 
 /** Goes on to `next` with this session, or signs it out again when it can't be made safe. The link is spent by then, so it takes a new one. */
 async function goOn(supabase: Awaited<ReturnType<typeof createClient>>, session: Session | null, next: string, expired: string): Promise<Response> {
-  const fault = session ? await secureFirstSignIn(supabase, session) : "no session";
-  if (fault === null) return sendTo(next);
-  console.error("A first sign-in could not be made safe:", fault);
+  const outcome = session ? await secureFirstSignIn(supabase, session) : { fault: "no session" };
+  // The page that says so leads on to `next`.
+  if (outcome.fault === null) return sendTo(outcome.ended ? `/auth/signed-out-elsewhere?next=${encodeURIComponent(next)}` : next);
+  console.error("A first sign-in could not be made safe:", outcome.fault);
   await supabase.auth.signOut({ scope: "local" });
   return sendTo(expired);
 }
