@@ -400,6 +400,8 @@ test("on any screen, what the examiner asks is in sight while its clock runs", a
 
 test("the next question of the examiner comes into view too, wherever the learner has scrolled", async ({ page }) => {
   await useMicrophone(page);
+  // A real voice of this computer would speak in real time, and the clock below doesn't.
+  await useVoices(page, ["en-US"]);
   await page.clock.install();
   await premiumLearner(page, paper("speaking"));
   const [step] = lessonFile(`${mock.id}-speaking`).steps;
