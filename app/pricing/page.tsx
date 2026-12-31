@@ -82,7 +82,7 @@ const questions: [string, ReactNode][] = [
   ],
   [
     "What happens to my data?",
-    "We keep your email, your exam date if you give one, your answers, the texts you write, and what you send us, such as a request for access. Your recordings never leave your device. On your account page you can download your work, or delete your account and everything we store for you.",
+    "We keep your email, your exam date if you give one, your answers, the texts you write, and what you send us, such as a request for access. Your recordings never leave your device. On your account page you can download your work or delete your account, and it says which few records stay.",
   ],
   [
     "How do I get premium access?",

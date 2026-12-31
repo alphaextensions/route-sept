@@ -85,7 +85,11 @@ export default function Home() {
               Try one question
             </a>
           </div>
-          <p className="for-learner mt-4">It has your next lesson, and any phrases to review.</p>
+          <p className="for-learner mt-4">
+            It has your next lesson, and any phrases to review.<br />
+            Looking for a result?{" "}
+            <Link href="/progress" prefetch={false} className="font-bold underline underline-offset-4">Open your progress</Link>
+          </p>
           <p className="for-visitor mt-4">
             Free, four skills, about 25 minutes.<br />
             Taken it already? <Link href="/progress" className="font-bold underline underline-offset-4">Open your progress</Link>

@@ -40,7 +40,7 @@ function NextStep({ check, task }: { check: Check; task: TaskLimits }) {
       {tipped.length > 0 && <p>For {tipped.join(" and ")}, start with the tips above.</p>}
       <p>
         Then begin the course, which works on all four skills. Its first module is free.{" "}
-        <Link href="/learn" prefetch={false} className="font-bold text-spruce underline underline-offset-4">
+        <Link href="/learn" prefetch={false} className="inline-flex min-h-11 items-center font-bold text-spruce underline underline-offset-4">
           Open the course
         </Link>
       </p>

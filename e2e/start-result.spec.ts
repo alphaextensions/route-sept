@@ -72,7 +72,8 @@ test("the lower skill is the next step, and equal results offer the 12-question 
   await page.goto("/start");
   await expect(next(page)).toContainText("Reading was the lower of the two");
   await expect(next(page)).toContainText("For writing and speaking, start with the tips above.");
-  await expect(next(page).getByRole("link")).toHaveAttribute("href", `/results/${last.reading.id}`);
+  await expect(next(page).getByRole("link", { name: "See the reading explanations" })).toHaveAttribute("href", `/results/${last.reading.id}`);
+  await expect(next(page).getByRole("link", { name: "Open the course" })).toHaveAttribute("href", "/learn");
 
   for (const [right, reason] of [
     [{ listening: 2, reading: 5 }, "Listening was the lower of the two"],

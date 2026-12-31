@@ -185,7 +185,7 @@ test("the questions open by keyboard, without JavaScript", async ({ page, browse
 });
 
 test("/progress lists finished tests newest first, and is friendly when there are none", async ({ page, browser }) => {
-  await signIn(page, newEmail());
+  await signIn(page, newEmail(), "/progress");
   await expect(page.getByText("You haven’t finished a test yet.")).toBeVisible();
   await expect(tests(page)).toHaveCount(0);
   const offers = page.getByRole("main").getByRole("link");
@@ -409,7 +409,7 @@ test("a test whose time ran out elsewhere can be scored on a second device, and 
 
   const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const phone = await context.newPage();
-  await signIn(phone, email);
+  await signIn(phone, email, "/progress");
   await expect(tests(phone)).toContainText("Still running");
   await expect(phone.getByRole("button", { name: "Score it now" })).toHaveCount(0);
   await phone.goto(`/results/${id}`);
