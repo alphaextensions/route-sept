@@ -6,9 +6,6 @@ import type { Step } from "@/content/course/steps";
 import { Choice } from "./steps/Choice";
 import { Teach } from "./steps/Teach";
 
-/** Leaves the fourth option in the last place: the explanation calls it "the last option". */
-const SEED = "try";
-
 /** Two steps of a real lesson, with the player's own screens. Nothing is saved. `lesson`: where they come from. */
 export function TryLesson({
   teach,
@@ -31,7 +28,7 @@ export function TryLesson({
   return (
     <div ref={box} className="panel flex scroll-mt-6 flex-col gap-5 p-5 sm:p-8">
       {position === 0 && <Teach step={teach} onNext={() => setPosition(1)} />}
-      {position === 1 && <Choice step={choice} seed={SEED} answered={false} onAnswer={() => {}} onNext={() => setPosition(2)} />}
+      {position === 1 && <Choice step={choice} seed={lesson.id} answered={false} onAnswer={() => {}} onNext={() => setPosition(2)} />}
       {position === 2 && (
         <>
           <h2 tabIndex={-1} className="text-[1.375rem] sm:text-2xl">

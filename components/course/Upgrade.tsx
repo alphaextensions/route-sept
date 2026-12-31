@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useEffect, useRef, useState } from "react";
+import { startTransition, useActionState, useEffect, useRef } from "react";
 import { requestAccess, type RequestState } from "@/app/pricing/actions";
 import { NOTE_MAX_LENGTH } from "@/lib/course/limits";
 import type { Access } from "@/lib/course/requests";
@@ -13,7 +13,7 @@ const titles: Record<Access["state"], string> = {
   premium: "You have premium",
   waiting: "Your request is waiting",
   none: "Send a request",
-  declined: "Your request was declined",
+  declined: "The answer to your request",
   ended: "Your premium has ended",
 };
 
@@ -26,7 +26,8 @@ export function Upgrade({ learner, access, testDate }: { learner: string; access
     if (shown.current !== access.state) heading.current!.focus();
     shown.current = access.state;
   }, [access.state]);
-  const canAsk = access.state !== "premium" && access.state !== "waiting" && !access.askFrom;
+  const askFrom = "askFrom" in access ? access.askFrom : null;
+  const canAsk = "askFrom" in access && !askFrom;
   return (
     <div className="panel grid gap-5 p-6 sm:p-8">
       <h3 ref={heading} tabIndex={-1} className="font-display text-2xl font-extrabold">
@@ -51,6 +52,14 @@ export function Upgrade({ learner, access, testDate }: { learner: string; access
           </Link>
         </>
       )}
+      {askFrom && (
+        <>
+          <p>Until then you can work through the free module, review its phrases, and take the initial test and the listening test.</p>
+          <Link href="/learn" prefetch={false} className="btn justify-self-start max-sm:w-full">
+            Go to the free module
+          </Link>
+        </>
+      )}
       {canAsk && <RequestForm learner={learner} testDate={testDate} />}
     </div>
   );
@@ -65,15 +74,23 @@ function RequestForm({ learner, testDate }: { learner: string; testDate: string 
     },
     { note: "", testDate: "" },
   );
-  // Kept here, because a form is emptied once it is sent, also when it is refused.
-  const [note, setNote] = useState(state.note);
-  const [day, setDay] = useState(state.testDate);
+  const note = useRef<HTMLTextAreaElement>(null);
   const date = useRef<HTMLInputElement>(null);
   useEffect(() => {
-    if (state.dateError) date.current!.focus();
+    if (state.noteError) note.current!.focus();
+    else if (state.dateError) date.current!.focus();
   }, [state]);
   return (
-    <form action={action} className="grid gap-6">
+    <form
+      action={action}
+      onSubmit={(event) => {
+        // Sent by hand: React would empty the fields once an action is done, also when the request was refused.
+        event.preventDefault();
+        const form = new FormData(event.currentTarget);
+        if (!pending) startTransition(() => action(form));
+      }}
+      className="grid gap-6"
+    >
       <input type="hidden" name="learner" value={learner} />
       <div className="grid gap-2">
         <label htmlFor="note" className="font-bold">
@@ -83,21 +100,27 @@ function RequestForm({ learner, testDate }: { learner: string; testDate: string 
           A sentence or two is plenty: your goal, or the skill that holds you back. Up to {NOTE_MAX_LENGTH} characters.
         </p>
         <textarea
+          ref={note}
           id="note"
           name="note"
           rows={4}
           maxLength={NOTE_MAX_LENGTH}
-          value={note}
-          onChange={({ target }) => setNote(target.value)}
-          aria-describedby="note-help"
+          defaultValue={state.note}
+          aria-invalid={state.noteError ? true : undefined}
+          aria-describedby={`note-help${state.noteError ? " note-error" : ""}`}
           className="field w-full py-2"
         />
+        {state.noteError && (
+          <p id="note-error" role="alert" className="warning">
+            {state.noteError}
+          </p>
+        )}
       </div>
       {testDate ? (
         <p>
-          Your exam date is <strong>{formatDay(testDate, "UTC")}</strong>, and we see it with your request.{" "}
+          Your daily page plans for your exam on <strong>{formatDay(testDate, "UTC")}</strong>.{" "}
           <Link href="/account" prefetch={false} className="font-bold text-spruce underline underline-offset-4">
-            Change it on your account page
+            Change the date on your account page
           </Link>
           .
         </p>
@@ -107,15 +130,14 @@ function RequestForm({ learner, testDate }: { learner: string; testDate: string 
             Exam date (optional)
           </label>
           <p id="date-help" className="text-muted">
-            If you have booked one. Your daily page will plan with it too.
+            If you have booked one. We keep it on your account, and your daily page plans with it.
           </p>
           <input
             ref={date}
             id="testDate"
             name="testDate"
             type="date"
-            value={day}
-            onChange={({ target }) => setDay(target.value)}
+            defaultValue={state.testDate}
             aria-invalid={state.dateError ? true : undefined}
             aria-describedby={`date-help${state.dateError ? " date-error" : ""}`}
             className="field w-full sm:w-60"
@@ -137,7 +159,7 @@ function RequestForm({ learner, testDate }: { learner: string; testDate: string 
           )}
         </div>
       )}
-      <button type="submit" disabled={pending} className="btn justify-self-start max-sm:w-full">
+      <button type="submit" aria-disabled={pending} className="btn justify-self-start max-sm:w-full">
         {pending ? "Sending…" : "Send my request"}
       </button>
     </form>

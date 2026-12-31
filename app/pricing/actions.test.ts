@@ -30,7 +30,7 @@ test("line breaks count once, as the form counts them, and both fields may be em
 
 test("nothing is kept, and what was typed comes back, for a longer text, a wrong date, another account or nobody", async () => {
   const long = "x".repeat(501);
-  expect(await send({ note: long })).toMatchObject({ note: long, error: expect.stringContaining("500") });
+  expect(await send({ note: long })).toMatchObject({ note: long, noteError: expect.stringContaining("500") });
   expect(await send({ note: "a", testDate: "2020-01-01" })).toMatchObject({ note: "a", testDate: "2020-01-01", dateError: expect.any(String) });
   expect(await send({ note: "a", learner: "you" })).toMatchObject({ note: "a", error: expect.stringContaining("Another account") });
   mocks.verifiedUser.mockResolvedValue(null);

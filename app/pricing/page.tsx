@@ -17,7 +17,7 @@ import { getAccess, type Access } from "@/lib/course/requests";
 import { nearDays, REVIEW_DAYS } from "@/lib/course/review";
 
 export const metadata: Metadata = {
-  title: "The course and what it costs · Route Sept",
+  title: "The course, free and premium · Route Sept",
   description: "Every module and lesson of the course for TCF Canada, what is free, and how to ask for premium access.",
 };
 
@@ -82,7 +82,7 @@ const questions: [string, ReactNode][] = [
   ],
   [
     "What happens to my data?",
-    "We keep your email, your exam date if you give one, your answers, the texts you write, and what you send us, such as a request for access. Your recordings never leave your device. On your account page you can download your work or delete your account, and it says which few records stay.",
+    "We keep your email, your exam date and daily minutes if you give them, your answers and results, how far you are in each lesson, the texts you write, the phrases you review and when they come back, and what you send us, such as a request for access or a problem report. Your recordings never leave your device: from the speaking part of the initial test we keep only how long you spoke and how often you paused. On your account page you can download your work or delete your account, and it says which few records stay.",
   ],
   [
     "How do I get premium access?",
@@ -114,6 +114,7 @@ export default async function PricingPage() {
   const learner = user && (await Promise.all([getAccess(user.id), getSettings(user.id)]));
   const access = learner?.[0] ?? null;
   const testDate = learner?.[1].testDate ?? null;
+  const canAsk = askable(access);
   return (
     <main className="w-full flex-1">
       <div className="mx-auto grid max-w-[70rem] gap-10 px-5 pt-10 pb-16 sm:pt-16">
@@ -211,8 +212,8 @@ export default async function PricingPage() {
               <h3 className="font-display text-xl font-extrabold">Phrases come back, at longer and longer gaps</h3>
               <p className="mt-2">
                 Each lesson leaves you with phrases such as{" "}
-                <strong lang="fr">{unbroken(exampleDay.phrase.fr)}</strong> You type each one from memory. Know it, and it waits longer
-                each time. Miss it, and it starts again from tomorrow.
+                <strong lang="fr">{unbroken(exampleDay.phrase.fr)}</strong> You type each one from memory. Know it, and the
+                gap grows, up to {REVIEW_DAYS.at(-1)} days. Miss it, and it starts again from tomorrow.
               </p>
               <ReviewLine />
             </div>
@@ -257,9 +258,9 @@ export default async function PricingPage() {
         <div id="access" className="scroll-mt-6">
           <Part
             id="ask"
-            title={access?.state === "premium" ? "Your premium access" : access?.state === "waiting" ? "Your request for premium" : "Ask for premium access"}
+            title={canAsk ? "Ask for premium access" : access?.state === "waiting" || access?.state === "declined" ? "Your request for premium" : "Your premium access"}
             intro={
-              access?.state === "premium" || access?.state === "waiting" ? null : (
+              canAsk && (
                 <p>
                   Send a short request. A person reads it and answers yes or no, and you find the answer here and on your account page.
                   There is no automatic access.
@@ -289,6 +290,9 @@ export default async function PricingPage() {
   );
 }
 
+/** Whether a request can be sent now, by a visitor once they have signed in. */
+const askable = (access: Access | null) => !access || ("askFrom" in access && !access.askFrom);
+
 /** The first thing to do on this page, which depends on who is reading. */
 function WayIn({ access }: { access: Access | null }) {
   if (access?.state === "premium") {
@@ -310,7 +314,7 @@ function WayIn({ access }: { access: Access | null }) {
           {access ? "Go to the free module" : "Start the first lesson, free"}
         </Link>
         <a href="#access" className="btn btn-quiet max-sm:w-full">
-          {!access || access.state === "none" ? "Ask for premium access" : "See your request"}
+          {askable(access) ? "Ask for premium access" : "See your request"}
         </a>
       </div>
       {!access && (

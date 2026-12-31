@@ -5,7 +5,7 @@ import { getSettings } from "@/lib/account/service";
 import { answerRequest, endAccess, giveAccess } from "@/lib/admin/staff";
 import { atOnce, makeStaff, newUser } from "@/lib/attempts/test-session";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { askForAccess, getAccess } from "./requests";
+import { answersTo, askForAccess, getAccess } from "./requests";
 
 const db = createAdminClient();
 let learner: string;
@@ -65,16 +65,61 @@ test("a yes gives access, which nobody needs to ask for again until it has ended
   await answerRequest(staff, learner, later(30), later(1));
   expect(await getAccess(learner, later(2))).toEqual({ state: "premium", until: later(30).toISOString(), asked: true });
   expect(await ask("More", later(20))).toBe("premium");
-  expect(await getAccess(learner, later(31))).toEqual({ state: "ended", askFrom: null });
+  expect(await getAccess(learner, later(31))).toEqual({ state: "ended", on: later(30).toISOString(), askFrom: null });
   expect(await ask("More", later(31))).toBe("ok");
 });
 
-test("access given or ended without a request is told apart from a request", async () => {
+test("access given without a request is told apart from a yes, and once it is over the learner hears when it ended", async () => {
   await giveAccess(staff, learner, later(30), NOW);
   expect(await getAccess(learner, later(1))).toEqual({ state: "premium", until: later(30).toISOString(), asked: false });
   expect(await ask("", later(1))).toBe("premium");
+  expect(await getAccess(learner, later(31))).toEqual({ state: "ended", on: later(30).toISOString(), askFrom: null });
   await endAccess(staff, learner, later(2));
-  expect(await getAccess(learner, later(3))).toEqual({ state: "none", askFrom: null });
+  expect(await getAccess(learner, later(3))).toEqual({ state: "ended", on: later(2).toISOString(), askFrom: null });
+});
+
+test("a no that was followed by access isn't what the learner hears when that access is over", async () => {
+  await ask();
+  await answerRequest(staff, learner, null, later(1));
+  await giveAccess(staff, learner, later(4), later(2));
+  expect(await getAccess(learner, later(3))).toEqual({ state: "premium", until: later(4).toISOString(), asked: false });
+  // The database still counts the week from the answer.
+  expect(await getAccess(learner, later(5))).toEqual({ state: "ended", on: later(4).toISOString(), askFrom: later(8).toISOString() });
+});
+
+test("nor is a no that only closed the request, because access had been given while it was open", async () => {
+  await ask();
+  await giveAccess(staff, learner, later(20), later(1));
+  await answerRequest(staff, learner, null, later(2));
+  expect(await getAccess(learner, later(3))).toMatchObject({ state: "premium", asked: false });
+  expect(await getAccess(learner, later(21))).toEqual({ state: "ended", on: later(20).toISOString(), askFrom: null });
+});
+
+test("a no to someone whose access was over already is a no", async () => {
+  await giveAccess(staff, learner, later(1), NOW);
+  await ask("Once more", later(2));
+  expect(await getAccess(learner, later(2))).toMatchObject({ state: "waiting" });
+  await answerRequest(staff, learner, null, later(3));
+  expect(await getAccess(learner, later(4))).toEqual({ state: "declined", askFrom: later(10).toISOString() });
+});
+
+test("the answer is what staff recorded for the latest request, and nobody is told of a no that isn't on record", async () => {
+  const other = await newUser();
+  try {
+    expect(await answersTo([])).toEqual(new Map());
+    await ask();
+    expect(await answersTo([learner, other])).toEqual(new Map());
+    await answerRequest(staff, learner, null, later(1), "Not now");
+    expect(await answersTo([learner, other])).toEqual(new Map([[learner, { granted: false, staffId: staff, note: "Not now" }]]));
+    await ask("Again", later(9));
+    await answerRequest(staff, learner, later(30), later(10));
+    await askForAccess(other, { note: "", testDate: null }, NOW);
+    await db.from("access_requests").update({ handled_at: later(1).toISOString() }).eq("user_id", other).throwOnError();
+    expect(await answersTo([learner, other])).toEqual(new Map([[learner, { granted: true, staffId: staff, note: null }]]));
+    expect(await getAccess(other, later(2))).toEqual({ state: "none", askFrom: later(8).toISOString() });
+  } finally {
+    await db.auth.admin.deleteUser(other);
+  }
 });
 
 test("another learner has a request of their own and can't see this one", async () => {

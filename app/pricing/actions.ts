@@ -9,7 +9,7 @@ import { nearDays } from "@/lib/course/review";
 import { logFault } from "@/lib/log";
 
 /** What was typed, and why it wasn't sent. Once it is, the page shows the request in place of the form. */
-export type RequestState = { note: string; testDate: string; dateError?: string; error?: string; signIn?: true };
+export type RequestState = { note: string; testDate: string; noteError?: string; dateError?: string; error?: string; signIn?: true };
 
 export async function requestAccess(_previous: RequestState, form: FormData): Promise<RequestState> {
   // Browsers send a line break as two characters, and count it as one.
@@ -20,7 +20,7 @@ export async function requestAccess(_previous: RequestState, form: FormData): Pr
     const user = await verifiedUser();
     if (!user) return { ...typed, signIn: true, error: "You are signed out, so your request wasn’t sent. Copy what you wrote if you want to keep it, then sign in again." };
     if (form.get("learner") !== user.id) return { ...typed, error: "Another account is signed in now. Load the page again, then try once more." };
-    if (note.length > NOTE_MAX_LENGTH) return { ...typed, error: `Please keep it to ${NOTE_MAX_LENGTH} characters. Yours has ${note.length}.` };
+    if (note.length > NOTE_MAX_LENGTH) return { ...typed, noteError: `Please keep it to ${NOTE_MAX_LENGTH} characters. Yours has ${note.length}.` };
     const near = nearDays();
     const today = near.find((day) => day === form.get("today")) ?? near[1];
     const dateError = typed.testDate ? examDateError(typed.testDate, today) : undefined;

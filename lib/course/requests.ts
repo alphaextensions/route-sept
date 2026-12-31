@@ -5,42 +5,84 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { premiumUntil } from "./access";
 import { REQUEST_WAIT_DAYS } from "./limits";
 
+/** What staff answered to a request. `staffId`: null when a script did. `note` is for staff only: never show it to the learner. */
+export type RequestAnswer = { granted: boolean; staffId: string | null; note: string | null };
+
 /**
- * A learner's premium access, or how far they are in asking for it. `declined`: the last request got a no. `ended`: it got a
- * yes, and that access is over. `askFrom`: when a new request can be sent; null when it can be now.
+ * The latest answer that each of these learners got to a request, by learner, as staff's own record has it: nothing else says
+ * whether it was a yes. A learner has one row for all their requests, so it is that row's answer once `handled_at` is set, and
+ * an earlier request's while a new one waits. Learners without an answer on record are missing.
+ */
+export async function answersTo(userIds: string[]): Promise<Map<string, RequestAnswer>> {
+  if (!userIds.length) return new Map();
+  const { data, error } = await createAdminClient()
+    .from("admin_audit")
+    .select("target_user, action, staff_id, detail")
+    .in("target_user", userIds)
+    .in("action", ["request.grant", "request.decline"])
+    .order("id", { ascending: false })
+    .overrideTypes<{ target_user: string; action: string; staff_id: string | null; detail: { note?: string } }[], { merge: false }>();
+  if (error) throw databaseFault(error);
+  const answers = new Map<string, RequestAnswer>();
+  for (const { target_user, action, staff_id, detail } of data) {
+    if (!answers.has(target_user)) answers.set(target_user, { granted: action === "request.grant", staffId: staff_id, note: detail.note ?? null });
+  }
+  return answers;
+}
+
+/**
+ * A learner's premium access, or how far they are in asking for it. `asked`: they got it by asking. `ended`: they had access,
+ * asked for or not, until `on`. `declined`: their last request got a no, and they have had no access since. `askFrom`: when a new
+ * request can be sent; null when it can be now.
  */
 export type Access =
   | { state: "premium"; until: string; asked: boolean }
   | { state: "waiting"; since: string }
-  | { state: "none" | "declined" | "ended"; askFrom: string | null };
+  | { state: "ended"; on: string; askFrom: string | null }
+  | { state: "declined"; askFrom: string | null }
+  | { state: "none"; askFrom: string | null };
 
 const WAIT_MS = REQUEST_WAIT_DAYS * 24 * 60 * 60 * 1000;
-const iso = (date: string) => new Date(date).toISOString();
+const iso = (time: string | number) => new Date(time).toISOString();
 
 export async function getAccess(userId: string, now = new Date()): Promise<Access> {
-  const db = createAdminClient();
-  const [until, request] = await Promise.all([
+  const [until, request, lastEnd] = await Promise.all([
     premiumUntil(userId, now),
-    db.from("access_requests").select("created_at, handled_at").eq("user_id", userId).maybeSingle<{ created_at: string; handled_at: string | null }>(),
+    createAdminClient()
+      .from("access_requests")
+      .select("created_at, handled_at")
+      .eq("user_id", userId)
+      .maybeSingle<{ created_at: string; handled_at: string | null }>(),
+    lastEndOf(userId, now),
   ]);
   if (request.error) throw databaseFault(request.error);
-  const { created_at: since, handled_at: answered } = request.data ?? {};
-  if (!answered) {
-    if (until) return { state: "premium", until: until.toISOString(), asked: false };
-    return since ? { state: "waiting", since: iso(since) } : { state: "none", askFrom: null };
-  }
-  // The answer itself isn't stored. A yes gave access from that very moment.
-  const given = await db
+  const { created_at: since, handled_at } = request.data ?? {};
+  const answer = handled_at ? (await answersTo([userId])).get(userId) : undefined;
+  if (until) return { state: "premium", until: until.toISOString(), asked: !!answer?.granted };
+  if (since && !handled_at) return { state: "waiting", since: iso(since) };
+
+  const answeredAt = handled_at ? Date.parse(handled_at) : null;
+  const askFrom = answeredAt !== null && answeredAt + WAIT_MS > now.getTime() ? iso(answeredAt + WAIT_MS) : null;
+  // Access that was over before a no is not what the learner last heard from us.
+  if (lastEnd !== null && (answer?.granted !== false || lastEnd > answeredAt!)) return { state: "ended", on: iso(lastEnd), askFrom };
+  return { state: answer?.granted === false ? "declined" : "none", askFrom };
+}
+
+/** When the learner's latest access ended, for someone who has none now. Null when they never had any. */
+async function lastEndOf(userId: string, now: Date): Promise<number | null> {
+  const { data, error } = await createAdminClient()
     .from("entitlements")
-    .select("id", { count: "exact", head: true })
+    .select("starts_at, expires_at, revoked_at")
     .eq("user_id", userId)
     .eq("product", "course")
-    .eq("starts_at", answered);
-  if (given.error) throw databaseFault(given.error);
-  const granted = !!given.count;
-  if (until) return { state: "premium", until: until.toISOString(), asked: granted };
-  const from = Date.parse(answered) + WAIT_MS;
-  return { state: granted ? "ended" : "declined", askFrom: from > now.getTime() ? new Date(from).toISOString() : null };
+    .lte("starts_at", now.toISOString())
+    .overrideTypes<{ starts_at: string; expires_at: string; revoked_at: string | null }[], { merge: false }>();
+  if (error) throw databaseFault(error);
+  const ends = data.flatMap(({ starts_at, expires_at, revoked_at }) => {
+    const end = Math.min(Date.parse(expires_at), revoked_at ? Date.parse(revoked_at) : Infinity);
+    return end > Date.parse(starts_at) ? [end] : []; // else it was taken back before it began
+  });
+  return ends.length ? Math.max(...ends) : null;
 }
 
 /**

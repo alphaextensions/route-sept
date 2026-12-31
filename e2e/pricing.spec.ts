@@ -6,7 +6,7 @@ import { formatDay } from "@/lib/format-date";
 import { checkAccessibility } from "./helpers/accessibility";
 import { collectBodies, probe } from "./helpers/bodies";
 import { button, lessonFile, result } from "./helpers/course";
-import { answerRequestOf, givePremium, requestOf } from "./helpers/database";
+import { answerRequestOf, endPremium, givePremium, requestOf } from "./helpers/database";
 import { emailedLink, askForLink, newEmail, openLink, signIn } from "./helpers/sign-in";
 import course from "../content/course/course.json" with { type: "json" };
 
@@ -22,6 +22,12 @@ const phrases = (list: typeof files) => list.reduce((sum, file) => sum + file.ph
 const main = (page: Page) => page.getByRole("main");
 const access = (page: Page) => page.locator("#access");
 const requestForm = (page: Page) => access(page).getByRole("button", { name: "Send my request" });
+
+/** Every text of a step: its prompt, options, explanation, script, model answer and the rest. */
+function textsOf(value: unknown): string[] {
+  if (typeof value === "string") return [value];
+  return value !== null && typeof value === "object" ? Object.values(value).flatMap(textsOf) : [];
+}
 
 async function learner(page: Page): Promise<string> {
   const email = newEmail();
@@ -83,9 +89,6 @@ test("a visitor tries two real steps of the free module, and no premium lesson i
   const choice = lessonFile("m01-l2").steps.find(({ id }) => id === "c2")!;
   if (choice.type !== "choice") throw new Error("The sample is no longer a choice");
   await expect(piece.getByRole("heading", { name: choice.prompt })).toBeFocused();
-  // The explanation speaks of the last option, so that one has to be last here.
-  expect(choice.why).toContain("The last option");
-  await expect(piece.getByRole("radio").last()).toHaveAccessibleName(new RegExp(choice.options[3]));
   await piece.getByRole("radio", { name: choice.options[1] }).check();
   await button(page, "Check").click();
   await expect(result(page).getByRole("heading")).toHaveText("Not yet");
@@ -102,9 +105,13 @@ test("a visitor tries two real steps of the free module, and no premium lesson i
   // The search works: what the page does show is found.
   const holds = (text: string) => bodies.some((body) => body.text.includes(probe(text)));
   expect(holds(choice.why)).toBe(true);
-  for (const { steps } of files.filter(({ id }) => !id.startsWith("m01-"))) {
-    for (const step of steps) if ("why" in step && step.why && probe(step.why).length > 20) expect(holds(step.why), step.why).toBe(false);
-  }
+  for (const text of [choice.prompt, choice.options[0]]) expect(holds(text), text).toBe(true);
+  // What the page may say: the outline, and the free steps it shows.
+  const shown = JSON.stringify([course, lessonFile("m01-l2")]);
+  const premium = files.filter(({ id }) => !id.startsWith("m01-")).flatMap(({ steps }) => steps.flatMap(textsOf));
+  const checked = premium.filter((text) => probe(text).length > 20 && !shown.includes(probe(text)));
+  expect(checked.length).toBeGreaterThan(1000);
+  expect(checked.filter(holds)).toEqual([]);
 });
 
 test("a visitor who wants to ask signs in and comes back to the form", async ({ page }) => {
@@ -163,7 +170,9 @@ test("a declined learner is told so, and can ask again after a week", async ({ p
   await expect(access(page).getByRole("heading", { name: "Your request is waiting" })).toBeVisible();
   answerRequestOf(email, false);
   await page.reload();
-  await expect(access(page).getByRole("heading", { name: "Your request was declined" })).toBeVisible();
+  await expect(access(page).getByRole("heading", { name: "The answer to your request" })).toBeVisible();
+  await expect(access(page)).not.toContainText("Send a short request");
+  await expect(access(page).getByRole("link", { name: "Go to the free module" })).toHaveAttribute("href", "/learn");
   await expect(access(page)).toContainText(`You can ask again from ${formatDay(new Date(Date.now() + 7 * 86_400_000).toISOString())}`);
   await expect(requestForm(page)).toHaveCount(0);
   await checkAccessibility(page, "pricing, declined");
@@ -189,6 +198,62 @@ test("a learner whose request is accepted has the whole course, and so has one w
   await page.reload();
   await expect(access(page).getByRole("heading", { name: "You have premium" })).toBeVisible();
   await expect(access(page)).not.toContainText("We said yes");
+});
+
+test("a learner whose access is over reads when it ended, also after a no", async ({ page }) => {
+  const today = formatDay(new Date().toISOString());
+  const email = await learner(page);
+  await requestForm(page).click();
+  await expect(access(page).getByRole("heading", { name: "Your request is waiting" })).toBeVisible();
+  answerRequestOf(email, false, 8);
+  await page.reload();
+  // The week is over, so they can ask again.
+  await expect(access(page)).toContainText("We couldn’t give you premium this time.");
+  await expect(requestForm(page)).toBeVisible();
+
+  givePremium(email);
+  endPremium(email);
+  await page.reload();
+  await expect(access(page).getByRole("heading", { name: "Your premium has ended" })).toBeVisible();
+  await expect(access(page)).toContainText(`Your premium access ended on ${today}`);
+  await expect(access(page)).not.toContainText("We couldn’t give you premium");
+  await expect(requestForm(page)).toBeVisible();
+  await checkAccessibility(page, "pricing, access over");
+  await page.goto("/account");
+  await expect(page.getByRole("region", { name: "Your access" })).toContainText(`Your premium access ended on ${today}`);
+});
+
+test("a longer text is refused beside its field, and sending keeps the focus and sends once", async ({ page }) => {
+  const email = await learner(page);
+  const note = page.getByLabel("Why would you like access?");
+  await note.evaluate((field) => field.removeAttribute("maxlength"));
+  await note.fill("x".repeat(501));
+  await requestForm(page).click();
+  await expect(note).toBeFocused();
+  await expect(note).toHaveAttribute("aria-invalid", "true");
+  await expect(note).toHaveAccessibleDescription(/Please keep it to 500 characters\. Yours has 501\./);
+  await expect(note).toHaveValue("x".repeat(501));
+
+  await note.fill("Short");
+  let posts = 0;
+  let release = () => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route("**/pricing", async (route) => {
+    if (route.request().method() === "POST") {
+      posts++;
+      await held;
+    }
+    await route.continue();
+  });
+  await requestForm(page).press("Enter");
+  const sending = access(page).getByRole("button", { name: "Sending…" });
+  await expect(sending).toBeFocused();
+  await expect(sending).toHaveAttribute("aria-disabled", "true");
+  await sending.press("Enter");
+  release();
+  await expect(access(page).getByRole("heading", { name: "Your request is waiting" })).toBeFocused();
+  expect(posts).toBe(1);
+  expect(requestOf(email)).toEqual({ note: "Short", waiting: true });
 });
 
 test("signed out while writing, the learner keeps the text and is told", async ({ page }) => {

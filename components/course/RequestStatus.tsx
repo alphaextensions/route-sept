@@ -7,7 +7,7 @@ export const SIGN_IN_TO_ASK = `/sign-in?next=${encodeURIComponent("/pricing#acce
 
 export const Day = ({ iso }: { iso: string }) => <LocalDate day iso={iso} utc={`${formatDay(iso, "UTC")} (UTC)`} />;
 
-/** Where the learner's request for access stands, in a sentence or two. Nothing when they haven't made one. */
+/** Where the learner's access or their request for it stands, in a sentence or two. Nothing when they have had neither. */
 export function RequestStatus({ access }: { access: Access }) {
   switch (access.state) {
     case "premium":
@@ -22,9 +22,13 @@ export function RequestStatus({ access }: { access: Access }) {
     case "ended":
       return (
         <p>
-          {access.state === "declined"
-            ? "We couldn’t give you premium this time. Everything that is free stays open to you, and your progress is kept."
-            : "The premium access you asked for has ended. Your progress is kept."}{" "}
+          {access.state === "declined" ? (
+            "We couldn’t give you premium this time. Everything that is free stays open to you, and your progress is kept."
+          ) : (
+            <>
+              Your premium access ended on <Day iso={access.on} />. Your progress is kept, and everything that is free stays open to you.
+            </>
+          )}{" "}
           {access.askFrom ? (
             <>
               You can ask again from <Day iso={access.askFrom} />.
