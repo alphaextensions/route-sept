@@ -49,6 +49,18 @@ describe("check-course", () => {
     expect(stderr).toContain("lessons/m02-l9.json: (root): not in course.json");
   });
 
+  test("measures a recording by the level of its module", () => {
+    const long = (id: string) => {
+      const lesson = testLesson(id);
+      Object.assign(lesson.steps.find((step) => step.type === "listen")!, { script: [{ voice: "F", text: "mot ".repeat(150) }] });
+      return lesson;
+    };
+    write("m02-l1.json", long("m02-l1"));
+    write("m15-l1.json", long("m15-l1"));
+    expect(check("m15").status).toBe(0);
+    expect(check("m02")).toMatchObject({ status: 1, stderr: "lessons/m02-l1.json: steps.7.script: has 150 words, more than 60 (B1)\n" });
+  });
+
   test("a module's check leaves out the files of other modules", () => {
     write("m03-l1.json", "{");
     write("m03-notes.json", "{}");

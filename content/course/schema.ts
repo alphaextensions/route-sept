@@ -22,8 +22,10 @@ const stepId = z.string().regex(/^[a-z0-9-]+$/);
 const skill = z.enum(["exam", "listening", "reading", "writing", "speaking", "grammar"]);
 /** Only in checkpoints: the id of the lesson that the step tests, so the result can say what to revisit. */
 const lesson = z.string().optional();
-const pair = z.object({ fr: text, en: text }).strict();
 const allDifferent = (items: string[]) => new Set(items).size === items.length;
+/** `also`: other French that is as right as `fr` when the phrase comes back in review, such as the feminine. */
+const phrase = z.object({ fr: text, en: text, also: z.array(text).min(1).max(6).optional() }).strict()
+  .refine(({ fr, also }) => allDifferent([fr, ...(also ?? [])]), { path: ["also"], message: "An alternative repeats the phrase or another one" });
 const allSame = (items: string[]) => new Set(items).size === 1;
 const choice = { options: z.array(text).length(4).refine(allDifferent, "Two options are the same"), answer: z.literal(0), why: text };
 const task = z.union([z.literal(1), z.literal(2), z.literal(3)]);
@@ -80,11 +82,20 @@ const step = z.discriminatedUnion("type", [
       ctx.addIssue({ code: "custom", path: ["modelAnswer"], message: `has ${count} words, not ${minWords} to ${maxWords}` });
     }
   }),
-  /** A speaking task. Recorded on the device only. Not scored: time, ideas and a sample answer. */
+  /**
+   * A speaking task. Recorded on the device only. Not scored: time, ideas and a sample answer.
+   * `questions`: the examiner's, in French, asked aloud one after the other, each followed by its seconds to answer.
+   * `checklist`: English lines that the learner ticks while listening to their own recording.
+   */
   z.object({
     id: stepId, type: z.literal("speak"), task, prompt: text, prepSeconds: z.number().int().min(0).max(120),
     seconds: z.number().int().min(20).max(270), ideas: z.array(text).min(2).max(6), modelAnswer: text,
-  }).strict(),
+    checklist: z.array(text).min(3).max(6).optional(),
+    questions: z.array(z.object({ text, seconds: z.number().int().min(10).max(60) }).strict()).min(2).max(8).optional(),
+  }).strict().superRefine(({ seconds, questions }, ctx) => {
+    const needed = questions?.reduce((sum, question) => sum + question.seconds, 0) ?? 0;
+    if (seconds < needed) ctx.addIssue({ code: "custom", path: ["seconds"], message: `is ${seconds}, but the questions take ${needed}` });
+  }),
 ]);
 export type Step = z.infer<typeof step>;
 
@@ -94,7 +105,7 @@ export const lessonFile = z
     minutes: z.number().int().min(10).max(60),
     steps: z.array(step).min(8).max(22),
     /** Phrases worth keeping. They come back in spaced review. */
-    phrases: z.array(pair).max(12),
+    phrases: z.array(phrase).max(12),
   })
   .strict()
   .superRefine((lesson, ctx) => {
@@ -126,6 +137,19 @@ export const lessonFile = z
     }
   });
 export type LessonFile = z.infer<typeof lessonFile>;
+
+/** The most words that a recording and a text may have, by the level of their module. */
+export const MAX_WORDS = { B1: { listen: 60, read: 120 }, B2: { listen: 200, read: 300 } } as const;
+
+/** Where a lesson of this level has a recording or a text that is too long. */
+export function tooLong(steps: LessonFile["steps"], level: keyof typeof MAX_WORDS) {
+  return steps.flatMap((step, i) => {
+    if (step.type !== "listen" && step.type !== "read") return [];
+    const words = countWords(step.type === "listen" ? step.script.map((line) => line.text).join(" ") : step.text);
+    const most = MAX_WORDS[level][step.type];
+    return words > most ? [{ path: ["steps", i, step.type === "listen" ? "script" : "text"], message: `has ${words} words, more than ${most} (${level})` }] : [];
+  });
+}
 
 const lessonEntry = z.object({ id: z.string().regex(/^m\d\d-l[1-4]$/), title: text, goal: text }).strict();
 export const courseFile = z

@@ -4,9 +4,10 @@ import { testCheckpoint, testLesson } from "@/content/course/test-lesson";
 import { course, lessonOrder, loadCourse } from "./content";
 
 describe("the course as bundled", () => {
-  test("has 60 lessons in course order", () => {
-    expect(lessonOrder).toHaveLength(60);
-    expect(new Set(lessonOrder).size).toBe(60);
+  test("has every lesson in the order of course.json, which isn't the order of the ids", () => {
+    const expected = course.modules.flatMap(({ id }) => [1, 2, 3, 4].map((n) => `${id}-l${n}`).concat(`${id}-check`));
+    expect(lessonOrder).toEqual(expected);
+    expect(new Set(lessonOrder).size).toBe(lessonOrder.length);
     expect(lessonOrder.slice(0, 6)).toEqual(["m01-l1", "m01-l2", "m01-l3", "m01-l4", "m01-check", "m02-l1"]);
     expect(lessonOrder.at(-1)).toBe("m12-check");
   });
@@ -55,7 +56,10 @@ describe("with some lessons written", () => {
 
 test("works with no lesson written", () => {
   const none = loadCourse({ course: outline, lessons: {} });
-  expect(none.lessonOrder).toEqual(lessonOrder);
+  expect(none.lessonOrder).toHaveLength(outline.modules.length * 5);
+  const at = (id: string) => none.lessonOrder.indexOf(id);
+  expect(at("m13-l1")).toBe(at("m11-check") + 1);
+  expect(at("m12-l1")).toBe(at("m18-check") + 1);
   expect(none.course.modules.flatMap((module) => module.lessons).some((lesson) => lesson.written)).toBe(false);
 });
 

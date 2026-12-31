@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import rawCourse from "./course.json";
-import { courseFile, lessonFile, type LessonFile, type Step } from "./schema";
+import { courseFile, lessonFile, tooLong, type LessonFile, type Step } from "./schema";
 import { isMarked } from "./steps";
 import { testCheckpoint, testLesson } from "./test-lesson";
 
@@ -103,6 +103,60 @@ describe("a lesson file", () => {
   test("fails when a writing task's least words exceed its most", () => {
     const { lesson, index } = withStep("write", { minWords: 40, maxWords: 20 });
     expect(issues(lesson)).toEqual([`steps.${index}.maxWords: maxWords is below minWords`]);
+  });
+});
+
+describe("a phrase", () => {
+  const also = (...answers: string[]) => {
+    const lesson = testLesson();
+    lesson.phrases[1].also = answers;
+    return issues(lesson);
+  };
+  test("may have other right answers, each different", () => {
+    expect(also("Deuxième", "Second")).toEqual([]);
+    expect(also("Deux")).toEqual(["phrases.1.also: An alternative repeats the phrase or another one"]);
+    expect(also("Second", "Second")).toEqual(["phrases.1.also: An alternative repeats the phrase or another one"]);
+    expect(also()).toHaveLength(1);
+  });
+});
+
+describe("a speaking step", () => {
+  const questions = [{ text: "Où habitez-vous ?", seconds: 20 }, { text: "Et votre travail ?", seconds: 25 }];
+
+  test("may have the examiner's questions and a checklist", () => {
+    expect(issues(withStep("speak", { questions, seconds: 45, checklist: ["One", "Two", "Three"] }).lesson)).toEqual([]);
+  });
+
+  test("fails when its time is shorter than its questions", () => {
+    const { lesson, index } = withStep("speak", { questions, seconds: 44 });
+    expect(issues(lesson)).toEqual([`steps.${index}.seconds: is 44, but the questions take 45`]);
+  });
+
+  test.each([
+    ["questions", { questions: questions.slice(1) }],
+    ["questions", { questions: Array(9).fill(questions[0]), seconds: 270 }],
+    ["questions.0.seconds", { questions: [{ text: "Oui ?", seconds: 9 }, questions[0]] }],
+    ["questions.0.seconds", { questions: [{ text: "Oui ?", seconds: 61 }, questions[0]] }],
+    ["checklist", { checklist: ["One", "Two"] }],
+    ["checklist", { checklist: Array.from("1234567") }],
+  ])("fails with a wrong number in %s", (path, change) => {
+    const { lesson, index } = withStep("speak", change);
+    expect(issues(lesson)).toEqual([expect.stringContaining(`steps.${index}.${path}: `)]);
+  });
+});
+
+describe("the length of recordings and texts", () => {
+  const words = (count: number) => "mot ".repeat(count) + "!";
+  test.each([["B1", 60, 120], ["B2", 200, 300]] as const)("%s: up to %i words to hear and %i to read", (level, listen, read) => {
+    const lesson = (more: number) => {
+      const { lesson } = withStep("listen", { script: [{ voice: "F", text: words(listen - 10) }, { voice: "M", text: words(10 + more) }] });
+      Object.assign(lesson.steps.find((step) => step.type === "read")!, { text: words(read + more) });
+      return lesson.steps;
+    };
+    expect(tooLong(lesson(0), level)).toEqual([]);
+    expect(tooLong(lesson(1), level).map(({ message }) => message)).toEqual([
+      `has ${listen + 1} words, more than ${listen} (${level})`, `has ${read + 1} words, more than ${read} (${level})`,
+    ]);
   });
 });
 

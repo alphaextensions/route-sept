@@ -2,7 +2,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { courseFile, lessonFile, type CourseFile, type LessonFile } from "../content/course/schema.ts";
+import { courseFile, lessonFile, tooLong, type CourseFile, type LessonFile } from "../content/course/schema.ts";
 
 export const courseFolder = fileURLToPath(new URL("../content/course", import.meta.url));
 
@@ -43,6 +43,7 @@ export function readCourse(folder: string, lessonsFolder = join(folder, "lessons
   result.course = course.data;
   if (!withLessons) return result;
 
+  const levels = new Map(course.data.modules.map(({ id, level }) => [id, level]));
   const isWanted = (id: string) => !only.length || only.some((start) => id.startsWith(start));
   const ids = course.data.modules.flatMap((module) => [...module.lessons.map((lesson) => lesson.id), `${module.id}-check`]);
   const wanted = ids.filter(isWanted);
@@ -61,7 +62,10 @@ export function readCourse(folder: string, lessonsFolder = join(folder, "lessons
     const lesson = lessonFile.safeParse(raw);
     if (!lesson.success) report(file, lesson.error.issues);
     else if (lesson.data.id !== id) report(file, [{ path: ["id"], message: `Expected "${id}"` }]);
-    else result.lessons[id] = lesson.data;
+    else {
+      result.lessons[id] = lesson.data;
+      report(file, tooLong(lesson.data.steps, levels.get(id.slice(0, 3))!));
+    }
   }
   // Git doesn't keep an empty folder, so there may be none before the first lesson.
   for (const name of existsSync(lessonsFolder) ? readdirSync(lessonsFolder) : []) {
