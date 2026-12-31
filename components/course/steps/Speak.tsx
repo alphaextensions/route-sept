@@ -1,0 +1,96 @@
+import { useEffect, useState } from "react";
+import { flushSync } from "react-dom";
+import { SpeakingQuestion, timeText } from "@/components/check/SpeakingQuestion";
+import { unbroken } from "@/components/French";
+import type { Step } from "@/content/course/steps";
+import { LessonText } from "../LessonText";
+import { stepNames } from "../step-names";
+import { StepTitle, type StepProps } from "./parts";
+import { ModelAnswer } from "./Write";
+
+/** A speaking task with the initial test's recorder. The recording stays in this page's memory. Not scored. */
+export function Speak({ step, onNext }: StepProps<Extract<Step, { type: "speak" }>>) {
+  // Time to prepare runs only once the learner has asked for it.
+  const [started, setStarted] = useState(step.prepSeconds === 0);
+  const [microphone, setMicrophone] = useState(true);
+  /** Goes up to begin anew, which switches the microphone off and forgets the recording. */
+  const [round, setRound] = useState(0);
+  useEffect(() => {
+    // The browser may keep the page and bring it back. Nothing recorded may be kept with it.
+    const onLeave = () =>
+      flushSync(() => {
+        setStarted(step.prepSeconds === 0);
+        setRound((round) => round + 1);
+      });
+    addEventListener("pagehide", onLeave);
+    return () => removeEventListener("pagehide", onLeave);
+  }, [step]);
+
+  const title = `${stepNames.speak}, task ${step.task}`;
+  const ideas = (
+    <section aria-label="Ideas" className="grid gap-2">
+      <h3 className="font-bold">Ideas you can use</h3>
+      <ul className="grid list-disc gap-1.5 pl-5">
+        {step.ideas.map((idea) => (
+          <li key={idea}>
+            <LessonText>{idea}</LessonText>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-1 text-sm text-muted">Your recording stays on this device and is gone when you leave this step. Not scored.</p>
+    </section>
+  );
+  const skip = (
+    <button type="button" onClick={onNext} className="link cursor-pointer">
+      Skip this task for now
+    </button>
+  );
+
+  if (!started) {
+    return (
+      <>
+        <StepTitle kind={title}>Prepare, then speak</StepTitle>
+        <p lang="fr" className="note py-5 text-2xl font-bold text-balance">
+          {unbroken(step.prompt)}
+        </p>
+        <p className="text-lg">
+          You have {timeText(step.prepSeconds)} to prepare, then up to {timeText(step.seconds)} to speak.
+        </p>
+        {ideas}
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <button type="button" onClick={() => setStarted(true)} className="btn max-sm:w-full">
+            Start preparing
+          </button>
+          {skip}
+        </div>
+      </>
+    );
+  }
+  return (
+    <SpeakingQuestion
+      key={round}
+      title={title}
+      heading="h2"
+      question={{ text: step.prompt }}
+      maxSeconds={step.seconds}
+      prepareSeconds={step.prepSeconds}
+      microphone={microphone}
+      onMicrophone={setMicrophone}
+      busy={false}
+      next="Continue"
+      onNext={onNext}
+      ideas={ideas}
+      skip={skip}
+      afterwards={(speech) => (
+        <>
+          {speech && (
+            <p className="text-lg">
+              You spoke for about {timeText(speech.seconds)} of {timeText(step.seconds)}.
+            </p>
+          )}
+          <ModelAnswer text={step.modelAnswer}>One way to answer. Yours can be different: compare the ideas, then record it again if you like.</ModelAnswer>
+        </>
+      )}
+    />
+  );
+}

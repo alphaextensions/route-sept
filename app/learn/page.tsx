@@ -1,0 +1,15 @@
+import type { Metadata } from "next";
+import { CourseMap } from "@/components/course/CourseMap";
+import { requireUser } from "@/lib/auth";
+import { hasPremium } from "@/lib/course/access";
+import { course } from "@/lib/course/content";
+import { courseOverview } from "@/lib/course/overview";
+import { getProgress } from "@/lib/course/progress";
+
+export const metadata: Metadata = { title: "The course · Route Sept" };
+
+export default async function LearnPage() {
+  const user = await requireUser();
+  const [progress, premium] = await Promise.all([getProgress(user.id), hasPremium(user.id)]);
+  return <CourseMap overview={courseOverview(course.modules, progress, premium)} />;
+}

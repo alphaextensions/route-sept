@@ -1,0 +1,244 @@
+import { ApiError } from "@/components/test-runner/api";
+import type { Notice } from "@/components/test-runner/attempt-session";
+import { readObject, type KeyValue } from "@/components/test-runner/learner-storage";
+import { createRetrier } from "@/components/test-runner/retrier";
+import type { Answers, Progress, StepInput } from "@/lib/course/progress";
+import { betterResult, rightFirstTime, type Result } from "@/lib/course/result";
+import { MAX_TRIES } from "@/lib/course/limits";
+
+type Answer = Answers[string];
+export type LessonState = {
+  /** The device has been read. Before that, the state is what the server knew, and a press would be lost. */
+  started: boolean;
+  /** The step on the screen; the number of steps at the end of the lesson. */
+  position: number;
+  /** The furthest step of this run. */
+  step: number;
+  run: number;
+  answers: Answers;
+  /** Every step of this run was passed. */
+  done: boolean;
+  /** This run's result. */
+  result: Result;
+  /** The best run's result, this one included. Null before the lesson was done once. */
+  best: Result | null;
+  /** The server doesn't have everything yet. */
+  unsaved: boolean;
+  /** Why not; null when nothing is wrong. */
+  notice: Notice | null;
+  restarting: boolean;
+  /** Why the lesson couldn't be started again. */
+  restartNotice: Notice | null;
+  /** The learner has started this lesson again on another device, so this page moved to that run. */
+  startedElsewhere: boolean;
+};
+
+export type SessionApi = {
+  /** Both return the learner's progress as the server has it then. */
+  save: (input: StepInput) => Promise<Progress>;
+  restart: (run: number) => Promise<Progress>;
+};
+
+/** Right before wrong, then right in fewer tries, then wrong in more. As in the database, so the order of saves doesn't matter. */
+function better(one: Answer | undefined, two: Answer): Answer {
+  if (!one || one.right !== two.right) return one?.right ? one : two;
+  return one.right === one.tries <= two.tries ? one : two;
+}
+export function mergeAnswers(one: Answers, two: Answers): Answers {
+  const all = { ...one };
+  for (const [id, answer] of Object.entries(two)) all[id] = better(all[id], answer);
+  return all;
+}
+
+/** Whether `extra`, of the same run, holds something that `base` doesn't. */
+const adds = (base: StepInput, extra: StepInput) =>
+  extra.step > base.step ||
+  (extra.done && !base.done) ||
+  Object.entries(extra.answers).some(([id, answer]) => {
+    const kept = better(base.answers[id], answer);
+    return kept.right !== base.answers[id]?.right || kept.tries !== base.answers[id].tries;
+  });
+const merge = (one: StepInput, two: StepInput): StepInput => ({
+  run: one.run,
+  step: Math.max(one.step, two.step),
+  answers: mergeAnswers(one.answers, two.answers),
+  done: one.done || two.done,
+});
+
+const reasonOf = (error: unknown): Notice =>
+  error instanceof ApiError && error.reason !== "finished" ? error.reason : "unreachable";
+
+/**
+ * One learner's way through one lesson. Everything is kept on the device first, then sent in the background until the
+ * server has it. `steps` is their number; `saved` is what the server had when it made the page. Until `start`, the state
+ * comes from `saved` alone, as on the server.
+ */
+export function createLessonSession({
+  lessonId,
+  steps,
+  markedIds,
+  saved,
+  storage,
+  api,
+}: {
+  lessonId: string;
+  steps: number;
+  markedIds: string[];
+  saved: Progress | null;
+  storage: KeyValue;
+  api: SessionApi;
+}) {
+  const key = `lesson:${lessonId}`;
+  /** The server drops answers to other steps, so they would never count as sent. */
+  const known = (answers: Answers): Answers =>
+    Object.fromEntries(markedIds.filter((id) => Object.hasOwn(answers, id)).map((id) => [id, answers[id]]));
+  const inputOf = ({ run, step, answers, runMarked }: Progress): StepInput => ({ run, step, answers: known(answers), done: runMarked !== null });
+  const bestOf = ({ firstRight, marked }: Progress): Result | null => (firstRight !== null && marked !== null ? { firstRight, marked } : null);
+
+  let current: StepInput = saved ? inputOf(saved) : { run: 1, step: 0, answers: {}, done: false };
+  let best = saved && bestOf(saved);
+  /** What is on the device but not known to be on the server. */
+  let unsaved = false;
+
+  /** The lesson may have changed since: `step` can be past its end, and a finished one can have more steps now. */
+  const place = () => (current.done ? steps : Math.min(current.step, steps - 1));
+  function view() {
+    const result = rightFirstTime(markedIds, current.answers);
+    const { run, step, answers, done } = current;
+    return { run, step, answers, done, result, best: done ? betterResult(best, result) : best, unsaved };
+  }
+  let state: LessonState = {
+    ...view(), started: false, position: place(), notice: null, restarting: false, restartNotice: null, startedElsewhere: false,
+  };
+  const listeners = new Set<() => void>();
+  function update(changes: Partial<LessonState> = {}) {
+    state = { ...state, ...view(), ...changes };
+    listeners.forEach((listener) => listener());
+  }
+
+  function read(): (StepInput & { unsaved: boolean }) | null {
+    const { run, step, answers, done, unsaved } = readObject(storage, key) as Partial<StepInput & { unsaved: boolean }>;
+    if (typeof run !== "number" || typeof step !== "number" || !answers) return null;
+    return { run, step, answers: known(answers), done: !!done, unsaved: !!unsaved };
+  }
+  const store = () => storage.setItem(key, JSON.stringify({ ...current, unsaved }));
+
+  /** Takes over what this browser has stored: from before, or from another tab. */
+  function refresh() {
+    const stored = read();
+    if (!stored || stored.run < current.run) return;
+    const { unsaved: waits, ...input } = stored;
+    if (stored.run > current.run) {
+      current = input;
+      unsaved = waits;
+      return update({ position: place() });
+    }
+    if (!adds(current, input)) return;
+    current = merge(current, input);
+    unsaved ||= waits;
+    update();
+  }
+  function change(changes: Partial<StepInput>, shown: Partial<LessonState> = {}) {
+    refresh();
+    const next = merge(current, { ...current, ...changes });
+    if (adds(current, next)) {
+      current = next;
+      unsaved = true;
+      store();
+    }
+    update(shown);
+    if (unsaved) saves.run();
+  }
+
+  /** `sent`: what this is the answer to. */
+  function receive(progress: Progress, sent?: StepInput) {
+    refresh();
+    best = bestOf(progress) ?? best;
+    const theirs = inputOf(progress);
+    if (theirs.run < current.run) return update();
+    if (theirs.run > current.run) {
+      current = theirs;
+      unsaved = false;
+      store();
+      return update({ position: place(), notice: null, startedElsewhere: !!sent });
+    }
+    if (sent) unsaved = adds(sent, current);
+    current = merge(current, theirs);
+    store();
+    update({ notice: null });
+  }
+
+  /** True when there is nothing more to send, or no point in trying again by itself. */
+  async function save(): Promise<boolean> {
+    refresh();
+    while (unsaved) {
+      const sent = current;
+      try {
+        receive(await api.save(sent), sent);
+      } catch (error) {
+        const reason = reasonOf(error);
+        update({ notice: reason });
+        return reason === "other-account" || reason === "missing" || reason === "rejected";
+      }
+    }
+    return true;
+  }
+  const saves = createRetrier(save);
+
+  return {
+    getState: () => state,
+    subscribe(listener: () => void) {
+      listeners.add(listener);
+      return () => void listeners.delete(listener);
+    },
+    start() {
+      const stored = read();
+      if (stored && stored.run === current.run) {
+        // Only what the server lacked when it made the page still has to be sent.
+        unsaved = adds(current, stored);
+        current = merge(current, stored);
+      } else if (stored && stored.run > current.run) {
+        // The browser brought back a page from before this run.
+        const { unsaved: waits, ...input } = stored;
+        current = input;
+        unsaved = waits;
+      }
+      update({ started: true, position: place() });
+      saves.start();
+      if (unsaved) saves.run();
+    },
+    stop: saves.stop,
+    refresh,
+    /** The first try counts, and once a step is right, practising it again changes nothing. */
+    answer(stepId: string, right: boolean) {
+      refresh();
+      const before = current.answers[stepId];
+      if (before?.right) return;
+      change({ answers: { [stepId]: { right, tries: Math.min((before?.tries ?? 0) + 1, MAX_TRIES) } } });
+    },
+    next() {
+      const position = Math.min(state.position + 1, steps);
+      change({ step: position, done: position === steps }, { position, startedElsewhere: false });
+    },
+    /** To a step the learner has been at. */
+    goTo(position: number) {
+      update({ position, startedElsewhere: false });
+    },
+    /** Starts a new run of the lesson. It needs the server, which keeps the best result. */
+    async restart() {
+      if (state.restarting) return;
+      update({ restarting: true, restartNotice: null });
+      try {
+        // A run that ended offline counts too.
+        refresh();
+        if (unsaved) receive(await api.save(current), current);
+        // Another device may have started the next run already.
+        if (current.done) receive(await api.restart(current.run));
+        update({ restarting: false });
+      } catch (error) {
+        update({ restarting: false, restartNotice: reasonOf(error) });
+      }
+    },
+  };
+}
+export type LessonSession = ReturnType<typeof createLessonSession>;

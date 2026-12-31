@@ -1,0 +1,106 @@
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import { createSpeaker, frenchVoices, sentencesOf, voiceFor } from "./speak-text";
+
+const voice = (lang: string, name = lang) => ({ lang, name }) as SpeechSynthesisVoice;
+
+class Utterance {
+  voice?: SpeechSynthesisVoice;
+  lang = "";
+  pitch = 1;
+  rate = 1;
+  onstart?: () => void;
+  onend?: () => void;
+  onerror?: (event: { error: string }) => void;
+  constructor(readonly text: string) {}
+}
+/** A device that says what it is told only when the test lets it. */
+function device(voices = [voice("fr-CA")]) {
+  let queue: Utterance[] = [];
+  const spoken: Utterance[] = [];
+  return {
+    spoken,
+    getVoices: () => voices,
+    speak(utterance: Utterance) {
+      queue.push(utterance);
+      spoken.push(utterance);
+    },
+    /** As browsers do, tells the utterances it drops, later. */
+    cancel() {
+      const dropped = queue;
+      queue = [];
+      void Promise.resolve().then(() => dropped.forEach(({ onerror }) => onerror?.({ error: "interrupted" })));
+    },
+    resume() {},
+    start: () => queue[0].onstart?.(),
+    end: () => queue.shift()!.onend?.(),
+    fail: () => queue.shift()!.onerror?.({ error: "synthesis-failed" }),
+  };
+}
+const speakerOn = (synth: ReturnType<typeof device>) => createSpeaker(() => synth as unknown as SpeechSynthesis);
+
+beforeEach(() => {
+  vi.useFakeTimers();
+  vi.stubGlobal("SpeechSynthesisUtterance", Utterance);
+});
+afterEach(() => {
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+});
+
+test("a voice from Canada comes first, then France, then any French one, however the device writes it", () => {
+  const voices = [voice("en-US"), voice("fr-BE"), voice("fr_FR"), voice("fr"), voice("fr_CA"), voice("frp-IT")];
+  expect(frenchVoices(voices).map(({ lang }) => lang)).toEqual(["fr_CA", "fr_FR", "fr-BE", "fr"]);
+});
+
+test("a man and a woman sound different, with two voices or with one", () => {
+  const both = [voice("fr-CA", "Amélie"), voice("fr-FR", "Thomas")];
+  expect(voiceFor(both, "M")).toEqual({ voice: both[1], pitch: 1 });
+  expect(voiceFor(both, "F")).toEqual({ voice: both[0], pitch: 1 });
+  expect(voiceFor(both)).toEqual({ voice: both[0], pitch: 1 });
+  const one = [voice("fr-CA", "Amélie")];
+  expect(voiceFor(one, "F").pitch).toBeGreaterThan(voiceFor(one, "M").pitch);
+});
+
+test("long texts are read sentence by sentence, with nothing lost", () => {
+  const text = "Bonjour ! Le bureau ouvre à 9 h. Il ferme à midi…\nÀ bientôt";
+  expect(sentencesOf(text)).toEqual(["Bonjour !", "Le bureau ouvre à 9 h.", "Il ferme à midi…", "À bientôt"]);
+  expect(sentencesOf("Voici M. Diallo.")).toEqual(["Voici M. Diallo."]);
+});
+
+test("it reads every line in French and says when it has ended", async () => {
+  const synth = device();
+  const done = speakerOn(synth).speak([{ text: "Bonjour. Ça va ?", voice: "F" }, { text: "Oui.", voice: "M" }], 0.8);
+  expect(synth.spoken.map(({ text, lang, rate }) => [text, lang, rate])).toEqual([
+    ["Bonjour.", "fr-CA", 0.8], ["Ça va ?", "fr-CA", 0.8], ["Oui.", "fr-CA", 0.8],
+  ]);
+  synth.start();
+  for (let i = 0; i < 3; i++) synth.end();
+  await expect(done).resolves.toBe("ended");
+});
+
+test("stopping it, or reading something else, ends the first without calling it a failure", async () => {
+  const synth = device();
+  const speaker = speakerOn(synth);
+  const first = speaker.speak([{ text: "Un." }]);
+  synth.start();
+  const second = speaker.speak([{ text: "Deux." }]);
+  await expect(first).resolves.toBe("stopped");
+  synth.start();
+  speaker.stop();
+  await expect(second).resolves.toBe("stopped");
+});
+
+test("it fails when the device reports an error, never starts, or has no French voice", async () => {
+  const broken = device();
+  const first = speakerOn(broken).speak([{ text: "Un." }]);
+  broken.fail();
+  await expect(first).resolves.toBe("failed");
+
+  const silent = speakerOn(device()).speak([{ text: "Un." }]);
+  await vi.advanceTimersByTimeAsync(6_000);
+  await expect(silent).resolves.toBe("failed");
+
+  const english = device([voice("en-CA")]);
+  await expect(speakerOn(english).speak([{ text: "Un." }])).resolves.toBe("failed");
+  expect(english.spoken).toEqual([]);
+});

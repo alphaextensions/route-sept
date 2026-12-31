@@ -1,0 +1,229 @@
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import { ApiError } from "@/components/test-runner/api";
+import { learnerStorage } from "@/components/test-runner/learner-storage";
+import { memoryStorage } from "@/components/test-runner/test-storage";
+import type { Answers, Progress, StepInput } from "@/lib/course/progress";
+import { createLessonSession, mergeAnswers } from "./lesson-session";
+
+const FIRST = { right: true, tries: 1 };
+const WRONG = { right: false, tries: 1 };
+const none = { runFirstRight: null, runMarked: null, firstRight: null, marked: null, doneAt: null };
+const progress = (changes: Partial<Progress> = {}): Progress => ({ run: 1, step: 0, answers: {}, ...none, ...changes });
+const markedIds = ["c1", "c2"];
+
+/** Does what the database does, for one learner and one lesson. */
+function server(row: Progress = progress()) {
+  let down: ApiError | null = null;
+  const calls: StepInput[] = [];
+  return {
+    calls,
+    row: () => row,
+    fail: (reason: ConstructorParameters<typeof ApiError>[0] | null) => (down = reason && new ApiError(reason)),
+    async save(input: StepInput): Promise<Progress> {
+      calls.push(input);
+      if (down) throw down;
+      if (input.run < row.run) return row;
+      const answers = mergeAnswers(row.answers, input.answers);
+      const right = markedIds.filter((id) => answers[id]?.right && answers[id].tries === 1).length;
+      const result =
+        input.done || row.runMarked !== null
+          ? { runFirstRight: right, runMarked: 2, firstRight: Math.max(right, row.firstRight ?? 0), marked: 2, doneAt: "x" }
+          : {};
+      row = { ...row, step: Math.max(row.step, input.step), answers, ...result };
+      return row;
+    },
+    async restart(run: number): Promise<Progress> {
+      if (down) throw down;
+      if (run === row.run) row = { ...row, run: run + 1, step: 0, answers: {}, runFirstRight: null, runMarked: null };
+      return row;
+    },
+  };
+}
+const steps = 4;
+function open(api = server(), saved: Progress | null = null, device = memoryStorage()) {
+  const session = createLessonSession({ lessonId: "m01-l1", steps, markedIds, saved, storage: learnerStorage("a", () => device), api });
+  session.start();
+  sessions.push(session);
+  return { session, api, device };
+}
+const sessions: { stop(): void }[] = [];
+const settle = () => vi.advanceTimersByTimeAsync(0);
+
+beforeEach(() => {
+  vi.useFakeTimers();
+  vi.stubGlobal("window", new EventTarget());
+  vi.stubGlobal("document", Object.assign(new EventTarget(), { visibilityState: "visible" }));
+});
+afterEach(() => {
+  sessions.splice(0).forEach((session) => session.stop());
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+});
+
+test("the better of two answers is kept, whichever comes first", () => {
+  const cases: [Answers[string], Answers[string]][] = [
+    [FIRST, WRONG],
+    [FIRST, { right: true, tries: 2 }],
+    [{ right: false, tries: 3 }, WRONG],
+    [{ right: true, tries: 9 }, { right: false, tries: 1 }],
+  ];
+  for (const [better, other] of cases) {
+    expect(mergeAnswers({ c1: better }, { c1: other })).toEqual({ c1: better });
+    expect(mergeAnswers({ c1: other }, { c1: better })).toEqual({ c1: better });
+  }
+});
+
+test("opening a lesson sends nothing", async () => {
+  const { session, api } = open();
+  await settle();
+  expect(session.getState()).toMatchObject({ position: 0, unsaved: false, notice: null });
+  expect(api.calls).toEqual([]);
+});
+
+test("each answer and each step is saved, and the first try is what counts", async () => {
+  const { session, api } = open();
+  session.answer("c1", false);
+  session.answer("c1", true);
+  session.answer("c2", true);
+  session.next();
+  expect(session.getState().unsaved).toBe(true);
+  await settle();
+  expect(session.getState().unsaved).toBe(false);
+  expect(api.row()).toMatchObject({ step: 1, answers: { c1: { right: true, tries: 2 }, c2: FIRST } });
+  // Practising a step again changes nothing.
+  session.answer("c2", false);
+  await settle();
+  expect(api.row().answers.c2).toEqual(FIRST);
+});
+
+test("going back doesn't lose the furthest step", async () => {
+  const { session, api } = open();
+  session.next();
+  session.next();
+  session.goTo(0);
+  await settle();
+  expect(session.getState().position).toBe(0);
+  expect(api.row().step).toBe(2);
+});
+
+test("passing the last step ends the run with its result, also without a connection", async () => {
+  const { session, api, device } = open();
+  api.fail("unreachable");
+  session.answer("c1", true);
+  session.answer("c2", false);
+  for (let i = 0; i < steps; i++) session.next();
+  await settle();
+  expect(session.getState()).toMatchObject({
+    position: steps, done: true, notice: "unreachable", unsaved: true, result: { firstRight: 1, marked: 2 }, best: { firstRight: 1, marked: 2 },
+  });
+  // The page is loaded again, still offline.
+  session.stop();
+  const again = open(api, null, device);
+  await settle();
+  expect(again.session.getState()).toMatchObject({ position: steps, done: true, unsaved: true });
+  api.fail(null);
+  window.dispatchEvent(new Event("online"));
+  await settle();
+  expect(again.session.getState()).toMatchObject({ unsaved: false, notice: null });
+  expect(api.row()).toMatchObject({ step: steps, runFirstRight: 1, runMarked: 2 });
+});
+
+test("it opens at the furthest step known here or on the server, with the answers of both", async () => {
+  const device = memoryStorage();
+  const first = open(server(), null, device);
+  first.api.fail("unreachable");
+  first.session.answer("c1", true);
+  first.session.next();
+  await settle();
+  first.session.stop();
+  const saved = progress({ step: 2, answers: { c2: WRONG } });
+  const { session, api } = open(server(saved), saved, device);
+  expect(session.getState()).toMatchObject({ position: 2, answers: { c1: FIRST, c2: WRONG } });
+  await settle();
+  expect(api.row()).toMatchObject({ step: 2, answers: { c1: FIRST, c2: WRONG } });
+});
+
+test("a step beyond a lesson that got shorter opens its last step, unless the lesson was done", () => {
+  const long = progress({ step: 9 });
+  expect(open(server(long), long).session.getState()).toMatchObject({ position: steps - 1, done: false });
+  const done = progress({ step: 9, runFirstRight: 1, runMarked: 2, firstRight: 1, marked: 2, doneAt: "x" });
+  expect(open(server(done), done).session.getState()).toMatchObject({ position: steps, done: true });
+  // And one that got longer after it was done stays done.
+  const short = { ...done, step: 2 };
+  expect(open(server(short), short).session.getState()).toMatchObject({ position: steps, done: true });
+});
+
+test("a run begun on another device replaces the older one here", async () => {
+  const api = server(progress({ run: 2, step: 1, answers: { c2: WRONG }, firstRight: 2, marked: 2, doneAt: "x" }));
+  const { session } = open(api, progress({ step: 3 }));
+  session.answer("c1", true);
+  await settle();
+  expect(session.getState()).toMatchObject({
+    run: 2, position: 1, answers: { c2: WRONG }, startedElsewhere: true, unsaved: false, best: { firstRight: 2, marked: 2 },
+  });
+  expect(api.row().answers).toEqual({ c2: WRONG });
+});
+
+test("taking it again sends what is unsent first, then starts from the top and keeps the best result", async () => {
+  const { session, api } = open();
+  session.answer("c1", true);
+  session.answer("c2", true);
+  for (let i = 0; i < steps; i++) session.next();
+  await session.restart();
+  expect(session.getState()).toMatchObject({
+    run: 2, position: 0, answers: {}, done: false, best: { firstRight: 2, marked: 2 }, startedElsewhere: false, restartNotice: null,
+  });
+  expect(api.row()).toMatchObject({ run: 2, firstRight: 2 });
+  // The device remembers the new run too.
+  session.answer("c1", false);
+  for (let i = 0; i < steps; i++) session.next();
+  await settle();
+  expect(session.getState()).toMatchObject({ result: { firstRight: 0, marked: 2 }, best: { firstRight: 2 } });
+});
+
+test("taking it again without a connection says so and keeps the finished run", async () => {
+  const { session, api } = open();
+  for (let i = 0; i < steps; i++) session.next();
+  await settle();
+  api.fail("unreachable");
+  await session.restart();
+  expect(session.getState()).toMatchObject({ run: 1, done: true, restartNotice: "unreachable", restarting: false });
+});
+
+test("a refused save stops, and other failures try again by themselves", async () => {
+  const { session, api } = open();
+  api.fail("missing");
+  session.next();
+  await vi.advanceTimersByTimeAsync(120_000);
+  expect(api.calls).toHaveLength(1);
+  expect(session.getState().notice).toBe("missing");
+  api.fail("server");
+  session.next();
+  await vi.advanceTimersByTimeAsync(4_000);
+  expect(api.calls.length).toBeGreaterThan(2);
+  api.fail(null);
+  await vi.advanceTimersByTimeAsync(30_000);
+  expect(session.getState()).toMatchObject({ notice: null, unsaved: false });
+});
+
+test("two tabs add to each other", async () => {
+  const api = server();
+  const device = memoryStorage();
+  const one = open(api, null, device).session;
+  const two = open(api, null, device).session;
+  one.answer("c1", true);
+  two.answer("c2", false);
+  one.refresh();
+  expect(one.getState().answers).toEqual({ c1: FIRST, c2: WRONG });
+  await settle();
+  expect(api.row().answers).toEqual({ c1: FIRST, c2: WRONG });
+});
+
+test("answers to steps that the lesson no longer marks are left behind", async () => {
+  const saved = progress({ answers: { old: FIRST } });
+  const { session, api } = open(server(saved), saved);
+  session.next();
+  await settle();
+  expect(api.calls).toHaveLength(1);
+  expect(api.calls[0].answers).toEqual({});
+});

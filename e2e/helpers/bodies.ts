@@ -3,15 +3,17 @@ import type { Page } from "@playwright/test";
 export type Body = { request: string; text: string };
 
 /**
- * Collects what the server sends to this page from now on, for its pages and its API. Calling the function it
+ * Collects what the server sends to this page from now on, at the addresses that begin with one of `paths`. Calling the function it
  * returns gives everything since the last call, and the page as it is now. A body that can't be read is an error:
  * nobody would know what was in it.
  */
-export function collectBodies(page: Page): () => Promise<Body[]> {
+export function collectBodies(page: Page, paths = ["/api/", "/start"]): () => Promise<Body[]> {
   let bodies: Promise<Body>[] = [];
   page.on("response", (response) => {
     const { pathname } = new URL(response.url());
-    if (!pathname.startsWith("/api/") && !pathname.startsWith("/start")) return;
+    if (!paths.some((path) => pathname.startsWith(path))) return;
+    // Fonts and pictures hold no text.
+    if (pathname.startsWith("/_next/static/media/")) return;
     // These have no body.
     if (response.status() === 204 || (response.status() >= 300 && response.status() < 400)) return;
     const request = `${response.request().method()} ${pathname}`;

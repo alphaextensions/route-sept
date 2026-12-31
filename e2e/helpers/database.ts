@@ -1,14 +1,15 @@
 import { execFileSync } from "node:child_process";
 
-function run(sql: string, variables: Record<string, string>): void {
-  execFileSync(
+/** Returns what the statements print. */
+function run(sql: string, variables: Record<string, string>): string {
+  return execFileSync(
     "docker",
     [
-      ..."exec -i supabase_db_route-sept psql -X -q -U postgres -v ON_ERROR_STOP=1".split(" "),
+      ..."exec -i supabase_db_route-sept psql -X -q -A -t -U postgres -v ON_ERROR_STOP=1".split(" "),
       ...Object.entries(variables).flatMap(([name, value]) => ["-v", `${name}=${value}`]),
     ],
-    { input: sql },
-  );
+    { input: sql, encoding: "utf8" },
+  ).trim();
 }
 
 /** Makes an attempt older, as if it had been started this many seconds earlier. */
@@ -43,3 +44,28 @@ export function skipSpeaking(email: string): void {
 export function deleteTexts(email: string): void {
   run("delete from submissions where user_id = (select id from auth.users where email = :'email');", { email });
 }
+
+/** Gives this learner the premium course for a year. */
+export function givePremium(email: string): void {
+  run(
+    `insert into entitlements (user_id, product, starts_at, expires_at)
+     select id, 'course', now() - interval '1 minute', now() + interval '1 year' from auth.users where email = :'email';`,
+    { email },
+  );
+}
+
+/** Ends this learner's premium now. */
+export function endPremium(email: string): void {
+  run("update entitlements set revoked_at = now() where user_id = (select id from auth.users where email = :'email');", { email });
+}
+
+/** What this learner has reported, as "lesson step: note". */
+export function reportsOf(email: string): string[] {
+  const query = `select lesson_id || ' ' || step_id || ': ' || coalesce(note, '') from problem_reports
+    where user_id = (select id from auth.users where email = :'email') order by id;`;
+  return run(query, { email }).split("\n").filter(Boolean);
+}
+
+/** How many phrases this learner has in review. */
+export const cardsOf = (email: string): number =>
+  Number(run("select count(*) from review_cards where user_id = (select id from auth.users where email = :'email');", { email }));
