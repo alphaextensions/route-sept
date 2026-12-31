@@ -1552,7 +1552,7 @@
      "name": "Le téléphone à l'école",
      "minWords": 120,
      "maxWords": 180,
-     "prompt": "Faut-il interdire le téléphone portable à l'école ? Dans une première partie, présentez les deux opinions avec vos propres mots (40 à 60 mots). Dans une deuxième partie, donnez votre point de vue (80 à 120 mots).",
+     "prompt": "Faut-il interdire le téléphone portable à l'école ? Dans une première partie, présentez les deux opinions avec vos propres mots. Dans une deuxième partie, donnez votre point de vue. Écrivez de 120 à 180 mots en tout. Conseil : gardez 40 à 60 mots pour la première partie et 80 à 120 mots pour la deuxième.",
      "documents": [
       "« Depuis l'interdiction des téléphones, la cour de récréation a changé, constate Hélène, directrice d'un collège. Les élèves jouent et se parlent de nouveau. En classe, ils sont plus attentifs, et les enseignants ne perdent plus de temps à confisquer des appareils. »",
       "« Interdire ne règle rien, estime Marc, père de deux adolescents. Les jeunes rallument leur téléphone dès la sortie. L'école ferait mieux de leur apprendre à s'en servir avec mesure. Et en cas d'urgence, je veux pouvoir joindre mes enfants. »"
@@ -1604,7 +1604,7 @@
      "name": "Le télétravail",
      "minWords": 120,
      "maxWords": 180,
-     "prompt": "Le télétravail est-il une bonne chose ? Dans une première partie, présentez les deux opinions avec vos propres mots (40 à 60 mots). Dans une deuxième partie, donnez votre point de vue (80 à 120 mots).",
+     "prompt": "Le télétravail est-il une bonne chose ? Dans une première partie, présentez les deux opinions avec vos propres mots. Dans une deuxième partie, donnez votre point de vue. Écrivez de 120 à 180 mots en tout. Conseil : gardez 40 à 60 mots pour la première partie et 80 à 120 mots pour la deuxième.",
      "documents": [
       "« Depuis que je travaille chez moi trois jours par semaine, je gagne deux heures de transport par jour, raconte Karima, comptable. Je suis moins fatiguée, je me concentre mieux et je vois davantage mes enfants. Revenir au bureau tous les jours ? Jamais ! »",
       "« À distance, on perd l'essentiel, regrette Denis, chef d'équipe. Les nouveaux n'osent pas poser de questions, et les bonnes idées, qui naissent souvent autour d'un café, disparaissent. Certains de mes collègues se sentent seuls et ne savent plus s'arrêter le soir. »"
@@ -1657,7 +1657,7 @@
      "name": "Les voitures au centre-ville",
      "minWords": 120,
      "maxWords": 180,
-     "prompt": "Faut-il interdire les voitures au centre-ville ? Dans une première partie, présentez les deux opinions avec vos propres mots (40 à 60 mots). Dans une deuxième partie, donnez votre opinion (80 à 120 mots).",
+     "prompt": "Faut-il interdire les voitures au centre-ville ? Dans une première partie, présentez les deux opinions avec vos propres mots. Dans une deuxième partie, donnez votre opinion. Écrivez de 120 à 180 mots en tout. Conseil : gardez 40 à 60 mots pour la première partie et 80 à 120 mots pour la deuxième.",
      "documents": [
       "Depuis que notre rue est réservée aux piétons, tout a changé. Les enfants jouent dehors, on s'entend parler aux terrasses et l'air est plus agréable. Les livraisons se font le matin, avant dix heures. Personne ici ne voudrait revenir en arrière. (Amina, habitante du centre)",
       "J'habite à quarante kilomètres et aucun autobus ne passe chez moi. Si je ne peux plus me garer près de mon travail, je mettrai deux heures pour venir. On oublie toujours ceux qui n'ont pas les moyens de vivre au centre. (Denis, cuisinier)"

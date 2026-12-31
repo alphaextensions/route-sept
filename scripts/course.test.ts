@@ -1,9 +1,12 @@
 import { spawnSync } from "node:child_process";
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterEach, beforeEach, describe, expect, test } from "vitest";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { testCheckpoint, testLesson } from "../content/course/test-lesson";
+
+// Each test starts Node several times, which takes long on a busy machine.
+vi.setConfig({ testTimeout: 60_000 });
 
 let dir: string;
 beforeEach(() => {
@@ -113,5 +116,35 @@ describe("build-course", () => {
     expect(status).toBe(1);
     expect(stderr).toContain("lessons/m01-l1.json: minutes:");
     expect(bundle()).toBe(old);
+  });
+});
+
+describe("outline", () => {
+  const path = () => join(dir, "outline.md");
+  const outline = (...args: string[]) => run("outline", ...args, "--course", dir, "--to", path());
+
+  test("names every module and lesson with its goal, and --check fails once the course has changed", () => {
+    expect(outline("--check").status).toBe(1);
+    expect(outline()).toMatchObject({ status: 0, stderr: "" });
+    const text = readFileSync(path(), "utf8");
+    const course = JSON.parse(readFileSync(join(dir, "course.json"), "utf8"));
+    for (const [i, { title, lessons }] of course.modules.entries()) {
+      expect(text).toContain(`\n## ${i + 1}. ${title}\n`);
+      for (const { title, goal } of lessons) expect(text.split("\n").some((line) => line.includes(`. **${title}`) && line.endsWith(`** ${goal}`)), title).toBe(true);
+    }
+    expect(outline("--check").status).toBe(0);
+
+    course.modules[0].lessons[0].goal = "You can do something else.";
+    writeFileSync(join(dir, "course.json"), JSON.stringify(course));
+    expect(outline("--check")).toMatchObject({ status: 1, stderr: "docs/course/outline.md is out of date. Run: npm run course:outline\n" });
+    expect(readFileSync(path(), "utf8")).toBe(text);
+  });
+
+  test("a broken outline is named, and nothing is written", () => {
+    writeFileSync(join(dir, "course.json"), "{");
+    const { status, stderr } = outline();
+    expect(status).toBe(1);
+    expect(stderr).toContain("course.json: (root): not valid JSON");
+    expect(existsSync(path())).toBe(false);
   });
 });

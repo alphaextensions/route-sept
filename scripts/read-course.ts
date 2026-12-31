@@ -1,4 +1,4 @@
-// Reads and checks the course files, for check-course.ts and build-course.ts.
+// Reads and checks the course files, for check-course.ts, build-course.ts and outline.ts.
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -15,8 +15,11 @@ type Result = {
   problems: string[];
 };
 
+/** The outline alone, without its lessons. */
+export const readOutline = (folder: string): Result => readCourse(folder, folder, [], false);
+
 /** `only` keeps to the lessons whose id starts with one of these, such as "m02". Empty means all. */
-export function readCourse(folder: string, lessonsFolder = join(folder, "lessons"), only: string[] = []): Result {
+export function readCourse(folder: string, lessonsFolder = join(folder, "lessons"), only: string[] = [], withLessons = true): Result {
   const result: Result = { lessons: {}, missing: [], problems: [] };
   function report(file: string, issues: { path: PropertyKey[]; message: string }[]) {
     for (const { path, message } of issues) result.problems.push(`${file}: ${path.join(".") || "(root)"}: ${message}`);
@@ -38,6 +41,7 @@ export function readCourse(folder: string, lessonsFolder = join(folder, "lessons
     return result;
   }
   result.course = course.data;
+  if (!withLessons) return result;
 
   const isWanted = (id: string) => !only.length || only.some((start) => id.startsWith(start));
   const ids = course.data.modules.flatMap((module) => [...module.lessons.map((lesson) => lesson.id), `${module.id}-check`]);

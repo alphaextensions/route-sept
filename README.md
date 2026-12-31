@@ -1,6 +1,6 @@
 # Route Sept
 
-Preparation for TCF Canada, for learners of French on the road to NCLC 7. Sign in by emailed link, take the initial test across four skills (about 25 minutes) or the 12-question listening test, and find the result on any device. Then follow the course: a lesson player, a daily page and spaced review. Its first module is free; premium opens the rest, and staff give it on request, which learners send from `/pricing`. There are no payments yet. Every level it shows is an estimate. In the initial test, listening and reading get a rough level; writing and speaking get automatic tips and no score.
+Preparation for TCF Canada, for learners of French on the road to NCLC 7. Sign in by emailed link, take the initial test across four skills (about 25 minutes) or the 12-question listening test, and find the result on any device. Then follow the course: 12 modules and 48 lessons, a daily page and spaced review. Its first module is free; premium opens the rest, and staff give it on request, which learners send from `/pricing`. There are no payments yet. Every level it shows is an estimate. In the initial test, listening and reading get a rough level; writing and speaking get automatic tips and no score.
 
 Independent. Not affiliated with France Éducation international or the Government of Canada. Not immigration advice.
 
@@ -30,10 +30,13 @@ No mail leaves your computer. Sign-in links arrive at http://127.0.0.1:54324.
 | `npm run lint` | Code style and common mistakes | |
 | `npm test` | Unit tests | |
 | `npm run content:check` | The exam content; `build` runs it too | |
-| `npm run build` | The production build | |
+| `npm run course:check` | The lessons of the course; `build` runs it too | |
+| `npm run build` | The production build, once the course's bundle and outline are up to date | |
 | `npm run db:test` | Who may read and write what in the database | `db:start` |
-| `npm run test:db` | The attempt service against the database | `db:start` |
+| `npm run test:db` | The services against the database | `db:start` |
 | `npm run test:e2e` | The site in a real browser | `db:start`, port 3100 free, and once `npx playwright install chromium` |
+
+The last two make accounts in the local database and delete them when they end.
 
 `build`, `test:e2e` and a running dev server all write to `.next`, so run one at a time. `.github/workflows/ci.yml` runs all of these on pull requests and on `main`.
 
@@ -43,10 +46,63 @@ No mail leaves your computer. Sign-in links arrive at http://127.0.0.1:54324.
 - `app/start/` and `components/check/`: the initial test, its four parts and its result.
 - `lib/exam/`: scoring, shuffling, timing and the automatic checks, as plain functions. `lib/attempts/`: running and finished tests. `lib/checks/`: initial tests.
 - `lib/supabase/`, `lib/auth.ts`, `proxy.ts`: the database clients and sign-in.
-- `content/tcf-canada.json`: the questions, answers and transcripts. `public/audio/`: the recordings.
+- `app/learn/`, `app/today/`, `app/review/`, `app/pricing/`, `components/course/`, `lib/course/`: the course, the daily page, review and access.
+- `app/admin/`, `components/admin/`, `lib/admin/`: the staff pages.
+- `lib/addresses.ts`: the addresses that exist. `proxy.ts` answers 404 to every other one, so a new page or public file must be covered there.
+- `content/course/`: the course, described below. `content/tcf-canada.json`: the questions, answers and transcripts. `public/audio/`: the recordings.
 - `supabase/`: migrations, access checks, the sign-in email and the local settings.
 - `e2e/`: browser tests. Unit tests sit beside the code they test.
 - `reference/`: the prototype and starter files this was built from. The app doesn't use them.
+
+## The course's content
+
+[docs/course/outline.md](docs/course/outline.md) lists the modules and lessons with their goals. In `content/course/`:
+
+- `course.json`: the modules in order, and each lesson's title and goal. A module with `"free": true` is open to everyone.
+- `lessons/<id>.json`: one file per lesson (`m02-l1`), and one per module's checkpoint (`m02-check`).
+- `schema.ts`: the format, with a comment on every kind of step. `GUIDE.md`: how to write a lesson, and the only facts about the exam it may state.
+- `bundle.json`: all of the above in one file, which the site reads. Never edit it by hand.
+
+To change a lesson, or to write one that the outline already names:
+
+1. Read `GUIDE.md`, then edit `lessons/<id>.json`.
+2. `npm run course:check -- m02` checks the files of that module.
+3. `npm run course:build` puts the change into the bundle. Without this the site doesn't show it, and the build fails.
+4. After a change to `course.json`, also run `npm run course:outline`.
+5. Commit the lesson together with `bundle.json` and `outline.md`.
+
+Keep the ids of steps when you change them: learners' answers and texts are stored under them. The format wants exactly four lessons in a module; another number needs a change in `schema.ts`.
+
+## Staff and access
+
+Staff see the pages under `/admin`; for everyone else those addresses don't exist. To make someone staff on your computer, let them sign in once, then:
+
+```sh
+npm run staff -- add someone@example.com
+npm run staff -- remove someone@example.com
+```
+
+The script (`scripts/staff.ts`) refuses any database but the local one. In the hosted project the owner runs this in Supabase's SQL editor, with `false` in place of `true` to end it:
+
+```sql
+select set_staff_by_script(id, true) from auth.users where email = 'someone@example.com';
+```
+
+Learners ask for premium on `/pricing`. Staff accept or decline at `/admin/requests`, or give premium to a learner directly, and end it, on that learner's page under `/admin/learners`. It ends at the end of the chosen day in Toronto. No email goes out: the learner sees the answer on `/pricing` and `/account`. Everything that staff do is recorded at `/admin/audit`.
+
+## Not built yet
+
+- Payments. Staff give premium by hand.
+- Emails about requests, to learners or to staff.
+- Marking by a teacher or by AI. Writing and speaking are never scored.
+- Recorded audio in the lessons. The learner's own device reads the French aloud; only the listening test has recordings.
+
+## What needs a person before launch
+
+- **A French teacher** reads every lesson and exam question. None has been reviewed by one.
+- **Someone with real phones** listens to the voices of an iPhone and an Android phone in lessons and review, and tries one without a French voice.
+- **A real microphone test** on both phones: step 8 of [Check it on real devices](#3-check-it-on-real-devices), and a speaking step in a lesson.
+- **The owner** checks how long Supabase keeps its sign-in logs, which hold email addresses and IP addresses, and whether that fits what the privacy page will say.
 
 ## Put it online
 
@@ -64,6 +120,8 @@ Decide the site's address first (called `https://ADDRESS` here). Sign-in works a
    npx supabase link --project-ref YOUR_PROJECT_REF
    npx supabase db push --remote
    ```
+
+   Do this again for each release that adds a migration, **before** its code is deployed: the new code needs the new tables and functions. Migrations only add things, so the old code goes on working in between.
 
    Don't run `supabase config push`: it would send the local settings.
 
