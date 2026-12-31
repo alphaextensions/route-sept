@@ -1,6 +1,8 @@
 import { fileURLToPath } from "node:url";
 import { configDefaults, defineConfig } from "vitest/config";
+import { startRun } from "./lib/supabase/test-users.ts";
 
+startRun();
 const path = (relative: string) => fileURLToPath(new URL(relative, import.meta.url));
 
 // These need the local Supabase: npm run test:db
@@ -30,7 +32,7 @@ export default defineConfig({
   test: {
     projects: [
       { extends: true, test: { name: "unit", exclude: [...configDefaults.exclude, "reference/**", "e2e/**", ...needsDatabase] } },
-      { extends: true, test: { name: "db", include: needsDatabase, testTimeout: 30_000 } },
+      { extends: true, test: { name: "db", include: needsDatabase, testTimeout: 30_000, globalSetup: "./lib/supabase/test-teardown.ts" } },
     ],
   },
 });

@@ -1,10 +1,11 @@
-import { randomUUID } from "node:crypto";
 import { expect, type Page } from "@playwright/test";
+import { testEmail } from "@/lib/supabase/test-users";
 
 // The local mail inbox that catches everything the local Supabase sends.
 const INBOX = "http://127.0.0.1:54324/api/v1";
 
-export const newEmail = () => `e2e-${randomUUID()}@example.test`;
+/** Of an account that is deleted once all tests have run. */
+export const newEmail = () => testEmail("e2e");
 
 /** Asks for a link on the sign-in page. Retries, because a second link for one address must wait a few seconds. */
 export async function requestLink(page: Page, email: string, next?: string): Promise<void> {

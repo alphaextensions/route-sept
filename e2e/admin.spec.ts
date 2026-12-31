@@ -4,7 +4,7 @@ import { isMarked } from "@/content/course/steps";
 import { formatDay } from "@/lib/format-date";
 import { checkAccessibility } from "./helpers/accessibility";
 import { collectBodies } from "./helpers/bodies";
-import { button, lessonFile } from "./helpers/course";
+import { button, lessonFile, passStep } from "./helpers/course";
 import {
   askLongAgo, givePremium, hasAccount, hasPremium, idOf, openReportsBy, reportStep, requestOf, setStaff, timesGiven, writeText,
 } from "./helpers/database";
@@ -174,7 +174,12 @@ test("staff removed while a page is open find nothing at their next press", asyn
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("We couldn’t find that page");
 });
 
-test("staff see the overview, and reach it from their account", async ({ page }) => {
+test("staff see the overview, and reach it from their account", async ({ page, browser }) => {
+  // Someone who stopped in the middle of a lesson, for the table of those lessons.
+  const other = await learner(browser);
+  await other.page.goto("/learn/m01-l1");
+  await passStep(other.page, lessonFile("m01-l1").steps[0]);
+  await expect(other.page.getByText("Saved", { exact: true })).toBeVisible();
   await staff(page, "/account");
   await page.getByRole("link", { name: "Admin", exact: true }).click();
   await expect(main(page).getByRole("heading", { level: 1 })).toHaveText("Overview");

@@ -1,12 +1,12 @@
 import { spawn } from "node:child_process";
-import { randomUUID } from "node:crypto";
 import { createInterface } from "node:readline";
 import { vi } from "vitest";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { testEmail } from "@/lib/supabase/test-users";
 
 /** Signs up a learner and returns their id. For tests only, which must delete the learner again. */
 export async function newUser(): Promise<string> {
-  const { data, error } = await createAdminClient().auth.admin.createUser({ email: `service-${randomUUID()}@example.test` });
+  const { data, error } = await createAdminClient().auth.admin.createUser({ email: testEmail("service") });
   if (error) throw error;
   return data.user.id;
 }

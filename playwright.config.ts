@@ -1,9 +1,12 @@
 import { defineConfig, devices } from "@playwright/test";
+import { startRun } from "./lib/supabase/test-users";
 
+startRun();
 const url = "http://localhost:3100";
 
 export default defineConfig({
   testDir: "e2e",
+  globalTeardown: "./lib/supabase/test-teardown.ts",
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   // CI keeps the report when a test fails.
