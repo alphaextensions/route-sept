@@ -11,7 +11,7 @@ export default async function StartPage({ searchParams }: PageProps<"/start">) {
   const user = await requireUser();
   const check = await latestCheck(user.id);
   // Writing has no clock on the server: a text shows that it was begun.
-  const started = !!check && (check.running || (check.current === "writing" && (await getDraft(user.id, check.id)) !== ""));
+  const started = !!check && (check.running || (check.current === "writing" && (await getDraft(user.id, check.id)).text !== ""));
   return (
     <Overview
       check={check}

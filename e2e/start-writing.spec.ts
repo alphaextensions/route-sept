@@ -12,7 +12,7 @@ const finish = (page: Page) => page.getByRole("button", { name: "Finish writing"
 const main = (page: Page) => page.getByRole("main");
 const tips = (page: Page) => page.getByRole("region", { name: "Tips, not a score" }).getByRole("listitem");
 const feedback = (page: Page) => page.getByRole("heading", { name: "Your text" });
-const saved = (page: Page) => page.waitForResponse((response) => response.url().endsWith("/draft") && response.status() === 204);
+const saved = (page: Page) => page.waitForResponse((response) => response.url().endsWith("/draft") && response.status() === 200);
 /** The names of what the browser has stored of a text. */
 const kept = (page: Page) => page.evaluate(() => Object.keys(localStorage).filter((name) => name.includes(":draft:")));
 /** The main text, with the spaces of French punctuation as they are in the content. */
@@ -120,6 +120,25 @@ test("text typed on one device is there on another", async ({ page, browser }) =
   await second.close();
 });
 
+test("finishing without typing submits the text on the screen, which came from another device", async ({ page, browser }) => {
+  const email = newEmail();
+  await openWriting(page, email);
+  await write(page, "Salut de l'ordinateur");
+  const second = await browser.newContext();
+  const phone = await second.newPage();
+  await signIn(phone, email, "/start/writing");
+  await expect(box(phone)).toHaveValue("Salut de l'ordinateur");
+  await write(phone, "Salut du téléphone");
+  await second.close();
+
+  await page.reload();
+  await expect(box(page)).toHaveValue("Salut du téléphone");
+  await finish(page).click();
+  await expect(feedback(page)).toBeVisible();
+  expect(await shown(page)).toContain("Salut du téléphone");
+  await expect(page.getByText("de l'ordinateur")).toHaveCount(0);
+});
+
 test("a text submitted elsewhere leaves no copy on this device", async ({ page }) => {
   await openWriting(page);
   await write(page, "Salut Nora");
@@ -148,6 +167,8 @@ test("finishing offline says the text is safe, and works once back online", asyn
   await box(page).fill("Salut Nora");
   await finish(page).click();
   const alert = main(page).getByRole("alert");
+  // The server may have it all the same, when only its answer was lost.
+  await expect(alert).toContainText("We couldn’t confirm that this part is finished");
   await expect(alert).toContainText("Your text is safe on this device");
   await expect(alert).toContainText("Press the button again");
   await expect(box(page)).toHaveValue("Salut Nora");

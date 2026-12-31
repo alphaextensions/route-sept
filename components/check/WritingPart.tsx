@@ -9,7 +9,7 @@ import { Clock } from "@/components/test-runner/Clock";
 import { learnerStorage } from "@/components/test-runner/learner-storage";
 import { Notice } from "@/components/test-runner/Notice";
 import { PlaceContext } from "@/components/test-runner/place";
-import { WRITING_MAX_LENGTH } from "@/lib/checks/types";
+import { WRITING_MAX_LENGTH, type Draft } from "@/lib/checks/types";
 import { countWords } from "@/lib/exam/words";
 import { createCheckApi } from "./api";
 import { createDraft } from "./draft";
@@ -29,7 +29,7 @@ const messages: Partial<Record<Reason, string>> = {
 const submitMessages: typeof messages = {
   ...messages,
   unreachable:
-    "This part isn’t finished yet, because there is no connection. Your text is safe on this device. Press the button again when the connection returns.",
+    "We couldn’t confirm that this part is finished, because there is no connection. Your text is safe on this device. Press the button again when the connection returns.",
   server: `${FAULT} Press the button again in a moment.`,
 };
 
@@ -44,8 +44,8 @@ export function WritingPart({
 }: {
   userId: string;
   checkId: string;
-  /** The text that the server has. */
-  saved: string;
+  /** What the server has. */
+  saved: Draft;
   prompt: string;
   minWords: number;
   maxWords: number;
@@ -63,14 +63,14 @@ export function WritingPart({
     draft.start();
     // Another tab may change the text, and a page that is put away may never come back.
     const onHide = () => {
-      if (document.visibilityState === "hidden") draft.flush();
+      if (document.visibilityState === "hidden") draft.leave();
     };
     addEventListener("storage", draft.refresh);
-    addEventListener("pagehide", draft.flush);
+    addEventListener("pagehide", draft.leave);
     document.addEventListener("visibilitychange", onHide);
     return () => {
       removeEventListener("storage", draft.refresh);
-      removeEventListener("pagehide", draft.flush);
+      removeEventListener("pagehide", draft.leave);
       document.removeEventListener("visibilitychange", onHide);
       draft.stop();
     };
@@ -87,7 +87,7 @@ export function WritingPart({
     };
   }, [done, router]);
 
-  const text = state?.text ?? saved;
+  const text = state?.text ?? saved.text;
   const busy = !!state?.submitting || done;
   const { notice = null, submitNotice = null, startedAt = null } = state ?? {};
 

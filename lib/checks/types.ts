@@ -5,6 +5,10 @@ export const PARTS = ["listening", "reading", "writing", "speaking"] as const;
 export type Part = (typeof PARTS)[number];
 /** The most characters that the text of the writing part can have. The database allows no more either. */
 export const WRITING_MAX_LENGTH = 9_000;
+/** The unfinished text. `rev` goes up with every change, on whichever device; 0 before the first. */
+export type Draft = { text: string; rev: number };
+/** `saved`: the server has this text. If not, it has another one, with a revision as high or higher. `rev`: the stored one. */
+export type DraftSaved = { saved: boolean; rev: number };
 /** What the browser measured for each question, never the recording. Null: not measured. */
 export type SpeakingInput = { skipped: true } | { skipped: false; i3: Speech | null; t1: Speech | null };
 /** One initial test across four skills. */

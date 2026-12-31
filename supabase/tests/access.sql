@@ -50,6 +50,7 @@ do $$ begin
   assert chk.fails($q$select finish_attempt('00000000-0000-0000-0000-00000000000b','10000000-0000-0000-0000-000000000001','[]',now(),'{}',10)$q$), 'the owner cannot call finish_attempt';
   assert chk.fails($q$select merge_answers('10000000-0000-0000-0000-000000000001','[]')$q$), 'the owner cannot call merge_answers';
   assert chk.fails($q$select submit_check_writing('00000000-0000-0000-0000-00000000000b','30000000-0000-0000-0000-000000000001','A1','x',1,now())$q$), 'the owner cannot call submit_check_writing';
+  assert chk.fails($q$select save_check_draft('00000000-0000-0000-0000-00000000000b','30000000-0000-0000-0000-000000000001','A1','x',1,now())$q$), 'the owner cannot call save_check_draft';
 end $$;
 
 -- A, who must see nothing of B's.
@@ -87,6 +88,7 @@ do $$ declare t text; begin
   assert chk.fails($q$select finish_attempt('00000000-0000-0000-0000-00000000000b','10000000-0000-0000-0000-000000000001','[]',now(),'{}',10)$q$), 'a signed-out visitor cannot call finish_attempt';
   assert chk.fails($q$select merge_answers('10000000-0000-0000-0000-000000000001','[]')$q$), 'a signed-out visitor cannot call merge_answers';
   assert chk.fails($q$select submit_check_writing('00000000-0000-0000-0000-00000000000b','30000000-0000-0000-0000-000000000001','A1','x',1,now())$q$), 'a signed-out visitor cannot call submit_check_writing';
+  assert chk.fails($q$select save_check_draft('00000000-0000-0000-0000-00000000000b','30000000-0000-0000-0000-000000000001','A1','x',1,now())$q$), 'a signed-out visitor cannot call save_check_draft';
 end $$;
 
 -- The schema as a whole.

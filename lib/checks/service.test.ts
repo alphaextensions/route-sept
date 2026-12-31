@@ -218,42 +218,69 @@ test("submitting twice at the same moment stores one text", async () => {
 
 test("a draft is kept, and gone once the text is submitted or a new test begins", async () => {
   const check = await checkAt("writing");
-  expect(await getDraft(a, check.id)).toBe("");
-  await saveDraft(a, check.id, "Sal");
-  await saveDraft(a, check.id, "Salut");
-  expect(await getDraft(a, check.id)).toBe("Salut");
+  expect(await getDraft(a, check.id)).toEqual({ text: "", rev: 0 });
+  expect(await saveDraft(a, check.id, "Sal", 1)).toEqual({ saved: true, rev: 1 });
+  expect(await saveDraft(a, check.id, "Salut", 3)).toEqual({ saved: true, rev: 3 });
+  expect(await getDraft(a, check.id)).toEqual({ text: "Salut", rev: 3 });
   await beginCheck(a); // the open test, not a new one
-  expect(await getDraft(a, check.id)).toBe("Salut");
+  expect(await getDraft(a, check.id)).toEqual({ text: "Salut", rev: 3 });
 
   await submitWriting(a, check.id, "Salut Nora");
-  expect(await getDraft(a, check.id)).toBe("");
+  expect(await getDraft(a, check.id)).toEqual({ text: "", rev: 0 });
   expect(await rowsOf("drafts")).toEqual([]);
 
-  // One that was on its way when the text was submitted.
+  // One left from an older test.
   const { error } = await db.from("drafts").insert([
     { user_id: a, task_id: "A1", body: "late" },
     { user_id: a, task_id: "A2", body: "another task" },
     { user_id: b, task_id: "A1", body: "another learner" },
   ]);
   expect(error).toBeNull();
-  expect(await getDraft(a, check.id)).toBe("");
+  expect(await getDraft(a, check.id)).toEqual({ text: "", rev: 0 });
   await finishSpeaking(a, check.id, { skipped: true });
   await beginCheck(a);
   expect((await rowsOf("drafts")).map(({ body }) => body)).toEqual(["another task"]);
   expect((await rowsOf("drafts", b)).map(({ body }) => body)).toEqual(["another learner"]);
 });
 
+test("a draft that arrives late, or with a revision already used, changes nothing and tells the stored one", async () => {
+  const check = await checkAt("writing");
+  await saveDraft(a, check.id, "Salut Nora", 5);
+  for (const [text, rev] of [["Salut", 4], ["Bonjour", 5]] as const) {
+    expect(await saveDraft(a, check.id, text, rev)).toEqual({ saved: false, rev: 5 });
+  }
+  // Sent again because the first answer was lost.
+  expect(await saveDraft(a, check.id, "Salut Nora", 5)).toEqual({ saved: true, rev: 5 });
+  expect(await getDraft(a, check.id)).toEqual({ text: "Salut Nora", rev: 5 });
+  // Going back to an earlier text is a change like any other.
+  expect(await saveDraft(a, check.id, "Salut", 6)).toEqual({ saved: true, rev: 6 });
+  expect(await getDraft(a, check.id)).toEqual({ text: "Salut", rev: 6 });
+});
+
+test("a draft saved while the text is being submitted leaves no draft behind", async () => {
+  for (const saveFirst of [true, false]) {
+    const check = await checkAt("writing");
+    const save = async () => void (await saveDraft(a, check.id, "brouillon", 1));
+    const submit = () => submitWriting(a, check.id, "Salut");
+    const outcomes = await atOnce(check.id, saveFirst ? [save, submit] : [submit, save]);
+    expect(["ok", "ALREADY_FINISHED"]).toContain(outcomes[saveFirst ? 0 : 1]);
+    expect(outcomes[saveFirst ? 1 : 0]).toBe("ok");
+    expect(await rowsOf("drafts")).toEqual([]);
+    await finishSpeaking(a, check.id, { skipped: true });
+  }
+});
+
 test("a draft can't be saved, nor speaking finished, before its part or after it", async () => {
   const { id } = await checkAt("reading");
-  await expect(saveDraft(a, id, "x")).rejects.toThrow("INVALID");
+  await expect(saveDraft(a, id, "x", 1)).rejects.toThrow("INVALID");
   await expect(submitWriting(a, id, "x")).rejects.toThrow("INVALID");
   await expect(finishSpeaking(a, id, SPOKEN)).rejects.toThrow("INVALID");
   await doLevel((await latestCheck(a))!, "R");
   await expect(finishSpeaking(a, id, SPOKEN)).rejects.toThrow("INVALID");
   await submitWriting(a, id, "Salut");
-  await expect(saveDraft(a, id, "x")).rejects.toThrow("ALREADY_FINISHED");
+  await expect(saveDraft(a, id, "x", 1)).rejects.toThrow("ALREADY_FINISHED");
   await finishSpeaking(a, id, SPOKEN);
-  await expect(saveDraft(a, id, "x")).rejects.toThrow("ALREADY_FINISHED");
+  await expect(saveDraft(a, id, "x", 1)).rejects.toThrow("ALREADY_FINISHED");
   await expect(submitWriting(a, id, "x")).rejects.toThrow("ALREADY_FINISHED");
   expect(await rowsOf("drafts")).toEqual([]);
 });
@@ -295,23 +322,28 @@ test("the latest test is the open one, else the last finished", async () => {
 
 test("another learner's test is NOT_FOUND for every function", async () => {
   const { id } = await checkAt("writing");
-  await saveDraft(a, id, "Salut");
+  await saveDraft(a, id, "Salut", 1);
   const before = await latestCheck(a);
   for (const target of [id, randomUUID(), "not-a-uuid"]) {
     await expect(getDraft(b, target)).rejects.toThrow("NOT_FOUND");
-    await expect(saveDraft(b, target, "x")).rejects.toThrow("NOT_FOUND");
+    await expect(saveDraft(b, target, "x", 1)).rejects.toThrow("NOT_FOUND");
     await expect(submitWriting(b, target, "x")).rejects.toThrow("NOT_FOUND");
     await expect(finishSpeaking(b, target, SPOKEN)).rejects.toThrow("NOT_FOUND");
   }
   expect(await latestCheck(b)).toBeNull();
   expect(await latestFinishedCheck(b)).toBeNull();
   expect(await latestCheck(a)).toEqual(before);
-  expect(await getDraft(a, id)).toBe("Salut");
-  // The database function checks the learner itself.
+  expect(await getDraft(a, id)).toEqual({ text: "Salut", rev: 1 });
+  // The database functions check the learner themselves.
   const { data } = await db.rpc("submit_check_writing", {
     p_user: b, p_check: id, p_task: "A1", p_body: "x", p_words: 1, p_now: START.toISOString(),
   });
   expect(data).toBe("missing");
+  const draft = await db.rpc("save_check_draft", {
+    p_user: b, p_check: id, p_task: "A1", p_body: "x", p_rev: 9, p_now: START.toISOString(),
+  });
+  expect(draft.data).toMatchObject({ outcome: "missing" });
+  expect(await rowsOf("drafts", b)).toEqual([]);
 });
 
 test("level attempts are in neither listResults nor settleUnfinished", async () => {

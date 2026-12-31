@@ -12,12 +12,12 @@ const id = "3f0c8f0e-5a55-4d0e-9f0a-2c1f7f6f1a11";
 const text = "Salut Nora,\n\nÀ bientôt";
 const context = { params: Promise.resolve({ id }) };
 const routes = {
-  draft: { handler: DRAFT, service: service.saveDraft },
-  writing: { handler: WRITING, service: service.submitWriting },
+  draft: { handler: DRAFT, service: service.saveDraft, body: { body: text, rev: 3 } },
+  writing: { handler: WRITING, service: service.submitWriting, body: { body: text } },
 };
 type Name = keyof typeof routes;
 const names = Object.keys(routes) as Name[];
-function call(name: Name, body: unknown = { body: text }, learner = "user-1") {
+function call(name: Name, body: unknown = routes[name].body, learner = "user-1") {
   const request = new Request("http://localhost:3100/", {
     method: "POST",
     body: typeof body === "string" ? body : JSON.stringify(body),
@@ -31,6 +31,7 @@ const logged = () => logs.flatMap((log) => log.mock.calls);
 beforeEach(() => {
   apiUser.mockReset().mockResolvedValue({ id: "user-1" });
   for (const name of names) routes[name].service.mockReset().mockResolvedValue(undefined);
+  service.saveDraft.mockResolvedValue({ saved: true, rev: 3 });
   for (const log of logs) log.mockReset().mockImplementation(() => {});
 });
 // Whatever happened, the learner's text is nobody else's to read.
@@ -41,20 +42,42 @@ async function expectError(response: Response, status: number, error: string) {
   expect(await response.json()).toEqual({ error });
 }
 
-test.each(names)("%s: 204, with the text given to the service as it was written", async (name) => {
-  const response = await call(name);
+test("draft: 200, with whether it was saved and the stored revision", async () => {
+  service.saveDraft.mockResolvedValue({ saved: false, rev: 7 });
+  const response = await call("draft");
+  expect(response.status).toBe(200);
+  expect(await response.json()).toEqual({ saved: false, rev: 7 });
+  expect(response.headers.get("cache-control")).toBe("private, no-store");
+  expect(service.saveDraft.mock.calls).toEqual([["user-1", id, text, 3]]);
+  expect(logged()).toEqual([]);
+});
+
+test("writing: 204, with the text given to the service as it was written", async () => {
+  const response = await call("writing");
   expect(response.status).toBe(204);
   expect(response.headers.get("cache-control")).toBe("private, no-store");
-  expect(routes[name].service.mock.calls).toEqual([["user-1", id, text]]);
+  expect(service.submitWriting.mock.calls).toEqual([["user-1", id, text]]);
   expect(logged()).toEqual([]);
 });
 
 test.each(names)("%s: an empty text and one of 9,000 characters are accepted", async (name) => {
-  for (const body of ["", "é".repeat(9_000)]) expect((await call(name, { body })).status).toBe(204);
+  for (const body of ["", "é".repeat(9_000)]) expect((await call(name, { ...routes[name].body, body })).ok).toBe(true);
 });
 
-const wrong = [{ body: "é".repeat(9_001) }, {}, { body: null }, { body: 7 }, { body: text, words: 3 }, [text], text];
-test.each(names.flatMap((name) => wrong.map((body, i) => ({ name, i, body }))))("$name: 400 for wrong content $i", async ({ name, body }) => {
+test("draft: the first and the last revision are accepted", async () => {
+  for (const rev of [1, 1_000_000]) expect((await call("draft", { body: text, rev })).status).toBe(200);
+});
+
+const wrong: [Name, unknown][] = [
+  ...names.flatMap((name) => {
+    const right = routes[name].body;
+    const bodies = [{ ...right, body: "é".repeat(9_001) }, { ...right, body: undefined }, { ...right, body: null }, { ...right, body: 7 }, { ...right, words: 3 }, [text], text];
+    return bodies.map((body): [Name, unknown] => [name, body]);
+  }),
+  ...[undefined, null, "3", 0, -1, 1.5, 1_000_001].map((rev): [Name, unknown] => ["draft", { body: text, rev }]),
+  ["writing", { body: text, rev: 3 }],
+];
+test.each(wrong.map(([name, body], i) => ({ name, i, body })))("$name: 400 for wrong content $i", async ({ name, body }) => {
   await expectError(await call(name, body), 400, "INVALID");
   expect(routes[name].service).not.toHaveBeenCalled();
 });

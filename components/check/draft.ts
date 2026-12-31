@@ -2,18 +2,13 @@ import { ApiError } from "@/components/test-runner/api";
 import type { Notice } from "@/components/test-runner/attempt-session";
 import { readObject, type KeyValue } from "@/components/test-runner/learner-storage";
 import { createRetrier } from "@/components/test-runner/retrier";
+import type { Draft } from "@/lib/checks/types";
 import type { CheckApi } from "./api";
 
 const PAUSE_MS = 1_000;
 
-/** Kept on the device from the first key until the text is submitted. */
-type Stored = {
-  text: string;
-  /** Marks of the texts that the server has had, the newest last. */
-  onServer: number[];
-  /** When the first key was pressed, by this device's clock. */
-  startedAt: number | null;
-};
+/** Kept on the device until the text is submitted. `startedAt`: when the first key was pressed, by this device's clock. */
+type Stored = Draft & { startedAt: number | null };
 export type DraftState = {
   text: string;
   startedAt: number | null;
@@ -29,13 +24,10 @@ export type DraftState = {
 const draftKey = (checkId: string) => `draft:${checkId}`;
 export const forgetDraft = (storage: KeyValue, checkId: string) => storage.removeItem(draftKey(checkId));
 
-/** A number that stands for a text, to recognise it later without keeping it. */
-const markOf = (text: string) => [...text].reduce((mark, char) => (mark * 31 + char.codePointAt(0)!) | 0, text.length);
-const isSent = ({ text, onServer }: Stored) => onServer.at(-1) === markOf(text);
-
 /**
  * The text of the writing part: stored on the device at every key, then sent in the background until the
- * server has it. `saved` is the server's text when it made the page.
+ * server has it. Every change has a higher revision than the text it changes, so the newest one wins on the
+ * server and here, in whatever order they arrive. `saved` is what the server had when it made the page.
  */
 export function createDraft({
   checkId,
@@ -44,28 +36,22 @@ export function createDraft({
   api,
 }: {
   checkId: string;
-  saved: string;
+  saved: Draft;
   storage: KeyValue;
   api: Pick<CheckApi, "saveDraft" | "submitWriting">;
 }) {
   const key = draftKey(checkId);
   function read(): Stored | null {
-    const stored = readObject(storage, key) as Partial<Stored>;
-    if (typeof stored.text !== "string" || !Array.isArray(stored.onServer)) return null;
-    return { text: stored.text, onServer: stored.onServer, startedAt: stored.startedAt ?? null };
+    const { text, rev, startedAt } = readObject(storage, key) as Partial<Stored>;
+    return typeof text === "string" && typeof rev === "number" ? { text, rev, startedAt: startedAt ?? null } : null;
   }
 
-  /** The device's text, unless the server had it and has another one since, from another device. */
-  function newest(): Stored {
-    const mark = markOf(saved);
-    const stored = read();
-    if (!stored) return { text: saved, onServer: [mark], startedAt: null };
-    // One that this device sent earlier only shows that the page is an old one, kept by the browser.
-    if (!isSent(stored) || stored.onServer.includes(mark)) return stored;
-    return { ...stored, text: saved, onServer: [...stored.onServer, mark] };
-  }
+  const kept = read();
+  let current: Stored = kept && kept.rev > saved.rev ? kept : { ...saved, startedAt: kept?.startedAt ?? null };
+  /** The highest revision that the server is known to have had from here. */
+  let sentRev = saved.rev;
+  const waiting = () => !state.done && current.rev > sentRev;
 
-  let current = newest();
   let state: DraftState = {
     text: current.text,
     startedAt: current.startedAt,
@@ -83,16 +69,14 @@ export function createDraft({
   /** Takes over what another tab with this text has stored since. */
   function refresh() {
     const stored = read();
-    if (!stored || state.done) return;
+    if (!stored || state.done || stored.rev <= current.rev) return;
     current = stored;
-    if (stored.text !== state.text || stored.startedAt !== state.startedAt) {
-      update({ text: stored.text, startedAt: stored.startedAt });
-    }
+    update({ text: stored.text, startedAt: stored.startedAt });
   }
   function keep(changes: Partial<Stored>) {
     current = { ...current, ...changes };
     storage.setItem(key, JSON.stringify(current));
-    refresh();
+    update({ text: current.text, startedAt: current.startedAt });
   }
 
   const reasonOf = (error: unknown) => (error instanceof ApiError ? error.reason : "unreachable");
@@ -104,35 +88,53 @@ export function createDraft({
   }
 
   let timer: ReturnType<typeof setTimeout> | undefined;
-  const saves = createRetrier(async () => {
+  /** The revision on its way to the server; 0 when there is none. */
+  let sending = 0;
+  /** True when there is nothing more to send, or no point in trying again by itself. */
+  async function save(): Promise<boolean> {
     refresh();
-    if (state.done || isSent(current)) return true;
-    const { text } = current;
-    try {
-      await api.saveDraft(checkId, text);
-    } catch (error) {
-      const reason = reasonOf(error);
-      if (state.done) return true;
-      if (reason === "finished") {
-        // Another tab or device has submitted.
-        close();
-        return true;
+    while (waiting()) {
+      const { text, rev } = current;
+      sending = rev;
+      try {
+        const stored = await api.saveDraft(checkId, text, rev);
+        if (state.done) return true;
+        update({ notice: null });
+        if (stored.saved) {
+          sentRev = Math.max(sentRev, rev);
+          return true; // what was typed meanwhile has its own timer
+        }
+        // Another device wrote in between. The last text saved wins, which is this one.
+        refresh();
+        if (current.rev === rev) keep({ rev: stored.rev + 1 });
+      } catch (error) {
+        if (state.done) return true;
+        const reason = reasonOf(error);
+        if (reason === "finished") {
+          // Another tab or device has submitted.
+          close();
+          return true;
+        }
+        update({ notice: reason });
+        return reason === "other-account" || reason === "missing" || reason === "rejected";
+      } finally {
+        if (sending === rev) sending = 0;
       }
-      update({ notice: reason });
-      return reason === "other-account" || reason === "missing" || reason === "rejected";
     }
-    refresh();
-    // Gone from the device: submitted meanwhile.
-    if (state.done || !read()) return true;
-    keep({ onServer: [...current.onServer, markOf(text)] });
-    update({ notice: null });
     return true;
-  });
+  }
+  const saves = createRetrier(save);
 
   /** Sends now what is waiting for a pause in the typing. */
   function flush() {
     clearTimeout(timer);
-    if (!state.done && !isSent(current)) saves.run();
+    if (waiting()) saves.run();
+  }
+  /** The page may be gone in a moment, so the newest text doesn't wait for a save that is on its way. */
+  function leave() {
+    refresh();
+    flush();
+    if (waiting() && sending !== current.rev) void save();
   }
 
   return {
@@ -144,28 +146,30 @@ export function createDraft({
     },
     start() {
       if (state.done) return;
+      // Stored at once, so that this device doesn't go back to what it had before.
+      refresh();
+      if (current.rev > 0) keep({});
       saves.start();
       flush();
     },
     stop() {
-      flush();
+      leave();
       saves.stop();
     },
     refresh,
-    flush,
+    leave,
     change(text: string) {
       if (state.done || state.submitting || text === state.text) return;
       refresh();
-      keep({ text, startedAt: current.startedAt ?? Date.now() });
+      keep({ text, rev: current.rev + 1, startedAt: current.startedAt ?? Date.now() });
       update({ submitNotice: null });
       clearTimeout(timer);
       timer = setTimeout(saves.run, PAUSE_MS);
     },
-    /** Hands in the text for good. When that fails, it stays here and can be changed or handed in again. */
+    /** Hands in the text on the screen, for good. When that fails, it stays here and can be changed or handed in again. */
     async submit(): Promise<void> {
       if (state.done || state.submitting) return;
       clearTimeout(timer);
-      refresh();
       update({ submitting: true, submitNotice: null });
       try {
         await api.submitWriting(checkId, state.text);

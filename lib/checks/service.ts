@@ -6,7 +6,7 @@ import type { Speech } from "@/lib/exam/speech";
 import type { Paper } from "@/lib/exam/types";
 import { countWords } from "@/lib/exam/words";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { PARTS, type Check, type Part, type SpeakingInput } from "./types";
+import { PARTS, type Check, type Draft, type DraftSaved, type Part, type SpeakingInput } from "./types";
 
 // The admin client skips row level security, so every query and function call names the user.
 // A part that is done never opens again, so a write may check the current part first and store afterwards.
@@ -134,26 +134,33 @@ export async function latestFinishedCheck(userId: string): Promise<Check | null>
 }
 
 /** Empty when there is none, and whenever writing isn't the current part. */
-export async function getDraft(userId: string, checkId: string): Promise<string> {
+export async function getDraft(userId: string, checkId: string): Promise<Draft> {
+  const none = { text: "", rev: 0 };
   const { current } = await checkOrThrow(userId, checkId);
-  if (current !== "writing") return "";
+  if (current !== "writing") return none;
   const { data, error } = await createAdminClient()
     .from("drafts")
-    .select("body")
+    .select("text:body, rev")
     .eq("user_id", userId)
     .eq("task_id", WRITING_TASK)
-    .maybeSingle<{ body: string }>();
+    .maybeSingle<Draft>();
   if (error) throw databaseFault(error);
-  return data?.body ?? "";
+  return data ?? none;
 }
 
-/** The last text saved wins. One that crosses with submitting may stay behind: nobody is shown it, and a new test deletes it. */
-export async function saveDraft(userId: string, checkId: string, body: string): Promise<void> {
+/** Keeps the text with the highest revision, in whatever order they arrive. */
+export async function saveDraft(userId: string, checkId: string, body: string, rev: number, now = new Date()): Promise<DraftSaved> {
   refuseUnlessCurrent(await checkOrThrow(userId, checkId), "writing");
-  const { error } = await createAdminClient()
-    .from("drafts")
-    .upsert({ user_id: userId, task_id: WRITING_TASK, body, updated_at: new Date().toISOString() });
-  if (error) throw databaseFault(error);
+  const result: { outcome: "ok" | "finished" | "missing" } & DraftSaved = await call("save_check_draft", {
+    p_user: userId,
+    p_check: checkId,
+    p_task: WRITING_TASK,
+    p_body: body,
+    p_rev: rev,
+    p_now: now.toISOString(),
+  });
+  refuseUnlessOk(result.outcome);
+  return { saved: result.saved, rev: result.rev };
 }
 
 /** Locks the text. The first one submitted is kept. */
