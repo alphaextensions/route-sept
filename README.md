@@ -36,7 +36,7 @@ No mail leaves your computer. Sign-in links arrive at http://127.0.0.1:54324.
 | `npm run test:db` | The services against the database | `db:start` |
 | `npm run test:e2e` | The site in a real browser | `db:start`, port 3100 free, and once `npx playwright install chromium` |
 
-The last two make accounts in the local database and delete them when they end.
+`test:db` and `test:e2e` make accounts in the local database and delete them after the last test, also when a test has failed. Accounts of a run that was broken off go with a later run, after a day.
 
 `build`, `test:e2e` and a running dev server all write to `.next`, so run one at a time. `.github/workflows/ci.yml` runs all of these on pull requests and on `main`.
 

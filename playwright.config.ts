@@ -6,7 +6,7 @@ const url = "http://localhost:3100";
 
 export default defineConfig({
   testDir: "e2e",
-  globalTeardown: "./lib/supabase/test-teardown.ts",
+  globalTeardown: "./lib/supabase/playwright-teardown.ts",
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   // CI keeps the report when a test fails.

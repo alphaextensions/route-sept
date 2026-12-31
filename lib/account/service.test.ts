@@ -92,7 +92,8 @@ test("the download has every kind of row of the learner, and nothing of another'
 });
 
 test("a table added later can't be left out of the download unnoticed", async () => {
-  // These two say what staff may do and which of their forms were used, nothing about the learner.
+  // `staff` says who may use the staff pages. `staff_used_forms` holds the random names of forms that staff sent about a learner,
+  // to use each once: its user_id is that learner, but nothing in it is of any use to them.
   const known = [...exportedTables, "staff", "staff_used_forms"].sort();
   expect((await learnerTables()).map(([table]) => table).sort()).toEqual(known);
 });

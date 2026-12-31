@@ -32,7 +32,7 @@ export default defineConfig({
   test: {
     projects: [
       { extends: true, test: { name: "unit", exclude: [...configDefaults.exclude, "reference/**", "e2e/**", ...needsDatabase] } },
-      { extends: true, test: { name: "db", include: needsDatabase, testTimeout: 30_000, globalSetup: "./lib/supabase/test-teardown.ts" } },
+      { extends: true, test: { name: "db", include: needsDatabase, testTimeout: 30_000, globalSetup: "./lib/supabase/vitest-teardown.ts" } },
     ],
   },
 });
