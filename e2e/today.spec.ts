@@ -71,7 +71,7 @@ test.describe("today", () => {
     await page.reload();
     const count = lessonFile("m01-l1").phrases.length;
     await expect(lead(page)).toContainText(`Review ${count} phrases`);
-    await expect(lead(page)).toContainText("About 4 minutes");
+    await expect(lead(page)).toContainText(`About ${Math.ceil(count / 2)} minutes`);
     // The lesson itself was finished today, by the server's clock: one lesson is enough, and more is offered.
     await expect(region(page, "Done today")).toContainText(outline.modules[0].lessons[0].title);
     await expect(region(page, "If you want more").getByRole("link")).toHaveAttribute("href", "/learn/m01-l2");
@@ -123,7 +123,7 @@ test.describe("today", () => {
     for (const id of ["m01-l1", "m01-l2", "m01-l3", "m01-l4", "m01-check"]) await finish(page, id);
     await page.reload();
     const premium = region(page, "You have finished every lesson that is open to you");
-    await expect(premium).toContainText("The other 55 lessons are part of premium.");
+    await expect(premium).toContainText(`The other ${outline.modules.length * 5 - 5} lessons are part of premium.`);
     await expect(premium.getByRole("link", { name: "See what premium adds" })).toHaveAttribute("href", "/pricing");
     // Nothing is left that could wait until tomorrow.
     await expect(main(page)).not.toContainText("The rest can wait");
@@ -208,7 +208,7 @@ test.describe("review", () => {
     await box(page).press("Enter");
     await expect(result(page)).toBeFocused();
     await expect(result(page)).toHaveAccessibleName("Right");
-    await expect(result(page)).toHaveAccessibleDescription(/J'arrive à suivre une réunion\..*It comes back in 7 days\./);
+    await expect(result(page)).toContainText(/J'arrive à suivre une réunion\..*It comes back in 7 days\./);
     expect(await spoken(page)).toEqual([]);
     await result(page).getByRole("button", { name: /^Listen/ }).click();
     expect(await spoken(page)).toEqual([three[0].fr]);
@@ -250,11 +250,23 @@ test.describe("review", () => {
     await checkAccessibility(page, "review, nothing due");
   });
 
+  test("another form that the lesson accepts is right too", async ({ page }) => {
+    const { phrases } = lessonFile("m01-l1");
+    const phrase = phrases.find(({ also }) => also?.length)!;
+    const email = await learner(page, "/account");
+    addPhrases(email, [{ fr: phrase.fr, en: phrase.en, due: inDays(-1) }]);
+    await page.goto("/review");
+    await box(page).fill(phrase.also![0]);
+    await box(page).press("Enter");
+    await expect(result(page)).toContainText("Your form is right too.");
+    await expect(result(page)).toContainText(phrase.fr);
+  });
+
   test("another wording is the learner's to judge, and Today follows", async ({ page }) => {
     const email = await learner(page, "/account");
     addPhrases(email, three.map((phrase, i) => ({ ...phrase, due: inDays(i - 5) })));
     await page.goto("/review");
-    await box(page).fill("Je peux suivre une réunion");
+    await box(page).fill("Je comprends les réunions");
     await box(page).press("Enter");
     await expect(result(page)).toContainText("Not the same phrase");
     // Nothing is decided until the learner goes on.

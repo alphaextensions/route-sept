@@ -120,7 +120,7 @@
 - Create: `app/pricing/page.tsx`, `app/pricing/actions.ts`, `components/course/Upgrade.tsx`, `e2e/pricing.spec.ts`
 - Modify: `app/page.tsx` and landing components (the course is described truthfully, with a link to `/pricing` and `/learn`), `app/start/page.tsx` result (next step leads into the course), `docs/DEVELOPMENT_PLAN.md`, `README.md`
 
-- [ ] **Step 1: Failing tests:** `/pricing` renders signed out and says what is free and what premium adds, with no price promise beyond the plan's "$199 for 12 months" and "Payments are not open yet"; a signed-in learner sends one access request with an optional note, sees that it was received, and can't send a second; a premium learner sees their access instead; the landing page links to the course; accessibility.
+- [ ] **Step 1: Failing tests:** `/pricing` renders signed out and says what is free and what premium adds, with no price promise beyond the plan's "$199 for 12 months" (superseded: the page names no price, see the design and `lib/course/price.ts`) and "Payments are not open yet"; a signed-in learner sends one access request with an optional note, sees that it was received, and can't send a second; a premium learner sees their access instead; the landing page links to the course; accessibility.
 - [ ] **Step 2 to 4:** as above.
 - [ ] **Step 5:** Commit: `Add pricing, access requests and the way into the course`.
 

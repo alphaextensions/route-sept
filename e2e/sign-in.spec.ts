@@ -218,3 +218,17 @@ test("a session that has run out is renewed on the next visit, and again on the 
     expect(renewed.expires_at * 1000).toBeGreaterThan(Date.now());
   }
 });
+
+test("the session is out of reach of scripts, and no page breaks the content policy", async ({ page }) => {
+  const broken: string[] = [];
+  page.on("console", (message) => {
+    if (message.text().includes("Content Security Policy")) broken.push(message.text());
+  });
+  await signIn(page, newEmail(), "/today");
+  for (const path of ["/", "/start", "/learn", "/learn/m01-l1", "/review", "/progress", "/account", "/pricing"]) await page.goto(path, { waitUntil: "networkidle" });
+  expect(broken).toEqual([]);
+  const session = (await page.context().cookies()).filter(({ name }) => name.includes("auth-token"));
+  expect(session.length).toBeGreaterThan(0);
+  for (const { name, httpOnly } of session) expect(httpOnly, name).toBe(true);
+  expect(await page.evaluate(() => document.cookie)).not.toContain("auth-token");
+});

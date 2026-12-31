@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { expect, test, type APIResponse, type Browser, type Page, type Request } from "@playwright/test";
 import { isMarked } from "@/content/course/steps";
+import { addDays } from "@/lib/course/review";
 import { formatDay } from "@/lib/format-date";
 import { checkAccessibility } from "./helpers/accessibility";
 import { collectBodies } from "./helpers/bodies";
@@ -9,6 +10,7 @@ import {
   askLongAgo, givePremium, hasAccount, hasPremium, idOf, openReportsBy, reportStep, requestOf, setStaff, timesGiven, writeText,
 } from "./helpers/database";
 import { newEmail, signIn } from "./helpers/sign-in";
+import outline from "../content/course/course.json" with { type: "json" };
 
 const PREMIUM = "m02-l1";
 const LESSON = "m01-l1";
@@ -48,7 +50,11 @@ const ways: Record<string, { method?: string; headers?: Record<string, string>; 
 /** All that an answer tells, but for what changes each time. It may repeat the address, which begins with `first`. */
 async function told404(response: APIResponse, first: string) {
   const headers = Object.entries(response.headers()).filter(([name]) => !["date", "etag", "content-length"].includes(name));
-  return { status: response.status(), headers, body: (await response.text()).replaceAll(first, "ASKED") };
+  // Every answer has a nonce of its own, in a header and on its scripts.
+  const nonce = /'nonce-([^']+)'/.exec(response.headers()["content-security-policy"])![1];
+  // Next.js names each request in what it sends: 21 signs, then a letter for what they are the key of.
+  const plain = (text: string) => text.replaceAll(nonce, "NONCE").replaceAll(/[\w-]{21}(?=[vm]\\*",)/g, "REQUEST").replaceAll(first, "ASKED");
+  return { status: response.status(), headers: headers.map(([name, value]) => [name, plain(value)]), body: plain(await response.text()) };
 }
 
 test("for a learner and a signed-out visitor, a staff page is like any address that doesn't exist", async ({ page, browser }) => {
@@ -270,11 +276,11 @@ test("a form without a date gives premium once, from two tabs and when it is sen
   await expect(second.getByRole("region", { name: "What staff did" }).getByRole("listitem")).toHaveCount(1);
 
   // A form that changed nothing is used up too, and the next one, with a later date, is a new form.
-  const year = new Date().getFullYear();
-  await page.getByLabel("Last day of premium").fill(`${year + 1}-01-15`);
+  // What was given is a year, whatever the day is on which the tests run.
+  await page.getByLabel("Last day of premium").fill(addDays(new Date().toISOString().slice(0, 10), 30));
   await button(page, "Give premium").click();
   await told(page, "Nothing changed: this learner already has premium at least that long.");
-  await page.getByLabel("Last day of premium").fill(`${year + 2}-11-20`);
+  await page.getByLabel("Last day of premium").fill(addDays(new Date().toISOString().slice(0, 10), 500));
   await button(page, "Give premium").click();
   await told(page, "Premium given. The whole course is open to this learner now.");
   expect(timesGiven(other.email)).toBe(2);
@@ -427,7 +433,7 @@ test("staff resolve a report, after a look at its step", async ({ page, browser 
 
 test("the content pages list every lesson and show its answers", async ({ page }) => {
   await staff(page, "/admin/content");
-  await expect(main(page).getByRole("listitem")).toHaveCount(60);
+  await expect(main(page).getByRole("listitem")).toHaveCount(outline.modules.length * 5 + outline.mocks.length * 4);
   await checkAccessibility(page, "content");
   await main(page).getByRole("link", { name: /^1\.1 / }).click();
   const { steps } = lessonFile(LESSON);

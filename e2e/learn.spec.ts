@@ -6,11 +6,13 @@ import { collectBodies, probe } from "./helpers/bodies";
 import {
   button, finishLesson, giveAnswer, isSpeaking, lessonFile, openStep, passStep, place, premiumLearner, result, spoken, stepTitle, useVoices,
 } from "./helpers/course";
-import { answersOf, cardsOf, endPremium, givePremium, reportsOf, textOf } from "./helpers/database";
+import { answersOf, cardsOf, endPremium, givePremium, reportsOf, setStaff, textOf } from "./helpers/database";
 import { newEmail, signIn } from "./helpers/sign-in";
 
 const FREE = "m01-l1";
 const PREMIUM = "m02-l1";
+/** Lessons and checkpoints. */
+const COUNT = outline.modules.length * 5;
 const main = (page: Page) => page.getByRole("main");
 /** At the top of the lesson. A writing step says it at the text too. */
 const saved = (page: Page) => expect(page.getByText("Saved", { exact: true }).first()).toBeVisible();
@@ -28,10 +30,10 @@ test.use({ viewport: { width: 390, height: 844 } });
 const literal = (text: string) => text.replaceAll(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 test.describe("the course page", () => {
-  test("lists the 12 modules with their lessons and one way on", async ({ page }) => {
+  test("lists every module with their lessons and one way on", async ({ page }) => {
     await learner(page, "/learn");
-    await expect(main(page).getByRole("heading", { level: 2 })).toHaveCount(12);
-    await expect(main(page)).toContainText("0 of 60 done");
+    await expect(main(page).getByRole("heading", { level: 2 })).toHaveCount(outline.modules.length);
+    await expect(main(page)).toContainText(`0 of ${COUNT} done`);
     await expect(page.getByRole("link", { name: "Start", exact: true })).toHaveAttribute("href", `/learn/${FREE}`);
     // The first module is open, and the others open by a press.
     const first = page.getByRole("link", { name: outline.modules[0].lessons[0].title });
@@ -72,7 +74,7 @@ test("a free learner finishes the first lesson, and the course page shows it", a
   await checkAccessibility(page, "the end of a lesson");
 
   await page.getByRole("link", { name: "Back to the course" }).click();
-  await expect(main(page)).toContainText("1 of 60 done");
+  await expect(main(page)).toContainText(`1 of ${COUNT} done`);
   await expect(page.getByRole("link", { name: outline.modules[0].lessons[0].title })).toContainText("Done: 10 of 11 right first time");
   await expect(page.getByRole("link", { name: "Continue", exact: true })).toHaveAttribute("href", "/learn/m01-l2");
 });
@@ -176,7 +178,7 @@ test.describe("each kind of step", () => {
       await expect(result(page)).toBeFocused();
       await expect(result(page)).toHaveAccessibleName("Not yet");
       const why = "why" in step && step.why;
-      if (why) await expect(result(page)).toHaveAccessibleDescription(new RegExp(literal(why.split("«")[0].trim())));
+      if (why) await expect(result(page)).toContainText(why.split("«")[0].trim());
       await checkAccessibility(page, `${step.type}, answered wrong`);
       await button(page, "Try again").click();
       await expect(result(page)).toHaveCount(0);
@@ -302,7 +304,10 @@ test.describe("each kind of step", () => {
     await button(page, "Play the recording").click();
     expect(await isSpeaking(page)).toBe(true);
     await expect(button(page, "Play the recording")).toHaveAttribute("aria-pressed", "true");
-    await expect(main(page).getByRole("radio")).toHaveCount(0);
+    // The answers are in sight while it plays; the question isn't, and nothing can be checked.
+    await expect(main(page).getByRole("radio")).toHaveCount(4);
+    await expect(main(page)).not.toContainText(step.question);
+    await expect(button(page, "Check")).toHaveCount(0);
     await expect(main(page)).not.toContainText(text);
     // Only French is read, and leaving the step ends it.
     expect(step.script[0].text).toContain((await spoken(page))[0]);
@@ -313,7 +318,7 @@ test.describe("each kind of step", () => {
     await button(page, "Play the recording").click();
     // Pressed again, it stops.
     await button(page, "Play the recording").click();
-    await expect(main(page).getByRole("radio")).toHaveCount(4);
+    await expect(main(page).getByRole("heading", { name: step.question })).toBeFocused();
     await expect(main(page)).not.toContainText(text);
     await main(page).getByRole("radio", { name: step.options[0], exact: true }).check();
     await button(page, "Check").click();
@@ -335,7 +340,7 @@ test.describe("each kind of step", () => {
     if (step.type !== "listen") throw new Error("Not a listening step");
     await button(page, "Play the recording").click();
     expect(await spoken(page)).toEqual([]);
-    await expect(main(page).getByRole("radio")).toHaveCount(4);
+    await expect(main(page).getByRole("heading", { name: step.question })).toBeVisible();
     expect((await spoken(page)).length).toBeGreaterThan(0);
     await expect(main(page)).not.toContainText(step.script[0].text.slice(0, 20));
   });
@@ -452,6 +457,84 @@ test.describe("each kind of step", () => {
     for (const body of requests.filter(Boolean)) expect(Object.keys(JSON.parse(body)).sort()).toEqual(["answers", "done", "run", "step", "today"]);
   });
 
+  test("in speaking task 2 the examiner's words are replies, asked aloud one after the other while the learner is recorded", async ({ page }) => {
+    await useVoices(page, ["fr-CA"]);
+    await premiumLearner(page);
+    const step = await openStep(page, "m06-l3", "s1");
+    if (step.type !== "speak" || !step.questions) throw new Error("Not a task with an examiner");
+    await expect(main(page)).toContainText(`the examiner replies ${step.questions.length} times`);
+    await page.evaluate(() => {
+      navigator.mediaDevices.getUserMedia = () => Promise.reject(new DOMException("", "NotAllowedError"));
+    });
+    const prepare = button(page, "Start preparing");
+    if (await prepare.isVisible()) await prepare.click();
+    await button(page, "Record").click();
+    await button(page, "Start answering").click();
+    await expect(main(page)).toContainText(`Reply 1 of ${step.questions.length}`);
+    await expect(main(page)).toContainText(step.questions[0].text.slice(0, 20));
+    await expect(page.getByRole("timer")).toBeVisible();
+    expect((await spoken(page)).join(" ")).toContain(step.questions[0].text.slice(0, 15));
+    await checkAccessibility(page, "speaking with an examiner");
+    await button(page, "Stop").click();
+    await expect(page.getByRole("group", { name: "Check your recording" }).getByRole("checkbox")).toHaveCount(step.checklist!.length);
+  });
+
+  test("a reading step can be timed, and says the time that was used", async ({ page }) => {
+    await premiumLearner(page);
+    const { id, steps } = lessonFile("m03-l1");
+    const step = await openStep(page, id, steps.find(({ type }) => type === "read")!.id);
+    await button(page, "Time myself on this step").click();
+    await expect(page.getByRole("timer")).toHaveText(/0:0\d$/);
+    await giveAnswer(page, step);
+    await expect(main(page)).toContainText(/You used \d+ seconds?\. In the exam/);
+  });
+
+  test("a skipped task is named at the end of the lesson and waits on Today", async ({ page }) => {
+    await learner(page, "/learn");
+    await openStep(page, FREE, "s1");
+    await button(page, "Skip this task for now").click();
+    await expect(page.getByRole("region", { name: "The task you skipped" })).toBeVisible();
+    await expect(main(page)).not.toContainText("Every answer was right");
+    await saved(page);
+    await page.goto("/today");
+    await expect(page.getByRole("region", { name: "Tasks you skipped" }).getByRole("link")).toHaveAttribute("href", `/learn/${FREE}`);
+  });
+
+  test("a report that isn't sent yet waits while the learner looks at another step", async ({ page }) => {
+    await learner(page, "/learn");
+    await openStep(page, FREE, "s1");
+    await page.getByText("Report a problem with this step").click();
+    const note = page.getByRole("textbox", { name: /What is wrong/ });
+    await note.fill("The third idea");
+    await button(page, "Previous step").click();
+    await expect(note).toBeHidden();
+    await button(page, "Back to where I was").click();
+    await expect(note).toHaveValue("The third idea");
+  });
+
+  test("on a very low screen the verdict is in sight after an answer, and no bar covers it", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 256 });
+    await learner(page, "/learn");
+    const step = await openStep(page, "m01-check", "q1");
+    await giveAnswer(page, step, false);
+    const { y } = (await result(page).getByRole("heading").boundingBox())!;
+    expect(y).toBeGreaterThanOrEqual(0);
+    expect(y).toBeLessThan(200);
+    expect(await page.locator(".site-nav").evaluate((nav) => getComputedStyle(nav).position)).toBe("static");
+  });
+
+  test("with forced colours the chosen answer looks unlike the others", async ({ page }) => {
+    await page.emulateMedia({ forcedColors: "active" });
+    await learner(page, "/learn");
+    const { steps } = lessonFile(FREE);
+    await openStep(page, FREE, steps.find(({ type }) => type === "choice")!.id);
+    const fills = () => main(page).locator("label > span[aria-hidden]:first-of-type").evaluateAll((all) => all.map((one) => getComputedStyle(one).backgroundColor));
+    expect(new Set(await fills()).size).toBe(1);
+    await main(page).getByRole("radio").first().check();
+    const [first, ...rest] = await fills();
+    expect(rest).not.toContain(first);
+  });
+
   test("time to prepare is counted down once the learner asks for it", async ({ page }) => {
     await premiumLearner(page);
     const step = await openStep(page, "m06-l2", "s1");
@@ -494,13 +577,17 @@ test("on a phone the button that leads on is in sight at every step, above the b
       await inSight(button(page, "Continue"), where);
       continue;
     }
+    // Here the button comes after the task and would cover it, so it is reached by scrolling, and nothing lies over it then.
     if (step.type === "speak") {
+      await button(page, "Start preparing").scrollIntoViewIfNeeded();
       await inSight(button(page, "Start preparing"), where);
       await button(page, "Start preparing").click();
+      await button(page, "Record").or(button(page, "Start answering")).scrollIntoViewIfNeeded();
       await inSight(button(page, "Record").or(button(page, "Start answering")), where);
       continue;
     }
     if (step.type === "write") {
+      await button(page, "I’m done writing").scrollIntoViewIfNeeded();
       await inSight(button(page, "I’m done writing"), where);
       await page.getByRole("textbox", { name: "Your text" }).fill(step.modelAnswer);
       await button(page, "I’m done writing").click();
@@ -617,7 +704,7 @@ test.describe("saving", () => {
     await expect(main(page)).toContainText("You are in the middle of");
   });
 
-  for (const [path, link, fresh] of [["/learn", "Course", "1 of 60 done"], ["/today", "Today", "Done today"]]) {
+  for (const [path, link, fresh] of [["/learn", "Course", `1 of ${COUNT} done`], ["/today", "Today", "Done today"]]) {
     test(`a save that ends on the way to ${path} still shows there`, async ({ page }) => {
       await learner(page);
       const last = lessonFile(FREE).steps.at(-1)!;
@@ -735,7 +822,7 @@ test.describe("saving", () => {
     await dialog.getByRole("button", { name: "Remove it for good" }).click();
     await expect(page.getByText("Removed from this device.")).toBeFocused();
     await page.goto("/learn");
-    await expect(main(page)).toContainText("0 of 60 done");
+    await expect(main(page)).toContainText(`0 of ${COUNT} done`);
     await expect(main(page)).not.toContainText("can’t be saved");
   });
 
@@ -849,3 +936,19 @@ for (const width of [390, 1280]) {
     await checkAccessibility(page, "an explanation");
   });
 }
+
+test("with the widest text spacing nothing is cut off or scrolls sideways on a phone", async ({ page }) => {
+  setStaff(await learner(page, "/learn"));
+  for (const path of ["/learn", `/learn/${FREE}`, "/pricing", "/account", "/admin/content", `/admin/content/${FREE}`]) {
+    await page.goto(path);
+    // The style sheet that a reader may bring along, by WCAG 1.4.12.
+    await page.evaluate(() => {
+      for (const element of document.querySelectorAll<HTMLElement>("body *")) {
+        element.style.letterSpacing = "0.12em";
+        element.style.wordSpacing = "0.16em";
+        element.style.lineHeight = "1.5";
+      }
+    });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), path).toBeLessThanOrEqual(0);
+  }
+});

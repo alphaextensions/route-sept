@@ -77,7 +77,8 @@ test("the lower skill is the next step, and equal results offer the 12-question 
   // The course follows it: the modules are named, and after module 1 the first of them comes next.
   await expect(next(page)).toContainText(/modules 3, 10 and \d+ teach it\. Start with module 1/);
   await page.goto("/today");
-  await expect(main(page).getByRole("region", { name: "Give reading more of your time" })).toContainText("after it, your plan goes to module 3");
+  await expect(main(page).getByRole("region", { name: "Give reading more of your time" })).toContainText(/modules 3, 10 and \d+ teach it\. They are part of premium\./);
+  await page.goto("/start");
 
   for (const [right, reason] of [
     [{ listening: 2, reading: 5 }, "listening was the lower of listening and reading"],

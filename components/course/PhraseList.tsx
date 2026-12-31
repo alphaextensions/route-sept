@@ -1,4 +1,4 @@
-import { unbroken } from "@/components/French";
+import { unbroken, withFrench } from "@/components/French";
 import { HearPhrase } from "./SpeakButton";
 
 /** French phrases with their English, each of which can be heard. */
@@ -11,8 +11,8 @@ export function PhraseList({ phrases }: { phrases: { fr: string; en: string; not
             <span lang="fr" className="block text-lg font-bold">
               {unbroken(fr)}
             </span>{" "}
-            <span className="block">{en}</span>
-            {note && <span className="block text-sm text-muted"> {note}</span>}
+            <span className="block">{withFrench(en)}</span>
+            {note && <span className="block text-sm text-muted"> {withFrench(note)}</span>}
           </span>
           <HearPhrase fr={fr} />
         </li>

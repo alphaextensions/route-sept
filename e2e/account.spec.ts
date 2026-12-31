@@ -3,6 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { localDay } from "@/components/course/api";
 import { addDays } from "@/lib/course/review";
 import { formatDay } from "@/lib/format-date";
+import { SITE_TIME_ZONE } from "@/lib/site-time";
 import { checkAccessibility } from "./helpers/accessibility";
 import { button } from "./helpers/course";
 import { addPhrases, givePremium, hasAccount, reviewOf } from "./helpers/database";
@@ -117,7 +118,7 @@ test.describe("settings", () => {
     givePremium(email);
     await page.reload();
     await expect(access).toContainText("You have premium until");
-    await expect(access.locator("time")).toHaveText(new RegExp(`${new Date().getFullYear() + 1}$`));
+    await expect(access.locator("time")).toHaveText(new RegExp(`${formatDay(new Date().toISOString(), SITE_TIME_ZONE).slice(0, -4)}${Number(formatDay(new Date().toISOString(), SITE_TIME_ZONE).slice(-4)) + 1}$`));
     await button(page, "Sign out on this device").click();
     await expect(page).toHaveURL("/sign-in");
     await expectSignedOutLinks(page);

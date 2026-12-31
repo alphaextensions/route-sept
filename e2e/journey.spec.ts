@@ -12,7 +12,8 @@ const DAY = 86_400_000;
 const main = (page: Page) => page.getByRole("main");
 const nav = (page: Page, name: string) => page.getByRole("navigation", { name: "Your pages" }).getByRole("link", { name });
 
-test.use({ viewport: { width: 390, height: 844 } });
+// The day after today is one that the server accepts, whatever the hour is where the tests run.
+test.use({ viewport: { width: 390, height: 844 }, timezoneId: "UTC" });
 
 test("a learner's way: the initial test, a free lesson, a request for premium, a premium lesson, and a review the next day", async ({ page, browser }) => {
   test.setTimeout(180_000);
@@ -43,7 +44,7 @@ test("a learner's way: the initial test, a free lesson, a request for premium, a
     await finishLesson(page, FREE);
     await expect(page.getByText("Saved", { exact: true })).toBeVisible();
     await page.getByRole("link", { name: "Back to the course" }).click();
-    await expect(main(page)).toContainText("1 of 60 done");
+    await expect(main(page)).toContainText(`1 of ${outline.modules.length * 5} done`);
   });
 
   await test.step("a premium lesson is locked, so they ask for access", async () => {

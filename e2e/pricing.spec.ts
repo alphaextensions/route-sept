@@ -3,6 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { localDay } from "@/components/course/api";
 import { addDays } from "@/lib/course/review";
 import { formatDay } from "@/lib/format-date";
+import { SITE_TIME_ZONE } from "@/lib/site-time";
 import { checkAccessibility } from "./helpers/accessibility";
 import { collectBodies, probe } from "./helpers/bodies";
 import { button, lessonFile, result } from "./helpers/course";
@@ -12,7 +13,7 @@ import course from "../content/course/course.json" with { type: "json" };
 
 test.use({ viewport: { width: 390, height: 844 } });
 
-const ids = readdirSync(new URL("../content/course/lessons/", import.meta.url)).map((name) => name.replace(".json", ""));
+const ids = readdirSync(new URL("../content/course/lessons/", import.meta.url)).map((name) => name.replace(".json", "")).filter((id) => id.startsWith("m"));
 const files = ids.map((id) => ({ ...lessonFile(id), id }));
 const lessons = files.filter(({ id }) => !id.endsWith("-check"));
 const minutes = files.reduce((sum, file) => sum + file.minutes, 0);
@@ -201,7 +202,7 @@ test("a learner whose request is accepted has the whole course, and so has one w
 });
 
 test("a learner whose access is over reads when it ended, also after a no", async ({ page }) => {
-  const today = formatDay(new Date().toISOString());
+  const today = formatDay(new Date().toISOString(), SITE_TIME_ZONE);
   const email = await learner(page);
   await requestForm(page).click();
   await expect(access(page).getByRole("heading", { name: "Your request is waiting" })).toBeVisible();

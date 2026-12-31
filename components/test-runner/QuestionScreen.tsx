@@ -33,6 +33,7 @@ export function QuestionScreen({
   const chosen = answers[question.id];
   const last = index === view.questions.length - 1;
 
+  const next = useRef<HTMLButtonElement>(null);
   const title = useRef<HTMLHeadingElement>(null);
   const message = useRef<HTMLParagraphElement>(null);
   const text = useRef<HTMLParagraphElement>(null);
@@ -46,14 +47,14 @@ export function QuestionScreen({
   });
   useEffect(() => focusNew(), [open]);
 
-  /** A to D choose, Enter goes on. Only while the focus is inside the question, so no other shortcut is taken. */
+  /** A to D choose, Enter goes to the button that leads on: there is no way back, so it takes a second press. Only while the focus is inside the question, so no other shortcut is taken. */
   function onKeyDown(event: KeyboardEvent<HTMLElement>) {
     if (!open || event.repeat || event.metaKey || event.ctrlKey || event.altKey) return;
     if (event.key === "Enter") {
       // A button handles Enter itself. Without an answer, going on takes the button, not a stray key.
       if ((event.target as HTMLElement).closest("button, a") || chosen === null) return;
       event.preventDefault();
-      session.next();
+      next.current!.focus();
       return;
     }
     const position = LETTERS.indexOf(event.key.toUpperCase());
@@ -129,11 +130,11 @@ export function QuestionScreen({
             onChoose={session.answer}
           />
           <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-            <button type="button" onClick={session.next} className="btn max-sm:w-full sm:min-w-40">
+            <button ref={next} type="button" onClick={session.next} className="btn max-sm:w-full sm:min-w-40">
               {last ? lastButton : "Next"}
             </button>
             {chosen === null && <p className="text-sm text-muted">No answer yet. Always guess: a blank earns nothing.</p>}
-            <p className="hidden text-sm text-muted sm:pointer-fine:block">Keys: A to D to answer, Enter for next.</p>
+            <p className="hidden text-sm text-muted sm:pointer-fine:block">Keys: A to D to answer, then Enter twice for next.</p>
           </div>
         </>
       )}

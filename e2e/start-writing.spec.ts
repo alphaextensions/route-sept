@@ -369,13 +369,12 @@ test("the model answer is in no response or page before \"Finish writing\"", asy
   for (const { request, text } of after) for (const point of [...task.mustCover, ...ideas]) expect(text, request).not.toContain(point);
 });
 
-test("a short single block shows the length, paragraph, linking and sign-off tips, and the model answer", async ({ page }) => {
+test("a short single block shows the length, linking and sign-off tips, and the model answer", async ({ page }) => {
   await openWriting(page);
   await box(page).fill("Salut Nora ! J'ai un nouvel appartement et je suis content.");
   await finish(page).click();
   await expect(tips(page)).toHaveText([
     "10 words. The task asks for 60 to 120.",
-    "All in one block. Try separating your ideas.",
     /^We found only simple linking words\. Try «.en plus.», «.donc.» or «.par contre.»\.$/,
     /^We didn’t find a sign-off, such as «.À bientôt.»\.$/,
   ]);

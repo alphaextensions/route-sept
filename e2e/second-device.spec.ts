@@ -331,7 +331,7 @@ test("answers left on this device when time ran out offline are sent, not scored
   await page.route("**/api/**", (route) => route.abort());
   await context.setOffline(false);
   await page.getByRole("link", { name: "Go to the home page" }).click();
-  await expect(page.getByRole("heading", { name: "Your road to NCLC 7" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Your road toward NCLC 7" })).toBeVisible();
   await page.unrouteAll();
   await anHourAgo(page, id);
 
@@ -452,7 +452,7 @@ test("a test more than a day past its time is scored when /progress is opened", 
 test("no other site can show a page in a frame, and types are never guessed", async ({ page }) => {
   for (const path of ["/", "/sign-in", "/auth/callback?token_hash=x&type=email", "/nowhere", "/api/attempts/x"]) {
     const headers = (await page.request.get(path)).headers();
-    expect(headers["content-security-policy"], path).toBe("frame-ancestors 'none'");
+    expect(headers["content-security-policy"], path).toMatch(/script-src 'self' 'nonce-[\w+/=]+' 'strict-dynamic';.*frame-ancestors 'none'/);
     expect(headers["x-content-type-options"], path).toBe("nosniff");
     if (path.startsWith("/auth/")) expect(headers["referrer-policy"]).toBe("same-origin");
   }
