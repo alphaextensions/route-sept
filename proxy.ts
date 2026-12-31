@@ -1,18 +1,24 @@
 import { createServerClient } from "@supabase/ssr";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { NextResponse, type NextRequest } from "next/server";
+import { KNOWN, STAFF } from "@/lib/addresses";
+import { isStaff } from "@/lib/admin/staff";
 import { env } from "@/lib/env";
+import { logFault } from "@/lib/log";
 import { PATH_HEADER } from "@/lib/next-path";
 import { cookieOptions } from "@/lib/supabase/cookie-options";
 
-/** Refreshes an expiring session, which pages can't do themselves, and tells them their own address. */
-export async function proxy(request: NextRequest) {
-  const next = () => {
-    const headers = new Headers(request.headers);
-    headers.set(PATH_HEADER, request.nextUrl.pathname + request.nextUrl.search);
-    return NextResponse.next({ request: { headers } });
-  };
-  let response = next();
+type Renewed = { cookies: Parameters<NextResponse["cookies"]["set"]>[]; headers: [name: string, value: string][] };
 
+/** Nothing is here: it gets the "not found" page. */
+const NOWHERE = "/not-here";
+
+/**
+ * Refreshes an expiring session, which pages can't do themselves, and tells them their own address. For anyone who isn't
+ * staff, the staff pages are addresses that don't exist, whatever kind of request it is.
+ */
+export async function proxy(request: NextRequest) {
+  const renewed: Renewed = { cookies: [], headers: [] };
   const supabase = createServerClient(
     env("NEXT_PUBLIC_SUPABASE_URL"),
     env("NEXT_PUBLIC_SUPABASE_ANON_KEY"),
@@ -22,9 +28,8 @@ export async function proxy(request: NextRequest) {
         getAll: () => request.cookies.getAll(),
         setAll: (list, cacheHeaders) => {
           list.forEach(({ name, value }) => request.cookies.set(name, value));
-          response = next();
-          list.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
-          Object.entries(cacheHeaders).forEach(([name, value]) => response.headers.set(name, value));
+          renewed.cookies.push(...list.map(({ name, value, options }): [string, string, typeof options] => [name, value, options]));
+          renewed.headers.push(...Object.entries(cacheHeaders));
         },
       },
     },
@@ -33,7 +38,30 @@ export async function proxy(request: NextRequest) {
   // and API routes ask the auth server themselves (lib/auth.ts), so asking here too would double every check.
   await supabase.auth.getSession();
 
+  const { pathname } = request.nextUrl;
+  const [first] = pathname.split("/")[1].split("."); // "/learn.rsc" is a way to ask for "/learn"
+  const exists = KNOWN.has(first) || first.startsWith("__next") || (first === STAFF && (await isStaffHere(supabase)));
+
+  const headers = new Headers(request.headers);
+  headers.set(PATH_HEADER, pathname + request.nextUrl.search);
+  const response = exists
+    ? NextResponse.next({ request: { headers } })
+    : NextResponse.rewrite(new URL(NOWHERE, request.url), { request: { headers } });
+  renewed.cookies.forEach((cookie) => response.cookies.set(...cookie));
+  renewed.headers.forEach(([name, value]) => response.headers.set(name, value));
   return response;
+}
+
+/** Asks the auth server and the database, as the pages do again. When there is no answer the pages stay hidden: an error would give them away. */
+async function isStaffHere(supabase: SupabaseClient): Promise<boolean> {
+  try {
+    const { data, error } = await supabase.auth.getUser();
+    if (error && !(error.status && error.status >= 400 && error.status < 500 && error.status !== 429)) logFault("Couldn't check who is staff:", error);
+    return !!data.user?.email && (await isStaff(data.user.id));
+  } catch (error) {
+    logFault("Couldn't check who is staff:", error);
+    return false;
+  }
 }
 
 export const config = {
