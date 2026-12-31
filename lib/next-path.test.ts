@@ -47,6 +47,6 @@ test.each([
   "/..//evil.example",
   "/%2e//evil.example",
   "/a/..//evil.example",
-])("turns %j into /progress", (value) => {
-  expect(safeNext(value)).toBe("/progress");
+])("turns %j into /today", (value) => {
+  expect(safeNext(value)).toBe("/today");
 });

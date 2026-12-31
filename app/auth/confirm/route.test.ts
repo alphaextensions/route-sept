@@ -97,7 +97,7 @@ test("the session from Supabase's standard link is kept, and goes to next", asyn
   expect(await location(post(sameOrigin, standard))).toBe("/progress?tab=2");
   expect(setSession).toHaveBeenCalledWith({ access_token: "a.b.c", refresh_token: "r" });
   expect(verifyOtp).not.toHaveBeenCalled();
-  expect(await location(post(sameOrigin, { ...standard, next: "https://evil.example" }))).toBe("/progress");
+  expect(await location(post(sameOrigin, { ...standard, next: "https://evil.example" }))).toBe("/today");
 });
 
 test("a session that Supabase refuses, or that another site sends, signs nobody in", async () => {

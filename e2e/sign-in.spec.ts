@@ -32,7 +32,7 @@ test("looking at the link, as mail scanners do, leaves it usable", async ({ page
   expect((await page.request.get(link)).ok()).toBe(true);
   await page.goto(link);
   await openLink(page, link);
-  await expect(page).toHaveURL("/progress");
+  await expect(page).toHaveURL("/today");
 });
 
 test("a link opened in a different browser signs in there, even without JavaScript", async ({ page, browser }) => {
@@ -42,8 +42,8 @@ test("a link opened in a different browser signs in there, even without JavaScri
 
   const other = await (await browser.newContext({ javaScriptEnabled: false })).newPage();
   await openLink(other, link);
-  await expect(other).toHaveURL("/progress");
-  await expect(other.getByText(email)).toBeVisible();
+  await expect(other).toHaveURL("/today");
+  await expect(other.getByRole("heading", { name: "Today" })).toBeVisible();
   await other.context().close();
 });
 
@@ -52,7 +52,7 @@ test('a used or expired link shows "This link has expired" and a "Send a new lin
   await requestLink(page, email);
   const link = await emailedLink(page, email);
   await openLink(page, link);
-  await expect(yourProgress(page)).toBeVisible();
+  await expect(page).toHaveURL("/today");
 
   const other = await (await browser.newContext()).newPage();
   await openLink(other, link);
@@ -113,10 +113,10 @@ test("a callback address with no token shows the expired page", async ({ page })
   await expect(page.getByRole("heading", { name: "This link has expired" })).toBeVisible();
 });
 
-test("next=https://evil.example is ignored and lands on /progress", async ({ page }) => {
+test("next=https://evil.example is ignored and lands on /today", async ({ page }) => {
   const email = newEmail();
   await signIn(page, email, "https://evil.example");
-  await expect(page).toHaveURL("/progress");
+  await expect(page).toHaveURL("/today");
 });
 
 test("a next added to the link by hand is ignored", async ({ page }) => {
@@ -125,7 +125,7 @@ test("a next added to the link by hand is ignored", async ({ page }) => {
   const link = new URL(await emailedLink(page, email));
   link.searchParams.set("from", "http://localhost:3100/auth/callback?next=%2F%2Fevil.example");
   await openLink(page, link.href);
-  await expect(page).toHaveURL("/progress");
+  await expect(page).toHaveURL("/today");
 });
 
 test("a signed-out visit to /progress redirects to /sign-in", async ({ page }) => {
@@ -171,7 +171,7 @@ test("the first answer is the same for a new address and one with an account", a
 });
 
 test("signing out ends the session", async ({ page }) => {
-  await signIn(page, newEmail());
+  await signIn(page, newEmail(), "/progress");
   await page.getByRole("button", { name: "Sign out" }).click();
   await expect(page).toHaveURL("/sign-in");
   await page.goto("/progress");
@@ -189,7 +189,7 @@ test("controls are at least 44 px high", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Check your email" })).toBeFocused();
   await tallEnough(page.getByRole("link", { name: "Use a different email" }));
   const email = newEmail();
-  await requestLink(page, email);
+  await requestLink(page, email, "/progress");
   await page.goto(await emailedLink(page, email));
   await tallEnough(page.getByRole("button", { name: "Continue to Route Sept" }));
   await page.getByRole("button", { name: "Continue to Route Sept" }).click();

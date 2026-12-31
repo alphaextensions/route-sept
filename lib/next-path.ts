@@ -1,12 +1,12 @@
 /** Request header in which the proxy tells the server which page was asked for. */
 export const PATH_HEADER = "x-pathname";
 
-const DEFAULT_PATH = "/progress";
+const DEFAULT_PATH = "/today";
 const BASE = "http://internal.invalid";
 
 /**
  * The page to go to after signing in. Only a path on this site is accepted, so a crafted
- * link can't send a learner elsewhere; anything else becomes /progress.
+ * link can't send a learner elsewhere; anything else becomes /today.
  */
 export function safeNext(value: string | null | undefined): string {
   // Control characters, spaces and backslashes: browsers drop or rewrite these.
