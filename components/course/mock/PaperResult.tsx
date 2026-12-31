@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { SoundButton } from "@/components/check/SoundButton";
 import type { KeptRecording } from "@/components/check/SpeakingQuestion";
 import { passedChecks, tipsForWriting, WRITING_CHECKS_LIMIT } from "@/components/check/tip-text";
@@ -19,6 +19,7 @@ import { Checklist } from "../Checklist";
 import { LessonText } from "../LessonText";
 import { ReportProblem } from "../ReportProblem";
 import { SaveNotice } from "../SaveNotice";
+import { TextTrouble } from "../TextTrouble";
 import { questionLang, questionText, ReadingText, Script } from "../Script";
 import { ModelAnswer } from "../steps/Write";
 import type { PaperRun } from "./paper-run";
@@ -34,12 +35,14 @@ export function PaperResult(props: PartProps & {
   best: Result | null;
   /** What this device knows of the sitting. Null when it was on another one. */
   run: PaperRun | null;
+  /** A sitting ended here too, after the one that counts. */
+  elsewhere: boolean;
   recordings: Record<string, KeptRecording>;
   restarting: boolean;
   restartNotice: Notice | null;
   onRestart: () => void;
 }) {
-  const { paper, answers, result, best, run, recordings, restarting, restartNotice, onRestart } = props;
+  const { paper, answers, result, best, run, elsewhere, recordings, restarting, restartNotice, onRestart } = props;
   const { steps, skill } = paper;
   const marked = result.marked > 0;
   const empty = steps.filter(({ id }) => !answers[id]).length;
@@ -50,6 +53,7 @@ export function PaperResult(props: PartProps & {
         <h2 id="result" tabIndex={-1} className="text-3xl">
           {marked ? `${result.firstRight} of ${result.marked} right` : `${tasks} of ${steps.length} tasks done`}
         </h2>
+        {elsewhere && <p className="note">You also finished this paper on another device. The first one to end counts, so this is its result.</p>}
         {run?.timeUp && <p className="font-bold">The time ran out, so the paper ended with the {marked ? "answers" : "texts"} you had.</p>}
         {run?.extra && <p>You had {run.extra}% extra time.</p>}
         {marked && (
@@ -150,17 +154,20 @@ function Question({ step, number, answers, run, seed, api }: Parameters<typeof P
 }
 
 function Written({ step, ...props }: PartProps & { step: Extract<Step, { type: "write" }> }) {
-  const [, state] = useTaskText(step, props);
+  const [draft, state] = useTaskText(step, props);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const conflict = useRef<HTMLHeadingElement>(null);
   const text = state?.text ?? props.texts[step.id]?.text ?? "";
   const id = `task-${step.id}`;
   return (
     <section aria-labelledby={id} className="grid gap-4 border-t-2 border-line pt-6">
-      <h2 id={id} className="text-2xl">
+      <h2 id={id} ref={heading} tabIndex={-1} className="text-2xl">
         Task {step.task}
       </h2>
       <p lang="fr" className="text-lg whitespace-pre-line">
         {unbroken(step.prompt)}
       </p>
+      <TextTrouble draft={draft} state={state} text={text} box={heading} conflict={conflict} />
       {text.trim() ? (
         <>
           <p lang="fr" className="note text-lg wrap-anywhere whitespace-pre-wrap">

@@ -143,6 +143,8 @@ begin
   select * into v from lesson_progress where user_id = p_user and lesson_id = p_lesson for update;
   if not found or p_run > v.run then return null; end if;
   if p_run < v.run then return to_jsonb(v); end if;
+  -- A paper of a mock exam ("x01-reading") is one sitting: once it has ended, the answers of another one aren't added to it.
+  if p_lesson like 'x%' and v.run_marked is not null then return to_jsonb(v); end if;
 
   if v.done_at is null and p_done then
     -- In the same order for every lesson, so that two lessons finished at once can't block each other.

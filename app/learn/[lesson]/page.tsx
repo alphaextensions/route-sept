@@ -49,7 +49,7 @@ export default async function LessonPage({ params }: PageProps<"/learn/[lesson]"
 
   const lesson = getLesson(id)!;
   const nextId = lessonOrder.slice(lessonOrder.indexOf(id) + 1).find((later) => outlineOf(later)!.lesson.written);
-  const [saved, texts] = await Promise.all([getLessonProgress(user.id, id), savedTexts(user.id, lesson)]);
+  const [saved, texts, { extraTime }] = await Promise.all([getLessonProgress(user.id, id), savedTexts(user.id, lesson), getSettings(user.id)]);
   const next = nextId ? outlineOf(nextId)!.lesson : null;
   const { kind, title, goal, minutes, steps, phrases } = lesson;
   return (
@@ -63,6 +63,7 @@ export default async function LessonPage({ params }: PageProps<"/learn/[lesson]"
       next={next && { id: next.id, title: next.title, kind: next.kind, locked: accessTo(next.id, premium) !== "ok" }}
       saved={saved}
       texts={texts}
+      extra={extraTime}
     />
   );
 }

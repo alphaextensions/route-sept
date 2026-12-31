@@ -3,8 +3,10 @@ import type { Mock, Paper } from "./content";
 import type { Result } from "./result";
 
 export type PaperRow = Mock["papers"][number] & {
-  /** The latest run is finished. */
+  /** It was finished once. */
   done: boolean;
+  /** Its page shows a result: it wasn't started again since. */
+  hasResult: boolean;
   /** The best run's result. Null in writing and speaking, which nobody marks. */
   result: Result | null;
   /** Tasks done in the latest finished run, in writing and speaking. */
@@ -13,10 +15,10 @@ export type PaperRow = Mock["papers"][number] & {
 export type MockRow = Omit<Mock, "papers"> & { papers: PaperRow[]; done: number };
 
 function rowOf(paper: Mock["papers"][number], progress: Progress | undefined): PaperRow {
-  if (!progress?.doneAt) return { ...paper, done: false, result: null, tasks: null };
+  if (!progress?.doneAt) return { ...paper, done: false, hasResult: false, result: null, tasks: null };
   const { firstRight, marked, answers, runMarked } = progress;
   return {
-    ...paper, done: true,
+    ...paper, done: true, hasResult: runMarked !== null,
     result: marked ? { firstRight: firstRight!, marked } : null,
     tasks: marked || runMarked === null ? null : Object.values(answers).filter(({ right }) => right).length,
   };

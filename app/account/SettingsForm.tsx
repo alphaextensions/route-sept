@@ -79,7 +79,7 @@ export function SettingsForm({ learner, testDate, dailyMinutes, extraTime }: { l
         <legend className="font-bold">Extra time in timed tests</legend>
         <p className="text-muted">
           For anyone who needs longer to read, write or listen, for example with a screen reader or with dyslexia. It applies to every clock
-          that you start from then on: the initial test, the listening test and the mock exams. For the real exam, ask your test centre about
+          that you start from then on: the initial test, the listening test, the speaking tasks of the lessons and the mock exams. For the real exam, ask your test centre about
           extra time before you register.
         </p>
         <div className="mt-1 grid gap-3 sm:grid-cols-3">

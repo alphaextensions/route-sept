@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 import { SpeakingQuestion, type KeptRecording } from "@/components/check/SpeakingQuestion";
 import type { Step } from "@/content/course/steps";
-import { withExtra } from "@/lib/exam/extra-time";
+import { speakingTime } from "../speaking-time";
 import type { PaperRun } from "./paper-run";
 import type { PartProps } from "./PaperPlayer";
 
@@ -15,10 +16,16 @@ export function SpeakingTasks({ paper: { steps }, sitting, run, onKeep, onEnd }:
   const { position, extra } = run;
   const step = steps[position] as Extract<Step, { type: "speak" }>;
   const last = position === steps.length - 1;
-  /** The time that the learner asked for counts for each answer to the examiner too. */
-  const [interviews] = useState(() =>
-    steps.map((step) => (step.type === "speak" ? step.questions?.map(({ text, seconds }) => ({ text, seconds: withExtra(seconds, extra) })) : undefined)),
-  );
+  const [times] = useState(() => steps.map((step) => (step.type === "speak" ? speakingTime(step, extra) : null)));
+  const { seconds, prepSeconds, questions } = times[position]!;
+  /** Goes up to begin the task anew. */
+  const [round, setRound] = useState(0);
+  useEffect(() => {
+    // The browser may keep the page and bring it back. Nothing recorded may be kept with it.
+    const onLeave = () => flushSync(() => setRound((round) => round + 1));
+    addEventListener("pagehide", onLeave);
+    return () => removeEventListener("pagehide", onLeave);
+  }, []);
   function goOn(did: boolean) {
     sitting.choose(step.id, did ? 0 : 1);
     if (last) onEnd();
@@ -26,15 +33,15 @@ export function SpeakingTasks({ paper: { steps }, sitting, run, onKeep, onEnd }:
   }
   return (
     <SpeakingQuestion
-      key={`${run.run} ${step.id}`}
+      key={`${run.run} ${step.id} ${round}`}
       exam
       title={`Task ${step.task} of ${steps.length}`}
       heading="h2"
       question={{ text: step.prompt }}
-      interview={interviews[position]}
+      interview={questions}
       replies={step.task === 2}
-      maxSeconds={withExtra(step.seconds, extra)}
-      prepareSeconds={withExtra(step.prepSeconds, extra)}
+      maxSeconds={seconds}
+      prepareSeconds={prepSeconds}
       microphone={microphone}
       onMicrophone={setMicrophone}
       busy={false}

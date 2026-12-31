@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { createDraft } from "@/components/check/draft";
 import { TextBox } from "@/components/check/TextBox";
@@ -17,8 +17,35 @@ import { noText } from "./words";
 type WriteStep = Extract<Step, { type: "write" }>;
 
 /** The learner's text of one task, kept on the device and sent as in a lesson. */
-export const useTaskText = (step: Step, { paper, texts, storage, api }: PartProps) =>
-  useDraft(() => createDraft({ checkId: step.id, saved: texts[step.id] ?? noText, storage, api: api.work, key: workKey(paper.id, step.id) }));
+export function useTaskText(step: Step, { paper, texts, storage, api, onText }: PartProps) {
+  const draft = useDraft(() => createDraft({ checkId: step.id, saved: texts[step.id] ?? noText, storage, api: api.work, key: workKey(paper.id, step.id) }));
+  const [, state] = draft;
+  const tell = useEffectEvent(onText);
+  useEffect(() => tell(), [state]);
+  return draft;
+}
+
+/** On the start page: what the learner wrote last time, as it is now, because a new sitting empties it. Nothing when there is no text. */
+export function OldText({ step, ...props }: PartProps & { step: WriteStep }) {
+  const [draft, state] = useTaskText(step, props);
+  const summary = useRef<HTMLElement>(null);
+  const conflict = useRef<HTMLHeadingElement>(null);
+  const text = state?.text ?? props.texts[step.id]?.text ?? "";
+  if (!text.trim() && !state?.other) return null;
+  return (
+    <>
+      <details className="note">
+        <summary ref={summary} id={`task-${step.id}`} className="flex min-h-11 cursor-pointer items-center font-bold">
+          Your text for task {step.task} is emptied when you start. Copy it first if you want to keep it.
+        </summary>
+        <p lang="fr" className="pt-2 wrap-anywhere whitespace-pre-wrap">
+          {text}
+        </p>
+      </details>
+      <TextTrouble draft={draft} state={state} text={text} box={summary} conflict={conflict} />
+    </>
+  );
+}
 
 /** Three tasks and one clock. */
 export function WritingTasks(props: PartProps & { run: PaperRun; onEnd: () => void }) {

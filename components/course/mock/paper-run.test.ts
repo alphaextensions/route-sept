@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import { memoryStorage } from "@/components/test-runner/test-storage";
-import { answersOf, createPaperRun } from "./paper-run";
+import { answersOf, createPaperRun, isResultOf } from "./paper-run";
 
 const open = (device = memoryStorage(), clock = { now: 1_000 }) => {
   const sitting = createPaperRun({ paper: "x01-listening", steps: 39, storage: device, now: () => clock.now });
@@ -18,7 +18,7 @@ test("a sitting outlives a reload: its clock, its place, its choices and what wa
   sitting.play("q1");
   sitting.goTo(1);
   const again = open(device, clock).sitting;
-  expect(again.getState()).toEqual({ run: 1, endsAt: 61_000, extra: 25, position: 1, choices: { q1: 0 }, played: ["q1"], timeUp: false });
+  expect(again.getState()).toEqual({ run: 1, endsAt: 61_000, extra: 25, position: 1, choices: { q1: 0 }, played: ["q1"], ended: false, timeUp: false });
   expect(again.isOver()).toBe(false);
   clock.now = 61_000;
   expect(again.isOver()).toBe(true);
@@ -38,9 +38,10 @@ test("a new sitting starts empty, and what can't be read is no sitting", () => {
   const { sitting, device } = open();
   sitting.begin(1, 60, null);
   sitting.choose("q1", 1);
-  sitting.timeUp();
+  sitting.end(true);
+  expect(sitting.getState()).toMatchObject({ ended: true, timeUp: true });
   sitting.begin(2, 60, null);
-  expect(sitting.getState()).toMatchObject({ run: 2, position: 0, choices: {}, timeUp: false });
+  expect(sitting.getState()).toMatchObject({ run: 2, position: 0, choices: {}, ended: false, timeUp: false });
   device.setItem("mock:x01-listening", "{}");
   sitting.refresh();
   expect(sitting.getState()).toBeNull();
@@ -53,4 +54,17 @@ test("the first option is the right one, and a question without a choice has no 
   expect(answersOf([{ id: "q1" }, { id: "q2" }, { id: "q3" }], { q1: 0, q3: 2, gone: 0 })).toEqual({
     q1: { right: true, tries: 1 }, q3: { right: false, tries: 1 },
   });
+});
+
+test("a result is of this sitting only when it ended here with those answers", () => {
+  const { sitting } = open();
+  const steps = [{ id: "q1", type: "read" }, { id: "q2", type: "read" }];
+  sitting.begin(1, 60, null);
+  sitting.choose("q1", 0);
+  const answers = { q1: { right: true, tries: 1 } };
+  expect(isResultOf(sitting.getState()!, steps, answers)).toBe(false);
+  sitting.end(false);
+  expect(isResultOf(sitting.getState()!, steps, answers)).toBe(true);
+  expect(isResultOf(sitting.getState()!, steps, { ...answers, q2: { right: false, tries: 1 } })).toBe(false);
+  expect(isResultOf(sitting.getState()!, [{ id: "w1", type: "write" }], { w1: { right: true, tries: 1 } })).toBe(true);
 });

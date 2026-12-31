@@ -9,6 +9,7 @@ import { PlaceContext } from "@/components/test-runner/place";
 import { isMarked, isTask, type LessonFile, type Step } from "@/content/course/steps";
 import type { Draft } from "@/lib/checks/types";
 import type { Progress } from "@/lib/course/progress";
+import type { ExtraTime } from "@/lib/exam/extra-time";
 import { minutesText } from "@/lib/course/time";
 import { createCourseApi, type CourseApi } from "./api";
 import { createLessonSession, type LessonSession, type LessonState } from "./lesson-session";
@@ -52,6 +53,7 @@ export function LessonPlayer({
   next,
   saved,
   texts,
+  extra,
 }: {
   userId: string;
   /** This learner's own, so that options stand in another order for someone else. */
@@ -65,6 +67,8 @@ export function LessonPlayer({
   saved: Progress | null;
   /** The learner's saved texts, by writing step. */
   texts: Record<string, Draft>;
+  /** For the tasks that have a time. */
+  extra: ExtraTime;
 }) {
   const { id, steps } = lesson;
   const [api] = useState(() => createCourseApi(userId, id));
@@ -202,6 +206,7 @@ export function LessonPlayer({
                   session={session}
                   storage={storage}
                   texts={texts}
+                  extra={extra}
                   work={api.work}
                   backTo={ahead ? state.step + 1 : null}
                   onDraft={(stuck) => {
@@ -243,6 +248,7 @@ function StepScreen({
   session,
   storage,
   texts,
+  extra,
   work,
   backTo,
   onDraft,
@@ -254,6 +260,7 @@ function StepScreen({
   session: LessonSession;
   storage: ReturnType<typeof learnerStorage>;
   texts: Record<string, Draft>;
+  extra: ExtraTime;
   work: CourseApi["work"];
   backTo: number | null;
   onDraft: (stuck: boolean) => void;
@@ -294,7 +301,7 @@ function StepScreen({
     case "write":
       return <Write step={step} lessonId={lessonId} saved={texts[step.id] ?? noText} storage={storage} api={work} backTo={backTo} onDraft={onDraft} onNext={() => leave(true)} onSkip={() => leave(false)} />;
     case "speak":
-      return <Speak step={step} onNext={() => leave(true)} onSkip={() => leave(false)} />;
+      return <Speak step={step} extra={extra} onNext={() => leave(true)} onSkip={() => leave(false)} />;
   }
 }
 const noText: Draft = { text: "", rev: 0, writer: null };

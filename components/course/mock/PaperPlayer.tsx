@@ -19,12 +19,12 @@ import { skillNames } from "../skills";
 import { speaker } from "../speak-text";
 import { MainAction } from "../steps/parts";
 import { createCourseOutbox, UnsentNotice } from "../UnsentWork";
-import { answersOf, createPaperRun } from "./paper-run";
+import { answersOf, createPaperRun, isResultOf } from "./paper-run";
 import { PaperResult } from "./PaperResult";
 import { ListeningQuestions, ReadingQuestions } from "./Questions";
 import { SpeakingTasks } from "./SpeakingTasks";
 import { HOW, INVENTED, NO_LEVEL, noText, type PaperProps } from "./words";
-import { WritingTasks } from "./WritingTasks";
+import { OldText, WritingTasks } from "./WritingTasks";
 
 /** How long a warning of the clock stays in sight. */
 const WARNING_MS = 15_000;
@@ -37,7 +37,7 @@ export function PaperPlayer({ userId, seed, paper, saved, texts, extra }: PaperP
   const [session] = useState(() =>
     createLessonSession({
       lessonId: id, steps: steps.length, markedIds: steps.filter(isMarked).map((step) => step.id),
-      taskIds: steps.filter(isTask).map((step) => step.id), saved, storage, api: api.session,
+      taskIds: steps.filter(isTask).map((step) => step.id), saved, storage, api: api.session, oneSitting: true,
     }),
   );
   const [atFirst] = useState(session.getState);
@@ -56,7 +56,7 @@ export function PaperPlayer({ userId, seed, paper, saved, texts, extra }: PaperP
   function end(timeUp: boolean) {
     if (state.done) return;
     const { choices } = sitting.getState()!;
-    if (timeUp) sitting.timeUp();
+    sitting.end(timeUp);
     const written = (step: string) => ((readObject(storage, workKey(id, step)) as { text?: string }).text ?? texts[step]?.text ?? "").trim();
     // A task is done when there is something of it.
     session.finish(answersOf(steps, skill === "writing" ? Object.fromEntries(steps.map(({ id }) => [id, written(id) ? 0 : 1])) : choices));
@@ -64,6 +64,22 @@ export function PaperPlayer({ userId, seed, paper, saved, texts, extra }: PaperP
   const checkTime = useEffectEvent(() => {
     if (phase === "paper" && sitting.isOver()) end(true);
   });
+
+  // The time may have run out while the page was closed. The clock wouldn't notice: it was at 0 from the start.
+  useEffect(() => checkTime(), [phase, run?.endsAt]);
+  /** A link to one task's text, from the note that says that it was changed on two devices. */
+  const followLink = useEffectEvent(() => {
+    const at = steps.findIndex(({ id }) => `#${id}` === location.hash);
+    if (at < 0 || !state.started) return;
+    history.replaceState(history.state, "", location.pathname);
+    if (phase === "paper" && skill === "writing") sitting.goTo(at);
+    else document.getElementById(`task-${steps[at].id}`)?.focus();
+  });
+  useEffect(() => {
+    followLink();
+    addEventListener("hashchange", followLink);
+    return () => removeEventListener("hashchange", followLink);
+  }, [state.started]);
 
   function forget() {
     Object.values(recordings).forEach(({ release }) => release());
@@ -75,8 +91,6 @@ export function PaperPlayer({ userId, seed, paper, saved, texts, extra }: PaperP
     session.start();
     sitting.refresh();
     outbox.start({ lesson: id, step: null });
-    // The time may have run out while the page was closed.
-    checkTime();
     const onStorage = () => {
       session.refresh();
       sitting.refresh();
@@ -128,6 +142,8 @@ export function PaperPlayer({ userId, seed, paper, saved, texts, extra }: PaperP
       for (const step of steps) {
         const draft = createDraft({ checkId: step.id, saved: texts[step.id] ?? noText, storage, api: api.work, key: workKey(id, step.id) });
         draft.start();
+        // The learner has just seen both and agreed to empty them.
+        if (draft.getState().other) draft.choose("mine");
         if (draft.text()) draft.change("");
         draft.stop();
       }
@@ -135,7 +151,8 @@ export function PaperPlayer({ userId, seed, paper, saved, texts, extra }: PaperP
     sitting.begin(state.run, skill === "speaking" ? null : withExtra(paper.minutes * 60, extra), extra);
   }
 
-  const props = { paper, seed: `${seed} ${id}`, storage, texts, api, sitting };
+  const props = { paper, seed: `${seed} ${id}`, storage, texts, api, sitting, onText: outbox.look };
+  const own = run && isResultOf(run, steps, state.answers) ? run : null;
   const notice = state.notice;
   return (
     <PlaceContext value={{ home: `/learn/${id}`, stillRunning: "", lastButton: "", done: "", ready: { text: "", link: "" }, after: () => "/learn" }}>
@@ -172,7 +189,8 @@ export function PaperPlayer({ userId, seed, paper, saved, texts, extra }: PaperP
               answers={state.answers}
               result={state.result}
               best={state.best}
-              run={run}
+              run={own}
+              elsewhere={!!run?.ended && !own}
               recordings={recordings}
               restarting={state.restarting}
               restartNotice={state.restartNotice}
@@ -204,11 +222,13 @@ export type PartProps = Pick<PaperProps, "paper" | "seed" | "texts"> & {
   storage: ReturnType<typeof learnerStorage>;
   api: ReturnType<typeof createCourseApi>;
   sitting: ReturnType<typeof createPaperRun>;
+  /** A text or its way to the server has changed. */
+  onText: () => void;
 };
 
-function Start({ paper: { skill, minutes, steps }, texts, extra, onBegin }: PartProps & Pick<PaperProps, "extra"> & { onBegin: () => void }) {
+function Start({ extra, onBegin, ...props }: PartProps & Pick<PaperProps, "extra"> & { onBegin: () => void }) {
+  const { skill, minutes, steps } = props.paper;
   const time = Math.round(withExtra(minutes * 60, extra) / 60);
-  const old = steps.filter(({ id }) => texts[id]?.text.trim());
   return (
     <>
       <h2 tabIndex={-1} className="text-2xl sm:text-3xl">
@@ -224,19 +244,7 @@ function Start({ paper: { skill, minutes, steps }, texts, extra, onBegin }: Part
       <p className="note">{INVENTED}</p>
       <p>{NO_LEVEL}</p>
       <ExtraTimeNote extra={extra} />
-      {skill === "writing" && old.length > 0 && (
-        <details className="note">
-          <summary className="flex min-h-11 cursor-pointer items-center font-bold">Your texts from last time are emptied when you start. Copy them first if you want to keep them.</summary>
-          <div className="grid gap-4 pt-2">
-            {old.map(({ id }, i) => (
-              <p key={id} lang="fr" className="wrap-anywhere whitespace-pre-wrap">
-                <span lang="en" className="block text-sm text-muted">Text {i + 1}</span>
-                {texts[id].text}
-              </p>
-            ))}
-          </div>
-        </details>
-      )}
+      {skill === "writing" && steps.map((step) => step.type === "write" && <OldText key={step.id} {...props} step={step} />)}
       <MainAction>
         <button type="button" onClick={onBegin} className="btn max-sm:w-full sm:min-w-40">
           Start the paper

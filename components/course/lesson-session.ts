@@ -84,6 +84,7 @@ export function createLessonSession({
   saved,
   storage,
   api,
+  oneSitting = false,
 }: {
   lessonId: string;
   steps: number;
@@ -93,6 +94,8 @@ export function createLessonSession({
   saved: Progress | null;
   storage: KeyValue;
   api: SessionApi;
+  /** A paper of a mock exam: once the server has its result, no answers of another device are added to it. */
+  oneSitting?: boolean;
 }) {
   const key = lessonKey(lessonId);
   /** The server drops answers to other steps, so they would never count as sent. */
@@ -176,8 +179,13 @@ export function createLessonSession({
       store();
       return update({ position: place(), notice: null, startedElsewhere: !!sent });
     }
-    if (sent) unsaved = adds(sent, current);
-    current = merge(current, theirs);
+    if (oneSitting && theirs.done) {
+      current = theirs;
+      unsaved = false;
+    } else {
+      if (sent) unsaved = adds(sent, current);
+      current = merge(current, theirs);
+    }
     store();
     update({ notice: null });
   }
@@ -207,7 +215,8 @@ export function createLessonSession({
     },
     start() {
       const stored = read();
-      if (stored && stored.run === current.run) {
+      if (oneSitting && current.done && stored?.run === current.run) store();
+      else if (stored && stored.run === current.run) {
         // Only what the server lacked when it made the page still has to be sent.
         unsaved = adds(current, stored);
         current = merge(current, stored);

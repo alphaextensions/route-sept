@@ -32,7 +32,7 @@ export function MockPage({ mock, extra }: { mock: MockRow; extra: ExtraTime }) {
                 <span className="block font-display text-xl font-extrabold">{skillNames[paper.skill]}</span>{" "}
                 <span className="block text-muted">{paperStanding(paper)}</span>
               </span>
-              <span className="shrink-0 font-bold text-spruce underline underline-offset-4">{paper.done ? "See the result" : "Open"}</span>
+              <span className="shrink-0 font-bold text-spruce underline underline-offset-4">{paper.hasResult ? "See the result" : "Open"}</span>
             </Link>
           </li>
         ))}

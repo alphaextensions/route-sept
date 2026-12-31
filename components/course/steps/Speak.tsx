@@ -3,15 +3,18 @@ import { flushSync } from "react-dom";
 import { SpeakingQuestion } from "@/components/check/SpeakingQuestion";
 import { unbroken } from "@/components/French";
 import type { Step } from "@/content/course/steps";
+import type { ExtraTime } from "@/lib/exam/extra-time";
 import { Checklist } from "../Checklist";
 import { interviewWords, timeText } from "../interview";
 import { LessonText } from "../LessonText";
 import { stepNames } from "../step-names";
+import { speakingTime } from "../speaking-time";
 import { MainAction, StepTitle, type StepProps } from "./parts";
 import { ModelAnswer } from "./Write";
 
 /** A speaking task with the initial test's recorder. The recording stays in this page's memory. Not scored. */
-export function Speak({ step, onNext, onSkip }: StepProps<Extract<Step, { type: "speak" }>> & { onSkip: () => void }) {
+export function Speak({ step, extra, onNext, onSkip }: StepProps<Extract<Step, { type: "speak" }>> & { extra: ExtraTime; onSkip: () => void }) {
+  const [{ seconds, prepSeconds, questions }] = useState(() => speakingTime(step, extra));
   // Time to prepare runs only once the learner has asked for it.
   const [started, setStarted] = useState(step.prepSeconds === 0);
   const [microphone, setMicrophone] = useState(true);
@@ -39,6 +42,7 @@ export function Speak({ step, onNext, onSkip }: StepProps<Extract<Step, { type: 
           </li>
         ))}
       </ul>
+      {extra && <p className="mt-1 text-sm">The times here have your {extra}% extra time in them.</p>}
       <p className="mt-1 text-sm text-muted">Your recording stays on this device and is gone when you leave this step. Not scored.</p>
     </section>
   );
@@ -56,8 +60,8 @@ export function Speak({ step, onNext, onSkip }: StepProps<Extract<Step, { type: 
           {unbroken(step.prompt)}
         </p>
         <p className="text-lg">
-          You have {timeText(step.prepSeconds)} to prepare
-          {step.questions ? `. ${interviewWords(step.questions, step.task === 2).intro}` : `, then up to ${timeText(step.seconds)} to speak.`}
+          You have {timeText(prepSeconds)} to prepare
+          {questions ? `. ${interviewWords(questions, step.task === 2).intro}` : `, then up to ${timeText(seconds)} to speak.`}
         </p>
         {ideas}
         <div className="step-row flex flex-wrap items-center gap-x-5 gap-y-2">
@@ -77,10 +81,10 @@ export function Speak({ step, onNext, onSkip }: StepProps<Extract<Step, { type: 
       title={title}
       heading="h2"
       question={{ text: step.prompt }}
-      interview={step.questions}
+      interview={questions}
       replies={step.task === 2}
-      maxSeconds={step.seconds}
-      prepareSeconds={step.prepSeconds}
+      maxSeconds={seconds}
+      prepareSeconds={prepSeconds}
       microphone={microphone}
       onMicrophone={setMicrophone}
       busy={false}
@@ -93,7 +97,7 @@ export function Speak({ step, onNext, onSkip }: StepProps<Extract<Step, { type: 
           {/* With an examiner, the recording holds both voices. */}
           {speech && !step.questions && (
             <p className="text-lg">
-              You spoke for about {timeText(speech.seconds)} of {timeText(step.seconds)}.
+              You spoke for about {timeText(speech.seconds)} of {timeText(seconds)}.
             </p>
           )}
           {step.checklist && (

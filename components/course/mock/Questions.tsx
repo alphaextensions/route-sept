@@ -54,6 +54,8 @@ function Listening({ paper, seed, sitting, run, onEnd, step }: QuestionsProps & 
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
   const [reading, setReading] = useState(false);
+  const [finishing, setFinishing] = useState(false);
+  const empty = paper.steps.filter(({ id }) => run.choices[id] === undefined).length;
   const question = useRef<HTMLHeadingElement>(null);
   const last = run.position === paper.steps.length - 1;
   const noVoice = voice === "no" && !heard;
@@ -73,11 +75,13 @@ function Listening({ paper, seed, sitting, run, onEnd, step }: QuestionsProps & 
     // The learner has gone, or the time is up.
     if (outcome === "stopped") return;
     setHeard(true);
-    if (questionLang(step.question)) await speaker.speak([{ text: step.question }]);
+    // The focus moves once the question has been asked, or a screen reader would read it at the same time.
+    if (questionLang(step.question) && (await speaker.speak([{ text: step.question }])) === "stopped") return;
+    question.current?.focus();
   }
   useEffect(() => {
-    if (heard || reading) question.current?.focus({ preventScroll: false });
-  }, [heard, reading]);
+    if (reading) question.current?.focus();
+  }, [reading]);
 
   return (
     <>
@@ -115,11 +119,28 @@ function Listening({ paper, seed, sitting, run, onEnd, step }: QuestionsProps & 
       </h3>
       <Choices step={step} labelledBy="question" seed={seed} run={run} onChoose={(option) => sitting.choose(step.id, option)} />
       {open && (
-        <MainAction>
-          <button type="button" onClick={() => (last ? onEnd() : sitting.goTo(run.position + 1))} className="btn max-sm:w-full sm:min-w-40">
-            {last ? "Finish the paper" : "Next question"}
+        <>
+          {run.choices[step.id] === undefined && <p className="text-muted">No answer yet. Always choose one: a wrong answer costs nothing, and you can’t come back.</p>}
+          <MainAction>
+            <button type="button" onClick={() => (last ? onEnd() : sitting.goTo(run.position + 1))} className="btn max-sm:w-full sm:min-w-40">
+              {last ? "Finish the paper" : "Next question"}
+            </button>
+          </MainAction>
+        </>
+      )}
+      {!last && (
+        <div className="border-t-2 border-line pt-3">
+          <button type="button" onClick={() => setFinishing(true)} className="link cursor-pointer">
+            Finish the paper now
           </button>
-        </MainAction>
+        </div>
+      )}
+      {finishing && (
+        <ConfirmDialog title="Finish the paper?" stay="Keep listening" goOn="Finish" onStay={() => setFinishing(false)} onGoOn={onEnd}>
+          <p className="mt-3">
+            {empty === 1 ? "1 question has" : `${empty} questions have`} no answer, and will count as wrong. You can’t go on with this paper after this.
+          </p>
+        </ConfirmDialog>
       )}
     </>
   );
@@ -166,7 +187,7 @@ export function ReadingQuestions({ paper: { steps }, seed, sitting, run, onEnd }
                 type="button"
                 onClick={() => sitting.goTo(i)}
                 aria-current={i === position ? "step" : undefined}
-                className={`grid size-11 cursor-pointer place-items-center rounded-lg border-2 font-bold tabular-nums ${run.choices[id] !== undefined ? "border-spruce bg-spruce text-on-spruce" : "border-control"} ${i === position ? "underline decoration-2 underline-offset-4" : ""}`}
+                className={`grid size-11 cursor-pointer place-items-center rounded-lg border-2 font-bold tabular-nums ${run.choices[id] !== undefined ? "border-spruce bg-spruce text-on-spruce forced-colors:forced-color-adjust-none forced-colors:border-[Highlight] forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]" : "border-control"} ${i === position ? "underline decoration-2 underline-offset-4" : ""}`}
               >
                 <span aria-hidden="true">{i + 1}</span>
                 <span className="sr-only">Question {i + 1}{run.choices[id] !== undefined ? ", answered" : ", no answer"}</span>

@@ -8,7 +8,8 @@ export function TextTrouble({ draft, state, text, box, conflict, children }: {
   draft: ReturnType<typeof createDraft>;
   state: DraftState | null;
   text: string;
-  box: RefObject<HTMLTextAreaElement | null>;
+  /** Gets the focus after the choice. */
+  box: RefObject<HTMLElement | null>;
   conflict: Ref<HTMLHeadingElement>;
   children?: ReactNode;
 }) {

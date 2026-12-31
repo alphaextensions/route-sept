@@ -30,3 +30,10 @@ test("the result is split into the easier, the middle and the harder third", () 
   const answers = { q1: task(true), q13: task(true), q14: task(true), q27: task(false), q39: task(true) };
   expect(byThird(steps, answers).map(({ first, last, right, total }) => [first, last, right, total])).toEqual([[1, 13, 2, 13], [14, 26, 1, 13], [27, 39, 1, 13]]);
 });
+
+test("a paper that was started again keeps its best result, but its page is a start page", () => {
+  const [{ papers: [paper] }] = mockRows([mock], new Map([["x01-listening", done({ run: 2, runMarked: null, runFirstRight: null, answers: {} })]]));
+  expect(paper).toMatchObject({ done: true, hasResult: false });
+  expect(paperStanding(paper)).toBe("Done: 24 of 39 right");
+  expect(mockRows([mock], new Map([["x01-listening", done({})]]))[0].papers[0].hasResult).toBe(true);
+});

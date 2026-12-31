@@ -15,7 +15,9 @@ export type PaperRun = {
   choices: Record<string, number>;
   /** The recordings that were played. Each one plays once. */
   played: string[];
-  /** The time ran out before the learner had finished. */
+  /** It came to its end on this device. */
+  ended: boolean;
+  /** Because the time ran out. */
   timeUp: boolean;
 };
 
@@ -29,10 +31,10 @@ export function createPaperRun({ paper, steps, storage, now = Date.now }: {
   now?: () => number;
 }) {
   function read(): PaperRun | null {
-    const { run, endsAt = null, extra = null, position, choices, played, timeUp } = readObject(storage, key(paper)) as Partial<PaperRun>;
+    const { run, endsAt = null, extra = null, position, choices, played, ended, timeUp } = readObject(storage, key(paper)) as Partial<PaperRun>;
     if (typeof run !== "number" || typeof position !== "number" || !choices || !Array.isArray(played)) return null;
     // The paper may have changed since.
-    return { run, endsAt, extra, position: Math.max(0, Math.min(position, steps - 1)), choices, played, timeUp: !!timeUp };
+    return { run, endsAt, extra, position: Math.max(0, Math.min(position, steps - 1)), choices, played, ended: !!ended, timeUp: !!timeUp };
   }
   let state: PaperRun | null = null;
   const listeners = new Set<() => void>();
@@ -56,7 +58,7 @@ export function createPaperRun({ paper, steps, storage, now = Date.now }: {
     },
     /** `seconds`: the time for the paper; null when its tasks have their own. */
     begin(run: number, seconds: number | null, extra: ExtraTime) {
-      state = { run, endsAt: seconds === null ? null : now() + seconds * 1000, extra, position: 0, choices: {}, played: [], timeUp: false };
+      state = { run, endsAt: seconds === null ? null : now() + seconds * 1000, extra, position: 0, choices: {}, played: [], ended: false, timeUp: false };
       change({});
     },
     choose: (step: string, option: number) => change({ choices: { ...state?.choices, [step]: option } }),
@@ -65,7 +67,7 @@ export function createPaperRun({ paper, steps, storage, now = Date.now }: {
     play: (step: string) => change({ played: [...new Set([...(state?.played ?? []), step])] }),
     /** The sound failed, so it wasn't heard. */
     giveBack: (step: string) => change({ played: state?.played.filter((other) => other !== step) }),
-    timeUp: () => change({ timeUp: true }),
+    end: (timeUp: boolean) => change({ ended: true, timeUp }),
     isOver: () => state?.endsAt != null && now() >= state.endsAt,
   };
 }
@@ -74,3 +76,12 @@ export type PaperSitting = ReturnType<typeof createPaperRun>;
 /** What the learner chose, as answers. A question without one has none, and counts as wrong. */
 export const answersOf = (steps: { id: string }[], choices: PaperRun["choices"]): Answers =>
   Object.fromEntries(steps.flatMap(({ id }) => (Object.hasOwn(choices, id) ? [[id, { right: choices[id] === 0, tries: 1 }]] : [])));
+
+/**
+ * Whether the result that the server holds is of this device's sitting. Two devices can sit the same paper; the first one to end counts.
+ * Texts say nothing of it, so in writing any sitting that ended here will do.
+ */
+export const isResultOf = (sitting: PaperRun, steps: { id: string; type: string }[], answers: Answers) => {
+  const own = answersOf(steps, sitting.choices);
+  return sitting.ended && steps.every(({ id, type }) => type === "write" || own[id]?.right === answers[id]?.right);
+};

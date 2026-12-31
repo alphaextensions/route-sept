@@ -325,3 +325,15 @@ test("a paper of a mock exam is saved like a lesson: its result, its best one, n
   expect(await getLessonProgress(a, "x01-writing")).toMatchObject({ step: 3 });
   expect(await getLessonProgress(b, "x01-writing")).toBeNull();
 });
+
+test("two sittings of one paper on two devices give the result of the first one to end, not of both together", async () => {
+  await givePremium(a);
+  const end = (answers: Answers) => saveStep(a, "x01-reading", { run: 1, step: 39, answers, done: true }, DAY, NOW);
+  const [right, wrong] = [{ right: true, tries: 1 }, { right: false, tries: 1 }];
+  const first = { q1: right, q2: wrong };
+  expect(await end(first)).toMatchObject({ runFirstRight: 1, answers: first });
+  expect(await end({ q1: wrong, q2: right, q3: right })).toMatchObject({ runFirstRight: 1, firstRight: 1, answers: first });
+  // A new run is a new sitting.
+  await restartLesson(a, "x01-reading", 1, LATER);
+  expect(await saveStep(a, "x01-reading", { run: 2, step: 39, answers: { q1: right, q2: right }, done: true }, DAY, LATER)).toMatchObject({ runFirstRight: 2, firstRight: 2 });
+});

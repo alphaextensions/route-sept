@@ -3,7 +3,7 @@ import course from "../content/course/course.json" with { type: "json" };
 import { checkAccessibility } from "./helpers/accessibility";
 import { probe } from "./helpers/bodies";
 import { button, lessonFile, premiumLearner, spoken, useVoices } from "./helpers/course";
-import { setStaff } from "./helpers/database";
+import { setStaff, textOf } from "./helpers/database";
 import { newEmail, signIn } from "./helpers/sign-in";
 
 const [mock] = course.mocks;
@@ -62,6 +62,11 @@ test("the reading paper: any order, kept over a reload, then the result by third
   // Nothing says whether that was right.
   await expect(main(page)).not.toContainText(/Not yet|Not right|Right/);
   await checkAccessibility(page, "a question of the reading paper");
+  // Also where the browser puts its own colours in place of ours.
+  await page.emulateMedia({ forcedColors: "active" });
+  const fill = (name: string) => page.getByRole("button", { name }).evaluate((element) => getComputedStyle(element).backgroundColor);
+  expect(await fill("Question 1, answered")).not.toBe(await fill("Question 39, no answer"));
+  await page.emulateMedia({ forcedColors: "none" });
   await page.getByRole("button", { name: "Question 39, no answer" }).click();
   await expect(question(page, 39)).toBeFocused();
   await choose(38, 0);
@@ -78,7 +83,12 @@ test("the reading paper: any order, kept over a reload, then the result by third
   await expect(main(page)).toContainText("The harder third, questions 27 to 39: 1 of 13");
   await expectNoLevel(page);
   await main(page).getByText("Question 2", { exact: true }).click();
-  await expect(main(page).getByText("Why this is the answer").or(main(page).locator("mark")).or(main(page).getByRole("radio")).first()).toBeVisible();
+  // Its text, the right option marked as such, and why.
+  const opened = main(page).getByRole("listitem").filter({ has: page.getByText("Question 2", { exact: true }) });
+  const second = steps[1];
+  await expect(opened.locator("label").filter({ hasText: second.options[0] })).toContainText("Right answer");
+  await expect(opened.locator("label").filter({ hasText: second.options[1] })).toContainText("Your answer");
+  for (const part of second.why.split(/[«»]/)) await expect(opened).toContainText(part.trim());
   await checkAccessibility(page, "the result of the reading paper");
 
   // It is kept like a lesson, and shows with the other results.
@@ -110,12 +120,23 @@ test("the listening paper plays each recording once and never goes back, also af
   expect(await spoken(page)).toHaveLength(heard);
   await page.reload();
   await expect(play).toHaveAttribute("aria-disabled", "true");
+  await expect(main(page)).toContainText("No answer yet.");
   await page.getByRole("radio", { name: first.options[0], exact: true }).check();
   await checkAccessibility(page, "a question of the listening paper");
+  await expect(main(page)).not.toContainText("No answer yet.");
   await button(page, "Next question").click();
   await expect(question(page, 2)).toBeFocused();
   await expect(page.getByRole("button", { name: /previous/i })).toHaveCount(0);
   await expect(page.getByRole("radio", { name: second.options[0], exact: true })).toBeVisible();
+
+  // It can be ended early, after a question.
+  await button(page, "Finish the paper now").click();
+  await expect(page.getByRole("dialog")).toContainText("38 questions have no answer, and will count as wrong.");
+  await page.getByRole("dialog").getByRole("button", { name: "Keep listening" }).click();
+  await expect(question(page, 2)).toBeVisible();
+  await button(page, "Finish the paper now").click();
+  await page.getByRole("dialog").getByRole("button", { name: "Finish" }).click();
+  await expect(page.getByRole("heading", { name: "1 of 39 right" })).toBeVisible();
 });
 
 test("the clock warns, and ends the paper with the answers given so far, with the learner's extra time", async ({ page }) => {
@@ -138,6 +159,75 @@ test("the clock warns, and ends the paper with the answers given so far, with th
   await expect(page.getByRole("heading", { name: "1 of 39 right" })).toBeVisible();
   await expect(main(page)).toContainText("The time ran out, so the paper ended with the answers you had.");
   await expect(main(page)).toContainText("You had 25% extra time.");
+});
+
+test("a paper whose time ran out while its page was closed ends as soon as it is opened again", async ({ page }) => {
+  await premiumLearner(page, paper("reading"));
+  await button(page, "Start the paper").click();
+  await page.getByRole("radio", { name: questions("reading")[0].options[0], exact: true }).check();
+  await page.goto("/learn");
+  // As if it had been closed for more than an hour.
+  await page.evaluate(() => {
+    const key = Object.keys(localStorage).find((name) => name.endsWith("-reading") && name.includes(":mock:"))!;
+    localStorage.setItem(key, JSON.stringify({ ...JSON.parse(localStorage.getItem(key)!), endsAt: Date.now() - 60_000 }));
+  });
+  await page.goto(paper("reading"));
+  await expect(page.getByRole("heading", { name: "1 of 39 right" })).toBeVisible();
+  await expect(main(page)).toContainText("The time ran out, so the paper ended with the answers you had.");
+});
+
+test("taking the writing paper again shows the texts that were just written, before it empties them", async ({ page }) => {
+  const email = await premiumLearner(page, paper("writing"));
+  const box = page.getByRole("textbox", { name: "Your text" });
+  for (const [first, second] of [["Bonjour Clara", "Mon opinion"], ["Salut Nora", "Mon avis"]]) {
+    await button(page, "Start the paper").click();
+    await expect(box).toHaveValue("");
+    await box.fill(first);
+    await button(page, "Go on to task 2").click();
+    await expect(box).toHaveValue("");
+    await box.fill(second);
+    await button(page, "Task 3").click();
+    await button(page, "Finish the paper").click();
+    await page.getByRole("dialog").getByRole("button", { name: "Finish" }).click();
+    await expect.poll(() => textOf(email, `${mock.id}-writing`, "w1")).toBe(first);
+    await button(page, "Take this paper again").click();
+    await expect(button(page, "Start the paper")).toBeVisible();
+    const warnings = main(page).getByText(/is emptied when you start/);
+    await expect(warnings).toHaveCount(2);
+    for (const [i, text] of [first, second].entries()) {
+      await warnings.nth(i).click();
+      await expect(main(page).getByText(text, { exact: true })).toBeVisible();
+    }
+    // Nothing is gone before the start.
+    expect(textOf(email, `${mock.id}-writing`, "w1")).toBe(first);
+  }
+  await checkAccessibility(page, "the start of a writing paper with old texts");
+});
+
+test("a text of a finished paper that was changed on two devices can be chosen and saved", async ({ page, browser }) => {
+  const email = await premiumLearner(page, paper("writing"));
+  await button(page, "Start the paper").click();
+  await page.route("**/api/course/**/work**", (route) => route.abort());
+  const box = page.getByRole("textbox", { name: "Your text" });
+  await box.fill("From the laptop");
+  const phone = await (await browser.newContext()).newPage();
+  await signIn(phone, email, paper("writing"));
+  await button(phone, "Start the paper").click();
+  await phone.getByRole("textbox", { name: "Your text" }).fill("From the phone");
+  await expect.poll(() => textOf(email, `${mock.id}-writing`, "w1")).toBe("From the phone");
+  await phone.context().close();
+  await button(page, "Task 3").click();
+  await button(page, "Finish the paper").click();
+  await page.getByRole("dialog").getByRole("button", { name: "Finish" }).click();
+  await expect(page.getByRole("heading", { name: "1 of 3 tasks done" })).toBeVisible();
+  await page.unroute("**/api/course/**/work**");
+  await page.goto("/learn");
+  await page.getByRole("link", { name: "Choose which text to keep" }).click();
+  await expect(main(page)).toContainText("From the phone");
+  await checkAccessibility(page, "the choice between two texts of a paper");
+  await button(page, "Keep the text on this screen").click();
+  await expect.poll(() => textOf(email, `${mock.id}-writing`, "w1")).toBe("From the laptop");
+  await expect(page.getByRole("link", { name: "Choose which text to keep" })).toHaveCount(0);
 });
 
 test("the writing paper keeps the three texts, and ends with checks and model answers", async ({ page }) => {

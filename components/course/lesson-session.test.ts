@@ -314,3 +314,29 @@ test("a paper of a mock exam ends with all its answers at once", async () => {
   expect(api.calls).toEqual([{ run: 1, step: steps, answers: { c1: FIRST, c2: WRONG }, done: true }]);
   expect(session.getState().unsaved).toBe(false);
 });
+
+test("a paper that was finished on another device first keeps that result, also when this device was offline", async () => {
+  const theirs: Progress = {
+    run: 1, step: steps, answers: { c1: FIRST }, runFirstRight: 1, runMarked: 2, firstRight: 1, marked: 2, doneAt: "x",
+  };
+  const paper = (saved: Progress | null, device = memoryStorage(), save = async () => theirs) => {
+    const session = createLessonSession({
+      lessonId: "x01-reading", steps, markedIds, saved, storage: learnerStorage("a", () => device), api: { ...server(), save }, oneSitting: true,
+    });
+    session.start();
+    sessions.push(session);
+    return { session, device };
+  };
+  const { session } = paper(null);
+  session.finish({ c1: WRONG, c2: FIRST });
+  await settle();
+  expect(session.getState()).toMatchObject({ answers: { c1: FIRST }, result: { firstRight: 1, marked: 2 }, unsaved: false });
+  // The same after a reload, when the answers never got through.
+  const offline = paper(null, memoryStorage(), async () => Promise.reject(new ApiError("unreachable")));
+  offline.session.finish({ c1: WRONG, c2: FIRST });
+  await settle();
+  offline.session.stop();
+  const again = paper(theirs, offline.device).session;
+  expect(again.getState()).toMatchObject({ answers: { c1: FIRST }, unsaved: false, done: true });
+  expect(again.getState().answers).not.toHaveProperty("c2");
+});

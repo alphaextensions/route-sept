@@ -9,6 +9,7 @@ import { copyOf, LostList } from "./LostWork";
 import { SampleQuestion } from "@/components/landing/SampleQuestion";
 import { lessonPlace, MOCKS, MODULES } from "./places";
 import { PhraseList } from "./PhraseList";
+import { Speak } from "./steps/Speak";
 import { Match } from "./steps/Match";
 import { Upgrade } from "./Upgrade";
 
@@ -17,7 +18,7 @@ const next = { id: "m13-l1", title: "Later", kind: "lesson", locked: false } as 
 function player(file: { steps: Step[] }, kind: "lesson" | "checkpoint", saved: Progress | null, changes: { seed?: string; next?: typeof next | null } = {}) {
   const lesson = { id: "m12-check", kind, title: "T", goal: "G", minutes: 15, steps: file.steps, phrases: [] };
   return renderToStaticMarkup(
-    <LessonPlayer userId="u" seed="s" lesson={lesson} moduleTitle="M" covers={covers} next={next} saved={saved} texts={{}} {...changes} />,
+    <LessonPlayer userId="u" seed="s" lesson={lesson} moduleTitle="M" covers={covers} next={next} saved={saved} texts={{}} extra={null} {...changes} />,
   );
 }
 /** A checkpoint that was finished with these questions wrong. */
@@ -146,4 +147,17 @@ test("a screen reader is told which words are French, in controls and in notes",
   expect(buttons.filter((tag) => tag.includes('lang="en"')).length).toBeGreaterThan(0);
   const sample = renderToStaticMarkup(<SampleQuestion audio="" question="Où ?" options={["Ici", "Là", "Loin", "Près"]} solution={0} because="" said="" />);
   expect(sample.match(/<button[^>]*lang="fr"/g)).toHaveLength(4);
+});
+
+test("a speaking task of a lesson gives the learner their extra time, for each answer to an examiner too", () => {
+  const task = { id: "s1", type: "speak", task: 2, prompt: "Sujet", prepSeconds: 60, seconds: 120, ideas: ["Une idée"], modelAnswer: "Voilà." } as const;
+  const show = (extra: 50 | null, more: object = {}) =>
+    renderToStaticMarkup(<Speak step={{ ...task, ...more } as unknown as Extract<Step, { type: "speak" }>} extra={extra} onNext={() => {}} onSkip={() => {}} />);
+  expect(show(null)).toContain("You have 60 seconds to prepare, then up to 2 minutes to speak.");
+  expect(show(null)).not.toContain("extra time");
+  expect(show(50)).toContain("You have 90 seconds to prepare, then up to 3 minutes to speak.");
+  expect(show(50)).toContain("50% extra time");
+  const questions = [{ text: "Oui ?", seconds: 20 }, { text: "Non ?", seconds: 20 }];
+  expect(show(null, { questions })).toContain("After each reply you have 20 seconds");
+  expect(show(50, { questions })).toContain("After each reply you have 30 seconds");
 });
