@@ -29,6 +29,19 @@ export async function dueCards(userId: string, today: string, limit = 20): Promi
 /** The days on which the learner's cards come back, in order. Past days are cards that are still waiting. */
 export const dueDays = (userId: string): Promise<DueDay[]> => call("due_days", { p_user: userId });
 
+/** When each phrase was answered that was reviewed since then. The browser counts those of the learner's own day. */
+export async function answeredSince(userId: string, since: Date): Promise<string[]> {
+  const { data, error } = await createAdminClient()
+    .from("review_cards")
+    .select("answered_at")
+    .eq("user_id", userId)
+    .gte("answered_at", since.toISOString())
+    .limit(1000)
+    .overrideTypes<{ answered_at: string }[], { merge: false }>();
+  if (error) throw databaseFault(error);
+  return data.map(({ answered_at }) => answered_at);
+}
+
 async function cardOrThrow(userId: string, cardId: string): Promise<Card> {
   const { data, error } = await createAdminClient()
     .from("review_cards")
@@ -53,7 +66,7 @@ export async function answerCard(
   const { stage, days } = nextStage(card.stage, remembered);
   const { data, error } = await createAdminClient()
     .from("review_cards")
-    .update({ stage, due: addDays(today, days), updated_at: new Date().toISOString() })
+    .update({ stage, due: addDays(today, days), updated_at: new Date().toISOString(), answered_at: new Date().toISOString() })
     .eq("user_id", userId)
     .eq("card_id", cardId)
     // Finds nothing if another device has answered in this moment.

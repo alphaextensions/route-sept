@@ -9,10 +9,12 @@ import { modulesText } from "@/lib/course/focus";
 import { paceText } from "@/lib/course/pace";
 import { dueAfter, nextBack, phrases } from "@/lib/course/review";
 import { USUAL_DAILY_MINUTES } from "@/lib/course/plan";
+import { REVIEW_SESSION } from "@/lib/course/limits";
 import { minutesText } from "@/lib/course/time";
 import { neededToPass } from "@/lib/course/result";
 import type { TodayData } from "@/lib/course/today";
 import { formatDay } from "@/lib/format-date";
+import { LeaveOut } from "./LeaveOut";
 import { dayOf, useLocalDay } from "./use-local-day";
 
 /**
@@ -57,6 +59,12 @@ export function TodayView({ data, children }: { data: TodayData; children: React
 const about = (minutes: number) => `About ${minutesText(minutes)}`;
 const titleOf = ({ kind, title, moduleTitle }: DayLesson) => (kind === "checkpoint" ? `Checkpoint: ${moduleTitle}` : title);
 
+/** Fifteen at a time, however many the day has. */
+const sittings = (count: number) =>
+  count > REVIEW_SESSION
+    ? `They come ${REVIEW_SESSION} at a time, so take a break between when you like.`
+    : "Recalling them now is what makes them stay.";
+
 /** What an item says, large at the top of the page or as a row below it. */
 function describe(item: DayItem, data: TodayData, waiting: number) {
   if (item.kind === "test") {
@@ -73,8 +81,8 @@ function describe(item: DayItem, data: TodayData, waiting: number) {
       href: "/review",
       title: `Review ${phrases(item.count)}`,
       text: waiting > item.count
-        ? `${waiting} are waiting, and ${item.count} are enough for one go. Recalling them now is what makes them stay.`
-        : "From lessons you have finished. Recalling them now is what makes them stay.",
+        ? `${waiting} are waiting, and ${item.count} are enough for today. ${sittings(item.count)}`
+        : `From lessons you have finished. ${sittings(item.count)}`,
       time: about(item.minutes),
       button: "Start the review",
     };
@@ -106,7 +114,10 @@ function DayPlan({ data, day }: { data: TodayData; day: string }) {
   const plan = data.plans[day];
   const finished = data.finished.filter(({ doneAt }) => dayOf(doneAt, Object.keys(data.plans)) === day);
   const [tried, done] = [finished.filter(({ failed }) => failed), finished.filter(({ failed }) => !failed)];
-  const { items, minutes, enough, more } = planDay({
+  const days = Object.keys(data.plans);
+  const reviewed = data.answered.filter((at) => dayOf(at, days) === day).length;
+  const { items, minutes, enough, more, waiting } = planDay({
+    reviewed,
     due: plan.reviews,
     testFirst: data.testFirst,
     lessons: data.lessons,
@@ -158,6 +169,16 @@ function DayPlan({ data, day }: { data: TodayData; day: string }) {
         </section>
       )}
 
+      {waiting > 0 && (
+        <p>
+          You have reviewed {phrases(reviewed)} today, and that is plenty. {waiting === 1 ? "1 more is" : `${waiting} more are`} waiting and can stay until tomorrow, or{" "}
+          <Link href="/review" prefetch={false} className="font-bold text-spruce underline underline-offset-4">
+            do a few more now
+          </Link>
+          .
+        </p>
+      )}
+
       {rest.length > 0 && (
         <section aria-labelledby="then" className="grid gap-3">
           <div>
@@ -193,9 +214,9 @@ function DayPlan({ data, day }: { data: TodayData; day: string }) {
         <section aria-labelledby="skipped" className="grid gap-3">
           <div>
             <h2 id="skipped" className="text-2xl">
-              Tasks you skipped
+              Tasks to finish
             </h2>
-            <p className="mt-1 text-muted">Writing and speaking are half of the exam. Take one when you have the time and a quiet place.</p>
+            <p className="mt-1 text-muted">You skipped these, or your text was shorter than asked. Writing and speaking are half of the exam: take one when you have the time and a quiet place.</p>
           </div>
           <Rows
             rows={data.skipped.slice(0, MOST_SKIPPED).map(({ id, title, count }) => ({ href: `/learn/${id}`, title, time: count === 1 ? "1 task" : `${count} tasks` }))}
@@ -272,6 +293,9 @@ function DayPlan({ data, day }: { data: TodayData; day: string }) {
         <Link href="/account" prefetch={false} className="link">
           {data.testDate === null ? "Add my exam date" : "Change the date or my daily minutes"}
         </Link>
+        {plan.minutesADay !== null && data.modulesLeft.length > 1 && (plan.pace === "tight" || data.modulesLeft.some(({ out }) => out)) && (
+          <LeaveOut learner={data.userId} modules={data.modulesLeft} plan={plan} dailyMinutes={data.dailyMinutes} />
+        )}
         {data.test && !data.testFirst && (
           <p className="mt-3">
             {data.test === "begun" ? "Your initial test is still open. " : "You haven’t taken the initial test yet. It shows which skill needs you most. "}

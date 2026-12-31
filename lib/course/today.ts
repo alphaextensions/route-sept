@@ -1,25 +1,32 @@
 import "server-only";
 import { shownOf, type Shown } from "@/components/course/behind";
-import { getSettings, type Settings } from "@/lib/account/service";
+import type { LeftModule } from "@/components/course/LeaveOut";
+import { getLeftOut, getSettings, type Settings } from "@/lib/account/service";
 import { latestCheck, latestFinishedCheck } from "@/lib/checks/service";
 import { hasPremium } from "./access";
-import { dueDays } from "./cards";
+import { answeredSince, dueDays } from "./cards";
 import { course, getLesson } from "./content";
 import type { DayLesson } from "./day";
 import { focusSkill, modulesFor, type FocusSkill } from "./focus";
+import { lastModule } from "./left-out";
 import { mockRows } from "./mocks";
 import { courseOverview, focusLater, focusModule, type LessonRow, type LessonStanding } from "./overview";
 import { today, type Plan } from "./plan";
 import { getProgress, type Progress } from "./progress";
 import type { Result } from "./result";
-import { dueBy, nearDays, type DueDay } from "./review";
+import { daysBetween, dueBy, nearDays, type DueDay } from "./review";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 /** As many as fit in the longest day: an hour of checkpoints. */
 const LESSONS = 4;
+/** In the last days before the exam, the plan goes to the last module, which prepares the exam itself. */
+const LAST_DAYS = 14;
+/** One whole practice exam a fortnight is still in time, so from then on the next one is offered wherever the learner is in the course. */
+const DAYS_PER_MOCK = 14;
 
 /** Everything the daily page needs. The page's browser picks the learner's own day out of `plans`. */
 export type TodayData = Settings & {
+  userId: string;
   /** The server's day, for a browser that can't say its own. */
   serverDay: string;
   /** By day, for each day that it can be for the learner now. */
@@ -33,8 +40,12 @@ export type TodayData = Settings & {
   skipped: { id: string; title: string; count: number }[];
   /** The skill that the initial test found weakest, while its modules aren't all done. `next`: the plan goes to the first of them now. */
   focus: { skill: FocusSkill; modules: { number: number; title: string; locked: boolean }[]; next: boolean; /** Module 1 isn't done yet. */ later: boolean } | null;
-  /** The first whole practice exam that is open, comes after a module that is done, and has papers left. */
+  /** The first whole practice exam that is open and has papers left: after a module that is done, or because the exam is near. */
   mock: { id: string; title: string; done: number; total: number } | null;
+  /** When each phrase was answered, for those of the last days. */
+  answered: string[];
+  /** Modules with lessons to do that the learner may leave out of the plan, and whether they do. */
+  modulesLeft: LeftModule[];
   /** The initial test: never begun, begun, or finished once (null). */
   test: "new" | "begun" | null;
   /** The learner has done nothing yet, so the test comes before the course. */
@@ -51,24 +62,39 @@ function minutesLeft({ id, minutes }: LessonRow, progress: Progress | undefined,
 }
 
 export async function loadToday(userId: string, now = new Date()): Promise<TodayData> {
-  const [progress, premium, settings, days, latest] = await Promise.all([
+  const [progress, premium, settings, days, latest, leftOut, answered] = await Promise.all([
     getProgress(userId), hasPremium(userId, now), getSettings(userId), dueDays(userId), latestCheck(userId, now),
+    getLeftOut(userId), answeredSince(userId, new Date(now.getTime() - 2 * DAY_MS)),
   ]);
   const finishedCheck = latest?.finishedAt ? latest : latest && (await latestFinishedCheck(userId));
   const { modules } = courseOverview(course.modules, progress, premium);
   const skill = focusSkill(finishedCheck);
-  const target = skill && focusModule(modules, skill);
+  const focused = skill && focusModule(modules, skill);
+  const target = focused && leftOut.includes(focused) ? null : focused;
   const rows = modules.flatMap((module) =>
     module.lessons.map((lesson) => ({ ...lesson, moduleTitle: module.title, locked: module.locked })),
   );
   const open = new Set(rows.filter(({ locked }) => !locked).map(({ id }) => id));
   const doneIds = new Set(rows.filter(({ state }) => state === "done").map(({ id }) => id));
 
-  /** What was begun, then the module that the initial test points at. */
-  const rank = ({ state, moduleId }: { state: LessonStanding; moduleId: string }) => (state === "begun" ? 0 : state === "new" && moduleId === target ? 1 : 2);
+  const isOut = ({ moduleId, state }: { moduleId: string; state: LessonStanding }) => leftOut.includes(moduleId) && state !== "begun";
+  const todo = rows.filter(({ id, locked }) => !locked && !doneIds.has(id));
+  /** Once everything else is done, what was left out comes back. */
+  const leaving = todo.some((row) => !isOut(row));
+  const near = nearDays(now);
+  const toExam = settings.testDate === null ? null : daysBetween(near[1], settings.testDate);
+  const examNear = toExam !== null && toExam >= 0 && toExam <= LAST_DAYS;
+
+  /** What was begun, then in the last days the last module, then the module that the initial test points at, and what was left out at the very end. */
+  const rank = ({ state, moduleId }: { state: LessonStanding; moduleId: string }) => {
+    if (state === "begun") return 0;
+    if (examNear && state === "new" && moduleId === lastModule) return 1;
+    if (state === "new" && moduleId === target) return 2;
+    return leftOut.includes(moduleId) ? 4 : 3;
+  };
   // As on the course page: what was begun, then what is new, then checkpoints to pass.
   const lessons = (["begun", "new", "failed"] as const)
-    .flatMap((wanted) => rows.filter(({ state, locked }) => state === wanted && !locked).map((row) => ({ ...row, state: wanted })))
+    .flatMap((wanted) => rows.filter((row) => row.state === wanted && !row.locked && !(leaving && isOut(row))).map((row) => ({ ...row, state: wanted })))
     // The sort keeps the order of the rest.
     .sort((one, two) => rank(one) - rank(two))
     .slice(0, LESSONS)
@@ -82,17 +108,29 @@ export async function loadToday(userId: string, now = new Date()): Promise<Today
     return [{ title: kind === "checkpoint" ? `Checkpoint: ${moduleTitle}` : title, minutes: minutes!, doneAt, ...(state === "failed" && { failed: result! }) }];
   });
   const passed = new Set(modules.filter(({ done, lessons, locked }) => !locked && lessons.length > 0 && done === lessons.length).map(({ id }) => id));
-  const mock = premium ? mockRows(course.mocks, progress).find(({ after, done, papers }) => passed.has(after) && done < papers.length) : undefined;
+  const mocksLeft = premium ? mockRows(course.mocks, progress).filter(({ done, papers }) => done < papers.length) : [];
+  const mockNear = toExam !== null && toExam >= 0 && toExam <= DAYS_PER_MOCK * mocksLeft.length;
+  const mock = mocksLeft.find(({ after }) => passed.has(after)) ?? (mockNear ? mocksLeft[0] : undefined);
+  const mockMinutes = mocksLeft.flatMap(({ papers }) => papers).reduce((sum, { done, minutes }) => sum + (done ? 0 : minutes), 0);
   const taught = skill ? modulesFor(modules, skill) : [];
 
   const planFor = (day: string) =>
     today({
-      lessons: rows.map((row) => ({ id: row.id, minutes: minutesLeft(row, progress.get(row.id), row.state) })),
+      mockMinutes,
+      lessons: rows.filter((row) => !(leaving && isOut(row)) || row.locked || doneIds.has(row.id)).map((row) => ({ id: row.id, minutes: minutesLeft(row, progress.get(row.id), row.state) })),
       done: doneIds, open: (id) => open.has(id), dueCards: dueBy(days, day), now: day, ...settings,
     });
-  const near = nearDays(now);
+  const modulesLeft = modules.flatMap(({ id, title, lessons, locked }, i): LeftModule[] => {
+    const left = lessons.filter((lesson) => todo.some((row) => row.id === lesson.id) && lesson.state !== "begun");
+    if (locked || id === lastModule || !left.length) return [];
+    const minutes = left.reduce((sum, row) => sum + minutesLeft(row, progress.get(row.id), row.state), 0);
+    return [{ id, number: i + 1, title, lessons: left.length, minutes, out: leaving && leftOut.includes(id) }];
+  });
   return {
     ...settings,
+    userId,
+    answered,
+    modulesLeft,
     serverDay: near[1],
     plans: Object.fromEntries(near.map((day) => [day, planFor(day)])),
     dueDays: days,

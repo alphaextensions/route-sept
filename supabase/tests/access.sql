@@ -104,6 +104,7 @@ do $$ declare t text; c text; begin
   assert chk.fails($q$update drafts set body = 'x'$q$) and chk.fails('delete from drafts'), 'cannot change a draft past the server';
   assert chk.fails($q$insert into official_results (taken_on,listening,reading,writing,speaking) values ('2026-01-15',458,453,10,10)$q$) and chk.fails('delete from official_results'), 'cannot write official results past the server';
   assert chk.fails($q$update profiles set extra_time = 50$q$), 'more time is saved by the server alone';
+  assert chk.fails($q$update profiles set left_out = '{m02}'$q$), 'what is left out is saved by the server alone';
   assert chk.fails($q$select take_sign_in_link('a','c',now(),5,5)$q$), 'the owner cannot call take_sign_in_link';
   assert chk.fails($q$select request_access('00000000-0000-0000-0000-00000000000b',null,null,now(),0)$q$), 'the owner cannot call request_access';
   assert chk.fails($q$select set_staff_by_script('00000000-0000-0000-0000-00000000000b',true)$q$), 'even staff cannot call set_staff_by_script in the browser';

@@ -1,8 +1,9 @@
 // Runs against the local Supabase: npm run test:db
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
-import { saveSettings } from "@/lib/account/service";
+import { saveLeftOut, saveSettings } from "@/lib/account/service";
 import { givePremium, newUser } from "@/lib/attempts/test-session";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { answerCard, dueCards } from "./cards";
 import { saveStep } from "./progress";
 import { loadToday } from "./today";
 
@@ -63,6 +64,31 @@ test("the pace follows the exam date and the learner's day", async () => {
   expect(data).toMatchObject({ testDate: "2026-03-31", dailyMinutes: 15 });
   expect([YESTERDAY, TODAY, TOMORROW].map((day) => data.plans[day].daysLeft)).toEqual([31, 30, 29]);
   expect(data.plans[TODAY]).toMatchObject({ lessonsLeft: 3, lockedLeft: 0 });
+});
+
+test("what is left out comes last and out of the pace, and what was begun stays", async () => {
+  await givePremium(a);
+  await saveSettings(a, { testDate: "2026-06-30", dailyMinutes: 30, extraTime: null });
+  await saveLeftOut(a, ["m01"]);
+  const data = await loadToday(a, NOW);
+  expect(data.lessons.map(({ id }) => id)).toEqual(["m02-l1"]);
+  expect(data.plans[TODAY]).toMatchObject({ lessonsLeft: 1 });
+  expect(data.modulesLeft.map(({ id, out }) => [id, out])).toContainEqual(["m01", true]);
+  await saveStep(a, "m01-check", { run: 1, step: 2, answers: {}, done: false }, TODAY, NOW);
+  expect((await loadToday(a, NOW)).lessons.map(({ id }) => id)).toEqual(["m01-check", "m02-l1"]);
+  // Everything else is done, so it comes back.
+  await finish(a, "m02-l1");
+  await finish(a, "m01-check");
+  expect((await loadToday(a, NOW)).lessons.map(({ id }) => id)).toEqual(["m01-l1", "m01-check"]);
+});
+
+test("the days on which phrases were answered are known", async () => {
+  await finish(a, "m01-l1");
+  expect((await loadToday(a, NOW)).answered).toEqual([]);
+  const [card] = await dueCards(a, TOMORROW);
+  await answerCard(a, card.id, { remembered: false, due: card.due, today: TOMORROW });
+  expect((await loadToday(a, new Date())).answered).toHaveLength(1);
+  expect((await loadToday(b, new Date())).answered).toEqual([]);
 });
 
 test("a free learner who has finished every open lesson has only locked ones left", async () => {

@@ -6,11 +6,11 @@ import { TodayView } from "./TodayView";
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: () => {} }) }));
 
 const DAY = "2026-03-01";
-const plan = { next: null, reviews: 0, pace: "none", lessonsLeft: 0, lockedLeft: 0, daysLeft: null, perWeek: null, minutesADay: null } as const;
+const plan = { next: null, reviews: 0, pace: "none", lessonsLeft: 0, lockedLeft: 0, daysLeft: null, perWeek: null, minutesADay: null, lessonMinutes: 0, mockMinutes: 0 } as const;
 /** The page as the server sends it: without JavaScript it shows the server's day. */
 function page(changes: Partial<TodayData>, planned: Partial<TodayData["plans"][string]> = {}) {
   const data: TodayData = {
-    testDate: null, dailyMinutes: null, extraTime: null, serverDay: DAY, plans: { [DAY]: { ...plan, ...planned } }, dueDays: [], lessons: [],
+    userId: "u", answered: [], modulesLeft: [], testDate: null, dailyMinutes: null, extraTime: null, serverDay: DAY, plans: { [DAY]: { ...plan, ...planned } }, dueDays: [], lessons: [],
     finished: [{ title: "The last one", minutes: 25, doneAt: "2026-03-01T12:00:00Z" }], test: null, testFirst: false, skipped: [], focus: null, mock: null, shown: {}, ...changes,
   };
   return renderToStaticMarkup(<TodayView data={data}>{null}</TodayView>).replaceAll(/<[^>]+>/g, " ").replaceAll(/\s+/g, " ");
@@ -50,8 +50,29 @@ test("the weakest skill is named with its modules, and where the plan goes", () 
 test("skipped tasks wait on the daily page, three lessons at most", () => {
   const skipped = [1, 2, 3, 4].map((n) => ({ id: `m0${n}-l1`, title: `Lesson ${n}`, count: n }));
   const text = page({ skipped });
-  expect(text).toContain("Tasks you skipped");
+  expect(text).toContain("Tasks to finish");
   expect(text).toMatch(/Lesson 1 1 task Lesson 2 2 tasks Lesson 3 3 tasks The course page/);
+});
+
+test("a long queue says how many wait, how many are for today, and when that is enough", () => {
+  const answered = (count: number) => Array.from({ length: count }, () => "2026-03-01T12:00:00Z");
+  const text = page({ dailyMinutes: 45 }, { reviews: 112 });
+  expect(text).toContain("Review 40 phrases");
+  expect(text).toContain("112 are waiting, and 40 are enough for today. They come 15 at a time");
+  expect(page({ dailyMinutes: 45, answered: answered(15) }, { reviews: 97 })).toContain("Review 25 phrases");
+  const after = page({ dailyMinutes: 45, answered: answered(40) }, { reviews: 72 });
+  expect(after).toContain("You have reviewed 40 phrases today, and that is plenty. 72 more are waiting and can stay until tomorrow, or do a few more now");
+  expect(after).not.toContain("Start the review");
+});
+
+test("only when the time is short, the learner chooses what to leave out, with what a day takes then", () => {
+  const modulesLeft = [{ id: "m07", number: 7, title: "Grammar 2", lessons: 5, minutes: 150, out: false }, { id: "m13", number: 12, title: "Grammar 3", lessons: 5, minutes: 150, out: true }];
+  const planned = { pace: "tight", lessonsLeft: 20, lessonMinutes: 600, mockMinutes: 300, daysLeft: 30, perWeek: 5, minutesADay: 43 } as const;
+  const text = page({ testDate: "2026-03-31", dailyMinutes: 30, modulesLeft }, planned);
+  expect(text).toMatch(/Choose what to leave out .*7\. Grammar 2 \( ?2 hours 30 minutes ?\).*12\. Grammar 3/);
+  expect(text).toContain("The mock exams and the last module always stay");
+  expect(text).toContain("With this choice: about 45 minutes a day. You have 30.");
+  expect(page({ testDate: "2026-03-31", dailyMinutes: 60, modulesLeft: modulesLeft.map((module) => ({ ...module, out: false })) }, { ...planned, pace: "on-track" })).not.toContain("leave out");
 });
 
 test("one locked lesson and one phrase are not said in the plural", () => {

@@ -7,7 +7,7 @@ import { unbroken, withFrench } from "@/components/French";
 import { learnerStorage } from "@/components/test-runner/learner-storage";
 import { PlaceContext } from "@/components/test-runner/place";
 import type { Card } from "@/lib/course/cards";
-import { REVIEW_SESSION } from "@/lib/course/limits";
+import { REVIEW_DAY, REVIEW_SESSION } from "@/lib/course/limits";
 import { checkPhrase } from "@/lib/course/recall";
 import { addDays, dueAfter, dueBy, nextBack, nextStage, phrases, whenDue, type DueDay } from "@/lib/course/review";
 import { formatDay } from "@/lib/format-date";
@@ -447,7 +447,11 @@ function End({ results, more, unsent }: { results: Result[]; more: number; unsen
             ? `You knew ${known === 1 ? "the phrase" : `all ${phrases(known)}`}.`
             : `You knew ${known} of ${results.length}. The ${again === 1 ? "other one comes" : `other ${again} come`} back tomorrow: seeing a phrase again is how it stays.`}
         </p>
-        {more > 0 && <p>{phrases(more)} more {more === 1 ? "is waiting. It" : "are waiting. They"} can wait until tomorrow too.</p>}
+        {more > 0 && (
+          <p>
+            {phrases(more)} more {more === 1 ? "is" : "are"} waiting. More today? {REVIEW_DAY} a day are plenty, and what is left can wait until tomorrow.
+          </p>
+        )}
         <div className="flex flex-wrap gap-3 max-sm:w-full">
           <Link href="/today" prefetch={false} className="btn max-sm:w-full">
             Back to today

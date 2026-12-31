@@ -20,6 +20,17 @@ export async function getSettings(userId: string): Promise<Settings> {
   return data;
 }
 
+/** The modules that the learner has put at the end of their plan, by id. */
+export async function getLeftOut(userId: string): Promise<string[]> {
+  const { data, error } = await createAdminClient().from("profiles").select("left_out").eq("id", userId).single<{ left_out: string[] }>();
+  if (error) throw databaseFault(error);
+  return data.left_out;
+}
+export async function saveLeftOut(userId: string, modules: string[]): Promise<void> {
+  const { error } = await createAdminClient().from("profiles").update({ left_out: modules }).eq("id", userId);
+  if (error) throw databaseFault(error);
+}
+
 /** What the learner has on top of the exam's time, in every timed part. */
 export async function getExtraTime(userId: string): Promise<ExtraTime> {
   return (await getSettings(userId)).extraTime;
@@ -38,14 +49,14 @@ export async function saveSettings(userId: string, { testDate, dailyMinutes, ext
  * changes. Left out are ids of staff, and the order of a test's options, which would give away one that is still running.
  */
 const tables = {
-  profiles: { owner: "id", columns: "display_name, ui_lang, exam, test_date, target_nclc, daily_minutes, extra_time, created_at", order: ["id"] },
+  profiles: { owner: "id", columns: "display_name, ui_lang, exam, test_date, target_nclc, daily_minutes, extra_time, left_out, created_at", order: ["id"] },
   lesson_progress: {
     owner: "user_id",
     columns: "lesson_id, run, step, answers, run_first_right, run_marked, first_right, marked, done_at, started_at, updated_at",
     order: ["lesson_id"],
   },
   lesson_work: { owner: "user_id", columns: "lesson_id, step_id, body, updated_at", order: ["lesson_id", "step_id"] },
-  review_cards: { owner: "user_id", columns: "card_id, fr, en, due, stage, updated_at", order: ["card_id"] },
+  review_cards: { owner: "user_id", columns: "card_id, fr, en, due, stage, answered_at, updated_at", order: ["card_id"] },
   attempts: {
     owner: "user_id",
     columns: "id, exam, paper, set_kind, mode, item_ids, started_at, deadline_at, finished_at, points, nclc, responses(item_id, choice, correct, answered_at)",

@@ -19,8 +19,15 @@ test("a new learner begins with the initial test, then the first lesson", () => 
   expect(names(plan({ testFirst: true, dailyMinutes: 60 }))).toEqual(["test", "l1"]);
 });
 
-test("a review is one session, however many phrases wait", () => {
-  expect(plan({ due: 40 }).items[0]).toEqual({ kind: "review", count: 15, minutes: 8 });
+test("the review follows what waits, up to a humane number that fits the learner's minutes", () => {
+  const count = (due: number, dailyMinutes: number | null = 45, reviewed = 0) => plan({ due, dailyMinutes, reviewed }).items.flatMap((item) => (item.kind === "review" ? item.count : []))[0] ?? 0;
+  expect([10, 18, 40, 112].map((due) => count(due))).toEqual([10, 18, 40, 40]);
+  expect([15, 30, null, 60].map((daily) => count(112, daily))).toEqual([15, 30, 30, 40]);
+  expect(plan({ due: 112, dailyMinutes: 45 }).items[0]).toEqual({ kind: "review", count: 40, minutes: 20 });
+  // What was answered today counts, so the day has an end.
+  expect(count(97, 45, 15)).toBe(25);
+  expect(plan({ due: 72, dailyMinutes: 45, reviewed: 40 })).toMatchObject({ waiting: 72, items: [{ kind: "lesson" }] });
+  expect(plan({ due: 40 }).waiting).toBe(0);
   expect([1, 3, 4, 15].map(reviewMinutes)).toEqual([1, 2, 2, 8]);
 });
 
@@ -35,15 +42,15 @@ test("the learner's minutes decide how many lessons, and there is always one", (
 });
 
 test("once the day's lesson is done, nothing more is asked, but more is offered", () => {
-  expect(plan({ minutesDone: 25 })).toEqual({ items: [], minutes: 0, enough: true, more: lessons[0] });
+  expect(plan({ minutesDone: 25 })).toEqual({ items: [], minutes: 0, enough: true, more: lessons[0], waiting: 0 });
   expect(names(plan({ minutesDone: 25, due: 3 }))).toEqual(["review"]);
   expect(plan({ minutesDone: 25, dailyMinutes: 60 })).toMatchObject({ enough: false, more: null, minutes: 25 });
 });
 
 test("with every open lesson done there is only review, or nothing", () => {
-  expect(plan({ lessons: [] })).toEqual({ items: [], minutes: 0, enough: false, more: null });
+  expect(plan({ lessons: [] })).toEqual({ items: [], minutes: 0, enough: false, more: null, waiting: 0 });
   // Nothing is left that could wait until tomorrow, so it isn't "enough for today".
-  expect(plan({ lessons: [], minutesDone: 25 })).toEqual({ items: [], minutes: 0, enough: false, more: null });
+  expect(plan({ lessons: [], minutesDone: 25 })).toEqual({ items: [], minutes: 0, enough: false, more: null, waiting: 0 });
   expect(names(plan({ lessons: [], due: 2 }))).toEqual(["review"]);
 });
 

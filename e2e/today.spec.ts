@@ -154,6 +154,34 @@ test.describe("today", () => {
     await expect(done).toBeVisible();
   });
 
+  test("when the time is short, the learner chooses what to leave out, and the mock exams stay", async ({ page }) => {
+    const email = await learner(page, "/account");
+    givePremium(email);
+    await finish(page, "m01-l1");
+    await page.getByLabel("Exam date").fill(inDays(60));
+    await page.getByRole("radio", { name: "30 min" }).check();
+    await button(page, "Save").click();
+    await expect(main(page)).toContainText("Saved. Your daily page");
+    await page.goto("/today");
+    const exam = region(page, "Your exam");
+    await expect(exam).toContainText(/Time is short: the \d+ lessons left would take about \d+ minutes a day with your review and the mock exams, and you planned 30\./);
+    await exam.locator("summary").click();
+    const status = exam.getByRole("status").filter({ hasText: "With this choice" });
+    const minutes = async () => Number(/about (\d+) minutes/.exec((await status.textContent())!)![1]);
+    const before = await minutes();
+    for (const name of [/^7\. /, /^12\. /, /^13\. /]) await exam.getByRole("checkbox", { name }).check();
+    expect(await minutes()).toBeLessThan(before);
+    // The last module can't go, and nor can a mock exam.
+    await expect(exam.getByRole("checkbox", { name: /Exam ready|Mock/ })).toHaveCount(0);
+    await checkAccessibility(page, "what to leave out");
+    await button(page, "Save my plan").click();
+    await expect(status).toContainText("Saved.");
+    const after = await minutes();
+    await page.reload();
+    await expect(exam.getByRole("checkbox", { name: /^12\. / })).toBeChecked();
+    expect(await minutes()).toBe(after);
+  });
+
   test("the test under way can be carried on", async ({ page }) => {
     const email = await learner(page, "/start");
     await button(page, "Start with listening").click();
@@ -488,15 +516,15 @@ test.describe("review", () => {
     const email = await learner(page, "/account");
     addPhrases(email, Array.from({ length: 18 }, (_, i) => ({ fr: `Phrase ${i}`, en: `Sentence ${i}`, due: today() })));
     await page.goto("/today");
-    await expect(lead(page)).toContainText("Review 15 phrases");
-    await expect(lead(page)).toContainText("18 are waiting, and 15 are enough for one go.");
+    await expect(lead(page)).toContainText("Review 18 phrases");
+    await expect(lead(page)).toContainText("They come 15 at a time");
     await page.goto("/review");
     for (let i = 0; i < 15; i++) {
       await expect(main(page)).toContainText(`Phrase ${i + 1} of 15`);
       await button(page, "Show me").click();
       await button(page, i < 14 ? "Next phrase" : "Finish the review").click();
     }
-    await expect(main(page)).toContainText("3 phrases more are waiting.");
+    await expect(main(page)).toContainText("3 phrases more are waiting. More today?");
     await page.getByRole("link", { name: "Review 3 more" }).click();
     await expect(main(page)).toContainText("Phrase 1 of 3");
   });

@@ -1,5 +1,4 @@
-import { REVIEW_SESSION } from "./limits";
-import { USUAL_DAILY_MINUTES } from "./plan";
+import { reviewGoal, USUAL_DAILY_MINUTES } from "./plan";
 
 /** A lesson or checkpoint that is still to do. */
 export type DayLesson = {
@@ -22,6 +21,8 @@ export type Day = {
   enough: boolean;
   /** Then: the next lesson, for who wants more. */
   more: DayLesson | null;
+  /** The day's phrases are done, and this many more are waiting. */
+  waiting: number;
 };
 
 /** About half a minute a phrase: most are whole sentences to type. */
@@ -36,16 +37,18 @@ export const daysFor = (minutes: number, dailyMinutes: number | null) => {
 const LEAST_SHARE = 10;
 
 /**
- * One learner's day: the phrases that are due first, then as many lessons as their minutes hold, and at least one.
+ * One learner's day: the phrases that are due first, up to the day's number, then as many lessons as their minutes hold, and at least one.
  * `lessons` are the open ones still to do, in order; `minutesDone` what the lessons finished today took.
  */
-export function planDay({ due, testFirst, lessons, dailyMinutes, minutesDone }: {
+export function planDay({ due, testFirst, lessons, dailyMinutes, minutesDone, reviewed = 0 }: {
   due: number;
   /** A new learner, who hasn't taken the initial test. */
   testFirst: boolean;
   lessons: DayLesson[];
   dailyMinutes: number | null;
   minutesDone: number;
+  /** Phrases answered today. */
+  reviewed?: number;
 }): Day {
   const items: DayItem[] = [];
   let minutes = 0;
@@ -54,8 +57,10 @@ export function planDay({ due, testFirst, lessons, dailyMinutes, minutesDone }: 
     minutes += cost;
     left -= cost;
   };
-  if (due > 0) {
-    const count = Math.min(due, REVIEW_SESSION);
+  const goal = reviewGoal(dailyMinutes);
+  const count = Math.min(due, Math.max(0, goal - reviewed));
+  const waiting = count > 0 ? 0 : due;
+  if (count > 0) {
     items.push({ kind: "review", count, minutes: reviewMinutes(count) });
     spend(reviewMinutes(count));
   }
@@ -63,7 +68,7 @@ export function planDay({ due, testFirst, lessons, dailyMinutes, minutesDone }: 
 
   const [first, ...later] = lessons;
   const enough = !!first && minutesDone > 0 && left < Math.min(first.minutes, dailyMinutes ?? USUAL_DAILY_MINUTES) / 2;
-  if (enough || !first) return { items, minutes, enough, more: first ?? null };
+  if (enough || !first) return { items, minutes, enough, more: first ?? null, waiting };
   const add = (lesson: DayLesson) => {
     items.push({ kind: "lesson", lesson });
     spend(daysFor(lesson.minutes, dailyMinutes) > 1 ? Math.min(lesson.minutes, Math.max(left, LEAST_SHARE)) : lesson.minutes);
@@ -75,5 +80,5 @@ export function planDay({ due, testFirst, lessons, dailyMinutes, minutesDone }: 
       add(lesson);
     }
   }
-  return { items, minutes, enough, more: null };
+  return { items, minutes, enough, more: null, waiting };
 }
