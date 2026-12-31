@@ -1,11 +1,13 @@
 "use server";
 
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { deleteAccount, getSettings, saveSettings } from "@/lib/account/service";
-import { DAILY_MINUTES, DELETE_WORD } from "@/lib/account/settings";
+import { DAILY_MINUTES, DELETE_WORD, DELETED_COOKIE, DELETED_PATH } from "@/lib/account/settings";
 import { requireUser } from "@/lib/auth";
 import { addDays, nearDays } from "@/lib/course/review";
+import { logFault } from "@/lib/log";
 import { createClient } from "@/lib/supabase/server";
 
 /** What the form holds, and what came of it. */
@@ -15,12 +17,6 @@ export type DeleteState = { wordError?: string; error?: string };
 /** Nobody plans further ahead, so a later year is a slip of the finger. */
 const DAYS_AHEAD = 3 * 366;
 const OTHER_ACCOUNT = "Another account is signed in now. Load the page again, then try once more.";
-
-/** Never the message, which could name the learner. */
-function log(what: string, error: unknown) {
-  const { code, name } = error as Error & { code?: string | number };
-  console.error(what, code ?? name);
-}
 
 function dateErrorOf(testDate: string, today: string): string | undefined {
   if (!z.iso.date().safeParse(testDate).success || testDate > addDays(today, DAYS_AHEAD)) {
@@ -47,7 +43,7 @@ export async function saveMySettings(_previous: SettingsState, form: FormData): 
     }
     await saveSettings(user.id, { testDate: typed.testDate || null, dailyMinutes: minutes });
   } catch (error) {
-    log("Settings not saved:", error);
+    logFault("Settings not saved:", error);
     return { ...typed, error: "Something went wrong on our side. Please save again in a moment." };
   }
   return { ...typed, saved: true };
@@ -63,11 +59,13 @@ export async function deleteMyAccount(_previous: DeleteState, form: FormData): P
   try {
     await deleteAccount(user.id);
   } catch (error) {
-    log("Account not deleted:", error);
+    logFault("Account not deleted:", error);
     return { error: "We couldn’t delete your account just now. Please try again in a moment." };
   }
   // The session ended with the account; this takes its cookies off the device.
   const supabase = await createClient();
   await supabase.auth.signOut({ scope: "local" });
-  redirect("/account/deleted");
+  // For the next page alone: it takes this learner's work off the device.
+  (await cookies()).set(DELETED_COOKIE, user.id, { path: DELETED_PATH, maxAge: 300, sameSite: "lax" });
+  redirect(DELETED_PATH);
 }

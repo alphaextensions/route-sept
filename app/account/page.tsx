@@ -65,8 +65,9 @@ export default async function AccountPage({ searchParams }: PageProps<"/account"
           Your data
         </h2>
         <p>
-          Download everything we hold about you in one file: your progress, texts, phrases, test results and requests. Recordings aren’t in
-          it: they never leave your device.
+          Download your work in one file: your settings, access, progress, texts, phrases, test results, requests and reports. Not in it are
+          our records of what staff did, such as giving you access, and the answers of a test that is still running. Recordings never leave
+          your device.
         </p>
         {download === "failed" && (
           <p role="alert" className="note">

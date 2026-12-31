@@ -1,39 +1,40 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect, useEffectEvent, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { unbroken, withFrench } from "@/components/French";
-import { ApiError, createRequest, type FailureReason } from "@/components/test-runner/api";
+import { learnerStorage } from "@/components/test-runner/learner-storage";
+import { PlaceContext } from "@/components/test-runner/place";
 import type { Card } from "@/lib/course/cards";
 import { REVIEW_SESSION } from "@/lib/course/limits";
 import { checkPhrase } from "@/lib/course/recall";
-import { addDays, dueAfter, dueBy, nextStage, whenDue, type DueDay } from "@/lib/course/review";
+import { addDays, dueAfter, dueBy, nextBack, nextStage, phrases, whenDue, type DueDay } from "@/lib/course/review";
 import { formatDay } from "@/lib/format-date";
+import { localDay } from "./api";
+import { emptyOutbox, reviewKey, type ReviewAnswer } from "./outbox";
 import { PhraseList } from "./PhraseList";
-import { createReviewSaver, type ReviewAnswer } from "./review-saver";
 import { HearPhrase } from "./SpeakButton";
 import { speaker } from "./speak-text";
+import { createCourseOutbox, UnsentNotice } from "./UnsentWork";
 import { useLocalDay } from "./use-local-day";
 
 export type Phrase = Pick<Card, "id" | "fr" | "en" | "due" | "stage">;
-
-const phrases = (count: number) => (count === 1 ? "1 phrase" : `${count} phrases`);
+type DeckProps = {
+  userId: string;
+  /** Another one each time the server has made the page. */
+  load: string;
+  /** Those due by the last day that it can be for the learner now. The browser, which knows the day, takes the ones for it. */
+  cards: Phrase[];
+  dueDays: DueDay[];
+};
 
 function Shell({ children }: { children: ReactNode }) {
   return <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-5 py-10">{children}</main>;
 }
 
-/**
- * The review of the phrases that are due. `cards` holds those due by the last day that it can be for the learner now; the
- * browser, which knows the day, takes the ones for it.
- */
-export function ReviewDeck({ userId, cards, dueDays, days, serverDay }: {
-  userId: string;
-  cards: Phrase[];
-  dueDays: DueDay[];
-  days: string[];
-  serverDay: string;
-}) {
+/** The review of the phrases that are due. */
+export function ReviewDeck({ days, serverDay, ...deck }: DeckProps & { days: string[]; serverDay: string }) {
   const day = useLocalDay(days, serverDay);
   if (day === null) {
     return (
@@ -44,124 +45,140 @@ export function ReviewDeck({ userId, cards, dueDays, days, serverDay }: {
       </Shell>
     );
   }
-  return <Review userId={userId} due={cards.filter((card) => card.due <= day)} total={dueBy(dueDays, day)} next={dueAfter(dueDays, day)} day={day} />;
+  return <Review {...deck} day={day} />;
 }
 
-function Review({ userId, due, total, next, day }: { userId: string; due: Phrase[]; total: number; next: DueDay | null; day: string }) {
-  // What this review is about stays the same while it lasts, whatever is saved meanwhile.
-  const [session] = useState({ cards: due.slice(0, REVIEW_SESSION), total, day });
-  if (session.cards.length) return <Session userId={userId} {...session} />;
+type Result = { card: Phrase } & ReviewAnswer;
+
+/**
+ * One review, from its first phrase to its end. What it is about stays the same while it lasts, whatever is saved
+ * meanwhile. Before and after, it follows the server and the day.
+ */
+function Review({ userId, load, cards, dueDays, day }: DeckProps & { day: string }) {
+  const router = useRouter();
+  const [storage] = useState(() => learnerStorage(userId));
+  const take = () => {
+    const due = cards.filter((card) => card.due <= day);
+    // Answered already, though the server doesn't know yet.
+    const open = due.filter(({ id }) => storage.getItem(reviewKey(id)) === null);
+    const waiting = due.length - open.length;
+    return { load, day, cards: open, waiting, total: dueBy(dueDays, day) - waiting, next: dueAfter(dueDays, day) };
+  };
+  const [review, setReview] = useState(take);
+  const [results, setResults] = useState<Result[]>([]);
+  const [position, setPosition] = useState(0);
+  const empty = !review.cards.length;
+  const over = position >= review.cards.length;
+  if (over && (review.load !== load || (empty && review.day !== day))) {
+    setReview(take());
+    setResults([]);
+    setPosition(0);
+  } else if (review.load !== load) {
+    setReview({ ...review, load });
+  }
+
+  const [outbox] = useState(() => createCourseOutbox(userId));
+  const { unsent, items } = useSyncExternalStore(outbox.subscribe, outbox.getState, () => emptyOutbox);
+  const answered = useRef(false);
+  const onReturn = useEffectEvent(() => {
+    if (document.visibilityState === "visible" && over && (empty || localDay() !== review.day)) router.refresh();
+  });
+  const onOutbox = useEffectEvent((sent: boolean) => {
+    // Phrases answered on an earlier page have reached the server: the next ones may be due.
+    if (sent && empty) router.refresh();
+  });
+  useEffect(() => {
+    let waiting = false;
+    const unsubscribe = outbox.subscribe(() => {
+      const { unsent } = outbox.getState();
+      onOutbox(waiting && !unsent);
+      waiting = unsent;
+    });
+    outbox.start();
+    addEventListener("pagehide", speaker.stop);
+    document.addEventListener("visibilitychange", onReturn);
+    return () => {
+      removeEventListener("pagehide", speaker.stop);
+      document.removeEventListener("visibilitychange", onReturn);
+      unsubscribe();
+      speaker.stop();
+      outbox.stop();
+      // The next page may have been made before the last answer arrived.
+      if (answered.current) router.refresh();
+    };
+  }, [outbox, router]);
+
+  function answer(card: Phrase, remembered: boolean) {
+    // The day may have changed since the review began.
+    const given = { remembered, day: localDay() };
+    answered.current = true;
+    setResults((all) => [...all, { card, ...given }]);
+    storage.setItem(reviewKey(card.id), JSON.stringify(given));
+    outbox.look();
+  }
+
+  const card = review.cards[position];
   return (
-    <Shell>
-      <h1 className="text-4xl sm:text-5xl">Review</h1>
-      <section className="panel grid justify-items-start gap-4 p-6 sm:p-8">
-        {next ? (
-          <>
-            <h2 className="text-2xl">Nothing to review today</h2>
-            <p className="text-lg">
-              {next.count === 1 ? "The next phrase comes" : `The next ${phrases(next.count)} come`} back {whenDue(next.due, day)}, {formatDay(next.due, "UTC")}.
-            </p>
-          </>
+    <PlaceContext value={{ home: "/review", stillRunning: "", lastButton: "", done: "", ready: { text: "", link: "" }, after: () => "/review" }}>
+      <Shell>
+        <div className="grid gap-3">
+          <h1 className={card ? "text-2xl" : "text-4xl sm:text-5xl"}>Review</h1>
+          {card && (
+            <>
+              <p className="text-sm font-bold">
+                Phrase {position + 1} of {review.cards.length}
+              </p>
+              <div className="flex gap-1" aria-hidden="true">
+                {review.cards.map(({ id }, i) => (
+                  <span key={id} className={`h-1.5 flex-1 rounded-full ${i === position ? "bg-text" : i < position ? "bg-spruce" : "bg-line"}`} />
+                ))}
+              </div>
+            </>
+          )}
+        </div>
+        <div role="status" className="grid gap-3 empty:sr-only">
+          <UnsentNotice items={items} />
+        </div>
+        {card ? (
+          <Question
+            key={`${review.load} ${card.id}`}
+            card={card}
+            first={position === 0}
+            last={position === review.cards.length - 1}
+            onAnswer={(remembered) => answer(card, remembered)}
+            onNext={() => {
+              speaker.stop();
+              scrollTo(0, 0);
+              setPosition(position + 1);
+            }}
+          />
+        ) : empty ? (
+          <Nothing next={review.next} day={review.day} waiting={review.waiting} more={review.total} />
         ) : (
-          <>
-            <h2 className="text-2xl">No phrases yet</h2>
-            <p className="text-lg">Finish a lesson, and its phrases come here the day after. You see each one again after 1, 3, 7, 16 and 35 days.</p>
-          </>
+          <End results={results} more={review.total - review.cards.length} unsent={unsent} />
         )}
-        <Link href="/today" prefetch={false} className="btn max-sm:w-full">
-          See what to do today
-        </Link>
-      </section>
-    </Shell>
+      </Shell>
+    </PlaceContext>
   );
 }
 
-const notices: Partial<Record<FailureReason, string>> = {
-  unreachable: "No connection right now. Keep this page open and your answers are sent when it returns. You can go on.",
-  "signed-out": "You are signed out, so your answers can’t be saved. Sign in again: the phrases will still be here.",
-  "other-account": "Another account is signed in now, so your answers can’t be saved. Load the page again to go on with that account.",
-  rejected: "We couldn’t save your answers. Check that the date on this device is right, then load the page again.",
-};
-const FAULT = "Something went wrong on our side. Keep this page open while we try again. You can go on.";
-
-type Result = { card: Phrase; remembered: boolean };
-
-function Session({ userId, cards, total, day }: { userId: string; cards: Phrase[]; total: number; day: string }) {
-  const [saver] = useState(() => {
-    const request = createRequest(userId);
-    return createReviewSaver(async ({ id, remembered, today }: ReviewAnswer) => {
-      const { due } = (await request("PUT", `/api/review/${id}`, { remembered, today })).json;
-      // A Wi-Fi login page can answer too.
-      if (typeof due !== "string") throw new ApiError("unreachable");
-      return due;
-    });
-  });
-  const { unsaved, notice, dues } = useSyncExternalStore(saver.subscribe, saver.getState, saver.getState);
-  const [results, setResults] = useState<Result[]>([]);
-  const [position, setPosition] = useState(0);
-
-  useEffect(() => {
-    saver.start();
-    addEventListener("pagehide", speaker.stop);
-    return () => {
-      removeEventListener("pagehide", speaker.stop);
-      speaker.stop();
-      saver.stop();
-    };
-  }, [saver]);
-
-  function answer(card: Phrase, remembered: boolean) {
-    setResults((all) => [...all, { card, remembered }]);
-    saver.add({ id: card.id, remembered, today: day });
-  }
-
-  const card = cards[position];
+/**
+ * There is no phrase to show. `waiting`: how many are answered already, though the server doesn't have the answers yet.
+ * `more`: how many are due after those.
+ */
+function Nothing({ next, day, waiting, more }: { next: DueDay | null; day: string; waiting: number; more: number }) {
+  let text = "Finish a lesson, and its phrases come here the day after. You see each one again after 1, 3, 7, 16 and 35 days.";
+  if (next) text = `${nextBack(next, day)}, ${formatDay(next.due, "UTC")}.`;
+  if (waiting) text = `You have answered ${phrases(waiting)}, and nothing else is due.`;
+  if (more > 0) text = `You have answered ${phrases(waiting)}. ${phrases(more)} more can come once your answers are sent.`;
   return (
-    <Shell>
-      <div className="grid gap-3">
-        <h1 className={card ? "text-2xl" : "text-4xl sm:text-5xl"}>Review</h1>
-        {card && (
-          <>
-            <p className="text-sm font-bold">
-              Phrase {position + 1} of {cards.length}
-            </p>
-            <div className="flex gap-1" aria-hidden="true">
-              {cards.map(({ id }, i) => (
-                <span key={id} className={`h-1.5 flex-1 rounded-full ${i === position ? "bg-text" : i < position ? "bg-spruce" : "bg-line"}`} />
-              ))}
-            </div>
-          </>
-        )}
-      </div>
-      <div role="status" className="empty:hidden">
-        {notice && unsaved > 0 && (
-          <div className="note">
-            <p>{notices[notice] ?? FAULT}</p>
-            {notice === "signed-out" && (
-              <Link href="/sign-in?next=%2Freview" className="link">
-                Sign in again
-              </Link>
-            )}
-          </div>
-        )}
-      </div>
-      {card ? (
-        <Question
-          key={card.id}
-          card={card}
-          first={position === 0}
-          last={position === cards.length - 1}
-          onAnswer={(remembered) => answer(card, remembered)}
-          onNext={() => {
-            speaker.stop();
-            scrollTo(0, 0);
-            setPosition(position + 1);
-          }}
-        />
-      ) : (
-        <End results={results} dues={dues} day={day} more={total - cards.length} unsaved={unsaved} />
-      )}
-    </Shell>
+    <section className="panel grid justify-items-start gap-4 p-6 sm:p-8">
+      <h2 className="text-2xl">{more > 0 ? "Your answers come first" : next || waiting ? "Nothing to review today" : "No phrases yet"}</h2>
+      <p className="text-lg">{text}</p>
+      <Link href="/today" prefetch={false} className="btn max-sm:w-full">
+        See what to do today
+      </Link>
+    </section>
   );
 }
 
@@ -180,11 +197,16 @@ function Question({ card, first, last, onAnswer, onNext }: {
   const [typed, setTyped] = useState("");
   const [hint, setHint] = useState("");
   const box = useRef<HTMLTextAreaElement>(null);
+  const checkButton = useRef<HTMLButtonElement>(null);
   const answered = mark !== "open" && mark !== "almost";
   useEffect(() => {
     // Not when the page opens, where nothing has moved yet.
     if (!first) box.current!.focus({ preventScroll: true });
   }, [first]);
+  useEffect(() => {
+    // The message has moved it down, perhaps out of sight.
+    if (mark === "almost") checkButton.current!.scrollIntoView({ block: "nearest" });
+  }, [mark]);
 
   function check() {
     if (answered) return;
@@ -223,7 +245,7 @@ function Question({ card, first, last, onAnswer, onNext }: {
       }}
     >
       <div className="panel grid gap-1 p-5 sm:p-7">
-        <p className="text-muted">Say this in French</p>
+        <p className="text-muted">Write this in French</p>
         <h2 id="phrase" className="text-2xl leading-snug sm:text-3xl">
           {withFrench(card.en)}
         </h2>
@@ -275,7 +297,7 @@ function Question({ card, first, last, onAnswer, onNext }: {
       ) : (
         <div className="grid gap-3">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <button type="submit" className="btn max-sm:w-full sm:min-w-40">
+            <button ref={checkButton} type="submit" className="btn max-sm:w-full sm:min-w-40">
               Check
             </button>
             {mark === "almost" ? (
@@ -308,7 +330,12 @@ function Answer({ mark, card, last, onNext, onAnswer }: {
   onAnswer: (remembered: boolean) => void;
 }) {
   const box = useRef<HTMLDivElement>(null);
-  useEffect(() => box.current!.focus(), []);
+  const next = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    box.current!.focus();
+    // After a long phrase the way on would be out of sight.
+    next.current!.scrollIntoView({ block: "nearest" });
+  }, []);
   const known = mark === "right" || mark === "corrected";
   const { days } = nextStage(card.stage, known);
   /** A wrong answer is kept only now. */
@@ -351,7 +378,7 @@ function Answer({ mark, card, last, onNext, onAnswer }: {
         </div>
       </div>
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-        <button type="button" onClick={() => goOn(false)} className="btn max-sm:w-full sm:min-w-40">
+        <button ref={next} type="button" onClick={() => goOn(false)} className="btn max-sm:w-full sm:min-w-40">
           {last ? "Finish the review" : "Next phrase"}
         </button>
         {mark === "wrong" && (
@@ -366,14 +393,15 @@ function Answer({ mark, card, last, onNext, onAnswer }: {
 
 const capital = (text: string) => text[0].toUpperCase() + text.slice(1);
 
-function End({ results, dues, day, more, unsaved }: { results: Result[]; dues: Record<string, string>; day: string; more: number; unsaved: number }) {
+function End({ results, more, unsent }: { results: Result[]; more: number; unsent: boolean }) {
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => heading.current!.focus(), []);
+  const { day } = results.at(-1)!;
   const known = results.filter(({ remembered }) => remembered).length;
   const again = results.length - known;
   const back = new Map<string, Phrase[]>();
-  for (const { card, remembered } of results) {
-    const due = dues[card.id] ?? addDays(day, nextStage(card.stage, remembered).days);
+  for (const { card, remembered, day } of results) {
+    const due = addDays(day, nextStage(card.stage, remembered).days);
     back.set(due, [...(back.get(due) ?? []), card]);
   }
   const address = "/review";
@@ -388,13 +416,13 @@ function End({ results, dues, day, more, unsaved }: { results: Result[]; dues: R
             ? `You knew ${known === 1 ? "the phrase" : `all ${phrases(known)}`}.`
             : `You knew ${known} of ${results.length}. The ${again === 1 ? "other one comes" : `other ${again} come`} back tomorrow: seeing a phrase again is how it stays.`}
         </p>
-        {more > 0 && <p>{phrases(more)} more {more === 1 ? "is" : "are"} waiting. They can wait until tomorrow too.</p>}
+        {more > 0 && <p>{phrases(more)} more {more === 1 ? "is waiting. It" : "are waiting. They"} can wait until tomorrow too.</p>}
         <div className="flex flex-wrap gap-3 max-sm:w-full">
           <Link href="/today" prefetch={false} className="btn max-sm:w-full">
             Back to today
           </Link>
           {/* A full load, which asks for the next phrases. Only once these are saved, or they would come again. */}
-          {more > 0 && unsaved === 0 && (
+          {more > 0 && !unsent && (
             <a href={address} className="btn btn-quiet max-sm:w-full">
               Review {Math.min(more, REVIEW_SESSION)} more
             </a>

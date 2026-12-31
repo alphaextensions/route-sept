@@ -9,12 +9,17 @@ import type { SessionApi } from "./lesson-session";
 export const lessonKey = (lesson: string) => `lesson:${lesson}`;
 export const workKey = (lesson: string, step: string) => `work:${lesson}:${step}`;
 
+export const reviewKey = (card: string) => `review:${card}`;
+/** An answer to a phrase of the review. `day`: the learner's when they gave it, YYYY-MM-DD. */
+export type ReviewAnswer = { remembered: boolean; day: string };
+
 type LessonApi = Pick<SessionApi, "save"> & Pick<CheckApi, "loadDraft" | "saveDraft">;
 /** What the page has open and sends by itself. */
 type Open = { lesson: string; step: string | null };
 export type OutboxItem = {
-  lesson: string;
-  /** The writing step whose text it is; null for the answers of a lesson. */
+  /** Null for an answer in the review. */
+  lesson: string | null;
+  /** The writing step whose text it is; null for answers. */
   step: string | null;
   /** Why it isn't sent yet; null while it is on its way. */
   notice: Notice | null;
@@ -29,14 +34,22 @@ export type OutboxState = {
 };
 export const emptyOutbox: OutboxState = { unsent: false, items: [] };
 
+/** What fails for one of these reasons fails for everything else too. */
+const isForAll = (notice: Notice) => ["unreachable", "signed-out", "other-account"].includes(notice);
 /** Trying again by itself would change nothing. */
 const isFinal = (notice: Notice) => ["other-account", "missing", "locked", "rejected"].includes(notice);
 
 /**
  * Sends what earlier visits to the course left on this device: texts and answers given without a connection. Every page of
- * the course runs one. `onSent`: answers have reached the server, so what the page shows of them is old.
+ * the course runs one. `onSent`: answers have reached the server, so what the page shows of them is old. The review sends
+ * all its answers this way.
  */
-export function createOutbox({ storage, api, onSent }: { storage: LearnerStorage; api: (lesson: string) => LessonApi; onSent?: () => void }) {
+export function createOutbox({ storage, api, review, onSent }: {
+  storage: LearnerStorage;
+  api: (lesson: string) => LessonApi;
+  review: (card: string, answer: ReviewAnswer) => Promise<unknown>;
+  onSent?: () => void;
+}) {
   let open: Open | null = null;
   let started = false;
   const drafts = new Map<string, ReturnType<typeof createDraft>>();
@@ -50,8 +63,9 @@ export function createOutbox({ storage, api, onSent }: { storage: LearnerStorage
       return kind === "work" && isUnsent(storage, key) ? [{ key, lesson, step }] : [];
     });
   const answers = () =>
-    storage.keys().flatMap((key) => {
+    storage.keys().flatMap((key): { key: string; lesson: string | null }[] => {
       const [kind, lesson] = key.split(":");
+      if (kind === "review") return [{ key, lesson: null }];
       const waits = kind === "lesson" && !isOpen(lesson, null) && (readObject(storage, key) as { unsaved?: boolean }).unsaved;
       return waits ? [{ key, lesson }] : [];
     });
@@ -83,6 +97,18 @@ export function createOutbox({ storage, api, onSent }: { storage: LearnerStorage
     // Another tab may have added to it meanwhile. That is sent next.
     if (storage.getItem(key) === sent) storage.setItem(key, JSON.stringify({ ...readObject(storage, key), unsaved: false }));
   }
+  async function sendReview(key: string): Promise<void> {
+    const sent = storage.getItem(key);
+    const { remembered, day } = readObject(storage, key) as Partial<ReviewAnswer>;
+    try {
+      if (typeof remembered === "boolean" && typeof day === "string") await review(key.split(":")[1], { remembered, day });
+    } catch (error) {
+      // The phrase is gone, and its answer with it.
+      if (!(error instanceof ApiError && error.reason === "missing")) throw error;
+    }
+    failures.delete(key);
+    if (storage.getItem(key) === sent) storage.removeItem(key);
+  }
   const saves = createRetrier(async () => {
     let sentAny = false;
     const tried = new Set<string>();
@@ -90,11 +116,13 @@ export function createOutbox({ storage, api, onSent }: { storage: LearnerStorage
       const next = answers().find(({ key }) => !tried.has(key) && !(failures.has(key) && isFinal(failures.get(key)!)));
       if (!next) break;
       try {
-        await sendAnswers(next.key, next.lesson);
+        await (next.lesson === null ? sendReview(next.key) : sendAnswers(next.key, next.lesson));
         sentAny = true;
       } catch (error) {
+        const notice = error instanceof ApiError && error.reason !== "finished" ? error.reason : "unreachable";
         tried.add(next.key);
-        failures.set(next.key, error instanceof ApiError && error.reason !== "finished" ? error.reason : "unreachable");
+        failures.set(next.key, notice);
+        if (isForAll(notice)) break;
       }
     }
     update();

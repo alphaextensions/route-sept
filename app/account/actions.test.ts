@@ -2,13 +2,14 @@ import { beforeEach, expect, test, vi } from "vitest";
 import { deleteMyAccount, saveMySettings } from "./actions";
 
 const mocks = vi.hoisted(() => ({
-  requireUser: vi.fn(), getSettings: vi.fn(), saveSettings: vi.fn(), deleteAccount: vi.fn(), signOut: vi.fn(),
+  requireUser: vi.fn(), getSettings: vi.fn(), saveSettings: vi.fn(), deleteAccount: vi.fn(), signOut: vi.fn(), setCookie: vi.fn(),
 }));
 vi.mock("@/lib/auth", () => ({ requireUser: mocks.requireUser }));
 vi.mock("@/lib/account/service", () => ({
   getSettings: mocks.getSettings, saveSettings: mocks.saveSettings, deleteAccount: mocks.deleteAccount,
 }));
 vi.mock("@/lib/supabase/server", () => ({ createClient: async () => ({ auth: { signOut: mocks.signOut } }) }));
+vi.mock("next/headers", () => ({ cookies: async () => ({ set: mocks.setCookie }) }));
 vi.mock("next/navigation", () => ({
   redirect: (path: string) => {
     throw new Error(`redirect ${path}`);
@@ -31,6 +32,7 @@ beforeEach(() => {
   mocks.getSettings.mockReset().mockResolvedValue({ testDate: null, dailyMinutes: null });
   mocks.saveSettings.mockReset();
   mocks.deleteAccount.mockReset();
+  mocks.setCookie.mockReset();
   mocks.signOut.mockReset().mockResolvedValue({ error: null });
   logged = vi.spyOn(console, "error").mockImplementation(() => {});
 });
@@ -92,12 +94,15 @@ test("an account is deleted only with the word typed, then signed out", async ()
   await expect(remove({ word: " Delete " })).rejects.toThrow("redirect /account/deleted");
   expect(mocks.deleteAccount.mock.calls).toEqual([["user-1"]]);
   expect(mocks.signOut).toHaveBeenCalledWith({ scope: "local" });
+  // Tells the next page, and only that one, whose work to take off the device.
+  expect(mocks.setCookie.mock.calls).toEqual([["deleted-account", "user-1", { path: "/account/deleted", maxAge: 300, sameSite: "lax" }]]);
 });
 
 test("when deleting fails the learner stays signed in and is told", async () => {
   mocks.deleteAccount.mockRejectedValue(Object.assign(new Error("ann@example.test"), { code: "unexpected_failure" }));
   expect(await remove({ word: "delete" })).toEqual({ error: expect.stringContaining("couldn’t delete") });
   expect(mocks.signOut).not.toHaveBeenCalled();
+  expect(mocks.setCookie).not.toHaveBeenCalled();
   expect(logged.mock.calls).toEqual([["Account not deleted:", "unexpected_failure"]]);
 });
 

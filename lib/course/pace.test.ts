@@ -5,7 +5,7 @@ import { today } from "./plan";
 const text = (lessons: number, testDate: string | null, { locked = 0, dailyMinutes = null as number | null } = {}) => {
   const lessonOrder = Array.from({ length: lessons + locked }, (_, i) => `l${i}`);
   const open = (id: string) => Number(id.slice(1)) < lessons;
-  return paceText(today({ lessonOrder, done: new Set(), open, dueCards: 0, testDate, dailyMinutes, now: "2026-03-01" }), testDate);
+  return paceText(today({ lessonOrder, done: new Set(), open, dueCards: 0, testDate, dailyMinutes, now: "2026-03-01" }), testDate, dailyMinutes);
 };
 
 test("each pace in plain words", () => {
@@ -29,6 +29,18 @@ test("nothing left to do, and only locked lessons left", () => {
   expect(text(0, "2026-05-10")).toBe("Your exam is in 70 days. You have finished every lesson: keep your phrases fresh until then.");
   expect(text(0, "2026-05-10", { locked: 55 })).toBe("Your exam is in 70 days.");
   expect(text(5, "2026-05-10", { locked: 55 })).toMatch(/This counts only the lessons that are open to you\.$/);
+});
+
+test("a pace that needs more time than the learner planned says so", () => {
+  expect(text(40, "2026-05-10", { dailyMinutes: 15 })).toBe(
+    "Your exam is in 70 days. 4 lessons a week, about 20 minutes a day, finish the 40 that are left in time. That is more than the 15 minutes a day you planned: you can change them on the account page.",
+  );
+  expect(text(60, "2026-05-10", { dailyMinutes: 15 })).toBe(
+    "Your exam is in 70 days. Finishing all 60 lessons left would take 6 a week, about 30 minutes a day. That is more than the 15 minutes a day you planned: you can change them on the account page. You don’t have to finish them all: go in order, and every one you do is practice that counts.",
+  );
+  for (const dailyMinutes of [null, 30, 60]) expect(text(40, "2026-05-10", { dailyMinutes })).not.toContain("you planned");
+  // An easy pace fits any plan.
+  expect(text(10, "2026-05-10", { dailyMinutes: 15 })).not.toContain("you planned");
 });
 
 test("no pace promises a result", () => {

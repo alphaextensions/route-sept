@@ -4,17 +4,23 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { learnerStorage } from "@/components/test-runner/learner-storage";
 import { PlaceContext } from "@/components/test-runner/place";
-import { createCourseApi } from "./api";
+import { createRequest } from "@/components/test-runner/api";
+import { nearDays } from "@/lib/course/review";
+import { createCourseApi, localDay } from "./api";
 import { createOutbox, emptyOutbox, type OutboxItem } from "./outbox";
 import { SaveNotice } from "./SaveNotice";
 
 export function createCourseOutbox(userId: string, onSent?: () => void) {
+  const request = createRequest(userId);
   return createOutbox({
     storage: learnerStorage(userId),
     api(lesson) {
       const { session, work } = createCourseApi(userId, lesson);
       return { save: session.save, ...work };
     },
+    // The server takes no day further off than these. An answer that has waited longer counts from the day it is sent.
+    review: (card, { remembered, day }) =>
+      request("PUT", `/api/review/${card}`, { remembered, today: nearDays().includes(day) ? day : localDay() }),
     onSent,
   });
 }
@@ -22,7 +28,7 @@ export function createCourseOutbox(userId: string, onSent?: () => void) {
 /** What of earlier lessons isn't saved yet, and what the learner can do about it. */
 export function UnsentNotice({ items }: { items: OutboxItem[] }) {
   const isGone = ({ notice }: OutboxItem) => notice === "locked" || notice === "missing";
-  const notice = items.find((item) => item.notice && !isGone(item))?.notice;
+  const failed = items.find((item) => item.notice && !isGone(item));
   return (
     <>
       {items.some(isGone) && (
@@ -30,7 +36,9 @@ export function UnsentNotice({ items }: { items: OutboxItem[] }) {
           Some work from an earlier lesson can’t be saved, because that lesson isn’t open to you any more. It is still on this device.
         </p>
       )}
-      {notice && <SaveNotice notice={notice} work="Work from an earlier lesson is" />}
+      {failed && (
+        <SaveNotice notice={failed.notice!} work={failed.lesson === null ? "Your answers from the review are" : "Work from an earlier lesson is"} />
+      )}
       {items
         .filter(({ conflict }) => conflict)
         .map(({ lesson, step }) => (
@@ -46,7 +54,7 @@ export function UnsentNotice({ items }: { items: OutboxItem[] }) {
   );
 }
 
-/** For the course page: sends what lessons have left on this device. Nothing shows when all is saved. */
+/** For the course page and the daily page: sends what lessons and the review have left on this device. Nothing shows when all is saved. */
 export function UnsentWork({ userId }: { userId: string }) {
   const router = useRouter();
   const [outbox] = useState(() => createCourseOutbox(userId, () => router.refresh()));

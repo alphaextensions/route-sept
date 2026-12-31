@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import type { Metadata } from "next";
 import { ReviewDeck } from "@/components/course/ReviewDeck";
 import { requireUser } from "@/lib/auth";
@@ -12,5 +13,5 @@ export default async function ReviewPage() {
   const days = nearDays();
   // The longest waiting come first, so these hold the first ones due on any of the days.
   const [cards, all] = await Promise.all([dueCards(user.id, days[2], REVIEW_SESSION), dueDays(user.id)]);
-  return <ReviewDeck userId={user.id} cards={cards} dueDays={all} days={days} serverDay={days[1]} />;
+  return <ReviewDeck userId={user.id} load={randomUUID()} cards={cards} dueDays={all} days={days} serverDay={days[1]} />;
 }

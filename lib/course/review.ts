@@ -29,6 +29,12 @@ export const dueBy = (days: DueDay[], day: string) => days.reduce((sum, { due, c
 /** The first day after `day` with phrases. `days` in order. */
 export const dueAfter = (days: DueDay[], day: string): DueDay | null => days.find(({ due }) => due > day) ?? null;
 
+export const phrases = (count: number) => (count === 1 ? "1 phrase" : `${count} phrases`);
+
+/** "The next 4 phrases come back in 3 days". */
+export const nextBack = ({ due, count }: DueDay, today: string) =>
+  `The next ${count === 1 ? "phrase comes" : `${phrases(count)} come`} back ${whenDue(due, today)}`;
+
 /** "tomorrow", "in 3 days". */
 export function whenDue(due: string, today: string): string {
   const days = daysBetween(today, due);

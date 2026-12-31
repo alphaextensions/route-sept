@@ -2,6 +2,7 @@ import "server-only";
 import { databaseFault } from "@/lib/attempts/database";
 import { ServerFault } from "@/lib/attempts/errors";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { everyRow } from "@/lib/supabase/every-row";
 
 // The admin client skips row level security, so every query names the user.
 
@@ -60,25 +61,16 @@ const tables = {
 type Table = keyof typeof tables;
 export const exportedTables = Object.keys(tables) as Table[];
 
-/** The database gives at most this many rows at once. */
-const PAGE = 1_000;
-
-async function rowsOf(userId: string, table: Table): Promise<Record<string, unknown>[]> {
+function rowsOf(userId: string, table: Table): Promise<Record<string, unknown>[]> {
   const { owner, columns, order } = tables[table];
-  const rows: Record<string, unknown>[] = [];
-  for (;;) {
+  return everyRow((from, to) => {
     let query = createAdminClient().from(table).select(columns).eq(owner, userId);
     for (const column of order) query = query.order(column);
-    const { data, error } = await query
-      .range(rows.length, rows.length + PAGE - 1)
-      .overrideTypes<Record<string, unknown>[], { merge: false }>();
-    if (error) throw databaseFault(error);
-    rows.push(...data);
-    if (data.length < PAGE) return rows;
-  }
+    return query.range(from, to).overrideTypes<Record<string, unknown>[], { merge: false }>();
+  });
 }
 
-/** Everything we hold about the learner, and nothing about anyone else. */
+/** The learner's own rows, and nothing about anyone else. What is left out is said on the account page. */
 export async function exportData(userId: string, email: string, now = new Date()) {
   const all = await Promise.all(exportedTables.map(async (table) => [table, await rowsOf(userId, table)] as const));
   const data = Object.fromEntries(all) as Record<Table, Record<string, unknown>[]>;

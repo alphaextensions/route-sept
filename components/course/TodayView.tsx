@@ -6,7 +6,7 @@ import { useEffect, type ReactNode } from "react";
 import { withFrench } from "@/components/French";
 import { planDay, type DayItem, type DayLesson } from "@/lib/course/day";
 import { paceText } from "@/lib/course/pace";
-import { dueAfter, whenDue } from "@/lib/course/review";
+import { dueAfter, nextBack, phrases } from "@/lib/course/review";
 import type { TodayData } from "@/lib/course/today";
 import { formatDay } from "@/lib/format-date";
 import { localDay } from "./api";
@@ -53,7 +53,6 @@ export function TodayView({ data, children }: { data: TodayData; children: React
 
 const about = (minutes: number) => `About ${minutes} ${minutes === 1 ? "minute" : "minutes"}`;
 const titleOf = ({ kind, title, moduleTitle }: DayLesson) => (kind === "checkpoint" ? `Checkpoint: ${moduleTitle}` : title);
-const phrases = (count: number) => (count === 1 ? "1 phrase" : `${count} phrases`);
 
 /** What an item says, large at the top of the page or as a row below it. */
 function describe(item: DayItem, data: TodayData, waiting: number) {
@@ -111,8 +110,9 @@ function DayPlan({ data, day }: { data: TodayData; day: string }) {
   });
   const [first, ...rest] = items.map((item) => ({ item, ...describe(item, data, plan.reviews) }));
   const next = dueAfter(data.dueDays, day);
-  const comeBack = next && `${next.count === 1 ? "The next phrase comes" : `The next ${phrases(next.count)} come`} back ${whenDue(next.due, day)}.`;
-  const onlyLocked = !data.lessons.length && plan.lockedLeft > 0;
+  const comeBack = next && `${nextBack(next, day)}.`;
+  const nothingOpen = !data.lessons.length;
+  const onlyLocked = nothingOpen && plan.lockedLeft > 0;
   return (
     <>
       {first ? (
@@ -123,17 +123,34 @@ function DayPlan({ data, day }: { data: TodayData; day: string }) {
             {first.button}
           </Link>
         </Lead>
-      ) : onlyLocked ? null : enough ? (
+      ) : enough ? (
         <Lead label="Well done" title="That is enough for today">
           <p className="text-lg">The rest can wait until tomorrow. {comeBack}</p>
         </Lead>
-      ) : (
-        <Lead label="All done" title="You have finished the whole course">
-          <p className="text-lg">You can take any lesson again. {comeBack}</p>
-          <Link href="/learn" prefetch={false} className="btn mt-1 max-sm:w-full">
-            Open the course
-          </Link>
-        </Lead>
+      ) : null}
+
+      {nothingOpen && !onlyLocked && (
+        <section aria-labelledby="finished" className="panel grid justify-items-start gap-3 p-6 sm:p-8">
+          <p className="font-bold text-muted">Well done</p>
+          <h2 id="finished" className="text-2xl sm:text-3xl">
+            You have finished the course
+          </h2>
+          <p className="text-lg">
+            Every lesson and every checkpoint is behind you, and the work was yours. Now keep it fresh: a few minutes of review whenever
+            phrases come back, and any lesson again when you want it. {comeBack}
+          </p>
+          {data.test === null && <p className="text-lg">The initial test, taken again, shows which skill to give your time to now.</p>}
+          <div className="mt-1 flex flex-wrap gap-3 max-sm:w-full">
+            {data.test === null && (
+              <Link href="/start" prefetch={false} className={`btn max-sm:w-full ${first ? "btn-quiet" : ""}`}>
+                Take the initial test again
+              </Link>
+            )}
+            <Link href="/progress" prefetch={false} className="btn btn-quiet max-sm:w-full">
+              See my progress
+            </Link>
+          </div>
+        </section>
       )}
 
       {rest.length > 0 && (
@@ -166,7 +183,7 @@ function DayPlan({ data, day }: { data: TodayData; day: string }) {
         <section aria-labelledby="premium" className="note grid justify-items-start gap-2 p-5">
           <h2 id="premium">You have finished every lesson that is open to you</h2>
           <p>
-            The other {plan.lockedLeft} lessons are part of premium. {comeBack ?? "Your phrases stay yours to review."}
+            {plan.lockedLeft === 1 ? "One more lesson is" : `The other ${plan.lockedLeft} lessons are`} part of premium. {comeBack ?? "Your phrases stay yours to review."}
           </p>
           <Link href="/pricing" prefetch={false} className="btn mt-1 max-sm:w-full">
             See what premium adds
@@ -198,7 +215,7 @@ function DayPlan({ data, day }: { data: TodayData; day: string }) {
         <h2 id="exam" className="text-2xl">
           Your exam
         </h2>
-        <p className="mt-1 text-lg">{paceText(plan, data.testDate)}</p>
+        <p className="mt-1 text-lg">{paceText(plan, data.testDate, data.dailyMinutes)}</p>
         {data.testDate !== null && plan.daysLeft !== null && plan.daysLeft > 0 && (
           <p className="text-muted">Exam day: {formatDay(data.testDate, "UTC")}. This is about time only, not a forecast of your result.</p>
         )}

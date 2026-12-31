@@ -42,6 +42,7 @@ test("once the day's lesson is done, nothing more is asked, but more is offered"
 
 test("with every open lesson done there is only review, or nothing", () => {
   expect(plan({ lessons: [] })).toEqual({ items: [], minutes: 0, enough: false, more: null });
-  expect(plan({ lessons: [], minutesDone: 25 })).toMatchObject({ enough: true, more: null });
+  // Nothing is left that could wait until tomorrow, so it isn't "enough for today".
+  expect(plan({ lessons: [], minutesDone: 25 })).toEqual({ items: [], minutes: 0, enough: false, more: null });
   expect(names(plan({ lessons: [], due: 2 }))).toEqual(["review"]);
 });

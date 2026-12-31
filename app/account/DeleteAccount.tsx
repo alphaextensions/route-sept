@@ -4,7 +4,6 @@ import { useActionState, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { DELETE_WORD } from "@/lib/account/settings";
 import { deleteMyAccount, type DeleteState } from "./actions";
-import { markLeaving } from "./forget-learner";
 
 /** Asks twice: a first button opens the question, and only the typed word answers it. */
 export function DeleteAccount({ learner }: { learner: string }) {
@@ -29,10 +28,7 @@ export function DeleteAccount({ learner }: { learner: string }) {
 }
 
 function Question({ learner, onKeep }: { learner: string; onKeep: () => void }) {
-  const [state, action, pending] = useActionState<DeleteState, FormData>((previous, form) => {
-    markLeaving(learner);
-    return deleteMyAccount(previous, form);
-  }, {});
+  const [state, action, pending] = useActionState<DeleteState, FormData>(deleteMyAccount, {});
   const question = useRef<HTMLHeadingElement>(null);
   const word = useRef<HTMLInputElement>(null);
   useEffect(() => question.current!.focus(), []);
@@ -40,7 +36,13 @@ function Question({ learner, onKeep }: { learner: string; onKeep: () => void }) 
     if (state.wordError) word.current!.focus();
   }, [state]);
   return (
-    <form action={action} className="grid w-full gap-4 rounded-2xl border-2 border-maple p-5">
+    <form
+      action={action}
+      onSubmit={(event) => {
+        if (pending) event.preventDefault();
+      }}
+      className="grid w-full gap-4 rounded-2xl border-2 border-maple p-5"
+    >
       <input type="hidden" name="learner" value={learner} />
       <h3 ref={question} tabIndex={-1} className="font-display text-xl font-extrabold">
         Delete your account for good?
@@ -79,7 +81,7 @@ function Question({ learner, onKeep }: { learner: string; onKeep: () => void }) 
         <button type="button" onClick={onKeep} className="btn max-sm:w-full">
           Keep my account
         </button>
-        <button type="submit" disabled={pending} className="btn btn-quiet max-sm:w-full">
+        <button type="submit" aria-disabled={pending} className="btn btn-quiet max-sm:w-full">
           {pending ? "Deleting…" : "Delete everything"}
         </button>
       </div>

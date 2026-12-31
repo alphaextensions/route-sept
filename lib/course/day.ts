@@ -18,7 +18,7 @@ export type Day = {
   items: DayItem[];
   /** For the review and the lessons together. The initial test says its own time. */
   minutes: number;
-  /** The learner has done the day's lessons. */
+  /** The learner has done the day's lessons, and others are left for tomorrow. */
   enough: boolean;
   /** Then: the next lesson, for who wants more. */
   more: DayLesson | null;
@@ -54,7 +54,7 @@ export function planDay({ due, testFirst, lessons, dailyMinutes, minutesDone }: 
   if (testFirst) items.push({ kind: "test" });
 
   const [first, ...later] = lessons;
-  const enough = minutesDone > 0 && (!first || left < first.minutes / 2);
+  const enough = !!first && minutesDone > 0 && left < first.minutes / 2;
   if (enough || !first) return { items, minutes, enough, more: first ?? null };
   const add = (lesson: DayLesson) => {
     items.push({ kind: "lesson", lesson });

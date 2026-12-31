@@ -56,6 +56,24 @@ test.describe("settings", () => {
     await expect(exam).toContainText("Add your exam date");
   });
 
+  test("saving keeps the focus on the button and is announced, each time", async ({ page }) => {
+    await learner(page);
+    const status = main(page).getByRole("status");
+    // A screen reader hears what is put into a place that was already there.
+    await status.evaluate((element) => element.setAttribute("data-same", ""));
+    await page.getByLabel("Exam date").fill(inDays(70));
+    for (const minutes of ["15 min", "30 min"]) {
+      await page.getByRole("radio", { name: minutes }).check();
+      await button(page, "Save").focus();
+      await page.keyboard.press("Enter");
+      await expect(status).toHaveText("");
+      await expect(status).toContainText("Saved.");
+      await expect(status).toHaveAttribute("data-same", "");
+      await expect(button(page, "Save")).toBeFocused();
+      await expect(page.getByRole("radio", { name: minutes })).toBeChecked();
+    }
+  });
+
   test("a day that has passed is refused kindly, and nothing typed is lost", async ({ page }) => {
     await learner(page);
     await page.getByLabel("Exam date").fill(inDays(-1));
@@ -166,6 +184,20 @@ test("deleting an account asks twice, removes the learner everywhere, and nobody
   await expect(main(other)).toContainText(otherEmail);
   expect(reviewOf(otherEmail)).toEqual({ "La phrase d'un autre": localDay() });
   await other.context().close();
+});
+
+test("the page after a deletion, opened by itself, deletes nothing and claims nothing", async ({ page }) => {
+  const email = await learner(page);
+  const id = await page.locator("input[name=learner]").first().inputValue();
+  await page.evaluate((id) => {
+    localStorage.setItem(`route-sept:${id}:lesson:m01-l1`, "{}");
+    // As a deletion that failed would leave it.
+    sessionStorage.setItem("route-sept:leaving", id);
+  }, id);
+  await page.goto("/account/deleted");
+  await expect(page).toHaveURL("/account");
+  await expect(main(page)).toContainText(email);
+  expect(await page.evaluate((id) => localStorage.getItem(`route-sept:${id}:lesson:m01-l1`), id)).toBe("{}");
 });
 
 test.describe("navigation", () => {

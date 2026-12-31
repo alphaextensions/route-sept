@@ -46,6 +46,11 @@ test("the days on which cards come back, in order, each with its number, and onl
   expect(await dueDays(a)).toEqual([{ due: "2026-02-20", count: 1 }, { due: "2026-03-05", count: 2 }]);
 });
 
+test("more cards than the database gives at once are all counted", async () => {
+  await addCards(a, Object.fromEntries(Array.from({ length: 1_203 }, (_, i) => [`c${i}`, { due: i % 2 ? TODAY : "2026-03-05" }])));
+  expect(await dueDays(a)).toEqual([{ due: TODAY, count: 601 }, { due: "2026-03-05", count: 602 }]);
+});
+
 test("a remembered card comes back after 3, 7, 16, 35 and 35 days", async () => {
   await addCards(a, { c1: { due: TODAY } });
   let day = TODAY;

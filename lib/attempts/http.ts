@@ -1,6 +1,7 @@
 import "server-only";
 import { z } from "zod";
 import { apiUser } from "@/lib/auth";
+import { logFault } from "@/lib/log";
 import { AttemptError } from "./errors";
 import { LEARNER_HEADER } from "./learner-header";
 
@@ -18,12 +19,6 @@ function send(status: number, body?: unknown): Response {
   return body === undefined ? new Response(null, { status: 204, headers }) : Response.json(body, { status, headers });
 }
 
-/** For the logs. Never the message, which could quote a learner's answers. */
-function codeOf(error: unknown) {
-  const { code, name } = error as Error & { code?: string | number };
-  return code ?? name;
-}
-
 /**
  * Runs `work` for the signed-in user and sends what it returns, or `{ error: code }`. A page says which
  * learner it was made for: someone else may have signed in since, in another tab.
@@ -33,7 +28,7 @@ export async function respond(request: Request, work: (userId: string) => Promis
   try {
     user = await apiUser();
   } catch (error) {
-    console.error("Attempt request refused, sign-in could not be checked:", codeOf(error));
+    logFault("Attempt request refused, sign-in could not be checked:", error);
     return send(503, { error: "SIGN_IN_UNAVAILABLE" });
   }
   if (!user) return send(401, { error: "SIGNED_OUT" });
@@ -44,7 +39,7 @@ export async function respond(request: Request, work: (userId: string) => Promis
     return send(200, await work(user.id));
   } catch (error) {
     if (error instanceof AttemptError) return send(statusOf[error.code], { error: error.code });
-    console.error("Attempt request failed:", codeOf(error));
+    logFault("Attempt request failed:", error);
     return send(500, { error: "SERVER_ERROR" });
   }
 }

@@ -1,5 +1,6 @@
 import { exportData } from "@/lib/account/service";
 import { verifiedUser } from "@/lib/auth";
+import { logFault } from "@/lib/log";
 
 const headers = { "Cache-Control": "private, no-store" };
 const sendTo = (path: string) => new Response(null, { status: 303, headers: { ...headers, Location: path } });
@@ -18,9 +19,7 @@ export async function GET() {
       },
     });
   } catch (error) {
-    // Never the message, which could quote the learner.
-    const { code, name } = error as Error & { code?: string | number };
-    console.error("Download of a learner's data failed:", code ?? name);
+    logFault("Download of a learner's data failed:", error);
     return sendTo("/account?download=failed");
   }
 }

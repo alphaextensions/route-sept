@@ -220,7 +220,7 @@ html[data-signed-in] .site-nav-link[aria-current] {
   }
   /* The end of the page, and whatever has the focus, stay above the bar. */
   html[data-signed-in] {
-    scroll-padding-bottom: 5.5rem;
+    scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
   }
   html[data-signed-in] body:not(:has([data-in-test])) {
     padding-bottom: calc(4.125rem + env(safe-area-inset-bottom));

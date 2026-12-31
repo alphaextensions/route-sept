@@ -134,6 +134,26 @@ test.describe("today", () => {
     await expect(region(page, "If you want more").getByRole("link")).toHaveAttribute("href", "/learn/m02-l1");
   });
 
+  test("a finished course has its own words: well done, and what to do now", async ({ page }) => {
+    const email = await learner(page);
+    givePremium(email);
+    const ids = outline.modules.flatMap(({ id, lessons }) => [...lessons.map((lesson) => lesson.id), `${id}-check`]);
+    await Promise.all(ids.map((id) => finish(page, id)));
+    await page.reload();
+    const done = region(page, "You have finished the course");
+    await expect(done).toContainText("come back tomorrow.");
+    await expect(done.getByRole("link", { name: "See my progress" })).toHaveAttribute("href", "/progress");
+    await expect(main(page)).not.toContainText("enough for today");
+    await expect(main(page)).not.toContainText(/score|guarantee|you will pass|ready for/i);
+    await checkAccessibility(page, "today, course finished");
+    skipSpeaking(email);
+    // Phrases that are due still come first.
+    addPhrases(email, [{ fr: "Une phrase de plus.", en: "One more phrase.", due: today() }]);
+    await page.reload();
+    await expect(lead(page)).toContainText("Review 1 phrase");
+    await expect(done).toBeVisible();
+  });
+
   test("the test under way can be carried on", async ({ page }) => {
     const email = await learner(page, "/start");
     await button(page, "Start with listening").click();
@@ -249,6 +269,133 @@ test.describe("review", () => {
     await expect(lead(page)).toContainText("Review 1 phrase");
   });
 
+  test.describe("on another day", () => {
+    test.use({ timezoneId: "UTC" });
+    const DAY = 86_400_000;
+    const utc = (offset: number) => new Date(Date.now() + offset * DAY).toISOString().slice(0, 10);
+    /** The tab is shown again, on this day. */
+    const comeBack = async (page: Page, offset: number) => {
+      await page.clock.setFixedTime(Date.now() + offset * DAY);
+      await page.evaluate(() => void document.dispatchEvent(new Event("visibilitychange")));
+    };
+
+    test("a review left open overnight has the new day's phrases in the morning", async ({ page }) => {
+      const email = await learner(page, "/account");
+      addPhrases(email, [{ ...three[0], due: utc(-1) }, { ...three[1], due: utc(0) }]);
+      await page.clock.setFixedTime(Date.now() - DAY);
+      await page.goto("/review");
+      await expect(main(page)).toContainText("Phrase 1 of 1");
+      await button(page, "Show me").click();
+      await button(page, "Finish the review").click();
+      await expect(main(page)).toContainText("Review done");
+      await expect.poll(() => reviewOf(email)[three[0].fr]).toBe(utc(0));
+      // The same evening its end stays.
+      await comeBack(page, -1);
+      await expect(main(page)).toContainText("Review done");
+      await comeBack(page, 0);
+      await expect(main(page)).toContainText("Phrase 1 of 2");
+    });
+
+    test("nothing to review becomes a review when its day comes", async ({ page }) => {
+      const email = await learner(page, "/account");
+      addPhrases(email, [{ ...three[0], due: utc(0) }]);
+      await page.clock.setFixedTime(Date.now() - DAY);
+      await page.goto("/review");
+      await expect(main(page)).toContainText("Nothing to review today");
+      await comeBack(page, 0);
+      await expect(main(page)).toContainText("Phrase 1 of 1");
+    });
+
+    test("an answer after midnight counts from the new day", async ({ page }) => {
+      const email = await learner(page, "/account");
+      addPhrases(email, three.slice(0, 2).map((phrase, i) => ({ ...phrase, due: utc(i - 3) })));
+      await page.clock.setFixedTime(Date.now() - DAY);
+      await page.goto("/review");
+      await button(page, "Show me").click();
+      await button(page, "Next phrase").click();
+      await box(page).fill("je dois");
+      await comeBack(page, 0);
+      // What was being typed is still there.
+      await expect(box(page)).toHaveValue("je dois");
+      await button(page, "Show me").click();
+      await button(page, "Finish the review").click();
+      await expect.poll(() => reviewOf(email)).toEqual({ [three[0].fr]: utc(0), [three[1].fr]: utc(1) });
+    });
+  });
+
+  test("Review in the bar, pressed on the review itself, looks again", async ({ page }) => {
+    const email = await learner(page, "/account");
+    addPhrases(email, [{ ...three[0], due: today() }, { ...three[1], due: today() }]);
+    await page.goto("/review");
+    const again = page.getByRole("navigation", { name: "Your pages" }).getByRole("link", { name: "Review" });
+    await box(page).fill("j'arr");
+    const looked = page.waitForResponse((response) => response.url().includes("/review") && response.request().method() === "GET");
+    await again.click();
+    await looked;
+    // Not in the middle of one.
+    await expect(box(page)).toHaveValue("j'arr");
+    for (const name of ["Next phrase", "Finish the review"]) {
+      await button(page, "Show me").click();
+      await button(page, name).click();
+    }
+    await expect(main(page)).toContainText("Review done");
+    await expect.poll(() => Object.values(reviewOf(email))).toEqual([inDays(1), inDays(1)]);
+    await again.click();
+    await expect(main(page)).toContainText("Nothing to review today");
+    addPhrases(email, [{ ...three[2], due: today() }]);
+    await again.click();
+    await expect(main(page)).toContainText("Phrase 1 of 1");
+  });
+
+  test("answers left unsent are kept on the device and sent from the daily page", async ({ page }) => {
+    const email = await learner(page, "/account");
+    addPhrases(email, three.slice(0, 2).map((phrase) => ({ ...phrase, due: today() })));
+    await page.goto("/review");
+    await page.route("**/api/review/**", (route) => route.abort());
+    for (const name of ["Next phrase", "Finish the review"]) {
+      await button(page, "Show me").click();
+      await button(page, name).click();
+    }
+    // Opened again, it doesn't ask what was answered.
+    await page.goto("/review");
+    await expect(main(page)).toContainText("Your answers from the review are safe on this device");
+    await expect(main(page)).toContainText("You have answered 2 phrases, and nothing else is due.");
+    expect(Object.values(reviewOf(email))).toEqual([today(), today()]);
+    await page.unroute("**/api/review/**");
+    await page.goto("/today");
+    await expect.poll(() => Object.values(reviewOf(email))).toEqual([inDays(1), inDays(1)]);
+    await expect(page.getByRole("link", { name: "Start the review" })).toHaveCount(0);
+  });
+
+  test("Today is right even when the last answer is slow to arrive", async ({ page }) => {
+    const email = await learner(page, "/account");
+    addPhrases(email, [{ ...three[0], due: today() }]);
+    await page.goto("/review");
+    await page.route("**/api/review/**", async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 1_500));
+      await route.continue();
+    });
+    await button(page, "Show me").click();
+    await button(page, "Finish the review").click();
+    await page.getByRole("link", { name: "Back to today" }).click();
+    await expect(page).toHaveURL("/today");
+    await expect(page.getByRole("link", { name: "Start the review" })).toHaveCount(0);
+    await expect(main(page)).toContainText(outline.modules[0].lessons[0].title);
+  });
+
+  test("after a wrong answer to a long phrase the way on is in sight", async ({ page }) => {
+    const email = await learner(page, "/account");
+    const long = { fr: "Même si je comprends cet argument, je ne suis pas tout à fait convaincu par sa conclusion.", en: "Even though I understand that argument, I'm not entirely convinced by its conclusion." };
+    addPhrases(email, [{ ...long, due: inDays(-1) }, { ...three[0], due: today() }]);
+    await page.goto("/review");
+    await box(page).fill("Même si je comprends, je ne suis pas d'accord avec sa conclusion");
+    await button(page, "Check").click();
+    await expect(result(page)).toBeFocused();
+    const next = (await button(page, "Next phrase").boundingBox())!;
+    const bar = (await page.getByRole("navigation", { name: "Your pages" }).boundingBox())!;
+    expect(next.y + next.height).toBeLessThanOrEqual(bar.y);
+  });
+
   test("answers given without a connection are sent when it returns", async ({ page }) => {
     const email = await learner(page, "/account");
     addPhrases(email, three.slice(0, 2).map((phrase) => ({ ...phrase, due: today() })));
@@ -258,7 +405,7 @@ test.describe("review", () => {
       await button(page, "Show me").click();
       await button(page, name).click();
     }
-    await expect(main(page)).toContainText("No connection right now. Keep this page open");
+    await expect(main(page)).toContainText("No connection right now. Your answers from the review are safe on this device");
     await page.unroute("**/api/review/**");
     await page.evaluate(() => void dispatchEvent(new Event("online")));
     await expect.poll(() => Object.values(reviewOf(email))).toEqual([inDays(1), inDays(1)]);
@@ -280,6 +427,22 @@ test.describe("review", () => {
     await expect(main(page)).toContainText("3 phrases more are waiting.");
     await page.getByRole("link", { name: "Review 3 more" }).click();
     await expect(main(page)).toContainText("Phrase 1 of 3");
+  });
+
+  test("with a long queue and no connection, the others come once the answers are sent", async ({ page }) => {
+    const email = await learner(page, "/account");
+    addPhrases(email, Array.from({ length: 16 }, (_, i) => ({ fr: `Phrase ${i}`, en: `Sentence ${i}`, due: today() })));
+    await page.goto("/review");
+    await page.route("**/api/review/**", (route) => route.abort());
+    for (let i = 0; i < 15; i++) {
+      await button(page, "Show me").click();
+      await button(page, i < 14 ? "Next phrase" : "Finish the review").click();
+    }
+    await page.goto("/review");
+    await expect(main(page)).toContainText("You have answered 15 phrases. 1 phrase more can come once your answers are sent.");
+    await page.unroute("**/api/review/**");
+    await page.evaluate(() => void dispatchEvent(new Event("online")));
+    await expect(main(page)).toContainText("Phrase 1 of 1");
   });
 
   test("before the first lesson it says where phrases come from", async ({ page }) => {

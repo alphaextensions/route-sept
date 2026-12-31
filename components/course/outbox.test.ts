@@ -37,9 +37,15 @@ const api = (lesson: string) => ({
     return texts[`${lesson} ${step}`] ?? kept;
   },
 });
+const reviews: [string, object][] = [];
+async function review(card: string, answer: object) {
+  if (down) throw down;
+  if (card === "gone") throw new ApiError("missing");
+  reviews.push([card, answer]);
+}
 function open(...now: Parameters<ReturnType<typeof createOutbox>["start"]>) {
   const onSent = vi.fn();
-  const outbox = createOutbox({ storage, api, onSent });
+  const outbox = createOutbox({ storage, api, review, onSent });
   outbox.start(...now);
   boxes.push(outbox);
   return { outbox, onSent };
@@ -65,6 +71,7 @@ beforeEach(() => {
   down = null;
   texts = {};
   saves = [];
+  reviews.length = 0;
 });
 afterEach(() => {
   boxes.splice(0).forEach((box) => box.stop());
@@ -145,6 +152,7 @@ test("a lesson that is locked by now is asked once, and stays unsent", async () 
   const asked: string[] = [];
   const outbox = createOutbox({
     storage,
+    review,
     api: (lesson) => ({
       ...api(lesson),
       save: async (input) => {
@@ -166,6 +174,7 @@ test("an answer given in another tab while its lesson is on its way is not taken
   let first = true;
   const outbox = createOutbox({
     storage,
+    review,
     api: (lesson) => ({
       ...api(lesson),
       async save(input) {
@@ -180,4 +189,54 @@ test("an answer given in another tab while its lesson is on its way is not taken
   await settle();
   expect(saves.map(([, { step }]) => step)).toEqual([4, 5]);
   expect(outbox.getState().unsent).toBe(false);
+});
+
+const KNOWN = { remembered: true, day: "2026-03-01" };
+
+test("answers of a review are kept on the device until the server has them", async () => {
+  down = new ApiError("unreachable");
+  const { outbox, onSent } = open();
+  storage.setItem("review:a", JSON.stringify(KNOWN));
+  storage.setItem("review:b", JSON.stringify({ ...KNOWN, remembered: false }));
+  outbox.look();
+  await settle();
+  expect(outbox.getState().unsent).toBe(true);
+  expect(outbox.getState().items.find(({ notice }) => notice)).toEqual({ lesson: null, step: null, notice: "unreachable", conflict: false });
+  // The page is left, and another one of the course is opened later.
+  outbox.stop();
+  expect(storage.keys().sort()).toEqual(["review:a", "review:b"]);
+  expect(onSent).not.toHaveBeenCalled();
+  down = null;
+  const later = open();
+  await settle();
+  expect(reviews.sort()).toEqual([["a", KNOWN], ["b", { ...KNOWN, remembered: false }]]);
+  expect(later.outbox.getState()).toEqual({ unsent: false, items: [] });
+  expect(storage.keys()).toEqual([]);
+  expect(later.onSent).toHaveBeenCalledTimes(1);
+});
+
+test("an answer to a phrase that is gone is let go, and one that can't be read too", async () => {
+  storage.setItem("review:gone", JSON.stringify(KNOWN));
+  storage.setItem("review:broken", "{");
+  storage.setItem("review:c", JSON.stringify(KNOWN));
+  const { outbox } = open();
+  await settle();
+  expect(reviews).toEqual([["c", KNOWN]]);
+  expect(outbox.getState()).toEqual({ unsent: false, items: [] });
+});
+
+test("without a connection one request is enough to know it", async () => {
+  for (const card of ["a", "b", "c"]) storage.setItem(`review:${card}`, JSON.stringify(KNOWN));
+  const asked: string[] = [];
+  const outbox = createOutbox({
+    storage, api,
+    async review(card) {
+      asked.push(card);
+      throw new ApiError("unreachable");
+    },
+  });
+  outbox.start();
+  boxes.push(outbox);
+  await settle();
+  expect(asked).toHaveLength(1);
 });

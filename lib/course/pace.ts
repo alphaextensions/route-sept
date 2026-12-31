@@ -3,9 +3,11 @@ import { MINUTES_PER_LESSON, type Plan } from "./plan";
 
 /**
  * How the lessons left fit before the exam, in plain words. It speaks of lessons and time only, never of a result.
- * `testDate` as YYYY-MM-DD.
+ * `testDate` as YYYY-MM-DD. `dailyMinutes`: what the learner planned, if they did.
  */
-export function paceText({ pace, daysLeft, lessonsLeft: left, lockedLeft, perWeek }: Plan, testDate: string | null): string {
+export function paceText(
+  { pace, daysLeft, lessonsLeft: left, lockedLeft, perWeek }: Plan, testDate: string | null, dailyMinutes: number | null,
+): string {
   if (testDate === null) return "Add your exam date, and this page tells you how many lessons a week to plan.";
   if (pace === "past" || daysLeft === null) {
     return `Your exam date, ${formatDay(testDate, "UTC")}, has passed. If you plan to take the exam again, set the new date and the plan follows.`;
@@ -23,10 +25,14 @@ export function paceText({ pace, daysLeft, lessonsLeft: left, lockedLeft, perWee
   if (pace === "ahead") {
     return `${exam} ${week === 1 ? "One lesson a week is" : `${week} lessons a week are`} enough to finish the ${left} that are left, so you have time to spare.${only}`;
   }
+  // Up to the next five minutes.
+  const minutes = Math.ceil((week * MINUTES_PER_LESSON) / 7 / 5) * 5;
+  const over = dailyMinutes !== null && minutes > dailyMinutes
+    ? ` That is more than the ${dailyMinutes} minutes a day you planned: you can change them on the account page.`
+    : "";
   if (pace === "on-track") {
-    // Up to the next five minutes.
-    const minutes = Math.ceil((week * MINUTES_PER_LESSON) / 7 / 5) * 5;
-    return `${exam} ${week} lessons a week, about ${minutes} minutes a day, finish the ${left} that are left in time.${only}`;
+    return `${exam} ${week} lessons a week, about ${minutes} minutes a day, finish the ${left} that are left in time.${over}${only}`;
   }
-  return `${exam} Finishing all ${left} lessons left would take ${week} a week, which is a lot. You don’t have to finish them all: go in order, and every one you do is practice that counts.${only}`;
+  const time = over ? `, about ${minutes} minutes a day.${over}` : ", which is a lot.";
+  return `${exam} Finishing all ${left} lessons left would take ${week} a week${time} You don’t have to finish them all: go in order, and every one you do is practice that counts.${only}`;
 }
