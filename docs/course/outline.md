@@ -74,7 +74,7 @@ Talk about yourself, then lead an exchange by asking good questions.
 
 Grammar · B2 · Premium
 
-The structures that make an opinion sound like NCLC 7: subjunctive, conditional and connectors.
+The structures a clear, nuanced opinion needs at this level: subjunctive, conditional and connectors.
 
 1. **The subjunctive you really need.** You can use the subjunctive after «il faut que», «bien que», «pour que» and verbs of wish or doubt.
 2. **Conditional and «si».** You can make polite requests and talk about what would happen with «si».

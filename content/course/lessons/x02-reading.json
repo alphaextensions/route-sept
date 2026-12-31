@@ -1,0 +1,590 @@
+{
+  "id": "x02-reading",
+  "steps": [
+    {
+      "id": "q1",
+      "type": "read",
+      "kind": "Notice",
+      "text": "CINÉMA DES PLAINES\n\nLes portes de la salle ferment au début de chaque film. Personne ne peut entrer après, même avec un billet.\n\nVous êtes en retard ? Gardez votre billet : il est valable pour le film suivant, s'il reste des places. Les billets ne sont pas remboursés.",
+      "question": "Que peut faire une personne qui arrive en retard ?",
+      "options": [
+        "Attendre le film suivant",
+        "Entrer sans faire de bruit",
+        "Demander un remboursement",
+        "Acheter un autre billet"
+      ],
+      "answer": 0,
+      "why": "The ticket «est valable pour le film suivant», if there are seats left. Once the film has started «Personne ne peut entrer», and tickets «ne sont pas remboursés». The same ticket is used, so there is no need for another one."
+    },
+    {
+      "id": "q2",
+      "type": "read",
+      "kind": "Message",
+      "text": "Salut Omar,\n\nJe ne pourrai pas tenir la caisse à la vente de garage de l'immeuble samedi matin : mon fils a un tournoi à Lethbridge. Est-ce que tu peux me remplacer de 9 h à midi ? Sonia s'occupe des affiches, et moi, je viendrai ranger les tables à 16 h, comme prévu.\n\nRéponds-moi avant jeudi. Merci !\n\nClaire",
+      "question": "Que demande Claire à Omar ?",
+      "options": [
+        "De tenir la caisse à sa place",
+        "De ranger les tables à 16 h",
+        "De s'occuper des affiches",
+        "D'emmener son fils au tournoi"
+      ],
+      "answer": 0,
+      "why": "Claire cannot «tenir la caisse» and asks «Est-ce que tu peux me remplacer». The posters are Sonia's job, and Claire will put away the tables herself: «moi, je viendrai ranger les tables»."
+    },
+    {
+      "id": "q3",
+      "type": "read",
+      "kind": "Course ad",
+      "text": "COURS DE VIOLON TRADITIONNEL AU CAP-BRETON\n\nVous n'avez jamais tenu un violon ? Ce cours est pour vous !\n\nDix leçons en petit groupe, le mercredi à 19 h. Nous vous prêtons un instrument pendant toute la session. Prix : 120 $, livre de musique compris.\n\nCours réservé aux personnes de 16 ans et plus.",
+      "question": "Quelle est la condition pour suivre ce cours ?",
+      "options": [
+        "Avoir au moins 16 ans",
+        "Avoir déjà joué du violon",
+        "Apporter son instrument",
+        "Acheter un livre de musique"
+      ],
+      "answer": 0,
+      "why": "The course is «réservé aux personnes de 16 ans et plus». Everything else is taken care of: beginners are welcome, «Nous vous prêtons un instrument», and the book is «compris» in the price."
+    },
+    {
+      "id": "q4",
+      "type": "read",
+      "kind": "Park notice",
+      "text": "PARC PROVINCIAL : FEUX INTERDITS\n\nEn raison du temps très sec, tous les feux de bois sont interdits, même aux endroits aménagés pour les campeurs.\n\nLes petits réchauds à gaz restent autorisés pour préparer les repas. Ne les laissez jamais allumés sans surveillance.\n\nAmende possible : 1 000 $.",
+      "question": "Qu'est-ce que les campeurs ont le droit de faire ?",
+      "options": [
+        "Cuisiner sur un petit réchaud à gaz",
+        "Faire un feu aux endroits aménagés",
+        "Laisser un réchaud allumé la nuit",
+        "Brûler du bois pour préparer un repas"
+      ],
+      "answer": 0,
+      "why": "«Les petits réchauds à gaz restent autorisés» for cooking. Wood fires are banned «même aux endroits aménagés», so the camp's own fire pits are no exception."
+    },
+    {
+      "id": "q5",
+      "type": "read",
+      "kind": "Email",
+      "text": "Bonjour Monsieur Haddad,\n\nVotre rendez-vous avec notre conseillère en emploi est confirmé : mardi 8 avril à 10 h 30, à notre bureau de Charlottetown.\n\nApportez votre CV et une pièce d'identité. Vos diplômes ne sont pas nécessaires cette fois : nous les regarderons au deuxième rendez-vous.\n\nSi vous avez besoin d'un interprète, appelez-nous avant vendredi.",
+      "question": "Que doit apporter M. Haddad mardi ?",
+      "options": [
+        "Son CV et une pièce d'identité",
+        "Son CV et ses diplômes",
+        "Une pièce d'identité et ses diplômes",
+        "Son CV et le nom d'un interprète"
+      ],
+      "answer": 0,
+      "why": "The email says «Apportez votre CV et une pièce d'identité». The diplomas are for later: «nous les regarderons au deuxième rendez-vous». An interpreter is something he may ask for by phone."
+    },
+    {
+      "id": "q6",
+      "type": "read",
+      "kind": "Registration form",
+      "text": "CLUB DE MARCHE : FICHE D'INSCRIPTION\n\nNom : Aïcha Benali\nDisponibilités : samedi et dimanche, l'après-midi seulement\nDistance maximale : 5 km\nExpérience : débutante\nRemarque : je viens toujours avec mon chien. Il est petit et très calme.",
+      "question": "Quelle sortie convient à Aïcha ?",
+      "options": [
+        "Samedi à 14 h : 4 km, chiens acceptés",
+        "Dimanche à 9 h : 3 km, chiens acceptés",
+        "Dimanche à 13 h : 12 km, chiens acceptés",
+        "Samedi à 15 h : 5 km, chiens interdits"
+      ],
+      "answer": 0,
+      "why": "The Saturday walk at 2 p.m. fits every line of the form: it is in «l'après-midi», it is under «5 km», and she can bring her dog. Each of the other walks breaks one condition: one is in the morning, one is too long, and one refuses dogs, although she comes «toujours avec mon chien»."
+    },
+    {
+      "id": "q7",
+      "type": "read",
+      "kind": "Message from a building manager",
+      "text": "Bonjour,\n\nLa porte de l'immeuble aura une nouvelle serrure le 30 juin. Votre badge est déjà dans votre boîte aux lettres.\n\nDès que vous l'avez, présentez-le une fois au lecteur du garage : il ouvrira ensuite toutes les portes. Le 1er juillet, remettez votre ancienne clé au concierge.\n\nVous n'avez pas besoin de passer au bureau.",
+      "question": "Comment faut-il activer le nouveau badge ?",
+      "options": [
+        "En le présentant au lecteur du garage",
+        "En rendant l'ancienne clé au concierge",
+        "En allant voir un employé au bureau",
+        "En le laissant dans la boîte aux lettres"
+      ],
+      "answer": 0,
+      "why": "«présentez-le une fois au lecteur du garage» is the step after which the badge «ouvrira ensuite toutes les portes». Giving back the old key comes later and activates nothing. The mailbox is where the badge is waiting, and there is no need to go to the office."
+    },
+    {
+      "id": "q8",
+      "type": "read",
+      "kind": "Short news item",
+      "text": "Un réveil avec une vraie voix\n\nREGINA – Denise Fortier, une infirmière à la retraite, se lève toujours à cinq heures. Alors, elle en fait profiter les autres. Chaque matin, elle téléphone à une quinzaine de personnes qui n'entendent pas leur réveil. Elle leur dit bonjour, leur donne la météo et attend d'être sûre qu'elles sont debout. Elle ne demande pas d'argent, mais on lui offre souvent des confitures.",
+      "question": "Que fait Denise Fortier ?",
+      "options": [
+        "Elle réveille des gens par téléphone.",
+        "Elle soigne des malades chez eux.",
+        "Elle présente la météo à la radio.",
+        "Elle vend des confitures."
+      ],
+      "answer": 0,
+      "why": "She calls people «qui n'entendent pas leur réveil» and waits until «elles sont debout». She was a nurse, but she is now «à la retraite». The weather is only part of the call, and the jam is a present from the people she wakes, not something she sells."
+    },
+    {
+      "id": "q9",
+      "type": "read",
+      "kind": "Postcard",
+      "text": "Chère Lucie,\n\nNous voilà à Terre-Neuve ! Hier, on devait voir les icebergs en bateau, mais avec le brouillard, le capitaine a tout annulé. On a passé la journée au musée, et Paul a adoré. La sortie est reportée à demain, alors on garde l'hôtel une nuit de plus. On rentrera donc jeudi.\n\nBises,\nInès",
+      "question": "Pourquoi Inès et Paul restent-ils une nuit de plus ?",
+      "options": [
+        "Pour faire leur sortie en bateau",
+        "Pour retourner au musée",
+        "Parce que leur vol est annulé",
+        "Parce que Paul adore leur hôtel"
+      ],
+      "answer": 0,
+      "why": "«La sortie est reportée à demain, alors on garde l'hôtel»: they stay for the boat trip. What the captain «a tout annulé» was that trip, not a flight, and what Paul loved was the museum."
+    },
+    {
+      "id": "q10",
+      "type": "read",
+      "kind": "Price list",
+      "text": "MUSÉE DU CHEMIN DE FER : TARIFS\n\nAdultes : 14 $\nÉtudiants, avec une carte : 9 $\nEnfants de 6 à 17 ans : 6 $\nEnfants de 5 ans et moins : gratuit\nPersonnes arrivées au Canada depuis moins d'un an, avec une preuve : gratuit\n\nLe premier jeudi du mois, à partir de 17 h, l'entrée est à 5 $ pour les adultes et les étudiants.",
+      "question": "Qui peut entrer sans payer ?",
+      "options": [
+        "Une femme au Canada depuis six mois, avec une preuve",
+        "Un étudiant de 20 ans, avec sa carte",
+        "Un enfant de 8 ans, avec ses parents",
+        "Un homme de 40 ans, le premier jeudi du mois"
+      ],
+      "answer": 0,
+      "why": "Six months is «moins d'un an», so with proof her entry is free. The first Thursday is cheaper but not free: «l'entrée est à 5 $». Free entry for children stops at 5 years old."
+    },
+    {
+      "id": "q11",
+      "type": "read",
+      "kind": "Email from a college",
+      "text": "Objet : votre demande d'admission\n\nBonjour,\n\nNous avons bien reçu votre demande pour le programme de soins dentaires, votre relevé de notes et votre paiement.\n\nCependant, la traduction du relevé n'est pas signée par un traducteur agréé. Veuillez nous envoyer une version signée avant le 15 mars. Après cette date, nous ne pourrons plus étudier votre demande pour l'automne : il faudra attendre la session d'hiver.",
+      "question": "Quel est le problème avec cette demande ?",
+      "options": [
+        "La traduction n'est pas officielle.",
+        "Le relevé de notes est absent.",
+        "Les frais ne sont pas payés.",
+        "La date limite est dépassée."
+      ],
+      "answer": 0,
+      "why": "The translation «n'est pas signée par un traducteur agréé», so it is not official. The transcript and the payment have arrived: «Nous avons bien reçu». The deadline is still ahead, since a new version can be sent «avant le 15 mars»."
+    },
+    {
+      "id": "q12",
+      "type": "read",
+      "kind": "Casting notice",
+      "text": "ON CHERCHE DES FIGURANTS\n\nUn film sera tourné à Saint-Jean en août. Vous avez plus de 60 ans et une journée de libre ? Venez jouer les clients d'un vieux café !\n\nPas besoin d'être comédien ni d'apprendre un texte : vous boirez du thé et vous parlerez avec vos voisins de table. La journée est payée, et le repas est offert.\n\nInscription avant le 20 juin, à l'hôtel de ville.",
+      "question": "À qui s'adresse cette annonce ?",
+      "options": [
+        "À des personnes de plus de 60 ans",
+        "À des comédiens professionnels",
+        "À des serveurs qui cherchent un emploi",
+        "Aux clients habituels d'un café"
+      ],
+      "answer": 0,
+      "why": "The notice speaks to people who «avez plus de 60 ans» and have a free day. Acting experience is not needed: «Pas besoin d'être comédien». The café is only the scene of the film: they will play its customers, not work there, and nobody has to be a real customer."
+    },
+    {
+      "id": "q13",
+      "type": "read",
+      "kind": "Short news item",
+      "text": "Une lettre arrivée très en retard\n\nVICTORIA – Dans un roman acheté 2 $ à une vente de charité, Samuel Roy a trouvé une lettre de 1968, jamais envoyée. Une jeune femme y annonçait à sa sœur qu'elle partait vivre au Yukon.\n\nSamuel a publié une photo de l'enveloppe en ligne, dans un groupe d'anciens habitants du quartier. Trois jours plus tard, quelqu'un reconnaissait le nom de la sœur, aujourd'hui âgée de 82 ans. « Je savais tout, dit-elle en riant : elle m'avait téléphoné ! Mais je suis contente de lire enfin sa lettre. »",
+      "question": "Comment Samuel a-t-il retrouvé la sœur ?",
+      "options": [
+        "Avec l'aide d'un groupe en ligne",
+        "En téléphonant à quelqu'un au Yukon",
+        "En écrivant à l'adresse de l'enveloppe",
+        "En interrogeant les vendeurs du livre"
+      ],
+      "answer": 0,
+      "why": "He posted a photo «en ligne, dans un groupe d'anciens habitants», and a member «reconnaissait le nom de la sœur». The phone call in the text is an old one, between the two sisters. He showed the envelope but did not write to its address."
+    },
+    {
+      "id": "q14",
+      "type": "read",
+      "kind": "Article",
+      "text": "De la cuisine à la grande table\n\nUn dimanche sur deux, la cuisine d'une école de Brandon, au Manitoba, sent le cumin et le pain chaud. Des étudiants y préparent un repas avec des retraités du quartier.\n\nAu départ, l'organisme voulait surtout aider les étudiants à manger à petit prix. « Très vite, nous avons vu que personne ne venait pour économiser, raconte la coordonnatrice. Les gens restaient deux heures après le dessert ! »\n\nAutour des casseroles, on échange des adresses, on corrige un CV, on organise un covoiturage. Deux participants ont même trouvé un emploi grâce à quelqu'un rencontré en épluchant des carottes. L'équipe en a tiré la leçon : « Économies en cuisine » s'appelle désormais « La grande table ».",
+      "question": "Pourquoi le projet a-t-il changé de nom ?",
+      "options": [
+        "Les gens y viennent surtout pour se rencontrer.",
+        "Les repas y coûtent maintenant plus cher.",
+        "Il sert désormais surtout à trouver un emploi.",
+        "Il s'est ouvert aux retraités du quartier."
+      ],
+      "answer": 0,
+      "why": "The old name was about saving money, but «personne ne venait pour économiser»: people stayed long after the meal to talk and help each other. Two jobs were found that way, which is a bonus rather than the aim. The retired neighbours cook with the students, but nothing says that they joined later or that the name changed for them."
+    },
+    {
+      "id": "q15",
+      "type": "read",
+      "kind": "Personal account",
+      "text": "J'ai enseigné l'histoire pendant onze ans à Red Deer. J'aimais mes élèves et je gagnais bien ma vie. Quand je me suis inscrite en charpenterie, à 38 ans, mes amis ont donc cru à une crise. Certains disaient que j'en avais assez des corrections, d'autres que je m'ennuyais.\n\nEn fait, tout a commencé par l'escalier de ma maison, que j'ai refait seule un été. Chaque soir, je pouvais monter sur mon travail de la journée. Dans une classe, on ne sait qu'au bout de dix ans si l'on a servi à quelque chose, et encore ! C'est cela qui me manquait : voir, toucher, finir.\n\nAujourd'hui, je suis apprentie. Je gagne moins et j'ai mal au dos, mais je dors bien.",
+      "question": "Qu'est-ce qui a poussé cette femme à changer de métier ?",
+      "options": [
+        "Le besoin de voir le résultat de son travail",
+        "La fatigue causée par les corrections",
+        "L'envie d'avoir un meilleur salaire",
+        "L'ennui qu'elle ressentait en classe"
+      ],
+      "answer": 0,
+      "why": "«C'est cela qui me manquait : voir, toucher, finir»: with the staircase she could see each day's work at once. Marking and boredom are guesses made by her friends, and «En fait» sets them aside. She now earns less."
+    },
+    {
+      "id": "q16",
+      "type": "read",
+      "kind": "Email from a bus company",
+      "text": "Objet : votre réclamation du 4 janvier\n\nMadame Lavoie,\n\nVotre autobus entre Moncton et Fredericton est arrivé avec cinq heures de retard, et nous comprenons votre mécontentement.\n\nLa police ayant fermé la route à cause de la tempête, nous ne sommes pas tenus de rembourser votre billet. En revanche, notre chauffeur aurait dû vous dire combien de temps vous alliez attendre, et il ne l'a pas fait. C'est pourquoi nous vous offrons un bon de 30 $, valable un an sur toutes nos lignes.\n\nQuant à la chambre d'hôtel que vous avez dû prendre, envoyez-nous la facture : notre assureur étudiera votre demande.\n\nLe service à la clientèle",
+      "question": "Pourquoi la compagnie offre-t-elle un bon à Mme Lavoie ?",
+      "options": [
+        "Le chauffeur ne l'a pas bien informée.",
+        "Son autobus a eu cinq heures de retard.",
+        "Son billet n'a finalement pas servi.",
+        "Elle a dû payer une chambre d'hôtel."
+      ],
+      "answer": 0,
+      "why": "«C'est pourquoi» refers to the sentence before it: the driver «aurait dû vous dire combien de temps vous alliez attendre». The delay itself gives no right to money, because the police closed the road. The hotel is a separate request, for the insurer."
+    },
+    {
+      "id": "q17",
+      "type": "read",
+      "kind": "Article",
+      "text": "Quatre minutes d'avance\n\nDepuis toujours, l'horloge de la vieille gare avançait de quatre minutes. L'automne dernier, un horloger de passage l'a réglée gratuitement, et la Ville l'a remercié.\n\nDeux semaines plus tard, les plaintes arrivaient. La Ville a d'abord cru à de la nostalgie. Mais une employée a remarqué que les lettres venaient presque toutes de gens qui prennent l'autobus de 7 h 40, devant la gare. Ils savaient que l'horloge avançait, mais ils n'y pensaient plus. « On courait un peu, et on arrivait juste à temps », raconte l'un d'eux. Depuis la réparation, une dizaine de personnes avaient raté leur autobus.\n\nL'horloger est donc revenu. L'horloge avance de nouveau de quatre minutes, et une petite plaque l'explique aux visiteurs.",
+      "question": "Pourquoi l'horloge avance-t-elle de nouveau ?",
+      "options": [
+        "Des voyageurs manquaient leur autobus.",
+        "Des habitants regrettaient une vieille tradition.",
+        "L'horloger avait mal fait la réparation.",
+        "Les visiteurs aimaient cette curiosité."
+      ],
+      "answer": 0,
+      "why": "Since the repair, «une dizaine de personnes avaient raté leur autobus», and «donc» links this to the clockmaker's return. Nostalgia was only the city's first idea: «La Ville a d'abord cru à de la nostalgie». The repair itself was correct, and the visitors appear only at the end, because of the plaque."
+    },
+    {
+      "id": "q18",
+      "type": "read",
+      "kind": "Exhibition review",
+      "text": "Fils et mémoire\n\nL'exposition réunit soixante courtepointes cousues entre 1880 et 1960 dans des villages acadiens du Nouveau-Brunswick. Les pièces sont superbes, et l'éclairage, très doux, protège leurs couleurs fragiles. On s'arrête longtemps devant une couverture faite de vieilles chemises de pêcheurs.\n\nMais à côté de chaque œuvre, on ne lit qu'une date et un nom de village. Qui étaient ces femmes ? Pour qui cousaient-elles ? Le visiteur n'en saura rien, à moins de prendre le guide audio, qui coûte 8 $ en plus du billet.\n\nAllez-y pour le plaisir des yeux. Pour l'histoire, passez d'abord à la bibliothèque.",
+      "question": "Que regrette l'auteur de la critique ?",
+      "options": [
+        "Le peu d'informations près des œuvres",
+        "La faible lumière dans les salles",
+        "Le nombre trop réduit de pièces exposées",
+        "Le mauvais état des tissus anciens"
+      ],
+      "answer": 0,
+      "why": "Next to each work, «on ne lit qu'une date et un nom de village», and the reviewer's questions stay without an answer. The soft lighting is praised, because it «protège leurs couleurs fragiles»."
+    },
+    {
+      "id": "q19",
+      "type": "read",
+      "kind": "Science article",
+      "text": "Un béton qui se soigne\n\nTôt ou tard, le béton se fissure. À l'Institut des Trois-Rives, une équipe d'ingénieurs a donc mis au point un béton qui contient des bactéries endormies. Quand l'eau pénètre dans une petite fente, elles se réveillent et fabriquent du calcaire, qui la referme.\n\nDans les essais de l'équipe, ce béton est aussi solide que l'autre. Il coûte plus cher, mais, pour un tunnel ou un pont difficile à réparer, la dépense peut se justifier, estime la directrice du projet.\n\nReste une question que les premiers essais, menés à vingt degrés, ne posaient pas. L'hiver dernier, l'équipe a laissé des blocs dehors. Au froid, ses bactéries travaillaient à peine. Or c'est justement quand l'eau gèle que les fentes s'élargissent. L'institut cherche donc une espèce habituée aux basses températures.",
+      "question": "Quelle est la principale limite de ce béton ?",
+      "options": [
+        "Il se répare mal par temps froid.",
+        "Il est moins solide que le béton ordinaire.",
+        "Il s'abîme dès que l'eau y pénètre.",
+        "Il coûte trop cher pour être utile."
+      ],
+      "answer": 0,
+      "why": "«Au froid, ses bactéries travaillaient à peine», although the cracks get wider «quand l'eau gèle». In the team's tests the concrete is «aussi solide que l'autre», and water is what wakes the bacteria up. The higher price is admitted, but for some structures «la dépense peut se justifier»."
+    },
+    {
+      "id": "q20",
+      "type": "read",
+      "kind": "Magazine article",
+      "text": "Un restaurant invisible\n\nQuand Rosa a ouvert son petit restaurant chilien à Halifax, tout semblait réuni : une rue passante, des prix raisonnables et les recettes de sa mère. Pourtant, les premiers mois, la salle restait presque vide.\n\nRosa a cru que sa cuisine était trop nouvelle pour le quartier. Elle a ajouté des hamburgers au menu, puis elle a baissé ses prix. Rien n'a changé.\n\n« Un jour, une voisine est entrée pour demander son chemin, raconte-t-elle. Elle croyait que c'était encore un bureau ! » L'ancien locataire avait laissé sur les vitres un film sombre qui cachait les tables, et l'enseigne disait seulement « Chez Rosa ».\n\nElle a retiré le film et affiché ses plats en vitrine. Deux mois plus tard, il fallait réserver, et les hamburgers avaient disparu du menu.",
+      "question": "Pourquoi le restaurant de Rosa avait-il si peu de clients au début ?",
+      "options": [
+        "De la rue, on ne voyait pas que c'était un restaurant.",
+        "La cuisine chilienne ne plaisait pas aux gens du quartier.",
+        "Les plats coûtaient trop cher pour le quartier.",
+        "La rue était trop calme pour un commerce."
+      ],
+      "answer": 0,
+      "why": "The neighbour «croyait que c'était encore un bureau»: dark film hid the tables, and the sign did not say what the place was. Once people could see inside, customers came. That her cooking was too new is what Rosa first believed, but the hamburgers changed nothing, and nor did lower prices. The street is «passante», so many people walk by."
+    },
+    {
+      "id": "q21",
+      "type": "read",
+      "kind": "Personal account",
+      "text": "Le retour des bruits\n\nQuand on m'a proposé des appareils auditifs, à 52 ans, j'ai ri. J'imaginais deux gros boutons beiges et, pour être honnête, j'avais peur de prendre vingt ans d'un coup. À la maison, pourtant, on me répétait tout trois fois.\n\nLes premières semaines ont été pénibles : le réfrigérateur ronflait, le papier criait. J'ai failli les rendre. Puis, un soir, à table, j'ai suivi une conversation à six personnes, plaisanteries comprises. J'ai alors compris que, depuis des années, je souriais au hasard.\n\nPersonne ne m'a trouvé plus vieux. On me croyait distant ; on me trouve bavard. Et dire que j'ai attendu cinq ans avant de consulter !",
+      "question": "Que pense maintenant l'auteur ?",
+      "options": [
+        "Il aurait dû porter des appareils plus tôt.",
+        "Ses appareils lui donnent l'air plus âgé.",
+        "Ses appareils font trop de bruit pour être utiles.",
+        "Sa famille devrait parler plus clairement."
+      ],
+      "answer": 0,
+      "why": "«Et dire que j'ai attendu cinq ans» is a regret: he now sees what he was missing, since for years he «souriais au hasard». Looking older was his fear, but «Personne ne m'a trouvé plus vieux». The noises were hard only in «Les premières semaines». His family repeated everything «trois fois», and he does not blame them."
+    },
+    {
+      "id": "q22",
+      "type": "read",
+      "kind": "Letter to a newspaper",
+      "text": "Madame la rédactrice en chef,\n\nVous demandez, dans votre édition du 12 mai, qu'on interdise les feux d'artifice dans toute la ville. Mon chien, qui passe ces soirées-là sous le lit, vous remercie. J'ai d'abord pensé comme lui.\n\nPuis j'ai revu mes petits-enfants, l'été dernier, devant le spectacle de la Ville. Ce sont vingt minutes de joie, annoncées un mois à l'avance : je ferme les fenêtres, je mets la radio, et le chien survit. Ce qui m'épuise, ce sont les fusées que des voisins tirent dans leur jardin, sans prévenir, de mai à octobre. C'est à eux qu'il faut dire non, pas à la fête.\n\nGérard Poitras",
+      "question": "Que souhaite l'auteur de cette lettre ?",
+      "options": [
+        "Que les feux dans les jardins soient interdits",
+        "Que tous les feux d'artifice soient interdits",
+        "Que le spectacle de la Ville dure moins longtemps",
+        "Que les feux soient permis seulement en été"
+      ],
+      "answer": 0,
+      "why": "His target is the neighbours who set off fireworks «dans leur jardin»: «C'est à eux qu'il faut dire non, pas à la fête». A total ban is the newspaper's idea, and he only agreed «d'abord». The neighbours' season, «de mai à octobre», shows how long the noise lasts; he does not ask for other dates."
+    },
+    {
+      "id": "q23",
+      "type": "read",
+      "kind": "Article",
+      "text": "Le village qui a racheté son épicerie\n\nQuand la seule épicerie de ce village de la Saskatchewan a fermé, il a fallu rouler cinquante minutes pour acheter du lait. Une chaîne a étudié la situation, puis a renoncé : 300 habitants, c'était trop peu.\n\nLes gens du village ont alors mis 500 $ chacun et ont ouvert une coopérative. Quatre ans plus tard, elle ne fait presque pas de bénéfices, mais elle emploie deux personnes et garde, près de l'entrée, une table où l'on boit un café en attendant le courrier.\n\n« Une chaîne aurait regardé les ventes, dit la gérante. Nous, on regarde aussi qui n'est pas passé cette semaine. S'il le faut, on va frapper à la porte. »",
+      "question": "Que veut dire la gérante ?",
+      "options": [
+        "Le magasin veille sur les habitants.",
+        "Le magasin perd des clients chaque semaine.",
+        "Les habitants doivent acheter davantage.",
+        "Une chaîne aurait mieux géré les ventes."
+      ],
+      "answer": 0,
+      "why": "Noticing «qui n'est pas passé cette semaine» and going to «frapper à la porte» is a way of checking that a neighbour is well. Profits are low, but she is setting the co-op against a chain that would look only at sales, not complaining about lost customers."
+    },
+    {
+      "id": "q24",
+      "type": "read",
+      "kind": "Short article",
+      "text": "Un pont couvert en sursis\n\nConstruit en 1912, le pont couvert de la rivière aux Aulnes, au Nouveau-Brunswick, ne supporte plus le poids des camions. La province veut le démolir et en bâtir un neuf au même endroit.\n\nUn comité d'habitants a présenté hier un autre plan. « Nous n'avons rien contre un pont moderne, précise sa présidente. Les ambulances en ont besoin. » Le comité voudrait que celui-ci soit construit cent mètres plus loin et que l'ancien soit réservé aux piétons et aux cyclistes.\n\nSelon ses calculs, cette solution coûterait 6 % de plus, une somme que le tourisme pourrait compenser en quelques années. La province donnera sa réponse en mars.",
+      "question": "Que propose le comité ?",
+      "options": [
+        "De garder l'ancien pont à côté d'un nouveau",
+        "De rendre l'ancien pont plus solide",
+        "De déplacer l'ancien pont cent mètres plus loin",
+        "De renoncer à construire un pont moderne"
+      ],
+      "answer": 0,
+      "why": "The committee wants both: a new bridge «cent mètres plus loin», and the old one «réservé aux piétons et aux cyclistes». It is the new bridge that would stand further along; the old one would not move. «Nous n'avons rien contre un pont moderne» rules out refusing it."
+    },
+    {
+      "id": "q25",
+      "type": "read",
+      "kind": "Travel story",
+      "text": "Quatre jours le long du Labrador\n\nEn embarquant sur le bateau qui ravitaille les villages de la côte, je pensais faire des économies. Mauvais calcul : avec la cabine, j'aurais pu prendre l'avion deux fois. Le paysage ? Superbe, paraît-il, mais le brouillard l'a caché trois jours sur quatre. Quant au retard, il a atteint neuf heures.\n\nSi je repars l'été prochain, c'est à cause de la salle à manger. La cuisine n'y a rien d'extraordinaire, mais on vous assoit là où il reste une chaise. J'ai ainsi déjeuné avec un pêcheur de crabe, joué aux cartes avec deux sœurs de 80 ans et appris à dire merci en inuktitut. Où ailleurs aurais-je eu le temps d'écouter ces gens ?",
+      "question": "Pourquoi l'auteur veut-il refaire ce voyage ?",
+      "options": [
+        "Pour les personnes qu'on y rencontre",
+        "Pour les paysages qu'on y découvre",
+        "Pour la qualité des repas à bord",
+        "Pour le prix, plus bas que celui de l'avion"
+      ],
+      "answer": 0,
+      "why": "The reason is the dining room, where chance seating led to a crab fisher, two sisters and a word of Inuktitut: «Où ailleurs aurais-je eu le temps d'écouter ces gens ?» The food «n'y a rien d'extraordinaire», fog hid the view, and the trip cost more than flying."
+    },
+    {
+      "id": "q26",
+      "type": "read",
+      "kind": "Research news",
+      "text": "Commencer plus tard, et après ?\n\nÀ Port-aux-Cèdres, dans deux écoles secondaires, les cours commencent maintenant à 9 h 15, cinquante minutes plus tard qu'avant. On espérait des élèves mieux reposés. Pour le vérifier, des chercheurs ont donné à 240 d'entre eux une montre qui mesure le sommeil.\n\nPremière surprise : les jeunes en profitent pour se coucher plus tard, et ne dorment en moyenne que onze minutes de plus. Les retards ont pourtant diminué d'un tiers, et les enseignants décrivent des classes plus calmes.\n\nL'explication de l'équipe est toute simple : on se dispute moins le matin à la maison, et ceux qui prennent deux autobus arrivent enfin à l'heure. L'horaire fonctionne, mais pas pour la raison prévue.",
+      "question": "Comment les chercheurs expliquent-ils la baisse des retards ?",
+      "options": [
+        "Les matins sont devenus plus faciles.",
+        "Les élèves dorment beaucoup plus.",
+        "Les élèves se couchent plus tôt.",
+        "Les enseignants sont plus sévères."
+      ],
+      "answer": 0,
+      "why": "The team points to fewer arguments «le matin à la maison» and to bus connections that now work. More sleep was the expected reason, but students sleep «onze minutes de plus» only, because they go to bed later: it works «pas pour la raison prévue»."
+    },
+    {
+      "id": "q27",
+      "type": "read",
+      "kind": "Essay extract",
+      "text": "Dans ma famille, on ne se trompe plus de cadeau. Dès novembre, chacun remplit une liste commune, avec la taille, la couleur et l'adresse du magasin. Le soir de la fête, tout le monde reçoit exactement ce qu'il attendait. Personne n'est déçu, et personne n'est surpris.\n\nJe ne me moque pas : j'ai échangé assez de pantoufles pour apprécier le système. Il évite le gaspillage et les sourires forcés. Mais je m'interroge sur ce que nous avons supprimé en même temps que les erreurs. À vingt ans, j'ai reçu de mon oncle une boussole, à moi qui n'avais jamais mis les pieds dans une forêt. « J'ai pensé que tu finirais par avoir envie de partir », m'a-t-il dit. Il se trompait de dix ans, pas davantage.\n\nCelui qui suit une liste nous remet un objet. Celui qui choisit seul nous montre l'idée qu'il se fait de nous, au risque de tomber à côté, et c'est ce risque qui me touche. Je laisse donc toujours une ligne vide au bas de ma liste. Elle inquiète presque tout le monde. Ma nièce, elle, n'a posé aucune question : elle a souri.",
+      "question": "Pour l'auteur, qu'est-ce qui fait la valeur d'un cadeau ?",
+      "options": [
+        "Le regard personnel de celui qui ose le choisir",
+        "La certitude qu'il plaira à celui qui le reçoit",
+        "L'usage qu'on en fera dans la vie de tous les jours",
+        "Le soin que l'on met à éviter le gaspillage"
+      ],
+      "answer": 0,
+      "why": "A person who chooses alone «nous montre l'idée qu'il se fait de nous», and the author is touched by the risk of getting it wrong. The compass is the example: it was of no use at the time, yet it is the present the author remembers. Being sure to please is what the list offers, and there «personne n'est surpris». Avoiding waste is an advantage the author grants to the list, not what gives a present its value."
+    },
+    {
+      "id": "q28",
+      "type": "read",
+      "kind": "Science column",
+      "text": "Le corbeau recalé\n\nDans un laboratoire, on a présenté à douze corbeaux une boîte à ouvrir au moyen d'un levier. Neuf ont échoué. « Des capacités limitées », concluait le premier rapport.\n\nUne étudiante a eu l'idée de revoir les images des neuf recalés. Deux avaient retiré la vis qui retenait le couvercle, geste que la grille d'évaluation classait parmi les « comportements sans rapport avec la tâche ». Un troisième avait attendu qu'un autre oiseau ouvre la boîte, puis lui avait volé sa récompense. Zéro, lui aussi.\n\nL'anecdote fait rire ; elle devrait surtout nous gêner. Quand nous demandons si un animal est intelligent, nous préparons en général l'épreuve que nous aimerions lui voir réussir, avec la méthode qui serait la nôtre. S'il réussit, nous nous émerveillons qu'il nous ressemble. S'il échoue, nous n'imaginons pas que la question ait pu être mal posée.\n\nL'équipe a revu sa grille. Elle a aussi changé le titre de son article : il ne s'agit plus de savoir si les corbeaux peuvent résoudre un problème, mais de combien de façons.",
+      "question": "Que critique l'auteur dans ce texte ?",
+      "options": [
+        "Notre habitude de juger les animaux d'après nous-mêmes",
+        "Notre tendance à surestimer l'intelligence des oiseaux",
+        "Le peu de soin avec lequel l'étudiante a noté les oiseaux",
+        "Le refus des chercheurs de corriger leurs conclusions"
+      ],
+      "answer": 0,
+      "why": "We test animals «avec la méthode qui serait la nôtre», so a bird that finds another way gets «Zéro». The first report underestimated the birds rather than the opposite. The student is the one who noticed the problem, and the team did correct itself: «L'équipe a revu sa grille»."
+    },
+    {
+      "id": "q29",
+      "type": "read",
+      "kind": "Opinion column",
+      "text": "Une faute de trop\n\nPresque chaque semaine, un lecteur m'écrit pour me signaler une faute. Il a souvent raison, et je corrige. Je me demande pourtant pourquoi nous relevons avec tant d'ardeur les erreurs des autres.\n\nPar amour de la langue, dit-on. J'y croirais davantage si j'avais oublié cette réunion de parents où une mère, arrivée de Colombie l'année précédente, a voulu expliquer que l'escalier de l'école était dangereux : « Il manque un rampe. » Un père l'a interrompue : « Une rampe, madame. » Elle a remercié, puis s'est assise. Le mois suivant, un enfant tombait dans cet escalier. Le père parlait un français irréprochable ; il n'avait simplement rien entendu.\n\nQu'on ne me fasse pas dire que tout se vaut. Des règles partagées nous aident à nous comprendre, et chacun a le droit qu'on les lui enseigne. Mais il y a un moment pour cela, et une manière. Reprendre quelqu'un au milieu de sa phrase, c'est parfois lui rappeler qui, dans la salle, distribue la parole. La grammaire a bon dos.",
+      "question": "À quoi sert l'anecdote de la réunion de parents ?",
+      "options": [
+        "À montrer qu'en corrigeant la forme, on peut ignorer le message",
+        "À prouver que les règles de grammaire ne servent plus à rien",
+        "À dénoncer une école qui néglige la sécurité de ses élèves",
+        "À rappeler qu'il faut bien parler pour se faire respecter"
+      ],
+      "answer": 0,
+      "why": "The father corrected one small word and «n'avait simplement rien entendu»: the warning about the staircase was lost. The author still values the rules («Des règles partagées nous aident à nous comprendre»), so grammar is not useless. The child's fall shows what the interruption cost; the school's safety is not the subject. What the author criticises is the way the mother was cut off, not her French."
+    },
+    {
+      "id": "q30",
+      "type": "read",
+      "kind": "Novel extract",
+      "text": "Mon grand-père oubliait toujours ses lunettes. Au restaurant, il refermait le menu et commandait « comme le petit ». À la pharmacie, il me tendait la boîte : « Lis-moi ça, toi qui as de bons yeux. » Je lisais, fier comme un ministre.\n\nL'hiver de mes onze ans, une lettre est arrivée pour lui. Il l'a posée contre la salière, et nous avons soupé en face d'elle.\n\n— Tu ne l'ouvres pas ? ai-je demandé.\n\n— Une lettre, ça peut attendre.\n\nAprès la vaisselle, il a recousu un bouton de mon manteau. Il a passé le fil dans l'aiguille du premier coup, sous la petite lampe de la cuisine. Je l'ai regardé faire, puis j'ai regardé la lettre. Ses lunettes étaient sur le buffet, dans leur étui.\n\nIl a suivi mon regard. Pendant un moment, on n'a plus entendu que le réfrigérateur.\n\n— Tu veux que je te la lise ? ai-je dit enfin. Avec cette lampe, on n'y voit rien.\n\nIl a coupé le fil et m'a rendu mon manteau.\n\n— C'est vrai, a-t-il dit. C'est la lampe.",
+      "question": "Que comprend l'enfant, ce soir-là, au sujet de son grand-père ?",
+      "options": [
+        "Il ne sait pas lire et n'ose pas le dire.",
+        "Il voit de plus en plus mal.",
+        "Il commence à perdre la mémoire.",
+        "Il a peur d'apprendre une mauvaise nouvelle."
+      ],
+      "answer": 0,
+      "why": "He threads a needle «du premier coup» under a weak lamp, so his eyes are good, and his glasses are in sight «sur le buffet». The menu, the medicine box and the letter have one thing in common: they must be read. The forgotten glasses were an excuse, not a memory problem, and the child kindly offers him another one, the lamp. Fear of bad news might explain the letter, but not the menu."
+    },
+    {
+      "id": "q31",
+      "type": "read",
+      "kind": "Humour column",
+      "text": "Mon hôtel sauve la planète\n\nDans la salle de bain, un petit carton vert m'attendait : « Ensemble, protégeons nos rivières. » Il me suffisait, pour cela, de garder la même serviette pendant trois jours. J'en ai été touché. À deux cent quarante dollars la nuit, on ne m'avait encore jamais confié une rivière.\n\nJe me suis donc appliqué. J'ai pris une douche de trois minutes, comme le conseillait un second carton. Puis j'ai voulu ouvrir la fenêtre : elle était bloquée, pour ne pas gêner la climatisation, réglée à dix-huit degrés dans tout l'immeuble. Au déjeuner, chaque cuillerée de confiture avait droit à son emballage de plastique. Devant le stationnement, une fontaine éclairée coulait jour et nuit. J'ai cherché son carton vert. Elle n'en avait pas.\n\nAu départ, on m'a demandé d'évaluer mon « geste pour l'avenir ». Je me suis donné cinq étoiles. J'ai ajouté que, si la fontaine acceptait de se coucher le soir, nous serions deux à faire un effort.",
+      "question": "Que reproche surtout l'auteur à cet hôtel ?",
+      "options": [
+        "De demander aux clients des efforts qu'il ne fait pas",
+        "De ne pas changer les serviettes assez souvent",
+        "De demander un prix trop élevé pour ses chambres",
+        "D'imposer des règles difficiles à respecter"
+      ],
+      "answer": 0,
+      "why": "Guests are asked to save water and towels, while the hotel cools the whole building, wraps every spoonful of jam and lets a fountain run «jour et nuit». «nous serions deux à faire un effort» means that, so far, the author is the only one. «J'en ai été touché» is ironic. He follows the advice without difficulty, and the price only serves the joke about the river."
+    },
+    {
+      "id": "q32",
+      "type": "read",
+      "kind": "Essay extract",
+      "text": "Je suis interprète à l'hôpital, à Winnipeg. On me félicite parfois d'avoir rendu les paroles d'un patient « plus claires » que l'original, et je reçois le compliment comme un reproche.\n\nUn jour, un homme à qui l'on demandait s'il prenait ses comprimés a répondu, dans sa langue, quelque chose comme : « Je les prends, oui… enfin, je les prends. » J'aurais pu dire « oui » ; la médecin n'attendait que cela. J'ai répété sa phrase telle quelle. L'infirmier a ri, la médecin a froncé les sourcils, puis elle a posé trois questions de plus. Il est apparu que l'homme prenait bien ses comprimés, mais seulement les jours où il avait mal.\n\nUne phrase bancale a ses raisons. Celui qui hésite, se reprend ou répond à côté donne aussi un renseignement, et ce n'est pas à moi de décider qu'il est sans valeur. La tentation est grande, pourtant, surtout quand le patient est sympathique et qu'on voudrait l'aider à faire bonne impression. Je me rappelle alors que, de l'autre côté du bureau, quelqu'un choisit un traitement d'après un adverbe.",
+      "question": "Pourquoi l'interprète reçoit-il ce compliment « comme un reproche » ?",
+      "options": [
+        "Rendre une réponse plus claire, c'est déjà la déformer.",
+        "Un interprète efficace devrait passer inaperçu.",
+        "Le compliment sous-entend que les patients parlent mal.",
+        "Il aurait dû aider davantage les patients à s'exprimer."
+      ],
+      "answer": 0,
+      "why": "A hesitation «donne aussi un renseignement»: had the interpreter tidied the answer into a plain «oui», nobody would have learned that the man took his pills only on the days when he was in pain. So “clearer than the original” means less faithful. Helping a likeable patient make a good impression is exactly the «tentation» to resist."
+    },
+    {
+      "id": "q33",
+      "type": "read",
+      "kind": "Opinion column",
+      "text": "Rien à signaler\n\nAu printemps, la rivière est montée de deux mètres, et il ne s'est rien passé. La digue, renforcée trois ans plus tôt, a tenu. Le lendemain, notre journal consacrait sa une à un concours de tartes.\n\nJe ne lui en fais pas le reproche : comment raconter une catastrophe absente ? Mais ce silence a un prix. Au conseil municipal, un élu a déjà demandé s'il était raisonnable d'entretenir à grands frais un mur « qui sert une fois tous les dix ans ». À ce compte-là, résilions nos assurances, puisque la maison n'a pas brûlé.\n\nLa ville voisine, elle, n'avait rien renforcé. Elle a eu droit aux caméras, à la visite de deux ministres et à une aide exceptionnelle. Son maire, filmé en bottes à trois heures du matin, a été salué pour son courage, et il n'en manquait pas. À la même heure, l'ingénieure qui avait réclamé notre digue pendant six ans dormait. Je ne connais pas de plus beau bilan.\n\nOn inaugure volontiers un pont, une école, un aréna. Personne ne coupe de ruban devant une inondation qui n'a pas eu lieu.",
+      "question": "Que veut faire comprendre l'auteur avec l'image du ruban ?",
+      "options": [
+        "Une prévention réussie passe inaperçue.",
+        "On inaugure trop de bâtiments inutiles.",
+        "Un ouvrage qui sert si peu coûte trop cher.",
+        "Le maire voisin ne méritait pas ces éloges."
+      ],
+      "answer": 0,
+      "why": "A flood that «n'a pas eu lieu» gives nobody anything to celebrate, and the newspaper wrote about pies the day after the wall held. The bridge, the school and the arena are there for contrast: nobody calls them useless. The cost is the councillor's argument, which the author mocks with the insurance comparison. He grants that the neighbouring mayor had courage: «il n'en manquait pas»."
+    },
+    {
+      "id": "q34",
+      "type": "read",
+      "kind": "Novel extract",
+      "text": "L'acheteur est arrivé à huit heures, comme convenu. Mon père, lui, était sur le quai depuis cinq heures. Il avait lavé le pont, repeint le numéro de la coque et, pour une raison que je n'ai pas comprise, fait le plein.\n\n— Ce n'était pas prévu dans le prix, a remarqué l'homme, content.\n\n— Non, a dit mon père.\n\nIl lui a montré le moteur, la pompe, la trappe qu'il fallait soulever d'un coup sec. Il a tout expliqué deux fois. Il a même signalé un petit bruit dont personne ne se serait aperçu avant l'été.\n\n— La Marguerite n'aime pas qu'on la brusque le matin, a-t-il ajouté.\n\nL'homme a ri. Mon père, non.\n\nQuand le bateau a passé la pointe, j'ai proposé d'aller déjeuner au village. Il a regardé sa montre, puis le ciel, puis de nouveau sa montre, comme quelqu'un qui cherche une raison d'être quelque part.\n\n— Vent du sud, a-t-il dit. Il aura une belle traversée.\n\nEt il s'est mis à enrouler avec soin une corde qui n'attachait plus rien.",
+      "question": "Que révèle l'attitude du père pendant cette scène ?",
+      "options": [
+        "Il souffre de se séparer de son bateau.",
+        "Il regrette d'avoir demandé un prix trop bas.",
+        "Il cherche à décourager l'acheteur.",
+        "Il est soulagé d'arrêter enfin la pêche."
+      ],
+      "answer": 0,
+      "why": "He has been there «depuis cinq heures», speaks of the boat as of a person and, once it has gone, coils a rope «qui n'attachait plus rien»: he hides his sadness behind care. He does mention a noise, but filling the tank and explaining everything «deux fois» are the acts of a man who wants the boat to be treated well, not of one trying to stop the sale."
+    },
+    {
+      "id": "q35",
+      "type": "read",
+      "kind": "Book review",
+      "text": "Le Cahier et l'Établi\n\nIl y a des livres dont on approuve presque chaque page et dont on sort pourtant mécontent. Le Cahier et l'Établi est de ceux-là. L'auteur, ancien directeur d'un collège de l'Alberta, y plaide pour une formation plus proche des métiers. La langue est vive, les portraits d'élèves sonnent juste, et le chapitre sur les stages devrait être distribué dans tous les ministères.\n\nD'où vient, alors, la gêne ? Pas des chiffres, solides et bien présentés. Pas davantage du ton, que certains jugeront brutal et que j'ai trouvé rafraîchissant. Elle vient de ce que l'auteur se bat contre un adversaire qu'il a lui-même fabriqué. À le lire, les défenseurs de la culture générale seraient des rêveurs qui méprisent le travail manuel. Où les a-t-il rencontrés ? Il ne cite personne, et pour cause : la plupart réclament aujourd'hui les deux à la fois.\n\nC'est dommage, car la vraie question, celle du temps et de l'argent à partager entre l'une et l'autre, n'apparaît qu'à la dernière page. Le livre s'arrête là où il aurait dû commencer.",
+      "question": "Quel est le principal défaut du livre, d'après cette critique ?",
+      "options": [
+        "Il déforme les idées de ceux qu'il combat.",
+        "Il s'appuie sur des données fragiles.",
+        "Il adopte un ton inutilement agressif.",
+        "Il ignore la réalité des élèves en stage."
+      ],
+      "answer": 0,
+      "why": "The author fights «un adversaire qu'il a lui-même fabriqué»: he turns supporters of general education into dreamers and «ne cite personne». The reviewer rules out the figures («solides») and the tone, which only «certains jugeront brutal». The chapter on work placements is praised."
+    },
+    {
+      "id": "q36",
+      "type": "read",
+      "kind": "Opinion column",
+      "text": "La parole est à tout le monde\n\nPersonne n'a été exclu de la consultation sur l'avenir du parc. L'avis était affiché à l'hôtel de ville, la salle était accessible en fauteuil roulant, et le micro, ouvert à tous. Trente-quatre personnes sont venues. Trente et une étaient propriétaires, vingt-huit avaient plus de 60 ans, et la Ville a pu annoncer que « la population » préférait un jardin de roses à un terrain de basketball.\n\nJe n'ai rien contre les roses, ni contre les retraités, sans qui cette ville ne tiendrait pas une semaine. Mais une réunion fixée à seize heures un jeudi fait un tri que nul n'a décidé et que, par conséquent, personne ne se reproche. L'infirmière, le père seul avec deux enfants, l'adolescent qui jouerait justement au basketball ne se sont pas tus : on ne les a pas entendus, ce qui n'est pas la même chose.\n\nIl existe des remèdes : poser les questions à l'arrêt d'autobus, tirer au sort des participants et les dédommager. Ils coûtent un peu d'argent. Ils coûtent surtout une certitude confortable.",
+      "question": "De quelle « certitude confortable » l'auteur parle-t-il ?",
+      "options": [
+        "De celle d'avoir consulté tous les habitants",
+        "De celle d'avoir choisi le projet le moins cher",
+        "De celle de pouvoir compter sur les retraités",
+        "De celle d'avoir écarté volontairement les jeunes"
+      ],
+      "answer": 0,
+      "why": "The city believes it heard «la population», when thirty-four similar people came. Going out to ask the others would mean giving up that belief. The sorting was not planned: it is «un tri que nul n'a décidé», so nobody set out to leave young people aside."
+    },
+    {
+      "id": "q37",
+      "type": "read",
+      "kind": "Magazine column",
+      "text": "Nous étions neuf, ce soir-là, à admirer le même roman. Six cents pages, un prix, une couverture grise : tout annonçait le chef-d'œuvre. L'un a loué « la lenteur assumée » du récit. Une autre a salué « l'importance des silences ». J'ai moi-même évoqué la lumière, valeur sûre : il y en a dans tous les livres.\n\nJ'ai bien remarqué que nos exemples venaient tous du premier chapitre, et que la conversation glissait vite vers le fromage. Quand l'une de nous a demandé, un peu rouge, si la sœur mourait vraiment à la fin, il s'est fait un grand calme. Chacun a regardé son voisin avec l'espoir qu'il serait mieux renseigné. Nous avons conclu que l'auteur avait voulu laisser la question ouverte.\n\nSeul Marcel, venu chercher sa femme et resté pour le dessert, a déclaré qu'il avait abandonné à la page 40. « C'est peut-être très bon, a-t-il ajouté, mais je m'ennuyais. » On l'a considéré avec l'indulgence que l'on réserve aux enfants.\n\nDans l'escalier, trois personnes l'ont remercié à voix basse. J'aurais bien fait de même, si elles n'avaient pas été devant moi.",
+      "question": "De qui l'auteur se moque-t-il surtout ?",
+      "options": [
+        "Des gens qui vantent un livre sans l'avoir vraiment lu",
+        "D'un romancier incapable de terminer son histoire",
+        "D'un invité qui juge un livre après quarante pages",
+        "Des lecteurs qui n'aiment que les livres primés"
+      ],
+      "answer": 0,
+      "why": "All the examples «venaient tous du premier chapitre», and nobody can say how the story ends: the admirers, the author included, have not finished the book. The «question ouverte» is their way out, not a fault of the novelist. Marcel is treated like a child, yet he is the honest one, and three guests thank him «à voix basse». The prize impresses them, but nothing says they like only books with prizes."
+    },
+    {
+      "id": "q38",
+      "type": "read",
+      "kind": "Science essay",
+      "text": "Monsieur Moyen\n\nUn fabricant de fauteuils de bureau a voulu créer le siège idéal. Pendant un an, son équipe a mesuré quatre mille employés : longueur des jambes, largeur du dos, hauteur des coudes. On a calculé la moyenne de chaque mesure, puis on a construit le fauteuil. Les plaintes ont commencé la première semaine.\n\nUne ingénieure a repris les chiffres. Combien d'employés, sur les quatre mille, étaient proches de la moyenne pour les dix mesures à la fois ? Aucun. L'un avait le dos moyen et de longues jambes, l'autre l'inverse. On avait travaillé un an pour un client qui n'était jamais entré dans le magasin.\n\nRien n'était faux, pourtant, et la moyenne a ses mérites : elle dit fort bien combien de tissu il faut commander. Elle se trompe seulement de métier quand on lui demande un portrait. Or nous lui en demandons tous les jours, de la taille « normale » d'un enfant à la durée « normale » d'un chagrin.\n\nLe fabricant a fini par ajouter des leviers. Son nouveau fauteuil ne convient à personne quand il sort de la boîte, et à presque tout le monde une minute plus tard.",
+      "question": "Que veut dire l'auteur quand il écrit que la moyenne « se trompe de métier » ?",
+      "options": [
+        "Elle renseigne sur un groupe, mais ne décrit personne.",
+        "Elle repose souvent sur des mesures inexactes.",
+        "Elle devrait être calculée sur plus de gens.",
+        "Elle ne sert à rien quand on fabrique un produit."
+      ],
+      "answer": 0,
+      "why": "The average is good at one job, such as knowing how much fabric to order for everyone, but not at making «un portrait» of one person: of the four thousand employees, not one was average in everything. The measurements were right, «Rien n'était faux», and more people would not have changed that. It is still useful to the maker, since the average «a ses mérites»."
+    },
+    {
+      "id": "q39",
+      "type": "read",
+      "kind": "Essay extract",
+      "text": "On nous répète que la confiance se perd, et l'on propose aussitôt le remède : davantage de transparence. Publions tout, les courriels des ministres, les comptes des hôpitaux, la méthode de chaque sondage, et le citoyen, enfin informé, croira de nouveau.\n\nJe crains qu'il n'y ait là un malentendu. Celui qui vérifie ses freins après chaque visite au garage ne fait pas confiance à son garagiste : il se fie à ses propres yeux. La confiance commence là où s'arrête ce que l'on peut contrôler. Promettre aux gens qu'ils pourront tout surveiller, c'est donc leur apprendre à s'en passer, non la leur rendre.\n\nQue l'on me comprenne bien : je ne plaide pas pour les portes closes. Un pouvoir qui cache ses comptes mérite le soupçon. Mais dans une masse de documents que nul n'a le temps de lire, chacun trouve de quoi nourrir ses doutes.\n\nCe qui m'a réconcilié avec certaines institutions, ce n'est pas qu'elles m'aient tout montré. C'est qu'un jour, sans y être contraintes, elles aient reconnu s'être trompées.",
+      "question": "Quelle idée l'auteur défend-il dans ce texte ?",
+      "options": [
+        "La transparence, même nécessaire, ne suffit pas à créer la confiance.",
+        "Des citoyens mieux informés croiraient de nouveau en leurs institutions.",
+        "Un citoyen prudent ne devrait se fier qu'à ce qu'il a vérifié.",
+        "Une institution digne de confiance n'a pas à publier ses comptes."
+      ],
+      "answer": 0,
+      "why": "For the author, letting people check everything teaches them to do without trust, «non la leur rendre». Yet «Un pouvoir qui cache ses comptes mérite le soupçon», so openness is still needed. The idea that informed citizens will believe again is the common view he calls «un malentendu», and the man who checks his brakes is an example of a lack of trust, not a model."
+    }
+  ]
+}

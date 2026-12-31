@@ -1,0 +1,56 @@
+{
+  "id": "x01-writing",
+  "steps": [
+    {
+      "id": "w1",
+      "type": "write",
+      "task": 1,
+      "prompt": "Vous venez de commencer un nouveau travail. Vous écrivez un message à votre ami Samir : vous lui décrivez ce travail et vos collègues, vous lui racontez votre première journée et vous lui proposez un moment pour vous voir.\n\nÉcrivez un message de 60 à 120 mots.",
+      "minWords": 60,
+      "maxWords": 120,
+      "checklist": [
+        "Task: I described the job and my colleagues, told Samir about my first day, and suggested a time to meet.",
+        "Limits: my message has 60 to 120 words, counted.",
+        "Structure: I opened with a greeting, gave each subject its own paragraph, and signed off.",
+        "Register: I wrote to a friend, with «tu» all the way through and no formal closing.",
+        "Language: I told my first day with the passé composé for the events and the imparfait for the situation.",
+        "Language: I joined ideas with at least two words such as «parce que», «mais», «qui» or «heureusement»."
+      ],
+      "modelAnswer": "Salut Samir,\n\nÇa y est, j'ai commencé mon nouveau travail ! Je suis réceptionniste dans une clinique dentaire à Sherbrooke. Je réponds au téléphone, j'accueille les patients et je prends leurs rendez-vous. Mes collègues sont très gentils, surtout Louise, qui m'explique tout calmement.\n\nLundi, pour ma première journée, j'étais tellement nerveuse que je suis arrivée une heure trop tôt. La porte était encore fermée et il neigeait ! Heureusement, le dentiste m'a vue et il m'a offert un café. Après cela, tout s'est bien passé.\n\nEst-ce que tu es libre samedi prochain ? On pourrait manger ensemble au centre-ville, vers midi. Je te raconterai le reste !\n\nÀ bientôt,\nNadia"
+    },
+    {
+      "id": "w2",
+      "type": "write",
+      "task": 2,
+      "prompt": "Pendant quelque temps, vous avez changé votre façon de vous déplacer : vous avez essayé la marche, le vélo, l'autobus ou le covoiturage, par exemple. Vous écrivez un article pour le site de votre quartier : vous racontez cette expérience, vous dites ce que vous en avez pensé et vous donnez des conseils aux lecteurs qui voudraient essayer.\n\nÉcrivez un article de 120 à 150 mots.",
+      "minWords": 120,
+      "maxWords": 150,
+      "checklist": [
+        "Task: I told what happened, said what I thought of it, and gave readers at least one piece of advice.",
+        "Limits: my article has 120 to 150 words, counted.",
+        "Structure: I started by setting the scene, and each paragraph has one job: the story, my opinion, the advice.",
+        "Connectors: I put the story in order with words such as «au début» and «ensuite», and marked a contrast with «malgré cela» or «cependant».",
+        "Register and language: I spoke to my readers with «vous», and each verb of advice has the right ending, as in «commencez».",
+        "Language: I checked each past participle after «être», for example «je suis arrivé» or «je suis arrivée»."
+      ],
+      "modelAnswer": "Un mois sans voiture\n\nEn octobre, j'ai laissé ma voiture au garage pendant quatre semaines. J'habite à Gatineau et je travaille à Ottawa : mes collègues étaient sûrs que j'abandonnerais au bout de trois jours.\n\nAu début, c'était compliqué. Le premier lundi, j'ai raté mon autobus et je suis arrivé en retard à une réunion. Ensuite, j'ai trouvé mon rythme. Le matin, je lisais pendant le trajet et, quand il faisait beau, je rentrais à pied. Je dormais mieux et j'ai économisé près de deux cents dollars.\n\nBien sûr, tout n'était pas parfait : faire l'épicerie pour quatre personnes sans voiture, c'est fatigant. Malgré cela, je continue trois jours par semaine.\n\nSi l'expérience vous tente, commencez par un seul trajet et préparez-le la veille. Surtout, achetez de bonnes chaussures : elles coûtent moins cher qu'une place de stationnement !"
+    },
+    {
+      "id": "w3",
+      "type": "write",
+      "task": 3,
+      "prompt": "Taxer les boissons sucrées ?\n\nDocument 1\nInfirmière dans une école de Laval, Catherine Bédard voit des enfants arriver le matin avec une boisson gazeuse à la main. « Elle coûte parfois moins cher qu'un litre de lait, déplore-t-elle. Comment voulez-vous que les familles fassent attention ? » D'après elle, une taxe de quelques sous par bouteille ferait réfléchir les acheteurs et pousserait les fabricants à mettre moins de sucre dans leurs recettes. L'argent récolté pourrait payer des fruits à la cafétéria ou des cours de natation. Dans vingt ans, on aurait moins de malades à soigner, et tout le monde y gagnerait.\n\nDocument 2\nMario Lavallée tient un dépanneur à Sudbury. « Mes clients sont des adultes : ils savent très bien que le sucre est mauvais », affirme-t-il. À son avis, une taxe de plus ne changerait pas leurs habitudes. Ils paieraient davantage, voilà tout, et les plus modestes seraient les premiers touchés. Et pourquoi s'arrêter aux boissons ? Demain, on taxerait les biscuits, puis le fromage. Il préférerait que l'on apprenne aux élèves à cuisiner et que l'on installe des fontaines d'eau dans les parcs. Convaincre prend du temps, reconnaît-il, mais c'est plus juste que de punir.\n\nFaut-il, selon vous, faire payer une taxe sur les boissons sucrées ?\n\nRédigez un texte de 120 à 180 mots, en deux parties.\nPremière partie : présentez les deux opinions avec vos propres mots (40 à 60 mots).\nDeuxième partie : donnez votre position sur le sujet (80 à 120 mots).",
+      "minWords": 120,
+      "maxWords": 180,
+      "checklist": [
+        "Task: my first part gives both opinions, one reason for each, and nothing of what I think.",
+        "Limits: I counted each part, 40 to 60 words and then 80 to 120.",
+        "Structure: my second part has a clear position, two different reasons and an example of my own.",
+        "Connectors and register: I linked my reasons and set the two people against each other with words such as «de plus» and «au contraire», in a neutral, written style.",
+        "Language: I copied no sentence from the documents. I changed the verbs and nouns, not only the order of the words.",
+        "Language: I checked that each verb agrees with its subject, and that the verb after «il faut que» or «à condition que» is in the subjunctive."
+      ],
+      "modelAnswer": "Les deux documents parlent d'une éventuelle taxe sur les boissons sucrées. Catherine Bédard, infirmière scolaire, y est favorable, car un prix plus élevé protégerait la santé des jeunes et financerait des projets utiles. Mario Lavallée, commerçant, juge au contraire cette mesure injuste et inefficace : selon lui, il vaut mieux éduquer les consommateurs.\n\nPour ma part, je suis pour cette taxe, à condition qu'elle ne soit pas la seule solution. D'abord, le prix influence vraiment nos choix. Quand le café a augmenté dans mon entreprise, par exemple, la plupart de mes collègues ont commencé à apporter le leur. De plus, les maladies liées au sucre coûtent cher à toute la société, y compris à ceux qui ne boivent que de l'eau. Il est vrai que certaines familles risquent de payer plus. Cependant, personne n'est obligé d'acheter ces boissons, et l'argent de la taxe pourrait servir à baisser le prix des légumes. Taxer et informer sont donc deux moyens qui se complètent."
+    }
+  ]
+}
