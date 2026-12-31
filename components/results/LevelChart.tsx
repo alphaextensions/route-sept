@@ -1,11 +1,11 @@
-import type { AttemptResult } from "@/lib/attempts/types";
+import type { AttemptSummary } from "@/lib/attempts/types";
 import { formatDate } from "@/lib/format-date";
 
 const SHOWN = 10;
 const top = (level: number) => ((10 - Math.min(10, Math.max(3, level))) / 7) * 100;
 
 /** The level of the latest tests, oldest first, against NCLC 7. The list below it holds the same facts in words. */
-export function LevelChart({ results }: { results: Pick<AttemptResult, "id" | "nclc" | "finishedAt">[] }) {
+export function LevelChart({ results }: { results: Pick<AttemptSummary, "id" | "nclc" | "finishedAt">[] }) {
   const tests = results.slice(0, SHOWN).reverse();
   const left = (i: number) => (i / (tests.length - 1)) * 100;
   return (

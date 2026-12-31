@@ -18,7 +18,7 @@ function view(overrides: Partial<AttemptView> = {}): AttemptView {
     deadlineAt: new Date(DEADLINE).toISOString(),
     serverNow: new Date(START).toISOString(),
     currentIndex: 0,
-    questions: ids.map((id) => ({ id, audio: `/audio/${id}.mp3`, question: "?", options: ["a", "b", "c", "d"], heard: false, position: null, rev: 0 })),
+    questions: ids.map((id) => ({ id, audio: `/audio/${id}.mp3`, text: null, question: "?", options: ["a", "b", "c", "d"], heard: false, position: null, rev: 0 })),
     ...overrides,
   };
 }

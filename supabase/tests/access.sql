@@ -18,6 +18,8 @@ insert into entitlements (user_id,product,expires_at,stripe_session_id) values (
 insert into drafts (user_id,task_id,body) values ('00000000-0000-0000-0000-00000000000b','A2','Brouillon');
 insert into usage_daily (user_id,kind,used) values ('00000000-0000-0000-0000-00000000000b','speaking',1);
 insert into official_results (user_id,taken_on,listening,reading,writing,speaking) values ('00000000-0000-0000-0000-00000000000b','2026-01-15',458,453,10,10);
+insert into checks (id,user_id,submission_id) values ('30000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-00000000000b','20000000-0000-0000-0000-000000000001');
+insert into checks (user_id) values ('00000000-0000-0000-0000-00000000000a');
 do $$ begin
   assert (select count(*) from profiles where id in ('00000000-0000-0000-0000-00000000000a','00000000-0000-0000-0000-00000000000b')) = 2, 'a profile is made for each new user';
   assert use_quota('00000000-0000-0000-0000-00000000000a','writing',2) and use_quota('00000000-0000-0000-0000-00000000000a','writing',2), 'two uses allowed';
@@ -35,6 +37,10 @@ do $$ begin
   assert (select count(*) from responses where attempt_id = '10000000-0000-0000-0000-000000000002') = 1, 'finished answers visible';
   assert (select count(*) from attempts) = 1 and (select count(*) from responses) = 1 and (select count(*) from submissions) = 1 and (select count(*) from feedback) = 1 and (select count(*) from entitlements) = 1, 'owner sees own rows';
   assert (select count(*) from drafts) = 1 and (select count(*) from usage_daily) = 1 and (select count(*) from official_results) = 1, 'owner sees own drafts, usage and official results';
+  assert (select array_agg(id) from checks) = '{30000000-0000-0000-0000-000000000001}', 'owner sees exactly their own initial test';
+  assert chk.fails($q$insert into checks (user_id) values ('00000000-0000-0000-0000-00000000000b')$q$), 'cannot insert an initial test';
+  assert chk.fails($q$update checks set finished_at = now()$q$), 'cannot change an initial test';
+  assert chk.fails($q$delete from checks$q$), 'cannot delete an initial test';
   assert chk.fails($q$insert into attempts (id,user_id,paper,set_kind,mode,content_version,item_ids,option_order) values ('10000000-0000-0000-0000-000000000003','00000000-0000-0000-0000-00000000000b','L','full','exam',1,'{l1}','{}')$q$), 'cannot insert an attempt';
   assert chk.fails($q$update attempts set finished_at = now() where id = '10000000-0000-0000-0000-000000000001'$q$), 'cannot finish an attempt';
   assert chk.fails($q$insert into responses (attempt_id,item_id,choice,correct) values ('10000000-0000-0000-0000-000000000002','l2',0,true)$q$), 'cannot insert an answer';
@@ -43,6 +49,7 @@ do $$ begin
   assert chk.fails($q$select mark_heard('00000000-0000-0000-0000-00000000000b','10000000-0000-0000-0000-000000000001','l1')$q$), 'the owner cannot call mark_heard';
   assert chk.fails($q$select finish_attempt('00000000-0000-0000-0000-00000000000b','10000000-0000-0000-0000-000000000001','[]',now(),'{}',10)$q$), 'the owner cannot call finish_attempt';
   assert chk.fails($q$select merge_answers('10000000-0000-0000-0000-000000000001','[]')$q$), 'the owner cannot call merge_answers';
+  assert chk.fails($q$select submit_check_writing('00000000-0000-0000-0000-00000000000b','30000000-0000-0000-0000-000000000001','A1','x',1,now())$q$), 'the owner cannot call submit_check_writing';
 end $$;
 
 -- A, who must see nothing of B's.
@@ -55,6 +62,7 @@ do $$ declare n bigint; begin
   assert (select count(*) from drafts) = 0, 'cannot read another user''s drafts';
   assert (select count(*) from official_results) = 0, 'cannot read another user''s official results';
   assert (select count(*) from usage_daily where user_id <> '00000000-0000-0000-0000-00000000000a') = 0, 'cannot read another user''s usage';
+  assert (select count(*) from checks where user_id <> '00000000-0000-0000-0000-00000000000a') = 0, 'cannot read another user''s initial test';
   update profiles set test_date = '2027-03-01';
   get diagnostics n = row_count;
   assert n = 1, 'can change exactly their own profile';
@@ -78,6 +86,7 @@ do $$ declare t text; begin
   assert chk.fails($q$select mark_heard('00000000-0000-0000-0000-00000000000b','10000000-0000-0000-0000-000000000001','l1')$q$), 'a signed-out visitor cannot call mark_heard';
   assert chk.fails($q$select finish_attempt('00000000-0000-0000-0000-00000000000b','10000000-0000-0000-0000-000000000001','[]',now(),'{}',10)$q$), 'a signed-out visitor cannot call finish_attempt';
   assert chk.fails($q$select merge_answers('10000000-0000-0000-0000-000000000001','[]')$q$), 'a signed-out visitor cannot call merge_answers';
+  assert chk.fails($q$select submit_check_writing('00000000-0000-0000-0000-00000000000b','30000000-0000-0000-0000-000000000001','A1','x',1,now())$q$), 'a signed-out visitor cannot call submit_check_writing';
 end $$;
 
 -- The schema as a whole.
@@ -101,7 +110,7 @@ do $$ declare found text; begin
     select c.relname || '.' || t.attname || ':' || a.privilege_type from pg_class c join pg_attribute t on t.attrelid = c.oid, aclexplode(t.attacl) a
       where c.relnamespace = 'public'::regnamespace and a.grantee in (0, 'authenticated'::regrole)
   ) grants;
-  assert found = 'attempts:SELECT drafts:DELETE drafts:INSERT drafts:SELECT drafts:UPDATE entitlements:SELECT feedback:SELECT official_results:DELETE official_results:INSERT official_results:SELECT profiles.display_name:UPDATE profiles.exam:UPDATE profiles.target_nclc:UPDATE profiles.test_date:UPDATE profiles.ui_lang:UPDATE profiles:SELECT responses:SELECT submissions:SELECT usage_daily:SELECT',
+  assert found = 'attempts:SELECT checks:SELECT drafts:DELETE drafts:INSERT drafts:SELECT drafts:UPDATE entitlements:SELECT feedback:SELECT official_results:DELETE official_results:INSERT official_results:SELECT profiles.display_name:UPDATE profiles.exam:UPDATE profiles.target_nclc:UPDATE profiles.test_date:UPDATE profiles.ui_lang:UPDATE profiles:SELECT responses:SELECT submissions:SELECT usage_daily:SELECT',
     'grants of authenticated differ from the expected list: ' || found;
 end $$;
 
@@ -121,7 +130,8 @@ do $$ begin
     and not exists (select 1 from entitlements where user_id = '00000000-0000-0000-0000-00000000000b')
     and not exists (select 1 from drafts where user_id = '00000000-0000-0000-0000-00000000000b')
     and not exists (select 1 from usage_daily where user_id = '00000000-0000-0000-0000-00000000000b')
-    and not exists (select 1 from official_results where user_id = '00000000-0000-0000-0000-00000000000b'),
+    and not exists (select 1 from official_results where user_id = '00000000-0000-0000-0000-00000000000b')
+    and not exists (select 1 from checks where user_id = '00000000-0000-0000-0000-00000000000b'),
     'deleting the account deletes its data';
 end $$;
 

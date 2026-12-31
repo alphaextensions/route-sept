@@ -1,0 +1,41 @@
+-- One row per initial test across four skills ("check"). Listening and reading are rows in attempts,
+-- writing is a row in submissions, and speaking is kept here, because recordings never leave the device.
+create table public.checks (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users (id) on delete cascade,
+  -- Chosen here, before the attempts exist, so that every device starts and resumes the same ones.
+  listening_id uuid not null unique default gen_random_uuid(),
+  reading_id uuid not null unique default gen_random_uuid(),
+  submission_id uuid references public.submissions (id) on delete set null,
+  speaking_skipped boolean,                  -- null until speaking is finished
+  speaking jsonb,                            -- {"i3": {"seconds": 32, "pauses": 1}, "t1": null}; null: not measured
+  started_at timestamptz not null default now(),
+  finished_at timestamptz
+);
+create unique index checks_one_open on public.checks (user_id) where finished_at is null;
+create index checks_user on public.checks (user_id, started_at desc);
+
+alter table public.checks enable row level security;
+create policy own_read on public.checks for select to authenticated using (user_id = (select auth.uid()));
+revoke all on public.checks from public, anon, authenticated;
+grant select on public.checks to authenticated;
+-- The online project doesn't give the server access to new tables by itself.
+grant all on public.checks to service_role;
+
+-- Stores the text of the writing part, once, and deletes its draft. The caller checks that writing is the current part.
+-- Returns 'ok', 'finished' (already submitted) or 'missing' (also when the test is another user's).
+create function public.submit_check_writing(p_user uuid, p_check uuid, p_task text, p_body text, p_words int, p_now timestamptz) returns text
+language plpgsql set search_path = public, pg_temp as $$
+declare v checks; v_submission uuid := gen_random_uuid();
+begin
+  select * into v from checks where id = p_check and user_id = p_user for update;
+  if not found then return 'missing'; end if;
+  if v.submission_id is not null or v.finished_at is not null then return 'finished'; end if;
+  insert into submissions (id, user_id, paper, task_id, body, word_count, created_at)
+    values (v_submission, p_user, 'W', p_task, p_body, p_words, p_now);
+  update checks set submission_id = v_submission where id = p_check;
+  delete from drafts where user_id = p_user and task_id = p_task;
+  return 'ok';
+end $$;
+revoke all on function public.submit_check_writing(uuid, uuid, text, text, int, timestamptz) from public, anon, authenticated;
+grant execute on function public.submit_check_writing(uuid, uuid, text, text, int, timestamptz) to service_role;

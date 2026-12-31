@@ -6,7 +6,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import {
   finishAttempt, getAttempt, listResults, markHeard, saveAnswers, scoreExpired, settleUnfinished, startAttempt,
 } from "./service";
-import { openSession } from "./test-session";
+import { newUser, openSession } from "./test-session";
 import type { AnswerInput, AttemptResult, AttemptView } from "./types";
 
 const db = createAdminClient();
@@ -18,11 +18,6 @@ const DAY = 24 * 60 * 60;
 
 let a: string;
 let b: string;
-async function newUser(): Promise<string> {
-  const { data, error } = await db.auth.admin.createUser({ email: `service-${randomUUID()}@example.test` });
-  if (error) throw error;
-  return data.user.id;
-}
 beforeAll(async () => {
   [a, b] = await Promise.all([newUser(), newUser()]);
 });
@@ -84,6 +79,7 @@ test("a new attempt has the 12 questions, a server deadline and dealt options", 
       audio: `/audio/${item.id}.mp3`,
       question: item.question,
       options: option_order[item.id].map((original: number) => item.options[original]),
+      text: null,
       heard: false,
       position: null,
       rev: 0,
@@ -277,6 +273,7 @@ test("all right gives 12 of 12, points null, NCLC 10, with the review in display
   review.forEach((reviewed, i) => {
     const item = getItem("L", questions[i].id)!;
     expect(reviewed).toMatchObject({ id: item.id, question: item.question, options: questions[i].options, why: item.why });
+    expect(reviewed.text).toBeNull();
     expect(reviewed.chosen).toBe(answers[i].position);
     expect(reviewed.right).toBe(answers[i].position);
     expect(reviewed.options[reviewed.right]).toBe(item.options[0]);

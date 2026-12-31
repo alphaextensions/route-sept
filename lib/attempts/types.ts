@@ -4,6 +4,8 @@ import type { Level, Paper, SetKind } from "@/lib/exam/types";
 export type AttemptQuestion = {
   id: string;
   audio: string;
+  /** What there is to read. Null for a listening question. */
+  text: string | null;
   question: string;
   options: string[];
   heard: boolean;
@@ -43,13 +45,15 @@ export type AttemptResult = {
   finishedAt: string;
   correct: number;
   total: number;
-  /** Null for a short test, which is too short to estimate a score out of 699. */
+  /** Null for a short or level test, which is too short to estimate a score out of 699. */
   points: number | null;
-  nclc: number;
+  /** Null for a level test, which gives only a rough band. */
+  nclc: number | null;
   review: {
     id: string;
     level: Level;
     audio: string;
+    text: string | null;
     question: string;
     options: string[];
     chosen: number | null;
@@ -58,3 +62,5 @@ export type AttemptResult = {
     script: string;
   }[];
 };
+/** A result in the learner's list, which has no level tests. */
+export type AttemptSummary = Omit<AttemptResult, "review" | "nclc"> & { nclc: number };

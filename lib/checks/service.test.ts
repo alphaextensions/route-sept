@@ -1,0 +1,310 @@
+// Runs against the local Supabase: npm run test:db
+import { randomUUID } from "node:crypto";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import { finishAttempt, getAttempt, listResults, saveAnswers, settleUnfinished, startAttempt } from "@/lib/attempts/service";
+import { newUser, openSession } from "@/lib/attempts/test-session";
+import type { AnswerInput, AttemptResult, AttemptView } from "@/lib/attempts/types";
+import { getItem } from "@/lib/content";
+import type { Paper } from "@/lib/exam/types";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { beginCheck, finishSpeaking, getDraft, latestCheck, latestFinishedCheck, saveDraft, submitWriting } from "./service";
+import type { Check, SpeakingInput } from "./types";
+
+const db = createAdminClient();
+const START = new Date("2026-03-01T10:00:00.000Z");
+/** A moment this many seconds after the start. */
+const at = (seconds: number) => new Date(START.getTime() + seconds * 1000);
+const DAY = 24 * 60 * 60;
+const SPOKEN: SpeakingInput = { skipped: false, i3: { seconds: 32, pauses: 1 }, t1: null };
+
+let a: string;
+let b: string;
+beforeEach(async () => {
+  [a, b] = await Promise.all([newUser(), newUser()]);
+});
+// Everything they stored goes with them.
+afterEach(async () => {
+  await Promise.all([a, b].map((id) => db.auth.admin.deleteUser(id)));
+});
+
+const partOf = (check: Check, paper: Paper) => (paper === "L" ? check.listening : check.reading).attemptId;
+const start = (check: Check, paper: Paper, now = START) =>
+  startAttempt(a, { id: partOf(check, paper), paper, setKind: "level" }, now);
+/** Starts a level part and finishes it with this many right answers and the rest blank. */
+async function doLevel(check: Check, paper: Paper, right = 0): Promise<AttemptResult> {
+  const { id, questions } = await start(check, paper);
+  const { data, error } = await db.from("attempts").select("option_order").eq("id", id).single();
+  if (error) throw error;
+  const answers = questions.slice(0, right).map(
+    (question): AnswerInput => ({
+      itemId: question.id,
+      position: data.option_order[question.id].indexOf(0),
+      answeredAt: at(10).toISOString(),
+      rev: 1,
+    }),
+  );
+  return finishAttempt(a, id, answers, at(60));
+}
+/** A new test of learner a whose current part is this one. */
+async function checkAt(part: "listening" | "reading" | "writing" | "speaking"): Promise<Check> {
+  const check = await beginCheck(a, START);
+  if (part !== "listening") await doLevel(check, "L");
+  if (part === "writing" || part === "speaking") await doLevel(check, "R");
+  if (part === "speaking") await submitWriting(a, check.id, "Salut Nora", at(700));
+  return check;
+}
+async function rowsOf(table: "submissions" | "drafts" | "checks", user = a) {
+  const { data, error } = await db.from(table).select().eq("user_id", user);
+  if (error) throw error;
+  return data;
+}
+
+/** Both requests reach the test's row, and only then may either go on. Returns "ok" or the error's code for each. */
+async function atOnce(checkId: string, requests: (() => Promise<void>)[]): Promise<string[]> {
+  const session = await openSession();
+  try {
+    await session.run(`begin; select from checks where id = '${checkId}' for update;`);
+    const outcomes = requests.map((request) => request().then(() => "ok", (error: Error) => error.message));
+    await vi.waitUntil(
+      // Inside a transaction the list of sessions is read once and kept, so ask for a fresh one each time.
+      async () =>
+        (await session.run(
+          "select from pg_stat_clear_snapshot(); select count(*) from pg_stat_activity where cardinality(pg_blocking_pids(pid)) > 0 and query like '%check%';",
+        )) === String(requests.length),
+      { timeout: 10_000 },
+    );
+    await session.run("commit;");
+    return await Promise.all(outcomes);
+  } finally {
+    session.close();
+  }
+}
+
+test("beginning twice, even at the same moment, gives one open test", async () => {
+  const [one, ...others] = await Promise.all(Array.from({ length: 5 }, () => beginCheck(a)));
+  for (const other of others) expect(other).toEqual(one);
+  expect(await beginCheck(a)).toEqual(one);
+  expect(await rowsOf("checks")).toHaveLength(1);
+});
+
+test("a new test is at listening, with nothing running", async () => {
+  expect(await latestCheck(a)).toBeNull();
+  const check = await beginCheck(a, START);
+  expect(check).toEqual({
+    id: expect.any(String),
+    startedAt: START.toISOString(),
+    finishedAt: null,
+    current: "listening",
+    running: false,
+    listening: { attemptId: expect.any(String), right: null },
+    reading: { attemptId: expect.any(String), right: null },
+    writing: null,
+    speaking: null,
+  });
+  expect(await latestCheck(a)).toEqual(check);
+  expect(await latestFinishedCheck(a)).toBeNull();
+});
+
+test("the parts open in order: reading can't start before listening is finished", async () => {
+  const check = await beginCheck(a, START);
+  const now = async () => {
+    const { current, running, listening, reading } = (await latestCheck(a))!;
+    return [current, running, listening.right, reading.right];
+  };
+  await expect(start(check, "R")).rejects.toThrow("INVALID");
+  const { id, questions } = await start(check, "L");
+  await expect(start(check, "R")).rejects.toThrow("INVALID");
+  // How many are right so far isn't told while the part runs.
+  await saveAnswers(a, id, [{ itemId: questions[0].id, position: 0, answeredAt: at(5).toISOString(), rev: 1 }], 0, at(5));
+  expect(await now()).toEqual(["listening", true, null, null]);
+
+  await finishAttempt(a, id, [], at(60));
+  const right = ((await getAttempt(a, id)) as AttemptResult).correct;
+  expect(await now()).toEqual(["reading", false, right, null]);
+  await expect(start(check, "L")).rejects.toThrow("ALREADY_FINISHED");
+  await start(check, "R");
+  expect(await now()).toEqual(["reading", true, right, null]);
+  await doLevel(check, "R", 4);
+  expect(await now()).toEqual(["writing", false, right, 4]);
+  await submitWriting(a, check.id, "Salut");
+  expect(await now()).toEqual(["speaking", false, right, 4]);
+  await finishSpeaking(a, check.id, { skipped: true });
+  expect(await now()).toEqual([null, false, right, 4]);
+});
+
+test("a level attempt can only have the id its learner's open test gave it", async () => {
+  const check = await checkAt("speaking");
+  const { attemptId } = check.listening;
+  await expect(startAttempt(b, { id: attemptId, paper: "L", setKind: "level" })).rejects.toThrow("NOT_FOUND");
+  await finishSpeaking(a, check.id, { skipped: true });
+  const next = await beginCheck(a);
+  // Made up, from the test before, and the other paper's.
+  for (const id of [randomUUID(), "not-a-uuid", attemptId, next.reading.attemptId]) {
+    await expect(startAttempt(a, { id, paper: "L", setKind: "level" })).rejects.toThrow("NOT_FOUND");
+  }
+  await expect(startAttempt(b, { id: next.listening.attemptId, paper: "L", setKind: "level" })).rejects.toThrow("NOT_FOUND");
+  expect(await start(next, "L")).toMatchObject({ status: "running", id: next.listening.attemptId });
+});
+
+test("the same attempt continues on a second device", async () => {
+  const check = await beginCheck(a, START);
+  const [one, two] = await Promise.all([start(check, "L"), start(check, "L")]);
+  expect(two).toEqual(one);
+  const later = await start(check, "L", at(30));
+  expect(later.questions).toEqual(one.questions);
+  expect([one.deadlineAt, later.deadlineAt]).toEqual(Array(2).fill(at(324).toISOString()));
+});
+
+test("a level attempt has 6 questions, no NCLC, and its reading texts, but no answer data", async () => {
+  const check = await checkAt("reading");
+  const { id } = await start(check, "R");
+  const view = (await getAttempt(a, id, at(20))) as AttemptView;
+  expect(view).toMatchObject({ paper: "R", setKind: "level", deadlineAt: at(552).toISOString() });
+  expect(view.questions.map((question) => question.id)).toEqual(["r16", "r20", "r21", "r26", "r27", "r32"]);
+  const texts = view.questions.map((question) => {
+    const item = getItem("R", question.id)!;
+    return "text" in item && item.text;
+  });
+  expect(view.questions.map(({ text }) => text)).toEqual(texts);
+  for (const key of ["answer", "why", "script", "level", "option_order", "correct", "right", "choice"]) {
+    expect(JSON.stringify(view)).not.toContain(`"${key}":`);
+  }
+
+  const result = await doLevel(check, "R", 5);
+  expect(result).toMatchObject({ setKind: "level", correct: 5, total: 6, points: null, nclc: null });
+  expect(result.review.map(({ text }) => text)).toEqual(texts);
+  const listening = (await getAttempt(a, check.listening.attemptId)) as AttemptResult;
+  expect(listening).toMatchObject({ total: 6, nclc: null });
+  expect(listening.review.map(({ text }) => text)).toEqual(Array(6).fill(null));
+});
+
+test("submitting stores the text with its words, for its learner", async () => {
+  const check = await checkAt("writing");
+  await submitWriting(a, check.id, "Salut Nora !\n\nÀ bientôt", at(700));
+  expect(await rowsOf("submissions")).toMatchObject([
+    { paper: "W", task_id: "A1", body: "Salut Nora !\n\nÀ bientôt", word_count: 4 },
+  ]);
+  expect(new Date((await rowsOf("submissions"))[0].created_at)).toEqual(at(700));
+});
+
+test("submitting twice is ALREADY_FINISHED and keeps the first text", async () => {
+  const check = await checkAt("writing");
+  await submitWriting(a, check.id, "un");
+  await expect(submitWriting(a, check.id, "deux")).rejects.toThrow("ALREADY_FINISHED");
+  expect((await latestCheck(a))!.writing).toEqual({ text: "un" });
+});
+
+test("submitting twice at the same moment stores one text", async () => {
+  const check = await checkAt("writing");
+  const outcomes = await atOnce(check.id, ["un", "deux"].map((text) => () => submitWriting(a, check.id, text)));
+  expect(outcomes.toSorted()).toEqual(["ALREADY_FINISHED", "ok"]);
+  expect(await rowsOf("submissions")).toHaveLength(1);
+  expect((await latestCheck(a))!.writing).toEqual({ text: ["un", "deux"][outcomes.indexOf("ok")] });
+});
+
+test("a draft is kept, and gone once the text is submitted or a new test begins", async () => {
+  const check = await checkAt("writing");
+  expect(await getDraft(a, check.id)).toBe("");
+  await saveDraft(a, check.id, "Sal");
+  await saveDraft(a, check.id, "Salut");
+  expect(await getDraft(a, check.id)).toBe("Salut");
+  await beginCheck(a); // the open test, not a new one
+  expect(await getDraft(a, check.id)).toBe("Salut");
+
+  await submitWriting(a, check.id, "Salut Nora");
+  expect(await getDraft(a, check.id)).toBe("");
+  expect(await rowsOf("drafts")).toEqual([]);
+
+  // One that was on its way when the text was submitted.
+  const { error } = await db.from("drafts").insert([
+    { user_id: a, task_id: "A1", body: "late" },
+    { user_id: a, task_id: "A2", body: "another task" },
+    { user_id: b, task_id: "A1", body: "another learner" },
+  ]);
+  expect(error).toBeNull();
+  expect(await getDraft(a, check.id)).toBe("");
+  await finishSpeaking(a, check.id, { skipped: true });
+  await beginCheck(a);
+  expect((await rowsOf("drafts")).map(({ body }) => body)).toEqual(["another task"]);
+  expect((await rowsOf("drafts", b)).map(({ body }) => body)).toEqual(["another learner"]);
+});
+
+test("a draft can't be saved, nor speaking finished, before its part or after it", async () => {
+  const { id } = await checkAt("reading");
+  await expect(saveDraft(a, id, "x")).rejects.toThrow("INVALID");
+  await expect(submitWriting(a, id, "x")).rejects.toThrow("INVALID");
+  await expect(finishSpeaking(a, id, SPOKEN)).rejects.toThrow("INVALID");
+  await doLevel((await latestCheck(a))!, "R");
+  await expect(finishSpeaking(a, id, SPOKEN)).rejects.toThrow("INVALID");
+  await submitWriting(a, id, "Salut");
+  await expect(saveDraft(a, id, "x")).rejects.toThrow("ALREADY_FINISHED");
+  await finishSpeaking(a, id, SPOKEN);
+  await expect(saveDraft(a, id, "x")).rejects.toThrow("ALREADY_FINISHED");
+  await expect(submitWriting(a, id, "x")).rejects.toThrow("ALREADY_FINISHED");
+  expect(await rowsOf("drafts")).toEqual([]);
+});
+
+test.each<SpeakingInput>([{ skipped: true }, SPOKEN])(
+  "speaking finishes the test, skipped or not, and a second call is ALREADY_FINISHED and changes nothing: %j",
+  async (input) => {
+    const { id } = await checkAt("speaking");
+    await finishSpeaking(a, id, input, at(900));
+    const finished = await latestCheck(a);
+    expect(finished).toMatchObject({ id, finishedAt: at(900).toISOString(), current: null, running: false });
+    expect(finished!.speaking).toEqual(input);
+    for (const again of [{ skipped: true }, SPOKEN] as const) {
+      await expect(finishSpeaking(a, id, again, at(950))).rejects.toThrow("ALREADY_FINISHED");
+    }
+    expect(await latestCheck(a)).toEqual(finished);
+  },
+);
+
+test("finishing speaking twice at the same moment keeps one", async () => {
+  const { id } = await checkAt("speaking");
+  const inputs: SpeakingInput[] = [{ skipped: true }, SPOKEN];
+  const outcomes = await atOnce(id, inputs.map((input) => () => finishSpeaking(a, id, input)));
+  expect(outcomes.toSorted()).toEqual(["ALREADY_FINISHED", "ok"]);
+  expect((await latestCheck(a))!.speaking).toEqual(inputs[outcomes.indexOf("ok")]);
+});
+
+test("the latest test is the open one, else the last finished", async () => {
+  const first = await checkAt("speaking");
+  await finishSpeaking(a, first.id, { skipped: true }, at(900));
+  const second = await checkAt("speaking");
+  expect(second.id).not.toBe(first.id);
+  expect((await latestCheck(a))!.id).toBe(second.id);
+  expect((await latestFinishedCheck(a))!.id).toBe(first.id);
+  await finishSpeaking(a, second.id, { skipped: true }, at(1900));
+  expect((await latestCheck(a))!.id).toBe(second.id);
+  expect((await latestFinishedCheck(a))!.id).toBe(second.id);
+});
+
+test("another learner's test is NOT_FOUND for every function", async () => {
+  const { id } = await checkAt("writing");
+  await saveDraft(a, id, "Salut");
+  const before = await latestCheck(a);
+  for (const target of [id, randomUUID(), "not-a-uuid"]) {
+    await expect(getDraft(b, target)).rejects.toThrow("NOT_FOUND");
+    await expect(saveDraft(b, target, "x")).rejects.toThrow("NOT_FOUND");
+    await expect(submitWriting(b, target, "x")).rejects.toThrow("NOT_FOUND");
+    await expect(finishSpeaking(b, target, SPOKEN)).rejects.toThrow("NOT_FOUND");
+  }
+  expect(await latestCheck(b)).toBeNull();
+  expect(await latestFinishedCheck(b)).toBeNull();
+  expect(await latestCheck(a)).toEqual(before);
+  expect(await getDraft(a, id)).toBe("Salut");
+  // The database function checks the learner itself.
+  const { data } = await db.rpc("submit_check_writing", {
+    p_user: b, p_check: id, p_task: "A1", p_body: "x", p_words: 1, p_now: START.toISOString(),
+  });
+  expect(data).toBe("missing");
+});
+
+test("level attempts are in neither listResults nor settleUnfinished", async () => {
+  const check = await checkAt("reading");
+  await start(check, "R");
+  expect(await listResults(a)).toEqual({ results: [], more: false });
+  expect(await settleUnfinished(a, at(60))).toEqual([]);
+  expect(await settleUnfinished(a, at(2 * DAY))).toEqual([]);
+  expect(await latestCheck(a)).toMatchObject({ current: "reading", running: true });
+});

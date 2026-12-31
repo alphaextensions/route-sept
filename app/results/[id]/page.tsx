@@ -18,6 +18,7 @@ export default async function ResultPage({ params, searchParams }: PageProps<"/r
   if (!attempt) notFound();
   // Once the time is up, a new test is no use, and the list of tests says what happens to this one.
   if (attempt.status === "running") redirect(attempt.serverNow > attempt.deadlineAt ? "/progress" : "/practice/listening");
+  if (attempt.nclc === null) notFound(); // part of an initial test, which has no page here yet
 
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-5 py-10">

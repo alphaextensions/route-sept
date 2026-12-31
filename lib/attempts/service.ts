@@ -1,13 +1,15 @@
 import "server-only";
 import { z } from "zod";
+import { refuseUnlessLevelPart } from "@/lib/checks/service";
 import { content, getItem } from "@/lib/content";
 import { deal } from "@/lib/exam/deal";
 import { estimateShort } from "@/lib/exam/score";
 import { durationSeconds, itemIds } from "@/lib/exam/sets";
 import type { Paper, SetKind } from "@/lib/exam/types";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { call, databaseFault, refuseUnlessOk } from "./database";
 import { AttemptError, ServerFault } from "./errors";
-import type { AnswerInput, AttemptResult, AttemptView, UnfinishedAttempt } from "./types";
+import type { AnswerInput, AttemptResult, AttemptSummary, AttemptView, UnfinishedAttempt } from "./types";
 
 // The admin client skips row level security, so every query and function call names the user.
 // `now` is when the request was received; tests pass their own.
@@ -36,9 +38,6 @@ type Row = {
 const COLUMNS =
   "id, paper, set_kind, item_ids, option_order, heard, current_index, deadline_at, finished_at, points, nclc, responses(item_id, choice, correct, rev)";
 
-/** Keeps only the code: the database's own message can quote a learner's answers. */
-const databaseFault = ({ code }: { code: string }) => new ServerFault(code || "NO_ANSWER");
-
 async function load(userId: string, id: string): Promise<Row | null> {
   if (!z.uuid().safeParse(id).success) return null;
   // One statement, so the attempt and its answers always belong together.
@@ -56,17 +55,6 @@ async function loadOrThrow(userId: string, id: string): Promise<Row> {
   const row = await load(userId, id);
   if (!row) throw new AttemptError("NOT_FOUND");
   return row;
-}
-
-async function call(name: string, args: Record<string, unknown>) {
-  const { data, error } = await createAdminClient().rpc(name, args);
-  if (error) throw databaseFault(error);
-  return data;
-}
-
-function refuseUnlessOk(outcome: "ok" | "finished" | "missing") {
-  if (outcome === "missing") throw new AttemptError("NOT_FOUND");
-  if (outcome === "finished") throw new AttemptError("ALREADY_FINISHED");
 }
 
 function itemOf(row: Row, id: string) {
@@ -91,6 +79,12 @@ function audioOf(row: Row, id: string): string {
   return "audio" in item ? `/${item.audio}` : "";
 }
 
+/** What there is to read, or null for a listening question. */
+function textOf(row: Row, id: string): string | null {
+  const item = itemOf(row, id);
+  return "text" in item ? item.text : null;
+}
+
 /** The transcript, one line per turn, with the speaker named when there is more than one turn. */
 function scriptOf(row: Row, id: string): string {
   const item = itemOf(row, id);
@@ -112,6 +106,7 @@ function toView(row: Row, now: Date): AttemptView {
     questions: row.item_ids.map((id) => ({
       id,
       audio: audioOf(row, id),
+      text: textOf(row, id),
       question: itemOf(row, id).question,
       options: displayedOptions(row, id),
       heard: row.heard.includes(id),
@@ -134,7 +129,7 @@ function toSummary(row: FinishedRow): Omit<AttemptResult, "review"> {
     correct: row.responses.filter(({ correct }) => correct).length,
     total: row.item_ids.length,
     points: row.points,
-    nclc: row.nclc!,
+    nclc: row.nclc,
   };
 }
 
@@ -146,6 +141,7 @@ function toResult(row: Row): AttemptResult {
       id,
       level: itemOf(row, id).level,
       audio: audioOf(row, id),
+      text: textOf(row, id),
       question: itemOf(row, id).question,
       options: displayedOptions(row, id),
       chosen: displayed(row, choices, id),
@@ -174,12 +170,16 @@ function toStore(row: Row, answers: AnswerInput[], now: Date) {
   });
 }
 
-/** Safe to repeat: a second call with the same id returns the attempt the first one made. */
+/**
+ * Safe to repeat: a second call with the same id returns the attempt the first one made. The browser makes
+ * up the id of a short test; a level attempt has the one its learner's open initial test gave it.
+ */
 export async function startAttempt(
   userId: string,
-  { id, paper, setKind }: { id: string; paper: "L"; setKind: "short" },
+  { id, paper, setKind }: { id: string; paper: "L"; setKind: "short" } | { id: string; paper: Paper; setKind: "level" },
   now = new Date(),
 ): Promise<AttemptView> {
+  if (setKind === "level") await refuseUnlessLevelPart(userId, id, paper);
   const ids = itemIds(paper, setKind);
   const outcome: "ok" | "too many" = await call("start_attempt", {
     p_user: userId,
@@ -259,7 +259,7 @@ export async function finishAttempt(
       p_answers: lastAnswers,
       p_now: now.toISOString(),
       p_scored: choices,
-      p_nclc: estimateShort(marked),
+      p_nclc: row.set_kind === "level" ? null : estimateShort(marked), // six questions are too few
     });
     if (!outcome) throw new AttemptError("NOT_FOUND");
     if (outcome.closed) return toResult(await loadOrThrow(userId, id));
@@ -268,20 +268,22 @@ export async function finishAttempt(
   throw new ServerFault("ANSWERS_KEPT_CHANGING");
 }
 
-/** One page of finished attempts, newest first. `more`: whether there are older ones. */
-export async function listResults(userId: string, page = 1): Promise<{ results: Omit<AttemptResult, "review">[]; more: boolean }> {
+/** One page of finished attempts, newest first, without those of the initial test. `more`: whether there are older ones. */
+export async function listResults(userId: string, page = 1): Promise<{ results: AttemptSummary[]; more: boolean }> {
   const from = (page - 1) * RESULTS_PER_PAGE;
   const { data, error } = await createAdminClient()
     .from("attempts")
     .select("id, paper, set_kind, item_ids, finished_at, points, nclc, responses(correct)")
     .eq("user_id", userId)
+    .neq("set_kind", "level")
     .not("finished_at", "is", null)
     .order("finished_at", { ascending: false })
     .order("id") // so that two of the same moment keep their places from page to page
     .range(from, from + RESULTS_PER_PAGE) // one too many, to know whether there are more
-    .overrideTypes<FinishedRow[], { merge: false }>();
+    .overrideTypes<(FinishedRow & { nclc: number })[], { merge: false }>();
   if (error) throw databaseFault(error);
-  return { results: data.slice(0, RESULTS_PER_PAGE).map(toSummary), more: data.length > RESULTS_PER_PAGE };
+  const results = data.slice(0, RESULTS_PER_PAGE).map((row) => ({ ...toSummary(row), nclc: row.nclc }));
+  return { results, more: data.length > RESULTS_PER_PAGE };
 }
 
 /** Closes an attempt with the saved answers. It is dated by its deadline, because that is when the test ended. */
@@ -295,14 +297,16 @@ export async function scoreExpired(userId: string, id: string, now = new Date())
 }
 
 /**
- * Attempts without a result, newest first. Those too old to take answers are scored on the way, so they
- * are left out, unless that fails: then the others still go on.
+ * Attempts without a result, newest first, without those of the initial test, which has its own page.
+ * Those too old to take answers are scored on the way, so they are left out, unless that fails: then the
+ * others still go on.
  */
 export async function settleUnfinished(userId: string, now = new Date()): Promise<UnfinishedAttempt[]> {
   const { data, error } = await createAdminClient()
     .from("attempts")
     .select("id, started_at, deadline_at")
     .eq("user_id", userId)
+    .neq("set_kind", "level")
     .is("finished_at", null)
     .order("started_at", { ascending: false })
     .overrideTypes<{ id: string; started_at: string; deadline_at: string }[], { merge: false }>();
