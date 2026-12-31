@@ -105,7 +105,7 @@ test.describe("today", () => {
     await expect(main(page)).toContainText(outline.modules[0].lessons[0].title);
     await expect(region(page, "Done today")).toHaveCount(0);
     await page.unroute("**/api/course/**");
-    await page.evaluate(() => void dispatchEvent(new Event("online")));
+    await page.goto("/today");
     await expect(region(page, "Done today")).toContainText(outline.modules[0].lessons[0].title);
   });
 

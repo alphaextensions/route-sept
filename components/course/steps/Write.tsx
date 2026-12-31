@@ -29,6 +29,7 @@ export function Write({
   storage,
   api,
   onDraft,
+  backTo,
   onNext,
 }: StepProps<Extract<Step, { type: "write" }>> & {
   lessonId: string;
@@ -38,6 +39,8 @@ export function Write({
   api: CourseApi["work"];
   /** The text or its way to the server has changed. `stuck`: it doesn't get there for now. */
   onDraft: (stuck: boolean) => void;
+  /** The learner is here only for the text, before their run has come this far: the number of the step they go back to. */
+  backTo: number | null;
 }) {
   const [draft, state] = useDraft(() => createDraft({ checkId: step.id, saved, storage, api, key: workKey(lessonId, step.id) }));
   const [done, setDone] = useState(false);
@@ -99,7 +102,7 @@ export function Write({
       </div>
       <div role="alert" className="empty:sr-only">
         {other && <TextConflict ref={conflict} name="text" />}
-        {empty && !text.trim() && <p>There is no text yet. Write a few sentences first, or skip this task for now.</p>}
+        {empty && !text.trim() && <p>There is no text yet. Write a few sentences first{backTo ? "" : ", or skip this task for now"}.</p>}
       </div>
       {other && (
         <ChooseText
@@ -133,7 +136,7 @@ export function Write({
             </ul>
           </fieldset>
           <ModelAnswer text={step.modelAnswer}>One good way to do this task, to compare with yours.</ModelAnswer>
-          <Continue onNext={onNext} />
+          <Continue onNext={onNext}>{backTo ? `Go back to step ${backTo}` : "Continue"}</Continue>
         </>
       ) : (
         <div className="step-row flex flex-wrap items-center gap-x-5 gap-y-2">
@@ -142,9 +145,11 @@ export function Write({
               I’m done writing
             </button>
           </MainAction>
-          <button type="button" onClick={onNext} className="link cursor-pointer">
-            Skip this task for now
-          </button>
+          {!backTo && (
+            <button type="button" onClick={onNext} className="link cursor-pointer">
+              Skip this task for now
+            </button>
+          )}
         </div>
       )}
     </>

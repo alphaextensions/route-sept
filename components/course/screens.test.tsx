@@ -4,7 +4,7 @@ import type { Step } from "@/content/course/steps";
 import { testCheckpoint, testLesson } from "@/content/course/test-lesson";
 import type { Progress } from "@/lib/course/progress";
 import { LessonPlayer } from "./LessonPlayer";
-import { copyOf, lessonPlace } from "./LostWork";
+import { copyOf, lessonPlace, LostList } from "./LostWork";
 import { Upgrade } from "./Upgrade";
 
 const covers = [1, 2, 3, 4].map((n) => ({ id: `m12-l${n}`, title: `Lesson ${n}` }));
@@ -79,5 +79,18 @@ test("nothing is called saved before the device's own storage has been read", ()
 
 test("texts that can't be saved are copied with the place they come from", () => {
   expect(["m02-l1", "m12-check", "other"].map(lessonPlace)).toEqual(["Module 2, lesson 1", "Module 12, checkpoint", "An earlier lesson"]);
-  expect(copyOf([{ lesson: "m02-l1", step: "w1", text: "Un" }, { lesson: "m03-l2", step: "w1", text: "Deux" }])).toBe("Module 2, lesson 1\n\nUn\n\n\nModule 3, lesson 2\n\nDeux\n");
+  expect(copyOf([{ lesson: "m02-l1", text: "Un" }, { lesson: "m03-l2", text: "Deux" }])).toBe("Module 2, lesson 1\n\nUn\n\n\nModule 3, lesson 2\n\nDeux\n");
+});
+
+test("before work is removed, all that goes is named: the texts, and the answers too", () => {
+  const text = { lesson: "m02-l1", step: "w1", text: "Bonjour Clara", stored: "1" };
+  const answers = { lesson: "m03-l2", step: null, text: null, stored: "2" };
+  const both = renderToStaticMarkup(<LostList items={[text, answers]} />);
+  expect(both).toContain("Bonjour Clara");
+  expect(both).toContain("Module 3, lesson 2: your answers");
+  const only = renderToStaticMarkup(<LostList items={[answers]} />);
+  expect(only).toContain("Module 3, lesson 2: your answers");
+  expect(only).not.toContain("Download");
+  // A text that the learner had emptied is nothing to copy, but it is named.
+  expect(renderToStaticMarkup(<LostList items={[{ ...text, text: "" }]} />)).toContain("Module 2, lesson 1: a text that you emptied");
 });

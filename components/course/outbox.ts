@@ -37,8 +37,11 @@ export type OutboxState = {
 };
 export const emptyOutbox: OutboxState = { unsent: false, items: [] };
 
-/** A text that the server will not take: its lesson is locked or gone, or its step is. */
-export type LostText = { lesson: string; step: string; text: string };
+/**
+ * Work that the server will not take, because its lesson is locked or gone, or its step is. `step` and `text` are null for
+ * answers. `stored`: all that the device held of it when it was listed.
+ */
+export type LostItem = { lesson: string; step: string | null; text: string | null; stored: string };
 /** The server won't take this work as things are. A refused text belongs to a step that its lesson doesn't have any more. */
 export const isLost = ({ step, notice }: Pick<OutboxItem, "step" | "notice">) =>
   notice === "locked" || notice === "missing" || (step !== null && notice === "rejected");
@@ -64,7 +67,10 @@ export function createOutbox({ storage, api, review, onSent }: {
   const drafts = new Map<string, ReturnType<typeof createDraft>>();
   /** Why the answers of a lesson weren't taken, by key. */
   const failures = new Map<string, Notice>();
-  /** The answers of each lesson or phrase as they were last sent, by key, whether they arrived or not. */
+  /**
+   * The answers of each lesson or phrase that had their turn, as they were then, by key. They were sent, or waited behind one that
+   * failed for a reason that holds for all. Either way they now wait for the next try.
+   */
   const tried = new Map<string, string | null>();
 
   const isOpen = (lesson: string, step: string | null) => open?.lesson === lesson && (step === null || open.step === step);
@@ -121,6 +127,7 @@ export function createOutbox({ storage, api, review, onSent }: {
   const saves = createRetrier(async () => {
     let sentAny = false;
     const failed = new Set<string>();
+    for (const { key } of answers()) tried.set(key, storage.getItem(key));
     for (;;) {
       const next = answers().find(({ key }) => !failed.has(key) && !(failures.has(key) && isFinal(failures.get(key)!)));
       if (!next) break;
@@ -167,19 +174,26 @@ export function createOutbox({ storage, api, review, onSent }: {
     update();
   }
 
-  const lostItems = () => state.items.filter(isLost);
-  /** The texts that the server won't take, for the learner to keep elsewhere. */
-  const lost = (): LostText[] =>
-    lostItems().flatMap(({ lesson, step }) => {
-      if (lesson === null || step === null) return [];
-      const { text } = readObject(storage, workKey(lesson, step)) as { text?: string };
-      return text ? [{ lesson, step, text }] : [];
+  const keyOf = ({ lesson, step }: Pick<LostItem, "lesson" | "step">) => (step === null ? lessonKey(lesson) : workKey(lesson, step));
+  /** The work that the server won't take, for the learner to see and to keep elsewhere. */
+  const lost = (): LostItem[] =>
+    state.items.filter(isLost).flatMap(({ lesson, step }) => {
+      if (lesson === null) return [];
+      const key = keyOf({ lesson, step });
+      const stored = storage.getItem(key);
+      if (stored === null) return [];
+      const { text = "" } = readObject(storage, key) as { text?: string };
+      return [{ lesson, step, text: step === null ? null : text, stored }];
     });
-  /** Takes the work that the server won't take off this device, for good. */
-  function letGo() {
-    for (const { lesson, step } of lostItems()) {
-      if (lesson === null) continue;
-      const key = step === null ? lessonKey(lesson) : workKey(lesson, step);
+  /**
+   * Takes this work off the device, for good. `seen`: what `lost` gave and the learner has looked at. What came later or has
+   * changed since stays. Returns whether nothing is left.
+   */
+  function letGo(seen: LostItem[]): boolean {
+    const now = new Map(lost().map((item) => [keyOf(item), item.stored]));
+    for (const item of seen) {
+      const key = keyOf(item);
+      if (now.get(key) !== item.stored) continue;
       storage.removeItem(key);
       drafts.get(key)?.forget();
       drafts.delete(key);
@@ -187,6 +201,7 @@ export function createOutbox({ storage, api, review, onSent }: {
       tried.delete(key);
     }
     update();
+    return lost().length === 0;
   }
 
   return {

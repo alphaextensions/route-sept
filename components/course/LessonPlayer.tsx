@@ -135,6 +135,8 @@ export function LessonPlayer({
 
   const step = position < steps.length ? steps[position] : null;
   const unsent = unsaved || left.unsent;
+  /** Here for a text of an earlier run, at a step that this run hasn't reached. The only way from here is back. */
+  const ahead = position > state.step;
   return (
     <PlaceContext value={{ home: `/learn/${id}`, stillRunning: "", lastButton: "", done: "", ready: { text: "", link: "" }, after: () => "/learn" }}>
       <main className="lesson mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-5 pt-3 pb-10">
@@ -197,6 +199,7 @@ export function LessonPlayer({
                   storage={storage}
                   texts={texts}
                   work={api.work}
+                  backTo={ahead ? state.step + 1 : null}
                   onDraft={(stuck) => {
                     setStuck(stuck);
                     outbox.look();
@@ -205,7 +208,7 @@ export function LessonPlayer({
               </div>
               <div className="mt-4 grid gap-1 border-t-2 border-line pt-3">
                 <div className="flex flex-wrap items-center justify-between gap-x-6">
-                  {position > 0 && (
+                  {position > 0 && !ahead && (
                     <button type="button" onClick={() => session.goTo(position - 1)} className="link cursor-pointer">
                       Previous step
                     </button>
@@ -237,6 +240,7 @@ function StepScreen({
   storage,
   texts,
   work,
+  backTo,
   onDraft,
 }: {
   step: Step;
@@ -247,6 +251,7 @@ function StepScreen({
   storage: ReturnType<typeof learnerStorage>;
   texts: Record<string, Draft>;
   work: CourseApi["work"];
+  backTo: number | null;
   onDraft: (stuck: boolean) => void;
 }) {
   // An answer given before this step was opened, not the one that is being given.
@@ -278,7 +283,7 @@ function StepScreen({
     case "read":
       return <Read step={step} {...marked} />;
     case "write":
-      return <Write step={step} lessonId={lessonId} saved={texts[step.id] ?? noText} storage={storage} api={work} onDraft={onDraft} onNext={onNext} />;
+      return <Write step={step} lessonId={lessonId} saved={texts[step.id] ?? noText} storage={storage} api={work} backTo={backTo} onDraft={onDraft} onNext={onNext} />;
     case "speak":
       return <Speak step={step} onNext={onNext} />;
   }

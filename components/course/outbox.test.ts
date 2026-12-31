@@ -5,6 +5,7 @@ import { learnerStorage } from "@/components/test-runner/learner-storage";
 import { memoryStorage } from "@/components/test-runner/test-storage";
 import type { Draft, DraftInput } from "@/lib/checks/types";
 import type { Progress, StepInput } from "@/lib/course/progress";
+import { isBehind } from "./behind";
 import { createOutbox, isAnswered } from "./outbox";
 
 const none = { runFirstRight: null, runMarked: null, firstRight: null, marked: null, doneAt: null };
@@ -356,12 +357,15 @@ test("work of a lesson that is locked or gone can be read, and let go for good",
   outbox.start();
   boxes.push(outbox);
   await settle();
-  expect(outbox.lost().sort((a, b) => a.lesson.localeCompare(b.lesson))).toEqual([
-    { lesson: "m01-l2", step: "w9", text: "Un pas qui n'existe plus" },
-    { lesson: "m02-l1", step: "w1", text: "Mon texte" },
+  const listed = outbox.lost();
+  expect(listed.map(({ lesson, step, text }) => [lesson, step, text]).sort()).toEqual([
+    ["m01-l2", "w9", "Un pas qui n'existe plus"],
+    ["m02-l1", null, null],
+    ["m02-l1", "w1", "Mon texte"],
+    ["m99-l1", null, null],
   ]);
   const before = asked.length;
-  outbox.letGo();
+  expect(outbox.letGo(listed)).toBe(true);
   await settle();
   expect(asked).toHaveLength(before);
   expect(outbox.lost()).toEqual([]);
@@ -377,4 +381,74 @@ test("what can never be saved doesn't make other lessons unsaved", async () => {
   boxes.push(outbox);
   await settle();
   expect(outbox.getState()).toMatchObject({ unsent: false, items: [{ lesson: "m02-l1", notice: "locked" }] });
+});
+
+test.each(["unreachable", "signed-out", "other-account"] as const)("%s holds back all that waits, however often the page looks", async (reason) => {
+  for (const lesson of ["m01-l1", "m01-l2"]) storage.setItem(`lesson:${lesson}`, JSON.stringify(unsentProgress));
+  for (const card of ["a", "b"]) storage.setItem(`review:${card}`, JSON.stringify(KNOWN));
+  let asked = 0;
+  const refuse = async () => {
+    asked++;
+    // The answer takes a while, and the page looks meanwhile too.
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    throw new ApiError(reason);
+  };
+  const outbox = createOutbox({ storage, review: refuse, api: (lesson) => ({ ...api(lesson), save: refuse }) });
+  outbox.start();
+  boxes.push(outbox);
+  for (let i = 0; i < 50; i++) {
+    outbox.look();
+    await settle(10);
+  }
+  expect(asked).toBe(1);
+});
+
+test("only what was listed is let go: what came later, or has changed since, stays and is listed next", async () => {
+  await writeOffline("Lu", "m02-l1", "w1");
+  await writeOffline("Première version", "m02-l2", "w1");
+  storage.setItem("lesson:m02-l1", JSON.stringify(unsentProgress));
+  down = new ApiError("locked");
+  const { outbox } = open();
+  await settle();
+  const listed = outbox.lost();
+  expect(listed).toHaveLength(3);
+  // Meanwhile another tab changes one text and the answers, and leaves a text that is refused too.
+  const stored = JSON.parse(storage.getItem("work:m02-l2:w1")!);
+  storage.setItem("work:m02-l2:w1", JSON.stringify({ ...stored, text: "Deuxième version", rev: stored.rev + 1 }));
+  storage.setItem("lesson:m02-l1", JSON.stringify({ ...unsentProgress, step: 5 }));
+  storage.setItem("work:m02-l3:w1", JSON.stringify({ ...stored, text: "Jamais vu" }));
+  outbox.look();
+  await settle(2_000);
+  expect(outbox.letGo(listed)).toBe(false);
+  expect(storage.getItem("work:m02-l1:w1")).toBeNull();
+  expect(outbox.lost().map(({ lesson, step, text }) => [lesson, step, text]).sort()).toEqual([
+    ["m02-l1", null, null],
+    ["m02-l2", "w1", "Deuxième version"],
+    ["m02-l3", "w1", "Jamais vu"],
+  ]);
+  expect(outbox.letGo(outbox.lost())).toBe(true);
+  expect(storage.keys().filter((key) => key !== "device")).toEqual([]);
+});
+
+test("a page is behind when this device has seen the server take more than the page knows", () => {
+  const known = { run: 2, step: 4, done: false, answers: 1 };
+  const holds = (changes: object) => storage.setItem("lesson:m01-l1", JSON.stringify({ ...unsentProgress, unsaved: false, run: 2, ...changes }));
+  const behind = (shown: Parameters<typeof isBehind>[1]) => isBehind(storage, shown);
+  expect(behind({})).toBe(false);
+  holds({});
+  expect(behind({ "m01-l1": known })).toBe(false);
+  expect(behind({})).toBe(true);
+  for (const more of [{ step: 5 }, { done: true }, { run: 3, step: 0 }, { answers: { ...ANSWERS, c2: { right: true, tries: 1 } } }]) {
+    holds(more);
+    expect(behind({ "m01-l1": known })).toBe(true);
+    // Not sent yet: the page asks again once it is.
+    holds({ ...more, unsaved: true });
+    expect(behind({ "m01-l1": known })).toBe(false);
+  }
+  // Another device is further on.
+  holds({ run: 1, step: 9, done: true });
+  expect(behind({ "m01-l1": known })).toBe(false);
+  // Opened, and nothing done in it.
+  holds({ run: 1, step: 0, answers: {} });
+  expect(behind({})).toBe(false);
 });

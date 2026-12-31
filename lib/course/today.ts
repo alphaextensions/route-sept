@@ -1,4 +1,5 @@
 import "server-only";
+import { shownOf, type Shown } from "@/components/course/behind";
 import { getSettings, type Settings } from "@/lib/account/service";
 import { latestCheck, latestFinishedCheck } from "@/lib/checks/service";
 import { hasPremium } from "./access";
@@ -29,6 +30,8 @@ export type TodayData = Settings & {
   test: "new" | "begun" | null;
   /** The learner has done nothing yet, so the test comes before the course. */
   testFirst: boolean;
+  /** What all this was made from, for the page to know when it is behind. */
+  shown: Shown;
 };
 
 /** What is left of a lesson, by its steps. */
@@ -78,5 +81,6 @@ export async function loadToday(userId: string, now = new Date()): Promise<Today
     finished,
     test: finishedCheck ? null : latest ? "begun" : "new",
     testFirst: !finishedCheck && progress.size === 0,
+    shown: shownOf(progress),
   };
 }

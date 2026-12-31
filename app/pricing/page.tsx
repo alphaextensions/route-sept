@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { CourseRoute } from "@/components/course/CourseRoute";
 import { ModulePanel } from "@/components/course/ModulePanel";
-import { Day, SIGN_IN_TO_ASK } from "@/components/course/RequestStatus";
+import { PremiumDay, SIGN_IN_TO_ASK } from "@/components/course/RequestStatus";
 import { TryLesson } from "@/components/course/TryLesson";
 import { Upgrade } from "@/components/course/Upgrade";
 import { unbroken, withFrench } from "@/components/French";
@@ -299,7 +299,7 @@ function WayIn({ access }: { access: Access | null }) {
     return (
       <div className="mt-7 grid justify-items-start gap-4">
         <p className="note">
-          You have premium until <Day iso={access.until} />, so all of this is open to you.
+          You have premium until <PremiumDay iso={access.until} />, so all of this is open to you.
         </p>
         <Link href="/learn" prefetch={false} className="btn max-sm:w-full">
           Go to the course

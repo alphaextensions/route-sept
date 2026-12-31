@@ -291,3 +291,19 @@ test.describe("on a wide screen", () => {
     await checkAccessibility(page, "pricing, 1280 px");
   });
 });
+
+test.describe("far from Toronto", () => {
+  test.use({ timezoneId: "Asia/Kolkata" });
+
+  test("premium ends on the day that staff chose, on every page that names it", async ({ page }) => {
+    const email = await learner(page);
+    const year = new Date().getFullYear() + 1;
+    // The last second of 5 March in Toronto, which is the 6th for this learner.
+    givePremium(email, `${year}-03-06T04:59:59Z`);
+    for (const [path, times] of [["/pricing", 2], ["/account", 1]] as const) {
+      await page.goto(path);
+      await expect(main(page).locator("time").filter({ hasText: `March 5, ${year}` }), path).toHaveCount(times);
+      await expect(main(page), path).not.toContainText(`March 6, ${year}`);
+    }
+  });
+});

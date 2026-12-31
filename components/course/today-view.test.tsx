@@ -11,7 +11,7 @@ const plan = { next: null, reviews: 0, pace: "none", lessonsLeft: 0, lockedLeft:
 function page(changes: Partial<TodayData>, planned: Partial<TodayData["plans"][string]> = {}) {
   const data: TodayData = {
     testDate: null, dailyMinutes: null, serverDay: DAY, plans: { [DAY]: { ...plan, ...planned } }, dueDays: [], lessons: [],
-    finished: [{ title: "The last one", minutes: 25, doneAt: "2026-03-01T12:00:00Z" }], test: null, testFirst: false, ...changes,
+    finished: [{ title: "The last one", minutes: 25, doneAt: "2026-03-01T12:00:00Z" }], test: null, testFirst: false, shown: {}, ...changes,
   };
   return renderToStaticMarkup(<TodayView data={data}>{null}</TodayView>).replaceAll(/<[^>]+>/g, " ").replaceAll(/\s+/g, " ");
 }

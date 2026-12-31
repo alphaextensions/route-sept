@@ -45,12 +45,13 @@ export function deleteTexts(email: string): void {
   run("delete from submissions where user_id = (select id from auth.users where email = :'email');", { email });
 }
 
-/** Gives this learner the premium course for a year. */
-export function givePremium(email: string): void {
+/** Gives this learner the premium course for a year, or until this moment. */
+export function givePremium(email: string, until = ""): void {
   run(
     `insert into entitlements (user_id, product, starts_at, expires_at)
-     select id, 'course', now() - interval '1 minute', now() + interval '1 year' from auth.users where email = :'email';`,
-    { email },
+     select id, 'course', now() - interval '1 minute', coalesce(nullif(:'until', '')::timestamptz, now() + interval '1 year')
+     from auth.users where email = :'email';`,
+    { email, until },
   );
 }
 

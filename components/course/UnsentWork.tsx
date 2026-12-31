@@ -1,10 +1,11 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useEffectEvent, useState, useSyncExternalStore, type ReactNode } from "react";
 import { learnerStorage } from "@/components/test-runner/learner-storage";
 import { PlaceContext } from "@/components/test-runner/place";
 import { createCourseApi } from "./api";
+import { isBehind, type Shown } from "./behind";
 import { LostWork, WorkRemoved } from "./LostWork";
 import { createOutbox, emptyOutbox, isLost, type Outbox, type OutboxItem } from "./outbox";
 import { createReviewApi } from "./review-api";
@@ -67,13 +68,21 @@ export function UnsentNotice({ outbox, items: all, hide, children }: { outbox: O
   );
 }
 
-/** For the course page and the daily page: sends what lessons and the review have left on this device. Nothing shows when all is saved. */
-export function UnsentWork({ userId }: { userId: string }) {
+/**
+ * For the course page and the daily page: sends what lessons and the review have left on this device. Nothing shows when all is
+ * saved. `shown`: the progress that the page was made from.
+ */
+export function UnsentWork({ userId, shown }: { userId: string; shown: Shown }) {
   const router = useRouter();
   const [outbox] = useState(() => createCourseOutbox(userId, () => router.refresh()));
   const { items } = useSyncExternalStore(outbox.subscribe, outbox.getState, () => emptyOutbox);
+  // Once for each visit, so that a page that stays behind doesn't load again and again.
+  const catchUp = useEffectEvent(() => {
+    if (isBehind(learnerStorage(userId), shown)) router.refresh();
+  });
   useEffect(() => {
     outbox.start();
+    catchUp();
     const look = () => outbox.look();
     addEventListener("storage", look);
     return () => {

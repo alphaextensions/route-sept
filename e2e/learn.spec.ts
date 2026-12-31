@@ -507,11 +507,35 @@ test("on a phone the button that leads on is in sight at every step, above the b
       await inSight(button(page, "Continue"), `${where}, done`);
       continue;
     }
-    // The question comes after the text or the recording, and its button with it.
-    if (step.type === "read") await main(page).getByRole("radio").first().scrollIntoViewIfNeeded();
+    if (step.type === "read") {
+      // A text is read before it is answered, so its first screen may have no button: it is further down, not under the bar.
+      const check = button(page, "Check");
+      expect((await check.boundingBox())!.y, where).toBeGreaterThan(664);
+      // It is in sight as soon as the answers are.
+      await main(page).getByRole("radio").first().scrollIntoViewIfNeeded();
+    }
     await inSight(button(page, step.type === "listen" ? "Play the recording" : "Check"), where);
     await giveAnswer(page, step, false);
     await inSight(button(page, "Continue"), `${where}, answered`);
+  }
+});
+
+test("in a narrow window with a scrollbar, the button's bar is as wide as the page and no wider", async ({ playwright, baseURL }) => {
+  // Playwright hides scrollbars, unless its browser is started without that.
+  const browser = await playwright.chromium.launch({ ignoreDefaultArgs: ["--hide-scrollbars"] });
+  try {
+    const page = await browser.newPage({ baseURL, viewport: { width: 500, height: 700 } });
+    await learner(page);
+    await expect(button(page, "Continue")).toBeVisible();
+    // One that takes its own room, on every system.
+    await page.addStyleTag({ content: "html { overflow-y: scroll } ::-webkit-scrollbar { width: 16px }" });
+    const widths = await page.evaluate(() => {
+      const { clientWidth, scrollWidth } = document.documentElement;
+      return { page: clientWidth, content: scrollWidth, bar: document.querySelector(".step-main")!.getBoundingClientRect().width };
+    });
+    expect(widths).toEqual({ page: 484, content: 484, bar: 484 });
+  } finally {
+    await browser.close();
   }
 });
 
@@ -587,11 +611,43 @@ test.describe("saving", () => {
     await expect(page.getByText("Not saved yet")).toBeVisible();
     expect(answersOf(email, FREE)).toEqual({});
     await page.unroute("**/api/course/m01-l1/**");
-    await page.evaluate(() => void dispatchEvent(new Event("online")));
-    await expect.poll(() => answersOf(email, FREE)).toEqual({ m1: { right: true, tries: 1 } });
+    // This page may send them at the very moment that the next one is made.
     await page.goto("/learn");
+    await expect.poll(() => answersOf(email, FREE)).toEqual({ m1: { right: true, tries: 1 } });
     await expect(main(page)).toContainText("You are in the middle of");
   });
+
+  for (const [path, link, fresh] of [["/learn", "Course", "1 of 60 done"], ["/today", "Today", "Done today"]]) {
+    test(`a save that ends on the way to ${path} still shows there`, async ({ page }) => {
+      await learner(page);
+      const last = lessonFile(FREE).steps.at(-1)!;
+      await openStep(page, FREE, last.id);
+      await saved(page);
+      // The lesson's end is on its way to the server, slowly.
+      let letGo = () => {};
+      const held = new Promise<void>((resolve) => (letGo = resolve));
+      await page.route(`**/api/course/${FREE}/progress`, async (route) => {
+        await held;
+        await route.continue();
+      });
+      // The page is made before the save arrives, and gets to the learner after it.
+      let made = 0;
+      await page.route((url) => url.pathname === path, async (route) => {
+        const response = await route.fetch();
+        if (made++ === 0) {
+          letGo();
+          await expect.poll(() => page.evaluate((id) => Object.keys(localStorage).filter((key) => key.endsWith(`:lesson:${id}`)).map((key) => JSON.parse(localStorage[key]).unsaved), FREE)).toEqual([false]);
+        }
+        await route.fulfill({ response });
+      });
+      await passStep(page, last);
+      await expect(page.getByText("right first time")).toBeVisible();
+      await page.getByRole("navigation", { name: "Your pages" }).getByRole("link", { name: link }).click();
+      await expect(page).toHaveURL(path);
+      await expect(main(page)).toContainText(fresh);
+      expect(made).toBe(2);
+    });
+  }
 
   test("a text that was changed on two devices leads from the course page to the choice", async ({ page, browser }) => {
     const email = await learner(page, "/learn");
@@ -630,7 +686,12 @@ test.describe("saving", () => {
     await page.getByRole("link", { name: "Choose which text to keep" }).click();
     await button(page, "Keep the text on this screen").click();
     await expect.poll(() => textOf(email, "m01-l3", "w1")).toBe("From the laptop");
-    await button(page, "Back to where I was").click();
+    // This run hasn't come this far, so nothing here leads to the steps between: only back.
+    await expect(button(page, "Back to where I was")).toBeVisible();
+    for (const name of ["Previous step", "Skip this task for now"]) await expect(button(page, name)).toHaveCount(0);
+    await button(page, "I’m done writing").click();
+    await expect(button(page, "Continue")).toHaveCount(0);
+    await button(page, "Go back to step 1").click();
     await expect(place(page, 1, lessonFile("m01-l3").steps.length)).toBeVisible();
   });
 
@@ -660,11 +721,20 @@ test.describe("saving", () => {
     expect(readFileSync(await (await waiting).path(), "utf8")).toBe("Module 5, lesson 1\n\nBonjour Clara\n");
     await dialog.getByRole("button", { name: "Leave it here" }).click();
     await status(page, "Some work from an earlier lesson can’t be saved");
+    // Changed in another tab while the list is open: what the learner hasn't seen stays, and is shown the next time.
     await button(page, "See it, or remove it from this device").click();
+    await page.evaluate(() => {
+      const key = Object.keys(localStorage).find((key) => key.includes(":work:m05-l1:"))!;
+      const stored = JSON.parse(localStorage[key]);
+      localStorage[key] = JSON.stringify({ ...stored, text: "Bonjour Clara et Paul", rev: stored.rev + 1 });
+    });
+    await dialog.getByRole("button", { name: "Remove it for good" }).click();
+    await status(page, "Some work was added or changed while you were looking at the list");
+    await button(page, "See it, or remove it from this device").click();
+    await expect(dialog).toContainText("Bonjour Clara et Paul");
     await dialog.getByRole("button", { name: "Remove it for good" }).click();
     await expect(page.getByText("Removed from this device.")).toBeFocused();
     await page.goto("/learn");
-    await expect(place(page, 1, 1)).toHaveCount(0);
     await expect(main(page)).toContainText("0 of 60 done");
     await expect(main(page)).not.toContainText("can’t be saved");
   });

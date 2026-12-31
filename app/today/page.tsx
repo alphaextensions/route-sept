@@ -8,9 +8,10 @@ export const metadata: Metadata = { title: "Today · Route Sept" };
 
 export default async function TodayPage() {
   const user = await requireUser();
+  const data = await loadToday(user.id);
   return (
-    <TodayView data={await loadToday(user.id)}>
-      <UnsentWork userId={user.id} />
+    <TodayView data={data}>
+      <UnsentWork userId={user.id} shown={data.shown} />
     </TodayView>
   );
 }

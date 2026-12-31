@@ -36,10 +36,10 @@ export function StepTitle({ kind, id, children }: { kind: string; id?: string; c
 /** Holds the button that leads on. In a lesson on a phone it stays in sight above the bar, however long the step is: see globals.css. */
 export const MainAction = ({ children }: { children: ReactNode }) => <div className="step-main max-sm:w-full">{children}</div>;
 
-export const Continue = ({ onNext }: { onNext: () => void }) => (
+export const Continue = ({ onNext, children = "Continue" }: { onNext: () => void; children?: ReactNode }) => (
   <MainAction>
     <button type="button" onClick={onNext} className="btn max-sm:w-full sm:min-w-40">
-      Continue
+      {children}
     </button>
   </MainAction>
 );
