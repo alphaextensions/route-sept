@@ -67,6 +67,7 @@ do $$ declare t text; c text; begin
   assert chk.fails($q$select staff_answer_request('00000000-0000-0000-0000-00000000000b','00000000-0000-0000-0000-00000000000b',null,now())$q$), 'even staff cannot call staff_answer_request in the browser';
   assert chk.fails($q$select staff_resolve_report('00000000-0000-0000-0000-00000000000b',1,now())$q$), 'even staff cannot call staff_resolve_report in the browser';
   assert chk.fails($q$select report_problem('00000000-0000-0000-0000-00000000000b','m01-l1','c1',null,now(),10)$q$), 'the owner cannot call report_problem';
+  assert chk.fails($q$select request_access('00000000-0000-0000-0000-00000000000b',null,null,now(),0)$q$), 'the owner cannot call request_access';
   assert chk.fails($q$select set_staff_by_script('00000000-0000-0000-0000-00000000000b',true)$q$), 'even staff cannot call set_staff_by_script in the browser';
   assert chk.fails($q$insert into checks (user_id) values ('00000000-0000-0000-0000-00000000000b')$q$), 'cannot insert an initial test';
   assert chk.fails($q$update checks set finished_at = now()$q$), 'cannot change an initial test';
@@ -128,6 +129,7 @@ do $$ declare t text; begin
   assert chk.fails($q$select staff_answer_request('00000000-0000-0000-0000-00000000000b','00000000-0000-0000-0000-00000000000b',null,now())$q$), 'a signed-out visitor cannot call staff_answer_request';
   assert chk.fails($q$select staff_resolve_report('00000000-0000-0000-0000-00000000000b',1,now())$q$), 'a signed-out visitor cannot call staff_resolve_report';
   assert chk.fails($q$select report_problem('00000000-0000-0000-0000-00000000000b','m01-l1','c1',null,now(),10)$q$), 'a signed-out visitor cannot call report_problem';
+  assert chk.fails($q$select request_access('00000000-0000-0000-0000-00000000000b',null,null,now(),0)$q$), 'a signed-out visitor cannot call request_access';
   assert chk.fails($q$select set_staff_by_script('00000000-0000-0000-0000-00000000000b',true)$q$), 'a signed-out visitor cannot call set_staff_by_script';
 end $$;
 
