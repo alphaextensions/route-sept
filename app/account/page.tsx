@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { LocalDate } from "@/components/LocalDate";
 import { signOut } from "@/app/progress/actions";
 import { getSettings } from "@/lib/account/service";
 import { requireUser } from "@/lib/auth";
-import { premiumUntil } from "@/lib/course/access";
-import { formatDay } from "@/lib/format-date";
+import { Day, RequestStatus } from "@/components/course/RequestStatus";
+import { getAccess } from "@/lib/course/requests";
 import { DeleteAccount } from "./DeleteAccount";
 import { SettingsForm } from "./SettingsForm";
 
@@ -13,7 +12,7 @@ export const metadata: Metadata = { title: "Your account · Route Sept" };
 
 export default async function AccountPage({ searchParams }: PageProps<"/account">) {
   const user = await requireUser();
-  const [{ testDate, dailyMinutes }, until] = await Promise.all([getSettings(user.id), premiumUntil(user.id)]);
+  const [{ testDate, dailyMinutes }, access] = await Promise.all([getSettings(user.id), getAccess(user.id)]);
   const { download } = await searchParams;
   const section = "grid justify-items-start gap-4 border-t-2 border-line pt-6";
   return (
@@ -31,14 +30,15 @@ export default async function AccountPage({ searchParams }: PageProps<"/account"
         <h2 id="access" className="text-2xl">
           Your access
         </h2>
-        {until ? (
+        {access.state === "premium" ? (
           <p>
-            You have <strong>premium</strong> until <LocalDate day iso={until.toISOString()} utc={`${formatDay(until.toISOString(), "UTC")} (UTC)`} />. The
+            You have <strong>premium</strong> until <Day iso={access.until} />. The
             whole course is open to you.
           </p>
         ) : (
           <>
             <p>You have free access: the first module of the course, the initial test and the listening test.</p>
+            <RequestStatus access={access} />
             <Link href="/pricing" prefetch={false} className="btn btn-quiet max-sm:w-full">
               See what premium adds
             </Link>
