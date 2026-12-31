@@ -205,7 +205,7 @@
       "options": [
         "Si la neige oblige à fermer le sentier",
         "S'il annule un mois à l'avance",
-        "S'il donne sa place à quelqu'un",
+        "S'il donne sa place à une autre personne",
         "S'il tombe malade la veille du départ"
       ],
       "answer": 0,
@@ -265,11 +265,11 @@
       "options": [
         "Il veut d'abord faire un essai limité.",
         "Il refuse, car les écrans sont trop chers.",
-        "Il commandera vingt écrans après la réunion de juin.",
+        "Il accepte, mais seulement après la réunion de juin.",
         "Il la laisse convaincre seule la direction."
       ],
       "answer": 0,
-      "why": "Philippe suggests lending four screens «pendant six semaines à des volontaires» before any decision. The price is «raisonnable», so cost isn't the obstacle. June is for presenting the results, not for a promised order, and they will do it «ensemble»."
+      "why": "Philippe suggests lending four screens «pendant six semaines à des volontaires» before any decision. The price is «raisonnable», so cost isn't the obstacle. June is for presenting the results, so he has not accepted anything yet, and they will do it «ensemble»."
     },
     {
       "id": "q19",
@@ -305,16 +305,16 @@
       "id": "q21",
       "type": "read",
       "kind": "Letter to a newspaper",
-      "text": "Monsieur le rédacteur en chef,\n\nJ'ai été l'un des premiers à demander que la rue du Moulin porte le nom de Marthe Olivier, l'institutrice qui y a ouvert une classe pour adultes. Je me réjouis donc de ce changement.\n\nMais l'ancien nom a disparu en une nuit. Ma voisine, qui a 82 ans et n'a jamais habité ailleurs, a l'impression qu'on a effacé son adresse et un peu de sa vie. Quant aux jeunes, ils me demandent qui est cette Marthe.\n\nUne petite plaque sous la grande réglerait les deux problèmes : « Marthe Olivier, institutrice. Ancienne rue du Moulin. » Cela coûterait peu, et personne n'aurait à choisir entre deux mémoires.\n\nBernard Caron",
+      "text": "Monsieur le rédacteur en chef,\n\nJ'ai été l'un des premiers à déposer un roman dans la boîte à livres du parc. J'y ai fait de belles découvertes, et ma petite-fille y a appris à choisir toute seule.\n\nMais depuis cet hiver, la porte ne ferme plus. On y trouve des guides d'informatique de 1994, des catalogues, la moitié d'une encyclopédie. Les bons livres sont dessous, et personne ne les voit. Votre article conclut qu'il faut enlever la boîte : ce serait punir les lecteurs.\n\nUne visite par mois, avec un grand sac, réglerait le problème. Les employés du parc vident déjà les poubelles, qui sont juste à côté.\n\nBernard Caron",
       "question": "Que demande Bernard Caron ?",
       "options": [
-        "Qu'on complète la nouvelle plaque",
-        "Qu'on rende à la rue son ancien nom",
-        "Qu'on honore une autre personne",
-        "Qu'on organise un vote des habitants"
+        "Qu'on trie les livres régulièrement",
+        "Qu'on enlève la boîte du parc",
+        "Qu'on installe une boîte plus grande",
+        "Qu'on répare la porte de la boîte"
       ],
       "answer": 0,
-      "why": "He wants «Une petite plaque sous la grande» that says who Marthe Olivier was and recalls the old name. He is pleased with the change («Je me réjouis donc de ce changement») and asked for this name himself, so he wants neither the old one back nor someone else's, and he sees nothing left to choose between."
+      "why": "«Une visite par mois, avec un grand sac» means taking away the books that nobody wants. Removing the box is the newspaper's idea, and for him «ce serait punir les lecteurs». He notes that the door «ne ferme plus», but asks for neither a repair nor a bigger box."
     },
     {
       "id": "q22",
@@ -326,7 +326,7 @@
         "Il vaut mieux protéger la forêt qui repousse seule.",
         "Il faut planter davantage d'arbres chaque printemps.",
         "Les clôtures empêchent les jeunes arbres de grandir.",
-        "Les pins résistent mieux que les autres arbres."
+        "Les pins poussent lentement, mais ils résistent mieux."
       ],
       "answer": 0,
       "why": "In the plot that they left alone, young trees now «dépassent la tête des promeneurs», while «la moitié des pins sont morts de soif». So the group has changed its method: «Protéger, observer, attendre». The fences protect the trees from deer, and the spades are now used to put up more of them, not to plant."
@@ -386,7 +386,7 @@
         "Certaines personnes ne pouvaient pas se présenter.",
         "Les personnes embauchées manquaient d'expérience.",
         "Les candidats étaient devenus trop nombreux.",
-        "Une demi-journée ne suffisait pas pour juger."
+        "L'essai était utile, mais trop court pour bien juger."
       ],
       "answer": 0,
       "why": "An unpaid half-day shut out «celui qui a déjà un emploi, ou un enfant à faire garder»: that is the new «barrière». Her answer is to pay for the trial and to offer it on Saturdays too. She is happy with the people she hired («Ils travaillent très bien») and doesn't make the trial longer."
@@ -394,17 +394,17 @@
     {
       "id": "q27",
       "type": "read",
-      "kind": "Humour column",
-      "text": "Un point, c'est tout\n\nUne collègue m'avait envoyé le compte rendu d'une réunion. J'ai répondu : « Merci. » Un mot, un point : dans mon esprit, c'était la politesse même. À l'école, on m'avait appris que les phrases finissent ainsi, et personne n'en souffrait.\n\nDix minutes plus tard, elle était devant mon bureau, la voix blanche. Avait-elle oublié quelque chose ? Étais-je fâché ? C'était le point, m'a-t-elle expliqué. Plus personne n'en met, sauf les gens qui boudent. J'ai corrigé aussitôt : « Merci ! » Elle a paru soulagée.\n\nDepuis, comme tout le monde, je m'exclame. Je m'exclame pour confirmer une heure, pour réclamer une agrafeuse, pour annoncer que l'imprimante est en panne. Il a donc fallu monter la mise le jour où j'étais vraiment content : deux points d'exclamation, puis trois. La semaine dernière, ma sœur m'a écrit qu'elle attendait un enfant. J'en ai mis onze, et j'ai eu peur de paraître froid.\n\nNous n'avons jamais autant crié, et jamais aussi peu dit. Quand le moindre message saute de joie, il ne reste qu'un moyen de partager la sienne : décrocher le téléphone.",
-      "question": "Que veut montrer l'auteur ?",
+      "kind": "News report",
+      "text": "Santé : Saint-Aubry paie déjà ses futures sages-femmes\n\nSAINT-AUBRY – Le conseil municipal a adopté lundi, par six voix contre trois, un programme qui paiera les études de trois futures sages-femmes. En échange, elles s'engageront à travailler au moins cinq ans dans la commune.\n\nLa maternité ne manque pourtant de personne. Ses quatre sages-femmes assurent environ 210 naissances par an, un chiffre stable depuis dix ans. Mais, selon la directrice, Hélène Brassard, trois d'entre elles prendront leur retraite dans cinq ans. Or il faut quatre ans pour obtenir le diplôme, puis une année de pratique accompagnée. « Le jour où nous aurons besoin d'elles, il sera trop tard pour les former », a-t-elle prévenu.\n\nLes opposants auraient préféré offrir une prime à des professionnelles déjà diplômées et rappellent qu'une étudiante peut échouer à ses examens. Le maire ne nie pas ce risque. « La commune voisine offre une prime depuis trois ans, répond-il. Elle attend toujours sa première candidate. » Les trois étudiantes seront choisies au printemps. Un bilan du programme sera présenté chaque année.",
+      "question": "Pourquoi la commune agit-elle sans attendre ?",
       "options": [
-        "À force d'être partout, l'enthousiasme écrit ne veut plus rien dire.",
-        "Les messages trop courts finissent toujours par créer des conflits au bureau.",
-        "L'école devrait enseigner la ponctuation avec plus de sérieux.",
-        "Les gens n'osent plus montrer leur joie dans leurs messages."
+        "Parce que former une sage-femme prend plusieurs années",
+        "Parce que la maternité manque déjà de personnel",
+        "Parce que le nombre de naissances augmente chaque année",
+        "Parce que la commune voisine attire les candidates avec une prime"
       ],
       "answer": 0,
-      "why": "Now that everyone exclaims about a stapler or a broken printer, real joy needs eleven marks and still seems cold: «Nous n'avons jamais autant crié, et jamais aussi peu dit». People show too much joy in writing, not too little. The colleague's worry is only a misunderstanding, soon cleared up, and school is mentioned as the place where he learned about the full stop, not to ask for better teaching."
+      "why": "Three midwives will retire «dans cinq ans», and training takes four years and then one more of supervised work, so waiting would mean «trop tard pour les former». Today the maternity unit «ne manque pourtant de personne», and the number of births is «stable depuis dix ans». The neighbours' bonus has attracted nobody: they are still waiting for a «première candidate»."
     },
     {
       "id": "q28",
@@ -424,107 +424,107 @@
     {
       "id": "q29",
       "type": "read",
-      "kind": "Opinion column",
-      "text": "Terrain vide\n\nSur le plan d'aménagement, la parcelle 14 est une tache blanche accompagnée d'un seul mot : « vide ». J'y suis allée avec ma fille et un carnet, un matin de juin, histoire de vérifier.\n\nNous avons compté trente et une plantes, toutes fort ordinaires, neuf sortes d'abeilles et de mouches, un nid de merles, et un sentier que personne n'a tracé et que tout le monde emprunte. Un vieil homme cueillait de la menthe. Deux adolescents se disputaient, sans doute parce qu'on est tranquille, là, pour le faire.\n\nJe ne prétends pas qu'il faille renoncer à construire. Des familles attendent un toit, et je ne connais pas de merle qui pèse plus lourd que cela. Je remarque seulement qu'un mot a réglé la question avant qu'on la pose. On hésite à détruire un jardin, on négocie la fin d'un bois ; un vide, cela se remplit.\n\nQu'on bâtisse donc, s'il le faut. Mais qu'on écrive d'abord sur le plan ce qu'on y efface. On s'apercevra peut-être que la discussion n'a pas encore commencé.",
-      "question": "À quoi sert la liste de ce que l'auteure a compté ?",
+      "kind": "Audit report",
+      "text": "4.2 Attribution des contrats\n\nLe règlement municipal impose un appel d'offres public pour tout contrat de services supérieur à 50 000 $. En dessous de ce montant, la direction concernée peut choisir elle-même son fournisseur, à condition de motiver ce choix par écrit.\n\nNous avons examiné les 64 contrats signés l'an dernier par la Direction des loisirs. Tous sont motivés, et les services ont bien été rendus. Nous constatons toutefois que 23 d'entre eux se situent entre 45 000 $ et 49 900 $. Parmi ceux-ci, 14 ont été accordés à trois fournisseurs, à quelques semaines d'intervalle, pour des prestations de même nature : l'entretien d'un même aréna a ainsi fait l'objet de quatre contrats successifs.\n\nLa Direction explique ce découpage par l'urgence des travaux. Cette explication paraît recevable dans deux cas. Dans les douze autres, les besoins étaient connus dès l'adoption du budget.\n\nNous n'avons relevé aucun élément laissant supposer un avantage personnel. Nous recommandons que la valeur d'un contrat soit désormais calculée par fournisseur et par année, et non plus commande par commande.",
+      "question": "Que reproche ce rapport à la Direction des loisirs ?",
       "options": [
-        "À contester le mot choisi pour décrire le terrain",
-        "À prouver qu'il ne faut rien construire à cet endroit",
-        "À réclamer la protection d'espèces devenues rares",
-        "À dénoncer le mauvais entretien du terrain"
+        "D'avoir divisé des contrats et contourné ainsi la règle",
+        "D'avoir payé des services qui n'ont jamais été rendus",
+        "D'avoir choisi des fournisseurs sans donner de raison écrite",
+        "D'avoir agi dans l'urgence et pour un avantage personnel"
       ],
       "answer": 0,
-      "why": "The list answers the word «vide»: that word «a réglé la question avant qu'on la pose». She doesn't oppose building («Je ne prétends pas qu'il faille renoncer à construire») and calls the plants «fort ordinaires», so rare species aren't her argument. What grows there counts in the plot's favour; she never calls it neglected."
+      "why": "Fourteen contracts for the same kind of work stay just under the 50,000 dollar limit, and one arena needed «quatre contrats successifs»: each piece escaped the public call for bids. The reasons were given in writing («Tous sont motivés»), and the services «ont bien été rendus». The report found nothing «laissant supposer un avantage personnel», and it accepts urgency in only two cases."
     },
     {
       "id": "q30",
       "type": "read",
-      "kind": "Science column",
-      "text": "Le prix du chocolat\n\nServez deux fois le même chocolat en annonçant deux prix : le plus cher sera jugé plus fin. L'équipe qui vient de tenter l'expérience auprès de 160 personnes s'attendait à ce résultat, et elle l'a obtenu. Rien là qui justifie un article.\n\nLa suite est plus troublante. À la moitié des participants, on avait expliqué le piège avant la dégustation : attention, le prix influence le goût. Ces personnes averties ont pourtant préféré, elles aussi, le chocolat « cher », avec un écart à peine plus faible. Et lorsqu'on leur a demandé si le prix avait pu jouer, la plupart ont répondu que oui, certainement, mais chez les autres.\n\nOn en tirera les conclusions que l'on voudra sur le chocolat. La mienne concerne ces campagnes qui promettent de nous protéger de la publicité en nous apprenant à la « décoder ». Je ne demande pas qu'on les supprime. Mais si le savoir suffisait, nos participants avertis auraient trouvé le même goût aux deux morceaux. Ils ont surtout gagné une certitude : celle de ne pas être concernés.",
-      "question": "Que retient surtout l'auteur de cette expérience ?",
+      "kind": "Popular science article",
+      "text": "Le bouton qui ne commande rien\n\nFaut-il pouvoir régler la température de son bureau pour s'y sentir bien, ou suffit-il de croire qu'on le peut ? Une équipe de psychologues a équipé 240 bureaux individuels de trois façons. Dans le premier groupe, un thermostat permettait de faire varier la chaleur de deux degrés. Dans le deuxième, l'appareil, identique, n'était relié à rien. Le troisième groupe n'en avait pas ; on y maintenait 21 °C, comme dans le deuxième.\n\nAu bout de six semaines, les occupants des deux premiers groupes se disaient également satisfaits, et presque deux fois plus souvent que ceux du troisième. Pour les auteurs, le confort tient donc moins au degré exact qu'au sentiment de maîtriser son environnement.\n\nOn notera cependant que l'expérience s'est déroulée en avril, par temps doux : rien n'indique qu'un bouton sans effet rassurerait quelqu'un qui grelotte. En outre, les participants ont été informés du procédé à la fin, mais l'équipe n'a pas mesuré leur satisfaction par la suite. On ignore donc si l'effet survit à la découverte du piège, première question que devrait se poser un employeur tenté par l'économie.",
+      "question": "Quelle est la fonction du dernier paragraphe ?",
       "options": [
-        "Connaître un piège ne suffit pas à l'éviter.",
-        "Le prix annonce souvent la qualité.",
-        "Les campagnes sur la publicité devraient disparaître.",
-        "Les personnes averties jugent plus librement que les autres."
+        "Préciser ce que l'étude ne permet pas d'affirmer",
+        "Conseiller aux employeurs d'installer de faux thermostats",
+        "Démontrer que les résultats de l'équipe sont inexacts",
+        "Expliquer pourquoi le deuxième groupe était satisfait"
       ],
       "answer": 0,
-      "why": "The warned participants preferred the «cher» chocolate too, hence «si le savoir suffisait, nos participants avertis auraient trouvé le même goût». They only believed that they judged freely, a false «certitude». The chocolate was the same both times, and the writer says of the campaigns «Je ne demande pas qu'on les supprime»."
+      "why": "The paragraph lists two limits: the test took place «par temps doux», and satisfaction was not measured after people learned the truth, so «On ignore donc si l'effet survit». The results themselves are not questioned. The reason for the second group's satisfaction comes earlier, with the «sentiment de maîtriser son environnement», and the employer is mentioned as someone who should ask questions first."
     },
     {
       "id": "q31",
       "type": "read",
-      "kind": "Humour column",
-      "text": "La quincaillerie du futur\n\nUne quincaillerie vient d'ouvrir au coin de ma rue. Quincaillerie n'est pas le mot : l'affiche parle d'un « laboratoire du bricolage de demain ». J'y suis allé avec le respect qu'on doit à l'avenir.\n\nIl n'y avait ni chariots ni écrans. Derrière un comptoir, un jeune homme en tablier m'a demandé ce que je désirais. C'est, m'a-t-il expliqué, la « vente dialoguée ». J'ai désiré huit vis. Il a voulu savoir ce qu'elles devaient tenir, les a choisies une à une et les a versées dans un cornet de papier : le « zéro plastique ». Puis il a noté mon prénom, afin de me reconnaître la prochaine fois. Cela s'appelle la « relation personnalisée », et il a fallu deux ans de recherche pour la mettre au point.\n\nEn sortant, mon cornet à la main, j'ai songé à madame Pinard, qui tenait boutique dans la même rue quand j'avais huit ans. Elle avait un comptoir, un tablier, des cornets, et elle connaissait le prénom de chacun. La pauvre est morte sans se douter qu'elle dirigeait un laboratoire.\n\nJ'y retournerai, d'ailleurs. L'étagère tient très bien.",
-      "question": "Que suggère l'allusion à madame Pinard ?",
+      "kind": "Editorial",
+      "text": "Don d'organes : la loi ne suffira pas\n\nLe projet de loi déposé mardi fait de chaque adulte un donneur, sauf s'il s'y est opposé de son vivant. Nous l'approuvons. Quand huit personnes sur dix se disent favorables au don et que trois seulement ont signé leur carte, il est raisonnable de traduire le silence par un oui.\n\nIl serait cependant imprudent d'attendre de ce texte ce qu'il ne peut donner. Selon le rapport remis au ministre, dans plus de la moitié des cas où un don était médicalement possible l'an dernier, personne n'a abordé la question avec les proches. La signature manquait parfois ; la conversation manquait bien plus souvent. Or quatre hôpitaux sur cinq n'ont pas de coordonnateur formé à cette tâche, et le projet de loi n'en dit rien.\n\nOn nous objectera que ces postes coûtent cher. Ils coûtent moins, pourtant, que les années de dialyse qu'une greffe permet d'éviter. Nous demandons donc aux députés de voter ce texte dès cette session et d'y joindre un budget pour l'embauche de coordonnateurs. Sans ces postes, le nombre de greffes n'augmentera guère.",
+      "question": "Quelle est la position du journal sur ce projet de loi ?",
       "options": [
-        "Ces nouveautés n'ont rien de nouveau.",
-        "Les quincailliers d'autrefois étaient plus compétents.",
-        "Le nouveau magasin l'a forcée à fermer le sien.",
-        "Elle avait compris avant tout le monde l'intérêt de la recherche."
+        "Il faut l'adopter, mais aussi financer du personnel.",
+        "Il faut l'adopter, mais après avoir consulté les familles.",
+        "Il faut le rejeter, car le silence n'est pas un accord.",
+        "Il faut le reporter, car les hôpitaux manquent d'argent."
       ],
       "answer": 0,
-      "why": "Madame Pinard already had «un comptoir, un tablier, des cornets» and knew everyone's first name, so what the shop calls the future is the way things were done long ago. That she «dirigeait un laboratoire» is ironic: she never knew it. The author is pleased with his screws («L'étagère tient très bien»), so he doesn't say that service was better before, and she kept her shop when he was a child, long before this one opened."
+      "why": "The paper approves the bill («Nous l'approuvons») but asks for «un budget pour l'embauche de coordonnateurs», because in many hospitals nobody is trained to talk to the family. It finds it «raisonnable de traduire le silence par un oui», so it does not reject the bill, and it wants the vote «dès cette session». Families must be spoken to when a donation is possible, not consulted about the law."
     },
     {
       "id": "q32",
       "type": "read",
-      "kind": "Debate article",
-      "text": "Faut-il raccourcir les classiques ?\n\nUn éditeur propose aux adolescents de grands romans d'autrefois réduits de moitié, aux phrases simplifiées. Deux lecteurs en débattent.\n\nLucien Ferrand, bibliothécaire, y voit une porte. « J'ai vu trop de jeunes abandonner à la page douze et conclure qu'ils n'étaient pas faits pour lire. Que leur ont apporté les quatre cents pages suivantes ? Avec une version courte, ils vont au bout, et quelques-uns iront plus loin. Je demande seulement que la couverture dise clairement ce qu'on leur donne. »\n\nLa traductrice Odile Mercier ne réclame pas l'interdiction de ces livres ; elle en a même offert un à son neveu, qui l'a dévoré. « Qu'on abrège, soit. Mais on coupe toujours les mêmes passages : les descriptions, les détours, les hésitations. On garde ce qui arrive, comme si un roman n'était que la réponse à la question “et ensuite ?”. L'élève croit avoir lu la même œuvre en plus court. Il en a lu une autre, et aucune mention sur la couverture n'y changera rien. »\n\nUne porte, oui, conclut-elle. Encore faut-il qu'elle donne sur la bonne pièce.",
-      "question": "Que reproche Odile Mercier à ces versions courtes ?",
+      "kind": "Research abstract",
+      "text": "Résumé\n\nContexte. Plusieurs régions rendent obligatoire, pour les nouveaux conducteurs, un stage de conduite sur glace. Son effet sur la sécurité a été peu mesuré.\n\nMéthode. Nous avons suivi pendant deux ans 1 800 titulaires d'un premier permis : 900 avaient suivi ce stage, 900 n'y avaient pas eu accès, faute de place. Les deux groupes étaient comparables par l'âge et par le nombre de kilomètres parcourus.\n\nRésultats. Les conducteurs formés maîtrisaient mieux leur véhicule lors d'un test en circuit fermé, six mois après le stage. Ils ont néanmoins eu autant d'accidents que les autres sur chaussée sèche, et 18 % de plus sur chaussée glacée. Dans les questionnaires, ils déclaraient renoncer moins souvent à un déplacement par mauvais temps et rouler plus vite.\n\nDiscussion. Ces données sont compatibles avec l'hypothèse d'un excès de confiance, sans la démontrer : les vitesses, déclarées par les participants, n'ont pas été enregistrées. Nous ne concluons pas à l'inutilité du stage. Nous suggérons d'en évaluer une version centrée sur la décision de partir ou non, plutôt que sur les manœuvres d'urgence.",
+      "question": "Quelle explication les auteurs avancent-ils avec prudence ?",
       "options": [
-        "De réduire le roman à son intrigue",
-        "De tromper l'acheteur par leur couverture",
-        "De dégoûter les jeunes de la lecture",
-        "De garder des passages trop difficiles"
+        "Le stage rendrait les conducteurs trop sûrs d'eux.",
+        "Le stage enseignerait mal la maîtrise du véhicule.",
+        "Les conducteurs formés feraient plus de kilomètres.",
+        "Les participants auraient caché une partie de leurs accidents."
       ],
       "answer": 0,
-      "why": "She regrets that «On garde ce qui arrive», as if a novel only answered «et ensuite ?»: descriptions, detours and hesitations are lost. The cover is Lucien Ferrand's concern, and she says that a note on it «n'y changera rien». Her nephew «l'a dévoré», so she doesn't claim that these books put young people off, or that they are still too hard."
+      "why": "The authors speak of «l'hypothèse d'un excès de confiance, sans la démontrer». The trained drivers handled the car better («maîtrisaient mieux leur véhicule»), so the skill was taught. The groups were comparable «par le nombre de kilomètres parcourus». The doubt is about speeds, which were «déclarées par les participants», not about hidden accidents."
     },
     {
       "id": "q33",
       "type": "read",
-      "kind": "Essay extract",
-      "text": "Je l'avais bien dit\n\nQuand la boutique de chapeaux de mon cousin a fermé, au bout de onze mois, toute la famille l'avait prévu. La rue était trop calme, les prix trop élevés, mon cousin trop rêveur. Nous avons passé un dimanche entier à admirer notre clairvoyance.\n\nJ'aurais volontiers gardé ma part de cette gloire. Par malheur, ma tante filme tout. Dans la vidéo de l'ouverture, on me voit lever mon verre à « cette rue paisible qui n'attendait que lui ». Mon frère juge les prix étonnamment raisonnables. Quant au rêveur, on l'appelle, ce soir-là, un visionnaire. Aucun de nous n'avait menti, ni le premier jour ni le dernier : nous avions oublié ce que nous ignorions.\n\nJe ne prétends pas que mon cousin n'ait commis aucune faute. Il en a commis, il les connaît, et son comptable aussi. Mais qui veut en tirer une leçon devrait se méfier d'un passé où tous les panneaux indiquent la même direction. Ils n'ont été tournés qu'après coup. Avant, la route était pleine de carrefours, et nous applaudissions à chacun d'eux.",
-      "question": "Quelle erreur de raisonnement l'auteur met-il en lumière ?",
+      "kind": "Formal letter",
+      "text": "Objet : projet de règlement sur les prélèvements d'eau\n\nMadame la Ministre,\n\nLe Regroupement des maraîchers de la Sauge a pris connaissance du projet qui réduirait de 30 %, pour toutes les exploitations et dès le 1er juin, le volume d'eau prélevé dans les rivières.\n\nAprès deux étés de sécheresse, nos membres ne contestent ni la nécessité d'une réduction ni son ampleur. Ils s'inquiètent en revanche de la méthode retenue. La baisse s'appliquerait au volume utilisé l'an dernier. Or, depuis cinq ans, une soixantaine de fermes ont investi dans des bassins et dans l'arrosage goutte à goutte, et ont ainsi diminué leur consommation de près de moitié. Elles devraient retrancher 30 % d'un volume déjà réduit, tandis que les exploitations qui n'ont rien changé partiraient d'un niveau bien plus élevé.\n\nNous vous demandons donc de calculer la réduction à partir de la consommation d'il y a cinq ans. L'objectif global du ministère pourrait être maintenu ; seule la répartition de l'effort changerait.\n\nNous nous tenons à votre disposition pour vous présenter nos données et vous prions d'agréer, Madame la Ministre, l'expression de notre considération distinguée.\n\nLe conseil d'administration",
+      "question": "Quelle objection le Regroupement formule-t-il ?",
       "options": [
-        "Croire qu'on avait prévu ce qu'on vient d'apprendre",
-        "Attribuer à la malchance un échec que l'on a mérité",
-        "Cacher ses doutes à un proche pour ne pas le blesser",
-        "Juger un commerce sur les apparences"
+        "Le projet pénalise les fermes qui ont déjà économisé l'eau.",
+        "Le projet est utile, mais la baisse de 30 % est excessive.",
+        "Le projet néglige les rivières les plus touchées par la sécheresse.",
+        "Le projet interdit les bassins et l'arrosage goutte à goutte."
       ],
       "answer": 0,
-      "why": "After the failure «toute la famille l'avait prévu», but the video shows the same people praising the street, the prices and the dreamer: they «avions oublié ce que nous ignorions», and the signs were turned «après coup». They hadn't hidden any doubts, since «Aucun de nous n'avait menti». The cousin's faults are admitted («Il en a commis»), so nobody blames bad luck."
+      "why": "Sixty farms have already cut their use «de près de moitié», and they would lose 30% «d'un volume déjà réduit», while those that changed nothing start higher. The group accepts both the need for a cut and «son ampleur», so the size is not the problem. The basins are its members' own investments, not something the project bans, and no river is said to be forgotten."
     },
     {
       "id": "q34",
       "type": "read",
-      "kind": "Novel extract",
-      "text": "On lui avait donné le bureau du fond, celui qui avait deux fenêtres. « Tu l'as bien mérité », avait dit Morel en portant lui-même la plante verte. De là, on voyait le fleuve, les bateaux, et l'on n'entendait plus personne.\n\nLa première semaine, Claire rangea ses dossiers par couleur. La deuxième, elle s'aperçut qu'ils étaient tous terminés. Le téléphone, un modèle neuf, ne sonnait que pour des erreurs. Quand elle demanda la date de la réunion sur le port, on lui répondit, avec beaucoup de gentillesse, qu'elle avait eu lieu la veille et qu'on n'avait pas voulu la déranger ; d'ailleurs, le jeune Vidal s'en occupait très bien. C'était elle qui avait formé Vidal.\n\nÀ midi, elle croisa Morel dans l'ascenseur.\n\n— Alors, cette vue ?\n\n— Magnifique. On voit tout partir.\n\nIl rit un peu trop longtemps, puis se mit à étudier les boutons.\n\nLe lendemain, elle arriva à huit heures, comme toujours. Elle arrosa la plante, tourna son fauteuil dos aux fenêtres et commença une lettre à la direction. À la troisième ligne, elle s'arrêta, relut, et raya le mot « reconnaissance ».",
-      "question": "Que signifie, en réalité, ce changement de bureau ?",
+      "kind": "Workplace safety report",
+      "text": "Prévention des accidents : entrepôts du groupe Varlan (extrait)\n\nEn deux ans, le nombre d'accidents déclarés dans les quatre entrepôts est passé de 96 à 41. La direction y voit l'effet de la prime mensuelle versée aux équipes qui n'en déclarent aucun. Cette interprétation appelle trois remarques.\n\nPremièrement, la baisse concerne presque exclusivement les blessures légères : coupures, entorses, douleurs au dos. Les accidents graves, eux, sont restés stables : neuf, puis dix. Deuxièmement, la quantité de pansements commandée par les infirmeries n'a pas diminué. Troisièmement, aucun équipement n'a été modifié, et la cadence a légèrement augmenté.\n\nNous avons par ailleurs interrogé 35 salariés, sous couvert d'anonymat. Vingt-deux ont dit avoir hésité, au moins une fois, à remplir un formulaire, « pour ne pas faire perdre l'équipe ».\n\nNous recommandons de maintenir un encouragement financier, mais de le lier à des mesures vérifiables, comme le nombre de dangers repérés et corrigés. La direction doit s'attendre, au début, à voir remonter le nombre de déclarations. Il ne faudra pas y voir une dégradation de la sécurité.",
+      "question": "Que laisse entendre ce rapport sur la baisse constatée ?",
       "options": [
-        "On écarte Claire sans oser le lui dire.",
-        "On récompense Claire de ses années de travail.",
-        "On prépare Claire à diriger un grand projet.",
-        "On protège Claire d'une équipe trop bruyante."
+        "Des blessures ne sont plus signalées.",
+        "La prime a rendu les équipes plus prudentes.",
+        "De nouveaux équipements ont réduit les risques.",
+        "Les infirmeries soignent moins de blessés qu'avant."
       ],
       "answer": 0,
-      "why": "Claire has no open files, the phone rings «que pour des erreurs», and the meeting took place without her because «on n'avait pas voulu la déranger». Morel's «Tu l'as bien mérité» is the official version, but his long laugh and his eyes on the lift buttons betray his embarrassment. The port project now belongs to Vidal, whom she trained."
+      "why": "Only small injuries went down, which are easy to keep quiet, while bandages «n'a pas diminué» and workers hesitated «pour ne pas faire perdre l'équipe»: the figures fell, not the injuries. That the bonus made people careful is the management's reading, which the report questions. No equipment «n'a été modifié», and the infirmaries order as many bandages as before."
     },
     {
       "id": "q35",
       "type": "read",
-      "kind": "Book review",
-      "text": "Lentement, mais vite\n\nVoici un livre qui nous invite à ralentir. Il le fait en cinquante-deux chapitres, un par semaine, chacun suivi de trois exercices, d'un tableau à remplir et d'un rappel des objectifs. J'ai dû m'organiser.\n\nL'auteur, ancien directeur des ventes, sait pourtant de quoi il parle. Les pages où il raconte le matin où il n'a plus su pourquoi il se levait sont les plus belles du livre, parce que rien n'y est expliqué. On voudrait qu'il s'y attarde. Mais déjà la méthode l'appelle, et avec elle les listes, les pourcentages, les « résultats visibles en dix jours ».\n\nOn devine ce qui s'est passé. Cet homme a quitté son métier ; son métier, lui, ne l'a pas quitté. Il mesurait des ventes, il mesure des silences. Je ne doute pas un instant de sa sincérité, et c'est même ce qui rend l'ouvrage instructif, quoique d'une manière qu'il n'avait pas prévue : on n'a jamais mieux montré combien il est difficile de sortir de la course.\n\nÀ lire, donc, mais sans remplir les tableaux.",
-      "question": "Quel paradoxe le critique relève-t-il dans ce livre ?",
+      "kind": "Environment article",
+      "text": "Remettre l'eau dans la tourbière\n\nPendant un siècle, on a drainé la tourbière de Malvent pour en extraire du combustible, puis pour y faire paître des vaches. Une tourbière gorgée d'eau emprisonne le carbone des plantes mortes, qui ne s'y décomposent presque pas. Asséchée, elle le relâche peu à peu. C'est pourquoi la région a bouché, il y a trois ans, les 26 kilomètres de fossés qui la vidaient.\n\nLes premières mesures ont déconcerté les élus. Les rejets de gaz carbonique ont bien chuté, mais ceux de méthane, un gaz au pouvoir réchauffant beaucoup plus élevé, ont été multipliés par quatre. À court terme, le bilan est donc défavorable, et certains parlent déjà de rouvrir les fossés.\n\nLa biologiste Leïla Mansour, qui suit le site, le déconseille. Le méthane vient surtout de l'herbe des anciens pâturages, qui pourrit sous l'eau. À mesure que les mousses la remplaceront, ces rejets devraient diminuer ; sur un site comparable, il a fallu douze ans pour que le bilan devienne positif. La chercheuse y met toutefois une condition : que le niveau de l'eau reste stable, même en été. Une tourbière tantôt noyée, tantôt sèche cumulerait les deux inconvénients.",
+      "question": "Selon Leïla Mansour, à quelle condition le projet réussira-t-il ?",
       "options": [
-        "Il vante la lenteur avec des outils de rendement.",
-        "Il condamne un métier que l'auteur exerce encore.",
-        "Il donne des conseils que l'auteur sait inutiles.",
-        "Il raconte une crise que l'auteur n'a pas connue."
+        "Si le terrain reste humide en toute saison",
+        "Si l'on rouvre une partie des fossés en été",
+        "Si l'on retire les mousses qui rejettent du méthane",
+        "Si les vaches reviennent sur les anciens pâturages"
       ],
       "answer": 0,
-      "why": "The book tells us to slow down through targets, tables and «résultats visibles en dix jours»: the former sales director now «mesure des silences». He really did leave his job; it is its habits that haven't left him. The reviewer finds the pages on the crisis the finest, and has no doubt about «sa sincérité»."
+      "why": "Her condition is that «le niveau de l'eau reste stable, même en été»; a bog that is wet, then dry, would have both problems. She advises against reopening the ditches («le déconseille»). The methane comes from «l'herbe des anciens pâturages», and the mosses are what will replace it. The cows belong to the time when the land was drained."
     },
     {
       "id": "q36",
@@ -544,17 +544,17 @@
     {
       "id": "q37",
       "type": "read",
-      "kind": "Essay extract",
-      "text": "En quelle langue comptez-vous ?\n\nJe rêve en français, je me fâche en français, je m'excuse même en français quand je heurte une chaise. Après vingt-deux ans ici, on me dit souvent que je n'ai « plus rien » de là-bas, et l'on croit me faire plaisir.\n\nMais regardez-moi monter un escalier. Mes lèvres remuent à peine : um, dois, três. Au marché, je tends les pièces une à une, et c'est ma mère qui compte, derrière son comptoir, un crayon sur l'oreille. J'ai essayé de changer. À trente, je perds le fil ; à quarante, je recommence en portugais.\n\nDes amis y voient une faiblesse, le dernier mur que le français n'aurait pas encore abattu. Je me représente les choses autrement. Une maison entièrement rénovée garde parfois, sous le plancher neuf, les poutres d'origine. On ne les montre pas aux visiteurs, et ce n'est pas par honte, ni par manque de temps, qu'on les a laissées. C'est sur elles qu'on marche.\n\nL'autre jour, mon fils, né ici, comptait ses billes. Il ne parle pas portugais. Arrivé à trois, il a dit três, et il a continué comme si de rien n'était.",
-      "question": "Que représentent les poutres dans ce texte ?",
+      "kind": "News analysis",
+      "text": "Apprentis : pourquoi Ferrande en perd deux fois moins\n\nDans la région de Ferrande, quatre apprentis du bâtiment sur dix abandonnaient leur formation avant la fin. Ils ne sont plus que deux sur dix. Le ministère y voit le succès de sa campagne d'affichage, qui vantait « des métiers d'avenir ».\n\nL'économiste Paul Destrée, qui vient de publier une étude sur le sujet, en doute. La campagne a fait augmenter les inscriptions dans tout le pays, alors que les abandons n'ont reculé qu'à Ferrande. Il écarte aussi la hausse des salaires, accordée un an après le début de la baisse.\n\nIl insiste sur une mesure passée inaperçue. Les chantiers ouvrent à sept heures, souvent loin de toute ligne d'autobus, et la plupart des apprentis n'ont pas encore leur permis. Depuis trois ans, une camionnette payée par la région fait chaque matin la tournée des villages.\n\nL'étude ne cache pas l'envers du tableau : parmi ceux qui vont jusqu'au bout, un sur quatre change de métier dans l'année. Elle met aussi en garde contre une imitation trop rapide : dans les grandes villes, où l'on se déplace facilement, les apprentis abandonnent pour d'autres raisons.",
+      "question": "À quoi l'économiste attribue-t-il surtout cette baisse des abandons ?",
       "options": [
-        "Une première langue qui porte encore tout le reste",
-        "Un français qui restera toujours incomplet",
-        "Des origines que l'on préfère cacher aux autres",
-        "De vieilles habitudes qui finiront bien par disparaître"
+        "À un transport organisé vers les chantiers",
+        "À une campagne qui vantait ces métiers",
+        "À des salaires relevés dès le départ",
+        "À des horaires allégés pour les apprentis"
       ],
       "answer": 0,
-      "why": "The beams are Portuguese, out of sight under the new floor, but «C'est sur elles qu'on marche». That French is incomplete is the friends' view, «une faiblesse», and the author sees things «autrement». The beams aren't hidden «par honte», and the son's «três» suggests that they are not about to disappear."
+      "why": "He points to «une mesure passée inaperçue»: a van that «fait chaque matin la tournée des villages», because sites open early, far from the buses. The campaign ran «dans tout le pays», but fewer people dropped out only in Ferrande. The pay rise came «un an après le début de la baisse». Sites still open «à sept heures», so the hours have not changed."
     },
     {
       "id": "q38",

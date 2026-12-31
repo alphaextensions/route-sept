@@ -1,6 +1,6 @@
 {
   "id": "m16-l3",
-  "minutes": 35,
+  "minutes": 38,
   "steps": [
     {
       "id": "e1",
@@ -102,7 +102,7 @@
       "options": [
         "Sa demande n'est pas refusée pour ce motif.",
         "Sa demande est refusée, car elle était incomplète.",
-        "Sa demande est acceptée de façon automatique.",
+        "Sa demande est acceptée, mais avec un retard de huit jours.",
         "Sa demande doit être présentée une deuxième fois."
       ],
       "answer": 0,
@@ -116,7 +116,7 @@
       "options": [
         "Vous avez le droit de venir avec un interprète, que vous payez.",
         "Vous devez venir avec un interprète, que vous payez.",
-        "Vous pouvez demander un interprète, que le service paie.",
+        "Vous pouvez demander un interprète, mais le service le paie.",
         "Vous pouvez être payé pour servir d'interprète à quelqu'un."
       ],
       "answer": 0,
@@ -150,6 +150,20 @@
       ],
       "answer": 0,
       "why": "There are two rules here. Everyone who leaves «est tenu d'en aviser le service», whatever the reason. The full repayment has an exception for «un emploi»: then «le calendrier initial est maintenu». The exception cancels the second rule, not the first."
+    },
+    {
+      "id": "c8",
+      "type": "choice",
+      "prompt": "Quel point cet article ne précise-t-il pas ?",
+      "context": "Le prêt est remboursé en vingt-quatre mensualités. La première est due six mois après le versement. L'emprunteur qui perd son emploi peut obtenir une suspension des paiements, d'une durée maximale de quatre mois, à condition d'en faire la demande avant l'échéance suivante. Cette suspension n'est accordée qu'une seule fois.",
+      "options": [
+        "Comment l'emprunteur doit prouver la perte de son emploi",
+        "À quel moment l'emprunteur paie sa première mensualité",
+        "Combien de fois l'emprunteur peut obtenir une suspension des paiements",
+        "Avant quelle date il faut demander la suspension"
+      ],
+      "answer": 0,
+      "why": "Look for each point in the rule. The first payment: «six mois après le versement». The number of times: «une seule fois». The deadline: «avant l'échéance suivante». Nothing says which paper proves the loss of the job, so this is the question to ask the service."
     },
     {
       "id": "g2",
@@ -206,7 +220,7 @@
       "question": "Quelle est la situation de la personne qui reçoit cette lettre ?",
       "options": [
         "Elle a droit à l'aide, mais le centre choisi pose problème.",
-        "Elle a droit à l'aide, qui lui sera versée le 15 juillet.",
+        "Elle a droit à l'aide, mais elle devra attendre le 15 juillet.",
         "Elle n'a pas droit à l'aide, car son revenu est trop élevé.",
         "Elle doit faire reconnaître elle-même le centre choisi."
       ],
@@ -251,7 +265,7 @@
         "Il a le droit d'agir ainsi, mais il n'aura pas de subvention.",
         "Il est en faute, car il n'a pas attendu l'autorisation.",
         "Il est en règle et n'a plus aucune démarche à faire.",
-        "Il a droit à une aide égale à 40 % du prix du toit."
+        "Il aura une subvention, mais seulement une fois le toit inspecté."
       ],
       "answer": 0,
       "why": "Danger lets him start «sans attendre», and three days is within the five. But the aid section shuts its own door: no grant for work begun before approval, «même en cas de danger immédiat». He must still file a full application «dans le mois»."
@@ -283,6 +297,20 @@
       ],
       "answer": 0,
       "why": "«Donc» links the advice to the line before: the duty to restore the front «passe au nouveau propriétaire». The certificate protects the buyer from someone else's work. «Conseillé» is advice, so buying without it is not forbidden."
+    },
+    {
+      "id": "c9",
+      "type": "choice",
+      "prompt": "À quoi sert cette introduction ?",
+      "context": "Depuis le 1er janvier, le quartier des Tanneurs est un secteur patrimonial. Cette reconnaissance protège l'aspect extérieur des bâtiments construits avant 1940 ; elle ne concerne ni l'intérieur des logements ni l'usage que vous en faites.",
+      "options": [
+        "À dire ce que la règle protège et ce qu'elle laisse libre",
+        "À expliquer pourquoi la Ville a choisi ce quartier et pas un autre",
+        "À interdire les travaux à l'intérieur, mais permettre ceux de la façade",
+        "À rappeler aux propriétaires les travaux déjà faits avant 1940"
+      ],
+      "answer": 0,
+      "why": "«Protège l'aspect extérieur» says what the rule covers, and «ne concerne ni… ni…» says what it leaves alone. The option that forbids work inside turns this round. The reason for choosing the area is not given, and 1940 is the date of the buildings, not of any later work."
     }
   ],
   "phrases": [

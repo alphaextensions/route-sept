@@ -1,6 +1,6 @@
 {
   "id": "m12-l2",
-  "minutes": 30,
+  "minutes": 50,
   "steps": [
     {
       "id": "e1",
@@ -84,35 +84,43 @@
       "type": "listen",
       "script": [
         {
+          "voice": "M",
+          "text": "Avec mes étudiants, la première tâche se fait en dix minutes, montre en main. Un message simple, complet, correct, et on passe à la suite."
+        },
+        {
           "voice": "F",
-          "text": "Alors, cet examen blanc à l'écrit ?"
+          "text": "Vous leur apprenez à bâcler. Un premier texte soigné donne confiance pour les deux autres."
         },
         {
           "voice": "M",
-          "text": "J'ai manqué de temps, encore une fois. Pourtant, j'avais des idées pour les trois tâches."
+          "text": "Je veux bien, mais cette confiance coûte cher. L'an dernier, une candidate m'a remis un message superbe, et une troisième tâche arrêtée au milieu d'une phrase. Elle avait résumé les deux opinions. La sienne, on ne la connaîtra jamais."
         },
         {
           "voice": "F",
-          "text": "Tu as passé combien de temps sur la première ?"
+          "text": "Un cas ne fait pas une règle. Moi, je vois surtout des gens pressés qui oublient la moitié de la consigne. Ils invitent leur ami, et ils ne lui disent pas comment venir."
         },
         {
           "voice": "M",
-          "text": "Presque la moitié de l'épreuve. Je voulais un message parfait, sans aucune répétition. Résultat : à la fin, j'ai résumé les deux opinions, mais je n'ai pas pu donner la mienne."
+          "text": "C'est bien pourquoi mes dix minutes commencent par une liste : qu'est-ce qu'on me demande, point par point ? Ce que je supprime, ce n'est pas la réflexion, c'est la troisième relecture."
         },
         {
           "voice": "F",
-          "text": "Moi, je m'arrête dès que le message dit tout ce qu'on demande. Je corrige les accords et je passe à la suite."
+          "text": "Dans ce cas, nous ne sommes pas si loin l'un de l'autre. Je vous emprunte la liste. Mais gardez-leur du temps pour les accords."
+        },
+        {
+          "voice": "M",
+          "text": "Deux minutes. Pas cinq."
         }
       ],
-      "question": "Que suggère la femme ?",
+      "question": "Pourquoi la femme se rapproche-t-elle de l'avis de l'homme ?",
       "options": [
-        "De ne pas chercher la perfection dans le premier texte",
-        "De commencer l'épreuve par le texte le plus long",
-        "De trouver davantage d'idées avant d'écrire",
-        "De ne plus corriger les accords quand le temps manque"
+        "Elle comprend qu'il fait réfléchir avant d'écrire.",
+        "Elle admet qu'un beau message donne confiance.",
+        "Elle accepte qu'on ne corrige plus les accords.",
+        "Elle pense que la troisième tâche compte davantage."
       ],
       "answer": 0,
-      "why": "She stops «dès que le message dit tout ce qu'on demande», while he wanted «un message parfait». He had ideas for all three tasks, and she still corrects her agreements."
+      "why": "She feared that speed makes people forget «la moitié de la consigne». His ten minutes start with «une liste», so what he cuts is not «la réflexion». After that she says «nous ne sommes pas si loin». The idea that a careful text gives confidence was hers from the start, and she still asks for time «pour les accords»."
     },
     {
       "id": "c2",
@@ -130,10 +138,12 @@
     {
       "id": "e2",
       "type": "explain",
-      "title": "Speaking: your first ten seconds",
+      "title": "Speaking: your first ten seconds, and the interruption",
       "body": [
         "Tasks 1 and 3 have no preparation, so your opening has to be a habit. In task 1, answer with a fact and add a detail straight away. In task 3, take the question up in your own words, give your position, and announce two reasons.",
-        "In task 2 you have two minutes to prepare. Choose question topics, one word each, not full sentences: price, times, place, length, conditions, problems. Keep them in your head, in that order. If your test centre gives you paper, it will tell you so. Six words give you six questions, and your eyes stay free for the examiner.",
+        "In task 2 you have two minutes to prepare. Choose question topics, one word each, not full sentences: price, times, place, length, conditions, problems. Six words give you six questions, and your eyes stay free for the examiner.",
+        "Can you write those six words down? The rules on paper and on taking notes differ from one test centre to another, so ask yours when you book. Until you have its answer, practise both ways: with the words on paper, and with the words in your head, always in the same order.",
+        "The examiner may cut in during task 3. Use the three moves you learned: answer, support, return. Keep the label of your point in mind, and you will find your place again.",
         "Decide how you will end before you begin. When you feel time running out, leave out the extra example and go to your closing sentence. A short answer with an ending is easier to follow than a long one that stops in the middle."
       ],
       "examples": [
@@ -203,74 +213,127 @@
       "type": "tip",
       "title": "Now against the clock",
       "body": [
-        "Set a timer for each of the three tasks below: 10 minutes for the message (our budget), two minutes for the interview and four and a half minutes for the opinion. Start within ten seconds and stop when the time is up.",
-        "Then compare with the sample. Ask two questions: did I start at once, and did I reach my last sentence? If not, do the same task again tomorrow."
+        "Three tasks follow. Set a timer of 10 minutes for the message, which is our budget. In the two speaking tasks the page asks the questions and runs the clock: about two minutes for the interview, about four and a half for the opinion, as in the exam. Start each answer within a few seconds.",
+        "Here the examiner's next question comes when the seconds of your answer run out. In the exam it can come at any moment, even in the middle of a sentence. Stop there and answer. The questions of task 3 are written to work whichever side you take.",
+        "Then compare with the sample. Ask three questions: did I start at once, did I answer each question before going back to my point, and did I reach my last sentence? If not, do the same task again in a few days, with other examples."
       ]
     },
     {
       "id": "w1",
       "type": "write",
       "task": 1,
-      "prompt": "Vous venez d'emménager dans une nouvelle ville. Vous écrivez à une amie. Vous lui décrivez votre logement et votre quartier, vous l'invitez à passer une fin de semaine chez vous et vous lui expliquez comment venir.",
+      "prompt": "Vous partez trois semaines en voyage. Vous écrivez à votre voisin Théo, avec qui vous vous entendez bien. Vous lui dites où vous allez et pourquoi, vous lui demandez de s'occuper de votre logement et vous lui expliquez ce qu'il y a à faire.",
       "minWords": 60,
       "maxWords": 120,
       "checklist": [
-        "I described the home and the area",
-        "I gave a clear invitation, with a date",
-        "I explained how to get there",
+        "I said where I am going and why",
+        "I asked for help politely",
+        "I explained at least two precise things to do",
         "I used «tu» from start to finish",
         "I stopped at 10 minutes, with two of them for checking"
       ],
-      "modelAnswer": "Salut Amélie,\n\nÇa y est, j'ai emménagé à Halifax ! Mon appartement est au troisième étage d'une vieille maison. Il n'est pas très grand, mais il est lumineux, et de la cuisine, on aperçoit le port. Le quartier me plaît déjà : il y a une boulangerie au coin de la rue, un marché le samedi et un parc où je vais courir.\n\nJ'aimerais beaucoup que tu viennes passer la fin de semaine du 14 juin. J'ai un canapé-lit très confortable. Si tu prends l'autocar, descends au terminus : je viendrai te chercher à pied, c'est à dix minutes.\n\nDis-moi vite si tu es libre !\n\nJe t'embrasse,\nSamira"
+      "modelAnswer": "Salut Théo,\n\nJe pars le 3 juin pour trois semaines : ma sœur se marie à Halifax, et j'en profite pour voyager avec mes parents, que je n'ai pas vus depuis deux ans.\n\nEst-ce que tu pourrais passer chez moi deux fois par semaine ? Il faudrait arroser les plantes du salon, vider la boîte aux lettres et ouvrir les fenêtres dix minutes. Fais attention au grand cactus, près de la porte : lui, il ne veut presque pas d'eau !\n\nJe peux t'apporter la clé vendredi soir. À mon retour, c'est moi qui cuisine.\n\nMerci d'avance, tu me rends un grand service.\n\nÀ bientôt,\nSamira"
     },
     {
       "id": "s1",
       "type": "speak",
       "task": 1,
-      "prompt": "Présentez-vous. Parlez de votre travail ou de vos études, de ce que vous aimez faire et de vos projets.",
+      "prompt": "Tâche 1. Entretien dirigé, sans préparation. Répondez à mes six questions.",
       "prepSeconds": 0,
       "seconds": 120,
       "ideas": [
-        "Start at once: your name and where you live",
-        "Work or studies: a fact, then a detail",
-        "Something you enjoy, and why",
-        "A plan for the next year",
-        "A last sentence that sounds like an ending"
+        "Answer in the first sentence, add one detail, then stop",
+        "First job: where, when, and one thing you had to do",
+        "What it taught you: one lesson, with the moment you learned it",
+        "A surprise: one scene, in the past",
+        "After the exam: a plan, with its reason"
       ],
       "checklist": [
-        "I started within ten seconds.",
-        "I talked about my work or studies, something I enjoy and my plans.",
+        "I began each answer within about three seconds.",
+        "My first sentence answered the question that was asked.",
         "I added a detail to each fact.",
-        "I reached a last sentence that sounds like an ending.",
-        "Language: I used the present, a past tense and a form for the future.",
-        "Language: I didn't recite: I changed the words from my last try."
+        "When the examiner cut in, I answered the new question at once.",
+        "Language: I used a past tense, the conditional and a form for the future.",
+        "Language: I sounded as if I were talking, not reciting."
       ],
-      "modelAnswer": "Bonjour, je m'appelle Daniel Osei et j'habite à Edmonton depuis trois ans avec ma femme et notre fils.\n\nJe travaille dans un entrepôt, plus précisément au service des commandes. Je vérifie que chaque colis part au bon endroit. Ce que j'aime dans ce métier, c'est l'équipe : nous venons de plusieurs pays et nous avons appris à nous comprendre rapidement. Avant, dans mon pays, j'étais comptable, et j'aimerais reprendre cette profession un jour. C'est un travail précis qui me manque, parce que j'aime les chiffres et les choses bien rangées.\n\nEn dehors du travail, je fais beaucoup de vélo, même quand il fait froid. Cela me permet de me vider la tête après une longue journée. L'hiver dernier, j'ai participé à une sortie de groupe le long de la rivière, et j'y ai rencontré deux amis avec qui je roule encore. Le dimanche, je cuisine avec mon fils. Il a six ans, alors c'est un peu le désordre, mais on s'amuse bien.\n\nQuant à mes projets, le plus important, c'est de suivre une formation en comptabilité l'année prochaine. J'ai déjà rencontré une conseillère, qui m'a expliqué les étapes. J'aimerais aussi que nous déménagions dans un quartier plus proche de l'école.\n\nVoilà, en quelques mots, où j'en suis aujourd'hui : une vie bien remplie et des projets que je prépare petit à petit."
+      "modelAnswer": "1. Bonjour. Je m'appelle Daniel Osei, j'ai quarante ans et je vis à Edmonton avec ma femme et notre fils. Je travaille dans un entrepôt, où je prépare les commandes.\n\n2. À seize ans, je tenais la caisse dans la boutique de mon oncle, le samedi. Avant de rentrer, je devais compter chaque pièce devant lui.\n\n3. À vérifier sans avoir honte. Un jour, il manquait vingt dollars, et l'erreur venait de moi. Depuis, je relis toujours deux fois.\n\n4. Le silence, le premier matin d'hiver. La neige avait tout recouvert, et on n'entendait plus une seule voiture. Je suis resté longtemps à la fenêtre.\n\n5. Je l'emmènerais au bord de la rivière, très tôt. Nous prendrions un café, puis il ferait du vélo avec mon fils, qui adore les visiteurs.\n\n6. J'aimerais reprendre mon métier d'opticien, et la formation se donne en français. J'ai déjà rencontré une conseillère, qui m'a expliqué les étapes.",
+      "questions": [
+        {
+          "text": "Bonjour. Dites-moi d'abord qui vous êtes et ce qui occupe vos journées.",
+          "seconds": 15
+        },
+        {
+          "text": "Quel a été votre premier emploi, ou votre première responsabilité ?",
+          "seconds": 15
+        },
+        {
+          "text": "Je vous arrête : qu'est-ce que cette expérience vous a appris ?",
+          "seconds": 15
+        },
+        {
+          "text": "Et dans la ville où vous vivez, qu'est-ce qui vous a le plus surpris ?",
+          "seconds": 15
+        },
+        {
+          "text": "Si un ami venait vous voir une seule journée, où l'emmèneriez-vous ?",
+          "seconds": 15
+        },
+        {
+          "text": "Pour finir : une fois l'examen passé, que ferez-vous de votre français ?",
+          "seconds": 15
+        }
+      ]
     },
     {
       "id": "s2",
       "type": "speak",
       "task": 3,
-      "prompt": "À votre avis, faut-il rendre obligatoire à l'école un cours sur les médias et les fausses informations ? Donnez votre opinion et défendez-la.",
+      "prompt": "Tâche 3. Sans préparation. Donnez votre point de vue et défendez-le. Je vous interromps plusieurs fois.",
       "prepSeconds": 0,
       "seconds": 270,
       "ideas": [
-        "Take up the question and give your position",
-        "Announce two reasons",
-        "Reason 1, with an example from daily life",
-        "Reason 2, with an example",
-        "Grant one point to the other side, then answer it",
-        "Your closing sentence, ready before you begin"
+        "Position: yes, no, or yes on some conditions, and two reasons",
+        "First reason with one example from your own work or studies",
+        "The boss: say yes or no first, then what changes",
+        "The mistake: what you do, in what order, and why",
+        "The other side: a negative question, so «si» or «non», then one point",
+        "Yourself: short and honest; then a conclusion in new words"
       ],
       "checklist": [
         "I gave my position and announced two reasons in the first few sentences.",
-        "Each reason has an example.",
-        "I granted one point and answered it.",
-        "I reached my closing sentence before the time ran out.",
-        "Language: I used the conditional or the subjunctive at least twice.",
-        "Language: I corrected myself at most a few times and went on."
+        "My first words answered each interruption.",
+        "I answered the negative question with «si» or «non», not «oui».",
+        "I came back to one of my reasons at least twice.",
+        "I reached a finished conclusion before the time ran out.",
+        "Language: I used the conditional or the subjunctive at least twice."
       ],
-      "modelAnswer": "Vous me demandez s'il faudrait un cours obligatoire sur les médias et les fausses informations. J'y suis plutôt favorable, et cela pour deux raisons : les jeunes s'informent surtout en ligne, et vérifier une information, cela s'apprend.\n\nD'abord, leur façon de s'informer. Mes parents lisaient un journal, toujours le même. Ma fille, elle, voit passer des dizaines de messages par jour sur son téléphone, sans savoir d'où ils viennent. L'hiver dernier, par exemple, elle m'a annoncé que son école serait fermée pendant un mois. Toute sa classe avait partagé la nouvelle. En réalité, c'était la blague d'un élève. Ce n'était pas grave, mais avec un faux conseil de santé, les conséquences auraient pu être sérieuses.\n\nEnsuite, vérifier, ce n'est pas un talent, c'est une méthode. Qui parle ? Quand ? Est-ce que d'autres sources disent la même chose ? Un enseignant peut montrer ces gestes en quelques heures. À l'école de mon neveu, à Gatineau, les élèves préparent chaque mois un petit journal, et ils doivent trouver deux sources pour chaque article. Depuis, c'est lui qui corrige ses grands-parents quand ils partagent n'importe quoi.\n\nBien sûr, certains diront que le programme est déjà trop chargé et que c'est le rôle des parents. Sur ce point, ils ont en partie raison. Cependant, tous les parents n'ont pas le temps de s'en occuper, et beaucoup se font tromper, eux aussi. De plus, il n'est pas nécessaire d'ajouter une matière. On pourrait en parler en français, en histoire ou en sciences, une heure de temps en temps.\n\nOn me répondra peut-être aussi que ces techniques changent trop vite pour l'école. C'est vrai pour les outils, mais pas pour les bonnes questions. Demander d'où vient une photo, c'était déjà utile à l'époque de mes parents, et ce le sera encore pour mes petits-enfants.\n\nPour conclure, cette mesure me semble à la fois juste et utile, à condition qu'elle reste simple. On apprend aux enfants à traverser la rue avant de les laisser sortir seuls. Il faudrait faire la même chose avant de leur donner un téléphone."
+      "modelAnswer": "1. Oui, je crois que c'est possible, et cela pour deux raisons. La première, c'est le temps. On passe parfois plus d'heures avec ses collègues qu'avec sa propre famille, et on les voit dans les bons jours comme dans les mauvais. L'hiver dernier, quand ma mère a été opérée, une collègue a pris mes heures du samedi sans que je le lui demande. Ce n'était pas dans son contrat. La deuxième raison, c'est qu'un travail difficile crée des souvenirs communs. Bien sûr, tous les collègues ne deviennent pas des amis. Sur une trentaine de personnes, moi, j'en compte deux. Mais ces deux-là, je pourrais les appeler au milieu de la nuit.\n\n2. Non, là, c'est plus délicat. Un supérieur décide de mes horaires et de mon salaire. Si nous sommes amis, les autres se demandent pourquoi j'ai obtenu mes vacances en juillet, et moi, je n'ose plus lui dire que je ne suis pas d'accord. On peut se respecter, rire et même manger ensemble. Seulement, pour une vraie amitié, il vaut mieux attendre que l'un des deux change de poste. J'en reviens donc à mon idée : entre collègues, ce problème est beaucoup plus rare.\n\n3. Je vais le voir, seul, le jour même. Je lui dis ce que j'ai remarqué, et je lui laisse une journée pour en parler lui-même à la direction. Si l'erreur peut blesser quelqu'un, je n'attends pas : je préviens tout de suite, et je le lui annonce en face. Est-ce que c'est trahir un ami ? Je ne crois pas. Un ami qui me demanderait de me taire me mettrait en danger, moi aussi. Et cela rejoint ma première raison : c'est dans les mauvais jours qu'on voit si une amitié est solide.\n\n4. Si, en partie. Vous pensez sans doute aux disputes, et c'est arrivé dans mon équipe. Deux collègues se sont fâchées pour une histoire de voiture, et pendant un mois, il a fallu que nous transmettions leurs messages. C'était épuisant. Je comprends donc qu'on préfère garder ses distances. Mais si on évite tous les liens pour éviter toutes les disputes, on passe ses journées avec des inconnus. Moi, je préfère prendre ce risque.\n\n5. Oui, un seul, depuis quinze ans. Nous lavions la vaisselle dans le même restaurant, et aujourd'hui, nos enfants jouent ensemble.\n\n6. Qu'on peut trouver de vrais amis au travail, à condition de ne pas en chercher partout et de rester honnête avec eux. Un collègue, on ne le choisit pas ; un ami, si.",
+      "questions": [
+        {
+          "text": "Selon vous, peut-on être vraiment ami avec ses collègues de travail ?",
+          "seconds": 60
+        },
+        {
+          "text": "Je vous interromps : et avec son supérieur, est-ce la même chose ?",
+          "seconds": 45
+        },
+        {
+          "text": "Prenons un cas précis. Un collègue dont vous êtes proche fait une erreur grave, et personne d'autre ne le sait. Que faites-vous ?",
+          "seconds": 45
+        },
+        {
+          "text": "Ceux qui ne pensent pas comme vous n'ont-ils pas un peu raison, eux aussi ?",
+          "seconds": 45
+        },
+        {
+          "text": "Et vous, avez-vous gardé des amis d'un ancien emploi, ou de vos études ?",
+          "seconds": 22
+        },
+        {
+          "text": "Nous arrivons à la fin. Que dois-je retenir de votre position ?",
+          "seconds": 23
+        }
+      ]
     }
   ],
   "phrases": [

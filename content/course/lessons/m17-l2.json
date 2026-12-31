@@ -1,6 +1,6 @@
 {
   "id": "m17-l2",
-  "minutes": 65,
+  "minutes": 80,
   "steps": [
     {
       "id": "e1",
@@ -242,14 +242,115 @@
         "Apart from key words, I have no more than three words in a row from the documents.",
         "Both people get about the same number of words."
       ],
-      "modelAnswer": "Les deux documents portent sur l'utilité des programmes spatiaux. L'ingénieure Claire Morin les défend, parce qu'ils sont à l'origine d'innovations précieuses et retiennent les scientifiques de talent. L'économiste Hugo Tessier en admet les bienfaits, mais il préférerait soutenir d'autres recherches, plus urgentes selon lui, comme celles qui concernent la santé."
+      "modelAnswer": "Les deux documents parlent de l'argent consacré à l'espace. L'ingénieure Claire Morin est favorable à ces dépenses : selon elle, elles donnent des inventions utiles à tous et gardent les bons scientifiques au pays. L'économiste Hugo Tessier n'est pas d'accord. Il préférerait financer d'autres recherches, par exemple sur les maladies, parce qu'elles manquent d'argent."
+    },
+    {
+      "id": "e4",
+      "type": "explain",
+      "title": "Three answers compared: below the target",
+      "body": [
+        "You are going to read three answers to the task you have just done. The course wrote them to show three levels. They are not real candidates' answers, no examiner has marked them, and we give them no mark. The target is NCLC 7, the level many immigration programs ask for: 10 to 11 out of 20 in writing. Saying that a text is below, at or above it is our own judgement.",
+        "The first is below the target, and it contains mistakes. Read it once before you read our comments. «Dans le document 1 Claire Morin elle dit que les satellites annoncent les tempêtes et surveillent les incendies de forêt. Elle dit aussi que l'espace c'est bien pour les gens qui travail dedans. Et dans le document 2 Hugo Tessier il dit que l'espace fait rêver. Il dit aussi que c'est beaucoup d'argent. Moi je suis d'accord avec lui parce que il y a des gens qui a faim et les fusées sont très cher.»",
+        "Both people are named, and the text tries to report each one: that is a good start. But the task is not done. The text has 75 words, and the limit is 60. «Annoncent les tempêtes et surveillent les incendies de forêt» is copied from the document. «L'espace fait rêver» is what Hugo grants to the other side, not his view. And «Moi je suis d'accord avec lui» belongs in the second part.",
+        "The language makes it harder to read. «Il dit» and «elle dit» come back four times, with no word of contrast between the two people. Saying the subject twice, as in «Hugo Tessier il dit», is for speech, not for an exam text. In «c'est bien pour les gens qui travail dedans», the reader has to guess what is good for them. The correct forms are here:"
+      ],
+      "examples": [
+        {
+          "fr": "les gens qui y travaillent",
+          "en": "the people who work there",
+          "note": "Not «qui travail dedans»: «travail» is the noun"
+        },
+        {
+          "fr": "parce qu'il y a des gens qui ont faim",
+          "en": "because there are people who are hungry",
+          "note": "Not «parce que il y a des gens qui a faim»: elision, and a plural verb"
+        },
+        {
+          "fr": "Les fusées sont très chères.",
+          "en": "Rockets are very expensive.",
+          "note": "Not «très cher»: the adjective agrees with «les fusées»"
+        }
+      ]
+    },
+    {
+      "id": "e5",
+      "type": "explain",
+      "title": "Three answers compared: at the target",
+      "body": [
+        "The second answer is about at the target. It has 59 words, and two mistakes. «Les deux documents parlent de l'argent pour la recherche spatiale. Claire Morin, ingénieure, pense que c'est utile, parce que on a inventé des choses qui servent à tout le monde et les chercheurs restent au pays. Par contre, Hugo Tessier, économiste, trouve que c'est trop cher et que cet argent serait plus utile pour autre domaines, comme la santé.»",
+        "The whole task is there. «Les deux documents parlent de» names the subject. Each person has a job, a position and at least one reason, and Hugo's position is the right one. Nothing shows which side the writer prefers.",
+        "The words are plain, but each one does its work. «Des choses qui servent à tout le monde» sums up the satellites and the water systems without copying them. «Par contre» marks the contrast. Nothing here is rare or clever, and nothing needs to be.",
+        "The two mistakes do not hide the meaning. That is what the target looks like in our judgement: complete, clear and mostly correct, not perfect. Our model answers aim at about this level or a little above, but without the mistakes, so that you can reuse their French."
+      ],
+      "examples": [
+        {
+          "fr": "parce qu'on a inventé des choses utiles",
+          "en": "because useful things have been invented",
+          "note": "Not «parce que on»: elision before a vowel"
+        },
+        {
+          "fr": "pour d'autres domaines",
+          "en": "for other fields",
+          "note": "Not «pour autre domaines»: «d'autres» before a plural noun"
+        }
+      ]
+    },
+    {
+      "id": "e6",
+      "type": "explain",
+      "title": "Three answers compared: above the target",
+      "body": [
+        "The third answer is clearly above the target. It has 56 words. «L'intérêt des programmes spatiaux divise les deux spécialistes. Pour l'ingénieure Claire Morin, ils valent leur prix : ils donnent naissance à des innovations dont chacun profite et retiennent les scientifiques de talent. Sans nier ces bienfaits, l'économiste Hugo Tessier regrette que l'on néglige d'autres recherches ; la santé ou le climat mériteraient, selon lui, de passer en premier.»",
+        "What puts it higher? «Divise les deux spécialistes» gives the subject and the disagreement at once. «Dont chacun profite» packs a second idea into the first. «Sans nier ces bienfaits» deals with Hugo's concession in four words. «Regrette que l'on néglige» uses the subjunctive, and there is no mistake.",
+        "You do not need to write like this. Now look at your own text. If it copies, mixes up a view or gives your opinion, work on that first: it changes more than any new word. If the task is done, correct two or three small mistakes and go on."
+      ]
+    },
+    {
+      "id": "c4",
+      "type": "choice",
+      "prompt": "You are helping the writer of the first answer, the one below the target. Which piece of advice would help most?",
+      "options": [
+        "Give Hugo's real position in your own words, and keep your opinion for the second part.",
+        "Replace «il dit que» with a rarer verb each time, but keep the same ideas in the same order.",
+        "Correct the verbs, the elision and the agreement, but keep all the sentences as they are now.",
+        "Add the sums and the names of the two programmes, so that the summary is more precise."
+      ],
+      "answer": 0,
+      "why": "The text presents «l'espace fait rêver» as Hugo's view and says «je suis d'accord avec lui» in a part that must stay neutral, so the task itself is not done. Rarer verbs or correct endings would improve the French, but the summary would still be wrong. More details would make a text that is already too long even longer."
+    },
+    {
+      "id": "m3",
+      "type": "match",
+      "prompt": "Match each group of words with what it shows. They come from the three answers, a little shortened.",
+      "pairs": [
+        {
+          "left": "surveillent les incendies de forêt",
+          "right": "Copied from the document: below the target"
+        },
+        {
+          "left": "Moi, je suis d'accord avec lui.",
+          "right": "An opinion in the wrong part: below the target"
+        },
+        {
+          "left": "des choses qui servent à tout le monde",
+          "right": "A list summed up in plain words: at the target"
+        },
+        {
+          "left": "Par contre, Hugo Tessier trouve que…",
+          "right": "A simple and clear contrast: at the target"
+        },
+        {
+          "left": "Sans nier ces bienfaits",
+          "right": "A concession in four words: above the target"
+        }
+      ]
     },
     {
       "id": "t1",
       "type": "tip",
       "title": "The whole task, perhaps on another day",
       "body": [
-        "The next step is a full task 3, with both parts. Allow 25 minutes to write it: 6 to read and plan, 15 to write, 4 to check. With this task, the whole lesson takes about 65 minutes.",
+        "The next step is a full task 3, with both parts. Allow 25 minutes to write it: 6 to read and plan, 15 to write, 4 to check. With this task, the whole lesson takes about 80 minutes.",
         "If you are tired, stop here and come back another day: the page saves your place and your texts. When you return, start from the grid, as you did for the first part."
       ]
     },
@@ -268,7 +369,7 @@
         "My second part has 80 to 120 words and gives my position in its first sentence.",
         "I give two reasons, and at least one of them has an example."
       ],
-      "modelAnswer": "Ces deux documents s'intéressent à la médecine à distance. Marianne Roy, qui vit loin de tout cabinet, s'en félicite : elle gagne du temps et sa mère se fait soigner plus tôt. Philippe Aubert, médecin, se montre beaucoup plus réservé, car il craint des erreurs et redoute que les personnes âgées soient laissées de côté.\n\nÀ mon avis, la consultation par écran est un excellent complément, mais elle ne doit pas devenir la règle. D'abord, elle libère des places : si les demandes simples se règlent à distance, les malades qui ont besoin d'un examen sont reçus plus rapidement. Ensuite, elle protège les plus fragiles. L'hiver dernier, par exemple, ma voisine enceinte a pu parler à une sage-femme sans passer deux heures dans une salle pleine de gens grippés. Certes, un médecin ne peut pas tout voir sur un écran ; toutefois, rien ne l'empêche de proposer un rendez-vous au moindre doute. Il faudrait donc garantir les deux possibilités à chaque patient."
+      "modelAnswer": "Ces deux documents s'intéressent à la médecine à distance. Marianne Roy, qui habite loin d'un cabinet, s'en félicite : elle gagne du temps, et sa mère se fait soigner plus tôt. Philippe Aubert, médecin, est beaucoup plus prudent. Il a peur de se tromper sans examiner le malade, et il craint que les personnes âgées soient laissées de côté.\n\nÀ mon avis, la consultation par écran est une bonne solution, mais elle ne doit pas remplacer le cabinet. D'abord, elle libère des places : si les demandes simples se règlent à distance, les malades qui ont besoin d'un examen sont reçus plus vite. Ensuite, elle protège les plus fragiles. L'hiver dernier, par exemple, ma voisine, qui était enceinte, a parlé à une sage-femme sans passer deux heures dans une salle pleine de gens grippés. Bien sûr, un médecin ne voit pas tout sur un écran, mais il peut toujours proposer un rendez-vous s'il hésite. Il faudrait donc laisser le choix à chaque patient."
     }
   ],
   "phrases": [
@@ -318,12 +419,12 @@
       ]
     },
     {
-      "fr": "Il redoute que les personnes âgées soient laissées de côté.",
+      "fr": "Il craint que les personnes âgées soient laissées de côté.",
       "en": "He fears that older people may be left out.",
       "also": [
-        "Il redoute que les personnes âgées ne soient laissées de côté.",
-        "Il craint que les personnes âgées soient laissées de côté.",
-        "Il craint que les personnes âgées ne soient laissées de côté."
+        "Il craint que les personnes âgées ne soient laissées de côté.",
+        "Il redoute que les personnes âgées soient laissées de côté.",
+        "Il redoute que les personnes âgées ne soient laissées de côté."
       ]
     },
     {

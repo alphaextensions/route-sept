@@ -322,16 +322,16 @@
       "id": "s1",
       "type": "speak",
       "task": 3,
-      "prompt": "Selon vous, peut-on encore faire confiance aux médias ?",
+      "prompt": "Selon vous, faut-il toujours dire la vérité à ses proches ?",
       "prepSeconds": 0,
       "seconds": 270,
       "ideas": [
-        "Open with your position, then «ce qui me rassure, c'est…» or «ce qui m'inquiète, c'est…»",
-        "Two reasons, each with an example: a newspaper, a radio station, a website, your own life",
+        "Open with your position, then «ce qui compte, c'est…» or «ce qui me gêne, c'est…»",
+        "Two reasons, each with an example: a job, money, health, a friend's advice",
         "Comment on a fact: «…, ce qui…» or «…, ce que…»",
-        "What is missing online: «ni date ni source», «aucune preuve»",
-        "Grant one point to the other side, then answer it",
-        "What we need: «ce dont nous avons besoin, c'est de…»"
+        "What a lie or a silence costs: «aucune confiance», «ni… ni…»",
+        "Grant one point to the other side, such as a small lie to be kind, then answer it",
+        "What people need: «ce dont on a besoin, c'est de…»"
       ],
       "checklist": [
         "I gave my position in the first two sentences.",
@@ -341,7 +341,7 @@
         "I granted one point and answered it.",
         "I finished with a closing sentence."
       ],
-      "modelAnswer": "Oui, je pense qu'on peut encore faire confiance aux médias, mais pas les yeux fermés. Ce qui compte, à mon avis, c'est de savoir d'où vient une information et qui l'a vérifiée.\n\nCe qui me rassure d'abord, c'est que les journalistes sérieux vérifient ce qu'ils publient et corrigent leurs erreurs. Par exemple, le journal de ma ville avait annoncé la fermeture d'une école. Les parents étaient furieux. En fait, c'était faux, et le journal l'a reconnu dès le lendemain, en première page, ce que j'ai beaucoup apprécié. Sur les réseaux sociaux, en revanche, je ne trouve souvent ni date ni source. Quand une histoire est fausse, personne ne s'excuse, et aucun message ne vient la corriger. Je me méfie donc de ce qu'on m'envoie, même quand cela vient d'un ami.\n\nEnsuite, nous avons besoin des journalistes pour comprendre ce qui se passe près de chez nous. Quand je suis arrivé au Canada, je ne connaissais ni les partis politiques ni les services de ma ville. J'écoutais la radio tous les matins en préparant le café. C'est comme ça que j'ai appris qu'il existait des cours de français gratuits dans mon quartier. Aucun de mes voisins ne m'en avait parlé. Un média local, c'est donc aussi un service dont on se sert tous les jours.\n\nJe comprends pourtant ceux qui n'ont plus confiance. Ils disent que les médias cherchent surtout à vendre, et ce n'est pas entièrement faux. Certains titres font peur pour rien, ce qui m'agace moi aussi. Mais ce n'est pas une raison pour tout rejeter. Un médecin peut se tromper, et nous continuons à nous soigner : nous demandons un deuxième avis. Avec les médias, je fais la même chose. Je lis toujours deux articles sur le même sujet avant de me faire une opinion.\n\nCe dont nous avons besoin, finalement, c'est d'un peu de méthode. Ce que je conseille à mes enfants est très simple : regarder la date, chercher la source et attendre avant de partager. Le mois dernier, mon fils m'a montré une vidéo dans laquelle un acteur connu annonçait sa retraite. Nous avons cherché ensemble, et nous n'avons trouvé aucune preuve. Il était déçu, mais il a compris, et maintenant, c'est lui qui me corrige !\n\nPour conclure, je dirais que la confiance n'est ni automatique ni impossible : elle se mérite. Je fais confiance aux médias qui montrent leurs sources et qui reconnaissent leurs erreurs. Quant aux autres, je les lis avec prudence, ou je ne les lis pas du tout."
+      "modelAnswer": "Non, je ne crois pas qu'il faille toujours tout dire, mais je pense qu'il ne faut jamais tromper ses proches. Ce qui compte, à mon avis, c'est la raison pour laquelle on parle ou on se tait.\n\nD'abord, il faut dire la vérité quand elle a des conséquences pour l'autre. Par exemple, quand mon frère a perdu son emploi, il n'en a parlé ni à sa femme ni à nos parents. Chaque matin, il partait avec son sac, comme d'habitude. Au bout de deux mois, il ne leur restait aucune économie, et sa femme l'a appris par la banque. Ce qu'elle lui a reproché, ce n'est pas d'avoir perdu son travail, c'est de s'être tu pendant qu'elle préparait leurs vacances. S'il avait parlé tout de suite, nous aurions pu l'aider.\n\nEnsuite, la vérité nous permet de progresser. Quand je suis arrivé au Canada, mes amis me disaient que mon français était parfait, ce qui me faisait plaisir. Pourtant, je faisais encore beaucoup d'erreurs, et aucun d'entre eux n'osait me le dire. Un jour, une collègue m'a expliqué, très gentiment, que les clients ne comprenaient pas toujours mes messages. J'ai été vexé toute la soirée. Puis j'ai suivi un cours, et aujourd'hui, je la remercie. Ce dont j'avais besoin, ce n'était pas de compliments, c'était d'un avis honnête.\n\nJe reconnais pourtant que certaines vérités ne servent à rien. L'hiver dernier, ma grand-mère m'a tricoté un chandail beaucoup trop grand. Je l'ai remerciée, et je le porte quand je vais chez elle. Ce que je vois, moi, c'est le temps qu'elle y a passé. Lui dire que la couleur est affreuse n'apporterait rien, ni à elle ni à moi.\n\nOn peut me répondre que les petits mensonges en préparent de plus gros. C'est un risque, en effet. C'est pourquoi je me pose toujours la même question : est-ce que je me tais pour protéger l'autre, ou pour me protéger moi-même ? Mon frère croyait protéger sa femme. En réalité, il avait honte, ce qui est très humain, mais son silence leur a coûté cher.\n\nIl y a aussi la manière de dire les choses. La même phrase peut aider ou blesser, selon le moment et le ton. Je n'annonce donc aucune mauvaise nouvelle par message. J'attends que nous soyons seuls, et je commence par demander : « Est-ce que tu veux mon avis ? » Si la réponse est non, je n'insiste pas.\n\nPour conclure, je dirais qu'il ne faut ni tout dire ni tout cacher. Ce que mes proches attendent de moi, c'est de pouvoir me croire quand le sujet est grave. Pour un chandail trop grand, je garde mon opinion pour moi !"
     }
   ],
   "phrases": [

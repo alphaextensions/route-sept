@@ -1,6 +1,6 @@
 {
   "id": "m18-l3",
-  "minutes": 40,
+  "minutes": 55,
   "steps": [
     {
       "id": "e1",
@@ -49,26 +49,26 @@
       "script": [
         {
           "voice": "F",
-          "text": "À mon avis, il faudrait apprendre dès l'école primaire à reconnaître une fausse information. Les enfants regardent des centaines de vidéos, et personne ne leur dit qui les fabrique."
+          "text": "À mon avis, on devrait éviter de porter du parfum au bureau. Nous sommes vingt dans la même salle, et personne ne choisit l'air qu'il respire."
         },
         {
           "voice": "M",
-          "text": "Excusez-moi, mais n'est-ce pas plutôt le rôle des parents ?"
+          "text": "Excusez-moi, mais n'est-ce pas une affaire de goût personnel ?"
         },
         {
           "voice": "F",
-          "text": "Si, en partie. Seulement, beaucoup d'adultes se font piéger eux-mêmes. Mon beau-frère, par exemple, partage tout ce qu'il reçoit sans jamais rien vérifier. L'école, elle, s'adresse à tout le monde. Mais j'en reviens à la question de l'âge. Si on attend l'école secondaire, les mauvaises habitudes sont déjà prises."
+          "text": "Si, en partie. Seulement, certaines personnes ne le supportent pas. Mon collègue Daniel, par exemple, a mal à la tête dès qu'il entre dans l'ascenseur. Un goût personnel s'arrête là où il rend les autres malades. Mais j'en reviens à la question du travail. Quand on respire mal, on se concentre mal, et toute l'équipe y perd."
         }
       ],
       "question": "Que répond la femme à l'objection de l'examinateur ?",
       "options": [
-        "Beaucoup de parents ne savent pas le faire",
-        "Les parents manquent de temps pour le faire",
-        "Les parents le font déjà mieux que l'école",
-        "Les parents n'accepteraient pas cet enseignement"
+        "Ce goût personnel peut faire du mal aux autres",
+        "Ce goût personnel change avec l'âge et la mode",
+        "Les gens n'accepteraient pas une telle règle",
+        "Les gens portent déjà moins de parfum qu'avant"
       ],
       "answer": 0,
-      "why": "«Beaucoup d'adultes se font piéger eux-mêmes» says that many parents cannot teach this, and the brother-in-law is the proof. She does not mention time or a refusal, and she says that the school is better placed, not the parents. Notice her three moves: «Si, en partie», the example, then «j'en reviens à la question de l'âge»."
+      "why": "«Un goût personnel s'arrête là où il rend les autres malades» grants that taste is personal, then sets a limit, and Daniel's headaches are the proof. She does not mention age, fashion or what people did before, and she does not say that they would refuse the rule. Notice her three moves: «Si, en partie», the example, then «j'en reviens à la question du travail»."
     },
     {
       "id": "e2",
@@ -170,7 +170,7 @@
         "I gave one reason or example, not three",
         "I said a sentence that brought me back to my idea"
       ],
-      "modelAnswer": "1. Oui, j'en suis convaincue. À dix-huit ans, on peut signer un bail, demander une carte de crédit ou acheter une voiture à crédit, et personne ne nous a appris à lire un contrat. La première raison, pour moi, c'est donc la protection des jeunes. Je pense à ma cousine : pendant sa première année d'université, elle a accepté trois cartes, parce qu'on lui offrait un sac à dos. Il lui a fallu quatre ans pour rembourser. Avec quelques heures de cours, elle aurait compris ce que coûte vraiment un crédit.\n\n2. Si, bien sûr. Je ne parlerais pas de crédit à des enfants de huit ans. À cet âge, apprendre à gérer dix dollars d'argent de poche, ça suffit. À seize ans, par contre, on peut calculer en classe ce que coûte un vrai prêt. Une enseignante de mon quartier le fait déjà, et ses élèves adorent ça. J'en reviens donc à mon idée de départ : il faut apprendre avant la première signature, pas après la première dette."
+      "modelAnswer": "1. Oui, j'en suis convaincue. À dix-huit ans, on peut signer un bail, demander une carte de crédit ou acheter une voiture à crédit, et personne ne nous a appris à lire un contrat. La première raison, pour moi, c'est donc la protection des jeunes. Je pense à ma cousine : pendant sa première année d'université, elle a accepté trois cartes, parce qu'on lui offrait un sac à dos. Il lui a fallu quatre ans pour rembourser. Avec quelques heures de cours, elle aurait compris ce que coûte vraiment un crédit.\n\n2. Si, bien sûr. Je ne parlerais pas de crédit à des enfants de huit ans. À cet âge, apprendre à gérer dix dollars d'argent de poche, ça suffit. À seize ans, par contre, on peut calculer en classe ce que coûte un vrai prêt. Une enseignante de mon quartier le fait déjà, et ses élèves adorent ça. J'en reviens donc à mon idée de départ : il faut en parler à l'école, mais au bon âge."
     },
     {
       "id": "l2",
@@ -298,38 +298,128 @@
       "id": "s2",
       "type": "speak",
       "task": 3,
-      "prompt": "Donnez votre avis sur une question d'actualité. Je vous interromps deux fois, d'abord pour vous demander de préciser un mot.",
+      "prompt": "Donnez votre avis sur la vie de tous les jours. Je vous interromps deux fois, d'abord pour vous demander de préciser un mot.",
       "prepSeconds": 0,
       "seconds": 150,
       "questions": [
         {
-          "text": "Peut-on encore faire confiance aux médias ?",
+          "text": "Les gens sont-ils moins polis qu'avant ?",
           "seconds": 60
         },
         {
-          "text": "Je me permets de vous couper : que mettez-vous exactement derrière le mot « médias » ?",
+          "text": "Je me permets de vous couper : que mettez-vous exactement derrière le mot « politesse » ?",
           "seconds": 40
         },
         {
-          "text": "Mais ne vous arrive-t-il pas, à vous aussi, de partager une information sans la vérifier ?",
+          "text": "Mais ne vous arrive-t-il pas, à vous aussi, de manquer de politesse ?",
           "seconds": 50
         }
       ],
       "ideas": [
-        "Position: yes, no, or yes on some conditions",
-        "One reason with one example from your own habits",
+        "Position: yes, no, or only in some places",
+        "One reason with one scene: the bus, a shop, your building",
         "First interruption: define, and say what you do not mean",
         "Second interruption: «si» or «non», then one time it happened, or how you avoid it",
         "Finish on your position in new words"
       ],
       "checklist": [
         "I gave my position in the first two sentences",
-        "I defined «médias» in one clear sentence",
+        "I defined «politesse» in one clear sentence",
         "I answered the negative question with «si» or «non»",
         "I came back to my idea after each interruption",
         "I used one subjunctive, for example after «il faut que»"
       ],
-      "modelAnswer": "1. Oui, je crois qu'on peut encore leur faire confiance, mais pas les yeux fermés. Pour moi, la confiance se mérite, et certains médias la méritent encore. Ma première raison, c'est leur façon de travailler. Dans un journal sérieux, une information passe par plusieurs personnes avant d'être publiée. L'an dernier, une rumeur annonçait la fermeture de l'hôpital de ma ville. Tout le monde la partageait. Le journal local, lui, a appelé la direction, a consulté le budget, et il a écrit que seule une aile serait fermée pour des travaux. C'était moins spectaculaire, mais c'était vrai.\n\n2. Je parle des journaux, des radios et des chaînes où des journalistes signent leur travail et en répondent. Je ne parle pas d'une vidéo anonyme qui circule entre amis. La différence, ce n'est pas l'écran ou le papier, c'est la responsabilité : est-ce que quelqu'un a donné son nom ? Et cela me ramène à mon exemple : si le journal local s'était trompé, on aurait su à qui s'adresser.\n\n3. Si, ça m'est arrivé, je l'avoue. Un soir, j'ai envoyé à toute ma famille une histoire d'école fermée. J'avais lu le titre, et rien d'autre. En fait, l'article avait trois ans ! Et comment est-ce que je l'ai su ? Grâce au site du journal, avec la date et les faits. Il faut donc que nous fassions aussi notre part : comparer deux sources, lire plus loin que le titre. Alors oui, je fais confiance aux médias sérieux, à condition de rester attentif."
+      "modelAnswer": "1. Non, je ne crois pas. Je dirais que la politesse a changé, mais qu'elle n'a pas disparu. Ma première raison, c'est ce que je vois tous les jours. Dans l'autobus, par exemple, beaucoup de gens regardent leur téléphone, et on a l'impression qu'ils ne font attention à personne. Pourtant, la semaine dernière, une dame est tombée à l'arrêt. Trois jeunes sont descendus tout de suite pour l'aider, et l'un d'eux a attendu l'ambulance avec elle. Il ne la connaissait pas. Alors, quand on me dit que les jeunes sont mal élevés, je ne suis pas d'accord.\n\n2. Pour moi, c'est faire attention aux autres. Je ne parle pas des grandes formules, comme dans les lettres. Je parle de petites choses : dire bonjour, tenir la porte, ne pas crier au téléphone. Ces gestes ne sont pas les mêmes partout. Là où j'ai grandi, par exemple, on n'appelle jamais un voisin par son prénom. J'en reviens donc à mon idée : les gens ne sont pas moins polis, ils le sont autrement.\n\n3. Si, ça m'arrive, je l'avoue. Un soir, après dix heures de travail, j'ai mal répondu à une caissière, parce que je la trouvais lente. C'était son premier jour. Le lendemain, je suis retourné m'excuser, et elle a ri. Je ne suis pas quelqu'un d'impoli, mais j'étais fatigué. Je pense que c'est souvent comme ça : les gens sont pressés, et ils oublient de faire attention. Il faut donc qu'on soit un peu plus patients les uns avec les autres. Mais pour moi, ce n'était pas mieux avant."
+    },
+    {
+      "id": "e4",
+      "type": "explain",
+      "title": "Three answers compared: below the target",
+      "body": [
+        "You have just answered these questions. Now read what three other people might say to the first two, written down as they speak. The course wrote them to show three levels. They are not real candidates' answers, no examiner has marked them, and we give them no mark. The target is NCLC 7, 10 to 11 out of 20 in speaking, and saying where an answer stands is our own judgement. On paper you cannot hear the voice, so we look only at the ideas and the language. We kept the answers short for reading. The second and the third views take about half a minute aloud, so in the exam you would go on with one more example.",
+        "The first is below the target, and it contains mistakes. The view: «Oui. Les gens sont pas polis. Avant c'était mieux. Dans le métro les gens regardent le téléphone. Et les personnes âgées, personne donne la place. Si je serais vieux, je serais triste. Voilà. C'est tout.»",
+        "Then the examiner asks what the word means. The reply: «La politesse, c'est… euh… c'est quand on est poli. C'est important, la politesse. Mais les gens ont pas le temps, et le métro est toujours plein, et aussi, c'est cher.»",
+        "The position is clear at once, and that is good. But «avant c'était mieux» comes with no example, and «voilà, c'est tout» ends after about 15 seconds, when the examiner leaves 60. The definition goes round in a circle: «c'est quand on est poli». Then the thread is lost, because «c'est cher» has nothing to do with the question.",
+        "Leaving out «ne», as in «les gens sont pas polis», is common in relaxed speech and is not the main problem. «Si je serais vieux» is a real mistake, and «personne donne la place» needs a pronoun to say to whom. Here are the correct forms:"
+      ],
+      "examples": [
+        {
+          "fr": "Si j'étais vieux, je serais triste.",
+          "en": "If I were old, I would be sad.",
+          "note": "Not «si je serais»: imparfait after «si»"
+        },
+        {
+          "fr": "Personne ne leur laisse sa place.",
+          "en": "Nobody gives them their seat.",
+          "note": "Not «personne donne la place»: say to whom, with «leur»"
+        },
+        {
+          "fr": "La politesse, c'est faire attention aux autres.",
+          "en": "Politeness is paying attention to others.",
+          "note": "A definition that uses other words"
+        }
+      ]
+    },
+    {
+      "id": "e5",
+      "type": "explain",
+      "title": "Three answers compared: at the target",
+      "body": [
+        "The second answer is about at the target, with two small mistakes. The view: «Non, je pense que les gens sont encore polis, mais c'est différent. C'est vrai qu'avant, on se parlait plus, parce qu'on avait le temps. Par exemple, dans mon immeuble, les voisins ne parlent pas beaucoup. Mais le mois dernier, j'étais malade, et une voisine m'a apporté de la soupe. Elle m'a demandé si j'ai besoin de quelque chose. J'étais… comment dire… très touché. Donc, pour moi, les gens sont gentils, mais ils sont pressés.»",
+        "What does the word mean? «Pour moi, la politesse, c'est respecter les autres. Par exemple, dire bonjour, ou… ne pas faire du bruit le soir. Ce n'est pas seulement les mots, c'est aussi les actions. Et je reviens à ma voisine : elle a frappé doucement, et elle n'est pas restée longtemps, parce que j'étais fatigué. Ça, c'est poli.»",
+        "The view comes in the first sentence, and «c'est vrai qu'avant, on se parlait plus» answers the «qu'avant» of the question. One scene proves it, with a person and an event, «une voisine m'a apporté de la soupe». The definition says something new, «respecter les autres», and the examples make it clear. «Et je reviens à ma voisine» is the third move of this lesson: a plain return to the argument.",
+        "The candidate looks for a word, says «comment dire» in French and goes on. The sentences are short and joined by «mais», «donc» and «parce que». The two mistakes, «si j'ai besoin» and «faire du bruit», stop nobody. The task is done, in simple French."
+      ],
+      "examples": [
+        {
+          "fr": "Elle m'a demandé si j'avais besoin de quelque chose.",
+          "en": "She asked me if I needed anything.",
+          "note": "Not «si j'ai besoin»: imparfait after a verb in the past"
+        },
+        {
+          "fr": "Il ne faut pas faire de bruit le soir.",
+          "en": "You must not make noise in the evening.",
+          "note": "Not «ne pas faire du bruit»: «de» after a negation"
+        }
+      ]
+    },
+    {
+      "id": "e6",
+      "type": "explain",
+      "title": "Three answers compared: above the target",
+      "body": [
+        "The third answer is clearly above the target. The view: «Moins polis, je ne dirais pas ça ; moins patients, sûrement. On confond souvent les deux. Prenez la file d'attente à la pharmacie : autrefois, on y bavardait ; aujourd'hui, dès que ça dure cinq minutes, quelqu'un soupire. Et pourtant, ce même client qui soupire tiendra la porte au suivant. Ce n'est donc pas le respect qui a reculé, c'est le temps qu'on accepte de donner.»",
+        "What does the word mean? «Je ne pense pas aux formules qu'on récite, mais à l'attention qu'on porte à l'autre. On peut très bien dire merci sans lever les yeux. Dans ce cas, la formule y est, mais la personne n'existe pas. Et cela me ramène à ma file d'attente : celui qui soupire n'a peut-être pas dit bonjour, mais il a tenu la porte. Pour moi, il est poli.»",
+        "It draws a fine line from the first sentence, «moins polis» or «moins patients», and keeps to it. «Ce n'est donc pas le respect qui a reculé, c'est le temps» puts the weight on the right word. The definition says first what it is not, then what it is. The return is a bridge: the same queue, seen in a new light.",
+        "Set your own recording beside the second answer. Did you have one real scene, a definition in other words, and a sentence that took you back to your view? If one is missing, record that part again. Finer distinctions can come later."
+      ]
+    },
+    {
+      "id": "m2",
+      "type": "match",
+      "prompt": "Match each sentence with what it shows. They come from the three answers, a little shortened or corrected.",
+      "pairs": [
+        {
+          "left": "La politesse, c'est quand on est poli.",
+          "right": "A definition that goes round in a circle: below the target"
+        },
+        {
+          "left": "Le métro est toujours plein, et aussi, c'est cher.",
+          "right": "A new idea that loses the question: below the target"
+        },
+        {
+          "left": "Et je reviens à ma voisine : elle a frappé doucement.",
+          "right": "A plain return to the example: at the target"
+        },
+        {
+          "left": "Ce n'est pas seulement les mots, c'est aussi les actions.",
+          "right": "A definition in simple words: at the target"
+        },
+        {
+          "left": "Moins polis, je ne dirais pas ça ; moins patients, sûrement.",
+          "right": "A fine distinction from the first words: above the target"
+        }
+      ]
     },
     {
       "id": "s3",
@@ -340,19 +430,19 @@
       "seconds": 205,
       "questions": [
         {
-          "text": "Faut-il conserver les vieux bâtiments, même quand une ville manque de logements ?",
+          "text": "Faut-il laisser des artistes peindre sur les murs de nos villes ?",
           "seconds": 60
         },
         {
-          "text": "Attendez, une question : qui devrait payer les travaux ?",
+          "text": "Attendez, une question : qui devrait payer ces peintures ?",
           "seconds": 40
         },
         {
-          "text": "Et si le propriétaire n'est pas d'accord, vous iriez jusqu'à l'obliger ?",
+          "text": "Et si des voisins n'aiment pas le résultat, vous iriez jusqu'à tout effacer ?",
           "seconds": 45
         },
         {
-          "text": "Et si vous cherchiez un logement depuis un an, diriez-vous la même chose ?",
+          "text": "Et si un artiste vous proposait de peindre votre maison, diriez-vous la même chose ?",
           "seconds": 40
         },
         {
@@ -361,7 +451,7 @@
         }
       ],
       "ideas": [
-        "Position: keep them, replace them, or change their use",
+        "Position: yes, no, or only on some walls",
         "Who pays: one clear answer, then a reason",
         "Extreme case: refuse it, or adjust your position",
         "Personal case: conditional, and an honest answer",
@@ -374,7 +464,7 @@
         "I used the conditional in the personal question",
         "I kept the conclusion to two or three sentences"
       ],
-      "modelAnswer": "1. Oui, je pense qu'il faut les conserver, mais à une condition : qu'ils servent à quelque chose. On oppose souvent le patrimoine et le logement, alors que les deux peuvent aller ensemble. Ma première raison, c'est qu'un vieux bâtiment contient déjà des murs, un toit et de l'espace. Dans la ville où j'ai étudié, une ancienne école était fermée depuis dix ans. Au lieu de la raser, on en a fait trente appartements, avec les grandes fenêtres d'origine. Les familles qui y vivent en sont fières, et la rue a gardé son caractère.\n\n2. Les deux, à mon avis : la ville et le propriétaire. La ville, parce que tout le monde profite d'une belle rue, et le propriétaire, parce que son bien prend de la valeur. On pourrait par exemple réduire ses impôts pendant les travaux. Mais j'en reviens à mon ancienne école : là-bas, ce sont les loyers qui remboursent peu à peu la dépense.\n\n3. Non, pas dans tous les cas. Disons plutôt que je lui demanderais d'attendre avant de démolir. Si sa maison n'a rien de particulier, il en fait ce qu'il veut. Si elle a une valeur pour l'histoire de la ville, il faudrait qu'on ait le temps de chercher une solution avec lui, quelques mois par exemple. Une fois qu'un bâtiment est démoli, on ne peut plus changer d'avis.\n\n4. Honnêtement, je serais sans doute plus impatiente. J'ai cherché pendant six mois à mon arrivée, et je me souviens de ma colère devant les immeubles vides. Mais justement, ce qui me révoltait, c'était de les voir vides, pas de les voir vieux. Je n'aurais pas demandé qu'on les détruise, j'aurais demandé qu'on les ouvre.\n\n5. Un vieux bâtiment n'empêche pas de loger les gens : il peut devenir leur logement. Alors, avant de démolir, demandons-nous toujours qui pourrait y vivre."
+      "modelAnswer": "1. Oui, j'y suis favorable, à condition de choisir les murs avec les habitants. Ma première raison, c'est que ces peintures donnent envie de marcher. Près de chez moi, par exemple, il y avait un long mur gris, à côté d'un arrêt d'autobus. Personne n'aimait passer par là le soir. Il y a deux ans, une artiste y a peint une rivière avec des oiseaux. Aujourd'hui, des familles s'arrêtent pour prendre des photos, et la boulangère d'en face a même installé un banc. Le mur est le même, mais la rue a changé.\n\n2. La ville, en grande partie, parce que tout le monde en profite. Les commerçants du coin pourraient aussi participer, puisqu'une belle rue attire des clients. Et ce n'est pas toujours très cher : chez nous, des élèves du quartier ont aidé l'artiste. Mais j'en reviens à ma rivière : ce qui compte, c'est que les gens passent de nouveau dans cette rue.\n\n3. Non, pas tout de suite, parce qu'on ne peut pas plaire à tout le monde. Disons plutôt que je leur montrerais deux ou trois dessins avant de commencer. Et si presque toute la rue déteste le résultat, il faudrait qu'on puisse le changer au bout de quelques années. C'est pour ça que je parlais des habitants : quand on participe au choix, on l'accepte mieux.\n\n4. Honnêtement, j'hésiterais. Ma maison, je la vois tous les matins ! Je lui demanderais d'abord un dessin. S'il me plaisait, je dirais oui, mais seulement pour le mur du garage. Et c'est justement ce que je propose aux villes : on regarde le projet, on en discute, et on décide ensemble.\n\n5. Une peinture peut redonner vie à une rue. Il faut donc laisser de la place aux artistes, mais avec l'accord de ceux qui vivent à côté."
     }
   ],
   "phrases": [

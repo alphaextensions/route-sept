@@ -335,15 +335,15 @@
       "id": "s1",
       "type": "speak",
       "task": 3,
-      "prompt": "Selon vous, l'école doit-elle apprendre aux enfants à reconnaître les fausses nouvelles ? Donnez votre opinion et défendez-la.",
+      "prompt": "Selon vous, tout le monde devrait-il apprendre à donner les premiers soins ? Donnez votre opinion et défendez-la.",
       "prepSeconds": 0,
       "seconds": 150,
       "ideas": [
         "Your position in one or two sentences",
-        "How children use the Internet: «se servir de»",
-        "What school can do: «aider à», «apprendre à», «empêcher de»",
-        "An example of a class exercise: «demander aux élèves de»",
-        "The other side: it is the parents' job, «s'occuper de»",
+        "What people do when someone falls ill in front of them: «hésiter à», «avoir peur de»",
+        "What a course can do: «aider à», «apprendre à», «empêcher de»",
+        "An example of an accident: «demander à quelqu'un de», «s'occuper de»",
+        "The other side: it is the job of professionals, or people «manquent de temps»",
         "Your close, with «renoncer à» or «il suffit de»"
       ],
       "checklist": [
@@ -354,7 +354,7 @@
         "I used «y» or «en» at least once to avoid a repetition.",
         "I finished with a closing sentence."
       ],
-      "modelAnswer": "Oui, je suis convaincu que l'école doit apprendre aux enfants à reconnaître les fausses nouvelles, et cela dès le primaire.\n\nD'abord, les jeunes se servent d'Internet tous les jours, souvent seuls. On ne peut pas les empêcher d'y aller, mais on peut les aider à réfléchir. Par exemple, l'enseignante de mon fils demande à ses élèves de comparer deux articles sur le même sujet. Ils cherchent la date, l'auteur et les preuves. Maintenant, mon fils se méfie des titres trop spectaculaires, et il m'en parle à la maison. L'an dernier, il croyait tout ce qu'il voyait sur son téléphone ; aujourd'hui, il hésite à partager une nouvelle sans en connaître la source.\n\nEnsuite, toute la société en profite. Quand les gens croient n'importe quoi, ils risquent de refuser un traitement utile ou de perdre leur argent. Une de mes voisines, par exemple, a renoncé à voir son médecin à cause d'une vidéo. Elle a compris son erreur, mais elle a perdu plusieurs mois. Un enfant qui a appris à vérifier une information s'en souviendra à l'âge adulte.\n\nCertes, on peut me répondre que c'est aux parents de s'en occuper. Je suis d'accord, ils doivent y participer. Cependant, certains manquent de temps, et l'école permet à tous les enfants d'avoir les mêmes chances.\n\nEn résumé, il ne s'agit pas d'ajouter une matière difficile : il suffit de consacrer une heure par semaine à ces exercices. Si nous renonçons à le faire, nous laisserons les enfants se débrouiller seuls."
+      "modelAnswer": "Oui, je suis convaincu que tout le monde devrait apprendre à donner les premiers soins, et cela dès l'adolescence.\n\nD'abord, il faut agir avant l'arrivée de l'ambulance. Or les gens hésitent souvent à intervenir, parce qu'ils ont peur de se tromper. Une formation les aide à garder leur calme. Par exemple, ma collègue Amina a suivi un cours d'une journée l'an dernier. Un mois plus tard, un client est tombé dans notre magasin et ne répondait plus. Elle a demandé à un vendeur d'appeler les secours, elle s'est occupée du client et elle a empêché les curieux de s'approcher. Moi, je ne savais pas quoi faire, et je m'en souviens encore.\n\nEnsuite, ce cours nous apprend à faire attention aux autres. Depuis sa formation, Amina s'intéresse davantage aux gens qui l'entourent. Elle téléphone chaque semaine à un voisin âgé qui vit seul. Avant, elle n'y pensait pas.\n\nCertes, on peut me répondre que c'est aux professionnels de s'en occuper. Je suis d'accord, il ne s'agit pas de les remplacer. Il est vrai aussi que beaucoup de gens manquent de temps. Cependant, il suffit de consacrer une journée à cette formation, et les employeurs pourraient permettre à leurs salariés de la suivre pendant les heures de travail.\n\nEn résumé, chacun peut apprendre à faire quelques gestes simples. Si nous renonçons à former les gens, ils continueront à regarder sans agir. Pour ma part, je me suis inscrit au prochain cours, et je tiens à y aller avec mes deux enfants."
     }
   ],
   "phrases": [

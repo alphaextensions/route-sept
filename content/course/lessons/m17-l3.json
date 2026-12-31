@@ -1,6 +1,6 @@
 {
   "id": "m17-l3",
-  "minutes": 80,
+  "minutes": 95,
   "steps": [
     {
       "id": "e1",
@@ -239,15 +239,15 @@
       "type": "tip",
       "title": "Two subjects, two sittings",
       "body": [
-        "Two full tasks follow, and with both of them this lesson takes about 80 minutes. Do the first one now, in 25 minutes: 6 to read and plan, 15 to write, 4 to check. Set a timer, or choose \"Time myself on this step\" and watch the clock.",
-        "Keep the second subject for another day: stop when you reach it. The page saves your place and your texts, and the lesson opens again there. Choose a different concession pattern for it. In both, write the two parts in full: the second part depends on having understood the first."
+        "Two full tasks follow, and with both of them this lesson takes about 95 minutes. Do the first one now, in 25 minutes: 6 to read and plan, 15 to write, 4 to check. Set a timer, or choose \"Time myself on this step\" and watch the clock. After it, you compare three answers to the same subject, which takes about 15 minutes.",
+        "Keep the second subject for another day: stop when you reach it, after the comparison. The page saves your place and your texts, and the lesson opens again there. Choose a different concession pattern for it. In both, write the two parts in full: the second part depends on having understood the first."
       ]
     },
     {
       "id": "w1",
       "type": "write",
       "task": 3,
-      "prompt": "Les fausses informations sur les réseaux sociaux\n\nDocument 1\nPendant les feux de forêt de l'été dernier, une fausse carte des zones évacuées a été partagée des milliers de fois en une nuit. Des familles ont pris une route dangereuse. Pour la journaliste Amira Saïd, les grandes plateformes ne peuvent plus répondre qu'elles se contentent de transmettre les messages des autres. « Elles gagnent de l'argent chaque fois qu'une rumeur circule », rappelle-t-elle. Elle réclame une loi qui les oblige à retirer un contenu mensonger en quelques heures, sous peine d'amende, comme on l'exige d'un fabricant dont le produit est dangereux.\n\nDocument 2\nAvocat spécialisé dans les libertés publiques, Thomas Girard se méfie des solutions rapides. Qui décidera, demande-t-il, de ce qui est vrai ? Par peur d'une amende, une entreprise supprimera tout ce qui dérange, y compris des témoignages exacts. Il rappelle que des informations d'abord jugées fausses se sont parfois révélées vraies quelques mois plus tard. Plutôt que d'effacer, il conseille d'afficher un avertissement sous les messages douteux et, surtout, d'apprendre aux élèves à vérifier une source. « Un citoyen formé vaut mieux qu'un message censuré », résume-t-il.\n\nFaut-il, selon vous, obliger les réseaux sociaux à supprimer les fausses informations ?\n\nRédigez un texte de 120 à 180 mots, en deux parties.\nPremière partie : présentez les deux opinions avec vos propres mots (40 à 60 mots).\nDeuxième partie : donnez votre position sur le sujet (80 à 120 mots).",
+      "prompt": "Le train plutôt que l'avion ?\n\nDocument 1\nPour voir ses clients, Sylvie Marchand prenait l'avion deux fois par mois, pour un vol de cinquante minutes. Un jour, elle a fait le compte : avec le trajet jusqu'à l'aéroport, les contrôles et l'attente, elle mettait quatre heures, autant qu'en train. « Et dans le train, je travaille », ajoute-t-elle. Elle voudrait qu'on supprime l'avion lorsqu'un train relie les mêmes villes en moins de cinq heures. On cesserait enfin de polluer pour gagner quelques minutes, et personne, selon elle, n'y perdrait vraiment.\n\nDocument 2\nRobert Leduc dirige un petit aéroport régional, où travaillent cent vingt personnes. Le train est agréable, admet-il, quand il existe et quand il arrive à l'heure. L'hiver dernier, la neige a bloqué la voie pendant trois jours, et ce sont les avions qui ont transporté les malades et les médicaments. « Si on supprime les vols rentables, on ne pourra plus payer les autres », explique-t-il. Il propose plutôt de rendre le train moins cher et plus rapide : les voyageurs le choisiront alors sans qu'on les y oblige.\n\nFaut-il, selon vous, interdire les vols courts quand il existe un train ?\n\nRédigez un texte de 120 à 180 mots, en deux parties.\nPremière partie : présentez les deux opinions avec vos propres mots (40 à 60 mots).\nDeuxième partie : donnez votre position sur le sujet (80 à 120 mots).",
       "minWords": 120,
       "maxWords": 180,
       "checklist": [
@@ -258,13 +258,119 @@
         "I grant a point to the other side, and the last word is mine.",
         "My close says what should be done and brings no new reason."
       ],
-      "modelAnswer": "Ces documents traitent de la lutte contre les rumeurs en ligne. Amira Saïd, journaliste, veut que la loi contraigne les plateformes à effacer vite les contenus trompeurs, dont elles tirent profit. Thomas Girard, avocat, redoute en revanche une forme de censure ; il mise plutôt sur l'éducation et sur des messages de mise en garde.\n\nPour ma part, je suis favorable à une loi, pourvu qu'elle se limite aux situations où des vies sont en jeu. D'abord, une rumeur se propage en quelques minutes, alors qu'il faut des années pour former des citoyens. Ensuite, les entreprises n'agissent que si elles y sont obligées. Ma tante, par exemple, a signalé trois fois une publicité pour une tisane qui guérirait le diabète : elle n'a reçu aucune réponse, et la page est toujours en ligne. Il est vrai qu'une loi trop large menacerait la liberté d'expression. Il n'en reste pas moins que l'inaction est plus dangereuse encore. Il faut donc une loi précise, qui ne vise que les messages dangereux."
+      "modelAnswer": "Ces documents parlent des vols courts. Sylvie Marchand, qui voyage beaucoup pour son travail, voudrait les interdire quand on peut prendre le train, car ils polluent sans faire gagner beaucoup de temps. Robert Leduc, directeur d'un aéroport, n'est pas de cet avis : ces vols sont utiles à sa région, et il préfère qu'on améliore le train.\n\nPour ma part, je suis favorable à cette interdiction, pourvu que le train soit fiable. D'abord, un train s'arrête au centre-ville, si bien qu'on n'a pas besoin de taxi à l'arrivée. Ensuite, beaucoup d'entreprises n'agissent que si elles y sont obligées. Mon ancien patron, par exemple, nous conseillait de prendre le train, mais personne ne le faisait. Un jour, il a refusé de payer les billets d'avion : en un mois, tout le monde avait changé d'habitude. Il est vrai que certaines régions ont besoin de leur aéroport. Il n'en reste pas moins que beaucoup de voyageurs ont une autre solution. Il faut donc une loi précise, avec des exceptions pour les urgences."
+    },
+    {
+      "id": "e4",
+      "type": "explain",
+      "title": "Three answers compared: below the target",
+      "body": [
+        "You are going to read three second parts for the subject you have just treated. The course wrote them to show three levels. They are not real candidates' answers, no examiner has marked them, and we give them no mark. The target is 10 to 11 out of 20, and saying where a text stands is our own judgement.",
+        "The first is below the target, and it contains mistakes. «Je suis d'accord avec Sylvie Marchand parce que le train c'est bien. Il y a beaucoup des avions et c'est pas bon. Et aussi le train c'est mieux pour la vie. Moi j'ai pris le train dans mon pays. Le voyage était long et il y avait trop de monde. Il faut que tout le monde prend le train parce que le train c'est vraiment bien. Donc je suis d'accord avec Sylvie Marchand.»",
+        "It takes a clear side in its first words, and that is a good start. But it has 73 words, and this part needs at least 80. The only reason is «c'est bien», in three forms. The example works against the writer: «le voyage était long et il y avait trop de monde» does not make anyone want to take the train. There is no word for people who disagree, and the last sentence repeats the first.",
+        "One sentence blurs the meaning: in «le train c'est mieux pour la vie», the reader cannot tell whose life, or how. Most ideas are joined by «et», «et aussi» or «parce que». «Le train c'est bien» and «c'est pas bon» are spoken French. Here is how to write four of its phrases:"
+      ],
+      "examples": [
+        {
+          "fr": "Le train est plus pratique que l'avion.",
+          "en": "The train is more practical than the plane.",
+          "note": "Not «le train c'est bien»: one subject, and a precise word"
+        },
+        {
+          "fr": "Il y a beaucoup d'avions.",
+          "en": "There are many planes.",
+          "note": "Not «beaucoup des avions»: «de» after a quantity"
+        },
+        {
+          "fr": "Ce n'est pas bon pour l'air que nous respirons.",
+          "en": "It is not good for the air we breathe.",
+          "note": "Not «c'est pas bon»: «ne» in writing, and say for what"
+        },
+        {
+          "fr": "Il faut que tout le monde prenne le train.",
+          "en": "Everyone must take the train.",
+          "note": "Not «que tout le monde prend»: subjunctive after «il faut que»"
+        }
+      ]
+    },
+    {
+      "id": "e5",
+      "type": "explain",
+      "title": "Three answers compared: at the target",
+      "body": [
+        "The second answer is about at the target. It has 116 words, and two clear mistakes. «À mon avis, il faut interdire ces vols, mais seulement quand le train est rapide. Premièrement, l'avion pollue beaucoup, donc c'est mieux si on l'utilise pour les longs voyages. Deuxièmement, le train est moins fatigant. Par exemple, l'année dernière, ma sœur allait à un mariage. Elle a choisi le train, elle a dormi pendant le voyage et elle a arrivé en pleine forme. Son mari a pris l'avion, il a attendu trois heures et il était stressé. C'est vrai que le train est parfois en retard, mais les avions aussi ont des retards. Pour conclure, il faut supprimer ces vols et baisser le prix des billets de train, pour que tout le monde peut en profiter.»",
+        "All five moves are there: a position with a limit, «mais seulement quand le train est rapide»; two different reasons, «l'avion pollue» and «le train est moins fatigant»; an example with a person and a result; a concession with its answer, «C'est vrai que le train est parfois en retard, mais…»; and a close that says what to do.",
+        "The connectors are ordinary: «premièrement», «deuxièmement», «par exemple», «pour conclure». They are enough, because each one is in the right place. The words are simple and exact: «en pleine forme», «baisser le prix des billets».",
+        "The mistakes come at «elle a arrivé» and «pour que tout le monde peut», but both sentences are clear at the first reading. This is the difference with the first answer: there, the mistakes add to ideas that are already thin. Here, they sit in a text that does its work."
+      ],
+      "examples": [
+        {
+          "fr": "Elle est arrivée en pleine forme.",
+          "en": "She arrived feeling great.",
+          "note": "Not «elle a arrivé»: «arriver» takes «être»"
+        },
+        {
+          "fr": "pour que tout le monde puisse en profiter",
+          "en": "so that everyone can benefit from it",
+          "note": "Not «peut»: subjunctive after «pour que»"
+        }
+      ]
+    },
+    {
+      "id": "e6",
+      "type": "explain",
+      "title": "Three answers compared: above the target",
+      "body": [
+        "The third answer is clearly above the target. It has 113 words. «Interdire ces vols me paraît justifié, à condition d'offrir une vraie solution de rechange. D'abord, les minutes gagnées en l'air se perdent au sol : quiconque a déjà couru d'un contrôle à l'autre, ses chaussures à la main, le sait bien. Le train change aussi notre rapport au voyage. Depuis qu'il a renoncé à l'avion, mon frère, d'ordinaire si pressé, parle de ses trois heures de trajet comme d'un petit congé. On objectera que l'on prive les gens d'une liberté. Sans doute, mais cela plaide pour des trains plus nombreux, et non pour le maintien de ces lignes. Commençons par les trajets les mieux desservis : dans dix ans, personne ne regrettera les files d'attente.»",
+        "The plan is the same as in the second answer. What changes is the precision. «Les minutes gagnées en l'air se perdent au sol» makes a whole argument in one contrast. «D'ordinaire si pressé» brings the brother to life in three words. «Cela plaide pour des trains plus nombreux» takes the objection and turns it into a reason for the writer's side.",
+        "Compare your own text with the second answer, not with this one. Is there one of the five moves that you left out? Add it before you look for finer words. Then check the verbs after «il faut que» and «pour que»."
+      ]
+    },
+    {
+      "id": "c6",
+      "type": "choice",
+      "prompt": "These sentences follow the ideas of the second answer. Which one grants a point to the other side, then answers it?",
+      "options": [
+        "C'est vrai, le train est parfois en retard, mais les avions aussi.",
+        "Il faut interdire ces vols, mais seulement quand le train est vraiment rapide.",
+        "Elle a dormi pendant tout le voyage, et elle est arrivée en pleine forme.",
+        "L'avion pollue beaucoup, donc c'est mieux si on l'utilise pour les longs voyages."
+      ],
+      "answer": 0,
+      "why": "«Le train est parfois en retard» is a point for the plane, and «les avions aussi» answers it. «Seulement quand le train est vraiment rapide» puts a limit on the position, «elle est arrivée en pleine forme» is the result of an example, and «l'avion pollue beaucoup» is a reason for the writer's own side."
+    },
+    {
+      "id": "m2",
+      "type": "match",
+      "prompt": "Match each sentence with what it shows. They come from the three answers, a little shortened or corrected.",
+      "pairs": [
+        {
+          "left": "Le train, c'est bien, parce que c'est vraiment bien.",
+          "right": "The same word instead of a reason: below the target"
+        },
+        {
+          "left": "J'ai pris le train, et le voyage était trop long.",
+          "right": "An example that works against its writer: below the target"
+        },
+        {
+          "left": "Ma sœur a dormi dans le train, et elle est arrivée en pleine forme.",
+          "right": "A short example that proves the reason: at the target"
+        },
+        {
+          "left": "Pour conclure, il faut baisser le prix des billets de train.",
+          "right": "A close that says what to do: at the target"
+        },
+        {
+          "left": "Cela plaide pour des trains plus nombreux, et non pour le maintien de ces lignes.",
+          "right": "An objection turned into a reason: above the target"
+        }
+      ]
     },
     {
       "id": "w2",
       "type": "write",
       "task": 3,
-      "prompt": "Que faire des vieux bâtiments ?\n\nDocument 1\nQuand la ville a voulu raser l'ancienne filature, fermée depuis trente ans, l'architecte Lucie Fortin a fait visiter les lieux aux habitants. Beaucoup y avaient eu un parent ouvrier. « Un quartier sans traces de son passé ressemble à n'importe quel autre », affirme-t-elle. Elle souligne que les murs sont solides et que rénover produit moins de déchets que démolir. Dans une ville voisine, une usine semblable abrite maintenant des ateliers d'artistes et un marché, qui attirent du monde toute l'année. Pour elle, détruire un tel bâtiment, c'est jeter une richesse qu'on ne pourra jamais racheter.\n\nDocument 2\nSamir Haddad dirige une association qui aide les familles à se loger. Sur sa liste d'attente, il compte plus de quatre cents noms. Alors, quand on lui parle de la beauté des vieilles pierres, il s'impatiente. Mettre aux normes un bâtiment ancien, explique-t-il, demande des années et coûte souvent plus cher que du neuf, pour un nombre d'appartements bien plus faible. Il propose de garder une façade en souvenir et de construire derrière. « Un enfant qui dort dans un salon n'a pas besoin d'un monument, dit-il, mais d'une chambre. »\n\nFaut-il, selon vous, conserver les bâtiments anciens ou construire à leur place ?\n\nRédigez un texte de 120 à 180 mots, en deux parties.\nPremière partie : présentez les deux opinions avec vos propres mots (40 à 60 mots).\nDeuxième partie : donnez votre position sur le sujet (80 à 120 mots).",
+      "prompt": "Raccourcir les vacances d'été ?\n\nDocument 1\nChaque mois de septembre, l'enseignante Nadine Cormier reprend ce que ses élèves savaient déjà en juin. « Après dix semaines sans ouvrir un livre, certains ne savent plus poser une division », soupire-t-elle. Ceux qui partent en camp ou en voyage s'en sortent bien ; les autres ont passé l'été devant un écran. Elle propose six semaines de vacances en été, et des pauses plus longues en automne et au printemps. Les parents, ajoute-t-elle, n'ont souvent que trois semaines de congé, et faire garder leurs enfants leur coûte une fortune.\n\nDocument 2\nDirecteur d'un camp au bord d'un lac, Malik Benali voit arriver des enfants épuisés et repartir des enfants transformés. En deux mois, ils apprennent à nager, à vivre en groupe, à s'ennuyer aussi. « Ce qu'on apprend l'été ne figure dans aucun bulletin », dit-il. Dans sa région, des fermes et des hôtels comptent sur les étudiants jusqu'à la fin du mois d'août, et ces emplois paient une partie de leurs études. Il se rappelle enfin son ancienne école, sans climatisation : dès la mi-juin, plus personne n'y écoutait.\n\nFaut-il, selon vous, raccourcir les vacances d'été des élèves ?\n\nRédigez un texte de 120 à 180 mots, en deux parties.\nPremière partie : présentez les deux opinions avec vos propres mots (40 à 60 mots).\nDeuxième partie : donnez votre position sur le sujet (80 à 120 mots).",
       "minWords": 120,
       "maxWords": 180,
       "checklist": [
@@ -275,7 +381,7 @@
         "I used a concession with the right mood: «bien que» + subjunctive or «même si» + indicative.",
         "My last sentence agrees with my first position."
       ],
-      "modelAnswer": "Les deux documents portent sur l'avenir des bâtiments anciens. L'architecte Lucie Fortin souhaite les préserver, parce qu'ils racontent l'histoire d'un quartier et peuvent connaître une seconde vie. Samir Haddad, qui défend les mal-logés, donne au contraire la priorité aux logements neufs : d'après lui, la rénovation est trop lente et trop coûteuse.\n\nJe pense qu'il faut conserver ces bâtiments chaque fois qu'on peut y loger des gens. En premier lieu, ils se trouvent souvent près des écoles et des transports, si bien que leurs habitants peuvent se passer de voiture. En second lieu, un lieu original rapproche les voisins. J'ai vécu deux ans dans une ancienne école transformée en appartements : comme les couloirs étaient larges, on s'y arrêtait pour bavarder, et tout le monde s'entraidait. Bien que les travaux soient plus longs, le résultat en vaut la peine. Il ne faudrait démolir que les immeubles vraiment dangereux. Le passé mérite d'être protégé, pourvu qu'il reste habité."
+      "modelAnswer": "Les deux documents portent sur la durée des vacances d'été. Nadine Cormier, enseignante, voudrait les réduire, parce que les élèves oublient beaucoup de choses et que leur garde coûte cher aux parents. Malik Benali, qui dirige un camp, préfère ne rien changer : selon lui, l'été permet d'apprendre autrement et de gagner un peu d'argent.\n\nJe pense qu'il ne faut pas raccourcir les vacances d'été. En premier lieu, beaucoup d'enfants ont des grands-parents à l'étranger. Deux mois leur permettent de les retrouver, si bien qu'ils gardent un lien avec leur famille. En second lieu, un élève peut progresser sans aller en classe. L'été dernier, par exemple, ma fille a écrit chaque semaine à sa cousine ; en septembre, elle faisait moins de fautes qu'en juin. Bien que l'été soit difficile à organiser pour certains parents, on peut les aider autrement, avec des activités gratuites dans les écoles. Gardons donc nos longues vacances, et occupons-nous mieux de ceux qui ne partent pas."
     }
   ],
   "phrases": [

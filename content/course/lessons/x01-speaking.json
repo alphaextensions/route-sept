@@ -13,7 +13,8 @@
         "Your work or studies: what you do, and one thing you like, with a reason",
         "A person: who they are, what they are like, and what you do together",
         "Last weekend: two things you did, and how they went",
-        "Next year: one thing you would like to change, and how"
+        "Next year: one thing you would like to change, and how",
+        "About the model answer: the course wrote it, at about the level to aim for. It is not a marked candidate answer."
       ],
       "checklist": [
         "Task: I answered each question that was asked, not a different one that I had prepared.",
@@ -51,56 +52,26 @@
       "id": "s2",
       "type": "speak",
       "task": 2,
-      "prompt": "Je travaille dans une « bibliothèque d'outils » : on y emprunte une perceuse ou une échelle comme on emprunte un livre. Vous avez des travaux à faire chez vous et vous venez me voir pour obtenir des informations. Interrogez-moi dans cet ordre :\n1. le fonctionnement\n2. le prix\n3. les outils disponibles\n4. la durée du prêt\n5. les retards et les outils abîmés\n6. l'inscription\nRéagissez à chacune de mes réponses, puis passez au point suivant.",
+      "prompt": "Vous avez des travaux à faire chez vous. Je travaille dans une « bibliothèque d'outils », où l'on emprunte une perceuse ou une échelle comme on emprunte un livre. Vous venez me voir et vous me posez des questions pour obtenir les informations dont vous avez besoin.",
       "prepSeconds": 120,
       "seconds": 210,
       "ideas": [
-        "Open: say hello, say what you want to do at home, then ask about the first point",
-        "Prepare two questions for each point, in two different forms",
-        "Answer the short question at the end of each reply before you ask yours",
-        "Pick up a word you heard and ask about it: an extra cost, an exception, a limit",
-        "Late or broken tools: «et si…» works well here",
-        "Close: say what you decide, then thank the person"
+        "Open: say hello, say what you want to do at home, then ask how the place works",
+        "Points you could choose: price, tools, length of a loan, late or broken tools, advice, opening hours, how to join",
+        "The page can't answer you: leave a pause after each question, imagine a reply, and react to it",
+        "Go further on one point: an extra cost, an exception, a limit. «Et si…» works well here",
+        "Close: say what you decide, then thank the person",
+        "About the model answer: the course wrote it, at about the level to aim for. It is not a marked candidate answer."
       ],
       "checklist": [
-        "Task: I asked about all six points, in the order given.",
-        "Time: I spoke in every turn, and I had asked my question before the next reply came.",
+        "Task: I asked about at least six different points, which I had found myself.",
+        "Task: at least twice, I reacted to a reply I had imagined before I asked again, with words such as «d'accord» or «dans ce cas».",
+        "Time: I left a short pause after each question, and I had enough questions for most of the time.",
         "Structure: I greeted the person and said why I was there. At the end I said what I had decided and thanked them.",
-        "Connectors: I reacted before I asked again, with words such as «d'accord», «très bien» or «dans ce cas».",
         "Register: I said «vous» all the way through, as with someone I don't know.",
         "Language: I asked in at least three ways, for example with «est-ce que», «combien» and «pourriez-vous»."
       ],
-      "questions": [
-        {
-          "text": "Bonjour, bienvenue à la bibliothèque d'outils ! Qu'est-ce que je peux faire pour vous ?",
-          "seconds": 25
-        },
-        {
-          "text": "Vous réservez un outil en ligne et vous venez le chercher ici. Vous habitez le quartier ?",
-          "seconds": 25
-        },
-        {
-          "text": "C'est quarante dollars par an, et ensuite, tous les prêts sont gratuits. Ça vous convient ?",
-          "seconds": 25
-        },
-        {
-          "text": "Nous avons trois cents outils, pour les murs, le bois et le jardin. Quels travaux prévoyez-vous ?",
-          "seconds": 25
-        },
-        {
-          "text": "Vous gardez l'outil sept jours, et vous pouvez prolonger une fois. Est-ce que ça vous suffirait ?",
-          "seconds": 25
-        },
-        {
-          "text": "Un retard coûte deux dollars par jour. Pour un outil cassé, on regarde ensemble. Ça vous inquiète ?",
-          "seconds": 25
-        },
-        {
-          "text": "Il faut une pièce d'identité et une preuve d'adresse. On fait votre inscription aujourd'hui ?",
-          "seconds": 25
-        }
-      ],
-      "modelAnswer": "Bonjour ! Je viens d'emménager dans un vieil appartement et j'ai quelques petits travaux à faire. Une voisine m'a parlé de votre bibliothèque d'outils. Pourriez-vous m'expliquer comment ça fonctionne ?\n\nOui, j'habite à dix minutes d'ici, c'est très pratique. Est-ce qu'on peut aussi réserver par téléphone ? Et combien est-ce que ça coûte ?\n\nOui, tout à fait, c'est moins cher que d'acheter une perceuse ! Et qu'est-ce que vous avez comme outils ? J'aimerais savoir, par exemple, si vous prêtez des échelles.\n\nJe voudrais repeindre le salon et poser des étagères. Je n'ai jamais fait ça, alors j'aurai sans doute besoin de conseils. Dites-moi, combien de temps est-ce qu'on peut garder un outil ?\n\nPour les étagères, oui. Pour la peinture, une semaine, c'est un peu court, donc je vais sûrement prolonger. Et si je rends un outil en retard, ou si je l'abîme, qu'est-ce qui se passe ?\n\nUn peu, oui, parce que je ne suis pas très adroite ! Quand vous dites « on regarde ensemble », est-ce que je risque de payer l'outil ? Et puis, qu'est-ce qu'il faut faire pour s'inscrire ?\n\nAvec plaisir ! J'ai mon permis de conduire sur moi. Comme preuve d'adresse, est-ce qu'une facture d'électricité suffit ? Dans ce cas, je m'inscris tout de suite et je réserve une échelle pour samedi. Merci beaucoup pour toutes ces explications !"
+      "modelAnswer": "Un échange possible. Les réponses de l'examinateur sont inventées.\n\nExaminateur : Bonjour, bienvenue ! Je peux vous aider ?\n\nCandidate : Bonjour ! Je viens d'emménager dans un vieil appartement et j'ai quelques travaux à faire. Une voisine m'a parlé de votre bibliothèque d'outils. Pourriez-vous m'expliquer comment ça fonctionne ?\n\nExaminateur : Vous réservez un outil en ligne et vous venez le chercher ici.\n\nCandidate : D'accord, c'est simple. Et combien est-ce que ça coûte ?\n\nExaminateur : C'est quarante dollars par an. Ensuite, tous les prêts sont gratuits.\n\nCandidate : Ah, c'est moins cher que d'acheter une perceuse ! Quels outils est-ce que vous avez ? Par exemple, est-ce que vous prêtez des échelles ?\n\nExaminateur : Oui, et nous avons aussi du matériel pour la peinture.\n\nCandidate : Parfait, parce que je voudrais repeindre mon salon. Combien de temps est-ce qu'on peut garder un outil ?\n\nExaminateur : Sept jours, et vous pouvez prolonger une fois.\n\nCandidate : Très bien. Et si je rends un outil en retard, qu'est-ce qui se passe ?\n\nExaminateur : Vous payez deux dollars par jour.\n\nCandidate : Je comprends. J'ai une autre question, parce que je ne suis pas très adroite : si je casse un outil, est-ce que je dois le remplacer ?\n\nExaminateur : Non, pas si c'est un accident. Nous essayons d'abord de le réparer.\n\nCandidate : Ça me rassure ! Est-ce que quelqu'un pourrait me montrer comment utiliser une perceuse ?\n\nExaminateur : Oui, nous donnons un petit cours gratuit le samedi matin.\n\nCandidate : C'est une très bonne idée. À quelle heure est-ce qu'il commence ?\n\nExaminateur : À dix heures.\n\nCandidate : Dans ce cas, je peux venir. Une dernière question : quels papiers est-ce qu'il faut apporter pour s'inscrire ?\n\nExaminateur : Une pièce d'identité et une preuve d'adresse.\n\nCandidate : J'ai mon permis de conduire, mais je n'ai pas de facture avec moi. Je vais donc revenir samedi pour m'inscrire et suivre le cours. Merci beaucoup pour votre aide, et bonne journée !"
     },
     {
       "id": "s3",
@@ -114,8 +85,8 @@
         "Money and energy: who pays to light empty streets?",
         "Safety: walking home, ice in winter, feeling afraid",
         "An example: a street, a village or a journey at night that you know",
-        "The other side: what they would say, and your answer",
-        "Other solutions: fewer lights, or lights that come on when someone passes"
+        "The other side: what they would say, and another solution, such as fewer lights, or lights that come on when someone passes",
+        "About the model answer: the course wrote it, at about the level to aim for. It is not a marked candidate answer."
       ],
       "checklist": [
         "Task: I gave my position in the first two sentences, and I still held it, or explained why it changed, at the end.",

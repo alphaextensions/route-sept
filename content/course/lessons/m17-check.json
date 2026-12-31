@@ -64,20 +64,20 @@
       "prompt": "Reword without copying: match each sentence with the noun phrase that says the same thing.",
       "pairs": [
         {
-          "left": "Les gens se méfient des journalistes.",
-          "right": "une perte de confiance dans la presse"
+          "left": "On évite les prénoms trop longs.",
+          "right": "le succès des prénoms courts"
         },
         {
-          "left": "On contrôle les faits avant de publier.",
-          "right": "la vérification des informations"
+          "left": "Les parents hésitent jusqu'à la naissance.",
+          "right": "la difficulté de choisir"
         },
         {
-          "left": "Les rumeurs circulent très vite.",
-          "right": "la diffusion rapide de fausses nouvelles"
+          "left": "Les prénoms à la mode changent très vite.",
+          "right": "le renouvellement rapide des goûts"
         },
         {
-          "left": "Moins de jeunes lisent le journal.",
-          "right": "un recul de la lecture des journaux chez les jeunes"
+          "left": "Moins de bébés portent le nom d'un grand-parent.",
+          "right": "un recul des traditions familiales"
         }
       ]
     },

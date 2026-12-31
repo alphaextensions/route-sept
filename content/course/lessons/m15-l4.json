@@ -72,12 +72,12 @@
       "question": "Selon ce professeur, que faut-il faire quand deux faits vont ensemble ?",
       "options": [
         "Chercher une autre cause, qui explique les deux.",
-        "Conclure que le premier provoque le second.",
+        "Conclure que le premier fait provoque toujours le second.",
         "Refuser de croire les chiffres annoncés.",
-        "Faire confiance à sa propre expérience."
+        "Faire confiance aux chiffres, mais aussi à sa propre expérience."
       ],
       "answer": 0,
-      "why": "The example gives the idea: heat explains both the ice cream and the drownings. «Qui manque sur la photo» is the same idea as an image: look for the missing cause. Adopting a dog because owners live longer is the quick conclusion he warns against, and he never says that the figures are false."
+      "why": "The example gives the idea: heat explains both the ice cream and the drownings. «Qui manque sur la photo» is the same idea as an image: look for the missing cause. Adopting a dog because owners live longer is the quick conclusion he warns against, and he never says that the figures are false, or that your own experience would help."
     },
     {
       "id": "g1",
@@ -115,10 +115,10 @@
         "They know the rules but don't always apply them.",
         "They have never been taught the rules.",
         "They are too proud to accept a question from a teacher.",
-        "They no longer need her advice."
+        "They were careless at first but now check everything."
       ],
       "answer": 0,
-      "why": "Join two clues: they learn the rules «en première année», and three years later «le silence est long» when she asks what they forgot to check. So the knowledge is there, but not the habit. Pride is an extra story: the silence shows only that they have forgotten something."
+      "why": "Join two clues: they learn the rules «en première année», and three years later «le silence est long» when she asks what they forgot to check. So the knowledge is there, but not the habit: they don't check everything. Pride is an extra story: the silence shows only that they have forgotten something."
     },
     {
       "id": "l2",
@@ -144,9 +144,9 @@
       "question": "Que laisse entendre la conférencière au sujet de ses étudiants ?",
       "options": [
         "L'exercice les amène à douter de leurs propres idées.",
-        "L'exercice est trop difficile pour leur niveau.",
+        "L'exercice leur plaît, mais il dépasse leur niveau.",
         "Leurs études les protègent contre ce biais.",
-        "Ils manquent d'informations pour juger un article."
+        "Ils manquent d'informations pour juger un article de façon juste."
       ],
       "answer": 0,
       "why": "Two clues: the bias makes us welcome what pleases us «comme une vieille amie», and the students dislike the exercise, which is «bon signe». It is unpleasant because it works on their own beliefs. «Rien n'est moins sûr» removes the idea that education protects people. In the experiment she imagines, readers have both studies, so information is not what they lack."
@@ -230,10 +230,10 @@
         "En disant clairement ce qu'on ne sait pas encore.",
         "En évitant de changer d'avis trop souvent.",
         "En rassurant les gens avant de les informer.",
-        "En laissant les médecins parler à leurs patients."
+        "En disant ce qu'on sait, mais en cachant ses doutes."
       ],
       "answer": 0,
-      "why": "Three passages point the same way: saying «nous savons» too early was the mistake, patients accept doubt when they hear it from her, and the sentence for young colleagues announces that the advice may change. Changing one's mind is normal, as the mechanic shows. «Nous avions peur d'inquiéter» explains the mistake: they tried to reassure."
+      "why": "Three passages point the same way: saying «nous savons» too early was the mistake, patients accept doubt when they hear it from her, and the sentence for young colleagues announces that the advice may change. Changing one's mind is normal, as the mechanic shows. «Nous avions peur d'inquiéter» explains the mistake: they tried to reassure, and hid their doubt."
     },
     {
       "id": "c2",
@@ -244,7 +244,7 @@
         "Changing your mind after a closer look is a sign of good work.",
         "Doctors should learn to explain their work as clearly as mechanics do.",
         "People trust their mechanic more than their doctor.",
-        "The first diagnosis is usually the right one."
+        "The first diagnosis is usually right, but people want a second one."
       ],
       "answer": 0,
       "why": "The mechanic is the scientist, and opening the engine is doing research. The person to distrust is the one who «n'ouvrait rien»: who never looks and never changes. The image is not about mechanics, so options that compare the two jobs miss it."

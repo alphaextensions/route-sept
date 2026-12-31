@@ -1,6 +1,6 @@
 {
   "id": "m16-l1",
-  "minutes": 35,
+  "minutes": 39,
   "steps": [
     {
       "id": "e1",
@@ -165,6 +165,20 @@
       "why": "He asks for Saturday and she offers Sunday: one day more than the pretext needs. She answers the real request. «Elle renonce» goes too far, because an extra day settles nothing about the move."
     },
     {
+      "id": "c8",
+      "type": "choice",
+      "prompt": "À quoi sert ce paragraphe dans le récit ?",
+      "context": "Ils mangèrent. Il parla du voisin, du gel, du chat des Tremblay, qui venait maintenant dormir dans l'atelier. Elle attendait qu'il prononce le mot, la résidence, la date, n'importe quoi. Il se leva pour chercher du pain ; il y en avait déjà sur la table.",
+      "options": [
+        "À montrer que le père évite de parler du départ",
+        "À montrer que le père a des voisins, mais aucun ami",
+        "À annoncer que le repas va finir par une dispute",
+        "À expliquer pourquoi le père aime encore vivre dans ce quartier"
+      ],
+      "answer": 0,
+      "why": "She waits for one word, «la résidence», and he talks about everything else. Then he gets up for bread that is already there: two details, one meaning. The neighbour and the cat are small talk, so they tell you nothing about friends or the area, and nobody raises their voice."
+    },
+    {
       "id": "o1",
       "type": "order",
       "prompt": "Put the sentence from a novel in order.",
@@ -250,7 +264,7 @@
       "options": [
         "Elle joue au travail un rôle qui n'est pas elle.",
         "Elle remplace une collègue qui s'appelle Adia.",
-        "Elle est devenue plus gaie depuis son arrivée.",
+        "Elle est devenue plus gaie, mais aussi plus fatiguée le soir.",
         "Elle cache volontairement son nom à la gérante."
       ],
       "answer": 0,
@@ -269,6 +283,20 @@
       ],
       "answer": 0,
       "why": "The new badge has «toutes ses lettres», yet it stays «dans son sachet» while she wears the one she corrected. An object kept, or left unused, often says what a character values. Shame would make her change badges at once."
+    },
+    {
+      "id": "c9",
+      "type": "choice",
+      "prompt": "Que ne nous dit pas la narratrice dans ce passage ?",
+      "context": "Elle a lu mon badge, m'a regardée, puis m'a demandé comment ma mère prononçait mon nom. Il y avait sept personnes derrière elle. Je l'ai dit tout bas, avec le souffle du début. Elle l'a répété, mal, puis un peu mieux, sérieuse comme une élève. Quelqu'un a soupiré dans la file. Elle n'a pas bougé avant de l'avoir prononcé correctement.",
+      "options": [
+        "Pourquoi cette dame tient à bien dire son nom",
+        "Comment on réagit derrière la dame, dans la file",
+        "Sur quel ton elle a donné son nom à la dame",
+        "Si la dame a fini par bien prononcer son nom"
+      ],
+      "answer": 0,
+      "why": "Check each point against the lines. The queue: «quelqu'un a soupiré». The tone: «tout bas». The result: «correctement». The lady's reason is never given: we see her effort, «sérieuse comme une élève», and the writer leaves us to imagine why."
     },
     {
       "id": "t1",
@@ -307,6 +335,20 @@
       ],
       "answer": 0,
       "why": "«Des chaussures de ville» are smart leather shoes. «En plein dégel», when the ground is all mud and melting snow, they are the wrong choice. «Renseignait déjà sur beaucoup de choses» is a smile from the narrator: the village sees a stranger. Nothing here speaks of money or of leaving."
+    },
+    {
+      "id": "c10",
+      "type": "choice",
+      "prompt": "Sur quel ton le narrateur raconte-t-il cette scène ?",
+      "context": "— Nous allons commencer par quelque chose de simple, annonça le jeune homme.\n\nDe simple ! Les basses se regardèrent. On chanta donc quelque chose de simple, et on le chanta mal, avec beaucoup d'application.",
+      "options": [
+        "Avec humour : les choristes s'appliquent à chanter mal.",
+        "Avec colère : les choristes manquent de respect à leur chef.",
+        "Avec regret : les choristes ont perdu leur talent d'autrefois.",
+        "Avec admiration : les choristes font de leur mieux, mais échouent."
+      ],
+      "answer": 0,
+      "why": "«Mal, avec beaucoup d'application» puts together two ideas that don't normally meet: they work hard at singing badly. That is the narrator's smile. «De simple !» is the choir's own offended voice, not the narrator's anger, and the look between the basses shows that the bad singing is no accident."
     }
   ],
   "phrases": [

@@ -1,6 +1,6 @@
 {
   "id": "m12-l3",
-  "minutes": 30,
+  "minutes": 35,
   "steps": [
     {
       "id": "e1",
@@ -173,30 +173,18 @@
       "script": [
         {
           "voice": "F",
-          "text": "Demain, tu pars à quelle heure pour ton examen ?"
-        },
-        {
-          "voice": "M",
-          "text": "En principe, il me faut vingt minutes en métro. Mais hier, j'ai fait le trajet pour voir, et j'ai mis le double : la sortie la plus proche est fermée pour travaux, et le bâtiment est mal indiqué."
-        },
-        {
-          "voice": "F",
-          "text": "Tu as bien fait de vérifier. Tu veux que je te conduise ?"
-        },
-        {
-          "voice": "M",
-          "text": "C'est gentil, mais avec la neige qu'on annonce, j'ai plus confiance dans le métro. Je vais simplement partir plus tôt."
+          "text": "Avis aux voyageurs pour la journée de demain, samedi. En raison de la tempête annoncée, le métro circulera seulement entre les stations Université et Marché-Neuf. Au nord d'Université, des autobus de remplacement partiront toutes les quinze minutes, dès six heures ; comptez le double du temps habituel. Au sud de Marché-Neuf, aucun service n'est prévu avant dix heures. Si la neige dépasse trente centimètres, il sera même supprimé pour toute la journée, et nous l'annoncerons ce soir, à vingt-deux heures, sur notre ligne d'information. Les personnes qui ont un rendez-vous médical ou une convocation à un examen peuvent réserver une place dans une voiture du service, à condition de téléphoner avant vingt heures aujourd'hui et d'avoir leur document sous la main. Passé cette heure, aucune réservation ne sera acceptée. Enfin, les billets achetés pour demain restent valables toute la semaine prochaine : inutile d'en demander le remboursement."
         }
       ],
-      "question": "Que va faire l'homme demain ?",
+      "question": "Un candidat habite au sud de Marché-Neuf et passe un examen demain à neuf heures. Que doit-il faire ?",
       "options": [
-        "Prendre le métro en prévoyant plus de temps",
-        "Accepter que son amie le conduise en voiture",
-        "Faire le trajet à pied à cause de la neige",
-        "Passer par la sortie la plus proche du bâtiment"
+        "Téléphoner avant vingt heures, convocation en main",
+        "Écouter l'annonce de vingt-deux heures avant d'agir",
+        "Prendre un autobus de remplacement dès six heures",
+        "Se faire rembourser son billet et partir à dix heures"
       ],
       "answer": 0,
-      "why": "«J'ai plus confiance dans le métro» and «partir plus tôt» give the answer. He turns down the ride politely with «c'est gentil, mais», and the nearest exit «est fermée»."
+      "why": "South of Marché-Neuf there is no service «avant dix heures», so he needs the car, «à condition de téléphoner avant vingt heures» with his letter to hand. At ten in the evening it will be too late: «aucune réservation ne sera acceptée». The replacement buses run only «au nord d'Université». The city and its service are invented; the habit to keep is a second route."
     },
     {
       "id": "e3",
@@ -254,17 +242,17 @@
     {
       "id": "r1",
       "type": "read",
-      "kind": "Article",
-      "text": "Réviser moins, mais mieux\n\nÀ l'approche d'un examen, beaucoup de candidats allongent leurs journées de travail. L'intention est louable, mais le calcul est souvent mauvais. « La dernière semaine, on n'apprend presque plus rien de nouveau ; on apprend à se servir de ce qu'on sait », explique Hélène Roy, qui prépare des adultes aux examens de langue à Gatineau.\n\nElle conseille de courtes séances, toujours à la même heure, et une journée plus légère avant l'épreuve. Elle se méfie surtout des soirées entières consacrées aux exercices les plus difficiles. « Mes étudiants y perdent le sommeil, et parfois la confiance. Le lendemain, ils ratent des questions auxquelles ils répondaient très bien une semaine plus tôt. »\n\nNe rien faire du tout ? Ce serait, selon elle, tomber dans l'excès inverse. Mieux vaut relire ses propres erreurs, écouter un peu de français chaque jour et garder du temps pour marcher, cuisiner ou voir des amis.",
-      "question": "Quel est le conseil principal d'Hélène Roy ?",
+      "kind": "Article (invented study)",
+      "text": "Réviser moins, mais mieux\n\nÀ l'approche d'un examen, beaucoup de candidats allongent leurs journées de travail. L'intention est louable ; le calcul l'est-il aussi ? Un réseau de centres de formation a suivi 180 adultes qui préparaient le même examen de langue. Tous ont consacré dix heures à leur dernière semaine. Les uns les ont réparties en séances de quarante minutes, avec une veille presque vide ; les autres en ont gardé l'essentiel pour les trois derniers soirs.\n\nLe jour venu, les premiers ont laissé deux fois moins de questions sans réponse. En savaient-ils davantage ? Un test de vocabulaire, passé la veille par tout le monde, permet d'en douter : les deux groupes y avaient obtenu les mêmes notes.\n\nLes auteurs pensent d'abord au sommeil, que les seconds avaient sacrifié. Ils restent toutefois prudents. Les candidats avaient choisi eux-mêmes leur méthode, et il se peut que les plus organisés aient préféré la première.\n\nUn détail mérite pourtant l'attention. Interrogés la veille, ce sont les habitués des longues soirées qui se disaient les mieux préparés. La fatigue, semble-t-il, ressemble beaucoup au sentiment d'avoir bien travaillé.\n\nFaut-il alors ne rien faire du tout ? Ce serait tomber dans l'excès inverse. Les centres conseillent plutôt de revenir sur ses propres erreurs, par petites séances, d'écouter un peu de français chaque jour, et de s'arrêter la veille avant d'être fatigué.",
+      "question": "Que montre le test de vocabulaire passé la veille ?",
       "options": [
-        "Entretenir ce qu'on sait sans s'épuiser",
-        "Arrêter tout travail une semaine avant",
-        "Garder le plus difficile pour la fin",
-        "Apprendre des mots nouveaux chaque soir"
+        "L'écart entre les groupes ne venait pas des connaissances.",
+        "Les longues soirées de travail font oublier des mots.",
+        "Les petites séances permettent d'apprendre plus de mots.",
+        "Les candidats les plus sûrs d'eux étaient les meilleurs."
       ],
       "answer": 0,
-      "why": "She wants people to learn «à se servir de ce qu'on sait», in «de courtes séances». Doing nothing would be «l'excès inverse», and long evenings on hard exercises cost sleep and confidence."
+      "why": "Both groups «avaient obtenu les mêmes notes», so knowledge can't explain why one of them left fewer questions unanswered. Neither method taught or erased words. The people who felt best prepared were those of the long evenings, and the test puts them level with the others, not ahead."
     },
     {
       "id": "l2",
@@ -272,22 +260,38 @@
       "script": [
         {
           "voice": "F",
-          "text": "On dit souvent qu'il faut éliminer le stress avant un examen. Vous êtes d'accord ?"
+          "text": "On répète aux candidats qu'il faut se détendre avant un examen. C'est aussi ce que vous dites à vos patients ?"
         },
         {
           "voice": "M",
-          "text": "Pas vraiment. Un peu de tension réveille l'attention ; les comédiens le savent bien. Ce qui pose problème, c'est l'histoire qu'on se raconte autour. Si mon cœur bat plus vite et que je me dis que je vais échouer, je ne pense plus à la question, je pense à moi. Si je me dis que mon corps se prépare, je peux continuer à travailler. Je ne demande donc pas à mes patients de se calmer à tout prix. Je leur demande de remarquer la tension, puis de revenir à la tâche."
+          "text": "C'est même la phrase que j'évite. Essayez de vous calmer sur commande : vous surveillez votre respiration, vous constatez que ça ne marche pas, et vous avez maintenant deux problèmes."
+        },
+        {
+          "voice": "F",
+          "text": "Alors, on subit ?"
+        },
+        {
+          "voice": "M",
+          "text": "Non plus. Un cœur qui bat vite n'annonce rien, ni l'échec ni la réussite. C'est le commentaire qu'on ajoute qui coûte cher. Celui qui se dit « je vais tout rater » ne pense plus à la question, il pense à lui. Je propose donc un geste très modeste : remarquer la tension, lui donner un nom, et reprendre la ligne où l'on s'était arrêté."
+        },
+        {
+          "voice": "F",
+          "text": "Et la tension disparaît ?"
+        },
+        {
+          "voice": "M",
+          "text": "Pas forcément, et je ne le promets jamais. Certains de mes patients tremblent encore en sortant de la salle. Ils ont simplement pu répondre jusqu'au bout."
         }
       ],
-      "question": "Selon cet homme, que faut-il faire du stress ?",
+      "question": "D'après cet homme, à quoi sert sa méthode ?",
       "options": [
-        "L'accepter et se concentrer sur son travail",
-        "Le faire disparaître avant l'épreuve",
-        "En chercher la cause dans son passé",
-        "Le cacher aux autres pour rester calme"
+        "À poursuivre son travail malgré la tension",
+        "À retrouver son calme avant de commencer",
+        "À savoir si l'on est vraiment prêt pour l'examen",
+        "À cacher son émotion aux autres candidats"
       ],
       "answer": 0,
-      "why": "He answers «pas vraiment» to the idea of removing stress. His advice comes at the end: «remarquer la tension, puis de revenir à la tâche». He even says a little tension «réveille l'attention»."
+      "why": "His gesture ends with «reprendre la ligne où l'on s'était arrêté», and his patients «tremblent encore» but answered to the end. So the aim is not calm: he avoids that advice, and he never promises that the tension goes away. A fast heart «n'annonce rien», so it tells you nothing about being ready."
     }
   ],
   "phrases": [

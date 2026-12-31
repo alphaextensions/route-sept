@@ -1,6 +1,6 @@
 {
   "id": "m18-l2",
-  "minutes": 45,
+  "minutes": 40,
   "steps": [
     {
       "id": "e1",
@@ -229,8 +229,8 @@
       "title": "Run the whole exchange",
       "body": [
         "You are going to record two whole situations, both invented. The voice cannot hear you, so the task gives you the order of the subjects, and your follow-ups get no answer: the voice goes on to the next subject. In the exam, you choose your own order and the examiner answers what you asked.",
-        "At each turn, do three things in about 25 seconds. React to what you heard. Ask one follow-up on its loose end. Then open the next subject with a link: «Et pour ce qui est du prix… ?», «Autre chose :», «J'aimerais aussi savoir…» Many replies end with a short question, such as «C'est votre cas ?»: answer it in a word or two, then ask yours.",
-        "Use the two minutes of preparation for one key word per subject. Do not write the follow-ups: they can only come from the replies. After it, each exchange here lasts about four and a half minutes, because the replies take time too. In the exam you have about three and a half.",
+        "At each turn, do three things in 25 to 30 seconds. React to what you heard. Ask one follow-up on its loose end. Then open the next subject with a link: «Et pour ce qui est du prix… ?», «Autre chose :», «J'aimerais aussi savoir…» Many replies end with a short question, such as «C'est votre cas ?»: answer it in a word or two, then ask yours.",
+        "Use the two minutes of preparation for one key word per subject. Do not write the follow-ups: they can only come from the replies. After it, each exchange here lasts about three and a half minutes, as in the exam, with the time of the replies included. That leaves room for five subjects.",
         "Finish as people do. Say what you will do next and thank the person: «Je vais en parler à ma femme et je vous rappelle. Merci de votre aide.»"
       ],
       "examples": [
@@ -281,9 +281,9 @@
       "id": "s2",
       "type": "speak",
       "task": 2,
-      "prompt": "Je travaille pour un organisme qui met les nouveaux arrivants en contact avec une personne de leur métier, pour les aider à trouver un emploi. Ce programme de parrainage vous intéresse. Interrogez-moi dans cet ordre :\n1. les conditions pour participer\n2. le choix de la personne\n3. le rythme des rencontres\n4. le lieu\n5. le prix\n6. les résultats\n7. l'inscription\nÀ chaque réponse, réagissez et demandez une précision, puis passez au point suivant.",
+      "prompt": "Je travaille pour un organisme qui met les nouveaux arrivants en contact avec une personne de leur métier, pour les aider à trouver un emploi. Ce programme de parrainage vous intéresse. Interrogez-moi dans cet ordre :\n1. les conditions pour participer\n2. le choix de la personne\n3. le rythme des rencontres\n4. le prix\n5. l'inscription\nÀ chaque réponse, réagissez et demandez une précision, puis passez au point suivant.",
       "prepSeconds": 120,
-      "seconds": 210,
+      "seconds": 163,
       "questions": [
         {
           "text": "Programme de parrainage professionnel, bonjour. Qu'est-ce que je peux faire pour vous ?",
@@ -291,27 +291,19 @@
         },
         {
           "text": "Il faut avoir un diplôme ou de l'expérience, et être arrivé au pays récemment. C'est votre cas ?",
-          "seconds": 25
+          "seconds": 27
         },
         {
           "text": "C'est nous qui choisissons la personne, selon votre métier. En général, ça se passe bien. Ça vous convient ?",
-          "seconds": 25
+          "seconds": 27
         },
         {
           "text": "Vous vous voyez une ou deux fois par mois, pendant six mois. Au début, c'est parfois un peu plus. Ça vous paraît possible ?",
-          "seconds": 25
-        },
-        {
-          "text": "La plupart des rencontres ont lieu dans nos bureaux, au centre-ville, mais ce n'est pas obligatoire. Que voulez-vous savoir d'autre ?",
-          "seconds": 25
+          "seconds": 27
         },
         {
           "text": "Le programme est gratuit. On vous demande seulement de signer un engagement. Vous avez d'autres questions ?",
-          "seconds": 25
-        },
-        {
-          "text": "Beaucoup de nos participants trouvent un emploi dans leur domaine, mais pas tous, évidemment. Est-ce que ça répond à votre question ?",
-          "seconds": 30
+          "seconds": 27
         },
         {
           "text": "Pour vous inscrire, il suffit de m'écrire en décrivant votre parcours. Mais attention, les places partent vite. Qu'est-ce que je peux vous préciser ?",
@@ -320,28 +312,28 @@
       ],
       "ideas": [
         "First turn: say hello, say who you are and why you are calling, then ask about the conditions",
-        "Loose ends: «récemment», «en général», «un peu plus», «pas obligatoire»",
+        "Loose ends: «récemment», «en général», «un peu plus»",
         "Ask what the signed commitment contains",
-        "Results: how many people, how long does it take?",
-        "Last turn: check one point, say what you will do, thank the person"
+        "Last turn: the places go quickly, so how many are left?",
+        "Finish: check one point, say what you will do, thank the person"
       ],
       "checklist": [
         "I said «vous» from start to end",
         "I reacted to each reply before my next question",
-        "At least four of my questions used a word from the reply",
+        "At least three of my questions used a word from the reply",
         "I used three forms of question, one of them wrapped",
         "I asked «et si…» or «dans quels cas» at least once",
         "I said what I would do next and thanked the person"
       ],
-      "modelAnswer": "1. Bonjour ! Je m'appelle Tomas, je suis ingénieur civil, et je suis arrivé à Winnipeg au printemps. On m'a parlé de votre programme de parrainage. Pour commencer, quelles sont les conditions pour y participer ?\n\n2. Je crois que oui, j'ai un diplôme et huit ans d'expérience. Mais qu'est-ce que vous entendez par « récemment » ? Il y a une limite précise ? Et la personne qui m'accompagnerait, est-ce que je peux la choisir ?\n\n3. Oui, c'est rassurant. Et si jamais on ne s'entend pas, est-ce qu'on peut changer de parrain en cours de route ? J'aimerais aussi savoir à quel rythme se font les rencontres.\n\n4. Oui, ça me paraît raisonnable. Quand vous dites « un peu plus », ça ferait combien d'heures le premier mois ? Je travaille le soir, c'est pour ça que je pose la question. Et où est-ce qu'on se retrouve ?\n\n5. Ah, tant mieux, parce que j'habite assez loin du centre. Est-ce qu'on pourrait donc se voir en ligne de temps en temps ? Et pour ce qui est du prix, combien coûte le programme ?\n\n6. Gratuit, c'est une très bonne nouvelle. Par contre, pourriez-vous me dire ce que contient cet engagement ? Qu'est-ce qui se passe si je dois arrêter avant la fin ? Et puis, une question importante pour moi : quels résultats est-ce que vous obtenez ?\n\n7. En partie, oui. Je comprends qu'il n'y ait pas de garantie. Vous auriez quand même un chiffre, par exemple pour l'an dernier ? Et dans mon domaine, la construction, est-ce que ça marche plutôt bien ? Si je me décide, comment est-ce que je dois m'inscrire ?\n\n8. Alors, je ne vais pas tarder. Si j'ai bien compris, je vous envoie un message qui décrit mon parcours, et c'est vous qui me proposez quelqu'un. Il reste combien de places, à peu près ? En tout cas, je vous écris ce soir. Merci beaucoup de votre aide, et bonne journée."
+      "modelAnswer": "1. Bonjour ! Je m'appelle Tomas, je suis ingénieur civil, et je suis arrivé à Winnipeg au printemps. On m'a parlé de votre programme de parrainage. Pour commencer, quelles sont les conditions pour y participer ?\n\n2. Je crois que oui, j'ai un diplôme et huit ans d'expérience. Mais qu'est-ce que vous entendez par « récemment » ? Il y a une limite précise ? Et la personne qui m'accompagnerait, est-ce que je peux la choisir ?\n\n3. Oui, c'est rassurant. Et si jamais on ne s'entend pas, est-ce qu'on peut changer de personne ? J'aimerais aussi savoir combien de fois on se rencontre.\n\n4. Oui, ça me paraît raisonnable. Quand vous dites « un peu plus », ça ferait combien d'heures le premier mois ? Je travaille le soir, c'est pour ça que je pose la question. Et pour ce qui est du prix, combien coûte le programme ?\n\n5. Gratuit, c'est une très bonne nouvelle. Par contre, pourriez-vous me dire ce que contient cet engagement ? Qu'est-ce qui se passe si je dois arrêter avant la fin ? Et si je me décide, comment est-ce que je dois m'inscrire ?\n\n6. D'accord. Il reste combien de places, à peu près ? Si j'ai bien compris, je vous envoie un message qui décrit mon parcours, et c'est vous qui me proposez quelqu'un. Je vous écris ce soir. Merci beaucoup de votre aide, et bonne journée."
     },
     {
       "id": "s3",
       "type": "speak",
       "task": 2,
-      "prompt": "Je suis Camille, et nous sommes amis depuis longtemps. J'habite depuis un an dans une coopérative d'habitation, et vous cherchez un logement. Interrogez-moi dans cet ordre :\n1. le principe\n2. le loyer\n3. le travail demandé aux habitants\n4. la façon de décider\n5. le temps d'attente\n6. les défauts\n7. une visite possible\nÀ chaque réponse, réagissez et demandez une précision, puis passez au point suivant.",
+      "prompt": "Je suis Camille, et nous sommes amis depuis longtemps. J'habite depuis un an dans une coopérative d'habitation, et vous cherchez un logement. Interrogez-moi dans cet ordre :\n1. le principe\n2. le loyer\n3. le travail demandé aux habitants\n4. le temps d'attente\n5. une visite possible\nÀ chaque réponse, réagissez et demandez une précision, puis passez au point suivant.",
       "prepSeconds": 120,
-      "seconds": 210,
+      "seconds": 163,
       "questions": [
         {
           "text": "Salut ! Alors, il paraît que tu cherches un appartement ?",
@@ -349,27 +341,19 @@
         },
         {
           "text": "En gros, personne n'est propriétaire. Chacun loue son logement, mais on gère l'immeuble ensemble. Tu vois l'idée ?",
-          "seconds": 25
+          "seconds": 27
         },
         {
           "text": "On paie nettement moins qu'ailleurs. Ça augmente un peu chaque année, c'est normal. Pas mal, non ?",
-          "seconds": 25
+          "seconds": 27
         },
         {
           "text": "Chacun donne quelques heures par mois. Moi, je m'occupe du jardin. Ça te ferait peur ?",
-          "seconds": 25
-        },
-        {
-          "text": "On vote en réunion, et chaque logement a une voix. Par contre, c'est parfois long. Tu imagines ?",
-          "seconds": 25
+          "seconds": 27
         },
         {
           "text": "Moi, j'ai attendu presque deux ans. Mais il y a des gens qui entrent plus vite. Ça te décourage ?",
-          "seconds": 25
-        },
-        {
-          "text": "Le vrai défaut, c'est que tout le monde se connaît. On n'est pas toujours tranquille. Tu vois ce que je veux dire ?",
-          "seconds": 30
+          "seconds": 27
         },
         {
           "text": "Si ça te tente, il y a une visite le mois prochain. Il faut juste s'inscrire. Tu viendrais ?",
@@ -378,9 +362,8 @@
       ],
       "ideas": [
         "Say «tu», and speak as you would to a friend",
-        "Loose ends: «un peu chaque année», «quelques heures», «parfois long»",
+        "Loose ends: «un peu chaque année», «quelques heures»",
         "«Il y a des gens qui entrent plus vite»: who, and why?",
-        "Defects: ask for an example",
         "Last turn: say yes or no to the visit, and thank Camille"
       ],
       "checklist": [
@@ -391,7 +374,7 @@
         "I said clearly whether I would come to the visit",
         "I asked some questions the way friends do, without «est-ce que»"
       ],
-      "modelAnswer": "1. Salut, Camille ! Oui, je cherche depuis septembre, et je commence à désespérer. Tu habites bien dans une coopérative, toi ? Je t'avoue que je n'ai jamais compris le principe. Tu peux m'expliquer ?\n\n2. Oui, je crois. Mais alors, si le chauffage tombe en panne, c'est vous qui le réparez, ou vous appelez quelqu'un ? Et côté loyer, ça donne quoi ?\n\n3. La chance ! « Un peu », ça veut dire combien ? Dix dollars ? Cinquante ? Et j'imagine qu'en échange, il faut travailler. Qu'est-ce qu'on demande aux habitants ?\n\n4. Le jardin, un peu, je suis nul en jardinage ! Et toi, tu l'as choisi, ou on te l'a imposé ? Et si quelqu'un ne fait jamais sa part, qu'est-ce qui se passe ? C'est vous qui décidez, tous ensemble ?\n\n5. Aïe, j'imagine. Vous en avez combien par an, des réunions ? Et on est obligé d'y aller à chaque fois ? Bon, dis-moi aussi : pour avoir une place, il faut attendre longtemps ?\n\n6. Un peu, oui. Deux ans, c'est énorme ! Et les gens qui entrent plus vite, ils font comment ? C'est parce qu'ils ont des enfants, ou parce qu'ils connaissent quelqu'un ? Et sinon, sois honnête : qu'est-ce qui te plaît le moins ?\n\n7. Pas tout à fait. Donne-moi un exemple : les voisins sonnent chez toi à toute heure ? Moi, j'aime bien discuter dans l'escalier, mais le dimanche matin, j'ai besoin de calme. Bon, malgré tout, ça m'intéresse. Tu crois que je pourrais venir voir comment c'est ?\n\n8. Oui, ça me tente vraiment. Tu sais quel jour c'est ? Et je m'inscris où, directement avec toi ? Si tu as le temps, on pourrait prendre un café juste après, comme ça tu me montreras ton jardin. Merci, Camille, tu me rends un sacré service !"
+      "modelAnswer": "1. Salut, Camille ! Oui, je cherche depuis septembre, et je commence à désespérer. Tu habites bien dans une coopérative, toi ? Je t'avoue que je n'ai jamais compris le principe. Tu peux m'expliquer ?\n\n2. Oui, je crois. Mais alors, si le chauffage tombe en panne, c'est vous qui le réparez, ou vous appelez quelqu'un ? Et côté loyer, ça donne quoi ?\n\n3. La chance ! « Un peu », ça veut dire combien ? Dix dollars ? Cinquante ? Et j'imagine qu'en échange, il faut travailler. Qu'est-ce qu'on demande aux habitants ?\n\n4. Le jardin, un peu, je suis nul en jardinage ! Et toi, tu l'as choisi, ou on te l'a imposé ? Et si quelqu'un ne fait jamais sa part, qu'est-ce qui se passe ? Dis-moi aussi : pour avoir une place, il faut attendre longtemps ?\n\n5. Un peu, oui. Deux ans, c'est énorme ! Et les gens qui entrent plus vite, ils font comment ? C'est parce qu'ils ont des enfants, ou parce qu'ils connaissent quelqu'un ? Bon, malgré tout, ça m'intéresse. Tu crois que je pourrais venir voir comment c'est ?\n\n6. Oui, ça me tente vraiment. Tu sais quel jour c'est ? Et je m'inscris où, directement avec toi ? Si tu as le temps, on pourrait prendre un café juste après, comme ça tu me montreras ton jardin. Merci, Camille, tu me rends un sacré service !"
     }
   ],
   "phrases": [

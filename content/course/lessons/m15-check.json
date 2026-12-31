@@ -35,7 +35,7 @@
         "Il faut oser parler du prix de ses médicaments.",
         "Il faut prendre ses médicaments à heure fixe.",
         "Il faut lire la notice avec plus d'attention.",
-        "Il faut partager les comprimés trop forts."
+        "Il faut couper les comprimés, mais seulement certains."
       ],
       "answer": 0,
       "why": "The time of day and the leaflet belong to the start, which he sets aside: «elle ne répond pas à celle qui m'inquiète». The landing is «si c'est le prix qui vous arrête, dites-le-nous». People cut their tablets to save money, and this is the danger, not his advice.",
@@ -129,7 +129,7 @@
         "De vanter un résultat obtenu dans des conditions idéales.",
         "D'avoir inventé le résultat de ses propres essais.",
         "De contester les résultats de la dermatologue.",
-        "De refuser d'améliorer son application."
+        "De refuser d'améliorer son application malgré les critiques."
       ],
       "answer": 0,
       "why": "«Le chiffre est exact», but it comes from photos taken «sous une lumière parfaite»; at home, it falls to seventy. The last sentence carries the criticism: the page still shows the old figure. The company «ne conteste pas» the doctor's results, and it promises «une nouvelle version».",
@@ -277,12 +277,12 @@
       "question": "Que laisse entendre la conférencière à la fin ?",
       "options": [
         "La façon d'interroger un témoin peut changer son souvenir.",
-        "Les témoins cherchent souvent à tromper la police.",
+        "Les témoins sont sincères, mais la police l'oublie.",
         "Les enregistrements remplaceront bientôt les témoins.",
         "Un témoin très convaincant a rarement tort."
       ],
       "answer": 0,
-      "why": "Join two clues: in the example of the accident, «un seul verbe change», and the estimated speed can go up; at the end, the recording is there to show «ce qu'on lui a demandé». So the question itself can change the memory. «Ces témoins ne mentent pas» excludes trickery, and a sincere person who is wrong «reste très convaincante».",
+      "why": "Join two clues: in the example of the accident, «un seul verbe change», and the estimated speed can go up; at the end, the recording is there to show «ce qu'on lui a demandé». So the question itself can change the memory. The witnesses are sincere, «ces témoins ne mentent pas», but nobody says that the police forget it, and a sincere person who is wrong «reste très convaincante».",
       "lesson": "m15-l4"
     }
   ],

@@ -65,7 +65,7 @@
         "Strict rules, but no ban",
         "A complete ban, as soon as possible",
         "The freedom to advertise without rules",
-        "A ban for some medicines only"
+        "A ban, but for some medicines only"
       ],
       "answer": 0,
       "why": "The speaker takes up each verb: «l'interdire, non», so no ban, and «l'encadrer, oui, et sévèrement», so strict rules. «Encadrer» means to set limits. Nothing separates some medicines from others."
@@ -295,7 +295,7 @@
       "context": "— Nos élèves citent n'importe quel site. — C'est vrai. Et si nous leur apprenions à vérifier, au lieu de leur interdire Internet ? — Leur apprendre, oui. Encore faut-il avoir le temps.",
       "options": [
         "Students should learn to check what they read.",
-        "Students should not use Internet in class.",
+        "Students should learn to check, but without Internet.",
         "Teachers have enough time for this work.",
         "Students already choose their sources well."
       ],
@@ -342,7 +342,7 @@
       "question": "Que pense l'homme de la proposition de la femme ?",
       "options": [
         "Il partage son but, mais pas le moyen choisi.",
-        "Il l'accepte, à condition de cacher les visages.",
+        "Il l'accepte, mais à condition de cacher les visages.",
         "Il craint qu'elle attire trop de monde au tribunal.",
         "Il la juge inutile, car le public connaît la justice."
       ],

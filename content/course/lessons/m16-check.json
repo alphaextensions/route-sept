@@ -26,9 +26,9 @@
       "context": "Le notaire lisait la liste des objets du père. Étienne regardait par la fenêtre. Il avait les yeux rouges, mais il est vrai qu'il y avait beaucoup de vent ce jour-là.",
       "options": [
         "Étienne est ému, mais il ne veut pas le montrer.",
-        "Étienne a eu froid en venant chez le notaire.",
+        "Étienne a les yeux rouges, mais seulement à cause du vent.",
         "Étienne est furieux contre son frère.",
-        "Étienne s'ennuie et pense déjà à repartir."
+        "Étienne s'ennuie, mais il n'ose pas encore repartir."
       ],
       "answer": 0,
       "why": "«Il est vrai que» pretends to offer another reason, the wind, but Étienne is indoors and turned to the window. The narrator politely covers for him. Taking the wind as the real cause is the literal trap."
@@ -130,7 +130,7 @@
         "Prévenir le service au moins un mois avant la fin de l'année",
         "Laisser passer la date d'échéance sans rien faire",
         "Renvoyer la carte dans les trente jours après l'échéance",
-        "Attendre l'avis du service, puis refuser par écrit"
+        "Attendre l'avis du service, mais refuser ensuite par écrit"
       ],
       "answer": 0,
       "why": "The renewal is automatic, so silence means yes. «Sauf avis contraire du titulaire» makes it your job to speak, and «avant l'échéance» puts the thirty days before the date, not after it."

@@ -84,7 +84,7 @@
         "Donner un titre par téléphone",
         "Envoyer un courriel",
         "Chanter à la radio",
-        "Choisir la prochaine chanson"
+        "Choisir la prochaine chanson du jeu"
       ],
       "answer": 0,
       "why": "Listeners must find the title of the song and call: «Trouvez son titre et téléphonez-nous». Emails don't count, because «nous ne lisons pas les courriels pendant l'émission». People only listen to the song; nobody has to sing it or choose the next one."
@@ -271,7 +271,7 @@
       "options": [
         "Elle voit davantage ses enfants.",
         "Elle gagne mieux sa vie.",
-        "Le climat est plus agréable.",
+        "L'hiver est plus agréable à Rimouski.",
         "Son logement est plus grand."
       ],
       "answer": 0,
@@ -340,7 +340,7 @@
       "options": [
         "Les élèves se dépêchaient pour aller jouer.",
         "Les élèves n'aimaient pas les légumes.",
-        "Le cuisinier préparait trop de nourriture.",
+        "Le cuisinier préparait beaucoup trop de nourriture.",
         "Les élèves apportaient leur propre repas."
       ],
       "answer": 0,
@@ -434,10 +434,10 @@
         "On le félicite pour des gestes ordinaires.",
         "On critique sa façon d'élever son enfant.",
         "On lui demande quand il reprendra le travail.",
-        "On pense que sa femme ne l'aide pas."
+        "On le trouve gentil, mais assez maladroit."
       ],
       "answer": 0,
-      "why": "He is praised because he remembered a hat or «changé une couche», while his wife did the same and «personne ne l'a applaudie». People do not criticise him: they react «Trop bien». Nobody asks about his job or blames his wife."
+      "why": "He is praised because he remembered a hat or «changé une couche», while his wife did the same and «personne ne l'a applaudie». People do not criticise him: they react «Trop bien». Nobody asks about his job or calls him clumsy."
     },
     {
       "id": "q19",
@@ -491,8 +491,8 @@
       "options": [
         "Il n'a pas de nouvelles de son frère.",
         "Il attend toujours son argent.",
-        "Son frère veut un nouveau prêt.",
-        "Son frère ne s'est jamais excusé."
+        "Son frère a payé, mais sans s'excuser.",
+        "Son frère veut encore emprunter de l'argent."
       ],
       "answer": 0,
       "why": "His brother used to phone «chaque dimanche», but «Depuis un mois, silence». The money was returned «jusqu'au dernier dollar», and the brother did apologise on the phone. The new loan is only the man's sad joke, not a request."
@@ -534,7 +534,7 @@
         "À rassurer les participants les plus lents",
         "À mesurer le temps des derniers",
         "À soigner les coureurs blessés",
-        "À faire courir les gens plus vite"
+        "À faire courir tout le monde beaucoup plus vite"
       ],
       "answer": 0,
       "why": "The poster promises that «Personne n'arrive derrière moi», and without this promise the man «ne se serait jamais inscrit»: slow runners dare to come because they will not be last. She walks and chats with him. She does not time, treat or push anyone."
@@ -555,7 +555,7 @@
       "question": "Pourquoi la physiothérapeute a-t-elle commandé ces jeux ?",
       "options": [
         "Pour rééduquer les mains de ses patients",
-        "Pour occuper les enfants qui attendent",
+        "Pour occuper les enfants dans la salle d'attente",
         "Pour les revendre dans un magasin",
         "Pour aider un artisan en difficulté"
       ],
@@ -648,58 +648,50 @@
       "type": "listen",
       "script": [
         {
-          "voice": "M",
-          "text": "Un examen de conduite obligatoire à quatre-vingts ans, madame Lavigne, vous êtes contre ?"
-        },
-        {
           "voice": "F",
-          "text": "Contre l'examen, non. Contre l'anniversaire, oui."
-        },
-        {
-          "voice": "M",
-          "text": "Avec l'âge, les réflexes baissent, tout de même."
-        },
-        {
-          "voice": "F",
-          "text": "Les miens aussi, je ne vais pas prétendre le contraire. Mais mon voisin a trente ans et trois accidents à son actif, et on le laissera tranquille pendant un demi-siècle."
-        },
-        {
-          "voice": "M",
-          "text": "Vous proposez donc de ne rien faire ?"
-        },
-        {
-          "voice": "F",
-          "text": "Vous me prêtez une paresse que je n'ai pas. Deux fautes graves, et hop, devant l'examinateur, qu'on ait vingt ans ou quatre-vingt-dix. J'y laisserais peut-être mon permis avant bien des gens de mon âge. Au moins, ce serait à cause de ma conduite, et pas de mes bougies."
+          "text": "La baignade reste permise, mais la mise à l'eau des bateaux est suspendue depuis ce matin au lac Sabran. Des moules zébrées ont été découvertes sous un quai, et une coque mal séchée suffit à les transporter ailleurs. Les propriétaires dont le bateau passe tout l'été dans l'eau, à quai, pourront continuer à naviguer. Les autres devront patienter jusqu'à l'ouverture d'une station de lavage, promise pour la mi-juillet. Les canots et les kayaks, que l'on croyait épargnés, sont soumis à la même règle. La municipalité sait que la saison touristique est compromise, mais elle rappelle que le lac voisin, qui avait attendu une année de trop, a dû fermer sa prise d'eau potable."
         }
       ],
-      "question": "Quelle est la position de cette femme ?",
+      "question": "Qui peut encore naviguer sur le lac ?",
       "options": [
-        "Convoquer les mauvais conducteurs, quel que soit leur âge",
-        "Laisser les conducteurs âgés décider eux-mêmes d'arrêter",
-        "Imposer l'examen, mais après quatre-vingt-dix ans",
-        "Supprimer l'examen, car l'âge ne change rien"
+        "Ceux dont le bateau reste à quai tout l'été",
+        "Ceux qui préfèrent le canot ou le kayak au moteur",
+        "Ceux qui lavent leur bateau avant de venir",
+        "Ceux qui arrivent du lac voisin"
       ],
       "answer": 0,
-      "why": "She wants a test after «Deux fautes graves», «qu'on ait vingt ans ou quatre-vingt-dix»: what counts is «ma conduite», not «mes bougies», her age. She is not against testing, and she rejects the idea of doing nothing as «une paresse que je n'ai pas». She admits that reflexes get slower: «Les miens aussi»."
+      "why": "The exception is for boats that spend «tout l'été dans l'eau, à quai»: their owners «pourront continuer à naviguer». Canoes and kayaks follow «la même règle» as other boats. The washing station will open only in «la mi-juillet», so washing does not help yet. The nearby lake is an example of waiting too long, and boats that come from another lake are the danger."
     },
     {
       "id": "q28",
       "type": "listen",
       "script": [
         {
+          "voice": "M",
+          "text": "Docteure Valois, les allergies augmentent chaque printemps parmi vos patients. Est-ce la faute de la pollution ?"
+        },
+        {
           "voice": "F",
-          "text": "Dans les musées, vous avez sûrement lu ces deux mots sur une étiquette : objet rituel. Le visiteur hoche la tête, il imagine des chants et des flammes. Je suis archéologue, et j'ai rédigé des dizaines de ces étiquettes. Un jour, une classe est venue voir mes trouvailles, dont une petite pierre percée, rituelle, naturellement. Une élève a levé la main : son père en avait de pareilles, pour tenir son filet au fond de l'eau. J'ai ri avec les autres, un peu moins fort. Ne pas savoir, cela fait partie du métier. Mais alors, écrivons-le. Depuis, trois de mes étiquettes disent : usage inconnu. Ce sont les seules devant lesquelles on s'arrête pour discuter."
+          "text": "Elle irrite, c'est vrai, mais elle n'a pas progressé ici depuis dix ans. Ce qui a changé, ce sont nos rues. Chez certains arbres, les plants femelles donnent des fruits, qui salissent les trottoirs. Pour économiser le nettoyage, la Ville n'a donc planté que des mâles. Or ce sont eux qui produisent le pollen."
+        },
+        {
+          "voice": "M",
+          "text": "Faut-il les abattre ?"
+        },
+        {
+          "voice": "F",
+          "text": "Surtout pas ! Leur ombre protège aussi mes patients. Je demande seulement que les prochains soient choisis avec un médecin autour de la table."
         }
       ],
-      "question": "Que critique cette archéologue ?",
+      "question": "Selon cette médecin, qu'est-ce qui explique surtout ces allergies ?",
       "options": [
-        "On cache son ignorance derrière des mots savants.",
-        "On montre au public trop d'objets ordinaires.",
-        "On oublie les croyances des peuples anciens.",
-        "On refuse de répondre aux questions des enfants."
+        "Un choix fait pour garder les trottoirs propres",
+        "Une pollution légère, mais présente toute l'année",
+        "La disparition des arbres qui donnaient de l'ombre",
+        "Le mauvais nettoyage des rues au printemps"
       ],
       "answer": 0,
-      "why": "She wrote «objet rituel» on a stone that was only a fishing weight, and concludes «Ne pas savoir, cela fait partie du métier», «Mais alors, écrivons-le»: the impressive label hid that nobody knew. She does not mind showing the stone, she only changes the label to «usage inconnu». Beliefs were added where there were none, not forgotten. The pupil spoke and was heard."
+      "why": "To save on cleaning, «Pour économiser le nettoyage», the city planted only male trees, and «ce sont eux qui produisent le pollen». Pollution irritates, but «elle n'a pas progressé ici depuis dix ans». The trees are still there and give shade. Nobody says that the streets are badly cleaned: the wish for clean pavements is where the problem started."
     },
     {
       "id": "q29",
@@ -754,49 +746,37 @@
       "script": [
         {
           "voice": "M",
-          "text": "À Port-Lanoix, on se plaignait sans cesse du carrefour de la gare : ni feux, ni lignes au sol, des piétons partout. On y passait au pas, en se cherchant des yeux. La Ville a fini par le refaire. C'est large, c'est clair, chacun sait exactement où est sa place, et les habitants me disent combien ils s'y sentent tranquilles. Je les crois. J'ai aussi le nombre d'accidents sous les yeux : deux l'an dernier, neuf cette année. Les travaux sont irréprochables, et je ne regrette pas la boue d'autrefois. Mais cette peur dont on se plaignait faisait un travail que personne n'avait remarqué. On l'a supprimée sans lui chercher de remplaçant."
+          "text": "Passons au cas de Grand-Sable. La mer avançait sur le village. On a donc élevé un mur de béton et, derrière ce mur, les maisons n'ont plus bougé. Si l'on arrête l'étude là, l'ouvrage est un succès. Élargissons la carte. Une falaise qui s'use n'est pas seulement une perte : elle fournit du sable, que le courant dépose plus loin. Privée de cet apport, la plage du village voisin, au sud, a perdu la moitié de sa largeur en huit ans. Ses habitants réclament maintenant leur mur. Je ne dis pas qu'il fallait abandonner Grand-Sable. Je dis qu'une côte ne s'étudie jamais commune par commune."
         }
       ],
-      "question": "Comment cet urbaniste explique-t-il les accidents ?",
+      "question": "Que veut démontrer ce conférencier ?",
       "options": [
-        "Les gens, rassurés, font moins attention.",
-        "Les travaux ont été mal réalisés.",
-        "Les piétons ne savent pas où passer.",
-        "Les habitants craignent le nouveau carrefour."
+        "Une protection locale peut déplacer le problème.",
+        "Un mur mal construit aggrave les dégâts de la mer.",
+        "Il aurait fallu laisser la mer détruire Grand-Sable.",
+        "Chaque village devrait avoir son propre mur."
       ],
       "answer": 0,
-      "why": "People used to cross slowly, «en se cherchant des yeux»; that fear «faisait un travail que personne n'avait remarqué», and it is gone. The building work is «irréprochables», everyone knows «exactement où est sa place», and the residents feel «tranquilles», not afraid."
+      "why": "The wall saved the houses, but it kept back the sand that the current «dépose plus loin», and the next village's beach «a perdu la moitié de sa largeur». The wall was not badly built: its houses «n'ont plus bougé». He rules out giving up the village: «Je ne dis pas qu'il fallait abandonner Grand-Sable». The neighbours want a wall, but for him a coast is not studied «commune par commune»."
     },
     {
       "id": "q31",
       "type": "listen",
       "script": [
         {
-          "voice": "M",
-          "text": "Deux ans après votre dernière descente à ski, qu'est-ce qui vous manque ? Les médailles ?"
-        },
-        {
           "voice": "F",
-          "text": "Elles sont dans une boîte à chaussures. Ma nièce joue avec."
-        },
-        {
-          "voice": "M",
-          "text": "Les voyages, alors ?"
-        },
-        {
-          "voice": "F",
-          "text": "J'ai vu trente pays, c'est-à-dire trente pistes et trente hôtels. Non, vous allez rire. Pendant quinze ans, on m'a dit à quelle heure me lever, quoi manger, quand être fatiguée. Je rêvais de liberté. Je l'ai eue. Au bout d'un mois, je suis restée vingt minutes au supermarché devant les yogourts, incapable d'en prendre un. On nous prépare à perdre une course, et même à nous blesser. Mais un mardi matin où personne ne vous attend, aucun entraîneur ne m'en avait parlé."
+          "text": "Voici les règles du prêt d'instruments à l'école de musique. Le prêt est gratuit, mais les parents doivent assurer l'instrument avant de l'emporter. Tous les instruments reviennent à l'école le vingt juin, y compris ceux des élèves déjà inscrits pour l'automne : nous les faisons réviser pendant les vacances. Une exception est prévue pour ceux qui participent au stage d'orchestre du mois d'août. Ils peuvent garder le leur jusqu'à la fin du stage, s'ils nous remettent leur confirmation avant le premier juin. Les élèves qui quittent l'école peuvent acheter leur instrument, mais seulement après la révision, donc en septembre."
         }
       ],
-      "question": "Qu'est-ce qui a été difficile pour elle après sa carrière ?",
+      "question": "Qui peut garder son instrument en juillet ?",
       "options": [
-        "Devoir décider seule de sa vie quotidienne",
-        "Renoncer aux voyages et aux médailles",
-        "Se remettre d'une grave blessure",
-        "Suivre des règles trop strictes"
+        "Un élève inscrit au stage d'orchestre",
+        "Un élève déjà inscrit pour l'automne",
+        "Un élève qui veut acheter le sien",
+        "Un élève dont les parents sont assurés"
       ],
       "answer": 0,
-      "why": "For fifteen years others decided for her, «quoi manger, quand être fatiguée»; once free, she stood in front of the yogurts «incapable d'en prendre un». The medals are in «une boîte à chaussures» and she saw only slopes and hotels, so she misses neither. Athletes are prepared for injuries, and the strict rules are what she misses."
+      "why": "All instruments come back on the twentieth of June, with one exception: pupils who take part in «stage d'orchestre du mois d'août» keep theirs «jusqu'à la fin du stage». Being «déjà inscrits pour l'automne» changes nothing. A pupil can buy the instrument only «en septembre». Insurance is asked of every family from the start."
     },
     {
       "id": "q32",
@@ -848,7 +828,7 @@
         "Les horaires découragent ceux qui travaillent.",
         "Il faut verser une somme aux donneurs.",
         "La générosité des gens a diminué.",
-        "Les retraités devraient donner davantage."
+        "Les retraités devraient donner leur sang plus souvent."
       ],
       "answer": 0,
       "why": "He lost «une matinée de salaire», and she exclaims at the hour. When she suggests that the door be «ouverte le soir», he answers «Là, je vous suis». They still disagree about money: he wants his «vingt dollars», she tells him «Gardez-les». Neither says that people are less generous or that retired people should give more."
@@ -859,18 +839,18 @@
       "script": [
         {
           "voice": "M",
-          "text": "Autrefois, pour ouvrir mon atelier, j'aurais dû voir quatre bureaux. On a simplifié tout cela : il existe désormais un guichet unique. J'y ai été reçu par une dame charmante, dans un fauteuil très confortable. Elle a ouvert un seul dossier et m'a remis une seule feuille. Sur cette feuille figuraient quatre adresses. J'ai donc fait le tour, j'ai raconté quatre fois mon projet, et je suis revenu au guichet, où l'on m'a demandé si l'accueil m'avait satisfait. Très satisfait, ai-je répondu, et c'était la vérité. Il paraît que ma réponse figure dans le rapport de cette année, au chapitre des réussites. Je ne me plains pas. J'y ai au moins gagné un fauteuil."
+          "text": "Un camion sur cinq roule au-delà des heures permises : c'est le constat d'une enquête menée cet hiver sur la route du Nord. On pouvait soupçonner des patrons trop pressés. Or la plupart des dépassements durent moins de quarante minutes, en soirée. Un chiffre éclaire ce résultat : entre Valmont et la frontière, il existe cent dix places de repos pour quatre cents camions. À vingt heures, tout est plein. Le conducteur continue donc, faute d'endroit où s'arrêter. Le ministère avait annoncé pour mars des amendes plus lourdes. Il n'y a pas renoncé, mais il étudie maintenant les plans de deux nouvelles aires."
         }
       ],
-      "question": "Que pense cet homme de la réforme ?",
+      "question": "D'après ce reportage, que peut-on penser des amendes plus lourdes ?",
       "options": [
-        "Elle n'a changé que les apparences.",
-        "Elle lui a vraiment simplifié la tâche.",
-        "Elle a rendu l'accueil plus froid.",
-        "Elle l'a convaincu, malgré un début difficile."
+        "Elles laisseraient intacte la vraie cause du problème.",
+        "Elles feraient vite baisser les infractions.",
+        "Elles puniraient enfin les patrons trop pressés.",
+        "Elles ont été abandonnées par le ministère."
       ],
       "answer": 0,
-      "why": "The single sheet of the single counter listed «quatre adresses», so he visited as many offices as before; all he gained is «un fauteuil». He is ironic when he says «On a simplifié tout cela». The welcome was good, with «une dame charmante», and his «Très satisfait» is about that welcome only, not about the reform."
+      "why": "Drivers go on because there is nowhere to stop, «faute d'endroit où s'arrêter»: a heavier fine would not create a single parking place. The bosses were only a first suspicion, and the short overruns late in the evening point elsewhere. The ministry has not dropped the fines («Il n'y a pas renoncé»), but it is now looking at «deux nouvelles aires»."
     },
     {
       "id": "q34",
@@ -897,127 +877,123 @@
       "script": [
         {
           "voice": "M",
-          "text": "Ma tante rangeait son salaire dans des enveloppes : le loyer, l'épicerie, les vacances. Un hiver, sa voiture est tombée en panne. Elle a emprunté de quoi la réparer, à un taux que je n'ose pas vous dire, alors que l'enveloppe des vacances débordait. Y toucher ? Jamais ! C'était l'argent du soleil. J'étais étudiant en économie, et j'ai ri pendant tout le repas. Le soir même, j'ai regardé mes comptes. J'avais mille dollars de côté pour un voyage, et une carte de crédit que je remboursais depuis un an, par petits morceaux. Je n'avais pas d'enveloppes, moi, j'étais moderne. Ouvrez donc vos comptes ce soir, et vous rirez peut-être moins fort."
+          "text": "Un drone livrerait les médicaments sur l'île en douze minutes. Le bateau met deux heures, quand il part."
+        },
+        {
+          "voice": "F",
+          "text": "Et quand il ne part pas, on s'en passe trois jours. Pour les urgences, je signe tout de suite."
+        },
+        {
+          "voice": "M",
+          "text": "Le conseil propose de remplacer aussi la tournée du mardi. On économiserait un tiers du budget."
+        },
+        {
+          "voice": "F",
+          "text": "Le mardi, je n'apporte pas seulement des boîtes. Monsieur Roy prenait ses comprimés en double : je l'ai vu en ouvrant son armoire."
+        },
+        {
+          "voice": "M",
+          "text": "On peut téléphoner aux patients."
+        },
+        {
+          "voice": "F",
+          "text": "Il m'aurait répondu que tout allait bien, et il l'aurait cru."
+        },
+        {
+          "voice": "M",
+          "text": "Vous voulez donc payer les deux ?"
+        },
+        {
+          "voice": "F",
+          "text": "Oui, le drone les jours de tempête, l'infirmière les autres jours. Une semaine d'hôpital coûte plus cher."
         }
       ],
-      "question": "Pourquoi cet économiste parle-t-il de sa tante ?",
+      "question": "Quelle est la position de l'infirmière sur les drones ?",
       "options": [
-        "Pour illustrer une erreur très répandue",
-        "Pour recommander une méthode d'épargne",
-        "Pour montrer l'utilité de ses études",
-        "Pour dénoncer les prêts trop chers"
+        "Les accepter, mais garder ses visites",
+        "Les refuser, car ils coûtent trop cher",
+        "Les utiliser, mais seulement le mardi",
+        "Les remplacer par des appels aux patients"
       ],
       "answer": 0,
-      "why": "His aunt borrowed while «l'enveloppe des vacances débordait»; then he found that he was doing the same, with savings for a trip and a card debt, and he expects his listeners to find it too: «vous rirez peut-être moins fort». He does not recommend the envelopes, which led her to a bad loan. His studies only made him laugh, and the high rate is a detail."
+      "why": "For emergencies she agrees at once, «je signe tout de suite», but on Tuesdays she brings more than boxes: she noticed a patient's mistake «en ouvrant son armoire». So she wants both. Cost is the man's argument, and she answers it. Tuesday is the round she wants to keep for herself, and phone calls are his idea, which she rejects: the patient would have said «que tout allait bien»."
     },
     {
       "id": "q36",
       "type": "listen",
       "script": [
         {
-          "voice": "M",
-          "text": "Madame la mairesse, la maternité de votre ville fermera en septembre. Le ministère promet un hôpital à moins de quarante minutes pour tout le monde."
-        },
-        {
           "voice": "F",
-          "text": "J'ai lu cela, oui. C'est un très beau document."
-        },
-        {
-          "voice": "M",
-          "text": "Vous contestez ce chiffre ?"
-        },
-        {
-          "voice": "F",
-          "text": "Pas du tout. Nous avons refait le trajet nous-mêmes, au mois de juin : trente-huit minutes, et un paysage magnifique."
-        },
-        {
-          "voice": "M",
-          "text": "Alors, où est le problème ?"
-        },
-        {
-          "voice": "F",
-          "text": "J'ai simplement demandé au ministère à quelle date il avait sorti son chronomètre. En attendant sa réponse, j'ai invité ses experts à refaire la route avec nous. Nous paierons l'essence, et même le repas. Je leur ai proposé le mois de février. Curieusement, ils préfèrent me parler au téléphone."
+          "text": "Nos chambres froides contiennent neuf mille variétés de blé, d'orge et de haricots. On les présente souvent comme une assurance contre l'avenir. L'expression m'inquiète. Une graine congelée reste telle qu'elle était le jour de son arrivée. Dans les champs, le climat, les insectes et les maladies changent sans elle. La variété que l'on ressèmera dans cinquante ans aura donc cinquante ans de retard. Là où des paysans la ressèment chaque année, au contraire, la plante s'ajuste. Faut-il fermer nos congélateurs ? Personne n'y songe : ils ont déjà sauvé des récoltes. Mais un budget qui irait tout entier au froid oublierait les champs."
         }
       ],
-      "question": "Que laisse entendre la mairesse ?",
+      "question": "Selon la conférencière, quelle est la limite de la conservation par le froid ?",
       "options": [
-        "L'hiver, le trajet sera bien plus long.",
-        "Le ministère a inventé ce chiffre.",
-        "Le voyage coûtera trop cher aux familles.",
-        "La maternité restera finalement ouverte."
+        "Les plantes n'évoluent plus avec leur milieu.",
+        "Les graines finissent par mourir.",
+        "Les variétés conservées sont trop peu nombreuses.",
+        "Les appareils consomment trop d'énergie."
       ],
       "answer": 0,
-      "why": "She asks «à quelle date» the drive was timed and invites the experts in «février»: the figure holds in June, not on winter roads. She does not say that it is false, «Pas du tout», since she found «trente-huit minutes» herself. Paying for petrol is part of her invitation, not a complaint about cost, and nothing suggests that the closing is cancelled."
+      "why": "A frozen seed «reste telle qu'elle était le jour de son arrivée», so it will come back «cinquante ans de retard» behind the climate and the diseases, while in the fields «la plante s'ajuste». She doesn't say that the seeds die: they «ont déjà sauvé des récoltes». The collection is large, «neuf mille variétés», and energy is never mentioned."
     },
     {
       "id": "q37",
       "type": "listen",
       "script": [
         {
+          "voice": "F",
+          "text": "Étienne Marchal, contre le papillon qui ravage les vignes, vous avez lâché de minuscules guêpes dans vingt domaines. Les dégâts ont diminué de moitié. C'est gagné ?"
+        },
+        {
           "voice": "M",
-          "text": "Les visiteurs que je loge à la ferme me demandent de l'authentique. Alors, avant leur arrivée, je gare le tracteur neuf derrière la grange et je ressors la charrette de mon grand-père. Le pain vient de la boulangerie, mais je le sers sur une vieille planche, et il paraît que cela change le goût. Vous trouvez que je triche ? Un matin, je les ai reçus comme nous vivons : debout, la radio allumée, en parlant du prix de l'essence. Un visiteur, très poli, m'a demandé à quelle heure commençait la vraie vie de la ferme. J'ai eu un peu honte, sans savoir pour qui. Depuis, la charrette est revenue devant la porte. On la photographie beaucoup."
+          "text": "En moyenne, oui. Mais dans six domaines, il ne s'est rien passé."
+        },
+        {
+          "voice": "F",
+          "text": "Il n'y en avait pas assez ?"
+        },
+        {
+          "voice": "M",
+          "text": "C'est l'avis de l'entreprise qui les vend. Or ces six domaines en avaient reçu autant que les autres. Seulement, ils sont sur les hauteurs, où le printemps arrive dix jours plus tard. Une guêpe vit une semaine : les nôtres étaient mortes avant l'arrivée des papillons."
+        },
+        {
+          "voice": "F",
+          "text": "Que dites-vous aux vignerons, alors ?"
+        },
+        {
+          "voice": "M",
+          "text": "Posez des pièges, regardez-les chaque matin, et ne commandez rien tant qu'ils sont vides."
         }
       ],
-      "question": "Qu'est-ce que cet homme a compris au sujet de ses visiteurs ?",
+      "question": "Que recommande ce biologiste aux vignerons ?",
       "options": [
-        "Ils cherchent une image, pas sa vie réelle.",
-        "Ils se moquent de ses vieux objets.",
-        "Ils savent reconnaître un produit authentique.",
-        "Ils voudraient participer aux travaux."
+        "Attendre les papillons pour lâcher les guêpes",
+        "Lâcher davantage de guêpes sur les hauteurs",
+        "Lâcher les guêpes dès le début du printemps",
+        "Remplacer les guêpes par des pièges"
       ],
       "answer": 0,
-      "why": "When he showed them how he really lives, «debout, la radio allumée», a visitor asked when «la vraie vie de la ferme» would begin; so he put the old cart back. They like the old objects, «On la photographie beaucoup». They cannot tell what is authentic, since bread from the bakery tastes different to them on «une vieille planche». Nobody asks to work."
+      "why": "On the high ground the wasps «étaient mortes avant l'arrivée des papillons»: they came too early. So he tells growers to order nothing while the traps «sont vides», that is, until the first moths appear. More wasps is the seller's idea, but those estates had received «autant que les autres». The traps show when to act; they don't replace the wasps."
     },
     {
       "id": "q38",
       "type": "listen",
       "script": [
         {
-          "voice": "F",
-          "text": "Mon garçon a marqué douze buts cette saison, et samedi, il a passé la moitié du match sur le banc."
-        },
-        {
           "voice": "M",
-          "text": "Comme les autres. Chez nous, chaque enfant joue le même nombre de minutes."
-        },
-        {
-          "voice": "F",
-          "text": "On a perdu, à cause du petit qui tient à peine sur ses patins."
-        },
-        {
-          "voice": "M",
-          "text": "Émile. Il s'appelle Émile."
-        },
-        {
-          "voice": "F",
-          "text": "Je n'ai rien contre Émile. Mais un entraîneur est là pour gagner, non ?"
-        },
-        {
-          "voice": "M",
-          "text": "Il y a trois ans, un père m'a dit la même chose, ici même. Il en avait assez de perdre à cause d'un nouveau qui jouait en regardant ses pieds."
-        },
-        {
-          "voice": "F",
-          "text": "Et vous avez répondu quoi ?"
-        },
-        {
-          "voice": "M",
-          "text": "Que le nouveau avait besoin de glace, comme les autres. Sa mère était assise derrière nous, et elle m'a remercié."
-        },
-        {
-          "voice": "F",
-          "text": "Je m'en souviens. Vous auriez pu commencer par là."
+          "text": "Voici nos conclusions sur la panne du centre d'appels d'urgence, le trois mai. Pendant deux heures, aucun appel n'a abouti. Une pelleteuse avait coupé un câble, c'est établi. L'équipe du chantier avait pourtant toutes les autorisations, et ce genre de coupure arrive chaque année. C'est bien pour cela que le centre paie deux lignes, à deux fournisseurs différents. Nous avons donc cherché pourquoi la seconde n'avait pas pris le relais. Elle passait dans la même tranchée que la première. Aucun des deux fournisseurs ne le savait, et le centre n'avait jamais posé la question. La réparation, elle, a été rapide. Nous demandons que le trajet exact des lignes soit désormais vérifié avant toute signature."
         }
       ],
-      "question": "Que rappelle l'entraîneur à cette mère ?",
+      "question": "D'après la commission, qu'est-ce qui a rendu cette panne possible ?",
       "options": [
-        "Son enfant a profité de la même règle.",
-        "Elle s'est déjà plainte il y a trois ans.",
-        "Un père a retiré son enfant de l'équipe.",
-        "Émile a marqué des buts, lui aussi."
+        "Deux lignes qui suivaient le même chemin",
+        "Un chantier ouvert sans autorisation",
+        "Un centre qui n'avait qu'une seule ligne",
+        "Un fournisseur trop lent à réparer"
       ],
       "answer": 0,
-      "why": "The coach speaks of the beginner's mother, and this woman answers «Je m'en souviens»: she is that mother, and her boy, «un nouveau qui jouait en regardant ses pieds», got his ice time thanks to the rule she now attacks. The person who complained three years ago was «un père», not she, and we are not told that he left. The twelve goals are her boy's, not Émile's."
+      "why": "The centre pays for two lines so that one can replace the other, but the second «passait dans la même tranchée que la première», so one cut stopped both. The digger is only the trigger: its team had «toutes les autorisations», and such cuts happen «chaque année». The repair «a été rapide»."
     },
     {
       "id": "q39",

@@ -1,6 +1,6 @@
 {
   "id": "m16-l2",
-  "minutes": 35,
+  "minutes": 36,
   "steps": [
     {
       "id": "e1",
@@ -105,7 +105,7 @@
       "options": [
         "Le laboratoire l'affirme, mais ce n'est pas confirmé.",
         "Des chercheurs indépendants viennent de le vérifier.",
-        "Le traitement n'a encore été essayé sur personne.",
+        "Le laboratoire y croit, mais n'a encore rien essayé.",
         "Le journaliste conseille ce traitement à ses lecteurs."
       ],
       "answer": 0,
@@ -164,6 +164,20 @@
       ],
       "answer": 0,
       "why": "The quotation marks hold «abîme le cerveau» at a distance, and «l'étude ne dit rien de tel» rejects it. The target is whoever wrote that headline. The researchers are defended here, not criticised, and the manufacturers never appear."
+    },
+    {
+      "id": "c8",
+      "type": "choice",
+      "prompt": "Quelle question ce paragraphe laisse-t-il sans réponse ?",
+      "context": "Les volontaires guidés par la voix sont arrivés six minutes plus tôt, en moyenne. On a ensuite demandé à tous de revenir au point de départ, sans aucune aide. Cette fois, les porteurs de plan l'ont largement emporté : huit sur dix ont retrouvé leur chemin, contre cinq sur dix dans l'autre groupe.",
+      "options": [
+        "Pourquoi le plan aide à mieux retenir le chemin",
+        "Quel groupe a mis le moins de temps à l'aller",
+        "Quel groupe a le mieux réussi le trajet du retour",
+        "Si les volontaires ont reçu de l'aide au retour"
+      ],
+      "answer": 0,
+      "why": "This is the result paragraph: who was faster («les volontaires guidés par la voix»), who found the way back («les porteurs de plan») and how («sans aucune aide»). It gives no cause. In the article, the authors' explanation comes in the next paragraph."
     },
     {
       "id": "e3",
@@ -233,12 +247,12 @@
       "question": "Que pense l'auteur de l'emploi de cet appareil dans les archives ?",
       "options": [
         "Il peut aider à fixer des priorités, pas trancher seul.",
-        "Il est assez fiable pour remplacer l'ancienne méthode.",
+        "Il fait des erreurs, mais il peut remplacer l'ancienne méthode.",
         "Il se trompe trop souvent pour rendre le moindre service.",
         "Il ne devrait intéresser personne avant le nouvel essai."
       ],
       "answer": 0,
-      "why": "The last lines give both halves: the machine «ne saurait décider seule», but it can «dire par où commencer». The options about replacing the old method or being useless each keep only one half. The writer understands the impatience: «on comprend leur impatience»."
+      "why": "The last lines give both halves: the machine «ne saurait décider seule», but it can «dire par où commencer». So it can't replace the old method, and it is not useless either. The writer understands the impatience: «on comprend leur impatience»."
     },
     {
       "id": "c6",
@@ -262,12 +276,12 @@
       "question": "Que veut faire comprendre l'auteur par sa dernière phrase ?",
       "options": [
         "L'effort pour se comprendre devrait être partagé.",
-        "Les cours de prononciation coûtent bien trop cher.",
+        "Les cours de prononciation sont utiles, mais bien trop chers.",
         "Dix minutes suffisent pour perdre son accent.",
         "Les collègues refusent d'écouter les nouveaux venus."
       ],
       "answer": 0,
-      "why": "Firms pay so that newcomers «corrigent» their accent, but nobody offers listening practice «à leurs collègues». The contrast says who else could make an effort. The ten minutes concern the listener, not the accent, and the text accuses nobody of refusing."
+      "why": "Firms pay so that newcomers «corrigent» their accent, but nobody offers listening practice «à leurs collègues». The contrast says who else could make an effort. The ten minutes concern the listener, not the accent, and the text never says that the courses cost too much or that anyone refuses to listen."
     },
     {
       "id": "c7",

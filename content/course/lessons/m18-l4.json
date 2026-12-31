@@ -1,6 +1,6 @@
 {
   "id": "m18-l4",
-  "minutes": 45,
+  "minutes": 60,
   "steps": [
     {
       "id": "e1",
@@ -204,7 +204,7 @@
       "type": "tip",
       "title": "Before you start the paper",
       "body": [
-        "Find a quiet place and keep about 20 minutes free: the paper itself, then a little time to breathe. Do the three tasks one after the other, without playing them back in between.",
+        "Find a quiet place and keep about 20 minutes free: the paper itself, then a little time to breathe. Do the three tasks one after the other, without playing them back in between. After them, three written answers to compare will help you judge your own.",
         "The city project in task 2 is invented. Here each task lasts about as long as in the exam, with the examiner's words included, so you have less for each answer than in the other lessons: 15 seconds in task 1, which is two or three sentences. The clock moves on by itself. In the exam a person listens to you and leads the exchange, so its rhythm will be less regular.",
         "Take the 2 minutes of preparation in task 2 and none in the other tasks. If you lose your words, say so in French and go on. Do not start again, because in front of an examiner you have to carry on."
       ]
@@ -255,7 +255,7 @@
         "When I hesitated, I used French words, not silence",
         "I did not recite a text I knew by heart"
       ],
-      "modelAnswer": "1. Bonjour. Je m'appelle Irina, j'ai trente-six ans, et je vis à Gatineau avec mon mari et nos jumeaux. Je travaille comme comptable dans une petite entreprise de transport.\n\n2. Ce qui me plaît, c'est de résoudre des énigmes. Quand deux chiffres ne correspondent pas, je cherche, et je finis toujours par trouver. Mes collègues m'appellent d'ailleurs la détective.\n\n3. J'ai commencé avec des chansons, puis j'ai suivi des cours du soir pendant un an. Mais c'est en parlant avec les parents d'élèves que j'ai vraiment progressé.\n\n4. Ma grand-mère, tout de suite. Elle a appris à lire à cinquante ans, avec les livres de ses enfants. Quand je me décourage, je pense à elle.\n\n5. Oui, un petit parc au bord de la rivière. J'y vais le dimanche matin, avant que la famille se réveille, et je regarde passer les bateaux.\n\n6. Nous aimerions acheter une maison d'ici deux ans. En attendant, je compte passer un examen professionnel, ce qui me permettrait de changer de poste."
+      "modelAnswer": "1. Bonjour. Je m'appelle Irina, j'ai trente-six ans, et je vis à Gatineau avec mon mari et nos jumeaux. Je travaille comme comptable dans une petite entreprise de transport.\n\n2. Ce qui me plaît, c'est de chercher. Quand deux chiffres ne correspondent pas, je vérifie tout, et je finis toujours par trouver l'erreur. Mes collègues m'appellent la détective.\n\n3. J'ai commencé avec des chansons, puis j'ai suivi des cours du soir pendant un an. Mais c'est en parlant avec les parents d'élèves que j'ai vraiment progressé.\n\n4. Ma grand-mère, tout de suite. Elle a appris à lire à cinquante ans, avec les livres de ses enfants. Quand je me décourage, je pense à elle.\n\n5. Oui, un petit parc au bord de la rivière. J'y vais le dimanche matin, avant que la famille se réveille, et je regarde passer les bateaux.\n\n6. Nous aimerions acheter une maison d'ici deux ans. En attendant, je compte passer un examen professionnel, ce qui me permettrait de changer de poste."
     },
     {
       "id": "s2",
@@ -364,14 +364,110 @@
         "I came back to my own argument at least twice",
         "I ended on a finished conclusion"
       ],
-      "modelAnswer": "1. En partie seulement, à mon avis. Nous avons tous une part de responsabilité, mais cette part n'est pas la même pour tout le monde. Bien sûr, c'est moi qui décide de marcher ou de prendre l'ascenseur. Personne ne peut le faire à ma place. Mais nos choix dépendent beaucoup de notre vie. Prenons l'exemple de mon beau-frère. Il conduit un camion la nuit, il dort mal, et à trois heures du matin, il ne trouve que des sandwichs et des boissons sucrées. Il sait très bien ce qu'il devrait manger. Ce n'est pas la volonté qui lui manque, c'est une cuisine ouverte. Voilà ma première raison : on ne choisit bien que quand on a vraiment le choix.\n\n2. Je lui dis qu'elle n'y est pour rien, et je le pense sincèrement. Une maladie peut venir de la famille, du travail, ou du hasard. J'ai une amie sportive, qui n'a jamais fumé, et qui a appris à trente ans qu'elle avait une maladie du cœur. Autour d'elle, on cherchait une explication. Ces remarques lui ont fait plus de mal que le traitement. C'est justement pour ça que j'ai dit « en partie ». Être responsable, ce n'est pas être coupable. On peut prendre soin de soi et tomber malade quand même.\n\n3. L'État, sans hésiter, et cela m'amène à ma deuxième raison. Les décisions collectives changent la vie de millions de gens d'un seul coup. Quand on a interdit de fumer dans les restaurants, beaucoup de clients ont protesté, puis la plupart s'y sont habitués. Aucun conseil individuel n'aurait eu le même effet. De la même façon, si on construit des trottoirs et des pistes cyclables, les habitants bougent davantage sans même y penser. Il faut donc que l'État ouvre le chemin. Ensuite, et ensuite seulement, c'est à chacun de marcher.\n\n4. Non, je ne crois pas. Vous craignez que les autres paient pour lui, et je comprends cette objection, car les soins coûtent cher à tout le monde. Mais où est-ce qu'on s'arrêterait ? Il faudrait aussi faire payer celui qui skie et celui qui mange trop salé. On finirait par surveiller tout le monde. En plus, un malade qui a peur de la facture attend, et il arrive à l'hôpital dans un état plus grave. J'en reviens à mon idée : mieux vaut aider ce fumeur à arrêter que le punir.\n\n5. Pas toujours, je l'avoue. Je marche beaucoup, mais je dors trop peu, et l'hiver dernier, j'ai repoussé trois fois un rendez-vous chez le dentiste. C'est bien la preuve que la volonté ne suffit pas.\n\n6. Pour conclure, je dirais que notre santé est une responsabilité partagée. Chacun fait sa part, mais la société doit rendre cette part possible. J'aimerais qu'on demande moins souvent aux malades ce qu'ils ont fait, et plus souvent ce dont ils ont besoin."
+      "modelAnswer": "1. En partie seulement, à mon avis. Bien sûr, c'est moi qui décide de marcher ou de prendre l'ascenseur, et personne ne peut le faire à ma place. Mais nos choix dépendent beaucoup de notre vie. Prenons l'exemple de mon beau-frère. Il conduit un camion la nuit et il dort mal. À trois heures du matin, il ne trouve que des sandwichs et des boissons sucrées. Il sait très bien que ce n'est pas bon pour lui, mais tout est fermé. C'est ma première raison : pour faire de bons choix, il faut avoir le choix, et ce n'est pas le cas de tout le monde.\n\n2. Je lui dis qu'elle n'y est pour rien. Une maladie peut venir de la famille, du travail ou du hasard. J'ai une amie très sportive, qui n'a jamais fumé. À trente ans, elle a appris qu'elle avait une maladie du cœur. Autour d'elle, les gens cherchaient une explication : est-ce qu'elle mangeait mal ? Est-ce qu'elle travaillait trop ? Ça lui a fait beaucoup de peine. C'est pour ça que j'ai dit « en partie ». On peut faire attention et tomber malade quand même.\n\n3. L'État, je crois, et cela m'amène à ma deuxième raison. Une décision de l'État change la vie de beaucoup de gens en même temps. Quand on a interdit de fumer dans les restaurants, par exemple, beaucoup de clients n'étaient pas contents, puis la plupart se sont habitués. Un conseil donné à une seule personne n'a pas le même effet. C'est pareil pour les pistes cyclables : si on en construit, les gens bougent plus. Il faut donc que l'État commence. Ensuite, c'est à chacun de faire sa part.\n\n4. Non, je ne crois pas. Je comprends cette objection, parce que les soins coûtent cher à tout le monde. Mais où est-ce qu'on s'arrête ? Après le fumeur, il faudrait faire payer celui qui fait du ski, et celui qui mange trop de sel. En plus, un malade qui a peur de la facture attend trop longtemps, et il arrive à l'hôpital dans un état plus grave. J'en reviens à mon idée : il vaut mieux aider ce fumeur à arrêter que de le punir.\n\n5. Pas toujours, je l'avoue. Je marche beaucoup, mais je dors trop peu, et l'hiver dernier, j'ai annulé trois fois un rendez-vous chez le dentiste. C'est bien la preuve que la volonté ne suffit pas.\n\n6. Pour conclure, je dirais que la santé est une responsabilité partagée. Chacun doit faire sa part, mais la société doit nous aider à la faire. Je ne prétends pas avoir toutes les réponses, mais je suis sûre qu'on peut aider les malades sans les juger."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "Three answers compared: below the target",
+      "body": [
+        "Before you judge your own recording, train your ear on task 2, the citizens' committee. You will read what three people might say after the examiner's second, third and fourth replies. The course wrote them to show three levels. They are not real candidates' answers, no examiner has marked them, and we give them no mark. The target is 10 to 11 out of 20, and saying where an answer stands is our own judgement.",
+        "The examiner says three things. One: «Le comité visite la gare, écoute des spécialistes, puis propose ses idées à la mairie. Ça vous tente ?» Two: «C'est ouvert à presque tous les adultes qui habitent ici. C'est votre cas ?» Three: «Il y a une réunion par mois jusqu'à l'été, en général le soir. Ça vous irait ?»",
+        "The first candidate is below the target. After the visits and the specialists: «Oui. Qui peut participer ?» After «presque tous les adultes»: «Oui. C'est quand, les réunions ?» After the monthly meetings: «Oui, ça va. Tu peux me dire combien ça coûte ? Et… comment je peux inscrire ?»",
+        "Every question can be understood, and the subjects come in the right order. But this is a list read aloud. «Oui» is the only reaction. The two loose ends, «presque tous» and «en général», go by without a question. At this speed, the exchange is over long before its three and a half minutes.",
+        "«Tu peux me dire» is correct French, but wrong here: the person works at the town hall, and nothing in the task suggests a friend. «Comment je peux inscrire» lacks its pronoun, so the examiner may wonder who is to be registered."
+      ],
+      "examples": [
+        {
+          "fr": "Pourriez-vous me dire combien ça coûte ?",
+          "en": "Could you tell me how much it costs?",
+          "note": "Not «tu peux»: «vous» with an official you do not know"
+        },
+        {
+          "fr": "Comment est-ce que je peux m'inscrire ?",
+          "en": "How can I sign up?",
+          "note": "Not «comment je peux inscrire»: «s'inscrire» needs «me»"
+        }
+      ]
+    },
+    {
+      "id": "e4",
+      "type": "explain",
+      "title": "Three answers compared: at the target",
+      "body": [
+        "The second candidate is about at the target. After the visits and the specialists: «Oui, ça m'intéresse beaucoup, parce que j'habite à côté. Les spécialistes, ce sont des architectes ? Et qui peut participer au comité ?» After «presque tous les adultes»: «Oui, j'habite ici depuis trois ans. Mais vous avez dit presque tous. Qui ne peut pas participer ? Et aussi, je voudrais savoir quand est-ce que sont les réunions.» After the monthly meetings: «Le soir, c'est bien pour moi, mais parfois, je travaille tard. Si je ne peux pas venir à une réunion, est-ce que c'est grave ? Et… est-ce que il faut payer quelque chose ?»",
+        "Each turn has the three moves: a reaction with a reason, «parce que j'habite à côté»; a follow-up on a word just heard, «vous avez dit presque tous»; then the next subject. The follow-up about missing a meeting comes from the candidate's own life, so it sounds real.",
+        "The links are simple, «et» and «et aussi», and most questions are short. Two mistakes remain: «quand est-ce que sont les réunions», after «je voudrais savoir», and «est-ce que il». The examiner can answer every question at once, and that is what the task needs."
+      ],
+      "examples": [
+        {
+          "fr": "Je voudrais savoir quand ont lieu les réunions.",
+          "en": "I would like to know when the meetings take place.",
+          "note": "No «est-ce que» inside another sentence"
+        },
+        {
+          "fr": "Est-ce qu'il faut payer quelque chose ?",
+          "en": "Is there anything to pay?",
+          "note": "Not «est-ce que il»: elision before a vowel"
+        }
+      ]
+    },
+    {
+      "id": "e5",
+      "type": "explain",
+      "title": "Three answers compared: above the target",
+      "body": [
+        "The third candidate is clearly above the target. After the visits and the specialists: «Énormément, d'autant que je passe devant cette gare tous les matins ! Vous parlez de spécialistes : y aura-t-il aussi d'anciens employés de la gare ? Et au fait, qui peut poser sa candidature ?» After «presque tous les adultes»: «C'est mon cas, oui. Seulement, votre petit presque m'intrigue : à qui fermez-vous la porte ? Et une fois qu'on est choisi, à quoi ressemble le calendrier ?» After the monthly meetings: «En général, oui, mais il m'arrive de finir tard. Supposons que je manque une séance : est-ce que je pourrais envoyer mon avis par écrit ? Et côté frais, y a-t-il quelque chose à prévoir ?»",
+        "The moves are the same. What changes is the ease. «Votre petit presque m'intrigue» plays with the examiner's word. «À qui fermez-vous la porte ?» asks who is left out with an image. «Supposons que je manque une séance» brings a case and, in the same breath, a solution. The questions take several forms, and «côté frais» opens a subject in two words.",
+        "When you play your own task 2, listen for the second candidate's habits: a reaction with a reason, and a question made from a word you heard. Count them. If there are fewer than three of each, that is your target for the next recording."
+      ]
+    },
+    {
+      "id": "c4",
+      "type": "choice",
+      "prompt": "The examiner says «C'est ouvert à presque tous les adultes qui habitent ici.» Which question from the three candidates pulls on the loose end?",
+      "options": [
+        "Qui ne peut pas participer ?",
+        "C'est quand, les réunions ?",
+        "Qui peut participer au comité ?",
+        "Est-ce qu'il faut payer quelque chose ?"
+      ],
+      "answer": 0,
+      "why": "«Presque tous» means that some people are left out, and «qui ne peut pas participer» asks who they are. «Qui peut participer» has just been answered. The questions about «les réunions» and about paying open new subjects and let the word «presque» go by."
+    },
+    {
+      "id": "m2",
+      "type": "match",
+      "prompt": "Match each sentence with what it shows. They come from the three answers, a little shortened or corrected.",
+      "pairs": [
+        {
+          "left": "Oui. C'est quand, les réunions ?",
+          "right": "One word of reaction, then the next point: below the target"
+        },
+        {
+          "left": "Tu peux me dire combien ça coûte ?",
+          "right": "The wrong register for a town hall: below the target"
+        },
+        {
+          "left": "Ça m'intéresse beaucoup, parce que j'habite à côté.",
+          "right": "A reaction with its reason: at the target"
+        },
+        {
+          "left": "Mais vous avez dit presque tous. Qui ne peut pas participer ?",
+          "right": "A follow-up on a word just heard: at the target"
+        },
+        {
+          "left": "Supposons que je manque une séance : est-ce que je pourrais envoyer mon avis par écrit ?",
+          "right": "A case, with a solution in the same question: above the target"
+        }
+      ]
     },
     {
       "id": "t2",
       "type": "tip",
       "title": "After the paper",
       "body": [
-        "Take a short break, then make your two passes. Tick the checklists first, and look at the language after that.",
+        "Take a short break, then make your two passes on your own recordings. Tick the checklists first, and look at the language after that.",
         "Write down two targets, one for the task and one for the language. Come back in a few days, record the weakest task again, and compare the two recordings. The questions will be the same, so change your examples: you are training your reactions, not learning an answer."
       ]
     }

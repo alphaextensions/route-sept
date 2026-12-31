@@ -171,11 +171,11 @@
       "options": [
         "On circule bien plus souvent à vélo par temps sec.",
         "Neuf accidents sur dix, c'est une part trop faible.",
-        "La pluie ne provoque jamais d'accidents de vélo.",
+        "La pluie provoque des accidents, mais jamais à vélo.",
         "Les cyclistes roulent plus vite quand il pleut."
       ],
       "answer": 0,
-      "why": "The comparison is missing: how many trips are made in each kind of weather? If almost everyone rides on dry days, most accidents happen then, even if rain is more dangerous. Nine out of ten is a very large share."
+      "why": "The comparison is missing: how many trips are made in each kind of weather? If almost everyone rides on dry days, most accidents happen then, even if rain is more dangerous. Nothing is said about speed. Nine out of ten is a very large share."
     },
     {
       "id": "c6",
@@ -274,11 +274,11 @@
       "options": [
         "Il est juste, mais il laisse de côté l'essentiel.",
         "Il est faux, car il compte deux fois les arrivées.",
-        "Il est honnête, puisqu'il reconnaît les départs.",
-        "Il est trop sévère envers les petites villes."
+        "Il est complet, puisqu'il reconnaît aussi les départs.",
+        "Il est exact, mais trop sévère envers les petites villes."
       ],
       "answer": 0,
-      "why": "«Le chiffre est exact. Il ne répond cependant qu'à une seule question»: the writer accepts the number and rejects its use. The departures come from the writer, not from the official report, and the last line gives the verdict: «elle recommence»."
+      "why": "«Le chiffre est exact. Il ne répond cependant qu'à une seule question»: the writer accepts the number and rejects its use. The departures come from the writer, not from the official report, and the last line gives the verdict: «elle recommence». The small town is his good example, not a victim of the report."
     },
     {
       "id": "c8",

@@ -245,24 +245,24 @@
         "I say at least one thing that could be better.",
         "I end with at least one practical piece of advice, using «vous»."
       ],
-      "modelAnswer": "Six heures aux urgences\n\nUn dimanche de novembre, j'ai accompagné mon père aux urgences d'un hôpital de Winnipeg : il venait de tomber dans l'escalier.\n\nAu bout de dix minutes, une infirmière l'a examiné. Ensuite, nous avons attendu cinq heures sans aucune nouvelle. Mon père avait mal, et je commençais à perdre patience. J'ai fini par interroger un employé. Il m'a expliqué que deux blessés graves étaient arrivés et que les médecins s'occupaient d'eux. Ma colère est retombée aussitôt.\n\nL'accueil m'a paru professionnel et humain : malgré la fatigue, le médecin a répondu à toutes nos questions. L'organisation, en revanche, laisse à désirer, car on devrait informer les familles régulièrement.\n\nMes conseils : apportez la liste des médicaments du malade et de quoi manger, et osez demander des nouvelles."
+      "modelAnswer": "Six heures aux urgences\n\nUn dimanche de novembre, j'ai accompagné mon père aux urgences d'un hôpital de Winnipeg : il venait de tomber dans l'escalier.\n\nAu bout de dix minutes, une infirmière l'a examiné. Ensuite, nous avons attendu cinq heures sans aucune nouvelle. Mon père avait mal, et je commençais à perdre patience. J'ai fini par interroger un employé. Il m'a expliqué que deux blessés graves étaient arrivés et que les médecins s'occupaient d'eux. Je me suis calmé tout de suite.\n\nL'accueil m'a paru professionnel et humain : malgré la fatigue, le médecin a répondu à toutes nos questions. L'organisation, en revanche, laisse à désirer, car personne ne pense à informer les familles.\n\nMes conseils : apportez la liste des médicaments du malade et de quoi manger, et osez demander des nouvelles."
     },
     {
       "id": "w2",
       "type": "write",
       "task": 2,
-      "prompt": "Vous avez cru à une fausse information, ou vous l'avez partagée, avant de découvrir la vérité. Vous écrivez un article pour le journal de votre quartier : vous racontez ce qui s'est passé, vous analysez votre erreur et vous dites ce que vous conseillez aux lecteurs.",
+      "prompt": "Vous avez fait un achat important que vous avez vite regretté (un appareil, un meuble, un vêtement, un cours…). Vous écrivez un article pour le site d'une association de consommateurs : vous racontez ce qui s'est passé, vous analysez votre erreur et vous dites ce que vous conseillez aux lecteurs.",
       "minWords": 120,
       "maxWords": 150,
       "checklist": [
         "My text has 120 to 150 words.",
-        "The reader understands what the false information was and how I learned the truth.",
+        "The reader understands what I bought, and when and why I began to regret it.",
         "I left out the small steps that do not help the story.",
         "I judge my mistake and give at least one reason for it.",
         "I report what someone said in one sentence, with the right tense.",
         "My advice follows from my story, and I speak to the readers with «vous»."
       ],
-      "modelAnswer": "Le message que je n'aurais pas dû partager\n\nL'hiver dernier, j'ai reçu un message qui annonçait la fermeture définitive de l'école de mes enfants. Il était accompagné d'une lettre qui portait la signature de la directrice.\n\nInquiète, je l'ai aussitôt transféré à une trentaine de parents. En une heure, la rumeur avait fait le tour du quartier. Le soir même, la directrice m'a téléphoné : elle m'a expliqué que la lettre était fausse et que le secrétariat avait reçu des dizaines d'appels. J'aurais voulu disparaître.\n\nAvec le recul, mon erreur me paraît évidente. Le message n'indiquait aucune date et demandait d'agir vite. Je l'ai cru parce qu'il me faisait peur, non parce qu'il était crédible.\n\nDésormais, je vérifie avant de partager. Faites-en autant : deux minutes suffisent, alors qu'une rumeur ne se rattrape pas."
+      "modelAnswer": "Un aspirateur à neuf cents dollars\n\nL'hiver dernier, je suis entrée dans un magasin pour acheter une lampe. J'en suis sortie avec un aspirateur à neuf cents dollars.\n\nLe vendeur était très sympathique. Il m'a dit que l'offre se terminait le soir même et que je pouvais payer en plusieurs fois. J'ai signé sans lire le contrat. À la maison, j'ai vu que l'appareil était trop lourd pour mes escaliers. Quand je suis retournée au magasin, on m'a expliqué que les articles en promotion n'étaient pas remboursables. J'étais furieuse contre moi-même.\n\nAvec le recul, mon erreur me paraît évidente : j'ai pensé au rabais, pas à mes besoins. J'aurais dû attendre une nuit avant de décider.\n\nDésormais, je lis les conditions avant de signer. Faites-en autant : deux minutes suffisent."
     }
   ],
   "phrases": [

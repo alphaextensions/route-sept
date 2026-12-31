@@ -186,11 +186,11 @@
       "options": [
         "Beau, mais froid",
         "Beau et chaud",
-        "Froid, avec de la pluie",
+        "Gris, mais doux",
         "Froid, avec de la neige"
       ],
       "answer": 0,
-      "why": "In the afternoon «le ciel sera tout bleu», but «il fera deux degrés». The rain is for the morning, and the snow comes «pendant la nuit»."
+      "why": "In the afternoon «le ciel sera tout bleu», so it won't be grey, but «il fera deux degrés». The rain is for the morning, and the snow comes «pendant la nuit»."
     },
     {
       "id": "q10",
@@ -217,18 +217,18 @@
       "script": [
         {
           "voice": "F",
-          "text": "Bonjour, monsieur Nguyen, ici l'hôtel du Vieux Phare. Merci pour votre candidature. Le poste de jardinier est déjà pris, mais nous cherchons encore un serveur pour l'été. Si cela vous intéresse, rappelez-nous avant vendredi."
+          "text": "Bonjour, monsieur Nguyen, ici l'hôtel du Vieux Phare. Merci pour votre candidature. Le poste de cuisinier est déjà pris, mais nous cherchons encore un serveur pour l'été. Si cela vous intéresse, rappelez-nous avant vendredi."
         }
       ],
       "question": "Pourquoi l'hôtel appelle-t-il monsieur Nguyen ?",
       "options": [
         "Pour lui proposer un autre travail",
-        "Pour l'engager comme jardinier",
+        "Pour l'engager comme cuisinier",
         "Pour confirmer sa réservation d'été",
         "Pour lui demander son dossier"
       ],
       "answer": 0,
-      "why": "He applied to be a gardener, but that job is «déjà pris», and the hotel still needs «un serveur». He is offered a different job. The hotel already has his «candidature»."
+      "why": "He applied to be a cook, but that job is «déjà pris», and the hotel still needs «un serveur». He is offered a different job. The hotel already has his «candidature»."
     },
     {
       "id": "q12",
@@ -382,7 +382,7 @@
       "options": [
         "Il vend moins, mais il gagne plus.",
         "Il vend plus, mais il gagne moins.",
-        "Il a perdu ses clients les plus fidèles.",
+        "Il vend autant, mais à d'autres clients.",
         "Il reçoit davantage de plaintes."
       ],
       "answer": 0,
@@ -592,7 +592,7 @@
       "question": "Que reproche surtout cet homme à ces machines ?",
       "options": [
         "Le client fait le travail d'un employé.",
-        "Les prix affichés sont souvent faux.",
+        "Elles vont vite, mais elles se trompent.",
         "Les produits coûtent plus cher qu'avant.",
         "Personne ne vient aider les clients."
       ],
@@ -632,11 +632,11 @@
       "options": [
         "Il l'accepterait à certaines conditions.",
         "Il le refuse, car il nie l'urgence.",
-        "Il voudrait qu'il dure plus longtemps.",
+        "Il l'approuve, mais il le voudrait plus long.",
         "Il préfère que l'on construise d'abord."
       ],
       "answer": 0,
-      "why": "He sets terms: hire inspectors, write down the end date, «et vous me trouverez à vos côtés». He says «Je ne nie pas l'urgence», and it is the woman who mentions building, only to say that it is too slow."
+      "why": "He sets terms: hire inspectors, write down the end date, «et vous me trouverez à vos côtés». He says «Je ne nie pas l'urgence», and it is the woman who mentions building, only to say that it is too slow. He wants an end date, not a longer measure."
     },
     {
       "id": "q28",
@@ -663,18 +663,18 @@
       "script": [
         {
           "voice": "F",
-          "text": "Il y a quelques années, toute ma rue s'est mise à trier le verre. Nous étions fiers. Puis nous avons appris que, faute d'usine, nos bouteilles finissaient au dépotoir avec le reste. Certains voisins ont rangé leur bac au fond du garage, et je les comprends. Je vous vois sourire : à quoi bon, n'est-ce pas ? C'est exactement la conclusion que je refuse. Si l'affaire a fait scandale, si l'usine a fini par ouvrir, c'est que des milliers de gens triaient déjà et se sont sentis trahis. Un petit geste ne sauve pas la planète, on a raison de le répéter. Mais il fabrique des citoyens à qui l'on ne raconte plus n'importe quoi."
+          "text": "La route de glace qui relie Port-Amont au reste de la région n'ouvrira qu'à la fin du mois, trois semaines plus tard que l'an dernier. Le froid est pourtant bien là. Mais la neige, tombée en abondance dès novembre, recouvre le lac et, comme une couverture, elle le protège du gel. Des équipes déneigent donc le tracé chaque nuit, avec des engins légers. En attendant, les aliments frais arrivent par avion. Le carburant, lui, ne voyage que par la route, et les réserves du village suffisent jusqu'au dix-huit. Le ministère des Transports pourrait limiter le chauffage des bâtiments publics ; il assure que les logements ne seraient pas touchés."
         }
       ],
-      "question": "Selon cette femme, quel est le principal intérêt des petits gestes ?",
+      "question": "Qu'est-ce qui retarde l'ouverture de la route ?",
       "options": [
-        "Ils rendent les citoyens plus exigeants.",
-        "Ils réduisent nettement la pollution.",
-        "Ils donnent bonne conscience à peu de frais.",
-        "Ils coûtent moins cher que les usines."
+        "La neige empêche la glace d'épaissir.",
+        "Le froid est arrivé plus tard que prévu.",
+        "Le carburant manque pour les engins.",
+        "Les équipes ne travaillent que la nuit."
       ],
       "answer": 0,
-      "why": "The plant opened because people who already sorted felt betrayed, and the gesture creates «des citoyens à qui l'on ne raconte plus n'importe quoi». She agrees that a small gesture «ne sauve pas la planète», so its direct effect is not her point."
+      "why": "The snow lies on the lake and, «comme une couverture, elle le protège du gel», so the ice can't grow thick enough. The cold is not late: «Le froid est pourtant bien là». The fuel is what the village may run short of because the road is closed; it is a result of the delay, not its cause. Night work is part of the solution."
     },
     {
       "id": "q30",
@@ -682,46 +682,30 @@
       "script": [
         {
           "voice": "M",
-          "text": "Alors, cette réunion sur la réorganisation ?"
+          "text": "Claire Aubin, vous étudiez l'épave d'un navire marchand découverte au large du phare. Quand la verra-t-on au musée ?"
         },
         {
           "voice": "F",
-          "text": "Très instructive. On nous a répété pendant une heure que rien n'était décidé. Ensuite, on nous a distribué le nouveau plan des bureaux."
+          "text": "Jamais, je l'espère. À quarante mètres, dans une eau froide et presque sans oxygène, ce bois a traversé deux siècles sans dommage."
         },
         {
           "voice": "M",
-          "text": "Et le directeur, il était comment ?"
+          "text": "Le sortir coûterait donc trop cher ?"
         },
         {
           "voice": "F",
-          "text": "Charmant. Je ne l'avais jamais vu aussi aimable."
-        },
-        {
-          "voice": "M",
-          "text": "Il y a nos noms, sur ce plan ?"
-        },
-        {
-          "voice": "F",
-          "text": "Il y a des noms, oui. Écoute, à ta place, j'irais voir Hélène aujourd'hui, avant qu'elle ne te convoque."
-        },
-        {
-          "voice": "M",
-          "text": "Attends, qu'est-ce que tu essaies de me dire ?"
-        },
-        {
-          "voice": "F",
-          "text": "Rien du tout. Je sais compter, c'est tout. Nous sommes douze dans l'équipe. Sur le plan, il y a seulement onze bureaux."
+          "text": "On le croit souvent. En réalité, un donateur nous a offert la somme. Mais ce qui nous renseigne, c'est la place de chaque objet : la vaisselle près du feu, les outils sous la cargaison. Soulevez la coque, tout se mélange, et vous exposerez un beau bateau muet. Nous préférons le mesurer, le filmer, et le laisser à ceux qui auront un jour de meilleurs instruments."
         }
       ],
-      "question": "Que laisse entendre la femme ?",
+      "question": "Pourquoi cette spécialiste veut-elle laisser l'épave au fond de l'eau ?",
       "options": [
-        "Que le poste de l'homme pourrait disparaître",
-        "Que la direction hésite encore sur les changements",
-        "Que l'homme sera bientôt nommé à la place d'Hélène",
-        "Que l'homme aurait dû assister à la réunion"
+        "La déplacer ferait perdre des informations.",
+        "La sortir de l'eau coûterait trop cher.",
+        "Son bois est déjà trop abîmé.",
+        "Le musée manque de place pour l'exposer."
       ],
       "answer": 0,
-      "why": "There are «douze» people in the team and «seulement onze bureaux» on the plan, and she advises him, not someone else, to see Hélène «avant qu'elle ne te convoque». Together, this says that his desk is the missing one. She does not believe that «rien n'était décidé»: the new plan was handed out at the same meeting."
+      "why": "What teaches her something is «la place de chaque objet», and if the ship is lifted, «tout se mélange»: it becomes «muet», with nothing left to tell. Money is the interviewer's guess, and she rejects it, because «un donateur nous a offert la somme». The wood has lasted «deux siècles sans dommage»."
     },
     {
       "id": "q31",
@@ -729,30 +713,18 @@
       "script": [
         {
           "voice": "M",
-          "text": "On dit que vos étudiants ne savent plus lire une carte."
-        },
-        {
-          "voice": "F",
-          "text": "Ils ne le savaient guère mieux avant, rassurez-vous. Et le téléphone les mène à bon port plus sûrement que mes explications. Ce qui me frappe, c'est autre chose. Quand je leur demande de dessiner leur quartier de mémoire, ils placent très bien leur logement, le métro, l'université. Entre les trois, du blanc. L'un d'eux longe un grand parc tous les matins depuis deux ans : il ne l'a pas dessiné. Ils ne se perdent jamais, justement : ils n'ont donc jamais eu à lever les yeux."
-        },
-        {
-          "voice": "M",
-          "text": "Alors, vous leur interdisez le téléphone ?"
-        },
-        {
-          "voice": "F",
-          "text": "Jamais de la vie. Je leur donne un devoir : se tromper de rue une fois par semaine."
+          "text": "Avis du bureau des élections. Dimanche, les électeurs du quartier nord voteront à l'aréna, et non à l'école, où il y a des travaux. Les portes seront ouvertes de neuf heures à vingt heures. Présentez une pièce d'identité. Vous n'en avez pas ? Vous pourrez voter si un électeur du même quartier vous accompagne et confirme par écrit qui vous êtes. Il ne peut le faire que pour une seule personne. Une facture ou une carte de bibliothèque ne suffira pas. Enfin, ceux qui ont déjà voté par la poste n'ont pas à se déplacer."
         }
       ],
-      "question": "Que regrette cette professeure ?",
+      "question": "Que doit faire un électeur qui n'a pas de pièce d'identité ?",
       "options": [
-        "Que ses étudiants traversent la ville sans la voir",
-        "Que ses étudiants se perdent si facilement en ville",
-        "Que le téléphone indique souvent de mauvais trajets",
-        "Que l'on enseigne moins bien la carte qu'autrefois"
+        "Venir avec un électeur de son quartier",
+        "Apporter une facture à son nom",
+        "Déclarer par écrit qui il est",
+        "Se présenter à l'école de son quartier"
       ],
       "answer": 0,
-      "why": "On the drawings there is «du blanc» between the places they use, because they never had «à lever les yeux». Getting lost is not the problem: «ils ne se perdent jamais», and her homework is to take a wrong street on purpose."
+      "why": "Without an identity document you can still vote «si un électeur du même quartier vous accompagne» and confirms in writing who you are. A bill «ne suffira pas». It is the other elector who «confirme par écrit», not the voter alone. The post concerns only people who «ont déjà voté». The school has building work, so everyone votes «à l'aréna»."
     },
     {
       "id": "q32",
@@ -760,37 +732,57 @@
       "script": [
         {
           "voice": "F",
-          "text": "Faites un métier qui vous passionne : on répète ce conseil aux jeunes comme une évidence, et je l'ai longtemps donné. Mais regardez où on l'entend le plus : dans les soins, dans les arts, dans l'enseignement. Là, précisément, où l'on trouve naturel de rester une heure de plus sans être payé. Si une infirmière s'en plaint, on lui rappelle qu'elle a choisi une vocation. Personne ne demande à un comptable de finir un rapport la nuit par amour des chiffres. Je ne fais pas l'éloge de l'ennui, et j'aime mon travail. J'observe simplement que la passion a un prix, et que ce n'est pas l'employeur qui le règle."
+          "text": "Prenons deux agences d'une même banque. Dans la première, il y a une file devant chaque guichet. Dans la seconde, une file unique mène à tous les guichets. Nous avons chronométré quatre mille clients : l'attente moyenne est la même, environ six minutes. Or, dans la seconde, les plaintes sont trois fois moins nombreuses. Les employés y étaient peut-être plus aimables. Nous avons donc échangé les deux équipes pendant un mois, et l'écart n'a pas bougé. Reste une différence. Quand il y a plusieurs files, un client sur deux voit passer avant lui quelqu'un qui est arrivé après. Les gens supportent donc assez bien de perdre six minutes. Ils supportent mal que d'autres en perdent moins."
         }
       ],
-      "question": "Quelle critique cette femme formule-t-elle ?",
+      "question": "Pourquoi les chercheurs ont-ils échangé les deux équipes ?",
       "options": [
-        "On profite de ceux qui aiment leur métier.",
-        "On pousse les jeunes vers des métiers ennuyeux.",
-        "On perd sa passion quand on en fait un métier.",
-        "On paie trop bien les métiers sans passion."
+        "Pour vérifier si l'accueil expliquait l'écart",
+        "Pour réduire l'attente dans la première agence",
+        "Pour rendre les employés plus aimables",
+        "Pour répondre aux plaintes des clients"
       ],
       "answer": 0,
-      "why": "In jobs done for love, people find it normal «de rester une heure de plus sans être payé», and the employer does not pay the price of passion. She does not say that passion fades: «j'aime mon travail»."
+      "why": "The staff in the second branch «étaient peut-être plus aimables»: that was another possible explanation. The teams changed places to test it, and since «l'écart n'a pas bougé», it was ruled out. The swap was a check, not an attempt to improve the service or to shorten a wait that was «la même» in both places."
     },
     {
       "id": "q33",
       "type": "listen",
       "script": [
         {
+          "voice": "F",
+          "text": "Avancer les horloges au printemps, les reculer à l'automne : supprimons ce rituel. Il fatigue tout le monde, et plus personne ne sait à quoi il sert."
+        },
+        {
           "voice": "M",
-          "text": "Quand on cherche un plombier, on regarde d'abord les étoiles laissées par les clients. Prenons donc deux plombiers de ma ville. Le premier en a cinq : il arrive à l'heure, il plaisante, il change une pièce et il repart. Le second en a trois. Lui, il vous annonce que tout est à refaire derrière le mur, et que ce sera long. Un an plus tard, chez ses clients, toujours aucune fuite. Mais qui retourne noter un plombier au bout d'un an ? Je ne vous dis pas de fuir les gens aimables. Seulement, on donne ces étoiles le soir même, pour un sourire et une facture. Le travail, lui, reste derrière le mur."
+          "text": "Là-dessus, je vous suis volontiers. Et ensuite, quelle heure garderez-vous ?"
+        },
+        {
+          "voice": "F",
+          "text": "L'heure avancée, bien sûr. Les gens veulent de la lumière après le travail."
+        },
+        {
+          "voice": "M",
+          "text": "En janvier, vos enfants partiront donc à l'école en pleine nuit, et le soleil se lèvera pendant le cours de mathématiques."
+        },
+        {
+          "voice": "F",
+          "text": "On peut commencer les cours plus tard."
+        },
+        {
+          "voice": "M",
+          "text": "Et les usines, les autobus, les garderies ? Vous aurez remplacé deux mauvaises nuits par quatre mois de désordre. Gardons l'heure normale toute l'année, et mettons-nous d'accord avec la province voisine avant de voter."
         }
       ],
-      "question": "Pourquoi l'homme compare-t-il deux plombiers ?",
+      "question": "Sur quoi les deux invités sont-ils en désaccord ?",
       "options": [
-        "Pour montrer ce que les notes ne mesurent pas",
-        "Pour mettre en garde contre les artisans trop aimables",
-        "Pour dénoncer les faux avis publiés en ligne",
-        "Pour expliquer le prix des bonnes réparations"
+        "Sur l'heure qu'il faudrait garder",
+        "Sur la fin du changement d'heure",
+        "Sur la fatigue causée par ce rituel",
+        "Sur le besoin de lumière des enfants"
       ],
       "answer": 0,
-      "why": "Customers give stars «le soir même, pour un sourire et une facture», while the quality of the work «reste derrière le mur» and shows only a year later. He is not warning against friendly people: «Je ne vous dis pas de fuir les gens aimables». Nor does he say that the reviews are false."
+      "why": "She would keep «l'heure avancée» (summer time), and he answers «Gardons l'heure normale toute l'année» (standard time, kept in winter). On ending the change itself, and on the tiredness it causes, he agrees with her: «Là-dessus, je vous suis volontiers». Nobody disputes that children need light; he only uses the dark mornings against her choice."
     },
     {
       "id": "q34",
@@ -798,57 +790,49 @@
       "script": [
         {
           "voice": "M",
-          "text": "Dans ma rue, les maisons de mille neuf cent dix sont encore debout. La mienne a vingt ans, et la porte ferme déjà mal. On savait construire, à l'époque. Il suffit de regarder."
-        },
-        {
-          "voice": "F",
-          "text": "Regarder quoi ? Combien y en avait-il, dans votre rue, en mille neuf cent dix ?"
-        },
-        {
-          "voice": "M",
-          "text": "Trente, d'après les archives. Il en reste quatre."
-        },
-        {
-          "voice": "F",
-          "text": "Voilà. Vous rencontrez quatre centenaires en pleine forme, et vous en concluez que l'on vivait plus vieux dans ce temps-là."
-        },
-        {
-          "voice": "M",
-          "text": "Vous n'allez pas me dire que leurs murs ne valent rien !"
-        },
-        {
-          "voice": "F",
-          "text": "Ils sont superbes, et je vous les achèterais volontiers. Mais j'aimerais entendre ce qu'auraient dit les vingt-six autres."
+          "text": "Il y a trois ans, la Ville s'était engagée à réduire de moitié le sel répandu dans ses rues en hiver, afin de protéger le lac qui l'alimente en eau. Selon un rapport publié ce matin, l'objectif est atteint, sans hausse du nombre d'accidents. Pourtant, le lac est de plus en plus salé. Les auteurs ont d'abord pensé au sel accumulé dans le sol ; les analyses écartent cette piste. Ils rappellent en revanche que les terrains des centres commerciaux couvrent presque autant de surface que les rues, qu'aucune règle ne s'y applique, et que personne ne mesure ce qu'on y verse. La mairie se félicite de ses résultats. Elle n'a pas souhaité commenter cette dernière partie."
         }
       ],
-      "question": "Que reproche la femme au raisonnement de l'homme ?",
+      "question": "Que laisse entendre ce rapport ?",
       "options": [
-        "Il ne tient compte que des maisons qui ont duré.",
-        "Il cite des chiffres impossibles à vérifier.",
-        "Il ne reconnaît pas la qualité des murs anciens.",
-        "Il exagère les défauts de sa propre maison."
+        "Le sel des terrains privés abîme le lac.",
+        "La Ville a menti sur le sel de ses rues.",
+        "Les rues sont devenues plus dangereuses.",
+        "Le vieux sel du sol continue de couler."
       ],
       "answer": 0,
-      "why": "Of thirty houses, «il en reste quatre», and he judges the period by those four. «Les vingt-six autres», which are gone, would tell another story. The people of a hundred «en pleine forme» are an image of the same error. She does not doubt the old walls, «ils sont superbes», or his figures, which she uses herself."
+      "why": "The streets get half as much salt and the lake is still «de plus en plus salé», so the salt comes from somewhere else. The report rules out the ground and then points at the shopping centres, where «personne ne mesure ce qu'on y verse». It never says so directly. It does confirm the City's own figures («l'objectif est atteint») and finds no rise in accidents."
     },
     {
       "id": "q35",
       "type": "listen",
       "script": [
         {
+          "voice": "M",
+          "text": "Le vieux barrage de la rivière sera démoli l'an prochain. Les saumons vont donc revenir ?"
+        },
+        {
           "voice": "F",
-          "text": "Le mois dernier, la Ville a organisé une soirée en l'honneur des gens qui, comme moi, s'occupent d'un parent malade. Il y avait des fleurs, un joli discours, un diplôme à mon nom. Pour y assister, j'ai dû payer quelqu'un pour rester avec ma mère : quatre-vingts dollars. On nous a dit que, sans nous, les hôpitaux s'écrouleraient. J'ai entendu un aveu, là où mes voisins de table entendaient un compliment. À la sortie, j'ai demandé au conseiller où en était le service d'aide à domicile promis il y a trois ans. Il m'a serré la main et m'a répondu que j'étais admirable."
+          "text": "Ils pourront passer : c'est tout ce que j'affirme. Ce barrage ne sert plus, et il menace les maisons en aval. Cela suffit à justifier les travaux."
+        },
+        {
+          "voice": "M",
+          "text": "Pourtant, l'affiche du ministère montre un saumon qui saute."
+        },
+        {
+          "voice": "F",
+          "text": "Je n'ai pas choisi l'affiche. En quatre-vingts ans, la boue a recouvert les fonds où ces poissons pondaient, et il faudra bien des printemps pour les nettoyer. J'avais demandé que l'on compte les saumons pendant quinze ans. On nous en accorde trois. À ce moment-là, si nous n'avons rien vu, on dira que l'opération a échoué, alors qu'elle aura à peine commencé."
         }
       ],
-      "question": "Que veut faire comprendre cette femme ?",
+      "question": "Que craint cette biologiste ?",
       "options": [
-        "On la félicite au lieu de l'aider.",
-        "On n'a jamais reconnu ses mérites.",
-        "On lui a enfin accordé ce qu'elle demandait.",
-        "On devrait confier les malades aux hôpitaux."
+        "Que l'on juge les résultats trop tôt",
+        "Que les travaux abîment les maisons voisines",
+        "Que le barrage soit démoli pour rien",
+        "Que les saumons ne puissent pas passer"
       ],
       "answer": 0,
-      "why": "She asks about the promised «service d'aide à domicile», and is told that she is «admirable»: praise in place of help. Her merits are recognised, with a speech and «un diplôme à mon nom». That is not what she lacks."
+      "why": "She asked for fifteen years of counting and got three. If no fish have been seen by then, people will say «que l'opération a échoué, alors qu'elle aura à peine commencé». The houses are in danger from the dam as it stands, not from the work, and that danger «suffit à justifier les travaux». She is sure of one thing about the salmon: «Ils pourront passer»."
     },
     {
       "id": "q36",
@@ -856,18 +840,18 @@
       "script": [
         {
           "voice": "M",
-          "text": "Vous connaissez ces bancs publics avec un accoudoir au milieu. On vous dira qu'il aide les personnes âgées à se relever, et c'est exact. Il empêche aussi de s'allonger. Cette seconde fonction, aucun panneau ne l'annonce, et si vous avez un lit chez vous, vous ne l'avez sans doute jamais remarquée. J'ai interrogé des passants : presque tout le monde m'a parlé de confort. Voilà ce qui me gêne. Un règlement, cela s'affiche, cela se discute, cela se conteste. Un objet obtient le même résultat en silence. Et celui qui proteste a l'air un peu ridicule : il se fâche contre un banc."
+          "text": "Je dessine des plans de métro, et on m'écrit pour me signaler mes erreurs. La rivière n'a pas cette forme, deux stations sont en réalité toutes proches, telle ligne n'est pas droite du tout. C'est vrai, et je l'ai fait exprès. Un jour, pour avoir la paix, j'ai préparé un plan exact, avec chaque virage et chaque distance. Cent voyageurs l'ont essayé. Ils le trouvaient très beau. Ils mettaient aussi deux fois plus de temps à trouver où changer de ligne. Sous terre, personne ne se demande où est la rivière. Un bon plan répond à une question. Il se tait sur les autres."
         }
       ],
-      "question": "Selon cet homme, en quoi ces bancs diffèrent-ils d'un règlement ?",
+      "question": "Selon cet homme, qu'est-ce qui fait un bon plan de métro ?",
       "options": [
-        "Ils imposent une règle sans l'annoncer.",
-        "Ils provoquent davantage de protestations.",
-        "Ils rendent service à tout le monde.",
-        "Ils sont plus faciles à modifier."
+        "Il ne garde que les renseignements utiles.",
+        "Il respecte les distances réelles.",
+        "Il est agréable à regarder.",
+        "Il aide aussi à se repérer dans la rue."
       ],
       "answer": 0,
-      "why": "A rule «s'affiche», «se discute», «se conteste», while an object «obtient le même résultat en silence»: the bench stops people from lying down, and «aucun panneau ne l'annonce». It does not lead to more protest, because anyone who objects «a l'air un peu ridicule»."
+      "why": "A good map «répond à une question» and «se tait sur les autres»: it leaves out what the traveller doesn't need. The exact map, with «chaque distance», made people slower, although they found it «très beau». Life above ground is what he leaves aside: «Sous terre, personne ne se demande où est la rivière»."
     },
     {
       "id": "q37",
@@ -921,7 +905,7 @@
       "options": [
         "Il reproduit les préférences du passé.",
         "Il devine l'identité des candidats.",
-        "Il juge moins bien que les anciens cadres.",
+        "Il est rapide, mais moins juste que les cadres.",
         "Il a étudié un nombre insuffisant de dossiers."
       ],
       "answer": 0,
@@ -940,11 +924,11 @@
       "options": [
         "Ils finissent par augmenter ce qu'on attend de nous.",
         "Ils sont beaucoup moins rapides qu'on le prétend.",
-        "Ils nous font perdre le goût du travail bien fait.",
+        "Ils sont rapides, mais ils font mal le travail.",
         "Ils sont plus utiles à la maison qu'au bureau."
       ],
       "answer": 0,
-      "why": "The machine led to more washing, and he wonders «combien de courriels on attendra de moi l'an prochain»: the time saved is taken back by new demands. Speed is not in doubt: «Je ne doute pas des trois secondes»."
+      "why": "The machine led to more washing, and he wonders «combien de courriels on attendra de moi l'an prochain»: the time saved is taken back by new demands. Speed is not in doubt: «Je ne doute pas des trois secondes». Nor does he say that the work is badly done: his great-grandmother did get her Monday back, «elle la lui a rendue»."
     }
   ]
 }

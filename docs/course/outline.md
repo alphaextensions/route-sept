@@ -92,15 +92,6 @@ Tell an experience in an article, then compare two opinions and give your own.
 3. **Task 3: give your own position.** You can add your position with two reasons and an example.
 4. **Sixty minutes, three tasks.** You can split your time across the three tasks and still check each one.
 
-## Mock exam 1
-
-All four papers with the exam's times · Premium
-
-- **Listening.** 39 questions, 35 minutes
-- **Reading.** 39 questions, 60 minutes
-- **Writing.** 3 tasks, 60 minutes
-- **Speaking.** 3 tasks, 12 minutes
-
 ## 9. Listening 2: interviews and radio
 
 Listening · B2 · Premium
@@ -133,6 +124,15 @@ Take a position, defend it with reasons and examples, and answer the other side.
 2. **Concede and counter.** You can grant a point to the other side and still defend your own.
 3. **Topics you can expect.** You have ideas and vocabulary ready for work, environment, technology, school and city life.
 4. **Speak for four minutes.** You can keep speaking with structure for the whole task, without repeating yourself.
+
+## Mock exam 1
+
+All four papers with the exam's times · Premium
+
+- **Listening.** 39 questions, 35 minutes
+- **Reading.** 39 questions, 60 minutes
+- **Writing.** 3 tasks, 60 minutes
+- **Speaking.** 3 tasks, 12 minutes
 
 ## 12. Grammar 3: reporting and referring
 

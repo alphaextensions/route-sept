@@ -64,7 +64,7 @@
       "options": [
         "People say that he met them, but it isn't confirmed.",
         "He met them, and the journalist saw it with his own eyes.",
-        "He would meet them if they asked him to.",
+        "He would meet them, but only if they asked him to.",
         "He is going to meet them next Monday."
       ],
       "answer": 0,
@@ -174,12 +174,12 @@
       "question": "Que montre ce reportage sur les consultations à distance ?",
       "options": [
         "Elles sont utiles, mais le bilan officiel oublie leurs limites.",
-        "Elles ont échoué, car les patients en sont mécontents.",
-        "Elles remplacent bien l'hôpital, d'après l'infirmière.",
-        "Elles vont s'arrêter, car un médecin s'installe au village."
+        "Elles plaisent au ministère, mais les patients en sont mécontents.",
+        "Elles remplacent bien l'hôpital, d'après les comptes de l'infirmière.",
+        "Elles marchent bien, mais un médecin va bientôt les remplacer."
       ],
       "answer": 0,
-      "why": "Two figures face each other: the ministry's «neuf patients sur dix» and the nurse's «une trentaine» out of a hundred who still need a doctor in person. The second «ne figure pas dans le bilan». Patients are satisfied for simple needs, so it is not a failure. The nurse counts the limits and says nothing about replacing the hospital. The doctor is only a promise, for one week a month."
+      "why": "Two figures face each other: the ministry's «neuf patients sur dix» and the nurse's «une trentaine» out of a hundred who still need a doctor in person. The second «ne figure pas dans le bilan». The patient who speaks is satisfied, «je fais partie des satisfaits», so patients are not the unhappy ones. The nurse counts the limits and says nothing about replacing the hospital. The doctor is only a promise, for one week a month."
     },
     {
       "id": "c3",
@@ -261,12 +261,12 @@
       "question": "D'après ce reportage, qu'est-ce qui arrête le mieux une rumeur ?",
       "options": [
         "Des gens connus, présents là où elle circule.",
-        "Une réponse officielle, publiée très rapidement.",
+        "Une réponse officielle, publiée par la mairie dès le lendemain.",
         "Une photo authentique, qui montre la vérité.",
-        "Une enquête, pour en retrouver l'auteur."
+        "Une enquête rapide, pour en retrouver le premier auteur."
       ],
       "answer": 0,
-      "why": "The town answered in twelve hours, but «là où personne ne regardait»: speed was not enough. The new method uses residents «que tout le monde connaît», and the last sentence shows that it works: the school rumour «n'a pas tenu jusqu'au matin». The photo was real, and that did not help. Nobody looks for its author."
+      "why": "The town answered the very next day, in twelve hours, but «là où personne ne regardait»: speed was not enough. The new method uses residents «que tout le monde connaît», and the last sentence shows that it works: the school rumour «n'a pas tenu jusqu'au matin». The photo was real, and that did not help. Nobody looks for its author."
     },
     {
       "id": "d1",
@@ -284,7 +284,7 @@
         "The company admits the injuries, but the repair rests on its word alone.",
         "The company denies the injuries, but the repair is certain.",
         "The journalist has checked both the injuries and the repair.",
-        "The company is pleased with the way it handled the accident."
+        "The company is pleased with the way it handled the accident and the repair."
       ],
       "answer": 0,
       "why": "«Reconnaît» presents the injuries as true and unpleasant to admit; to deny them would be «dément». «Assure» gives the repair as the company's words, which the journalist has not confirmed. Pride would be «se félicite»."
@@ -310,8 +310,8 @@
       "options": [
         "Elle y croit, mais elle se méfie des conclusions rapides.",
         "Elle en doute, car les accords durent rarement longtemps.",
-        "Elle souhaite qu'il devienne obligatoire pour tous.",
-        "Elle le défend surtout pour les économies qu'il permet."
+        "Elle y croit, mais elle voudrait le rendre obligatoire partout.",
+        "Elle le défend, surtout pour les économies qu'il permet à la justice."
       ],
       "answer": 0,
       "why": "She values the project: neighbours «se disent encore bonjour» a year later, so the agreements last. But she distrusts the figures («je m'en méfie») and the obligation («n'enchante guère»). The savings and the wish to make it compulsory belong to the ministry, not to her."

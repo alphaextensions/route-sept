@@ -13,8 +13,8 @@
         "Limits: my message has 60 to 120 words, counted.",
         "Structure: I opened with a greeting, gave each subject its own paragraph, and signed off.",
         "Register: I wrote to a friend, with «tu» all the way through and no formal closing.",
-        "Language: I told my first day with the passé composé for the events and the imparfait for the situation.",
-        "Language: I joined ideas with at least two words such as «parce que», «mais», «qui» or «heureusement»."
+        "Language: I used the passé composé for the events of my first day and the imparfait for the situation, and joined ideas with words such as «parce que», «mais» or «qui».",
+        "Model answer: I compared it with my text. The course wrote it, at about the level to aim for; it is not a marked candidate answer."
       ],
       "modelAnswer": "Salut Samir,\n\nÇa y est, j'ai commencé mon nouveau travail ! Je suis réceptionniste dans une clinique dentaire à Sherbrooke. Je réponds au téléphone, j'accueille les patients et je prends leurs rendez-vous. Mes collègues sont très gentils, surtout Louise, qui m'explique tout calmement.\n\nLundi, pour ma première journée, j'étais tellement nerveuse que je suis arrivée une heure trop tôt. La porte était encore fermée et il neigeait ! Heureusement, le dentiste m'a vue et il m'a offert un café. Après cela, tout s'est bien passé.\n\nEst-ce que tu es libre samedi prochain ? On pourrait manger ensemble au centre-ville, vers midi. Je te raconterai le reste !\n\nÀ bientôt,\nNadia"
     },
@@ -30,10 +30,10 @@
         "Limits: my article has 120 to 150 words, counted.",
         "Structure: I started by setting the scene, and each paragraph has one job: the story, my opinion, the advice.",
         "Connectors: I put the story in order with words such as «au début» and «ensuite», and marked a contrast with «malgré cela» or «cependant».",
-        "Register and language: I spoke to my readers with «vous», and each verb of advice has the right ending, as in «commencez».",
-        "Language: I checked each past participle after «être», for example «je suis arrivé» or «je suis arrivée»."
+        "Register and language: I spoke to my readers with «vous», with the right ending on each verb, as in «commencez», and I checked each past participle after «être», as in «je suis arrivée».",
+        "Model answer: I compared it with my text. The course wrote it, at about the level to aim for; it is not a marked candidate answer."
       ],
-      "modelAnswer": "Un mois sans voiture\n\nEn octobre, j'ai laissé ma voiture au garage pendant quatre semaines. J'habite à Gatineau et je travaille à Ottawa : mes collègues étaient sûrs que j'abandonnerais au bout de trois jours.\n\nAu début, c'était compliqué. Le premier lundi, j'ai raté mon autobus et je suis arrivé en retard à une réunion. Ensuite, j'ai trouvé mon rythme. Le matin, je lisais pendant le trajet et, quand il faisait beau, je rentrais à pied. Je dormais mieux et j'ai économisé près de deux cents dollars.\n\nBien sûr, tout n'était pas parfait : faire l'épicerie pour quatre personnes sans voiture, c'est fatigant. Malgré cela, je continue trois jours par semaine.\n\nSi l'expérience vous tente, commencez par un seul trajet et préparez-le la veille. Surtout, achetez de bonnes chaussures : elles coûtent moins cher qu'une place de stationnement !"
+      "modelAnswer": "Un mois sans voiture\n\nEn octobre, j'ai laissé ma voiture au garage pendant quatre semaines. J'habite à Gatineau et je travaille à Ottawa : mes collègues étaient sûrs que j'abandonnerais au bout de trois jours.\n\nAu début, c'était compliqué. Le premier lundi, j'ai raté mon autobus et je suis arrivé en retard à une réunion. Ensuite, j'ai trouvé mon rythme. Le matin, je lisais pendant le trajet et, quand il faisait beau, je rentrais à pied. Je dormais mieux et j'ai économisé près de deux cents dollars.\n\nBien sûr, tout n'était pas parfait : faire l'épicerie pour quatre personnes sans voiture, c'est fatigant. Malgré cela, je continue trois jours par semaine.\n\nSi l'expérience vous tente, commencez par un seul trajet et préparez-le la veille. Surtout, achetez de bonnes chaussures, parce que vous allez marcher plus que d'habitude !"
     },
     {
       "id": "w3",
@@ -47,10 +47,10 @@
         "Limits: I counted each part, 40 to 60 words and then 80 to 120.",
         "Structure: my second part has a clear position, two different reasons and an example of my own.",
         "Connectors and register: I linked my reasons and set the two people against each other with words such as «de plus» and «au contraire», in a neutral, written style.",
-        "Language: I copied no sentence from the documents. I changed the verbs and nouns, not only the order of the words.",
-        "Language: I checked that each verb agrees with its subject, and that the verb after «il faut que» or «à condition que» is in the subjunctive."
+        "Language: I copied no sentence from the documents, I checked that each verb agrees with its subject, and I used the subjunctive after «il faut que» or «à condition que».",
+        "Model answer: I compared it with my text. The course wrote it, at about the level to aim for; it is not a marked candidate answer."
       ],
-      "modelAnswer": "Les deux documents parlent d'une éventuelle taxe sur les boissons sucrées. Catherine Bédard, infirmière scolaire, y est favorable, car un prix plus élevé protégerait la santé des jeunes et financerait des projets utiles. Mario Lavallée, commerçant, juge au contraire cette mesure injuste et inefficace : selon lui, il vaut mieux éduquer les consommateurs.\n\nPour ma part, je suis pour cette taxe, à condition qu'elle ne soit pas la seule solution. D'abord, le prix influence vraiment nos choix. Quand le café a augmenté dans mon entreprise, par exemple, la plupart de mes collègues ont commencé à apporter le leur. De plus, les maladies liées au sucre coûtent cher à toute la société, y compris à ceux qui ne boivent que de l'eau. Il est vrai que certaines familles risquent de payer plus. Cependant, personne n'est obligé d'acheter ces boissons, et l'argent de la taxe pourrait servir à baisser le prix des légumes. Taxer et informer sont donc deux moyens qui se complètent."
+      "modelAnswer": "Les deux documents parlent d'une éventuelle taxe sur les boissons sucrées. Catherine Bédard, infirmière scolaire, y est favorable, car un prix plus élevé protégerait la santé des jeunes et financerait des projets utiles. Mario Lavallée, commerçant, juge au contraire cette mesure injuste et inefficace : selon lui, il vaut mieux éduquer les consommateurs.\n\nPour ma part, je suis pour cette taxe, à condition qu'elle ne soit pas la seule solution. D'abord, le prix influence vraiment nos choix. Quand le café a augmenté dans mon entreprise, par exemple, la plupart de mes collègues ont commencé à apporter le leur. De plus, les maladies liées au sucre coûtent cher à toute la société, même aux gens qui font attention. Il est vrai que certaines familles risquent de payer plus. Cependant, personne n'est obligé d'acheter ces boissons, et l'argent de la taxe pourrait servir à baisser le prix des légumes. Il faut donc taxer ces produits et informer les gens en même temps."
     }
   ]
 }

@@ -540,11 +540,11 @@
       "options": [
         "Ils sont utiles, mais pas pour lui.",
         "Ils lui feront gagner du temps.",
-        "Ils devraient être réservés aux parents.",
+        "Ils sont pratiques, mais trop chers.",
         "Ils sont mauvais pour tous les étudiants."
       ],
       "answer": 0,
-      "why": "For students with a job or children, «c'est une excellente nouvelle», but he himself «continuerai à prendre la route». Saving travel time is what his friend expects him to like. He never asks to limit who can use the recordings."
+      "why": "For students with a job or children, «c'est une excellente nouvelle», but he himself «continuerai à prendre la route». Saving travel time is what his friend expects him to like. Nobody mentions what they cost."
     },
     {
       "id": "q24",
@@ -621,18 +621,18 @@
       "script": [
         {
           "voice": "F",
-          "text": "On me demande de quoi je me plains, puisque nos congés sont devenus illimités. Dans le règlement, je n'ai trouvé aucun piège : il tient en une page, il est limpide, et ma directrice ne m'a jamais refusé un seul jour. Seulement, avant, nous avions droit à cinq semaines, et nous les prenions toutes. Aujourd'hui, chacun regarde ce que prend son voisin, et personne ne veut être celui qui exagère. L'an dernier, mon équipe s'est arrêtée onze jours en moyenne. Je ne prétends pas que la direction l'ait voulu : elle pensait sans doute nous faire plaisir. Mais une limite, c'était aussi une permission. On nous a retiré les deux en même temps."
+          "text": "Depuis six semaines, la récolte des huîtres est suspendue dans la baie des Cormiers. On avait d'abord soupçonné une algue toxique, puis l'usine de transformation, dont les rejets sont pourtant restés dans les normes. Selon le rapport publié hier, la contamination vient des champs voisins : les fortes pluies de mai ont entraîné vers la baie le fumier répandu quelques jours plus tôt. Les agriculteurs avaient respecté les dates prévues par le règlement. Ce sont ces dates, fixées il y a vingt ans, que le rapport juge dépassées. La récolte reprendra lorsque deux analyses de suite, faites à quatorze jours d'intervalle, seront satisfaisantes. La première l'a été lundi."
         }
       ],
-      "question": "Que reproche cette femme aux congés illimités ?",
+      "question": "Qu'est-ce que le rapport met en cause ?",
       "options": [
-        "Ils amènent les gens à se reposer moins.",
-        "Ils cachent des conditions dans le règlement.",
-        "Ils obligent à demander trop d'autorisations.",
-        "Ils ont été créés pour tromper les employés."
+        "Un règlement qui n'est plus adapté",
+        "Une usine en règle, mais polluante",
+        "L'imprudence de certains agriculteurs",
+        "Une algue apportée par les pluies"
       ],
       "answer": 0,
-      "why": "Before, people took all of their «cinq semaines»; now the team stops for only «onze jours en moyenne», because «personne ne veut être celui qui exagère». She clears the rules, which are «limpide», and the manager, who never refused a day. Nor does she say it was done on purpose: the company «pensait sans doute nous faire plaisir»."
+      "why": "The farmers «avaient respecté les dates prévues par le règlement», and it is these dates, «fixées il y a vingt ans», that the report finds out of date. So the rule is at fault, not the people who followed it. The alga and the factory were only the first suspects."
     },
     {
       "id": "q28",
@@ -640,30 +640,30 @@
       "script": [
         {
           "voice": "M",
-          "text": "Votre musée vient de rendre un grand mât totémique à la communauté autochtone qui l'avait créé. Vos visiteurs doivent être déçus."
+          "text": "Isabelle Morin, vous étudiez l'évacuation des grands immeubles. Le danger, c'est la panique ?"
         },
         {
           "voice": "F",
-          "text": "Certains l'ont été, et je ne leur en veux pas. Il laisse un vide de neuf mètres dans le hall. Nous avons décidé de ne rien y mettre. Or les guides me disent que c'est là, maintenant, que les gens s'attardent et posent des questions. Le mât, on le photographiait en passant."
+          "text": "C'est ce que montrent les films. Dans les quarante exercices surprises que j'ai filmés, personne n'a couru. Les gens cherchaient d'abord à savoir si l'alarme était sérieuse : ils regardaient leurs collègues, finissaient un courriel, reprenaient leur manteau. En moyenne, quatre minutes passaient avant le premier pas vers la sortie."
         },
         {
           "voice": "M",
-          "text": "Vous n'avez donc aucun regret ?"
+          "text": "Il faudrait donc des alarmes plus fortes ?"
         },
         {
           "voice": "F",
-          "text": "Si, un seul. La même demande nous avait été adressée il y a trente ans. Elle a dormi dans un tiroir, pendant que nos brochures parlaient de dialogue et de respect."
+          "text": "On les entend déjà fort bien. En revanche, là où une voix annonçait ce qui se passait, et à quel étage, ce délai tombait à une minute. Quant à élargir les escaliers, cela ne fait rien gagner à des gens encore assis."
         }
       ],
-      "question": "Que laisse entendre la directrice du musée ?",
+      "question": "D'après cette spécialiste, comment accélérer une évacuation ?",
       "options": [
-        "Le vide fait plus réfléchir que l'objet.",
-        "Le musée a perdu une partie de son public.",
-        "Le mât a été rendu avec trop de hâte.",
-        "Un autre objet occupera bientôt le hall."
+        "En précisant la nature du danger",
+        "En augmentant le volume des alarmes",
+        "En élargissant les escaliers de secours",
+        "En apprenant aux gens à rester calmes"
       ],
       "answer": 0,
-      "why": "People now stop at the empty place and «posent des questions», while «Le mât, on le photographiait en passant». Her regret is the opposite of haste: the request «a dormi dans un tiroir» for thirty years. The space stays empty by choice."
+      "why": "Where a voice «annonçait ce qui se passait, et à quel étage», the delay fell from four minutes to one. Louder alarms are the interviewer's idea, and people «les entend déjà fort bien»: the time is lost before anyone reaches the stairs. Panic is not the problem, since «personne n'a couru»."
     },
     {
       "id": "q29",
@@ -671,92 +671,76 @@
       "script": [
         {
           "voice": "M",
-          "text": "Pendant des années, j'ai appris à des élèves à repérer les fausses nouvelles. Je leur donnais vingt articles, dont dix inventés, et à la fin de l'atelier, ils ne se laissaient plus prendre. J'en étais assez fier. Un jour, une collègue leur a remis vingt articles sans leur dire qu'aucun n'était inventé. Ils en ont rejeté la moitié. Je leur avais enseigné le soupçon, pas le jugement. Or celui qui ne croit plus personne n'est guère mieux protégé que celui qui croit tout : il finit par retenir ce qui lui plaît. Désormais, je commence par une autre question : à qui peut-on se fier, et pour quelles raisons ?"
+          "text": "Prenons un tableau attribué à un maître ancien. Le laboratoire confirme que la toile a plus de trois siècles et que les couleurs existaient à l'époque. Le vendeur triomphe. Il a tort : ces analyses peuvent écarter un auteur, jamais le désigner. Une seule couleur inventée plus tard aurait suffi à condamner l'œuvre. L'absence d'une telle couleur ne prouve rien, puisque les élèves de l'atelier se servaient des mêmes pots. Et un faussaire habile achète une vieille toile sans valeur avant de peindre par-dessus. Faut-il alors se passer du laboratoire ? Certainement pas. Il évite à l'historien de perdre des années sur une fausse piste. La suite se joue ailleurs, dans les lettres et les contrats de l'époque."
         }
       ],
-      "question": "Qu'est-ce que l'expérience de la collègue a révélé ?",
+      "question": "Selon le conférencier, que peuvent établir les analyses d'un laboratoire ?",
       "options": [
-        "Les élèves doutaient aussi de ce qui était vrai.",
-        "Les élèves croyaient encore aux articles inventés.",
-        "Les élèves ne lisaient que ce qui leur plaisait.",
-        "Les élèves avaient oublié le contenu de l'atelier."
+        "Qu'un peintre donné n'est pas l'auteur",
+        "Qu'une œuvre vient bien d'un maître",
+        "Qu'un tableau n'est pas un faux",
+        "Qu'une toile ancienne a de la valeur"
       ],
       "answer": 0,
-      "why": "Of the twenty articles, «aucun n'était inventé», yet the pupils «en ont rejeté la moitié»: he had taught them «le soupçon, pas le jugement». They were good at spotting invented articles, so that was not the weakness. Keeping what one likes is a general risk he mentions, not what the test measured."
+      "why": "The tests «peuvent écarter un auteur, jamais le désigner»: one colour invented later rules the painter out, but old materials do not rule him in. Pupils used «des mêmes pots», and a forger can paint on «une vieille toile sans valeur», so neither the master's hand nor the absence of fraud is proved."
     },
     {
       "id": "q30",
       "type": "listen",
       "script": [
         {
-          "voice": "M",
-          "text": "Alors, tu as revu la maison de ton enfance ?"
-        },
-        {
           "voice": "F",
-          "text": "Oui, les nouveaux propriétaires m'ont laissée entrer. Ils ont été charmants."
-        },
-        {
-          "voice": "M",
-          "text": "Tu devais être émue."
-        },
-        {
-          "voice": "F",
-          "text": "C'est ce que j'attendais. J'avais gardé le souvenir d'un couloir immense, où je faisais du vélo. Il fait quatre pas."
-        },
-        {
-          "voice": "M",
-          "text": "Ils ont tout transformé, sans doute."
-        },
-        {
-          "voice": "F",
-          "text": "Justement, non. La rampe est usée au même endroit, le placard sent toujours la cire."
-        },
-        {
-          "voice": "M",
-          "text": "Tu es contente, alors ?"
-        },
-        {
-          "voice": "F",
-          "text": "Depuis, quand je ferme les yeux, je vois le petit couloir. L'autre, celui du vélo, je ne le retrouve plus."
-        },
-        {
-          "voice": "M",
-          "text": "Tu as pris des photos, au moins ?"
-        },
-        {
-          "voice": "F",
-          "text": "Une seule, de la rue, avant de sonner. J'aurais dû m'arrêter là."
+          "text": "Avis de la direction du parc. En raison du risque d'avalanche, le versant nord est fermé à tous jusqu'à nouvel ordre, y compris aux groupes accompagnés d'un guide. Le versant sud reste accessible entre neuf heures et quatorze heures, à condition de s'inscrire au poste d'accueil et de porter un appareil de recherche, que nous prêtons sur place. Les personnes qui ont réservé une nuit au refuge du lac peuvent s'y rendre par la route, mais non par les sentiers. La situation sera réexaminée chaque matin, en fonction de la météo et de l'état de la neige sur les pentes. Les promenades en raquettes dans la forêt ne sont pas touchées par ces mesures."
         }
       ],
-      "question": "Que regrette la femme ?",
+      "question": "Qu'est-ce qui reste permis malgré le risque ?",
       "options": [
-        "D'avoir abîmé un souvenir en revenant",
-        "D'avoir été mal reçue par les propriétaires",
-        "De voir la maison transformée",
-        "D'avoir pris trop peu de photos"
+        "Gagner le refuge du lac par la route",
+        "Monter sur le versant nord avec un guide",
+        "Partir sur le versant sud en fin d'après-midi",
+        "Skier au sud sans inscription, mais avec un appareil"
       ],
       "answer": 0,
-      "why": "Since the visit, she sees only «le petit couloir»: the huge one of her childhood is gone, «je ne le retrouve plus». «J'aurais dû m'arrêter là» means that she should have stayed in the street. The owners were «charmants», and the house has not changed: it is her friend who supposes that. The single photo marks the moment before she went in, not something she missed."
+      "why": "People with a booking may still go to the refuge «par la route, mais non par les sentiers». The north side is closed «y compris aux groupes accompagnés d'un guide». The south side is open only until «quatorze heures», and there both conditions count: signing up and carrying the device."
     },
     {
       "id": "q31",
       "type": "listen",
       "script": [
         {
+          "voice": "M",
+          "text": "Vous dirigez un musée. Un village vous réclame le tambour que vous exposez. Vous refusez ?"
+        },
+        {
           "voice": "F",
-          "text": "Quand j'ai installé mes capteurs au large de Shippagan, un vieux pêcheur m'a prévenue que le homard avait quitté ce secteur. J'ai noté sa phrase comme on note une anecdote. Deux étés plus tard, mes données disaient la même chose que lui, à ceci près qu'il savait, lui, depuis quand. Est-ce que la science n'a servi à rien ? Si, elle a montré pourquoi : l'eau du fond s'était réchauffée, et c'est cette explication qui permet de prévoir la suite. Il n'empêche que j'ai mis deux étés à redécouvrir ce qu'une conversation m'offrait. Aujourd'hui, je passe d'abord par le quai. Les appareils viennent après."
+          "text": "Je ne refuse pas de le rendre, je refuse de le rendre seul. Nous n'avons aucun droit de le garder."
+        },
+        {
+          "voice": "M",
+          "text": "Qu'est-ce qui vous retient, alors ?"
+        },
+        {
+          "voice": "F",
+          "text": "Nous avons aussi des lettres, des photos et la voix d'un vieil homme qui explique comment on en jouait. Personne, là-bas, n'en connaît l'existence. Si nous envoyons le tambour sans le dire, nous rendons l'objet et nous gardons l'histoire."
+        },
+        {
+          "voice": "M",
+          "text": "Certains y verront une façon de gagner du temps."
+        },
+        {
+          "voice": "F",
+          "text": "Qu'ils regardent le calendrier : tout part au mois de mai, et c'est le village qui a choisi la date."
         }
       ],
-      "question": "Quelle leçon cette chercheuse a-t-elle tirée ?",
+      "question": "Que veut faire cette femme ?",
       "options": [
-        "Il faut écouter les pêcheurs avant de mesurer.",
-        "Les récits des pêcheurs peuvent remplacer les mesures.",
-        "Deux étés ne suffisent pas pour conclure.",
-        "Les anecdotes doivent être écartées des données."
+        "Rendre le tambour avec tous ses documents",
+        "Rendre le tambour, mais garder les lettres",
+        "Garder le tambour, mais prêter les photos",
+        "Attendre que le village fixe une date"
       ],
       "answer": 0,
-      "why": "She now goes «d'abord par le quai», to talk with the fishers, and «Les appareils viennent après». She does not give up measuring: science «a montré pourquoi», which makes it possible to predict. Treating the fisher's words as an anecdote is the mistake she admits."
+      "why": "She refuses only «de le rendre seul»: the letters, the photos and the recording must go with it, and «tout part au mois de mai». Keeping the documents would mean «nous gardons l'histoire», which is what she wants to avoid. She says the museum has «aucun droit de le garder». The date is already set: the village «a choisi la date»."
     },
     {
       "id": "q32",
@@ -829,39 +813,47 @@
       "type": "listen",
       "script": [
         {
-          "voice": "M",
-          "text": "Votre orchestre joue désormais sans chef. Certains collègues y voient un caprice."
-        },
-        {
           "voice": "F",
-          "text": "Leur méfiance n'est pas absurde : un bon chef évite parfois dix répétitions. Mais le nôtre est tombé malade la veille d'un concert, et nous avons joué quand même. Ce fut affreux. Pourtant, personne ne s'est trompé de note."
+          "text": "En réunissant les deux casernes de pompiers, nous économisons trois cent mille dollars, et le délai moyen reste de huit minutes."
         },
         {
           "voice": "M",
-          "text": "Le public a dû être indulgent."
+          "text": "Votre économie, je ne la discute pas. Votre moyenne non plus. Mais qui attend huit minutes ?"
         },
         {
           "voice": "F",
-          "text": "Il a applaudi poliment, ce qui est pire."
+          "text": "À peu près tout le monde."
         },
         {
           "voice": "M",
-          "text": "Et maintenant, sans chef, vous gagnez du temps ?"
+          "text": "Non. Au centre, on en attendra cinq. Dans les hameaux du nord, on passera de douze à vingt-deux."
         },
         {
           "voice": "F",
-          "text": "Nous mettons deux fois plus longtemps ! Privés de baguette, nous avons découvert que, depuis des années, nous jouions à côté de nos voisins, et non avec eux. Le chef ne nous l'avait pas caché. Il nous avait seulement dispensés de nous en rendre compte."
+          "text": "Le nord représente trois pour cent des appels."
+        },
+        {
+          "voice": "M",
+          "text": "Cela ne dit rien de leur gravité. Réunissez les casernes, si vous y tenez, mais laissez là-bas un camion et deux volontaires."
+        },
+        {
+          "voice": "F",
+          "text": "L'économie serait réduite d'un tiers."
+        },
+        {
+          "voice": "M",
+          "text": "Alors, présentez les deux solutions aux habitants, avec les délais de chaque secteur, avant le vote."
         }
       ],
-      "question": "Selon la musicienne, qu'est-ce que l'absence de chef a révélé ?",
+      "question": "Que reproche l'homme aux arguments de la femme ?",
       "options": [
-        "Les musiciens ne s'écoutaient pas vraiment.",
-        "Un chef d'orchestre ne sert à rien.",
-        "Le chef cachait les erreurs des musiciens.",
-        "Les répétitions duraient trop longtemps."
+        "Ils cachent la situation des hameaux du nord.",
+        "Ils reposent sur une économie imaginaire.",
+        "Ils s'appuient sur une moyenne mal calculée.",
+        "Ils exagèrent le nombre d'appels venus du nord."
       ],
       "answer": 0,
-      "why": "Without a baton to follow, they found that they had been playing «à côté de nos voisins, et non avec eux»: each one followed the conductor, not the others. She does not call conductors useless, since a good one «évite parfois dix répétitions». He hid nothing, «Le chef ne nous l'avait pas caché», and the wrong notes were not the problem. Rehearsals now take longer, not less time."
+      "why": "The average of eight minutes hides a gap: five in the centre, but in the north «on passera de douze à vingt-deux». That is why he wants people to see «les délais de chaque secteur». He accepts the saving, «je ne la discute pas», and the average, «non plus»: the figures are right, but they leave something out."
     },
     {
       "id": "q35",
@@ -889,7 +881,7 @@
         "Elle les accepte, si l'écriture n'en souffre pas.",
         "Elle les refuse, comme il y a dix ans.",
         "Elle les juge inutiles, car peu de gens les lisent.",
-        "Elle les approuve sans la moindre réserve."
+        "Elle les approuve désormais sans la moindre réserve."
       ],
       "answer": 0,
       "why": "She used to vote against, but now sees whom the theatre was leaving «à la porte». Her «Presque» keeps one condition: if authors shorten their lines to fit the screen, she will be «dans l'autre camp». That many people stop reading the screen pleases her: it is a «détail savoureux», not an argument against."
@@ -900,18 +892,18 @@
       "script": [
         {
           "voice": "F",
-          "text": "J'ai arbitré des matchs de soccer pendant vingt-cinq ans, et je me suis trompée plus souvent qu'à mon tour. Je serais donc mal placée pour défendre le bon vieux temps. Avec la vidéo, on sait au centimètre près si le ballon a franchi la ligne, et c'est un progrès. Mais regardez les gradins après un but. Autrefois, on se levait d'un bond. Maintenant, on se lève à moitié, on cherche l'écran des yeux, et l'on attend la permission d'être heureux. La réponse arrive deux minutes plus tard, parfaitement exacte. On applaudit, bien sûr, comme on applaudirait un comptable. Je ne demande pas qu'on débranche l'appareil. J'aimerais seulement qu'on n'oublie pas de compter ce qu'il nous prend."
+          "text": "L'automne dernier, le prix moyen des maisons vendues dans la région a baissé de douze pour cent. Les maisons perdent-elles leur valeur ? Regardons ce qui s'est vendu. En septembre, emprunter est devenu plus cher. Les familles qui visaient une grande maison ont préféré attendre. Les petites, elles, trouvaient toujours preneur. J'ai donc comparé des maisons semblables, d'une année à l'autre : leur prix n'a presque pas bougé. Cela ne signifie pas qu'il ne baissera pas cet hiver : je n'en sais rien. Mais une moyenne peut descendre sans qu'une seule maison ait changé de prix."
         }
       ],
-      "question": "Que regrette cette ancienne arbitre ?",
+      "question": "Selon la conférencière, comment s'explique surtout cette baisse ?",
       "options": [
-        "La joie immédiate du public",
-        "L'autorité perdue des arbitres",
-        "Le manque de précision de la vidéo",
-        "La fatigue imposée aux joueurs"
+        "Les grandes maisons se sont moins vendues.",
+        "Chaque maison a perdu une partie de sa valeur.",
+        "Les petites maisons ont trouvé peu d'acheteurs.",
+        "Les vendeurs pressés ont accepté des rabais."
       ],
       "answer": 0,
-      "why": "People used to stand up «d'un bond»; now they look for the screen and wait for «la permission d'être heureux». What the video takes away is the spontaneous joy of a goal. She does not doubt its accuracy, since the answer is «parfaitement exacte», and she does not defend referees: she admits that she was often wrong herself."
+      "why": "Families who wanted a large house «ont préféré attendre», so mostly small, cheaper houses were sold, and that alone pulls the average down. Similar houses kept their price: «leur prix n'a presque pas bougé», which rules out a loss of value and discounts. The small ones «trouvaient toujours preneur»: they still found buyers."
     },
     {
       "id": "q37",
@@ -919,49 +911,57 @@
       "script": [
         {
           "voice": "M",
-          "text": "À quoi servent vos mousses ? On me pose la question à chaque souper, et j'ai une réponse toute prête : une molécule, un médicament, un jour, peut-être. Elle contente tout le monde, à commencer par ceux qui financent mon laboratoire. Elle est même exacte. Son seul défaut, c'est que ce n'est pas pour cela que je me lève le matin, et qu'en la donnant, j'admets que seul l'utile mérite d'être étudié. Or les découvertes dont on se vante le plus sont souvent celles que personne n'avait commandées. L'autre soir, une petite fille m'a demandé comment les mousses faisaient pour boire sans racines. J'ai posé ma fourchette. Enfin, quelqu'un s'intéressait à mon métier."
+          "text": "Un tribunal a rejeté hier la demande de Nadia Ferhat, une chercheuse qui voulait voir son nom figurer sur le brevet d'un filtre mis au point dans son ancien laboratoire. La juge reconnaît que ses mesures ont été précieuses. Elle estime toutefois que réaliser des essais, même avec talent, ne suffit pas pour être inventeur : il faut avoir participé à l'idée elle-même. Quant au cahier dans lequel madame Ferhat affirme avoir noté cette idée la première, il a été présenté après la date limite, et le tribunal ne l'a donc pas examiné. L'université s'est dite soulagée. L'avocate de la chercheuse annonce un appel, qui portera justement sur ce cahier."
         }
       ],
-      "question": "Que se reproche ce chercheur ?",
+      "question": "Sur quel point le tribunal ne s'est-il pas prononcé ?",
       "options": [
-        "De défendre son travail par son utilité",
-        "De donner au public une réponse fausse",
-        "De n'avoir trouvé aucun médicament",
-        "De parler de son métier trop souvent"
+        "Sur ce que prouve le cahier de la chercheuse",
+        "Sur la valeur des mesures de la chercheuse",
+        "Sur ce qu'il faut faire pour être inventeur",
+        "Sur la demande d'inscrire son nom au brevet"
       ],
       "answer": 0,
-      "why": "When he gives his ready-made answer about a medicine, «j'admets que seul l'utile mérite d'être étudié», an idea he rejects. The answer is not false: «Elle est même exacte». What delights him is a child's question that comes from curiosity alone."
+      "why": "The notebook came «après la date limite», so the court «ne l'a donc pas examiné»: nobody has decided what it proves. The judge did give a view on everything else. The measurements «ont été précieuses», an inventor must have «participé à l'idée elle-même», and the request about the patent was refused."
     },
     {
       "id": "q38",
       "type": "listen",
       "script": [
         {
-          "voice": "M",
-          "text": "Dans nos résidences, trois aînés sur dix ne reçoivent jamais de visite. Donnons-leur un robot qui parle : là où on l'a essayé, ils sourient davantage."
-        },
-        {
           "voice": "F",
-          "text": "Je vous crois, et je ne me moque pas de ces sourires. Ma tante, elle, racontait ses journées à la radio de la cuisine. Quand elle a cessé de se plaindre, nous avons espacé nos visites."
+          "text": "Monsieur Diallo, votre ville a remplacé ses dix mille lampadaires par des modèles qui consomment deux fois moins. La facture devait être divisée par deux."
         },
         {
           "voice": "M",
-          "text": "Vous n'allez pas reprocher à une machine la négligence des familles !"
+          "text": "Elle a baissé de dix pour cent. Les appareils ne sont pas en cause : chacun consomme exactement ce qui était annoncé."
         },
         {
           "voice": "F",
-          "text": "Non, je la reproche à la mienne. Mais avec votre robot, plus personne n'appellera, plus personne ne réclamera rien, et le directeur écrira que tout va bien. On aura coupé la sonnerie et déclaré l'incendie éteint."
+          "text": "Où est passée la différence ?"
+        },
+        {
+          "voice": "M",
+          "text": "Comme la lumière coûtait moins cher, on en a mis partout : le long des sentiers, sur les façades, autour de stationnements vides. Chaque projet, pris séparément, paraissait raisonnable."
+        },
+        {
+          "voice": "F",
+          "text": "Fallait-il garder les anciens ?"
+        },
+        {
+          "voice": "M",
+          "text": "Surtout pas ! Il fallait fixer d'avance un plafond de consommation pour l'ensemble. Une technique économe rend l'économie possible. Elle ne la garantit pas."
         }
       ],
-      "question": "Quelle critique la femme adresse-t-elle à ce projet ?",
+      "question": "Que reproche cet économiste à la Ville ?",
       "options": [
-        "Il cacherait la solitude sans la guérir.",
-        "Il ferait peur aux personnes âgées.",
-        "Il coûterait trop cher aux résidences.",
-        "Il ne ferait sourire personne."
+        "De ne pas avoir limité sa consommation totale",
+        "D'avoir choisi des appareils peu performants",
+        "D'avoir renoncé trop vite aux anciens modèles",
+        "D'avoir éclairé les rues, mais oublié les sentiers"
       ],
       "answer": 0,
-      "why": "Her image is cutting the alarm and declaring «l'incendie éteint»: the sign of loneliness would stop, but not its cause. Her aunt shows how it happens: once she «a cessé de se plaindre», the family came less often. She accepts that the robot makes people smile, «Je vous crois», and neither fear nor cost is mentioned."
+      "why": "In his view the city should have «fixer d'avance un plafond de consommation pour l'ensemble»: without one, cheap light was put «partout», paths included, and ate up the savings. He clears the lamps, which use «exactement ce qui était annoncé», and to the idea of keeping the old ones he answers «Surtout pas !»"
     },
     {
       "id": "q39",

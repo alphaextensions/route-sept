@@ -86,12 +86,12 @@
       "question": "Quelle est l'idée principale de cet homme ?",
       "options": [
         "La bibliothèque sert avant tout à accueillir tout le monde.",
-        "La bibliothèque attire de moins en moins de lecteurs.",
-        "La bibliothèque devrait acheter davantage de livres.",
+        "La bibliothèque attire encore du monde, mais de moins en moins de lecteurs.",
+        "La bibliothèque devrait acheter davantage de livres pour les étudiants.",
         "La bibliothèque sera bientôt remplacée par Internet."
       ],
       "answer": 0,
-      "why": "The start is about reading, but «ce n'est pas le plus important à mes yeux» turns away from it. The three visitors all lead to the landing: «un lieu où chacun a sa place». He says that people do still read, and Internet is only a service that one visitor lacks at home."
+      "why": "The start is about reading, but «ce n'est pas le plus important à mes yeux» turns away from it. The three visitors all lead to the landing: «un lieu où chacun a sa place». He says that people do still read, not that there are fewer readers, and Internet is only a service that one visitor lacks at home."
     },
     {
       "id": "g1",
@@ -289,12 +289,12 @@
       "question": "Qu'est-ce que cette femme retient de son expérience ?",
       "options": [
         "Être jurée lui a appris à juger avec prudence.",
-        "Juger devrait rester le travail des spécialistes.",
+        "Être juré est utile, mais juger reste un travail de spécialistes.",
         "Un bon juré devine vite qui dit la vérité.",
         "Être juré prend trop de temps aux commerçants."
       ],
       "answer": 0,
-      "why": "The start gives her old idea, «l'affaire des juristes». The turn is what the trial changed: from «est-ce que je le crois ?» to «qu'est-ce qui le prouve ?». The landing, «c'est plutôt l'inverse», means that the court did her a service. Guessing who lies and the shop to run both belong to her first reactions."
+      "why": "The start gives her old idea, «l'affaire des juristes». The turn is what the trial changed: from «est-ce que je le crois ?» to «qu'est-ce qui le prouve ?». The landing, «c'est plutôt l'inverse», means that the court did her a service. Leaving justice to specialists, guessing who lies and the shop to run all belong to her first reactions."
     }
   ],
   "phrases": [
