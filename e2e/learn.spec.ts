@@ -440,7 +440,11 @@ test("the first steps work with the keyboard alone", async ({ page }) => {
   await useVoices(page, ["fr-CA"]);
   await learner(page);
   const press = async (name: string) => {
-    await button(page, name).focus();
+    // Nothing takes the focus until the page has come to life.
+    await expect(async () => {
+      await button(page, name).focus();
+      await expect(button(page, name)).toBeFocused({ timeout: 100 });
+    }).toPass();
     await page.keyboard.press("Enter");
   };
   await press("Continue");
