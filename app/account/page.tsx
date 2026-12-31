@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { signOut } from "@/app/progress/actions";
 import { getSettings } from "@/lib/account/service";
+import { isStaff } from "@/lib/admin/staff";
 import { requireUser } from "@/lib/auth";
 import { Day, RequestStatus } from "@/components/course/RequestStatus";
 import { getAccess } from "@/lib/course/requests";
@@ -12,12 +13,19 @@ export const metadata: Metadata = { title: "Your account · Route Sept" };
 
 export default async function AccountPage({ searchParams }: PageProps<"/account">) {
   const user = await requireUser();
-  const [{ testDate, dailyMinutes }, access] = await Promise.all([getSettings(user.id), getAccess(user.id)]);
+  const [{ testDate, dailyMinutes }, access, staff] = await Promise.all([getSettings(user.id), getAccess(user.id), isStaff(user.id)]);
   const { download } = await searchParams;
   const section = "grid justify-items-start gap-4 border-t-2 border-line pt-6";
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-10 px-5 py-10">
-      <h1 className="text-4xl sm:text-5xl">Your account</h1>
+      <div className="flex flex-wrap items-center justify-between gap-x-6">
+        <h1 className="text-4xl sm:text-5xl">Your account</h1>
+        {staff && (
+          <Link href="/admin" prefetch={false} className="link">
+            Admin
+          </Link>
+        )}
+      </div>
 
       <section aria-labelledby="plan" className="panel grid gap-5 p-6 sm:p-8">
         <h2 id="plan" className="text-2xl">
