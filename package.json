@@ -12,6 +12,8 @@
     "test": "vitest run --project unit",
     "test:db": "node scripts/with-local-env.ts vitest run --project db",
     "test:e2e": "playwright test",
+    "test:e2e:smoke": "node scripts/e2e-tests.ts smoke",
+    "test:e2e:area": "node scripts/e2e-tests.ts area",
     "content:check": "node scripts/check-content.ts",
     "course:check": "node scripts/check-course.ts",
     "course:build": "node scripts/build-course.ts",

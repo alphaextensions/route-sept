@@ -34,11 +34,23 @@ No mail leaves your computer. Sign-in links arrive at http://127.0.0.1:54324.
 | `npm run build` | The production build, once the course's bundle and outline are up to date | |
 | `npm run db:test` | Who may read and write what in the database | `db:start` |
 | `npm run test:db` | The services against the database | `db:start` |
-| `npm run test:e2e` | The site in a real browser | `db:start`, port 3100 free, and once `npx playwright install chromium` |
+| `npm run test:e2e` | The site in a real browser, all of it | `db:start`, port 3100 free, and once `npx playwright install chromium` |
+| `npm run test:e2e:area -- admin` | One area of it, and the smoke set | The same |
+| `npm run test:e2e:smoke` | Ten browser tests across the site: the smoke set | The same |
+
+Which browser tests to run:
+
+- **While you work on one part:** its area. An area is the name of a file in `e2e/` or its first part, and you can name several: `npm run test:e2e:area -- admin pricing`. `start` runs `start.spec.ts` and every `start-….spec.ts`. Options of `playwright test` go last, such as `--headed`.
+- **After a small change anywhere:** the smoke set. `e2e/smoke.list` names its tests. After renaming one of them, change it there too; `npm test` says so if you forget.
+- **Before a pull request, and after a change to what many pages share** (`lib/`, `proxy.ts`, sign-in, the layout, packages): the full run. Pull requests run all of it too, split over four machines that each build afresh.
+
+The browser tests use a production build, and make a new one only when a file, a package or a setting that goes into it has changed. `scripts/e2e-build.ts` decides. To build anyway: `E2E_REBUILD=1 npm run test:e2e`. A change to a test alone needs no build, so `npm run typecheck` is what finds a type error there.
+
+A full run asks for about 300 sign-in mails, and the local Supabase sends 1000 an hour (`supabase/config.toml`). After about three full runs in an hour, tests fail with `over_email_send_rate_limit` in the output: wait a while.
 
 `test:db` and `test:e2e` make accounts in the local database and delete them after the last test, also when a test has failed. Accounts of a run that was broken off go with a later run, after a day.
 
-`build`, `test:e2e` and a running dev server all write to `.next`, so run one at a time. `.github/workflows/ci.yml` runs all of these on pull requests and on `main`.
+`build`, the browser tests and a running dev server all write to `.next`, so run one at a time. `.github/workflows/ci.yml` runs all of these on pull requests and on `main`.
 
 ## Where things are
 

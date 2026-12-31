@@ -1,0 +1,12 @@
+# The smoke set: a few tests across the site, run by `npm run test:e2e:smoke` and with every `npm run test:e2e:area`.
+# One test a line: spec file › describe block, if it has one › title. scripts/e2e-tests.ts and `npm test` refuse a line that fits no test.
+sign-in.spec.ts › signs in by email link and lands on next
+learn.spec.ts › a free learner finishes the first lesson, and the course page shows it
+learn.spec.ts › premium › a locked lesson sends nothing of itself, in the page, its scripts, the course page or the API
+learn.spec.ts › saving › a lesson goes on at its step after a reload and on another device
+today.spec.ts › today › a new learner: the initial test first, then the first lesson, and a way to add the exam date
+today.spec.ts › today › the day after a lesson: its phrases first, then the next lesson
+account.spec.ts › settings › an exam date and daily minutes are kept, and the daily page plans with them
+start.spec.ts › finishing listening leads to reading, and the finished part says done
+admin.spec.ts › for a learner and a signed-out visitor, a staff page is like any address that doesn't exist
+journey.spec.ts › a learner's way: the initial test, a free lesson, a request for premium, a premium lesson, and a review the next day
