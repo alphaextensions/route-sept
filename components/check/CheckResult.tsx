@@ -4,7 +4,7 @@ import { nextSkill } from "@/lib/exam/rough-level";
 import { CheckSummary } from "./CheckSummary";
 import { tipsForWriting, type TaskLimits } from "./tip-text";
 
-/** Where to begin, from the lower of listening and reading. There is no reading practice yet, only the explanations. */
+/** Where to begin, from the lower of listening and reading. There is no separate reading test yet, only the explanations. */
 function NextStep({ check, task }: { check: Check; task: TaskLimits }) {
   const { listening, reading, writing, speaking } = check;
   const right = { L: listening.right!, R: reading.right! };
@@ -20,7 +20,7 @@ function NextStep({ check, task }: { check: Check; task: TaskLimits }) {
       {nextSkill(right) === "R" ? (
         <>
           <p className="text-lg">
-            Reading was the lower of the two. We have no reading practice yet, so start with the reason behind each answer.
+            Reading was the lower of the two. There is no separate reading test yet, so start with the reason behind each answer.
           </p>
           <Link href={`/results/${reading.attemptId}`} className="btn mt-1">
             See the reading explanations
@@ -38,6 +38,12 @@ function NextStep({ check, task }: { check: Check; task: TaskLimits }) {
         </>
       )}
       {tipped.length > 0 && <p>For {tipped.join(" and ")}, start with the tips above.</p>}
+      <p>
+        Then begin the course, which works on all four skills. Its first module is free.{" "}
+        <Link href="/learn" prefetch={false} className="font-bold text-spruce underline underline-offset-4">
+          Open the course
+        </Link>
+      </p>
     </section>
   );
 }

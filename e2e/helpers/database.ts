@@ -104,3 +104,25 @@ export function reviewOf(email: string): Record<string, string> {
 }
 
 export const hasAccount = (email: string): boolean => run("select count(*) from auth.users where email = :'email';", { email }) === "1";
+
+/** What this learner wrote in their request for access. Null when they have sent none. */
+export function requestOf(email: string): { note: string | null; waiting: boolean } | null {
+  const query = `select coalesce((select jsonb_build_object('note', note, 'waiting', handled_at is null) from access_requests
+    where user_id = (select id from auth.users where email = :'email')), 'null');`;
+  return JSON.parse(run(query, { email }));
+}
+
+/** Answers this learner's request as staff would, `daysAgo` days ago: yes for a year, or no. */
+export function answerRequestOf(email: string, yes: boolean, daysAgo = 0): void {
+  run(
+    `begin;
+     insert into auth.users (id, email) values (gen_random_uuid(), 'staff-' || gen_random_uuid() || '@example.test') returning id as staff \\gset
+     insert into staff (user_id) values (:'staff');
+     update access_requests set created_at = now() - :'ago'::interval - interval '1 hour' where user_id = (select id from auth.users where email = :'email');
+     select staff_answer_request(:'staff', (select id from auth.users where email = :'email'),
+       case when :'yes'::boolean then now() + interval '1 year' end, now() - :'ago'::interval);
+     delete from auth.users where id = :'staff';
+     commit;`,
+    { email, yes: String(yes), ago: `${daysAgo} days` },
+  );
+}

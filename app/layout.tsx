@@ -56,7 +56,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <nav aria-label="On this page" className="landing-nav">
             <a href="#inside">What you get</a>
             <a href="#scores">Score compass</a>
-            <a href="#how">The course</a>
+            <a href="#course">The course</a>
             <a href="#questions">Questions</a>
           </nav>
           <div className="flex items-center gap-5">

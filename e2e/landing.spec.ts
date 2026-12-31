@@ -69,7 +69,7 @@ test("typing scores turns the compass and names the skill to work on", async ({ 
 test("the header stays in view and leads to each section and the test", async ({ page }) => {
   await page.goto("/");
   const header = page.getByRole("banner");
-  for (const [link, id] of [["What you get", "inside"], ["Score compass", "scores"], ["The course", "how"], ["Questions", "questions"]]) {
+  for (const [link, id] of [["What you get", "inside"], ["Score compass", "scores"], ["The course", "course"], ["Questions", "questions"]]) {
     await header.getByRole("link", { name: link }).click();
     await expect(page.locator(`#${id}`)).toBeInViewport();
     await expect(header).toBeInViewport();

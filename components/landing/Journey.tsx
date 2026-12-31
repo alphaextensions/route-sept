@@ -1,18 +1,22 @@
+import { courseFacts } from "@/lib/course/offer";
+
+const { all } = courseFacts;
+
 const stops = [
   {
     title: "Find where you stand",
     text: "Take the initial test in all four skills. You get a rough NCLC level for listening and reading, and tips, not a score, for writing and speaking.",
-    ready: true,
+    ready: "Open now, free",
   },
   {
-    title: "Work on the gap",
-    text: "Practise the skill that holds you back, with questions chosen from your own mistakes.",
-    ready: false,
+    title: "Work through the course",
+    text: `Take the ${all.modules} modules in order, or open the skill that holds you back. A daily page tells you what comes next.`,
+    ready: "First module open now, free",
   },
   {
     title: "Sit the whole exam",
     text: "Take full practice exams, all four papers against the clock, until the real one feels familiar.",
-    ready: false,
+    ready: null,
   },
 ];
 
@@ -29,7 +33,7 @@ function Road({ className }: { className: string }) {
   );
 }
 
-/** The three stages of the course, along a road that is driven as the page scrolls. */
+/** The three stages from the first test to the exam, along a road that is driven as the page scrolls. */
 export function Journey() {
   return (
     <div className="journey">
@@ -44,7 +48,7 @@ export function Journey() {
             <div>
               <h3 className="font-display text-2xl font-extrabold">{title}</h3>
               <p className="mt-2">{text}</p>
-              <p className={`mt-2 font-bold ${ready ? "text-spruce" : "text-muted"}`}>{ready ? "Open now, free" : "We’re building this"}</p>
+              <p className={`mt-2 font-bold ${ready ? "text-spruce" : "text-muted"}`}>{ready ?? "We’re building this"}</p>
             </div>
           </li>
         ))}

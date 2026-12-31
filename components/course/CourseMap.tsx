@@ -1,25 +1,10 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { withFrench } from "@/components/French";
-import type { courseOverview, LessonRow, ModuleRow } from "@/lib/course/overview";
+import type { courseOverview, LessonRow } from "@/lib/course/overview";
 import { neededToPass } from "@/lib/course/result";
+import { ModulePanel } from "./ModulePanel";
 
-const discs: Record<ModuleRow["skill"], string> = {
-  exam: "border-spruce text-spruce",
-  grammar: "border-spruce text-spruce",
-  listening: "border-listening text-listening",
-  reading: "border-reading text-reading",
-  writing: "border-writing text-writing",
-  speaking: "border-speaking text-speaking",
-};
-const skillNames: Record<ModuleRow["skill"], string> = {
-  exam: "The exam",
-  grammar: "Grammar",
-  listening: "Listening",
-  reading: "Reading",
-  writing: "Writing",
-  speaking: "Speaking",
-};
 const icon = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 3, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true } as const;
 
 function standing({ kind, state, result, minutes }: LessonRow): string {
@@ -123,34 +108,18 @@ export function CourseMap({ overview, children }: { overview: ReturnType<typeof 
       <ol className="grid gap-4">
         {modules.map((module, i) => (
           <li key={module.id}>
-            <details open={module.id === opened} className="panel group px-4 sm:px-6">
-              <summary className="-mx-2 flex min-h-20 cursor-pointer list-none items-center gap-4 rounded-2xl px-2 py-4 [&::-webkit-details-marker]:hidden">
-                <span aria-hidden="true" className={`grid size-11 shrink-0 place-items-center rounded-full border-2 font-display text-lg font-extrabold ${discs[module.skill]}`}>
-                  {i + 1}
-                </span>
-                <span className="min-w-0 flex-1">
-                  <h2 className="text-lg leading-snug sm:text-xl">
-                    <span className="sr-only">Module {i + 1}: </span>
-                    {withFrench(module.title)}
-                  </h2>{" "}
-                  <span className="block text-sm text-muted">
-                    {skillNames[module.skill]}, {module.level}.{" "}
-                    {module.locked && module.done === 0 ? "Premium" : `${module.done} of ${module.lessons.length} done${module.locked ? ". Premium" : ""}`}
-                  </span>
-                </span>
-                <svg {...icon} strokeWidth={2.5} className="size-5 shrink-0 text-muted group-open:rotate-180">
-                  <path d="m6 9 6 6 6-6" />
-                </svg>
-              </summary>
-              <div className="border-t-2 border-line pt-3 pb-4">
-                <p className="pb-2 text-muted">{withFrench(module.summary)}</p>
-                <ul className="grid">
-                  {module.lessons.map((lesson) => (
-                    <Lesson key={lesson.id} lesson={lesson} locked={module.locked} current={lesson.id === current?.id} />
-                  ))}
-                </ul>
-              </div>
-            </details>
+            <ModulePanel
+              module={module}
+              number={i + 1}
+              open={module.id === opened}
+              status={module.locked && module.done === 0 ? "Premium" : `${module.done} of ${module.lessons.length} done${module.locked ? ". Premium" : ""}`}
+            >
+              <ul className="grid">
+                {module.lessons.map((lesson) => (
+                  <Lesson key={lesson.id} lesson={lesson} locked={module.locked} current={lesson.id === current?.id} />
+                ))}
+              </ul>
+            </ModulePanel>
           </li>
         ))}
       </ol>
