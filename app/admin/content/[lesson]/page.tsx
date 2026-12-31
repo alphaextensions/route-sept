@@ -17,7 +17,7 @@ export default async function LessonPreviewPage({ params }: PageProps<"/admin/co
   const id = (await params).lesson;
   const lesson = getLesson(id);
   if (!lesson) notFound();
-  const [results, steps, reports] = await Promise.all([lessonResults(), stepResults(id), openReportsOf(id)]);
+  const [results, steps, reports] = await Promise.all([lessonResults([id]), stepResults(id), openReportsOf(id)]);
   const result = results.get(id);
   const next = lessonOrder.slice(lessonOrder.indexOf(id) + 1).find((other) => getLesson(other));
   return (

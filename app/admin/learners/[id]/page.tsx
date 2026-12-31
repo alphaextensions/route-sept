@@ -4,7 +4,8 @@ import { z } from "zod";
 import { withFrench } from "@/components/French";
 import { ActionForm } from "@/components/admin/ActionForm";
 import { AuditList } from "@/components/admin/AuditList";
-import { Facts, NoteHelp, When } from "@/components/admin/parts";
+import { Facts, LastDay, NoteHelp, When } from "@/components/admin/parts";
+import { formKey } from "@/lib/admin/form-key";
 import { lessonName, lessonPath } from "@/lib/admin/lessons";
 import { getLearner, LATEST, type LearnerDetail } from "@/lib/admin/service";
 import { requireStaff } from "@/lib/admin/staff";
@@ -42,6 +43,7 @@ export default async function LearnerPage({ params }: PageProps<"/admin/learners
   const progress = courseOverview(course.modules, await getProgress(learner.id), premiumUntil !== null);
   // eslint-disable-next-line react-hooks/purity -- rendered once, on the server
   const now = Date.now();
+  const lastAction = audit.find(({ action }) => action !== "note.remove")?.id;
   const section = "grid gap-4 border-t-2 border-line pt-6";
   const latest = <p className="text-sm text-muted">Only the latest {LATEST} are shown.</p>;
   return (
@@ -54,7 +56,7 @@ export default async function LearnerPage({ params }: PageProps<"/admin/learners
       </div>
       <Facts
         facts={[
-          ["Access", premiumUntil ? <>Premium until <When day iso={premiumUntil} /></> : "Free"],
+          ["Access", premiumUntil ? <>Premium until <LastDay iso={premiumUntil} /></> : "Free"],
           ["Lessons and checkpoints done", `${progress.done} of ${progress.total}`],
           ["Last active", learner.lastActive ? <When iso={learner.lastActive} /> : "Never"],
           ["Exam date", learner.testDate ? formatDay(learner.testDate, "UTC") : "Not set"],
@@ -82,13 +84,12 @@ export default async function LearnerPage({ params }: PageProps<"/admin/learners
         <h2 id="premium">Premium</h2>
         <NoteHelp />
         {request && !request.handledAt && (
-          <p className="note">
-            This learner’s request for access is waiting.{" "}
-            <Link href="/admin/requests" prefetch={false} className="font-bold text-spruce underline underline-offset-4">
+          <div className="note">
+            <p>This learner’s request for access is waiting. Giving premium here doesn’t answer it.</p>
+            <Link href="/admin/requests" prefetch={false} className="link">
               Answer it with the other requests
             </Link>
-            , so that it doesn’t stay open.
-          </p>
+          </div>
         )}
         <div className="grid items-start gap-5 lg:grid-cols-2">
           <div className="panel grid gap-3 p-5">
@@ -96,7 +97,7 @@ export default async function LearnerPage({ params }: PageProps<"/admin/learners
             <ActionForm
               name="Give premium"
               action={givePremium}
-              fields={{ learner: learner.id }}
+              fields={{ learner: learner.id, form: formKey("premium.give", learner.id, lastAction) }}
               endDate
               noteLabel="Reason (optional)"
               buttons={[{ label: "Give premium" }]}
@@ -108,7 +109,7 @@ export default async function LearnerPage({ params }: PageProps<"/admin/learners
               <ActionForm
                 name="End premium"
                 action={endPremium}
-                fields={{ learner: learner.id }}
+                fields={{ learner: learner.id, form: formKey("premium.end", learner.id, lastAction) }}
                 noteLabel="Reason (optional)"
                 buttons={[
                   {
@@ -132,7 +133,7 @@ export default async function LearnerPage({ params }: PageProps<"/admin/learners
           <ul className="grid list-disc gap-1 pl-5">
             {access.map((period) => (
               <li key={period.id}>
-                <When day iso={period.startsAt} /> to <When day iso={period.expiresAt} />, {accessState(period, now)}
+                <When day iso={period.startsAt} /> to <LastDay iso={period.expiresAt} />, {accessState(period, now)}
               </li>
             ))}
           </ul>

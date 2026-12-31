@@ -1,12 +1,12 @@
 import { randomUUID } from "node:crypto";
-import { expect, test, type Browser, type Page, type Request } from "@playwright/test";
+import { expect, test, type APIResponse, type Browser, type Page, type Request } from "@playwright/test";
 import { isMarked } from "@/content/course/steps";
 import { formatDay } from "@/lib/format-date";
 import { checkAccessibility } from "./helpers/accessibility";
 import { collectBodies } from "./helpers/bodies";
 import { button, lessonFile } from "./helpers/course";
 import {
-  askLongAgo, givePremium, hasPremium, idOf, openReportsBy, reportStep, requestOf, setStaff, writeText,
+  askLongAgo, givePremium, hasPremium, idOf, openReportsBy, reportStep, requestOf, setStaff, timesGiven, writeText,
 } from "./helpers/database";
 import { newEmail, signIn } from "./helpers/sign-in";
 
@@ -18,7 +18,8 @@ const nav = (page: Page) => page.getByRole("navigation", { name: "Staff pages" }
 const told = (page: Page, text: string) => expect(page.getByText(text)).toBeFocused();
 const form = (page: Page, name: string) => page.getByRole("group", { name, exact: true });
 
-test.use({ viewport: { width: 390, height: 844 } });
+// Staff far from the site's own time zone, in which premium ends.
+test.use({ viewport: { width: 390, height: 844 }, timezoneId: "Asia/Kolkata" });
 
 /** Signs in on this page, which becomes staff. */
 async function staff(page: Page, path = "/admin"): Promise<string> {
@@ -30,33 +31,54 @@ async function staff(page: Page, path = "/admin"): Promise<string> {
 }
 /** A learner on a device of their own. */
 async function learner(browser: Browser) {
-  const page = await (await browser.newContext()).newPage();
+  const page = await (await browser.newContext({ timezoneId: "America/Toronto" })).newPage();
   const email = newEmail();
   await signIn(page, email, "/account");
   return { page, email, id: idOf(email) };
 }
 
-test("a learner and a signed-out visitor find no staff page", async ({ page, browser }) => {
+/** Ways to ask for an address: as a page, as a part of one, ahead of a click, and with a form or an action. */
+const ways: Record<string, { method?: string; headers?: Record<string, string>; data?: string }> = {
+  page: {},
+  part: { headers: { RSC: "1" } },
+  ahead: { headers: { RSC: "1", "Next-Router-Prefetch": "1", "Next-Router-Segment-Prefetch": "/_tree" } },
+  form: { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" }, data: "note=x" },
+  action: { method: "POST", headers: { "next-action": "7f".padEnd(42, "0"), "content-type": "text/plain", origin: "http://localhost:3100" }, data: "[]" },
+};
+/** All that an answer tells, but for what changes each time. It may repeat the address, which begins with `first`. */
+async function told404(response: APIResponse, first: string) {
+  const headers = Object.entries(response.headers()).filter(([name]) => !["date", "etag", "content-length"].includes(name));
+  return { status: response.status(), headers, body: (await response.text()).replaceAll(first, "ASKED") };
+}
+
+test("for a learner and a signed-out visitor, a staff page is like any address that doesn't exist", async ({ page, browser }) => {
+  test.setTimeout(90_000);
   const other = await learner(browser);
-  const paths = [
-    "/admin", "/admin/learners", "/admin/learners?access=premium", `/admin/learners/${other.id}`, "/admin/requests", "/admin/reports", "/admin/content",
-    `/admin/content/${PREMIUM}`, "/admin/audit",
-  ];
+  const paths = ["", "/learners", `/learners/${other.id}`, "/requests", "/reports", "/content", `/content/${PREMIUM}`, "/audit"];
   for (const visitor of [page, other.page]) {
-    for (const path of paths) {
-      expect([path, (await visitor.goto(path))?.status()]).toEqual([path, 404]);
-      await expect(visitor).toHaveURL(path);
-      await expect(main(visitor).getByRole("heading", { level: 1 })).toHaveText("We couldn’t find that page");
-      await expect(visitor).toHaveTitle("Page not found · Route Sept");
-      await expect(nav(visitor)).toHaveCount(0);
-      // As the browser asks for a page when it goes there from another one. Next.js answers that with 200 and "not found" inside.
-      const part = await visitor.request.get(path, { headers: { RSC: "1" } });
-      const text = (await part.text()) + (await visitor.content());
-      expect(text).toContain("We couldn’t find that page");
-      for (const word of ["Staff pages", "Staff · ", "Waiting for you", lessonFile(PREMIUM).phrases[0].en, "@example.test"]) {
-        expect(text, `${path} says ${word}`).not.toContain(word);
+    for (const [way, options] of Object.entries(ways)) {
+      for (const path of paths) {
+        const [staffPage, nothing] = await Promise.all(
+          ["admin", "nopee"].map(async (first) => told404(await visitor.request.fetch(`/${first}${path}`, options), first)),
+        );
+        expect(staffPage, `${way} of /admin${path}`).toEqual(nothing);
+        expect(staffPage.status).toBeGreaterThanOrEqual(400);
       }
     }
+    // What the browser loads for it, and shows.
+    const seen = [];
+    for (const path of ["/admin/learners", "/nopee/learners"]) {
+      const files: string[] = [];
+      const note = (request: Request) => void files.push(request.url().replace(path, ""));
+      visitor.on("request", note);
+      expect((await visitor.goto(path, { waitUntil: "networkidle" }))?.status()).toBe(404);
+      visitor.off("request", note);
+      await expect(visitor).toHaveURL(path);
+      await expect(visitor).toHaveTitle("Page not found · Route Sept");
+      seen.push({ files: files.sort(), text: await main(visitor).innerText() });
+    }
+    expect(seen[0]).toEqual(seen[1]);
+    expect(seen[0].files.length).toBeGreaterThan(1);
   }
   await other.page.goto("/account");
   await expect(main(other.page)).toContainText(other.email);
@@ -98,9 +120,9 @@ test("each staff action refuses a direct call from anyone else, and from someone
   await button(page, "Search").click();
   await expect.poll(() => stopped.length).toBe(5);
 
-  const send = (visitor: Page, request: Request) => {
+  const send = (visitor: Page, request: Request, url = request.url()) => {
     const { "next-action": action, "content-type": type, "next-router-state-tree": tree } = request.headers();
-    return visitor.request.post(request.url(), {
+    return visitor.request.post(url, {
       headers: { "next-action": action, "content-type": type, "next-router-state-tree": tree, origin: "http://localhost:3100", accept: "text/x-component" },
       data: request.postDataBuffer()!,
       maxRedirects: 0,
@@ -111,7 +133,11 @@ test("each staff action refuses a direct call from anyone else, and from someone
   const signedOut = await (await browser.newContext()).newPage();
   setStaff(email, false);
   for (const visitor of [signedOut, free.page, page]) {
-    for (const request of stopped) expect((await send(visitor, request)).status()).toBe(404);
+    for (const request of stopped) {
+      const [answer, nothing] = [await send(visitor, request), await send(visitor, request, "http://localhost:3100/nopee")];
+      expect(answer.ok()).toBe(false);
+      expect([answer.status(), await answer.text()]).toEqual([nothing.status(), await nothing.text()]);
+    }
   }
   expect(state()).toEqual([false, true, true, 1]);
   // The same calls do work for staff.
@@ -142,8 +168,10 @@ test("staff removed while a page is open find nothing at their next press", asyn
   const email = await staff(page, `/admin/learners/${other.id}`);
   setStaff(email, false);
   await button(page, "Give premium").click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("We couldn’t find that page");
+  await expect(page.getByText("This page is out of date.")).toBeVisible();
   expect(hasPremium(other.email)).toBe(false);
+  await page.reload();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("We couldn’t find that page");
 });
 
 test("staff see the overview, and reach it from their account", async ({ page }) => {
@@ -201,6 +229,11 @@ test("staff find a learner and give premium, which opens the lessons; ending it 
 
   await button(page, "End premium").click();
   await page.getByRole("dialog").getByRole("button", { name: "Keep premium" }).click();
+  await expect(button(page, "End premium")).toBeFocused();
+  await button(page, "End premium").click();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(button(page, "End premium")).toBeFocused();
   expect(hasPremium(other.email)).toBe(true);
   await button(page, "End premium").click();
   await expect(page.getByRole("dialog")).toContainText("End premium now?");
@@ -212,6 +245,64 @@ test("staff find a learner and give premium, which opens the lessons; ending it 
   await expect(record).toHaveCount(2);
   await other.page.goto(`/learn/${PREMIUM}`);
   await expect(other.page.getByRole("link", { name: "See what premium adds" })).toBeVisible();
+});
+
+test("a form without a date gives premium once, from two tabs and when it is sent again", async ({ page, browser }) => {
+  const other = await learner(browser);
+  await staff(page, `/admin/learners/${other.id}`);
+  const second = await page.context().newPage();
+  await second.goto(`/admin/learners/${other.id}`);
+  const [request] = await Promise.all([page.waitForRequest((request) => !!request.headers()["next-action"]), button(page, "Give premium").click()]);
+  await told(page, "Premium given. The whole course is open to this learner now.");
+  await button(second, "Give premium").click();
+  await told(second, "Nothing changed: this form was sent before, and did its work then.");
+  const { "next-action": action, "content-type": type } = request.headers();
+  const again = await page.request.post(request.url(), {
+    headers: { "next-action": action, "content-type": type, origin: "http://localhost:3100" }, data: request.postDataBuffer()!,
+  });
+  expect(await again.text()).toContain("Nothing changed: this form was sent before");
+  expect(timesGiven(other.email)).toBe(1);
+  await expect(second.getByRole("region", { name: "What staff did" }).getByRole("listitem")).toHaveCount(1);
+});
+
+test("before the page's script runs, no form puts its fields in the address", async ({ page, browser }) => {
+  const other = await learner(browser);
+  givePremium(other.email);
+  askLongAgo(other.email, "Please");
+  reportStep(other.email, "m01-check", "q1", "Which one?");
+  await staff(page);
+  const still = await browser.newContext({ javaScriptEnabled: false, storageState: await page.context().storageState() });
+  const plain = await still.newPage();
+  for (const path of ["/learners", `/learners/${other.id}`, "/requests", "/reports", "/audit"]) {
+    await plain.goto(`/admin${path}`);
+    const forms = main(plain).locator("form");
+    expect(await forms.count(), path).toBeGreaterThan(path === "/audit" ? -1 : 0);
+    for (const method of await forms.evaluateAll((all) => all.map((form) => (form as HTMLFormElement).method))) expect(method).toBe("post");
+    const note = plain.getByLabel(/^(Note|Reason) \(optional\)$/).first();
+    if (!(await note.count())) continue;
+    await note.fill("private");
+    await note.press("Enter");
+    await expect(note).toHaveValue("private"); // the page didn't go anywhere
+    await expect(plain).toHaveURL(`/admin${path}`);
+  }
+  await plain.goto("/admin/learners");
+  await plain.getByLabel("Email, or how it begins").fill(other.email);
+  await plain.getByLabel("Email, or how it begins").press("Enter");
+  await expect(plain.getByRole("link", { name: other.email })).toBeVisible();
+  await expect(plain).toHaveURL("/admin/learners");
+});
+
+test("a search is forgotten when staff sign out", async ({ page }) => {
+  const me = await staff(page, "/admin/learners");
+  await page.getByLabel("Email, or how it begins").fill(me);
+  await button(page, "Search").click();
+  await expect(main(page)).toContainText("1 learner whose email begins with");
+  const kept = async () => (await page.context().cookies()).find(({ name }) => name === "admin-search");
+  expect((await kept())!.expires).toBeLessThan(Date.now() / 1000 + 15 * 60 + 5);
+  await page.goto("/account");
+  await button(page, "Sign out on this device").click();
+  await expect(page).toHaveURL(/\/sign-in/);
+  expect(await kept()).toBeUndefined();
 });
 
 test("staff accept a request and decline another, and the audit has both", async ({ page, browser }) => {
@@ -230,6 +321,7 @@ test("staff accept a request and decline another, and the audit has both", async
   expect(hasPremium(yes.email)).toBe(true);
   await form(page, `Answer ${no.email}`).getByRole("button", { name: "Decline" }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Go back" }).click();
+  await expect(form(page, `Answer ${no.email}`).getByRole("button", { name: "Decline" })).toBeFocused();
   expect(requestOf(no.email)?.waiting).toBe(true);
   await form(page, `Answer ${no.email}`).getByRole("button", { name: "Decline" }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Decline" }).click();
@@ -244,6 +336,14 @@ test("staff accept a request and decline another, and the audit has both", async
   await expect(entry(yes.email)).toContainText(`by ${me}`);
   await expect(entry(no.email)).toContainText("Declined the request for access");
   await checkAccessibility(page, "audit");
+
+  await entry(yes.email).getByRole("button", { name: "Remove the note" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Keep it" }).click();
+  await entry(yes.email).getByRole("button", { name: "Remove the note" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Remove the note" }).click();
+  await told(page, "Note removed.");
+  await expect(entry(yes.email).filter({ hasText: "Accepted the request" })).toContainText("Note: [removed]");
+  await expect(entry(yes.email).filter({ hasText: "Removed a note" })).toContainText(`by ${me}`);
 });
 
 test("staff resolve a report, after a look at its step", async ({ page, browser }) => {

@@ -1,13 +1,16 @@
 import Link from "next/link";
 import { withFrench } from "@/components/French";
+import { removeAuditNote } from "@/app/admin/actions";
 import { lessonName, lessonPath } from "@/lib/admin/lessons";
 import type { AuditEntry } from "@/lib/admin/service";
-import { LearnerLink, When } from "./parts";
+import { NOTE_REMOVED } from "@/lib/admin/settings";
+import { ActionForm } from "./ActionForm";
+import { LastDay, LearnerLink, When } from "./parts";
 
 function Action({ action, until, place }: AuditEntry) {
   const end = until && (
     <>
-      , until <When day iso={until} />
+      , until <LastDay iso={until} />
     </>
   );
   switch (action) {
@@ -23,14 +26,18 @@ function Action({ action, until, place }: AuditEntry) {
       return place ? (
         <>
           Resolved a report on{" "}
-          <Link href={lessonPath(place.lessonId, place.stepId)} prefetch={false} className="text-spruce underline underline-offset-4">
-            {withFrench(lessonName(place.lessonId))}
-            {place.stepId && `, step ${place.stepId}`}
+          <Link href={lessonPath(place.lessonId, place.stepId)} prefetch={false} className="link">
+            <span>
+              {withFrench(lessonName(place.lessonId))}
+              {place.stepId && `, step ${place.stepId}`}
+            </span>
           </Link>
         </>
       ) : (
         "Resolved a report"
       );
+    case "note.remove":
+      return "Removed a note";
     case "scripts/staff.ts add":
       return "Made staff";
     case "scripts/staff.ts remove":
@@ -56,6 +63,20 @@ export function AuditList({ entries, about = false }: { entries: AuditEntry[]; a
               </p>
             )}
             {entry.note && <p className="wrap-anywhere">Note: {entry.note}</p>}
+            {entry.note && entry.note !== NOTE_REMOVED && (
+              <ActionForm
+                name={`Remove the note “${entry.note}”`}
+                action={removeAuditNote}
+                fields={{ entry: entry.id }}
+                buttons={[
+                  {
+                    label: "Remove the note",
+                    quiet: true,
+                    ask: { title: "Remove this note?", text: "It is gone for good. The rest of the entry stays, and the record says that you removed it.", stay: "Keep it" },
+                  },
+                ]}
+              />
+            )}
           </div>
           <p className="text-sm wrap-anywhere text-muted">
             <span className="block">

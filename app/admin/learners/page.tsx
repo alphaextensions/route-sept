@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { count, LearnerLink, pageFrom, Pager, When } from "@/components/admin/parts";
+import { count, LastDay, LearnerLink, pageFrom, Pager, When } from "@/components/admin/parts";
 import { ACCESS_FILTERS, listLearners, PER_PAGE, type AccessFilter } from "@/lib/admin/service";
 import { SEARCH_COOKIE, SEARCH_PATH } from "@/lib/admin/settings";
 import { requireStaff } from "@/lib/admin/staff";
@@ -76,7 +76,7 @@ export default async function LearnersPage({ searchParams }: PageProps<"/admin/l
               <span className={premiumUntil ? "font-bold" : "text-muted"}>
                 {premiumUntil ? (
                   <>
-                    Premium until <When day iso={premiumUntil} />
+                    Premium until <LastDay iso={premiumUntil} />
                   </>
                 ) : (
                   "Free"

@@ -5,6 +5,21 @@
 create index admin_audit_target on public.admin_audit (target_user, id desc);
 -- The results of one lesson. The primary key has the learner first.
 create index lesson_progress_lesson on public.lesson_progress (lesson_id);
+-- The overview counts the last days, and what is open now. Without these it would read every row each time.
+create index lesson_progress_updated on public.lesson_progress (updated_at);
+create index lesson_progress_done on public.lesson_progress (done_at) where done_at is not null;
+create index lesson_work_updated on public.lesson_work (updated_at);
+create index review_cards_updated on public.review_cards (updated_at);
+create index attempts_started on public.attempts (started_at);
+create index attempts_finished on public.attempts (finished_at) where finished_at is not null;
+create index checks_started on public.checks (started_at);
+create index checks_finished on public.checks (finished_at) where finished_at is not null;
+create index entitlements_expires on public.entitlements (expires_at) where revoked_at is null;
+create index access_requests_waiting on public.access_requests (created_at) where handled_at is null;
+create index problem_reports_open on public.problem_reports (lesson_id, step_id) where resolved_at is null;
+
+-- Which form did it, so that the same form does it once however often it is sent. Null for scripts.
+alter table public.admin_audit add column request_id uuid unique;
 
 -- Each time that a learner did something: signed in, or worked on a lesson, a text, the review or a test.
 -- It holds everybody's rows, so nobody reads it but the functions below.
@@ -88,11 +103,18 @@ language sql stable security definer set search_path = public, pg_temp as $$
   select u.id, u.email::text, p.until from auth.users u left join premium_at(p_now) p on p.user_id = u.id where u.id = any (p_ids)
 $$;
 
--- For each lesson that somebody has begun: how many began it, how many finished it at least once, and in the best run of
+-- For each of these lessons that somebody has begun: how many began it, how many finished it at least once, and in the best run of
 -- those, how many of the marked steps were right first time.
-create function public.admin_lesson_results() returns table (lesson_id text, started bigint, finished bigint, first_right bigint, marked bigint)
+create function public.admin_lesson_results(p_lessons text[]) returns table (lesson_id text, started bigint, finished bigint, first_right bigint, marked bigint)
 language sql stable set search_path = public, pg_temp as $$
-  select lesson_id, count(*), count(done_at), coalesce(sum(first_right), 0), coalesce(sum(marked), 0) from lesson_progress group by lesson_id
+  select lesson_id, count(*), count(done_at), coalesce(sum(first_right), 0), coalesce(sum(marked), 0) from lesson_progress
+  where lesson_id = any (p_lessons) group by lesson_id
+$$;
+
+-- How many reports are open about each step of a lesson.
+create function public.admin_open_reports(p_lesson text) returns table (step_id text, open bigint)
+language sql stable set search_path = public, pg_temp as $$
+  select step_id, count(*) from problem_reports where lesson_id = p_lesson and step_id is not null and resolved_at is null group by step_id
 $$;
 
 -- For each step of a lesson: how many learners have answered it in their latest run, and how many of them were right first time.
@@ -105,7 +127,8 @@ $$;
 -- What staff do, with a note for the record: '' for none, at most 500 characters. Otherwise as the functions of the same names
 -- in the migration of the course: the change and its row in admin_audit together or neither, 'finished' when nothing was left to
 -- change, 'missing' also when p_staff isn't staff. No argument may be null, unless it says so. Learners can read their own row in
--- access_requests, so the note is kept in admin_audit alone.
+-- access_requests, so the note is kept in admin_audit alone. p_request names the form: once it has done something it does nothing
+-- more, and the answer is 'repeated'.
 
 create function public.staff_note(p_note text) returns jsonb
 language plpgsql immutable set search_path = public, pg_temp as $$
@@ -114,11 +137,11 @@ begin
   return case when p_note = '' then '{}' else jsonb_build_object('note', p_note) end;
 end $$;
 
-create function public.staff_give_premium(p_staff uuid, p_user uuid, p_until timestamptz, p_note text, p_now timestamptz) returns text
+create function public.staff_give_premium(p_staff uuid, p_user uuid, p_until timestamptz, p_note text, p_request uuid, p_now timestamptz) returns text
 language plpgsql set search_path = public, pg_temp as $$
 declare v_note jsonb := staff_note(p_note);
 begin
-  if p_staff is null or p_user is null or p_until is null or p_now is null or p_until <= p_now then
+  if p_staff is null or p_user is null or p_until is null or p_request is null or p_now is null or p_until <= p_now then
     raise exception 'bad value' using errcode = 'invalid_parameter_value';
   end if;
   perform from staff where user_id = p_staff for share;
@@ -126,41 +149,43 @@ begin
   -- One at a time for each learner, so that a double click gives access once.
   perform from profiles where id = p_user for update;
   if not found then return 'missing'; end if;
+  if exists (select from admin_audit where request_id = p_request) then return 'repeated'; end if;
   insert into entitlements (user_id, product, starts_at, expires_at)
     select p_user, 'course', p_now, p_until where not exists (
       select from entitlements where user_id = p_user and product = 'course' and revoked_at is null
         and starts_at <= p_now and expires_at >= p_until
     );
   if not found then return 'finished'; end if;
-  insert into admin_audit (staff_id, action, target_user, detail)
-    values (p_staff, 'premium.give', p_user, jsonb_build_object('until', p_until) || v_note);
+  insert into admin_audit (staff_id, action, target_user, request_id, detail)
+    values (p_staff, 'premium.give', p_user, p_request, jsonb_build_object('until', p_until) || v_note);
   return 'ok';
 end $$;
 
-create function public.staff_end_premium(p_staff uuid, p_user uuid, p_note text, p_now timestamptz) returns text
+create function public.staff_end_premium(p_staff uuid, p_user uuid, p_note text, p_request uuid, p_now timestamptz) returns text
 language plpgsql set search_path = public, pg_temp as $$
 declare v_note jsonb := staff_note(p_note);
 begin
-  if p_staff is null or p_user is null or p_now is null then raise exception 'bad value' using errcode = 'invalid_parameter_value'; end if;
+  if p_staff is null or p_user is null or p_request is null or p_now is null then raise exception 'bad value' using errcode = 'invalid_parameter_value'; end if;
   perform from staff where user_id = p_staff for share;
   if not found then return 'missing'; end if;
   perform from profiles where id = p_user for update;
   if not found then return 'missing'; end if;
+  if exists (select from admin_audit where request_id = p_request) then return 'repeated'; end if;
   update entitlements set revoked_at = p_now
     where user_id = p_user and product = 'course' and revoked_at is null and expires_at > p_now;
   if not found then return 'finished'; end if;
-  insert into admin_audit (staff_id, action, target_user, detail) values (p_staff, 'premium.end', p_user, v_note);
+  insert into admin_audit (staff_id, action, target_user, request_id, detail) values (p_staff, 'premium.end', p_user, p_request, v_note);
   return 'ok';
 end $$;
 
 -- p_until: until when to grant the course. Null when the request is declined, and only then.
 create function public.staff_answer_request(
-  p_staff uuid, p_user uuid, p_grant boolean, p_until timestamptz, p_note text, p_now timestamptz
+  p_staff uuid, p_user uuid, p_grant boolean, p_until timestamptz, p_note text, p_request uuid, p_now timestamptz
 ) returns text
 language plpgsql set search_path = public, pg_temp as $$
 declare v access_requests; v_note jsonb := staff_note(p_note);
 begin
-  if p_staff is null or p_user is null or p_grant is null or p_now is null or p_grant <> (p_until is not null) or p_until <= p_now then
+  if p_staff is null or p_user is null or p_grant is null or p_request is null or p_now is null or p_grant <> (p_until is not null) or p_until <= p_now then
     raise exception 'bad value' using errcode = 'invalid_parameter_value';
   end if;
   perform from staff where user_id = p_staff for share;
@@ -168,31 +193,51 @@ begin
   perform from profiles where id = p_user for update;
   select * into v from access_requests where user_id = p_user for update;
   if not found then return 'missing'; end if;
+  if exists (select from admin_audit where request_id = p_request) then return 'repeated'; end if;
   if v.handled_at is not null then return 'finished'; end if;
   update access_requests set handled_at = p_now, handled_by = p_staff where user_id = p_user;
   if p_grant then
     insert into entitlements (user_id, product, starts_at, expires_at) values (p_user, 'course', p_now, p_until);
-    insert into admin_audit (staff_id, action, target_user, detail)
-      values (p_staff, 'request.grant', p_user, jsonb_build_object('until', p_until) || v_note);
+    insert into admin_audit (staff_id, action, target_user, request_id, detail)
+      values (p_staff, 'request.grant', p_user, p_request, jsonb_build_object('until', p_until) || v_note);
   else
-    insert into admin_audit (staff_id, action, target_user, detail) values (p_staff, 'request.decline', p_user, v_note);
+    insert into admin_audit (staff_id, action, target_user, request_id, detail) values (p_staff, 'request.decline', p_user, p_request, v_note);
   end if;
   return 'ok';
 end $$;
 
-create function public.staff_resolve_report(p_staff uuid, p_report bigint, p_note text, p_now timestamptz) returns text
+create function public.staff_resolve_report(p_staff uuid, p_report bigint, p_note text, p_request uuid, p_now timestamptz) returns text
 language plpgsql set search_path = public, pg_temp as $$
 declare v problem_reports; v_note jsonb := staff_note(p_note);
 begin
-  if p_staff is null or p_report is null or p_now is null then raise exception 'bad value' using errcode = 'invalid_parameter_value'; end if;
+  if p_staff is null or p_report is null or p_request is null or p_now is null then raise exception 'bad value' using errcode = 'invalid_parameter_value'; end if;
   perform from staff where user_id = p_staff for share;
   if not found then return 'missing'; end if;
   select * into v from problem_reports where id = p_report for update;
   if not found then return 'missing'; end if;
+  if exists (select from admin_audit where request_id = p_request) then return 'repeated'; end if;
   if v.resolved_at is not null then return 'finished'; end if;
   update problem_reports set resolved_at = p_now where id = p_report;
-  insert into admin_audit (staff_id, action, target_user, detail)
-    values (p_staff, 'report.resolve', v.user_id, jsonb_build_object('report', p_report, 'lesson', v.lesson_id, 'step', v.step_id) || v_note);
+  insert into admin_audit (staff_id, action, target_user, request_id, detail)
+    values (p_staff, 'report.resolve', v.user_id, p_request, jsonb_build_object('report', p_report, 'lesson', v.lesson_id, 'step', v.step_id) || v_note);
+  return 'ok';
+end $$;
+
+-- Takes a note out of the record, as when it says more about someone than it should. The rest of the row stays, and a new row says
+-- who did it. The server can't change admin_audit itself, so this runs as its owner. 'finished': it was taken out already.
+create function public.staff_remove_note(p_staff uuid, p_entry bigint, p_now timestamptz) returns text
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare v admin_audit;
+begin
+  if p_staff is null or p_entry is null or p_now is null then raise exception 'bad value' using errcode = 'invalid_parameter_value'; end if;
+  perform from staff where user_id = p_staff for share;
+  if not found then return 'missing'; end if;
+  select * into v from admin_audit where id = p_entry for update;
+  if not found or not v.detail ? 'note' then return 'missing'; end if;
+  if v.detail ->> 'note' = '[removed]' then return 'finished'; end if;
+  update admin_audit set detail = detail || '{"note": "[removed]"}' where id = p_entry;
+  insert into admin_audit (staff_id, action, target_user, detail, at)
+    values (p_staff, 'note.remove', v.target_user, jsonb_build_object('entry', p_entry), p_now);
   return 'ok';
 end $$;
 
@@ -202,13 +247,15 @@ revoke all on function
   public.admin_learners(text, text, int, int, timestamptz),
   public.admin_learner(uuid),
   public.admin_people(uuid[], timestamptz),
-  public.admin_lesson_results(),
+  public.admin_lesson_results(text[]),
+  public.admin_open_reports(text),
   public.admin_step_results(text),
   public.staff_note(text),
-  public.staff_give_premium(uuid, uuid, timestamptz, text, timestamptz),
-  public.staff_end_premium(uuid, uuid, text, timestamptz),
-  public.staff_answer_request(uuid, uuid, boolean, timestamptz, text, timestamptz),
-  public.staff_resolve_report(uuid, bigint, text, timestamptz)
+  public.staff_give_premium(uuid, uuid, timestamptz, text, uuid, timestamptz),
+  public.staff_end_premium(uuid, uuid, text, uuid, timestamptz),
+  public.staff_answer_request(uuid, uuid, boolean, timestamptz, text, uuid, timestamptz),
+  public.staff_resolve_report(uuid, bigint, text, uuid, timestamptz),
+  public.staff_remove_note(uuid, bigint, timestamptz)
   from public, anon, authenticated;
 grant execute on function
   public.premium_at(timestamptz),
@@ -216,11 +263,13 @@ grant execute on function
   public.admin_learners(text, text, int, int, timestamptz),
   public.admin_learner(uuid),
   public.admin_people(uuid[], timestamptz),
-  public.admin_lesson_results(),
+  public.admin_lesson_results(text[]),
+  public.admin_open_reports(text),
   public.admin_step_results(text),
   public.staff_note(text),
-  public.staff_give_premium(uuid, uuid, timestamptz, text, timestamptz),
-  public.staff_end_premium(uuid, uuid, text, timestamptz),
-  public.staff_answer_request(uuid, uuid, boolean, timestamptz, text, timestamptz),
-  public.staff_resolve_report(uuid, bigint, text, timestamptz)
+  public.staff_give_premium(uuid, uuid, timestamptz, text, uuid, timestamptz),
+  public.staff_end_premium(uuid, uuid, text, uuid, timestamptz),
+  public.staff_answer_request(uuid, uuid, boolean, timestamptz, text, uuid, timestamptz),
+  public.staff_resolve_report(uuid, bigint, text, uuid, timestamptz),
+  public.staff_remove_note(uuid, bigint, timestamptz)
   to service_role;

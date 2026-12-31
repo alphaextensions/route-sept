@@ -1,5 +1,6 @@
 import "server-only";
 import { call, databaseFault } from "@/lib/attempts/database";
+import { answersTo } from "@/lib/course/requests";
 import { itemIds } from "@/lib/exam/sets";
 import { createAdminClient } from "@/lib/supabase/admin";
 
@@ -136,8 +137,10 @@ async function auditOf(userId: string): Promise<AuditEntry[]> {
   return entriesOf(data);
 }
 
-/** How something was answered. `by`: null when that account was deleted. The note is for staff only. */
-export type Answer = { granted: boolean; at: string; by: string | null; note: string | null };
+/** Who did something. `email`: null when that account was deleted. */
+export type By = { email: string | null };
+/** How something was answered. Without a record of it, `granted` or `by` is null. The note is for staff only. */
+export type Answer = { granted: boolean | null; at: string; by: By | null; note: string | null };
 export type RequestRow = {
   userId: string;
   email: string;
@@ -166,7 +169,7 @@ export async function listRequests(page: number, now = new Date()): Promise<Page
   const answered = rows.filter(({ handled_at }) => handled_at).map(({ user_id }) => user_id);
   const [people, records] = await Promise.all([
     peopleOf(rows.flatMap(({ user_id, handled_by }) => [user_id, handled_by]), now),
-    answersOf(answered),
+    answersTo(answered),
   ]);
   return {
     rows: rows.map((row) => ({
@@ -177,29 +180,15 @@ export async function listRequests(page: number, now = new Date()): Promise<Page
       createdAt: iso(row.created_at),
       answer: row.handled_at
         ? {
-            granted: records.get(row.user_id)?.action === "request.grant",
+            granted: records.get(row.user_id)?.granted ?? null,
             at: iso(row.handled_at),
-            by: (row.handled_by && people.get(row.handled_by)?.email) ?? null,
-            note: records.get(row.user_id)?.detail.note ?? null,
+            by: row.handled_by ? { email: people.get(row.handled_by)?.email ?? null } : null,
+            note: records.get(row.user_id)?.note ?? null,
           }
         : null,
     })),
     more,
   };
-}
-
-/** The latest answer to a request of each of these learners. A learner has one row for all their requests, so it is that row's. */
-async function answersOf(userIds: string[]): Promise<Map<string, AuditRow>> {
-  if (!userIds.length) return new Map();
-  const { data, error } = await createAdminClient()
-    .from("admin_audit")
-    .select(AUDIT_COLUMNS)
-    .in("target_user", userIds)
-    .in("action", ["request.grant", "request.decline"])
-    .order("id") // the last one of a learner stays in the map
-    .overrideTypes<AuditRow[], { merge: false }>();
-  if (error) throw databaseFault(error);
-  return new Map(data.map((row) => [row.target_user!, row]));
 }
 
 type ReportFields = { id: number; user_id: string; lesson_id: string; step_id: string | null; note: string | null; created_at: string; resolved_at: string | null };
@@ -241,7 +230,7 @@ async function reportsOf(rows: ReportFields[]): Promise<ReportRow[]> {
       note: row.note,
       createdAt: iso(row.created_at),
       resolved: row.resolved_at
-        ? { at: iso(row.resolved_at), by: (record?.staff_id && people.get(record.staff_id)?.email) ?? null, note: record?.detail.note ?? null }
+        ? { at: iso(row.resolved_at), by: record?.staff_id ? { email: people.get(record.staff_id)?.email ?? null } : null, note: record?.detail.note ?? null }
         : null,
     };
   });
@@ -265,16 +254,8 @@ export async function listReports(page: number): Promise<Page<ReportRow>> {
 
 /** How many reports are open about each step of a lesson, by step id. */
 export async function openReportsOf(lessonId: string): Promise<Map<string, number>> {
-  const { data, error } = await createAdminClient()
-    .from("problem_reports")
-    .select("step_id")
-    .eq("lesson_id", lessonId)
-    .is("resolved_at", null)
-    .overrideTypes<{ step_id: string | null }[], { merge: false }>();
-  if (error) throw databaseFault(error);
-  const counts = new Map<string, number>();
-  for (const { step_id } of data) if (step_id) counts.set(step_id, (counts.get(step_id) ?? 0) + 1);
-  return counts;
+  const rows: { step_id: string; open: number }[] = await call("admin_open_reports", { p_lesson: lessonId });
+  return new Map(rows.map(({ step_id, open }) => [step_id, open]));
 }
 
 export type LearnerDetail = {
@@ -385,10 +366,10 @@ async function initialTestOf(userId: string): Promise<LearnerDetail["initialTest
 /** `firstRight` of `marked`: over the best runs of all who finished the lesson. */
 export type LessonResult = { started: number; finished: number; firstRight: number; marked: number };
 
-/** By lesson id. A lesson that nobody has begun is missing. */
-export async function lessonResults(): Promise<Map<string, LessonResult>> {
+/** Of these lessons, by id. One that nobody has begun is missing. */
+export async function lessonResults(lessonIds: string[]): Promise<Map<string, LessonResult>> {
   type Row = { lesson_id: string; started: number; finished: number; first_right: number; marked: number };
-  const rows: Row[] = await call("admin_lesson_results", {});
+  const rows: Row[] = await call("admin_lesson_results", { p_lessons: lessonIds });
   return new Map(
     rows.map(({ lesson_id, started, finished, first_right, marked }) => [lesson_id, { started, finished, firstRight: first_right, marked }]),
   );

@@ -1,12 +1,20 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { LocalDate } from "@/components/LocalDate";
+import type { By } from "@/lib/admin/service";
 import { formatDate, formatDay } from "@/lib/format-date";
+import { SITE_TIME_ZONE } from "@/lib/site-time";
 
 /** A moment in the staff member's own time. `day`: only the date. */
 export const When = ({ iso, day }: { iso: string; day?: boolean }) => (
   <LocalDate iso={iso} day={day} utc={`${day ? formatDay(iso, "UTC") : formatDate(iso, "UTC")} (UTC)`} />
 );
+
+/** The last day of premium, on the site's clock: the day that staff chose, wherever they are. */
+export const LastDay = ({ iso }: { iso: string }) => <time dateTime={iso}>{formatDay(iso, SITE_TIME_ZONE)}</time>;
+
+/** Who did something, as far as the record says. */
+export const ByWhom = ({ by }: { by: By | null }) => by && <> by {by.email ?? "a deleted account"}</>;
 
 export const learnerPath = (id: string) => `/admin/learners/${id}`;
 /** An email, as the way to that learner's page. */

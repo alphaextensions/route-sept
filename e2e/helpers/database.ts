@@ -120,7 +120,7 @@ export function answerRequestOf(email: string, yes: boolean, daysAgo = 0): void 
      insert into staff (user_id) values (:'staff');
      update access_requests set created_at = now() - :'ago'::interval - interval '1 hour' where user_id = (select id from auth.users where email = :'email');
      select staff_answer_request(:'staff', (select id from auth.users where email = :'email'),
-       case when :'yes'::boolean then now() + interval '1 year' end, now() - :'ago'::interval);
+       :'yes'::boolean, case when :'yes'::boolean then now() + interval '1 year' end, '', gen_random_uuid(), now() - :'ago'::interval);
      delete from auth.users where id = :'staff';
      commit;`,
     { email, yes: String(yes), ago: `${daysAgo} days` },
@@ -142,6 +142,10 @@ export const hasPremium = (email: string): boolean =>
        and user_id = (select id from auth.users where email = :'email');`,
     { email },
   ) !== "0";
+
+/** How many times this learner was given the course, ended or not. */
+export const timesGiven = (email: string): number =>
+  Number(run("select count(*) from entitlements where user_id = (select id from auth.users where email = :'email');", { email }));
 
 /** Files a request for access that has waited longer than any other, those of earlier runs too, so that it is at the top of the staff's list. */
 export function askLongAgo(email: string, note: string): void {

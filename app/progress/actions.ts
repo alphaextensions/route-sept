@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { forgetSearch } from "@/lib/admin/search";
 import { AttemptError } from "@/lib/attempts/errors";
 import { scoreExpired } from "@/lib/attempts/service";
 import { requireUser } from "@/lib/auth";
@@ -10,6 +11,7 @@ export async function signOut() {
   const supabase = await createClient();
   // This device only: signing out on a shared computer shouldn't sign out the learner's phone.
   await supabase.auth.signOut({ scope: "local" });
+  await forgetSearch();
   redirect("/sign-in");
 }
 

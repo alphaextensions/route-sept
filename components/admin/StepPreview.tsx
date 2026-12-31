@@ -212,17 +212,12 @@ export function StepPreview({ step, number, result, openReports }: { step: Step;
         <h3 className="font-display text-lg font-extrabold">
           {number}. {stepNames[step.type]}
         </h3>
-        <p className="text-sm text-muted">
-          Step {step.id}
-          {isMarked(step) && step.lesson && (
-            <>
-              , tests{" "}
-              <Link href={lessonPath(step.lesson)} prefetch={false} className="underline underline-offset-4">
-                {withFrench(lessonName(step.lesson))}
-              </Link>
-            </>
-          )}
-        </p>
+        <p className="text-sm text-muted">Step {step.id}</p>
+        {isMarked(step) && step.lesson && (
+          <Link href={lessonPath(step.lesson)} prefetch={false} className="link">
+            <span>Tests {withFrench(lessonName(step.lesson))}</span>
+          </Link>
+        )}
         {isMarked(step) && <p className="text-sm">{result ? resultText(result) : "Nobody has answered it yet"}</p>}
         {openReports > 0 && (
           <Link href="/admin/reports" prefetch={false} className="link">

@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { ActionForm } from "@/components/admin/ActionForm";
-import { LearnerLink, NoteHelp, pageFrom, Pager, When } from "@/components/admin/parts";
+import { ByWhom, LastDay, LearnerLink, NoteHelp, pageFrom, Pager, When } from "@/components/admin/parts";
+import { formKey } from "@/lib/admin/form-key";
 import { listRequests, type RequestRow } from "@/lib/admin/service";
 import { requireStaff } from "@/lib/admin/staff";
 import { staffTitle } from "@/lib/admin/title";
@@ -18,7 +19,7 @@ function Request({ row: { userId, email, premiumUntil, note, createdAt, answer }
           <span className="block">
             {premiumUntil ? (
               <>
-                Has premium until <When day iso={premiumUntil} />
+                Has premium until <LastDay iso={premiumUntil} />
               </>
             ) : (
               "Has free access"
@@ -30,7 +31,8 @@ function Request({ row: { userId, email, premiumUntil, note, createdAt, answer }
       {answer ? (
         <div className="border-t-2 border-line pt-3">
           <p className="wrap-anywhere">
-            <strong>{answer.granted ? "Accepted" : "Declined"}</strong> on <When iso={answer.at} /> by {answer.by ?? "a deleted account"}
+            <strong>{answer.granted === null ? "Answered" : answer.granted ? "Accepted" : "Declined"}</strong> on <When iso={answer.at} />
+            <ByWhom by={answer.by} />
           </p>
           {answer.note && <p className="wrap-anywhere">Note: {answer.note}</p>}
         </div>
@@ -38,7 +40,7 @@ function Request({ row: { userId, email, premiumUntil, note, createdAt, answer }
         <ActionForm
           name={`Answer ${email}`}
           action={answerAccessRequest}
-          fields={{ learner: userId }}
+          fields={{ learner: userId, form: formKey("request", userId, createdAt) }}
           endDate
           noteLabel="Note (optional)"
           buttons={[

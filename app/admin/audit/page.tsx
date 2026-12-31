@@ -16,7 +16,7 @@ export default async function AuditPage({ searchParams }: PageProps<"/admin/audi
     <main className="flex flex-col gap-6">
       <div>
         <h1 className="text-3xl sm:text-4xl">Audit</h1>
-        <p className="mt-2 text-muted">Everything that staff did, newest first. Nobody can change it.</p>
+        <p className="mt-2 text-muted">Everything that staff did, newest first. Nobody can change it, but staff can remove a note that says too much about someone.</p>
       </div>
       {rows.length === 0 ? <p>Staff have done nothing yet.</p> : <AuditList entries={rows} about />}
       <Pager path="/admin/audit" page={page} more={more} />

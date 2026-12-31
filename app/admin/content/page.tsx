@@ -5,13 +5,13 @@ import { lessonName, lessonPath } from "@/lib/admin/lessons";
 import { lessonResults } from "@/lib/admin/service";
 import { requireStaff } from "@/lib/admin/staff";
 import { staffTitle } from "@/lib/admin/title";
-import { course, getLesson } from "@/lib/course/content";
+import { course, getLesson, lessonOrder } from "@/lib/course/content";
 
 export const generateMetadata = staffTitle("Content");
 
 export default async function ContentPage() {
   await requireStaff();
-  const results = await lessonResults();
+  const results = await lessonResults(lessonOrder);
   return (
     <main className="flex flex-col gap-8">
       <div>

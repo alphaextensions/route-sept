@@ -13,7 +13,7 @@ const SHOWN = 8;
 
 export default async function OverviewPage() {
   await requireStaff();
-  const [numbers, results] = await Promise.all([getOverview(), lessonResults()]);
+  const [numbers, results] = await Promise.all([getOverview(), lessonResults(lessonOrder)]);
   const waiting = [
     { href: "/admin/requests", open: numbers.openRequests, text: `${count(numbers.openRequests, "request")} for access waiting` },
     { href: "/admin/reports", open: numbers.openReports, text: count(numbers.openReports, "open problem report") },

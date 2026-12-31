@@ -93,7 +93,7 @@ test("one learner: account, access, reports and what staff did, and none of thei
   await db.from("profiles").update({ test_date: "2027-05-04" }).eq("id", ann).throwOnError();
   const { data } = await db.from("problem_reports")
     .insert({ user_id: ann, lesson_id: LESSON, step_id: "c2", note: "Two right answers" }).select("id").single().throwOnError();
-  await giveAccess(staff, ann, later(90), NOW, "Paid by transfer");
+  await giveAccess(staff, randomUUID(), ann, later(90), NOW, "Paid by transfer");
   const learner = await getLearner(ann, NOW);
   expect(learner).toMatchObject({
     email: emailOf("ann"), testDate: "2027-05-04", premiumUntil: later(90).toISOString(), initialTest: null, request: null,
@@ -102,7 +102,7 @@ test("one learner: account, access, reports and what staff did, and none of thei
   });
   expect(learner!.access.map(({ expiresAt }) => expiresAt)).toEqual([later(90), later(30)].map((date) => date.toISOString()));
   expect(JSON.stringify(learner)).not.toContain(SECRET);
-  await endAccess(staff, ann, NOW);
+  await endAccess(staff, randomUUID(), ann, NOW);
   const ended = await getLearner(ann, NOW);
   expect(ended?.premiumUntil).toBeNull();
   expect(ended?.access.every(({ revokedAt }) => revokedAt === NOW.toISOString())).toBe(true);
@@ -141,34 +141,53 @@ test("requests: waiting ones first, then answered ones with who, when and why", 
     { user_id: dee, note: null, created_at: later(-2).toISOString() },
     { user_id: eve, note: "Please", created_at: later(-4).toISOString() },
   ]).throwOnError();
-  await answerRequest(staff, cam, later(60), NOW, "Paid");
-  await answerRequest(staff, dee, null, NOW, "No payment");
+  await answerRequest(staff, randomUUID(), cam, later(60), NOW, "Paid");
+  await answerRequest(staff, randomUUID(), dee, null, NOW, "No payment");
   const mine = [cam, dee, eve];
   const rows = (await rowsUntil((page) => listRequests(page, NOW), () => false)).filter(({ userId }) => mine.includes(userId));
   expect(rows.map(({ userId }) => userId)).toEqual([eve, cam, dee]);
   expect(rows).toMatchObject([
     { email: emailOf("eve"), note: "Please", answer: null, premiumUntil: null },
-    { answer: { granted: true, at: NOW.toISOString(), by: emailOf("staff"), note: "Paid" }, premiumUntil: later(60).toISOString() },
-    { answer: { granted: false, by: emailOf("staff"), note: "No payment" }, premiumUntil: null },
+    { answer: { granted: true, at: NOW.toISOString(), by: { email: emailOf("staff") }, note: "Paid" }, premiumUntil: later(60).toISOString() },
+    { answer: { granted: false, by: { email: emailOf("staff") }, note: "No payment" }, premiumUntil: null },
   ]);
+});
+
+test("a request or report that was closed without a record says only when", async () => {
+  const fay = await account("fay");
+  const closed = { user_id: fay, created_at: later(-1).toISOString() };
+  await db.from("access_requests").insert({ ...closed, handled_at: NOW.toISOString() }).throwOnError();
+  await db.from("problem_reports").insert({ ...closed, lesson_id: `${mark}-f`, resolved_at: NOW.toISOString() }).throwOnError();
+  const request = (await rowsUntil((page) => listRequests(page, NOW), (rows) => rows.some(({ userId }) => userId === fay))).find(({ userId }) => userId === fay);
+  expect(request?.answer).toEqual({ granted: null, at: NOW.toISOString(), by: null, note: null });
+  expect((await getLearner(fay, NOW))?.reports[0].resolved).toEqual({ at: NOW.toISOString(), by: null, note: null });
+});
+
+test("a report resolved by an account that was deleted says so", async () => {
+  const past = await account("past");
+  await makeStaff(past);
+  const { data } = await db.from("problem_reports").insert({ user_id: ben, lesson_id: `${mark}-p`, step_id: "a" }).select("id").single().throwOnError();
+  await resolveReport(past, randomUUID(), data!.id, NOW);
+  await db.auth.admin.deleteUser(past);
+  expect((await getLearner(ben, NOW))?.reports.find(({ id }) => id === data!.id)?.resolved?.by).toEqual({ email: null });
 });
 
 test("reports: open ones first and by step, then resolved ones with who and why", async () => {
   const report = async (user_id: string, step_id: string) =>
     (await db.from("problem_reports").insert({ user_id, lesson_id: `${mark}-r`, step_id, note: step_id }).select("id").single().throwOnError()).data!.id;
   const [b1, a1, b2, a2] = [await report(ann, "b"), await report(ann, "a"), await report(ben, "b"), await report(ben, "a")];
-  await resolveReport(staff, b1, NOW, "Fixed the key");
+  await resolveReport(staff, randomUUID(), b1, NOW, "Fixed the key");
   const rows = (await rowsUntil(listReports, () => false)).filter(({ lessonId }) => lessonId === `${mark}-r`);
   expect(rows.map(({ id }) => id)).toEqual([a1, a2, b2, b1]);
   expect(rows[0]).toMatchObject({ email: emailOf("ann"), resolved: null });
-  expect(rows[3].resolved).toEqual({ at: NOW.toISOString(), by: emailOf("staff"), note: "Fixed the key" });
+  expect(rows[3].resolved).toEqual({ at: NOW.toISOString(), by: { email: emailOf("staff") }, note: "Fixed the key" });
   expect(await openReportsOf(`${mark}-r`)).toEqual(new Map([["a", 2], ["b", 1]]));
 });
 
 test("the record is newest first and names a deleted account no more", async () => {
   const gone = await account("gone");
-  await giveAccess(staff, gone, later(10), NOW);
-  await endAccess(staff, gone, NOW, "Refund");
+  await giveAccess(staff, randomUUID(), gone, later(10), NOW);
+  await endAccess(staff, randomUUID(), gone, NOW, "Refund");
   await db.auth.admin.deleteUser(gone);
   const isMine = ({ learner }: { learner: { id: string } | null }) => learner?.id === gone;
   const rows = (await rowsUntil(listAudit, (rows) => rows.filter(isMine).length === 2)).filter(isMine);
@@ -179,7 +198,7 @@ test("the record is newest first and names a deleted account no more", async () 
 });
 
 test("results of a lesson: who began and finished it, and each step right first time", async () => {
-  expect((await lessonResults()).get(LESSON)).toEqual({ started: 2, finished: 1, firstRight: 1, marked: 2 });
+  expect(await lessonResults([LESSON, `${LESSON}-x`])).toEqual(new Map([[LESSON, { started: 2, finished: 1, firstRight: 1, marked: 2 }]]));
   expect(await stepResults(LESSON)).toEqual(new Map([["c1", { answered: 2, firstRight: 1 }], ["c2", { answered: 1, firstRight: 0 }]]));
   expect(await stepResults(`${LESSON}-x`)).toEqual(new Map());
 });

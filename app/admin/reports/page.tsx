@@ -2,8 +2,9 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { withFrench } from "@/components/French";
 import { ActionForm } from "@/components/admin/ActionForm";
-import { LearnerLink, NoteHelp, pageFrom, Pager, When } from "@/components/admin/parts";
+import { ByWhom, LearnerLink, NoteHelp, pageFrom, Pager, When } from "@/components/admin/parts";
 import { stepNames, stepText } from "@/components/course/step-names";
+import { formKey } from "@/lib/admin/form-key";
 import { lessonName, lessonPath } from "@/lib/admin/lessons";
 import { listReports, type ReportRow } from "@/lib/admin/service";
 import { requireStaff } from "@/lib/admin/staff";
@@ -58,7 +59,8 @@ function Group({ rows }: { rows: ReportRow[] }) {
             {resolved ? (
               <div>
                 <p className="wrap-anywhere">
-                  <strong>Resolved</strong> on <When iso={resolved.at} /> by {resolved.by ?? "a deleted account"}
+                  <strong>Resolved</strong> on <When iso={resolved.at} />
+                  <ByWhom by={resolved.by} />
                 </p>
                 {resolved.note && <p className="wrap-anywhere">Note: {resolved.note}</p>}
               </div>
@@ -66,7 +68,7 @@ function Group({ rows }: { rows: ReportRow[] }) {
               <ActionForm
                 name={`Resolve the report of ${email}`}
                 action={resolveProblemReport}
-                fields={{ report: id }}
+                fields={{ report: id, form: formKey("report", id) }}
                 noteLabel="Note (optional)"
                 buttons={[{ label: "Resolve", quiet: true }]}
               />
