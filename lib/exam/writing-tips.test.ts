@@ -198,11 +198,11 @@ test.each(["Viens si tu veux.", "Appelle quand tu arrives.", "Alors viens."])("%
 });
 
 const slips = (text: string, kind: "elision" | "accents") =>
-  tips(text).flatMap((tip) => (tip.kind === kind ? tip.found.map(({ wrote, write }) => `${wrote} > ${write}`) : []));
+  tips(text).flatMap((tip) => (tip.kind === kind ? tip.found : []));
 
-test("a vowel that should have been dropped is shown with the right form, once", () => {
+test("a vowel that should have been dropped is pointed at, once", () => {
   expect(slips("Je habite ici parce que il est tard. Ce est bien si il vient. je habite là.", "elision")).toEqual([
-    "je habite > j'habite", "parce que il > parce qu'il", "ce est > c'est", "si il > s'il",
+    "Je habite", "parce que il", "Ce est", "si il",
   ]);
 });
 
@@ -213,7 +213,7 @@ test("words that take no elision are left alone", () => {
 
 test("common words without their accents are shown, and « a » before a time", () => {
   expect(slips("La semaine derniere etait tres belle. Rendez-vous a 18 heures.", "accents")).toEqual([
-    "derniere > dernière", "etait > était", "tres > très", "a 18 heures > à 18 heures",
+    "derniere", "etait", "tres", "a 18 heures",
   ]);
   expect(slips("Il a 18 ans et il a mangé à 18 h.", "accents")).toEqual([]);
 });

@@ -4,36 +4,35 @@ import { content } from "@/lib/content";
 import { grammarSlips } from "./grammar-slips";
 
 const found = (text: string, message = false) =>
-  grammarSlips(text, message).flatMap(({ rule, found }) => found.map(({ wrote, write }) => `${rule}: ${wrote}${write ? ` > ${write}` : ""}`));
+  grammarSlips(text, message).flatMap(({ rule, found }) => found.map((place) => `${rule}: ${place}`));
 
 test.each([
   // What the learner critic wrote.
-  ["Hier soir j'ai allé au travail en bus.", "auxiliary: j'ai allé > je suis allé"],
-  ["Le bus était en retard. Ma patronne était pas content.", "agreement: Ma patronne était pas content > Ma patronne n'était pas contente"],
-  ["Il y avait beaucoup des clients.", "quantity: beaucoup des clients > beaucoup de clients"],
-  ["J'espère de te voir.", "espérer: espère de te voir > espère te voir"],
-  ["La nourriture, c'est pas bon.", "negation: c'est pas > ce n'est pas"],
+  ["Hier soir j'ai allé au travail en bus.", "auxiliary: j'ai allé"],
+  ["Le bus était en retard. Ma patronne était pas content.", "agreement: Ma patronne était pas content"],
+  ["Il y avait beaucoup des clients.", "quantity: beaucoup des clients"],
+  ["J'espère de te voir.", "espérer: espère de te voir"],
+  ["La nourriture, c'est pas bon.", "negation: c'est pas"],
   // The others that the course teaches.
-  ["Nous avons arrivés tard.", "auxiliary: Nous avons arrivés > nous sommes arrivés"],
-  // Every form that the page shows as right agrees with its subject, and keeps « ne ».
-  ["Elle a allé au marché.", "auxiliary: Elle a allé > elle est allée"],
-  ["Elles ont venu hier.", "auxiliary: Elles ont venu > elles sont venues"],
-  ["Nous avons arrivé tard.", "auxiliary: Nous avons arrivé > nous sommes arrivés"],
-  ["Ils ont tous parti.", "auxiliary: Ils ont tous parti > ils sont tous partis"],
-  ["J'ai pas allé.", "auxiliary: J'ai pas allé > je ne suis pas allé"],
-  ["J'y ai jamais allée.", "auxiliary: J'y ai jamais allée > je n'y suis jamais allée"],
-  ["Elle n'a pas venu.", "auxiliary: Elle n'a pas venu > elle n'est pas venue"],
-  ["Je avais parti.", "auxiliary: Je avais parti > j'étais parti"],
-  ["Elle s'a pas levé.", "reflexive: Elle s'a pas levé > elle ne s'est pas levée"],
-  ["Elle s'a inscrit.", "reflexive: Elle s'a inscrit > elle s'est inscrite"],
-  ["Tu t'as levé tôt.", "reflexive: Tu t'as levé > tu t'es levé"],
-  ["J'ai pas manger.", "participle: J'ai pas manger > je n'ai pas mangé"],
-  ["Si il serait là, on irait.", "si: Si il serait > s'il était"],
-  ["Si j'aurais pas faim, je partirais.", "si: Si j'aurais pas > si je n'avais pas"],
-  ["Il faut que il est là.", "subjunctive: faut que il est > faut qu'il soit"],
-  ["J'espere de venir.", "espérer: espere de venir > espère venir"],
-  ["J'ai rencontré beaucoup des hommes.", "quantity: beaucoup des hommes > beaucoup d'hommes"],
-  // No form where it depends on what the check can't know.
+  ["Nous avons arrivés tard.", "auxiliary: Nous avons arrivés"],
+  // Alone, with « pas », and with a second mistake beside it.
+  ["Elle a allé au marché.", "auxiliary: Elle a allé"],
+  ["Elles ont venu hier.", "auxiliary: Elles ont venu"],
+  ["Nous avons arrivé tard.", "auxiliary: Nous avons arrivé"],
+  ["Ils ont tous parti.", "auxiliary: Ils ont tous parti"],
+  ["J'ai pas allé.", "auxiliary: J'ai pas allé"],
+  ["J'y ai jamais allée.", "auxiliary: J'y ai jamais allée"],
+  ["Elle n'a pas venu.", "auxiliary: Elle n'a pas venu"],
+  ["Je avais parti.", "auxiliary: Je avais parti"],
+  ["Elle s'a pas levé.", "reflexive: Elle s'a pas levé"],
+  ["Elle s'a inscrit.", "reflexive: Elle s'a inscrit"],
+  ["Tu t'as levé tôt.", "reflexive: Tu t'as levé"],
+  ["J'ai pas manger.", "participle: J'ai pas manger"],
+  ["Si il serait là, on irait.", "si: Si il serait"],
+  ["Si j'aurais pas faim, je partirais.", "si: Si j'aurais"],
+  ["Il faut que il est là.", "subjunctive: faut que il est"],
+  ["J'espere de venir.", "espérer: espere de venir"],
+  ["J'ai rencontré beaucoup des hommes.", "quantity: beaucoup des hommes"],
   ["Marie a allé au marché.", "auxiliary: a allé"],
   ["Ils a venu.", "auxiliary: Ils a venu"],
   ["Mon frère et elles ont venu.", "auxiliary: elles ont venu"],
@@ -44,46 +43,44 @@ test.each([
   ["Si je serait riche, je voyagerais.", "si: Si je serait"],
   ["Je veux que tu est là.", "subjunctive: veux que tu est"],
   ["Je hais pas ça.", "negation: Je hais pas"],
-  ["Je n'ai pas venu.", "auxiliary: Je n'ai pas venu > je ne suis pas venu"],
-  ["Elle a pas resté longtemps, elle a devenue médecin.", "auxiliary: elle a devenue > elle est devenue"],
-  ["Je m'ai levé tôt.", "reflexive: Je m'ai levé > je me suis levé"],
-  ["Ils s'ont rencontrés à Lyon.", "reflexive: Ils s'ont rencontrés > ils se sont rencontrés"],
-  ["Nous nous avons promené.", "reflexive: Nous nous avons promené > nous nous sommes promenés"],
-  ["Elle est allé au marché.", "agreement: Elle est allé > Elle est allée"],
-  ["Ils sont parti hier.", "agreement: ils sont parti > ils sont partis"],
-  ["Elles étaient très fatigués.", "agreement: Elles étaient très fatigués > Elles étaient très fatiguées"],
-  ["J'ai manger au restaurant.", "participle: J'ai manger > J'ai mangé"],
-  ["Je vais mangé chez toi.", "infinitive: vais mangé > vais manger"],
-  ["Je suis pas d'accord.", "negation: Je suis pas > Je ne suis pas"],
-  ["Il y a pas de bus.", "negation: Il y a pas > Il n'y a pas"],
-  ["Beaucoup des gens pensent ça.", "quantity: Beaucoup des gens > Beaucoup de gens"],
-  ["J'ai trop des amis.", "quantity: trop des amis > trop d'amis"],
-  ["Je vais à le travail.", "contraction: à le travail > au travail"],
-  ["Je parle de les vacances.", "contraction: de les vacances > des vacances"],
-  ["Je rentre à le soir.", "contraction: à le soir > au soir"],
-  ["Si j'aurais le temps, je viendrais.", "si: Si j'aurais > si j'avais"],
-  ["Si je serais riche, je voyagerais.", "si: Si je serais > si j'étais"],
+  ["Je n'ai pas venu.", "auxiliary: Je n'ai pas venu"],
+  ["Elle a pas resté longtemps, elle a devenue médecin.", "auxiliary: elle a devenue"],
+  ["Je m'ai levé tôt.", "reflexive: Je m'ai levé"],
+  ["Ils s'ont rencontrés à Lyon.", "reflexive: Ils s'ont rencontrés"],
+  ["Nous nous avons promené.", "reflexive: Nous nous avons promené"],
+  ["Elle est allé au marché.", "agreement: Elle est allé"],
+  ["Ils sont parti hier.", "agreement: ils sont parti"],
+  ["Elles étaient très fatigués.", "agreement: Elles étaient très fatigués"],
+  ["J'ai manger au restaurant.", "participle: J'ai manger"],
+  ["Je vais mangé chez toi.", "infinitive: vais mangé"],
+  ["Je suis pas d'accord.", "negation: Je suis pas"],
+  ["Il y a pas de bus.", "negation: Il y a pas"],
+  ["Beaucoup des gens pensent ça.", "quantity: Beaucoup des gens"],
+  ["J'ai trop des amis.", "quantity: trop des amis"],
+  ["Je vais à le travail.", "contraction: à le travail"],
+  ["Je parle de les vacances.", "contraction: de les vacances"],
+  ["Je rentre à le soir.", "contraction: à le soir"],
+  ["Si j'aurais le temps, je viendrais.", "si: Si j'aurais"],
+  ["Si je serais riche, je voyagerais.", "si: Si je serais"],
   ["Si tu mangerais mieux, ça irait.", "si: Si tu mangerais"],
   ["S'il fera beau, on sort.", "si: S'il fera"],
-  ["Je veux que tu es là.", "subjunctive: veux que tu es > veux que tu sois"],
-  ["Il faut que je fais vite.", "subjunctive: faut que je fais > faut que je fasse"],
-  ["Il faut que tu peux venir.", "subjunctive: faut que tu peux > faut que tu puisses"],
-  ["Je voudrais qu'il vient.", "subjunctive: voudrais qu'il vient > voudrais qu'il vienne"],
-  ["Pour que tout le monde peut voter.", "subjunctive: Pour que tout le monde peut > Pour que tout le monde puisse"],
+  ["Je veux que tu es là.", "subjunctive: veux que tu es"],
+  ["Il faut que je fais vite.", "subjunctive: faut que je fais"],
+  ["Il faut que tu peux venir.", "subjunctive: faut que tu peux"],
+  ["Je voudrais qu'il vient.", "subjunctive: voudrais qu'il vient"],
+  ["Pour que tout le monde peut voter.", "subjunctive: Pour que tout le monde peut"],
   ["J'ai habité à Brampton depuis trois ans.", "depuis: J'ai habité à Brampton depuis trois"],
-  ["Je suis 31 ans.", "age: Je suis 31 ans > j'ai 31 ans"],
-  ["J'habite en Canada.", "country: en Canada > au Canada"],
+  ["Je suis 31 ans.", "age: Je suis 31 ans"],
+  ["J'habite en Canada.", "country: en Canada"],
 ])("%s", (text, slip) => {
   expect(found(text).map((one) => one.toLowerCase())).toContain(slip.toLowerCase());
 });
 
-test("one mistake is named once, with one right form", () => {
-  expect(found("Si j'aurais pas faim, je partirais. Il faut que je suis pas en retard. J'ai pas allé. J'ai pas manger.")).toEqual([
-    "auxiliary: J'ai pas allé > je ne suis pas allé",
-    "participle: J'ai pas manger > je n'ai pas mangé",
-    "si: Si j'aurais pas > si je n'avais pas",
-    "subjunctive: faut que je suis pas > faut que je ne sois pas",
+test("each rule names its own place, each place once, and three at most", () => {
+  expect(found("J'ai pas allé. j'ai pas allé. Si j'aurais allé, tu serais content.")).toEqual([
+    "auxiliary: J'ai pas allé", "auxiliary: j'aurais allé", "negation: J'ai pas", "si: Si j'aurais",
   ]);
+  expect(found("Je vais en Canada, en Québec, en Mexique et en Maroc.")).toHaveLength(3);
 });
 
 test("« tu » and « vous » to one person, only in a message", () => {
@@ -101,6 +98,10 @@ test("« tu » and « vous » to one person, only in a message", () => {
     "Salut Léa,\nJe te remercie pour votre accueil.",
     "Salut Léa,\nJe t'écris pour vous dire à tous les deux que je viens.",
     "Madame,\nJe vous réponds enfin. Le ton de votre lettre m'a surpris.",
+    "Madame,\nVotre ton était correct. Votre ton poli m'a plu.",
+    "Madame,\nMon fils vous a dit : « tu dois appeler ton école ».",
+    "Monsieur Tremblay m'a appelé. Tu connais votre nouveau directeur ?",
+    "Salut Léa,\nJe t'écris pour vous demander, à Léa comme à toi, un service.",
     "Bonjour Madame,\nY a-t-il un ascenseur chez vous ? S'il te plaît, répondez.",
   ]) expect(found(right, true), right).toEqual([]);
 });
@@ -134,6 +135,9 @@ test.each([
   "Il est capable de les toujours aider. Merci de les rapidement prévenir.",
   "Si je recuperais mon argent, je partirais. Si tu gerais mieux ton temps ?",
   "Des idées nous sont venues. Votre collègue est parti. Mon frère et elles sont partis. L'homme avec elle est content.",
+  "Cette semaine est arrivé un nouveau collègue. Une fois est arrivé un accident. La veille est arrivé mon oncle.",
+  "J'ai beaucoup des mêmes livres que toi. J'ai trop du travail de ma collègue à faire. Elle a tombé la veste.",
+  "C'est tout ce qu'il faut que j'ai déjà. C'est le livre que je préfère que tu as lu.",
   "Nous étions contentes. Nous sommes allées au parc. Elle n'est pas contente.",
 ])("right French is left alone: %s", (text) => {
   expect(found(text, true)).toEqual([]);

@@ -1,4 +1,4 @@
-import { grammarSlips, type GrammarSlips } from "./grammar-slips";
+import { firstPlaces, grammarSlips, type GrammarSlips } from "./grammar-slips";
 import { countWords, splitWords } from "./words";
 
 // The lists a French teacher should check.
@@ -64,7 +64,7 @@ const smallWords = new Set(
 );
 
 /** Without their accents these are no French words, so they can only be slips. */
-const accented = new Map(
+const accented = new Set(
   (
     "très après déjà être même problème école était étais étaient voilà bientôt numéro téléphone février décembre français française ça garçon " +
     "dernière première année années journée soirée réponse étudiant étudiante événement intéressant intéressante préfère désolé désolée fête " +
@@ -72,7 +72,7 @@ const accented = new Map(
     "expérience différent différente différents nécessaire santé société qualité sécurité liberté cinéma médecin système règle problèmes"
   )
     .split(" ")
-    .map((word) => [bareOf(word), word]),
+    .map(bareOf),
 );
 /** What loses its last letter before a vowel. "ce" only before être: "ce à quoi" is right. */
 const short = "je|me|te|se|ne|de|le|la|que|jusque|lorsque|puisque|parce que";
@@ -94,35 +94,20 @@ export type WritingTip =
   | { kind: "greeting" }
   | { kind: "sign-off" }
   | ({ kind: "grammar" } & GrammarSlips)
-  /** `wrote` is the learner's, `write` the right form. */
-  | { kind: "elision" | "accents"; found: { wrote: string; write: string }[] };
+  /** `found`: the places, as the learner wrote them. */
+  | { kind: "elision" | "accents"; found: string[] };
 
 /** A function, because the list above needs it before this line is reached. */
 function bareOf(text: string): string {
   return text.normalize("NFD").replace(/\p{M}/gu, "");
 }
 const MOST_SLIPS = 4;
-/** Each slip once, the first ones only. */
-const firstOf = (found: { wrote: string; write: string }[]) =>
-  found.filter(({ wrote }, i) => found.findIndex((other) => other.wrote === wrote) === i).slice(0, MOST_SLIPS);
 
 /** « je habite », « parce que il », « si il ». */
-function elisions(text: string) {
-  return firstOf(
-    [...text.matchAll(missedElision)].map(([, one, two, three, four, five, six]) => {
-      const [before, after] = [one ?? three ?? five, two ?? four ?? six].map((part) => part.toLowerCase().replace(/\s+/g, " "));
-      return { wrote: `${before} ${after}`, write: `${before.slice(0, -1)}'${after}` };
-    }),
-  );
-}
+const elisions = (text: string) => firstPlaces([...text.matchAll(missedElision)].map(([wrote]) => wrote), MOST_SLIPS);
 /** Common words that lost their accents, and « a » for « à » before a time. */
-function lostAccents(text: string) {
-  const words = [...text.toLowerCase().matchAll(wordPattern)].flatMap(([word]) => {
-    const write = accented.get(word);
-    return write ? [{ wrote: word, write }] : [];
-  });
-  return firstOf([...words, ...[...text.matchAll(missedAt)].map(([, time]) => ({ wrote: `a ${time}`, write: `à ${time}` }))]);
-}
+const lostAccents = (text: string) =>
+  firstPlaces([...[...text.matchAll(wordPattern)].map(([word]) => word).filter((word) => accented.has(word.toLowerCase())), ...[...text.matchAll(missedAt)].map(([wrote]) => wrote)], MOST_SLIPS);
 
 /** Without accents, capitals or punctuation, and padded, so that a phrase matches whole words only. */
 function plain(text: string): string {

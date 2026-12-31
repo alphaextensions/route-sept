@@ -1,18 +1,35 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
 import type { GrammarRule } from "@/lib/exam/grammar-slips";
-import { checksLimit, checksMade, tipsForWriting } from "./tip-text";
+import { accentRule, checksLimit, checksMade, elisionRule, grammarRules, tipsForWriting } from "./tip-text";
+import { wrongFrench } from "./wrong-french";
 import { Tips } from "./Tips";
 
 const task = { task: 1, minWords: 1, maxWords: 120 };
 const shown = (text: string) =>
   renderToStaticMarkup(<Tips tips={tipsForWriting(text, task)} looked={checksMade(text, task)}>{checksLimit(true)}</Tips>).replace(/<[^>]+>/g, "").replace(/\s/g, " ").replace(/’|&#x27;/g, "'");
 
-test("a mistake that the course teaches is shown with its rule and the right form", () => {
+test("a mistake that the course teaches is shown with its rule, an example, and the place", () => {
   const page = shown("Salut Léa, hier j’ai allé au travail et il y avait beaucoup des clients. À bientôt");
-  expect(page).toContain("take « être » in the past, as in « je suis allé(e) »: « je suis allé », not « j'ai allé ».");
-  expect(shown("Salut, Marie a allé au parc.")).toContain("as in « je suis allé(e) »: look again at « a allé ».");
-  expect(page).toContain("use « de » alone: « beaucoup de clients », not « beaucoup des clients ».");
+  expect(page).toContain("take « être » in the past, not « avoir »: « je suis allé(e) ». Look again at « j'ai allé ».");
+  expect(page).toContain("not « des » or « du »: « beaucoup de voitures ». Look again at « beaucoup des clients ».");
+});
+
+test("a message holds a fixed rule and the learner's own places, and nothing made out of the learner's words", () => {
+  const fixed = [...Object.values(grammarRules), elisionRule, accentRule].map((rule) => rule.replace(/’/g, "'"));
+  let seen = 0;
+  for (const sentence of wrongFrench) {
+    const page = tipsForWriting(sentence, { ...task, task: 2 }).map((tip) => renderToStaticMarkup(<>{tip}</>).replace(/<[^>]+>/g, "").replace(/\s/g, " ").replace(/’|&#x27;/g, "'"));
+    for (const message of page.filter((message) => message.includes("« ") && !message.startsWith("We didn't") && !message.startsWith("We found") && !message.startsWith("You used"))) {
+      const rule = fixed.find((one) => message.startsWith(`${one} `));
+      expect(rule, `${sentence}: ${message}`).toBeDefined();
+      const rest = message.slice(rule!.length);
+      expect(rest).toMatch(/^ Look again at « [^»]+ »(?:, « [^»]+ »)*\.$/);
+      for (const [, place] of rest.matchAll(/« ([^»]+) »/g)) expect(sentence, message).toContain(place);
+      seen++;
+    }
+  }
+  expect(seen).toBeGreaterThan(186);
 });
 
 test("every rule has words of its own", () => {
