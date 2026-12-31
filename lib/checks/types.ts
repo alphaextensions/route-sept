@@ -5,10 +5,13 @@ export const PARTS = ["listening", "reading", "writing", "speaking"] as const;
 export type Part = (typeof PARTS)[number];
 /** The most characters that the text of the writing part can have. The database allows no more either. */
 export const WRITING_MAX_LENGTH = 9_000;
-/** The unfinished text. `rev` goes up with every change, on whichever device; 0 before the first. */
-export type Draft = { text: string; rev: number };
-/** `saved`: the server has this text. If not, it has another one, with a revision as high or higher. `rev`: the stored one. */
-export type DraftSaved = { saved: boolean; rev: number };
+/**
+ * The unfinished text, as the server has it. `rev` goes up with every change, on whichever device; 0 before the first.
+ * `writer`: the device it came from; null when that isn't known.
+ */
+export type Draft = { text: string; rev: number; writer: string | null };
+/** A changed text from the device `writer`. `base`: the revision of the last text from the server that this device has seen. */
+export type DraftInput = { body: string; rev: number; base: number; writer: string };
 /** How long the learner may speak for each question. */
 export const SPEAKING_SECONDS = { i3: 45, t1: 90 } as const;
 /** The most long pauses that an answer is said to have. More than 90 seconds have room for. */

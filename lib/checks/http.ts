@@ -4,8 +4,15 @@ import { MAX_PAUSES, SPEAKING_SECONDS, WRITING_MAX_LENGTH } from "./types";
 
 const body = z.string().max(WRITING_MAX_LENGTH);
 
+const MAX_REV = 1_000_000;
+
 /** The learner's text, as a draft or to be submitted. */
-export const draftSchema = z.strictObject({ body, rev: z.int().min(1).max(1_000_000) });
+export const draftSchema = z.strictObject({
+  body,
+  rev: z.int().min(1).max(MAX_REV),
+  base: z.int().min(0).max(MAX_REV),
+  writer: z.uuid(),
+});
 export const writingSchema = z.strictObject({ body });
 
 const speech = (maxSeconds: number) =>

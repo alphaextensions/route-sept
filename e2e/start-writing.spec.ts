@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Browser, type Page } from "@playwright/test";
 import content from "../content/tcf-canada.json" with { type: "json" };
 import { checkAccessibility } from "./helpers/accessibility";
 import { collectBodies, probe } from "./helpers/bodies";
@@ -22,6 +22,24 @@ async function openWriting(page: Page, email = newEmail()) {
   await startCheck(page, email);
   await goToPart(page, "writing");
   await expect(box(page)).toBeEditable();
+}
+/** The question which text to keep, when another device changed it too. */
+const choice = (page: Page) => page.getByRole("region", { name: "This message was also changed on another device" });
+const choose = (page: Page, name: "Keep the text on this screen" | "Use the other text") => page.getByRole("button", { name }).click();
+/** What the browser tells a page that the learner comes back to. */
+const lookAgain = (page: Page) => page.evaluate(() => void document.dispatchEvent(new Event("visibilitychange")));
+/** A laptop with the page left open, and a phone on which the text was changed since. */
+async function idleLaptop(laptop: Page, browser: Browser) {
+  const email = newEmail();
+  await openWriting(laptop, email);
+  await write(laptop, "Salut de l'ordinateur");
+  const context = await browser.newContext();
+  const phone = await context.newPage();
+  await signIn(phone, email, "/start/writing");
+  await expect(box(phone)).toHaveValue("Salut de l'ordinateur");
+  await write(phone, "Salut du téléphone");
+  await write(phone, "Salut du téléphone, fini");
+  return phone;
 }
 async function write(page: Page, text: string) {
   const done = saved(page);
@@ -138,6 +156,88 @@ test("finishing without typing submits the text on the screen, which came from a
   await expect(feedback(page)).toBeVisible();
   expect(await shown(page)).toContain("Salut du téléphone");
   await expect(page.getByText("de l'ordinateur")).toHaveCount(0);
+});
+
+for (const { button, kept, lost } of [
+  { button: "Keep the text on this screen", kept: "Salut de l'ordinateur ! ?", lost: "Salut du téléphone, fini" },
+  { button: "Use the other text", kept: "Salut du téléphone, fini", lost: "Salut de l'ordinateur ! ?" },
+] as const) {
+  test(`typing on a laptop left open never replaces the phone's text by itself: ${button}`, async ({ page, browser }) => {
+    const phone = await idleLaptop(page, browser);
+    await box(page).press("End");
+    await box(page).pressSequentially(" !");
+    await expect(choice(page)).toContainText("Salut du téléphone, fini");
+    await expect(main(page).getByRole("alert")).toContainText("This message was also changed on another device");
+    // The learner goes on typing: the cursor stays, and nothing is sent.
+    await expect(box(page)).toBeFocused();
+    await box(page).pressSequentially(" ?");
+    await expect(box(page)).toHaveValue("Salut de l'ordinateur ! ?");
+    await page.waitForTimeout(1_500);
+    await phone.reload();
+    await expect(box(phone)).toHaveValue("Salut du téléphone, fini");
+    // The question is still there after a reload, with the words typed since.
+    await page.reload();
+    await expect(choice(page)).toContainText("Salut du téléphone, fini");
+    await expect(box(page)).toHaveValue("Salut de l'ordinateur ! ?");
+    await finish(page).click();
+    await expect(page.getByRole("heading", { name: "This message was also changed on another device" })).toBeFocused();
+
+    const done = saved(page);
+    await choose(page, button);
+    await expect(choice(page)).toHaveCount(0);
+    await expect(box(page)).toBeFocused();
+    await expect(box(page)).toHaveValue(kept);
+    await done;
+    await lookAgain(phone);
+    await expect(box(phone)).toHaveValue(kept);
+    await finish(page).click();
+    await expect(feedback(page)).toBeVisible();
+    expect(await shown(page)).toContain(kept);
+    expect(await shown(page)).not.toContain(lost);
+    await phone.context().close();
+  });
+}
+
+test("finishing on a laptop left open asks first, when the phone has a newer text", async ({ page, browser }) => {
+  const phone = await idleLaptop(page, browser);
+  await finish(page).click();
+  await expect(page.getByRole("heading", { name: "This message was also changed on another device" })).toBeFocused();
+  await expect(choice(page)).toContainText("Salut du téléphone, fini");
+  await expect(box(page)).toHaveValue("Salut de l'ordinateur");
+  await expect(box(page)).toBeEditable();
+  await choose(page, "Use the other text");
+  await finish(page).click();
+  await expect(feedback(page)).toBeVisible();
+  expect(await shown(page)).toContain("Salut du téléphone, fini");
+  await phone.context().close();
+});
+
+test("a page that is looked at again shows the newer text from the phone", async ({ page, browser }) => {
+  const phone = await idleLaptop(page, browser);
+  await lookAgain(page);
+  await expect(box(page)).toHaveValue("Salut du téléphone, fini");
+  await box(page).press("End");
+  await write(page, "Salut du téléphone, fini ici");
+  await expect(choice(page)).toHaveCount(0);
+  await phone.context().close();
+});
+
+test("words typed offline are still there after a reload, when the phone made more changes", async ({ page, browser }) => {
+  const email = newEmail();
+  await openWriting(page, email);
+  await write(page, "Salut");
+  await page.route("**/api/checks/**", (route) => route.abort());
+  await box(page).fill("Salut, écrit hors ligne");
+  await expect(main(page)).toContainText("No connection right now");
+  const context = await browser.newContext();
+  const phone = await context.newPage();
+  await signIn(phone, email, "/start/writing");
+  for (const text of ["Salut du", "Salut du téléphone", "Salut du téléphone, fini"]) await write(phone, text);
+  await page.unroute("**/api/checks/**");
+  await page.reload();
+  await expect(box(page)).toHaveValue("Salut, écrit hors ligne");
+  await expect(choice(page)).toContainText("Salut du téléphone, fini");
+  await context.close();
 });
 
 test("a text submitted elsewhere leaves no copy on this device", async ({ page }) => {
@@ -315,6 +415,29 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 900 
       await finish(page).click();
       await expect(feedback(page)).toBeVisible();
       await checkAccessibility(page, "feedback");
+    });
+
+    test("the question which text to keep is accessible", async ({ page, browser }) => {
+      test.slow();
+      const phone = await idleLaptop(page, browser);
+      await write(phone, "Salut Nora !\n\n" + "J'ai un nouvel appartement. ".repeat(8));
+      await finish(page).click();
+      await expect(choice(page)).toBeVisible();
+      await checkAccessibility(page, "two texts");
+      const buttons = choice(page).getByRole("button");
+      await expect(buttons).toHaveText(["Keep the text on this screen", "Use the other text"]);
+      for (const button of await buttons.all()) {
+        const { width, height } = (await button.boundingBox())!;
+        expect(Math.min(width, height)).toBeGreaterThanOrEqual(44);
+      }
+      await expect(choice(page).locator("[lang=fr]")).toContainText("nouvel appartement");
+      // From the message on, the two buttons come next.
+      await page.keyboard.press("Tab");
+      await expect(buttons.first()).toBeFocused();
+      await page.keyboard.press("Tab");
+      await page.keyboard.press("Enter");
+      await expect(box(page)).toHaveValue(/nouvel appartement/);
+      await phone.context().close();
     });
   });
 }

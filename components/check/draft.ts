@@ -7,8 +7,12 @@ import type { CheckApi } from "./api";
 
 const PAUSE_MS = 1_000;
 
-/** Kept on the device until the text is submitted. `startedAt`: when the first key was pressed, by this device's clock. */
-type Stored = Draft & { startedAt: number | null };
+type Version = { text: string; rev: number };
+/**
+ * Kept on the device until the text is submitted. `seen`: the last text of the server that this one goes on from, so
+ * a higher `rev` means that something here is unsent. `startedAt`: when the first key was pressed, by this device's clock.
+ */
+type Stored = Version & { seen: Version; startedAt: number | null };
 export type DraftState = {
   text: string;
   startedAt: number | null;
@@ -17,6 +21,8 @@ export type DraftState = {
   /** Why the text couldn't be submitted; null when nothing is wrong. */
   submitNotice: Notice | null;
   submitting: boolean;
+  /** Another device's text, when the learner has to choose between it and the one here. Nothing is sent until then. */
+  other: Version | null;
   /** The server has a text that can't be changed any more. */
   done: boolean;
 };
@@ -24,10 +30,17 @@ export type DraftState = {
 const draftKey = (checkId: string) => `draft:${checkId}`;
 export const forgetDraft = (storage: KeyValue, checkId: string) => storage.removeItem(draftKey(checkId));
 
+/** Tells this browser apart from the learner's other devices. All its tabs share it, and the text. */
+function deviceId(storage: KeyValue): string {
+  const id = storage.getItem("device") ?? crypto.randomUUID();
+  storage.setItem("device", id);
+  return id;
+}
+
 /**
  * The text of the writing part: stored on the device at every key, then sent in the background until the
- * server has it. Every change has a higher revision than the text it changes, so the newest one wins on the
- * server and here, in whatever order they arrive. `saved` is what the server had when it made the page.
+ * server has it. Every change has a higher revision than the text it changes. When another device has changed the
+ * text too, neither replaces the other: the learner chooses. `saved` is what the server had when it made the page.
  */
 export function createDraft({
   checkId,
@@ -38,19 +51,17 @@ export function createDraft({
   checkId: string;
   saved: Draft;
   storage: KeyValue;
-  api: Pick<CheckApi, "saveDraft" | "submitWriting">;
+  api: Pick<CheckApi, "loadDraft" | "saveDraft" | "submitWriting">;
 }) {
   const key = draftKey(checkId);
   function read(): Stored | null {
-    const { text, rev, startedAt } = readObject(storage, key) as Partial<Stored>;
-    return typeof text === "string" && typeof rev === "number" ? { text, rev, startedAt: startedAt ?? null } : null;
+    const { text, rev, seen, startedAt } = readObject(storage, key) as Partial<Stored>;
+    return typeof text === "string" && typeof rev === "number" && seen ? { text, rev, seen, startedAt: startedAt ?? null } : null;
   }
 
-  const kept = read();
-  let current: Stored = kept && kept.rev > saved.rev ? kept : { ...saved, startedAt: kept?.startedAt ?? null };
-  /** The highest revision that the server is known to have had from here. */
-  let sentRev = saved.rev;
-  const waiting = () => !state.done && current.rev > sentRev;
+  let current: Stored = read() ?? { text: saved.text, rev: saved.rev, seen: { text: saved.text, rev: saved.rev }, startedAt: null };
+  const unsent = () => current.rev > current.seen.rev;
+  const waiting = () => !state.done && !state.other && unsent();
 
   let state: DraftState = {
     text: current.text,
@@ -58,6 +69,7 @@ export function createDraft({
     notice: null,
     submitNotice: null,
     submitting: false,
+    other: null,
     done: false,
   };
   const listeners = new Set<() => void>();
@@ -66,17 +78,38 @@ export function createDraft({
     listeners.forEach((listener) => listener());
   }
 
+  /** There is nothing to choose any more once the text here goes on from the other one. */
+  function show() {
+    const { other } = state;
+    update({ text: current.text, startedAt: current.startedAt, other: other && other.rev > current.seen.rev ? other : null });
+  }
   /** Takes over what another tab with this text has stored since. */
   function refresh() {
     const stored = read();
-    if (!stored || state.done || stored.rev <= current.rev) return;
+    if (!stored || state.done) return;
+    if (stored.rev < current.rev || (stored.rev === current.rev && stored.seen.rev <= current.seen.rev)) return;
     current = stored;
-    update({ text: stored.text, startedAt: stored.startedAt });
+    show();
   }
   function keep(changes: Partial<Stored>) {
     current = { ...current, ...changes };
     storage.setItem(key, JSON.stringify(current));
-    update({ text: current.text, startedAt: current.startedAt });
+    show();
+  }
+
+  /** Works out what the server's draft means for the text here. `sent`: the text that this is the answer to. */
+  function receive({ text, rev, writer }: Draft, sent?: string) {
+    if (state.done) return;
+    refresh();
+    update({ notice: null });
+    if (rev <= current.seen.rev) return;
+    const seen = { text, rev };
+    // Nothing in it is new: it is what the text here goes on from, or the same.
+    const known = [current.text, current.seen.text, sent].includes(text) || (writer === deviceId(storage) && rev < current.rev);
+    if (known) keep({ seen, rev: Math.max(current.rev, text === current.text ? rev : rev + 1) });
+    // While finishing, the learner has just agreed to the text on the screen and no other.
+    else if (unsent() || state.submitting || state.other) update({ other: seen });
+    else keep({ ...seen, seen });
   }
 
   const reasonOf = (error: unknown) => (error instanceof ApiError ? error.reason : "unreachable");
@@ -84,29 +117,22 @@ export function createDraft({
     clearTimeout(timer);
     saves.stop();
     forgetDraft(storage, checkId);
-    update({ done: true, submitting: false, notice: null, submitNotice: null });
+    update({ done: true, submitting: false, notice: null, submitNotice: null, other: null });
   }
 
   let timer: ReturnType<typeof setTimeout> | undefined;
   /** The revision on its way to the server; 0 when there is none. */
   let sending = 0;
-  /** True when there is nothing more to send, or no point in trying again by itself. */
+  /** True when there is nothing more to send for now, or no point in trying again by itself. */
   async function save(): Promise<boolean> {
     refresh();
     while (waiting()) {
-      const { text, rev } = current;
+      const { text, rev, seen } = current;
       sending = rev;
       try {
-        const stored = await api.saveDraft(checkId, text, rev);
-        if (state.done) return true;
-        update({ notice: null });
-        if (stored.saved) {
-          sentRev = Math.max(sentRev, rev);
-          return true; // what was typed meanwhile has its own timer
-        }
-        // Another device wrote in between. The last text saved wins, which is this one.
-        refresh();
-        if (current.rev === rev) keep({ rev: stored.rev + 1 });
+        const stored = await api.saveDraft(checkId, { body: text, rev, base: seen.rev, writer: deviceId(storage) });
+        receive(stored, text);
+        if (stored.text === text) return true; // what was typed meanwhile has its own timer
       } catch (error) {
         if (state.done) return true;
         const reason = reasonOf(error);
@@ -115,6 +141,7 @@ export function createDraft({
           close();
           return true;
         }
+        if (!waiting()) return true;
         update({ notice: reason });
         return reason === "other-account" || reason === "missing" || reason === "rejected";
       } finally {
@@ -137,6 +164,19 @@ export function createDraft({
     if (waiting() && sending !== current.rev) void save();
   }
 
+  /** The learner is back at the page: sends what is unsent, and shows what another device has written since. */
+  async function look() {
+    if (state.done || state.submitting) return;
+    refresh();
+    if (waiting()) return flush();
+    try {
+      receive(await api.loadDraft(checkId));
+    } catch (error) {
+      // Any other reason can wait until there is something to send.
+      if (reasonOf(error) === "finished" && !state.done) close();
+    }
+  }
+
   return {
     text: () => state.text,
     getState: () => state,
@@ -146,11 +186,11 @@ export function createDraft({
     },
     start() {
       if (state.done) return;
-      // Stored at once, so that this device doesn't go back to what it had before.
-      refresh();
-      if (current.rev > 0) keep({});
+      receive(saved);
       saves.start();
-      flush();
+      // The browser may have kept this page from before: then the server may have more by now.
+      if (saved.rev < current.seen.rev) void look();
+      else flush();
     },
     stop() {
       leave();
@@ -158,6 +198,7 @@ export function createDraft({
     },
     refresh,
     leave,
+    look: () => void look(),
     change(text: string) {
       if (state.done || state.submitting || text === state.text) return;
       refresh();
@@ -166,12 +207,28 @@ export function createDraft({
       clearTimeout(timer);
       timer = setTimeout(saves.run, PAUSE_MS);
     },
-    /** Hands in the text on the screen, for good. When that fails, it stays here and can be changed or handed in again. */
+    /** Keeps the text here or the other device's, as a change to both. */
+    choose(choice: "mine" | "other") {
+      refresh();
+      const { other } = state;
+      if (!other || state.done || state.submitting) return;
+      const rev = Math.max(current.rev, other.rev) + 1;
+      keep({ text: choice === "mine" ? current.text : other.text, rev, seen: other });
+      update({ submitNotice: null });
+      flush();
+    },
+    /**
+     * Hands in the text on the screen, for good, unless the server has a newer one from another device: then the learner
+     * chooses first. When it fails, the text stays here and can be changed or handed in again.
+     */
     async submit(): Promise<void> {
-      if (state.done || state.submitting) return;
+      if (state.done || state.submitting || state.other) return;
       clearTimeout(timer);
       update({ submitting: true, submitNotice: null });
       try {
+        receive(await api.loadDraft(checkId));
+        if (state.done) return;
+        if (state.other) return update({ submitting: false });
         await api.submitWriting(checkId, state.text);
       } catch (error) {
         const reason = reasonOf(error);

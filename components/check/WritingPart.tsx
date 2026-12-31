@@ -1,6 +1,6 @@
 "use client";
 
-import { useContext, useEffect, useState, useSyncExternalStore } from "react";
+import { useContext, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { unbroken } from "@/components/French";
 import type { Notice as Reason } from "@/components/test-runner/attempt-session";
@@ -56,21 +56,37 @@ export function WritingPart({
   // Null until the page has read this device: what is typed earlier would be lost.
   const state = useSyncExternalStore(draft.subscribe, draft.getState, () => null);
   const [asking, setAsking] = useState(false);
+  const box = useRef<HTMLTextAreaElement>(null);
+  const question = useRef<HTMLHeadingElement>(null);
+  /** How often "Finish writing" found that a choice comes first: each time the question gets the focus. */
+  const [held, setHeld] = useState(0);
+  useEffect(() => {
+    if (held) question.current?.focus();
+  }, [held]);
   const place = { ...useContext(PlaceContext), home: partPath("writing") };
 
   useEffect(() => {
     draft.start();
     // Another tab may change the text, and a page that is put away may never come back.
-    const onHide = () => {
+    const onVisibility = () => {
       if (document.visibilityState === "hidden") draft.leave();
+      else draft.look();
+    };
+    // One that the browser kept may be days old.
+    const onPageShow = ({ persisted }: PageTransitionEvent) => {
+      if (persisted) draft.look();
     };
     addEventListener("storage", draft.refresh);
     addEventListener("pagehide", draft.leave);
-    document.addEventListener("visibilitychange", onHide);
+    addEventListener("pageshow", onPageShow);
+    addEventListener("online", draft.look);
+    document.addEventListener("visibilitychange", onVisibility);
     return () => {
       removeEventListener("storage", draft.refresh);
       removeEventListener("pagehide", draft.leave);
-      document.removeEventListener("visibilitychange", onHide);
+      removeEventListener("pageshow", onPageShow);
+      removeEventListener("online", draft.look);
+      document.removeEventListener("visibilitychange", onVisibility);
       draft.stop();
     };
   }, [draft]);
@@ -80,11 +96,19 @@ export function WritingPart({
 
   const text = state?.text ?? saved.text;
   const busy = !!state?.submitting || done;
-  const { notice = null, submitNotice = null, startedAt = null } = state ?? {};
+  const { notice = null, submitNotice = null, startedAt = null, other = null } = state ?? {};
 
+  async function submit() {
+    await draft.submit();
+    if (draft.getState().other) setHeld((times) => times + 1);
+  }
   function finish() {
-    if (draft.text().trim()) void draft.submit();
+    if (other || draft.text().trim()) void submit();
     else setAsking(true);
+  }
+  function choose(choice: "mine" | "other") {
+    draft.choose(choice);
+    box.current?.focus();
   }
 
   return (
@@ -114,6 +138,7 @@ export function WritingPart({
             )}
           </div>
           <textarea
+            ref={box}
             id="text"
             lang="fr"
             rows={12}
@@ -141,8 +166,39 @@ export function WritingPart({
           {notice && !submitNotice && <Notice notice={notice}>{messages[notice] ?? FAULT}</Notice>}
         </div>
         <div role="alert" className="empty:sr-only">
-          {submitNotice && <Notice notice={submitNotice}>{submitMessages[submitNotice] ?? FAULT}</Notice>}
+          {other && (
+            <div className="warning">
+              <h2 id="choice" ref={question} tabIndex={-1}>
+                This message was also changed on another device
+              </h2>
+              <p className="mt-2">Both texts are safe. Choose which one to go on with: until then, nothing more is sent.</p>
+            </div>
+          )}
+          {submitNotice && !other && <Notice notice={submitNotice}>{submitMessages[submitNotice] ?? FAULT}</Notice>}
         </div>
+        {other && (
+          <section aria-labelledby="choice" className="panel flex flex-col gap-4 p-5 sm:p-6">
+            <h3 className="text-lg font-bold">The other text</h3>
+            {other.text.trim() ? (
+              <p lang="fr" className="note text-lg wrap-anywhere whitespace-pre-wrap">
+                {other.text}
+              </p>
+            ) : (
+              <p className="note">It is empty.</p>
+            )}
+            <p className="text-muted">
+              {wordsText(countWords(other.text))}. The text on this screen has {wordsText(countWords(text))}.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <button type="button" onClick={() => choose("mine")} className="btn btn-quiet max-sm:w-full">
+                Keep the text on this screen
+              </button>
+              <button type="button" onClick={() => choose("other")} className="btn btn-quiet max-sm:w-full">
+                Use the other text
+              </button>
+            </div>
+          </section>
+        )}
         <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
           <button type="button" onClick={finish} disabled={busy} className="btn disabled:opacity-100 max-sm:w-full">
             {busy ? "Finishing…" : "Finish writing"}
@@ -164,7 +220,7 @@ export function WritingPart({
             onStay={() => setAsking(false)}
             onGoOn={() => {
               setAsking(false);
-              void draft.submit();
+              void submit();
             }}
           >
             <p className="mt-3">You haven’t written anything yet, and you can’t come back to this part afterwards.</p>

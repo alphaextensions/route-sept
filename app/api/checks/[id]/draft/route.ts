@@ -1,10 +1,14 @@
 import { readBody, respond } from "@/lib/attempts/http";
 import { draftSchema } from "@/lib/checks/http";
-import { saveDraft } from "@/lib/checks/service";
+import { openDraft, saveDraft } from "@/lib/checks/service";
 
-export async function PUT(request: Request, { params }: RouteContext<"/api/checks/[id]/draft">) {
-  return respond(request, async (userId) => {
-    const { body, rev } = await readBody(request, draftSchema);
-    return saveDraft(userId, (await params).id, body, rev);
-  });
+type Context = RouteContext<"/api/checks/[id]/draft">;
+
+export async function GET(request: Request, { params }: Context) {
+  return respond(request, async (userId) => openDraft(userId, (await params).id));
+}
+
+/** Answers with the draft that the server has now, which may be another device's. */
+export async function PUT(request: Request, { params }: Context) {
+  return respond(request, async (userId) => saveDraft(userId, (await params).id, await readBody(request, draftSchema)));
 }

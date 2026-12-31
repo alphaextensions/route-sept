@@ -7,7 +7,7 @@ import type { AnswerInput, AttemptResult, AttemptView } from "@/lib/attempts/typ
 import { getItem } from "@/lib/content";
 import type { Paper } from "@/lib/exam/types";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { beginCheck, finishSpeaking, getDraft, latestCheck, latestFinishedCheck, saveDraft, submitWriting } from "./service";
+import { beginCheck, finishSpeaking, getDraft, latestCheck, latestFinishedCheck, openDraft, saveDraft, submitWriting } from "./service";
 import type { Check, SpeakingInput } from "./types";
 
 const db = createAdminClient();
@@ -16,6 +16,11 @@ const START = new Date("2026-03-01T10:00:00.000Z");
 const at = (seconds: number) => new Date(START.getTime() + seconds * 1000);
 const DAY = 24 * 60 * 60;
 const SPOKEN: SpeakingInput = { skipped: false, i3: { seconds: 32, pauses: 1 }, t1: null };
+
+/** Two devices of one learner, and a text that one of them sends. */
+const [LAPTOP, PHONE] = [randomUUID(), randomUUID()];
+const NONE = { text: "", rev: 0, writer: null };
+const from = (writer: string, body: string, rev: number, base = 0) => ({ body, rev, base, writer });
 
 let a: string;
 let b: string;
@@ -218,15 +223,15 @@ test("submitting twice at the same moment stores one text", async () => {
 
 test("a draft is kept, and gone once the text is submitted or a new test begins", async () => {
   const check = await checkAt("writing");
-  expect(await getDraft(a, check.id)).toEqual({ text: "", rev: 0 });
-  expect(await saveDraft(a, check.id, "Sal", 1)).toEqual({ saved: true, rev: 1 });
-  expect(await saveDraft(a, check.id, "Salut", 3)).toEqual({ saved: true, rev: 3 });
-  expect(await getDraft(a, check.id)).toEqual({ text: "Salut", rev: 3 });
+  expect(await getDraft(a, check.id)).toEqual(NONE);
+  expect(await saveDraft(a, check.id, from(LAPTOP, "Sal", 1))).toEqual({ text: "Sal", rev: 1, writer: LAPTOP });
+  expect(await saveDraft(a, check.id, from(LAPTOP, "Salut", 3))).toEqual({ text: "Salut", rev: 3, writer: LAPTOP });
+  expect(await getDraft(a, check.id)).toEqual({ text: "Salut", rev: 3, writer: LAPTOP });
   await beginCheck(a); // the open test, not a new one
-  expect(await getDraft(a, check.id)).toEqual({ text: "Salut", rev: 3 });
+  expect(await getDraft(a, check.id)).toEqual({ text: "Salut", rev: 3, writer: LAPTOP });
 
   await submitWriting(a, check.id, "Salut Nora");
-  expect(await getDraft(a, check.id)).toEqual({ text: "", rev: 0 });
+  expect(await getDraft(a, check.id)).toEqual(NONE);
   expect(await rowsOf("drafts")).toEqual([]);
 
   // One left from an older test.
@@ -236,7 +241,7 @@ test("a draft is kept, and gone once the text is submitted or a new test begins"
     { user_id: b, task_id: "A1", body: "another learner" },
   ]);
   expect(error).toBeNull();
-  expect(await getDraft(a, check.id)).toEqual({ text: "", rev: 0 });
+  expect(await getDraft(a, check.id)).toEqual(NONE);
   await finishSpeaking(a, check.id, { skipped: true });
   await beginCheck(a);
   expect((await rowsOf("drafts")).map(({ body }) => body)).toEqual(["another task"]);
@@ -245,22 +250,52 @@ test("a draft is kept, and gone once the text is submitted or a new test begins"
 
 test("a draft that arrives late, or with a revision already used, changes nothing and tells the stored one", async () => {
   const check = await checkAt("writing");
-  await saveDraft(a, check.id, "Salut Nora", 5);
+  await saveDraft(a, check.id, from(LAPTOP, "Salut Nora", 5));
+  const stored = { text: "Salut Nora", rev: 5, writer: LAPTOP };
   for (const [text, rev] of [["Salut", 4], ["Bonjour", 5]] as const) {
-    expect(await saveDraft(a, check.id, text, rev)).toEqual({ saved: false, rev: 5 });
+    for (const writer of [LAPTOP, PHONE]) expect(await saveDraft(a, check.id, from(writer, text, rev, 5))).toEqual(stored);
   }
   // Sent again because the first answer was lost.
-  expect(await saveDraft(a, check.id, "Salut Nora", 5)).toEqual({ saved: true, rev: 5 });
-  expect(await getDraft(a, check.id)).toEqual({ text: "Salut Nora", rev: 5 });
+  expect(await saveDraft(a, check.id, from(LAPTOP, "Salut Nora", 5))).toEqual(stored);
+  expect(await getDraft(a, check.id)).toEqual(stored);
   // Going back to an earlier text is a change like any other.
-  expect(await saveDraft(a, check.id, "Salut", 6)).toEqual({ saved: true, rev: 6 });
-  expect(await getDraft(a, check.id)).toEqual({ text: "Salut", rev: 6 });
+  expect(await saveDraft(a, check.id, from(LAPTOP, "Salut", 6))).toEqual({ ...stored, text: "Salut", rev: 6 });
+  expect(await getDraft(a, check.id)).toEqual({ ...stored, text: "Salut", rev: 6 });
+});
+
+test("a draft replaces another device's text only if that device's text was seen, however high its revision", async () => {
+  const check = await checkAt("writing");
+  await saveDraft(a, check.id, from(LAPTOP, "ordinateur", 2));
+  const stored = { text: "ordinateur", rev: 2, writer: LAPTOP };
+  for (const base of [0, 1]) expect(await saveDraft(a, check.id, from(PHONE, "téléphone", 90, base))).toEqual(stored);
+  expect(await getDraft(a, check.id)).toEqual(stored);
+  expect(await saveDraft(a, check.id, from(PHONE, "téléphone", 3, 2))).toEqual({ text: "téléphone", rev: 3, writer: PHONE });
+});
+
+test("two devices saving at the same moment: one text is kept, and the other is told which", async () => {
+  const check = await checkAt("writing");
+  const answers: unknown[] = [];
+  const save = (writer: string) => async () => void answers.push(await saveDraft(a, check.id, from(writer, writer, 1)));
+  expect(await atOnce(check.id, [save(LAPTOP), save(PHONE)])).toEqual(["ok", "ok"]);
+  const stored = await getDraft(a, check.id);
+  expect(answers).toEqual([stored, stored]);
+});
+
+test("the draft opens only while writing is the current part", async () => {
+  const { id } = await checkAt("reading");
+  await expect(openDraft(a, id)).rejects.toThrow("INVALID");
+  await doLevel((await latestCheck(a))!, "R");
+  expect(await openDraft(a, id)).toEqual(NONE);
+  await saveDraft(a, id, from(LAPTOP, "Salut", 1));
+  expect(await openDraft(a, id)).toEqual({ text: "Salut", rev: 1, writer: LAPTOP });
+  await submitWriting(a, id, "Salut");
+  await expect(openDraft(a, id)).rejects.toThrow("ALREADY_FINISHED");
 });
 
 test("a draft saved while the text is being submitted leaves no draft behind", async () => {
   for (const saveFirst of [true, false]) {
     const check = await checkAt("writing");
-    const save = async () => void (await saveDraft(a, check.id, "brouillon", 1));
+    const save = async () => void (await saveDraft(a, check.id, from(LAPTOP, "brouillon", 1)));
     const submit = () => submitWriting(a, check.id, "Salut");
     const outcomes = await atOnce(check.id, saveFirst ? [save, submit] : [submit, save]);
     expect(["ok", "ALREADY_FINISHED"]).toContain(outcomes[saveFirst ? 0 : 1]);
@@ -272,15 +307,15 @@ test("a draft saved while the text is being submitted leaves no draft behind", a
 
 test("a draft can't be saved, nor speaking finished, before its part or after it", async () => {
   const { id } = await checkAt("reading");
-  await expect(saveDraft(a, id, "x", 1)).rejects.toThrow("INVALID");
+  await expect(saveDraft(a, id, from(LAPTOP, "x", 1))).rejects.toThrow("INVALID");
   await expect(submitWriting(a, id, "x")).rejects.toThrow("INVALID");
   await expect(finishSpeaking(a, id, SPOKEN)).rejects.toThrow("INVALID");
   await doLevel((await latestCheck(a))!, "R");
   await expect(finishSpeaking(a, id, SPOKEN)).rejects.toThrow("INVALID");
   await submitWriting(a, id, "Salut");
-  await expect(saveDraft(a, id, "x", 1)).rejects.toThrow("ALREADY_FINISHED");
+  await expect(saveDraft(a, id, from(LAPTOP, "x", 1))).rejects.toThrow("ALREADY_FINISHED");
   await finishSpeaking(a, id, SPOKEN);
-  await expect(saveDraft(a, id, "x", 1)).rejects.toThrow("ALREADY_FINISHED");
+  await expect(saveDraft(a, id, from(LAPTOP, "x", 1))).rejects.toThrow("ALREADY_FINISHED");
   await expect(submitWriting(a, id, "x")).rejects.toThrow("ALREADY_FINISHED");
   expect(await rowsOf("drafts")).toEqual([]);
 });
@@ -322,25 +357,26 @@ test("the latest test is the open one, else the last finished", async () => {
 
 test("another learner's test is NOT_FOUND for every function", async () => {
   const { id } = await checkAt("writing");
-  await saveDraft(a, id, "Salut", 1);
+  await saveDraft(a, id, from(LAPTOP, "Salut", 1));
   const before = await latestCheck(a);
   for (const target of [id, randomUUID(), "not-a-uuid"]) {
     await expect(getDraft(b, target)).rejects.toThrow("NOT_FOUND");
-    await expect(saveDraft(b, target, "x", 1)).rejects.toThrow("NOT_FOUND");
+    await expect(openDraft(b, target)).rejects.toThrow("NOT_FOUND");
+    await expect(saveDraft(b, target, from(LAPTOP, "x", 1))).rejects.toThrow("NOT_FOUND");
     await expect(submitWriting(b, target, "x")).rejects.toThrow("NOT_FOUND");
     await expect(finishSpeaking(b, target, SPOKEN)).rejects.toThrow("NOT_FOUND");
   }
   expect(await latestCheck(b)).toBeNull();
   expect(await latestFinishedCheck(b)).toBeNull();
   expect(await latestCheck(a)).toEqual(before);
-  expect(await getDraft(a, id)).toEqual({ text: "Salut", rev: 1 });
+  expect(await getDraft(a, id)).toEqual({ text: "Salut", rev: 1, writer: LAPTOP });
   // The database functions check the learner themselves.
   const { data } = await db.rpc("submit_check_writing", {
     p_user: b, p_check: id, p_task: "A1", p_body: "x", p_words: 1, p_now: START.toISOString(),
   });
   expect(data).toBe("missing");
   const draft = await db.rpc("save_check_draft", {
-    p_user: b, p_check: id, p_task: "A1", p_body: "x", p_rev: 9, p_now: START.toISOString(),
+    p_user: b, p_check: id, p_task: "A1", p_body: "x", p_rev: 9, p_base: 9, p_writer: LAPTOP, p_now: START.toISOString(),
   });
   expect(draft.data).toMatchObject({ outcome: "missing" });
   expect(await rowsOf("drafts", b)).toEqual([]);

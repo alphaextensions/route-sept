@@ -6,7 +6,7 @@ import type { Speech } from "@/lib/exam/speech";
 import type { Paper } from "@/lib/exam/types";
 import { countWords } from "@/lib/exam/words";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { PARTS, type Check, type Draft, type DraftSaved, type Part, type SpeakingInput } from "./types";
+import { PARTS, type Check, type Draft, type DraftInput, type Part, type SpeakingInput } from "./types";
 
 // The admin client skips row level security, so every query and function call names the user.
 // A part that is done never opens again, so a write may check the current part first and store afterwards.
@@ -133,34 +133,50 @@ export async function latestFinishedCheck(userId: string): Promise<Check | null>
   return read(userId, checksOf(userId).not("finished_at", "is", null).order("finished_at", { ascending: false }).limit(1));
 }
 
-/** Empty when there is none, and whenever writing isn't the current part. */
-export async function getDraft(userId: string, checkId: string): Promise<Draft> {
-  const none = { text: "", rev: 0 };
-  const { current } = await checkOrThrow(userId, checkId);
-  if (current !== "writing") return none;
+const NO_DRAFT: Draft = { text: "", rev: 0, writer: null };
+async function readDraft(userId: string): Promise<Draft> {
   const { data, error } = await createAdminClient()
     .from("drafts")
-    .select("text:body, rev")
+    .select("text:body, rev, writer")
     .eq("user_id", userId)
     .eq("task_id", WRITING_TASK)
     .maybeSingle<Draft>();
   if (error) throw databaseFault(error);
-  return data ?? none;
+  return data ?? NO_DRAFT;
 }
 
-/** Keeps the text with the highest revision, in whatever order they arrive. */
-export async function saveDraft(userId: string, checkId: string, body: string, rev: number, now = new Date()): Promise<DraftSaved> {
+/** Empty when there is none, and whenever writing isn't the current part. */
+export async function getDraft(userId: string, checkId: string): Promise<Draft> {
+  const { current } = await checkOrThrow(userId, checkId);
+  return current === "writing" ? readDraft(userId) : NO_DRAFT;
+}
+
+/** The same for a page that is open already: refused when writing isn't the current part any more. */
+export async function openDraft(userId: string, checkId: string): Promise<Draft> {
   refuseUnlessCurrent(await checkOrThrow(userId, checkId), "writing");
-  const result: { outcome: "ok" | "finished" | "missing" } & DraftSaved = await call("save_check_draft", {
+  return readDraft(userId);
+}
+
+/** Keeps the text, unless it is an old one or another device's newer text would be lost. Returns the draft as it is now. */
+export async function saveDraft(
+  userId: string,
+  checkId: string,
+  { body, rev, base, writer }: DraftInput,
+  now = new Date(),
+): Promise<Draft> {
+  refuseUnlessCurrent(await checkOrThrow(userId, checkId), "writing");
+  const { outcome, ...draft }: { outcome: "ok" | "finished" | "missing" } & Draft = await call("save_check_draft", {
     p_user: userId,
     p_check: checkId,
     p_task: WRITING_TASK,
     p_body: body,
     p_rev: rev,
+    p_base: base,
+    p_writer: writer,
     p_now: now.toISOString(),
   });
-  refuseUnlessOk(result.outcome);
-  return { saved: result.saved, rev: result.rev };
+  refuseUnlessOk(outcome);
+  return draft;
 }
 
 /** Locks the text. The first one submitted is kept. */

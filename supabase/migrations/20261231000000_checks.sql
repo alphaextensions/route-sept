@@ -42,24 +42,27 @@ end $$;
 revoke all on function public.submit_check_writing(uuid, uuid, text, text, int, timestamptz) from public, anon, authenticated;
 grant execute on function public.submit_check_writing(uuid, uuid, text, text, int, timestamptz) to service_role;
 
--- Goes up with every change to the text, so that one arriving late never replaces a newer one.
-alter table public.drafts add column rev int not null default 0;
+-- rev goes up with every change to the text, so that one arriving late never replaces a newer one.
+-- writer is the device it came from: a random id that the browser makes up, null for an older draft.
+alter table public.drafts add column rev int not null default 0, add column writer uuid;
 
--- Stores the draft of the writing part if its revision is higher than the stored one. The caller checks that writing is
--- the current part. Waits for a submit of the same test, so that no draft appears after it.
--- Returns the outcome ('ok', 'finished' or 'missing', as above), the stored revision, and whether the stored text is p_body.
-create function public.save_check_draft(p_user uuid, p_check uuid, p_task text, p_body text, p_rev int, p_now timestamptz) returns jsonb
+-- Stores the draft of the writing part if its revision is higher than the stored one, and the stored one is either this
+-- device's own or not newer than p_base, the last one it has seen: another device's text is never replaced unseen.
+-- The caller checks that writing is the current part. Waits for a submit of the same test, so that no draft appears after it.
+-- Returns the outcome ('ok', 'finished' or 'missing', as above) and the draft that is stored now.
+create function public.save_check_draft(p_user uuid, p_check uuid, p_task text, p_body text, p_rev int, p_base int, p_writer uuid, p_now timestamptz) returns jsonb
 language plpgsql set search_path = public, pg_temp as $$
 declare v checks; d drafts;
 begin
   select * into v from checks where id = p_check and user_id = p_user for update;
   if not found then return '{"outcome": "missing"}'; end if;
   if v.submission_id is not null or v.finished_at is not null then return '{"outcome": "finished"}'; end if;
-  insert into drafts (user_id, task_id, body, rev, updated_at) values (p_user, p_task, p_body, p_rev, p_now)
-    on conflict (user_id, task_id) do update set body = excluded.body, rev = excluded.rev, updated_at = excluded.updated_at
-    where drafts.rev < excluded.rev;
+  insert into drafts (user_id, task_id, body, rev, writer, updated_at) values (p_user, p_task, p_body, p_rev, p_writer, p_now)
+    on conflict (user_id, task_id) do update
+    set body = excluded.body, rev = excluded.rev, writer = excluded.writer, updated_at = excluded.updated_at
+    where drafts.rev < excluded.rev and (drafts.rev <= p_base or drafts.writer = excluded.writer);
   select * into d from drafts where user_id = p_user and task_id = p_task;
-  return jsonb_build_object('outcome', 'ok', 'rev', d.rev, 'saved', d.body = p_body);
+  return jsonb_build_object('outcome', 'ok', 'text', d.body, 'rev', d.rev, 'writer', d.writer);
 end $$;
-revoke all on function public.save_check_draft(uuid, uuid, text, text, int, timestamptz) from public, anon, authenticated;
-grant execute on function public.save_check_draft(uuid, uuid, text, text, int, timestamptz) to service_role;
+revoke all on function public.save_check_draft(uuid, uuid, text, text, int, int, uuid, timestamptz) from public, anon, authenticated;
+grant execute on function public.save_check_draft(uuid, uuid, text, text, int, int, uuid, timestamptz) to service_role;
