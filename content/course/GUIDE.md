@@ -34,8 +34,8 @@ A checkpoint has exactly 12 marked steps and nothing else. It samples all four l
 - `gap`: one `___` per sentence. List every correct answer in `answers`, with and without elision if both can occur. If several different words could fit, rewrite the sentence so only one does.
 - `order`: 3 to 12 chunks, exactly one correct order. Keep punctuation off the chunks. The first chunk keeps the sentence's capital, and no chunk ends in a hyphen. Give the meaning in `en`.
 - `dictation`: one sentence of at most 12 words, with vocabulary from the lesson. No numbers, in digits or in words, and no word with two accepted spellings, such as «clé» and «clef».
-- `listen`: the device reads `script` aloud once. Write for the ear: 25 to 60 words in B1 modules, 60 to 110 in B2. Write numbers in words. The question must need the recording, not general knowledge.
-- `read`: 50 to 120 words in B1 modules, 120 to 220 in B2. `kind` is the document type, such as "Email" or "Article".
+- `listen`: the device reads `script` aloud once. Write for the ear: 25 to 60 words in B1 modules, 60 to 110 in B2, and up to 200 in the long-recording lessons. Write numbers in words. The question must need the recording, not general knowledge.
+- `read`: 50 to 120 words in B1 modules, 120 to 220 in B2, and up to 300 in the long-text lessons. `kind` is the document type, such as "Email" or "Article".
 - `write`: follows the exam's tasks. Task 1 is a message of 60 to 120 words; task 2 an article of 120 to 150 words; task 3 compares two opinions and adds the writer's own, in 120 to 180 words. The model answer must respect the limits, cover the whole prompt and be at the module's level.
 - `speak`: task 1 is talking about yourself, task 2 asking questions to get information, task 3 giving and defending a view. `ideas` are short English prompts; `modelAnswer` is a French sample of what could be said.
 - Step ids are short and unique in the file: `e1`, `c1`, `g1`, and so on.
@@ -49,8 +49,12 @@ A checkpoint has exactly 12 marked steps and nothing else. It samples all four l
   - Writing: 3 tasks in 60 minutes. Task 1 is a message of 60 to 120 words; task 2 an article or report of an experience, 120 to 150 words; task 3 compares two opinions from documents and adds the writer's own, 120 to 180 words.
   - Speaking: 3 tasks, 12 minutes, with an examiner. Task 1 is a guided interview of about 2 minutes with no preparation; task 2 is asking questions in a given situation, 5 minutes 30 with 2 minutes of preparation; task 3 is giving and defending a view, 4 minutes 30 with no preparation.
   - Questions get harder through the listening and reading papers, and harder questions count for more.
-  - NCLC 7 is the level many immigration programs ask for.
-  For anything else, such as fees, dates, booking, score numbers or the rules of the room, tell the learner to check with their test centre or the official site.
+  - NCLC 7 is the level many immigration programs ask for. On the exam's scales it is 458 to 502 in listening, 453 to 498 in reading, and 10 to 11 out of 20 in speaking and in writing.
+  - In listening the question comes after the recording. When the four choices are printed, the candidate can look at them while listening; never tell learners to read the question first.
+  - Writing task 3 has two parts in its instructions: the two opinions in the candidate's own words, 40 to 60 words, then the candidate's position, 80 to 120 words. The three tasks are done in order.
+  - A text can be refused a level if a task is outside its word limits, missing or off topic, copies sentences from the documents, or was learned by heart.
+  - In speaking task 3 the examiner may interrupt with questions, and an answer that sounds memorised can count against the candidate.
+  For anything else, such as fees, dates, booking, other score numbers or the rules of the room, tell the learner to check with their test centre or the official site.
 - Kind and plain. No exclamation marks in English, no "simply" or "just", no streaks, no pressure.
 - English: short sentences, common words, sentence case in titles.
 - Never point at an option, item or chunk by its position or letter ("the last option", "option B", "on the left"): the page shuffles them for each learner. Quote its words instead.
