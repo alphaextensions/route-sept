@@ -11,7 +11,8 @@ import { PARTS, type Check, type Part, type SpeakingInput } from "./types";
 // The admin client skips row level security, so every query and function call names the user.
 // A part that is done never opens again, so a write may check the current part first and store afterwards.
 
-const WRITING_TASK = "A1";
+/** The writing part's task. */
+export const WRITING_TASK = "A1";
 const UNIQUE_VIOLATION = "23505";
 
 type Row = {

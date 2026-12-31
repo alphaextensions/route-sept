@@ -32,6 +32,9 @@ export function collectBodies(page: Page): () => Promise<Body[]> {
   };
 }
 
-/** The longest piece of a text that is written the same in JSON and in HTML, where French spaces are changed. */
+/**
+ * The longest piece of a text that is written the same in every body. HTML changes some signs and French spaces, and
+ * the browser reads the accents wrongly in what Next.js sends for a page that is already open, which names no charset.
+ */
 export const probe = (text: string) =>
-  text.split(/["'&<>?!:;\\\n]/).reduce((a, b) => (b.length > a.length ? b : a)).trim();
+  text.split(/["'&<>?!:;\\\n]|\P{ASCII}/u).reduce((a, b) => (b.length > a.length ? b : a)).trim();

@@ -16,8 +16,8 @@ const finished: Check = {
 };
 
 const minutes = { listening: 5, reading: 9, writing: 8, speaking: 3 };
-const overview = (check: Check, timeUp: boolean) =>
-  renderToStaticMarkup(<Overview check={check} minutes={minutes} timeUp={timeUp} begin={async () => {}} />);
+const overview = (check: Check, timeUp: boolean, started = false) =>
+  renderToStaticMarkup(<Overview check={check} started={started} minutes={minutes} timeUp={timeUp} begin={async () => {}} />);
 
 test("a finished test shows four done parts and no way on", () => {
   const html = overview(finished, false);
@@ -31,7 +31,7 @@ test("the note about the time names the part that ran out, and goes once the nex
   expect(overview(reading, true)).toContain("The time for listening ran out");
   expect(overview(writing, true)).toContain("The time for reading ran out");
   expect(overview(reading, false)).not.toContain("ran out");
-  expect(overview({ ...reading, running: true }, true)).not.toContain("ran out");
+  expect(overview({ ...reading, running: true }, true, true)).not.toContain("ran out");
   // An old address: writing has no clock, and a finished test has nothing next.
   expect(overview({ ...writing, current: "speaking", writing: { text: "Salut" } }, true)).not.toContain("ran out");
   expect(overview(finished, true)).not.toContain("ran out");

@@ -12,21 +12,24 @@ const discs: Record<Part, string> = {
 /** The part before each one, where that part has a clock that can end it. */
 const endedByClock: Partial<Record<Part, string>> = { reading: "listening", writing: "reading" };
 
-function stateOf(part: Part, check: Check | null): "To do" | "In progress" | "Done" {
+function stateOf(part: Part, check: Check | null, started: boolean): "To do" | "In progress" | "Done" {
   if (!check) return "To do";
-  if (part === check.current) return check.running ? "In progress" : "To do";
+  if (part === check.current) return started ? "In progress" : "To do";
   return check.current && PARTS.indexOf(part) > PARTS.indexOf(check.current) ? "To do" : "Done";
 }
 
 /** The four parts with their states, and the one way on. */
 export function Overview({
   check,
+  started,
   minutes,
   timeUp,
   begin,
 }: {
   /** Null before the learner's first test. */
   check: Check | null;
+  /** The learner has begun the current part. */
+  started: boolean;
   minutes: Record<Part, number>;
   /** The clock ended the part before the current one. */
   timeUp: boolean;
@@ -34,7 +37,7 @@ export function Overview({
 }) {
   const current = check?.current;
   // The address keeps saying so after the learner has gone on.
-  const ranOut = timeUp && current && !check.running && endedByClock[current];
+  const ranOut = timeUp && current && !started && endedByClock[current];
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col justify-center gap-5 px-5 py-10">
       {ranOut && (
@@ -45,7 +48,7 @@ export function Overview({
         <p className="text-lg">Four parts, about 25 minutes. Stop after any part and carry on later, on any device.</p>
         <ol className="grid">
           {PARTS.map((part, i) => {
-            const state = stateOf(part, check);
+            const state = stateOf(part, check, started);
             return (
               <li key={part} className="group relative flex items-center gap-3 py-3 sm:gap-4">
                 {/* The road from one part to the next. */}
@@ -80,7 +83,7 @@ export function Overview({
         )}
         {check && current && (
           <Link href={partPath(current)} className="btn">
-            {check.running ? "Carry on with" : current === "listening" ? "Start with" : "Go on to"} {current}
+            {started ? "Carry on with" : current === "listening" ? "Start with" : "Go on to"} {current}
           </Link>
         )}
       </div>

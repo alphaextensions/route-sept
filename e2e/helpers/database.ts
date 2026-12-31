@@ -29,3 +29,12 @@ export function copyResult(id: string, times: number): void {
     { id, times: String(times) },
   );
 }
+
+/** Finishes this learner's initial test without its speaking part. */
+export function skipSpeaking(email: string): void {
+  run(
+    `update checks set speaking_skipped = true, finished_at = now()
+     where finished_at is null and user_id = (select id from auth.users where email = :'email');`,
+    { email },
+  );
+}

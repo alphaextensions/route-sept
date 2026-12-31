@@ -3,6 +3,8 @@ import type { Speech } from "@/lib/exam/speech";
 /** The parts of the test, in order. */
 export const PARTS = ["listening", "reading", "writing", "speaking"] as const;
 export type Part = (typeof PARTS)[number];
+/** The most characters that the text of the writing part can have. The database allows no more either. */
+export const WRITING_MAX_LENGTH = 9_000;
 /** What the browser measured for each question, never the recording. Null: not measured. */
 export type SpeakingInput = { skipped: true } | { skipped: false; i3: Speech | null; t1: Speech | null };
 /** One initial test across four skills. */
