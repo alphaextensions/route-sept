@@ -1,0 +1,248 @@
+{
+  "id": "m08-l4",
+  "minutes": 40,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "A budget for the hour",
+      "body": [
+        "The writing paper has three tasks in 60 minutes, and you share out the time yourself. Our suggested budget: 10 minutes for task 1, 20 for task 2, 25 for task 3, and 5 spare minutes at the end. It is a study method, not an exam rule, so adjust it after your first full practice.",
+        "Each block has three stages: plan, write, check. Task 1: 2, 6 and 2 minutes. Task 2: 4, 13 and 3. Task 3: 6, 15 and 4, because you must read two documents and choose your position.",
+        "At the start, note the time at which you must leave each task. If you begin at 10:00, note 10:10, 10:30 and 10:55. When the time comes, finish your sentence, add a short ending if there is none, and move on. The spare minutes are there for repairs."
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "You follow our suggested budget and began at 10:00. It is now 10:25 and you are in task 2. You have 95 words of story, but no impressions and no ending. What do you do?",
+      "options": [
+        "Write two sentences of impressions and one for the readers, then check",
+        "Rewrite the opening, so that the article makes a better first impression",
+        "Add two more events to the story and leave task 2 at about 10:45",
+        "Leave task 2 at once, without an ending, and start on the documents"
+      ],
+      "answer": 0,
+      "why": "Task 2 ends at 10:30 in this budget, so you have time for what the prompt still needs: impressions and an ending. More story or a new opening would take minutes from task 3 and leave the points missing."
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "In our suggested budget, task 3 takes 25 minutes. Match each moment with what you do.",
+      "pairs": [
+        {
+          "left": "Minutes 1 to 6",
+          "right": "Read the documents, fill in the grid, choose a position"
+        },
+        {
+          "left": "Minutes 7 to 11",
+          "right": "Write the summary of the two opinions"
+        },
+        {
+          "left": "Minutes 12 to 21",
+          "right": "Write your position, reasons and example"
+        },
+        {
+          "left": "Minutes 22 to 25",
+          "right": "Check the parts, the verbs and the small words"
+        }
+      ]
+    },
+    {
+      "id": "r1",
+      "type": "read",
+      "kind": "Testimony",
+      "text": "Le jour de mon premier examen blanc, j'étais persuadée d'être prête. J'avais appris des dizaines d'expressions par cœur et je connaissais le plan de chaque tâche. Pourtant, j'ai rendu une copie inachevée. Que s'était-il passé ? J'avais consacré vingt-cinq minutes au premier message, parce que je voulais qu'il soit parfait. J'avais changé trois fois la formule de politesse et recopié tout le texte. Résultat : pour comparer les deux opinions de la dernière tâche, il me restait à peine un quart d'heure, et ma conclusion manquait.\n\nLa semaine suivante, j'ai noté l'heure limite de chaque tâche en haut de ma feuille et je m'y suis tenue, même quand une phrase ne me plaisait pas. Mon message était moins élégant, mais les trois textes étaient complets. J'ai alors compris que, dans cette épreuve, savoir s'arrêter compte autant que savoir écrire.",
+      "question": "Pourquoi la première copie de l'auteure était-elle inachevée ?",
+      "options": [
+        "Elle avait passé trop de temps à perfectionner un texte court.",
+        "Elle ne connaissait pas bien le plan de la dernière tâche.",
+        "Elle avait oublié les expressions apprises par cœur.",
+        "Elle s'était arrêtée avant la fin du temps prévu."
+      ],
+      "answer": 0,
+      "why": "She spent «vingt-cinq minutes» on the first message «parce que je voulais qu'il soit parfait». She did know the plans: «je connaissais le plan de chaque tâche»."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "Plan in key words, not in sentences",
+      "body": [
+        "There is no time to write a full draft and copy it out. A plan is a few words per paragraph, in French, so that you do not translate later. If your plan has full sentences, it is already a draft.",
+        "For task 1, note the points of the prompt. For task 2, note four things: when and where, the turning point, the lesson, the message to the readers. For task 3, note the two grids, then your position, two reasons, an example and the point you will grant.",
+        "Check the plan against the prompt before you write. A missing point costs a few seconds to add now, and a new paragraph later."
+      ],
+      "examples": [
+        {
+          "fr": "mars, Halifax / oignons brûlés, aide du chef / patience / inscrivez-vous",
+          "en": "March, Halifax / burned onions, chef's help / patience / sign up",
+          "note": "Task 2 plan"
+        },
+        {
+          "fr": "pour / moins d'erreurs / temps libre : ma sœur / certes, coût",
+          "en": "for / fewer mistakes / free time: my sister / cost, admittedly",
+          "note": "Task 3 plan, second part"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "The prompt is below. Which notes make the best plan?",
+      "context": "Vous avez changé de métier. Vous racontez cette expérience sur votre blogue, vous parlez des difficultés que vous avez rencontrées et vous encouragez vos lecteurs.",
+      "options": [
+        "cuisinier → électricien, il y a deux ans / examen raté, puis réussi / fierté / osez",
+        "Il y a deux ans, j'étais cuisinier dans un grand hôtel et je commençais à m'ennuyer.",
+        "métier d'électricien : définition / salaire moyen / études / avenir du métier",
+        "introduction / développement / conclusion / relecture / titre"
+      ],
+      "answer": 0,
+      "why": "It covers the change, a difficulty («examen raté»), a feeling and a word for the readers («osez»), in key words. The others are a draft sentence, a report without your experience, and headings without ideas."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Say that you checked before you moved on. Put the sentence in order.",
+      "words": [
+        "J'ai relu",
+        "mon texte",
+        "avant",
+        "de passer",
+        "à la tâche suivante"
+      ],
+      "en": "I reread my text before moving on to the next task.",
+      "why": "«Avant de» is followed by an infinitive when both actions have the same subject. «Passer à» means \"to move on to\"."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "One check for each task, then one for all",
+      "body": [
+        "Each task has its own typical slip. In task 1, check the tone: «tu» or «vous» from start to end. In task 2, check the tenses: scene in the imparfait, events in the passé composé. In task 3, check fairness: two opinions summed up, none of yours in the first part.",
+        "Then run the same three checks on every text. Parts: is every point of the prompt there? Verbs: does each one agree with its subject? Endings: look at each past participle and each adjective, and find its noun.",
+        "Past participles have three cases worth a second look. Used as an adjective, a participle agrees with its noun: «les opinions présentées». With «être», in verbs such as «partir» or «arriver», it agrees with the subject: «elles sont parties». With «avoir», it agrees with a direct object placed before the verb, often after «que»: «les conseils que j'ai reçus».",
+        "If a text is too short, add a precise detail or a result to an idea. If it is too long, cut a second example or a repeated idea. Never cut a part of the plan."
+      ]
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Check the tense: this is the scene, not an event. Write the verb.",
+      "sentence": "Quand je suis sorti de la gare, il ___ déjà nuit. (faire)",
+      "answers": [
+        "faisait"
+      ],
+      "why": "It was already dark when the event happened. The background is in the imparfait, «il faisait nuit», and the event in the passé composé, «je suis sorti»."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "Check the agreement. Write the past participle.",
+      "sentence": "Les solutions ___ par les habitants sont souvent les plus simples. (proposer)",
+      "answers": [
+        "proposées"
+      ],
+      "why": "The participle works as an adjective here and agrees with «solutions», feminine plural: «proposées»."
+    },
+    {
+      "id": "g3",
+      "type": "gap",
+      "prompt": "Check the agreement. Write the past participle.",
+      "sentence": "Les erreurs que j'ai ___ ce jour-là m'ont beaucoup appris. (faire)",
+      "answers": [
+        "faites"
+      ],
+      "why": "With «avoir», the participle agrees with a direct object placed before it. «Que» stands for «les erreurs», feminine plural: «faites»."
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "You have four minutes left in task 3. Your text has 200 words, and the limit is 180. What do you cut?",
+      "options": [
+        "A second example that supports the same reason",
+        "The sentence that sums up the second document",
+        "The sentence that states your own position",
+        "The sentence that gives the topic of the documents"
+      ],
+      "answer": 0,
+      "why": "One example per reason is enough, so the second one can go without harm. The summary of both documents and your position are what the task asks for, and the topic sentence is part of the summary."
+    },
+    {
+      "id": "c4",
+      "type": "choice",
+      "prompt": "Your article for task 2 has 104 words, and the minimum is 120. What do you add?",
+      "options": [
+        "A precise detail in the story and the feeling it gave you",
+        "A definition of the activity, with some general facts",
+        "The same conclusion once more, in slightly different words",
+        "A polite closing formula, as at the end of a formal letter"
+      ],
+      "answer": 0,
+      "why": "A detail and a feeling make the experience richer, which is what task 2 is about. General facts, repetition and letter formulas add words but not what the prompt asks for."
+    },
+    {
+      "id": "t1",
+      "type": "tip",
+      "title": "Rehearse the whole hour once",
+      "body": [
+        "In the task below, start a timer for 20 minutes, as in our suggested budget: 4 to plan, 13 to write, 3 to check. Stop when it rings, even if a sentence is not perfect, and note which stage took too long.",
+        "Within the next week, do three tasks in one sitting of 60 minutes: a message, an article and a comparison of two opinions, with new prompts. Compare the time you spent on each one with our suggested 10, 20, 25 and 5, then adjust them by two or three minutes."
+      ]
+    },
+    {
+      "id": "w1",
+      "type": "write",
+      "task": 2,
+      "prompt": "Vous avez passé une fin de semaine loin de la ville et sans téléphone. Vous écrivez un article pour le blogue d'une association de plein air : vous racontez votre séjour, vous décrivez vos réactions et vous dites si vous recommandez cette expérience.",
+      "minWords": 120,
+      "maxWords": 150,
+      "checklist": [
+        "I planned in key words for 4 minutes at most.",
+        "The whole task took me about 20 minutes, the time we suggest, with 3 of them to check.",
+        "I tell the weekend, describe my reactions and say if I recommend it.",
+        "My story has one turning point.",
+        "Scene in the imparfait, events in the passé composé.",
+        "I checked each verb, past participle and adjective."
+      ],
+      "modelAnswer": "Deux jours sans réseau\n\nEn septembre, des amis m'ont emmené dans un chalet au bord d'un lac, à trois heures de Sudbury. Il n'y avait ni réseau ni électricité, et nos téléphones étaient restés dans la voiture.\n\nLe samedi matin, je cherchais encore le mien dans ma poche toutes les cinq minutes. J'étais agacé, presque inquiet. Puis il s'est mis à pleuvoir et nous avons dû rester à l'intérieur. Nous avons cuisiné, joué aux cartes et parlé jusqu'à minuit. Je n'avais pas ri autant depuis des mois.\n\nCe qui m'a le plus surpris, c'est le silence. De retour chez moi, j'ai remarqué que je dormais mieux et que je consultais moins souvent mes messages.\n\nJe vous recommande donc cette expérience, à condition de prévenir vos proches avant de partir. Et surtout, n'oubliez pas les cartes !"
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "Il me reste dix minutes pour terminer.",
+      "en": "I have ten minutes left to finish."
+    },
+    {
+      "fr": "J'ai relu mon texte avant de passer à la suite.",
+      "en": "I reread my text before moving on."
+    },
+    {
+      "fr": "Je n'avais pas ri autant depuis des mois.",
+      "en": "I had not laughed so much in months."
+    },
+    {
+      "fr": "Il s'est mis à pleuvoir.",
+      "en": "It started to rain."
+    },
+    {
+      "fr": "De retour chez moi, j'ai repris mes habitudes.",
+      "en": "Back home, I went back to my habits."
+    },
+    {
+      "fr": "Les conseils que j'ai reçus m'ont été utiles.",
+      "en": "The advice I received was useful to me."
+    },
+    {
+      "fr": "Je m'y suis tenu jusqu'à la fin.",
+      "en": "I stuck to it until the end."
+    },
+    {
+      "fr": "Cela en valait la peine.",
+      "en": "It was worth it."
+    },
+    {
+      "fr": "Je recommande cette expérience, à condition de bien la préparer.",
+      "en": "I recommend this experience, provided you prepare for it well."
+    }
+  ]
+}

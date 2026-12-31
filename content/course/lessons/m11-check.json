@@ -1,0 +1,183 @@
+{
+  "id": "m11-check",
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "These six sentences make one answer about flexible working hours. Match each one with its step.",
+      "pairs": [
+        {
+          "left": "Je suis favorable aux horaires flexibles.",
+          "right": "Position"
+        },
+        {
+          "left": "Avant tout, chacun peut travailler quand il est en forme.",
+          "right": "First reason"
+        },
+        {
+          "left": "Ma collègue, par exemple, écrit ses rapports à six heures.",
+          "right": "Example"
+        },
+        {
+          "left": "De plus, on évite les bouchons du matin.",
+          "right": "Second reason"
+        },
+        {
+          "left": "Certes, il est plus difficile de fixer une réunion.",
+          "right": "Point granted to the other side"
+        },
+        {
+          "left": "C'est pourquoi je défends cette organisation.",
+          "right": "Close"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "Which sentence is an example that supports this reason?",
+      "context": "Faire du sport en équipe apprend à compter sur les autres.",
+      "options": [
+        "Dans mon club de volley, quand un joueur est fatigué, un autre prend sa place.",
+        "Le sport en équipe est très apprécié, et il existe des clubs dans toutes les villes.",
+        "De plus, le sport est bon pour le cœur et il aide à mieux dormir la nuit.",
+        "Par exemple, moi, je préfère courir seul le matin, avec de la musique."
+      ],
+      "answer": 0,
+      "why": "«Un autre prend sa place» shows players who count on each other, in one club. The others give a general fact, a new reason, or an example of sport alone."
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Close your answer. Complete the phrase with the French for \"reasons\".",
+      "sentence": "C'est pour ces ___ que je préfère habiter près de mon travail.",
+      "answers": [
+        "raisons",
+        "motifs"
+      ],
+      "why": "«C'est pour ces raisons que» looks back at what you have said and leads to your position. «Ces» is plural, so «raisons» takes an «s». «Motifs», more formal, is also correct."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "The speaker wants schools to keep paper books. Which sentence grants a point and still defends that view?",
+      "options": [
+        "Il est vrai que les livres sont lourds, mais ils aident à se concentrer.",
+        "Il est vrai que les livres aident à se concentrer, mais ils sont trop lourds.",
+        "Il est vrai que les livres sont lourds, et une tablette contient tous les cours.",
+        "Il est vrai que les livres sont anciens, mais je lis surtout des journaux."
+      ],
+      "answer": 0,
+      "why": "The part after «mais» carries the speaker's view: «ils aident à se concentrer» is a reason to keep books. When «ils sont trop lourds» comes after «mais», the weight wins."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "Disagree politely. Complete the sentence with one word.",
+      "sentence": "Je ne suis pas tout à ___ d'accord avec vous.",
+      "answers": [
+        "fait"
+      ],
+      "why": "«Tout à fait» means \"completely\". «Pas tout à fait d'accord» is a polite way to disagree, softer than «pas d'accord»."
+    },
+    {
+      "id": "l1",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Dans mon entreprise, on a le droit de venir avec son chien, et je trouve que c'est une excellente décision. On sort marcher à midi, on se parle davantage, et l'ambiance est plus détendue. On m'a répondu que certains collègues étaient allergiques. C'est un argument sérieux, et je le comprends. Mais il suffit de réserver un étage aux animaux, comme on l'a fait chez nous au printemps. Depuis, personne ne s'est plaint. Bien sûr, une telle règle serait difficile à appliquer dans un hôpital ou un restaurant. Dans un bureau, en revanche, je n'y vois que des avantages."
+        }
+      ],
+      "question": "Comment cette femme répond-elle au problème des allergies ?",
+      "options": [
+        "Elle propose de réserver un étage aux animaux.",
+        "Elle invite les collègues allergiques à rester chez eux.",
+        "Elle pense que peu de gens sont vraiment allergiques.",
+        "Elle accepte de laisser désormais son chien à la maison."
+      ],
+      "answer": 0,
+      "why": "She grants the point, «c'est un argument sérieux», then solves it: «il suffit de réserver un étage aux animaux». «Il suffit de» introduces the solution."
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "The question is «Faut-il limiter le temps passé devant les écrans ?» Which idea comes from the angle of health?",
+      "options": [
+        "Les adolescents dorment mieux quand ils éteignent leur téléphone tôt.",
+        "Les familles discutent davantage quand personne ne regarde son téléphone.",
+        "Les élèves finissent leurs devoirs plus vite quand ils coupent leurs notifications.",
+        "Les parents dépensent moins quand chacun garde longtemps son téléphone."
+      ],
+      "answer": 0,
+      "why": "«Dorment mieux» is about health. The others use other people («discutent davantage»), time («plus vite») and money («dépensent moins»)."
+    },
+    {
+      "id": "g3",
+      "type": "gap",
+      "prompt": "Topic: the environment. Complete the sentence with one word.",
+      "sentence": "Pour réduire ses ___, on peut refuser les emballages et réparer ses appareils.",
+      "answers": [
+        "déchets"
+      ],
+      "hint": "What goes in the garbage. The word starts with «d».",
+      "why": "«Réduire ses déchets» means to throw away less. «Un déchet» is anything you put in the garbage."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen, then type the sentence you hear.",
+      "text": "Les transports en commun réduisent la pollution en ville.",
+      "en": "Public transit reduces pollution in the city."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Put the words in order to look ahead.",
+      "words": [
+        "Si rien",
+        "ne change",
+        "les jeunes",
+        "ne pourront plus",
+        "se loger en ville"
+      ],
+      "en": "If nothing changes, young people will no longer be able to find housing in the city.",
+      "why": "«Si» takes the present, «change», and the result is in the future, «pourront». «Ne… plus» goes around the verb."
+    },
+    {
+      "id": "c4",
+      "type": "choice",
+      "prompt": "Which sentence adds a consequence to this reason?",
+      "context": "Les loyers sont trop élevés au centre-ville.",
+      "options": [
+        "Du coup, beaucoup d'employés passent deux heures par jour dans le train.",
+        "Autrement dit, se loger au centre coûte beaucoup trop cher aujourd'hui.",
+        "Chez mes parents, à Lomé, on trouve plus facilement un logement au centre.",
+        "Moi, par exemple, j'ai visité un petit studio à deux mille dollars par mois."
+      ],
+      "answer": 0,
+      "why": "«Du coup», common in speech, announces a result: people live far away and travel for hours. The others repeat the reason, compare two places and give an example."
+    },
+    {
+      "id": "l2",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "On annonce depuis longtemps la fin des petits commerces. Franchement, je n'y crois pas. Dans ma rue, à Québec, deux boutiques ont fermé, c'est vrai, mais une boulangerie et un réparateur de vélos ont ouvert. En Belgique, où vit mon frère, c'est la même chose : les gens achètent leurs appareils en ligne, mais ils vont au marché pour les conseils et pour l'ambiance. Je pense donc que les magasins qui offrent un vrai service vont survivre. Les autres, ceux qui vendent exactement ce qu'on trouve sur Internet, auront beaucoup plus de mal. C'est à nous aussi, les clients, de faire des choix."
+        }
+      ],
+      "question": "Selon cet homme, quels commerces ont le plus d'avenir ?",
+      "options": [
+        "Ceux qui offrent un vrai service à leurs clients",
+        "Ceux qui vendent les mêmes produits qu'en ligne",
+        "Ceux qui proposent surtout des appareils électroniques",
+        "Ceux qui quittent la rue pour s'installer au marché"
+      ],
+      "answer": 0,
+      "why": "He looks ahead with «les magasins qui offrent un vrai service vont survivre». Shops that sell «exactement ce qu'on trouve sur Internet» will have «beaucoup plus de mal»."
+    }
+  ],
+  "phrases": []
+}

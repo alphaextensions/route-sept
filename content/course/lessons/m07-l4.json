@@ -1,0 +1,286 @@
+{
+  "id": "m07-l4",
+  "minutes": 29,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "Compare without the classic mistakes",
+      "body": [
+        "What you compare decides the form. With an adjective or an adverb: «plus», «moins» or «aussi» … «que»: «aussi rapide que». With a noun: «plus de», «moins de» or «autant de» … «que»: «autant de bruit que». With a verb: «plus», «moins» or «autant» after it: «il travaille autant que moi».",
+        "\"Better\" has two translations. «Meilleur» describes a noun and agrees with it: «une meilleure idée». «Mieux» describes a verb: «on dort mieux». A test: if you would use «bon», say «meilleur»; if you would use «bien», say «mieux».",
+        "To show a change, use «de plus en plus» or «de moins en moins»: «Les gens cuisinent de moins en moins.»"
+      ],
+      "examples": [
+        {
+          "fr": "Le train est aussi cher que l'avion.",
+          "en": "The train is as expensive as the plane.",
+          "note": "adjective: «aussi»"
+        },
+        {
+          "fr": "Il y a autant de vélos que de voitures.",
+          "en": "There are as many bikes as cars.",
+          "note": "noun: «autant de», and «de» again"
+        },
+        {
+          "fr": "Cette solution est meilleure que l'autre.",
+          "en": "This solution is better than the other one.",
+          "note": "agrees with «solution»"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "Choose the words that complete the sentence.",
+      "context": "À mon avis, on apprend … avec un professeur que devant un écran.",
+      "options": [
+        "mieux",
+        "meilleur",
+        "plus bien",
+        "meilleurs"
+      ],
+      "answer": 0,
+      "why": "The word describes the verb «apprendre»: we say «apprendre bien», so \"better\" is «mieux». «Meilleur» goes with a noun, and «plus bien» is not used here."
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Complete with the word for \"better\".",
+      "sentence": "Les petites villes offrent souvent une ___ qualité de vie que les grandes.",
+      "answers": [
+        "meilleure"
+      ],
+      "hint": "from «bon»; check the agreement",
+      "why": "The word describes the noun «qualité», which is feminine: «une meilleure qualité». «Mieux» can't describe a noun like this."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "Complete with one word.",
+      "sentence": "Malgré la nouvelle ligne de métro, il y a autant ___ circulation qu'avant.",
+      "answers": [
+        "de"
+      ],
+      "why": "Before a noun, «autant» needs «de»: «autant de circulation que». The same goes for «plus de» and «moins de»."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "Limit what you say",
+      "body": [
+        "«Ne… que» means \"only\". It is not a negative. «Je ne mange que des légumes» means \"I eat only vegetables\". Put «ne» before the verb and «que» right before the part you limit. The article doesn't change: «pas de légumes», but «que des légumes».",
+        "«Ne… pas que» means \"not only\": «Cette idée n'a pas que des avantages» says that it also has drawbacks. It is a useful way to open a second paragraph.",
+        "Strong claims are easy to attack. Before «tout le monde» or «toujours», ask if there is an exception. If there is, write «la plupart des gens», «certains», «souvent», «en général» or «dans certains cas». After «la plupart des» + plural noun, the verb is plural."
+      ],
+      "examples": [
+        {
+          "fr": "Il n'y a que deux autobus par jour.",
+          "en": "There are only two buses a day."
+        },
+        {
+          "fr": "La plupart des clients paient par carte.",
+          "en": "Most customers pay by card.",
+          "note": "plural verb"
+        },
+        {
+          "fr": "Le télétravail ne convient pas à tout le monde.",
+          "en": "Remote work doesn't suit everyone.",
+          "note": "a careful claim"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "What does this sentence mean?",
+      "context": "Cette mesure ne touche que les grandes entreprises.",
+      "options": [
+        "Elle touche seulement les grandes entreprises.",
+        "Elle ne touche pas les grandes entreprises.",
+        "Elle touche surtout les petites entreprises.",
+        "Elle touche toutes les entreprises du pays."
+      ],
+      "answer": 0,
+      "why": "«Ne… que» means «seulement». The large companies are affected, and they are the only ones."
+    },
+    {
+      "id": "g3",
+      "type": "gap",
+      "prompt": "Complete with one word.",
+      "sentence": "Pour ses bureaux, cette entreprise n'achète ___ des meubles d'occasion, jamais de meubles neufs.",
+      "answers": [
+        "que"
+      ],
+      "why": "«Ne… que» limits: the company buys only second-hand furniture. «Pas» can't fit, because it would need «de»: «pas de meubles»."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Build the sentence. It starts with the capital letter.",
+      "words": [
+        "Cette solution",
+        "ne",
+        "règle",
+        "qu'une partie",
+        "du problème"
+      ],
+      "en": "This solution solves only part of the problem.",
+      "why": "«Ne» goes before the verb, and «que» right before the part you limit: «une partie du problème»."
+    },
+    {
+      "id": "g4",
+      "type": "gap",
+      "prompt": "Complete with the verb in the right form.",
+      "sentence": "Pendant leurs études, la plupart des jeunes ___ un petit emploi.",
+      "answers": [
+        "ont"
+      ],
+      "hint": "avoir, in the present",
+      "why": "After «la plupart des» and a plural noun, the verb is plural: «la plupart des jeunes ont»."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "Speak in general: «on» and the passive",
+      "body": [
+        "«On» with a singular verb covers people in general: «on lit moins qu'avant». It keeps an opinion from being only about you.",
+        "The passive puts the thing affected first: «être» + past participle. The tense is on «être», and the participle agrees with the subject: «la loi a été votée», «les lois seront votées». Add «par» only if it matters who does it.",
+        "One limit: with very few exceptions, only a direct object can become the subject of a passive. French says «demander à quelqu'un», so «les employés ont été demandés» doesn't mean \"the employees were asked\". Use «on» instead: «on a demandé aux employés».",
+        "At the end of this lesson you will speak for two and a half minutes. In the exam, task 3 lasts 4 minutes 30."
+      ],
+      "examples": [
+        {
+          "fr": "On construit trop de bureaux et pas assez de logements.",
+          "en": "Too many offices are built, and not enough homes.",
+          "note": "«on»"
+        },
+        {
+          "fr": "Cette école a été construite par la ville.",
+          "en": "This school was built by the city.",
+          "note": "passive; «construite» agrees"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "How do you say \"The employees were asked to stay at home\"?",
+      "options": [
+        "On a demandé aux employés de rester chez eux.",
+        "Les employés ont été demandés de rester chez eux.",
+        "On a demandé les employés de rester chez eux.",
+        "Les employés ont demandé à rester chez eux."
+      ],
+      "answer": 0,
+      "why": "French says «demander à quelqu'un de faire quelque chose», so use «on» and «aux employés». In the last option, the employees are the ones who ask."
+    },
+    {
+      "id": "g5",
+      "type": "gap",
+      "prompt": "Complete the passive with the past participle.",
+      "sentence": "De nouvelles règles seront ___ l'an prochain par le gouvernement.",
+      "answers": [
+        "adoptées"
+      ],
+      "hint": "adopter",
+      "why": "In the passive, the participle agrees with the subject. «Règles» is feminine plural: «adoptées»."
+    },
+    {
+      "id": "o2",
+      "type": "order",
+      "prompt": "Build the sentence. It starts with the capital letter.",
+      "words": [
+        "Les bâtiments anciens",
+        "doivent",
+        "être",
+        "rénovés",
+        "par",
+        "leurs propriétaires"
+      ],
+      "en": "Old buildings must be renovated by their owners.",
+      "why": "After «devoir», the passive uses the infinitive «être» + participle. «Rénovés» agrees with «bâtiments»."
+    },
+    {
+      "id": "l1",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Depuis un an, la bibliothèque de mon quartier reste ouverte jusqu'à minuit. On dit souvent que personne n'y va le soir, mais ce n'est pas tout à fait vrai. Pendant les périodes d'examens, il y a presque autant de monde que l'après-midi. Le reste de l'année, par contre, on n'y voit que quelques habitués. À mon avis, il vaudrait mieux garder cet horaire en avril et en décembre, quand les étudiants en ont besoin, et fermer plus tôt les autres mois."
+        }
+      ],
+      "question": "Que propose cet homme ?",
+      "options": [
+        "Ouvrir tard en période d'examens seulement",
+        "Ouvrir jusqu'à minuit pendant toute l'année",
+        "Fermer plus tôt en avril et en décembre",
+        "Ouvrir la bibliothèque l'après-midi seulement"
+      ],
+      "answer": 0,
+      "why": "He would keep the late hours «en avril et en décembre», when students need them, and «fermer plus tôt les autres mois». For the rest of the year, «on n'y voit que quelques habitués»: only a few regulars."
+    },
+    {
+      "id": "s1",
+      "type": "speak",
+      "task": 3,
+      "prompt": "Certaines personnes pensent qu'on vit mieux dans une petite ville que dans une grande. Qu'en pensez-vous ?",
+      "prepSeconds": 0,
+      "seconds": 150,
+      "ideas": [
+        "A nuanced position: «je suis en partie d'accord»",
+        "Two comparisons: transport, housing, services",
+        "An example of someone you know",
+        "The limits, with «ne… que» or «ne… pas que»",
+        "Your own choice, and why"
+      ],
+      "modelAnswer": "Je suis en partie d'accord avec cette idée. La vie est souvent plus calme dans une petite ville. On y perd moins de temps dans les transports et, en général, les logements y sont moins chers. Par exemple, une de mes amies vit à Rimouski et va au travail à pied en dix minutes. Quand elle habitait à Toronto, elle passait deux heures par jour dans le métro. Maintenant, elle dort mieux et elle a de meilleures relations avec ses voisins.\n\nCependant, les petites villes n'ont pas que des avantages. La plupart des habitants ont besoin d'une voiture, et certains emplois ne se trouvent que dans les grands centres. De plus, les hôpitaux spécialisés sont souvent construits loin des petites villes. Pour une personne malade, ces longs trajets peuvent être très fatigants. Il y a aussi moins de choix pour les sorties : dans certaines, il n'y a qu'un cinéma, et il est fermé en semaine.\n\nOn dit parfois que les gens sont plus gentils dans les petites villes. Je ne suis pas sûr que ce soit toujours vrai. On peut se sentir seul partout, surtout quand on vient d'arriver et qu'on ne connaît personne.\n\nÀ mon avis, tout dépend donc de l'âge et du travail. Un étudiant a plus de choix dans une grande ville, alors qu'une famille est parfois mieux dans une petite. Pour ma part, je choisirais une ville moyenne : on y trouve presque autant de services que dans une grande ville, et on y vit moins vite."
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "On vit mieux près de la nature.",
+      "en": "People live better close to nature."
+    },
+    {
+      "fr": "une meilleure qualité de vie",
+      "en": "a better quality of life"
+    },
+    {
+      "fr": "Il y a autant d'avantages que d'inconvénients.",
+      "en": "There are as many advantages as drawbacks."
+    },
+    {
+      "fr": "de plus en plus de gens",
+      "en": "more and more people"
+    },
+    {
+      "fr": "Il n'y a qu'une solution.",
+      "en": "There is only one solution."
+    },
+    {
+      "fr": "Cette idée n'a pas que des avantages.",
+      "en": "This idea doesn't have only advantages."
+    },
+    {
+      "fr": "La plupart des gens sont d'accord.",
+      "en": "Most people agree."
+    },
+    {
+      "fr": "dans certains cas",
+      "en": "in some cases"
+    },
+    {
+      "fr": "On dit souvent que c'est trop cher.",
+      "en": "People often say that it is too expensive."
+    },
+    {
+      "fr": "Cette décision a été prise trop vite.",
+      "en": "This decision was made too quickly."
+    },
+    {
+      "fr": "Je suis en partie d'accord.",
+      "en": "I partly agree."
+    }
+  ]
+}

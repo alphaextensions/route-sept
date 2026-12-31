@@ -1,0 +1,332 @@
+{
+  "id": "m11-l4",
+  "minutes": 40,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "Stretch a reason with four moves",
+      "body": [
+        "Four minutes thirty feels long when you have only two reasons. You don't need more reasons. You need to stay longer on each one, for a little over a minute.",
+        "After a reason, ask yourself four short questions. Who? Give an example from your life. Where else? Compare two countries, two cities or two periods. And then? Give a consequence. And later? Look ahead, most often in your conclusion.",
+        "Each move must bring something new. Stay honest too: if you don't know a figure, don't invent one. «D'après ce que je vois autour de moi» is true, and it is good French."
+      ],
+      "examples": [
+        {
+          "fr": "J'ai vécu cette situation quand j'étais étudiant.",
+          "en": "I went through this situation when I was a student.",
+          "note": "Who? Your life"
+        },
+        {
+          "fr": "Dans mon pays d'origine, on mange tard le soir, alors qu'ici, on mange vers dix-huit heures.",
+          "en": "In my home country, people eat late in the evening, whereas here, we eat around six.",
+          "note": "Where else? A comparison"
+        },
+        {
+          "fr": "Par conséquent, on se voit moins en semaine.",
+          "en": "As a result, we see each other less during the week.",
+          "note": "And then? A consequence"
+        },
+        {
+          "fr": "À l'avenir, ce sera sans doute différent.",
+          "en": "In the future, it will probably be different.",
+          "note": "And later? Looking ahead"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Match each sentence with the move it makes.",
+      "pairs": [
+        {
+          "left": "Quand j'avais vingt ans, j'ai connu la même chose.",
+          "right": "An example from your life"
+        },
+        {
+          "left": "Là où j'ai grandi, c'est tout le contraire d'ici.",
+          "right": "A comparison between two places"
+        },
+        {
+          "left": "Résultat : beaucoup de familles déménagent.",
+          "right": "A consequence"
+        },
+        {
+          "left": "Dans vingt ans, on trouvera cela normal.",
+          "right": "A look ahead"
+        },
+        {
+          "left": "D'après ce que je vois autour de moi, c'est fréquent.",
+          "right": "A careful statement without figures"
+        }
+      ]
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Put the words in order to compare two generations.",
+      "words": [
+        "Ma grand-mère",
+        "écrivait des lettres",
+        "alors que moi",
+        "j'envoie",
+        "des messages"
+      ],
+      "en": "My grandmother used to write letters, whereas I send messages.",
+      "why": "«Alors que» sets two facts side by side. The imparfait «écrivait» shows a past habit, the present «j'envoie» a habit of today."
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "Which sentence adds something new to this reason?",
+      "context": "Le bénévolat aide les nouveaux arrivants à trouver leur place.",
+      "options": [
+        "Moi, c'est en servant des repas que j'ai rencontré mes premiers amis ici.",
+        "Grâce au bénévolat, ceux qui arrivent trouvent plus facilement leur place.",
+        "C'est donc une activité utile pour les gens qui viennent d'arriver au pays.",
+        "Je le répète, faire du bénévolat permet aux immigrants de mieux s'intégrer."
+      ],
+      "answer": 0,
+      "why": "«Moi, c'est en servant des repas…» adds an example from the speaker's life. The other three say the reason again in other words, and the listener learns nothing."
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Add a consequence. Complete the set phrase with one word.",
+      "sentence": "Les loyers augmentent. Par ___, beaucoup de familles quittent le centre.",
+      "answers": [
+        "conséquent"
+      ],
+      "hint": "It looks like the English word \"consequently\".",
+      "why": "\"As a result\" is «par conséquent», with a final «t». The noun is «une conséquence», but the set phrase doesn't use it."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "Share out the time",
+      "body": [
+        "Here is one way to share out the 4 minutes 30. It is our advice, not an exam rule. Position: 25 seconds. First reason with its example: 75 seconds. Second reason with its example: 75 seconds. A point granted and answered: 50 seconds. Close: 35 seconds. That leaves a few seconds to breathe.",
+        "You have no preparation, so let your first sentences buy time. Say the question again in your own words, for example «Vous me demandez si…», and choose two angles while you speak: money, time, health or other people.",
+        "When you practise, look at the recorder once, at the end of your first reason. It should show about 1:40. If it shows 45 seconds, add one more move to that reason before you go on. Don't slow your speech down to fill the time."
+      ],
+      "examples": [
+        {
+          "fr": "Vous me demandez si on travaille trop. Je dirais que oui.",
+          "en": "You are asking me whether we work too much. I would say yes.",
+          "note": "Gain time, then answer"
+        },
+        {
+          "fr": "Je m'explique.",
+          "en": "Let me explain.",
+          "note": "Stay on the same reason"
+        },
+        {
+          "fr": "J'irais même plus loin.",
+          "en": "I would go even further.",
+          "note": "Add one more move"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "You have given your position and your first reason. The recorder shows 40 seconds. What should you do?",
+      "options": [
+        "Stay on this reason and add an example or a comparison",
+        "Go straight to the close so that you finish early",
+        "Say the same reason again in slightly different words",
+        "Speak slowly, with a long silence after each sentence"
+      ],
+      "answer": 0,
+      "why": "Your first reason needs more depth, so add a move: who, where else, and then. Repeating the reason fills time without adding anything, and silence makes the answer harder to follow."
+    },
+    {
+      "id": "l1",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "On me dit parfois que les repas de famille n'ont plus d'importance. Je ne suis pas de cet avis. Au Portugal, où j'ai grandi, on restait à table pendant deux heures le dimanche, et c'est là qu'on réglait les disputes. Ici, à Toronto, mes enfants ont du sport presque chaque soir, et on mange vite, chacun de son côté. Résultat : pendant des mois, je n'ai pas su que mon fils avait des problèmes à l'école. Depuis, on a choisi un soir, le mercredi, et personne n'accepte d'autre rendez-vous. Dans quelques années, ils partiront, et j'espère qu'ils garderont cette habitude."
+        }
+      ],
+      "question": "Quelle a été la conséquence des repas pris séparément ?",
+      "options": [
+        "Le père a longtemps ignoré les difficultés de son fils.",
+        "Les enfants ont abandonné leurs activités sportives.",
+        "La famille s'est disputée tous les dimanches à table.",
+        "Le fils a quitté la maison plus tôt que prévu."
+      ],
+      "answer": 0,
+      "why": "«Résultat» announces the consequence: «je n'ai pas su que mon fils avait des problèmes à l'école». The man uses all four moves: his life, a comparison between two countries, a consequence and a look ahead."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "Say it once, then look ahead",
+      "body": [
+        "Repetition often comes from two reasons that are the same idea. Before you start the second, check that it uses another angle. «C'est cher» and «il faut un gros budget» are one reason.",
+        "Mark the change so that nobody gets lost: «Voilà pour le coût. J'en viens maintenant à la santé.» Vary the words that come back often: «les gens» can become «les habitants», «les familles» or «beaucoup d'entre nous».",
+        "Close in two or three sentences. Give your position in new words, then look ahead: what will change, what you hope, or what will happen if nothing changes. It adds something new without opening a new reason."
+      ],
+      "examples": [
+        {
+          "fr": "Voilà pour le coût. J'en viens maintenant à la santé.",
+          "en": "That covers the cost. I now come to health.",
+          "note": "Mark the change"
+        },
+        {
+          "fr": "Si rien ne change, la situation deviendra difficile.",
+          "en": "If nothing changes, the situation will become difficult.",
+          "note": "Look ahead"
+        },
+        {
+          "fr": "J'espère que nos enfants garderont cette habitude.",
+          "en": "I hope that our children will keep this habit.",
+          "note": "Look ahead"
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "Move to your second reason. Complete the sentence with one word.",
+      "sentence": "Voilà pour l'argent. J'en ___ maintenant à ma deuxième raison : le temps.",
+      "answers": [
+        "viens",
+        "arrive"
+      ],
+      "why": "«J'en viens à» means \"I now come to\". «J'en arrive à» is also correct. Both tell the listener that a new point begins."
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "Which second reason is really different from the first?",
+      "context": "Première raison : voyager coûte cher.",
+      "options": [
+        "Deuxième raison : un long voyage demande beaucoup d'organisation.",
+        "Deuxième raison : il faut un gros budget pour partir loin.",
+        "Deuxième raison : les billets d'avion sont souvent hors de prix.",
+        "Deuxième raison : tout le monde n'a pas les moyens de partir."
+      ],
+      "answer": 0,
+      "why": "«Beaucoup d'organisation» is a new angle. «Un gros budget», «hors de prix» and «les moyens» all repeat the idea of money."
+    },
+    {
+      "id": "c4",
+      "type": "choice",
+      "prompt": "The question was «Les livres vont-ils disparaître ?» and the speaker says no. Which close looks ahead without opening a new reason?",
+      "options": [
+        "Je reste donc confiant : mes petits-enfants liront peut-être autrement, mais ils liront.",
+        "En conclusion, j'ai donné deux raisons et un exemple, et ma réponse est terminée.",
+        "Pour finir, il y a un troisième point : les livres audio se vendent de mieux en mieux.",
+        "Bref, comme je l'ai déjà dit deux fois, les livres sont importants pour tout le monde."
+      ],
+      "answer": 0,
+      "why": "«Je reste donc confiant» gives the position again, and the future «liront» looks ahead. The others describe the answer, open «un troisième point», or repeat."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen, then type the sentence you hear.",
+      "text": "Dans quelques années, cette habitude nous semblera normale.",
+      "en": "In a few years, this habit will seem normal to us."
+    },
+    {
+      "id": "s1",
+      "type": "speak",
+      "task": 3,
+      "prompt": "L'argent fait-il le bonheur ?",
+      "prepSeconds": 0,
+      "seconds": 90,
+      "ideas": [
+        "Position in one or two sentences",
+        "Only one reason this time: make it last",
+        "Who? An example from your life",
+        "Where else? Another place or another time",
+        "And then? What it changes",
+        "And later? Close by looking ahead"
+      ],
+      "modelAnswer": "Pas vraiment, à mon avis, même si l'argent aide beaucoup.\n\nJe crois que le bonheur vient surtout des gens qui nous entourent. Moi, par exemple, j'ai gagné un très bon salaire pendant trois ans. Je travaillais jusqu'à vingt et une heures, je mangeais seul devant mon ordinateur et je ne voyais plus mes amis. J'avais un bel appartement, mais je n'y invitais personne.\n\nDans le village de mes grands-parents, au Maroc, c'était tout le contraire. Les maisons étaient simples, et pourtant, la porte restait toujours ouverte. Quand quelqu'un tombait malade, les voisins apportaient à manger.\n\nCela veut dire qu'à partir d'un certain niveau de confort, gagner plus ne change pas l'essentiel. J'ai donc fini par changer d'emploi. Je gagne un peu moins, mais je dîne avec mes amis tous les vendredis.\n\nBien sûr, quand on n'a pas de quoi se loger ou se soigner, il est difficile d'être heureux. Mais plus tard, quand je repenserai à ma vie, ce n'est pas de mon salaire que je me souviendrai, c'est de ces repas."
+    },
+    {
+      "id": "s2",
+      "type": "speak",
+      "task": 3,
+      "prompt": "Devrait-on obliger les jeunes à faire du bénévolat ?",
+      "prepSeconds": 0,
+      "seconds": 180,
+      "ideas": [
+        "Position: oblige, encourage, or neither",
+        "Reason 1 with an example from your school years",
+        "Reason 2 with a comparison between two countries",
+        "A consequence for each reason",
+        "Grant: what an obligation can bring, then answer it",
+        "Close: what you hope for these young people"
+      ],
+      "modelAnswer": "Les obliger, non. Les encourager, oui, et même très fortement. Voilà comment je résumerais ma position.\n\nMa première raison tient au mot lui-même. Être bénévole, c'est donner son temps parce qu'on le veut bien. Si on m'y oblige, ce n'est plus un don, c'est un devoir de plus, comme les mathématiques ou l'histoire. J'ai vécu cette situation à seize ans. Mon école nous demandait de passer vingt heures dans une association. La plupart de mes camarades regardaient l'heure et attendaient la signature sur le formulaire. Les responsables, eux, perdaient leur temps à nous surveiller. Par conséquent, tout le monde était déçu : les élèves, l'association et les gens qu'on devait aider.\n\nJ'en viens à ma deuxième raison : tous les jeunes n'ont pas les mêmes journées. Certains sont libres après les cours. D'autres travaillent dans un restaurant le soir ou gardent leurs petits frères. Une règle identique pour tous serait donc injuste. Dans mon pays d'origine, beaucoup d'adolescents aident déjà leur famille au magasin ou aux champs. Personne n'appelle cela du bénévolat, et pourtant, c'est bien de l'entraide. Ici aussi, il faudrait reconnaître ces efforts discrets.\n\nIl est vrai qu'une obligation peut ouvrir des portes. Un de mes camarades, très timide, a découvert dans une résidence pour aînés qu'il aimait écouter les gens, et il est devenu infirmier. Sans cette règle, il n'y serait peut-être jamais allé. Cela dit, je ne pense pas que l'obligation soit nécessaire, parce qu'on peut obtenir le même résultat autrement. Les associations pourraient venir se présenter dans les écoles, et les élèves pourraient faire un essai d'une journée. Une élève sportive aiderait à entraîner les plus petits, et un passionné d'informatique donnerait un coup de main à des aînés. Ceux qui aiment l'expérience resteraient, et ils resteraient pour de bonnes raisons.\n\nEn somme, je préfère l'envie à l'obligation. Si on donne aux jeunes de vraies responsabilités et un peu de confiance, je suis persuadé que beaucoup s'engageront d'eux-mêmes. Et j'espère que ceux qui commencent ainsi à quinze ans continueront toute leur vie."
+    },
+    {
+      "id": "s3",
+      "type": "speak",
+      "task": 3,
+      "prompt": "Vit-on mieux aujourd'hui qu'à l'époque de nos grands-parents ?",
+      "prepSeconds": 0,
+      "seconds": 270,
+      "ideas": [
+        "First sentences: say the question in your own words, then your position",
+        "Reason 1, about 75 seconds: health, work or comfort, with a family story",
+        "Reason 2, about 75 seconds: freedom, studies or travel, with a comparison",
+        "Grant, about 50 seconds: what your grandparents had that we miss",
+        "Answer that point with something you do today",
+        "Close: your position in new words, then the future"
+      ],
+      "modelAnswer": "C'est une question qu'on se pose souvent en famille, surtout quand on regarde de vieilles photos. Est-ce que la vie était plus belle avant ? Pour ma part, je crois qu'on vit mieux aujourd'hui, dans l'ensemble, même si on a perdu certaines choses en chemin.\n\nMa première raison, c'est la santé. Aujourd'hui, on soigne facilement des maladies qui faisaient très peur autrefois. Mon grand-père, par exemple, a perdu un frère à cause d'une infection. Le médecin le plus proche habitait à une demi-journée de route, et quand il est arrivé, il était trop tard. L'année dernière, mon fils a eu une infection, lui aussi. Nous sommes allés à la clinique le matin, il a pris des antibiotiques, et la semaine suivante, il retournait à l'école. Pour nous, c'était un mauvais moment à passer. Pour la famille de mon grand-père, c'était un drame. Cela veut dire aussi qu'on peut faire des projets à long terme. On pense à sa retraite, on espère voir grandir ses petits-enfants, et on trouve cela normal.\n\nVoilà pour la santé. J'en viens maintenant à ma deuxième raison : la liberté de choisir sa vie. Ma grand-mère était une excellente élève, mais elle a quitté l'école à treize ans pour aider ses parents. Personne ne lui a demandé ce qu'elle voulait faire. Dans son village, une femme se mariait jeune et s'occupait de la maison. Moi, j'ai pu étudier, changer de métier et m'installer dans un autre pays. Quand je lui raconte mes journées à Ottawa, elle me dit toujours : « Profites-en, ma fille. » Bien sûr, la situation n'est pas la même partout, et certaines jeunes femmes n'ont toujours pas ce choix. Mais dans les deux pays que je connais bien, le mien et le Canada, la différence entre les générations est énorme. Par conséquent, on voit aujourd'hui des femmes diriger des hôpitaux, conduire des trains ou créer leur entreprise, et cela n'étonne plus grand monde.\n\nCela dit, je reconnais que nos grands-parents avaient quelque chose qui nous manque. Ils avaient du temps ou, du moins, ils en donnaient davantage aux autres. Le soir, les voisins sortaient une chaise devant la porte et ils parlaient pendant des heures. Moi, j'ai attendu un an avant de connaître le prénom de la dame qui habite en face de chez moi. Bien que nos journées soient plus confortables, on court beaucoup, on répond à des messages toute la journée, et on se sent parfois seul au milieu de tout ce monde. C'est un vrai problème, et je ne veux pas le cacher. Cependant, il ne suffit pas à me faire regretter le passé, parce que cette solitude dépend en partie de nos habitudes. Depuis l'hiver dernier, par exemple, j'organise un repas entre voisins le premier dimanche du mois. Au début, nous étions quatre. Maintenant, il faut emprunter des chaises.\n\nPour conclure, si on me proposait de vivre à l'époque de mes grands-parents, j'irais volontiers y passer une semaine, mais je prendrais un billet de retour. On vit plus longtemps, on choisit davantage, et c'est une chance immense. À l'avenir, j'espère qu'on saura garder ces progrès et retrouver un peu de la lenteur d'autrefois. Et je me demande ce que nos propres petits-enfants diront de nous. Ils penseront sans doute, eux aussi, que notre vie était bien compliquée."
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "J'ai vécu cette situation quand j'étais étudiant.",
+      "en": "I went through this situation when I was a student."
+    },
+    {
+      "fr": "Dans mon pays d'origine, c'est tout le contraire.",
+      "en": "In my home country, it is quite the opposite."
+    },
+    {
+      "fr": "Là-bas, on mange tard le soir, alors qu'ici, on mange tôt.",
+      "en": "There, people eat late in the evening, whereas here, we eat early."
+    },
+    {
+      "fr": "Par conséquent, beaucoup de familles déménagent.",
+      "en": "As a result, many families move away."
+    },
+    {
+      "fr": "Cela veut dire qu'on a moins de temps libre.",
+      "en": "That means we have less free time."
+    },
+    {
+      "fr": "D'après ce que je vois autour de moi, c'est fréquent.",
+      "en": "From what I see around me, it is common."
+    },
+    {
+      "fr": "J'irais même plus loin.",
+      "en": "I would go even further."
+    },
+    {
+      "fr": "J'en viens maintenant à ma deuxième raison.",
+      "en": "I now come to my second reason."
+    },
+    {
+      "fr": "beaucoup d'entre nous",
+      "en": "many of us"
+    },
+    {
+      "fr": "Si rien ne change, la situation deviendra difficile.",
+      "en": "If nothing changes, the situation will become difficult."
+    },
+    {
+      "fr": "À l'avenir, j'espère qu'on fera mieux.",
+      "en": "In the future, I hope we will do better."
+    }
+  ]
+}

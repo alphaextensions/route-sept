@@ -1,0 +1,306 @@
+{
+  "id": "m12-l4",
+  "minutes": 30,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "Read four results, not one",
+      "body": [
+        "The French name for a result document is «l'attestation de résultats». Look at one skill at a time. If your goal is NCLC 7 in each skill, a strong one doesn't make up for a weaker one, and an average can hide the skill that needs work.",
+        "Take three steps. First, find the current official table that links TCF Canada results to NCLC levels. Use the official site, not a copy on a forum. Second, find your level for each skill. Third, write one word beside it: above, at, or below.",
+        "Give yourself a day before you decide anything. A result shows what you did on one day. It doesn't say why, and it doesn't measure your effort."
+      ],
+      "examples": [
+        {
+          "fr": "Je dépasse mon objectif en compréhension écrite.",
+          "en": "I'm above my goal in reading.",
+          "note": "above"
+        },
+        {
+          "fr": "J'atteins mon objectif en compréhension orale.",
+          "en": "I reach my goal in listening.",
+          "note": "at"
+        },
+        {
+          "fr": "Je suis en dessous de mon objectif en expression écrite.",
+          "en": "I'm below my goal in writing.",
+          "note": "below"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "These are the names of the four skills in French. Match them.",
+      "pairs": [
+        {
+          "left": "la compréhension orale",
+          "right": "Listening"
+        },
+        {
+          "left": "la compréhension écrite",
+          "right": "Reading"
+        },
+        {
+          "left": "l'expression écrite",
+          "right": "Writing"
+        },
+        {
+          "left": "l'expression orale",
+          "right": "Speaking"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "Awa's goal is NCLC 7 in each skill. She has compared her result with the official table. What should she conclude?",
+      "context": "Awa : « Je dépasse mon objectif en compréhension écrite. Je l'atteins en compréhension orale et en expression orale. En expression écrite, je suis en dessous. »",
+      "options": [
+        "Il me reste une compétence à faire progresser.",
+        "Ma lecture compense mon expression écrite.",
+        "J'ai atteint mon objectif dans les quatre compétences.",
+        "Je dois surtout travailler ma compréhension orale."
+      ],
+      "answer": 0,
+      "why": "Only one skill is «en dessous»: writing. Her goal is set for each skill, so a stronger one, here reading, can't make up for it."
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Name the exception. Use one word.",
+      "sentence": "J'ai atteint mon objectif partout, ___ en expression écrite, où je suis encore en dessous.",
+      "answers": [
+        "sauf",
+        "excepté",
+        "hormis"
+      ],
+      "hint": "It means 'except'.",
+      "why": "«Sauf» introduces the exception: everywhere but writing. «Excepté» and «hormis» mean the same and sound more formal."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Put the words in order to say where your work is.",
+      "words": [
+        "C'est",
+        "à l'écrit",
+        "que",
+        "j'ai",
+        "le plus de",
+        "progrès à faire"
+      ],
+      "en": "Writing is where I have the most progress to make.",
+      "why": "«C'est… que» puts one element in front to stress it. Here it stresses the place where you need progress: «à l'écrit»."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "One skill, one cause, one habit",
+      "body": [
+        "If several skills are below your goal, start with one. Choose the one you can work on most often in your week, or the one that is closest to your goal. Keep the others alive with a little practice.",
+        "Then look for the cause. Do one timed task in that skill and ask what slowed you down: the language, the method or the clock? «Je manque de vocabulaire» is an easy answer, and it is often not the real one.",
+        "Last, choose a habit that treats that cause, and go back to the modules that train it: listening is in modules 2 and 9, reading in 3 and 10, writing in 5 and 8, speaking in 6 and 11, and grammar in 4 and 7."
+      ],
+      "examples": [
+        {
+          "fr": "Ce qui me freine, c'est la gestion du temps.",
+          "en": "What holds me back is managing my time.",
+          "note": "a cause"
+        },
+        {
+          "fr": "Désormais, j'écris un texte minuté tous les deux jours.",
+          "en": "From now on, I write a timed text every other day.",
+          "note": "a habit"
+        }
+      ]
+    },
+    {
+      "id": "l1",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Tu as reçu ton attestation ? Alors ?"
+        },
+        {
+          "voice": "M",
+          "text": "J'ai atteint mon objectif partout, sauf en expression orale."
+        },
+        {
+          "voice": "F",
+          "text": "Ça m'étonne, tu parles sans arrêt !"
+        },
+        {
+          "voice": "M",
+          "text": "Justement. Dans la vie, on m'aide, on réagit, on finit mes phrases. Devant l'examinatrice, j'ai donné mon avis en trente secondes, et après, je n'avais plus rien à dire."
+        },
+        {
+          "voice": "F",
+          "text": "Il te manquait des mots ?"
+        },
+        {
+          "voice": "M",
+          "text": "Non, les mots, je les ai. Ce que je n'ai jamais travaillé, c'est tenir un discours tout seul, avec des raisons et des exemples."
+        }
+      ],
+      "question": "Quelle est la vraie difficulté de l'homme ?",
+      "options": [
+        "Développer ses idées sans soutien",
+        "Trouver les mots pour donner son avis",
+        "Comprendre ce que dit l'examinatrice",
+        "Parler quand on l'interrompt souvent"
+      ],
+      "answer": 0,
+      "why": "He has never worked on «tenir un discours tout seul, avec des raisons et des exemples». «Tout seul» is reworded as «sans soutien». Vocabulary is ruled out: «les mots, je les ai»."
+    },
+    {
+      "id": "m2",
+      "type": "match",
+      "prompt": "Match each cause to the habit that treats it.",
+      "pairs": [
+        {
+          "left": "Je perds le fil dès que l'accent change.",
+          "right": "Écouter chaque jour des voix différentes"
+        },
+        {
+          "left": "Je relis chaque texte trois fois.",
+          "right": "Lire avec un minuteur"
+        },
+        {
+          "left": "J'oublie souvent les accords.",
+          "right": "Vérifier les terminaisons à la relecture"
+        },
+        {
+          "left": "Je n'ai plus rien à dire après une minute.",
+          "right": "Préparer deux raisons et un exemple par sujet"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "Four people write down what they will do next. Whose plan can be followed and checked?",
+      "options": [
+        "Pendant un mois, j'écrirai deux textes minutés par semaine et je noterai mes erreurs.",
+        "À partir de maintenant, je vais faire beaucoup plus d'efforts, surtout à l'écrit.",
+        "Un jour, j'aimerais écrire aussi facilement que mes collègues francophones.",
+        "Je vais tout reprendre depuis le début, sans rien laisser de côté cette fois."
+      ],
+      "answer": 0,
+      "why": "«Deux textes minutés par semaine» for «un mois» tells you what to do and lets you see whether you did it. The others are a wish, or too wide to check."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "Look back at what cost you time. Use the verb «avoir».",
+      "sentence": "Si j'avais mieux géré mon temps, j'___ terminé la troisième tâche.",
+      "answers": [
+        "aurais"
+      ],
+      "hint": "avoir, in the conditional",
+      "why": "For a past that didn't happen, «si» + plus-que-parfait («j'avais géré») goes with the past conditional: «j'aurais terminé»."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Type the first thing to do with your result.",
+      "text": "Je vais comparer mon attestation de résultats avec le tableau officiel.",
+      "en": "I'm going to compare my result document with the official table."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "Decide the next step",
+      "body": [
+        "If you reached your goal in all four skills, keep your French alive with things you like: a podcast, a club, a novel. If you need the result for an application, check on the official site of that program what it asks for.",
+        "If one skill is below, make a plan of four weeks with one skill, one habit and one timed task a week. Use /progress to see whether your answers on this site get better, and /today to keep a regular rhythm.",
+        "Questions about taking the exam again or about your result document are for your test centre. Ask in writing, so that you keep the answer."
+      ],
+      "examples": [
+        {
+          "fr": "Je me permets de vous écrire au sujet de mon attestation de résultats.",
+          "en": "I'm writing to you about my result document."
+        },
+        {
+          "fr": "Pourriez-vous m'indiquer la marche à suivre ?",
+          "en": "Could you tell me what I need to do?"
+        }
+      ]
+    },
+    {
+      "id": "r1",
+      "type": "read",
+      "kind": "Article",
+      "text": "Ce qu'un résultat ne dit pas\n\nQuand Farid a ouvert son attestation, il n'a vu qu'une ligne : celle qui le décevait. Les trois autres, pourtant excellentes, ne comptaient plus. Cette réaction est si répandue que certains formateurs y consacrent une séance entière.\n\nUn résultat d'examen est une photo, disent-ils : elle est nette, elle est honnête, mais elle ne montre qu'un instant. Elle indique où l'on se trouvait ce jour-là, non pourquoi on s'y trouvait. Un candidat peut écrire en dessous de son niveau parce qu'il ignore une règle, parce qu'il a mal lu la consigne ou parce qu'il a passé la moitié du temps sur le premier texte. Trois causes, trois remèdes, et pourtant le même résultat sur la feuille.\n\nD'où ce conseil, qui surprend souvent : avant de rouvrir une grammaire, écrivez un texte en temps limité et cherchez ce qui vous freine réellement. Farid l'a fait. Il connaissait ses règles. Ce qui lui manquait, c'était une montre sur la table.",
+      "question": "Pourquoi compare-t-on ici un résultat à une photo ?",
+      "options": [
+        "Il montre un niveau, mais pas ce qui l'explique.",
+        "Il donne souvent une image fausse du candidat.",
+        "Il met surtout en valeur les points forts.",
+        "Il perd vite tout intérêt pour le candidat."
+      ],
+      "answer": 0,
+      "why": "The photo shows «où l'on se trouvait ce jour-là, non pourquoi on s'y trouvait». It isn't false: the text calls it «nette» and «honnête»."
+    },
+    {
+      "id": "w1",
+      "type": "write",
+      "task": 1,
+      "prompt": "Vous avez reçu vos résultats à un examen de français. Vous écrivez à un ami qui vous a aidé à vous préparer. Vous lui annoncez vos résultats, vous le remerciez et vous lui expliquez ce que vous allez travailler maintenant.",
+      "minWords": 60,
+      "maxWords": 120,
+      "checklist": [
+        "I gave my result, skill by skill or in general",
+        "I thanked him for something precise",
+        "I named one skill and one habit for the next weeks",
+        "I used «tu» from start to finish",
+        "I wrote between 60 and 120 words, in about 10 minutes"
+      ],
+      "modelAnswer": "Salut Hugo,\n\nÇa y est, j'ai reçu mon attestation de résultats ! J'ai atteint mon objectif partout, sauf en expression écrite, où je suis juste en dessous. Sur le moment, j'étais un peu déçue, mais les trois autres compétences m'ont redonné le sourire.\n\nJe tiens à te remercier pour nos conversations du jeudi soir. Sans toi, je n'aurais jamais osé défendre mon avis devant l'examinatrice.\n\nMaintenant, je vais me concentrer sur l'écrit. J'ai compris que je passais trop de temps sur le premier texte, alors j'écrirai deux textes par semaine avec un minuteur.\n\nJe t'invite au restaurant samedi pour fêter ça. Tu es libre ?\n\nÀ bientôt,\nLeïla"
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "J'ai reçu mon attestation de résultats.",
+      "en": "I've received my result document."
+    },
+    {
+      "fr": "J'ai atteint mon objectif partout, sauf en expression écrite.",
+      "en": "I reached my goal everywhere except in writing."
+    },
+    {
+      "fr": "Je suis juste en dessous de mon objectif.",
+      "en": "I'm slightly below my goal."
+    },
+    {
+      "fr": "C'est à l'écrit que j'ai le plus de progrès à faire.",
+      "en": "Writing is where I have the most progress to make."
+    },
+    {
+      "fr": "Ce qui me freine, c'est la gestion du temps.",
+      "en": "What holds me back is managing my time."
+    },
+    {
+      "fr": "Si j'avais mieux géré mon temps, j'aurais terminé.",
+      "en": "If I had managed my time better, I would have finished."
+    },
+    {
+      "fr": "Je tiens à te remercier pour ton aide.",
+      "en": "I really want to thank you for your help."
+    },
+    {
+      "fr": "Désormais, je m'entraîne avec un minuteur.",
+      "en": "From now on, I practise with a timer."
+    },
+    {
+      "fr": "Je me permets de vous écrire au sujet de mon attestation.",
+      "en": "I'm writing to you about my result document."
+    },
+    {
+      "fr": "Pourriez-vous m'indiquer la marche à suivre ?",
+      "en": "Could you tell me what I need to do?"
+    }
+  ]
+}

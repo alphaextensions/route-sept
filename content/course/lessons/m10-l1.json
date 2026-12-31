@@ -1,0 +1,292 @@
+{
+  "id": "m10-l1",
+  "minutes": 25,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "Three places to look",
+      "body": [
+        "Most articles tell you their main idea in three places: the title, the first lines and the last lines. Read these three first, before the middle. The reading paper has 39 questions in 60 minutes, so a quick first look saves time you need for the harder texts.",
+        "Ask one question at each place. Title: what is this about? First lines: what is new, or what is the problem? Last lines: what does the writer want me to remember?",
+        "Then say the main idea to yourself in one sentence with two parts: the topic, and what the text says about it. «La colocation» is only a topic. «La colocation attire aussi des adultes» is an idea.",
+        "Do this before you look at the options. If you read the options first, all four can seem familiar."
+      ],
+      "examples": [
+        {
+          "fr": "Titre : Le retour du train de nuit",
+          "en": "Title: The return of the night train",
+          "note": "Topic: night trains"
+        },
+        {
+          "fr": "Début : Oubliés pendant vingt ans, les trains de nuit sont de nouveau complets.",
+          "en": "First line: Forgotten for twenty years, night trains are full again.",
+          "note": "What is new"
+        },
+        {
+          "fr": "Fin : Pour beaucoup de voyageurs, ils remplacent désormais l'avion.",
+          "en": "Last line: For many travellers, they now replace the plane.",
+          "note": "What to remember"
+        },
+        {
+          "fr": "Idée : Les trains de nuit attirent de nouveau les voyageurs.",
+          "en": "Idea: Night trains are attracting travellers again.",
+          "note": "Topic + what is said about it"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Read each title. What kind of article does it promise?",
+      "pairs": [
+        {
+          "left": "Faut-il interdire les voitures au centre-ville ?",
+          "right": "a debate about a rule"
+        },
+        {
+          "left": "Cinq gestes pour mieux dormir",
+          "right": "practical advice"
+        },
+        {
+          "left": "Une nuit dans les cuisines d'un hôpital",
+          "right": "a report from one place"
+        },
+        {
+          "left": "Nouveau pont : l'ouverture repoussée à l'automne",
+          "right": "news of a delay"
+        },
+        {
+          "left": "Pourquoi les abeilles disparaissent",
+          "right": "an explanation of causes"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "You have only the title, the first line and the last line. What is the main idea?",
+      "context": "Titre : Le bureau partagé, une fausse économie. Début : De plus en plus d'entreprises suppriment les bureaux attitrés pour réduire leur loyer. Fin : L'argent gagné sur le loyer est donc souvent perdu en temps et en fatigue.",
+      "options": [
+        "Les bureaux partagés coûtent plus cher qu'on ne le pense.",
+        "Les entreprises paient des loyers de plus en plus élevés.",
+        "Les bureaux partagés font gagner du temps aux employés.",
+        "Les entreprises déménagent plus souvent qu'autrefois."
+      ],
+      "answer": 0,
+      "why": "The last line gives the verdict: the money saved is «perdu en temps et en fatigue». The title already suggested it with «une fausse économie». The option about gaining time says the opposite."
+    },
+    {
+      "id": "r1",
+      "type": "read",
+      "kind": "Article",
+      "text": "Se loger à plusieurs, un choix qui dure\n\nLongtemps réservée aux étudiants, la colocation séduit aujourd'hui des adultes de tous les âges. Dans les grandes villes comme dans les petites, des salariés de quarante ans, des parents séparés et même des retraités choisissent de partager un logement.\n\nLa première raison est financière : à deux ou à trois, on peut louer un appartement plus grand et mieux situé. Nadia, infirmière de 44 ans, paie ainsi 750 $ par mois pour vivre tout près de son hôpital. Mais l'argent n'explique pas tout. Beaucoup de colocataires parlent aussi du plaisir de ne pas manger seuls le soir, ou de pouvoir compter sur quelqu'un en cas de maladie.\n\nBien sûr, la vie à plusieurs demande des règles claires, surtout pour le ménage et le bruit. Certains abandonnent d'ailleurs après quelques mois. Pour les autres, toutefois, la colocation n'est plus une solution d'attente : c'est devenu une manière de vivre.",
+      "question": "Quelle est l'idée principale de cet article ?",
+      "options": [
+        "La colocation devient un mode de vie à tout âge.",
+        "Une infirmière paie peu pour vivre près de son travail.",
+        "Le bruit pousse la plupart des colocataires à partir.",
+        "La colocation reste réservée aux étudiants."
+      ],
+      "answer": 0,
+      "why": "The first line says «des adultes de tous les âges» and the last says «une manière de vivre». Put them together and you have the answer. Nadia's rent is one example, and «longtemps réservée aux étudiants» describes the past."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "The answer must be the right size",
+      "body": [
+        "Wrong options for a main idea question are often true. They are wrong because they have the wrong size or the wrong direction. Learn to name four of them.",
+        "Too small: a detail, a number or one person's story. Too big: only the topic, or an idea much wider than the text. Opposite: the text's words, turned around. Not there: a reasonable idea that no line supports.",
+        "Test your answer with the paragraphs. The main idea covers all of them. If an option fits one paragraph only, it is too small."
+      ],
+      "examples": [
+        {
+          "fr": "Trop petit : Nadia paie 750 $ par mois.",
+          "en": "Too small: Nadia pays $750 a month.",
+          "note": "One example"
+        },
+        {
+          "fr": "Trop large : Le logement change au Canada.",
+          "en": "Too big: Housing is changing in Canada.",
+          "note": "The text speaks only of shared housing"
+        },
+        {
+          "fr": "Bonne taille : La colocation séduit des adultes de tous les âges.",
+          "en": "Right size: Shared housing appeals to adults of all ages.",
+          "note": "Covers every paragraph"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "Asked for the main idea, someone chooses «On récolte des tomates sur le toit d'une école». What is wrong with this answer?",
+      "context": "Les jardins sur les toits ne sont pas seulement jolis : ils sont utiles. Ils gardent les immeubles au frais et retiennent l'eau de pluie. Sur le toit d'une école, on récolte même des tomates tout l'été.",
+      "options": [
+        "It is an example, so it is too small.",
+        "It is the opposite of what the text says.",
+        "It is about a topic the text never mentions.",
+        "It is too big, because it covers all cities."
+      ],
+      "answer": 0,
+      "why": "The word «même» introduces one striking example. The main idea is in the first sentence: roof gardens are useful, not only pretty («pas seulement jolis»)."
+    },
+    {
+      "id": "r2",
+      "type": "read",
+      "kind": "Report summary",
+      "text": "La consultation par vidéo : un outil, pas un remède miracle\n\nConsulter un médecin depuis son salon : l'idée plaît, surtout là où la clinique la plus proche se trouve à deux heures de route. Dans la région rurale étudiée par les auteurs du rapport, un patient sur quatre a déjà essayé la consultation par vidéo.\n\nLes avantages sont réels. Les patients perdent moins d'heures de travail, et le renouvellement d'une ordonnance prend dix minutes. Les médecins, eux, constatent moins de rendez-vous manqués, surtout en hiver.\n\nLe rapport souligne cependant les limites du système. Une caméra ne permet pas d'écouter un cœur ni d'examiner un genou enflé. De plus, les personnes âgées, qui auraient le plus besoin de ces services, sont souvent les moins à l'aise avec la technologie.\n\nLes auteurs recommandent donc de poursuivre les consultations à distance pour les suivis simples, mais de garder une clinique ouverte dans chaque région.",
+      "question": "Que faut-il surtout retenir de ce rapport ?",
+      "options": [
+        "La vidéo est utile, mais elle ne remplace pas les cliniques.",
+        "La vidéo permet de renouveler une ordonnance en dix minutes.",
+        "Les personnes âgées sont les premières à profiter de la vidéo.",
+        "Les consultations par vidéo devraient bientôt prendre fin."
+      ],
+      "answer": 0,
+      "why": "The title («un outil, pas un remède miracle») and the last lines («poursuivre», «mais de garder une clinique ouverte») say the same thing twice. The ten minutes are true, but they are a detail."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "When the first lines are not the idea",
+      "body": [
+        "Some articles open with a small story, or with something people believe. The main idea comes after it. If you stop at the first lines, you choose the story or the belief.",
+        "Look for the turn. These words often announce it: «or», «pourtant», «en réalité», «mais», «contrairement à ce qu'on croit». What comes after the turn is usually what the writer thinks or has discovered.",
+        "So use this rule: if the first lines are about one person, or begin with «on dit souvent que», keep reading until the turn. Then check the idea with the last lines."
+      ],
+      "examples": [
+        {
+          "fr": "On accuse souvent la pluie. Or le vrai problème est l'état des routes.",
+          "en": "People often blame the rain. Yet the real problem is the state of the roads.",
+          "note": "The idea follows «or»"
+        },
+        {
+          "fr": "Contrairement à ce qu'on croit, les jeunes lisent beaucoup.",
+          "en": "Contrary to what people think, young people read a lot.",
+          "note": "The belief is rejected at once"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Complete the set phrase that rejects a common belief.",
+      "sentence": "Contrairement aux idées ___, les chats ne détestent pas tous l'eau.",
+      "answers": [
+        "reçues"
+      ],
+      "hint": "The past participle of «recevoir», with its agreement.",
+      "why": "«Les idées reçues» are beliefs that people repeat without checking. The participle agrees with «idées»: feminine plural. After this phrase, expect the writer's real point."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Put the words in order.",
+      "words": [
+        "Or",
+        "ce n'est pas",
+        "le prix",
+        "qui",
+        "décourage",
+        "les acheteurs"
+      ],
+      "en": "Yet it is not the price that puts buyers off.",
+      "why": "«Or» opens the turn, and «ce n'est pas… qui» rejects a common explanation. The verb «décourage» is singular because it goes with «le prix». The true cause usually comes in the next sentence."
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "Which title fits this text?",
+      "context": "On accuse souvent les écrans de tuer la lecture. Pourtant, les bibliothèques de la région n'ont jamais prêté autant de romans aux adolescents. Les vidéos où des jeunes présentent leurs livres préférés y sont pour beaucoup.",
+      "options": [
+        "Quand les écrans donnent envie de lire",
+        "Pourquoi les adolescents ne lisent plus",
+        "Comment réussir une vidéo sur un livre",
+        "Quand les bibliothèques manquent de livres"
+      ],
+      "answer": 0,
+      "why": "The first sentence is a belief, and «pourtant» turns it around: teenagers borrow more books than ever, thanks to videos. A good title covers both the screens and the reading."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen and write the sentence.",
+      "text": "Contrairement à ce qu'on croit, la lecture ne recule pas.",
+      "en": "Contrary to what people think, reading is not in decline."
+    },
+    {
+      "id": "r3",
+      "type": "read",
+      "kind": "Article",
+      "text": "Le vélo d'hiver sort de la marge\n\nChaque matin de janvier, Olivier enfile deux paires de gants, vérifie ses freins et part au travail à vélo. Ses collègues le croyaient fou. Cette année, trois d'entre eux l'ont imité.\n\nLeur cas n'a rien d'exceptionnel. Dans plusieurs villes, le nombre de cyclistes augmente même pendant les mois les plus froids. On explique souvent ce succès par le prix de l'essence ou par la qualité des nouveaux pneus. Or, d'après une enquête menée auprès de 2 000 cyclistes, ce qui compte avant tout, c'est le déneigement. Là où les pistes sont dégagées avant sept heures, les gens roulent ; là où elles ne le sont pas, ils reprennent l'autobus ou la voiture.\n\nLa leçon est claire pour les municipalités. Avant de dépenser des millions en campagnes de publicité, elles feraient mieux de déneiger les pistes qui existent déjà.",
+      "question": "Quelle est l'idée principale de cet article ?",
+      "options": [
+        "Le vélo d'hiver dépend surtout du déneigement des pistes.",
+        "Un cycliste a convaincu trois collègues de rouler en hiver.",
+        "Le prix de l'essence explique le succès du vélo d'hiver.",
+        "Les villes devraient faire plus de publicité pour le vélo."
+      ],
+      "answer": 0,
+      "why": "The turn is «or»: what follows it, «ce qui compte avant tout, c'est le déneigement», is the finding, and the last lines repeat it. Olivier is the opening story, and the price of petrol is the explanation the article rejects."
+    },
+    {
+      "id": "r4",
+      "type": "read",
+      "kind": "Article",
+      "text": "Apprendre un métier à cinquante ans\n\nDans l'atelier de soudure d'un centre de formation, près de la moitié des élèves ont plus de cinquante ans. Certains ont perdu leur emploi ; d'autres, comme Marc, ancien comptable, voulaient travailler de leurs mains. Il y a dix ans, ils auraient été des exceptions.\n\nCe retour en classe n'est pas toujours facile. Il faut vivre avec un revenu réduit pendant plusieurs mois et accepter d'apprendre à côté de jeunes de vingt ans. Les enseignants sont pourtant ravis de ces élèves : ils arrivent à l'heure, posent des questions et abandonnent moins que les autres.\n\nRestait à convaincre les employeurs, qui ont longtemps hésité à embaucher des débutants de cet âge. Le manque de main-d'œuvre les a fait changer d'avis. Dans ce centre, parmi les diplômés de plus de cinquante ans de l'an dernier, huit sur dix ont trouvé un poste en moins de trois mois. Changer de métier tard dans sa carrière n'est plus un pari risqué : c'est une possibilité bien réelle.",
+      "question": "Que montre avant tout cet article ?",
+      "options": [
+        "Se réorienter après cinquante ans est devenu réaliste.",
+        "Les élèves plus âgés abandonnent moins que les jeunes.",
+        "Les employeurs refusent encore les débutants plus âgés.",
+        "La soudure attire surtout d'anciens comptables."
+      ],
+      "answer": 0,
+      "why": "The last line states it: «une possibilité bien réelle», which the option rewords as «réaliste». That older students give up less is true, but it fits one paragraph only. The employers have changed their minds («changer d'avis»)."
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "contrairement à ce qu'on croit",
+      "en": "contrary to what people think"
+    },
+    {
+      "fr": "les idées reçues",
+      "en": "common beliefs that people don't question"
+    },
+    {
+      "fr": "On explique souvent ce succès par le prix.",
+      "en": "People often explain this success by the price."
+    },
+    {
+      "fr": "ce qui compte avant tout",
+      "en": "what matters most"
+    },
+    {
+      "fr": "Le rapport souligne les limites du système.",
+      "en": "The report stresses the limits of the system."
+    },
+    {
+      "fr": "La colocation séduit des adultes de tous les âges.",
+      "en": "Shared housing appeals to adults of all ages."
+    },
+    {
+      "fr": "C'est devenu une manière de vivre.",
+      "en": "It has become a way of life."
+    },
+    {
+      "fr": "Leur cas n'a rien d'exceptionnel.",
+      "en": "There is nothing unusual about their case."
+    },
+    {
+      "fr": "Elles feraient mieux de déneiger les pistes.",
+      "en": "They would do better to clear the snow from the bike paths."
+    },
+    {
+      "fr": "changer d'avis",
+      "en": "to change one's mind"
+    }
+  ]
+}

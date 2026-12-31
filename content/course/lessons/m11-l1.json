@@ -1,0 +1,330 @@
+{
+  "id": "m11-l1",
+  "minutes": 30,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "One skeleton for any question",
+      "body": [
+        "In task 3, the examiner asks for your view on a question. You have 4 minutes 30 and no preparation. You can't prepare the answer, but you can prepare its shape.",
+        "Use the same six steps every time: 1. your position, 2. a first reason, 3. an example, 4. a second reason, 5. a point you grant to the other side, 6. a close. This lesson covers every step except the fifth, which has the next lesson to itself.",
+        "Start with your position, in one or two sentences. Answer the question directly and reuse some of its words, so the listener knows from the start where you are going. Choose the side for which you find two reasons fastest. The task is to defend a view well, not to find the only right one."
+      ],
+      "examples": [
+        {
+          "fr": "À mon avis, il faut interdire le téléphone en classe.",
+          "en": "In my view, phones should be banned in class.",
+          "note": "Position"
+        },
+        {
+          "fr": "D'abord, un élève qui regarde son écran n'écoute plus.",
+          "en": "First, a student who is looking at a screen stops listening.",
+          "note": "First reason"
+        },
+        {
+          "fr": "Par exemple, mon fils participe davantage depuis que son école a changé les règles.",
+          "en": "For example, my son takes part more since his school changed the rules.",
+          "note": "Example"
+        },
+        {
+          "fr": "Ensuite, les élèves se parlent plus pendant la pause.",
+          "en": "Next, students talk to each other more at break time.",
+          "note": "Second reason"
+        },
+        {
+          "fr": "Voilà pourquoi je suis pour cette interdiction.",
+          "en": "That is why I am in favour of this ban.",
+          "note": "Close"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Match each phrase with the step of the answer it opens.",
+      "pairs": [
+        {
+          "left": "Pour ma part, je pense que…",
+          "right": "You give your position"
+        },
+        {
+          "left": "La première raison, c'est que…",
+          "right": "You start your first reason"
+        },
+        {
+          "left": "Je pense, par exemple, à…",
+          "right": "You bring in an example"
+        },
+        {
+          "left": "Il y a aussi une autre raison :",
+          "right": "You move to your second reason"
+        },
+        {
+          "left": "C'est pour ces raisons que…",
+          "right": "You close your answer"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "The question is «Faut-il interdire les voitures dans le centre des villes ?» Which opening gives a clear position?",
+      "options": [
+        "Oui, à mon avis, il faut les interdire, au moins pendant la journée.",
+        "C'est un sujet important, et beaucoup de gens en parlent en ce moment.",
+        "Moi, j'ai une voiture depuis dix ans et je l'utilise tous les jours.",
+        "Il y a des gens qui sont pour, et il y a des gens qui sont contre."
+      ],
+      "answer": 0,
+      "why": "«Oui, à mon avis, il faut les interdire» answers the question at once. The others talk about the topic, about the speaker's car or about other people, and we still don't know the speaker's view."
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Give your position. Complete the set phrase with one word.",
+      "sentence": "Pour ma ___, je suis contre cette idée.",
+      "answers": [
+        "part"
+      ],
+      "why": "The set phrase is «pour ma part», meaning \"as for me\". It announces a personal view, like «à mon avis» or «selon moi»."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "A reason in three sentences",
+      "body": [
+        "A reason alone is too short to convince. Give it three sentences: state it, explain it, show it.",
+        "State it in one short sentence. Explain how it works, with «parce que», «en effet» or «cela permet de». Then show it with an example: one person, one place, one result. A small true story is easier to tell than a general idea, and easier to follow.",
+        "Tell the listener when you change reasons. «Ce n'est pas la seule raison» or «Il y a aussi une autre raison» is a signpost: your structure can be heard, not only planned."
+      ],
+      "examples": [
+        {
+          "fr": "D'abord, prendre le train coûte moins cher.",
+          "en": "First, taking the train costs less.",
+          "note": "State it"
+        },
+        {
+          "fr": "En effet, on ne paie ni l'essence ni le stationnement.",
+          "en": "Indeed, you pay for neither gas nor parking.",
+          "note": "Explain it"
+        },
+        {
+          "fr": "Par exemple, ma sœur économise deux cents dollars par mois depuis qu'elle a vendu sa voiture.",
+          "en": "For example, my sister has been saving two hundred dollars a month since she sold her car.",
+          "note": "Show it"
+        },
+        {
+          "fr": "Ce n'est pas la seule raison : dans le train, on peut aussi se reposer.",
+          "en": "That is not the only reason: on the train, you can also rest.",
+          "note": "Second reason"
+        }
+      ]
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Put the words in order to state a first reason.",
+      "words": [
+        "La première raison",
+        "c'est que",
+        "les longs trajets",
+        "fatiguent",
+        "les employés"
+      ],
+      "en": "The first reason is that long commutes tire employees.",
+      "why": "«La première raison, c'est que» is followed by a full sentence: subject «les longs trajets», verb «fatiguent», object «les employés»."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "Which sentence is an example that supports this reason?",
+      "context": "Apprendre à jardiner rend les enfants plus patients.",
+      "options": [
+        "À l'école, ma nièce attend deux mois avant de goûter ses tomates.",
+        "La patience est une qualité très importante dans la vie de tous les jours.",
+        "En plus, le jardinage permet aux enfants de passer plus de temps dehors.",
+        "Par exemple, beaucoup de gens n'ont pas assez de place pour avoir un jardin."
+      ],
+      "answer": 0,
+      "why": "«Ma nièce attend deux mois» shows patience, with a real child in a real place. One option is a general idea, one is a new reason, and the one with «par exemple» doesn't show patience at all."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "Bring in an example. Complete the set phrase with one word.",
+      "sentence": "Prenons l'___ de ma voisine : elle a repris ses études à quarante ans.",
+      "answers": [
+        "exemple"
+      ],
+      "hint": "The French for \"example\"",
+      "why": "The set phrase is «prenons l'exemple de», followed by a person or a place. The French word is spelled with an «e» in the middle: «exemple»."
+    },
+    {
+      "id": "l1",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Vous me demandez s'il faut apprendre une langue étrangère dès la maternelle. Moi, je suis tout à fait pour. D'abord, les petits n'ont pas peur de se tromper. Ils répètent, ils chantent, ils jouent avec les sons. Ma fille, par exemple, corrige déjà ma prononciation en espagnol. Ensuite, une langue ouvre l'esprit. À cinq ans, un enfant comprend vite qu'ailleurs, on peut vivre et parler autrement. Bien sûr, il ne s'agit pas de donner des notes à cet âge. Mais commencer tôt, en s'amusant, me paraît une excellente idée."
+        }
+      ],
+      "question": "Quelle est la deuxième raison de cette femme ?",
+      "options": [
+        "Une langue fait découvrir d'autres façons de vivre.",
+        "Les jeunes enfants n'ont pas peur de faire des fautes.",
+        "Une langue étrangère aide à obtenir de bonnes notes.",
+        "Les enfants peuvent corriger la prononciation des parents."
+      ],
+      "answer": 0,
+      "why": "The signpost «ensuite» opens the second reason: «une langue ouvre l'esprit», the child understands that people can live and speak «autrement». The fear of mistakes is the first reason, and the daughter is the example."
+    },
+    {
+      "id": "o2",
+      "type": "order",
+      "prompt": "Put the words in order to announce another reason.",
+      "words": [
+        "Ce n'est pas",
+        "la seule raison",
+        "pour laquelle",
+        "je préfère",
+        "le train"
+      ],
+      "en": "That is not the only reason why I prefer the train.",
+      "why": "\"The reason why\" is «la raison pour laquelle». «Laquelle» is feminine because it stands for «la raison»."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen, then type the sentence you hear.",
+      "text": "Par exemple, ma sœur travaille mieux le matin.",
+      "en": "For example, my sister works better in the morning."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "Close, then stop",
+      "body": [
+        "A close takes one or two sentences. Come back to the question and give your position again in new words. You can add what you do or advise. Don't open a new reason here.",
+        "Then stop. «C'est tout» or «je n'ai plus d'idées» weakens a good answer. A clear last sentence tells the listener that you have finished.",
+        "When you record yourself below, listen again with the skeleton in front of you and tick each step you hear. Then compare with the sample. It is one possible answer, not the right one."
+      ],
+      "examples": [
+        {
+          "fr": "Voilà pourquoi je reste favorable à cette mesure.",
+          "en": "That is why I remain in favour of this measure."
+        },
+        {
+          "fr": "C'est pour ces raisons que je choisis le train quand je peux.",
+          "en": "It is for these reasons that I choose the train when I can."
+        },
+        {
+          "fr": "En somme, c'est une dépense utile.",
+          "en": "All in all, it is money well spent."
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "The question was «Faut-il supprimer les devoirs à l'école primaire ?» and the speaker says yes. Which is the best close?",
+      "options": [
+        "Voilà pourquoi, selon moi, un enfant a besoin de soirées libres.",
+        "Voilà, c'est tout ce que j'ai à dire, je n'ai plus d'idées sur ce sujet.",
+        "Et puis, il y a un autre argument : les devoirs créent des disputes en famille.",
+        "Pour conclure, les devoirs sont utiles et il faudrait en donner davantage."
+      ],
+      "answer": 0,
+      "why": "«Voilà pourquoi» looks back, and «un enfant a besoin de soirées libres» repeats the position in new words. The others give up, open a new reason with «un autre argument», or defend the opposite view."
+    },
+    {
+      "id": "c4",
+      "type": "choice",
+      "prompt": "This short answer has a weakness. What is missing?",
+      "context": "À mon avis, les magasins devraient fermer le dimanche. D'abord, les employés ont besoin de se reposer en famille. Ensuite, on peut très bien faire ses courses pendant la semaine. C'est pourquoi je suis pour la fermeture le dimanche.",
+      "options": [
+        "An example that shows one of the reasons",
+        "A clear position at the start of the answer",
+        "A second reason, different from the first",
+        "A close that comes back to the question"
+      ],
+      "answer": 0,
+      "why": "The position («à mon avis»), two reasons («d'abord», «ensuite») and the close («c'est pourquoi») are all there. Nothing shows a real person or place, so the reasons stay general."
+    },
+    {
+      "id": "s1",
+      "type": "speak",
+      "task": 3,
+      "prompt": "À votre avis, est-il important de savoir cuisiner aujourd'hui ?",
+      "prepSeconds": 0,
+      "seconds": 60,
+      "ideas": [
+        "Position: yes or no, in one sentence",
+        "Reason 1: health, or what is in your food",
+        "Example: a dish or a habit of yours",
+        "Reason 2: money, or time with others",
+        "Close: what everyone should know"
+      ],
+      "modelAnswer": "Oui, à mon avis, savoir cuisiner est très important, même quand on a peu de temps. D'abord, cela permet de mieux manger. Quand je prépare un plat moi-même, je sais exactement ce qu'il y a dedans, et je mets moins de sel et de sucre. Par exemple, l'hiver dernier, j'ai remplacé les plats surgelés par des soupes maison, et je me suis vite senti moins fatigué. Ensuite, cuisiner coûte moins cher que commander. Pour le prix d'une seule pizza livrée, on peut préparer des pâtes et des légumes pour toute une famille. C'est pour ces raisons que, selon moi, il faut que tout le monde connaisse au moins cinq ou six recettes simples."
+    },
+    {
+      "id": "s2",
+      "type": "speak",
+      "task": 3,
+      "prompt": "Est-ce une bonne idée d'acheter des objets d'occasion ?",
+      "prepSeconds": 0,
+      "seconds": 120,
+      "ideas": [
+        "Position: answer the question directly",
+        "Reason 1: money, for example when you move",
+        "Example: something you bought or sold",
+        "Reason 2: less waste",
+        "A second example: your street, a friend, a website",
+        "Close: what you do before you buy new"
+      ],
+      "modelAnswer": "Pour ma part, je trouve que c'est une excellente idée, et j'achète souvent d'occasion.\n\nLa première raison, c'est l'argent. Quand on s'installe dans un nouvel appartement, il faut tout acheter en même temps : un lit, une table, de la vaisselle, des manteaux d'hiver. Si on prend tout neuf, la facture monte très vite. Je pense, par exemple, à mon arrivée à Winnipeg. J'ai trouvé un canapé et un bureau presque neufs chez un étudiant qui déménageait. J'ai payé moins de cent dollars pour les deux, et il m'a même aidé à les transporter. J'utilise encore ce bureau tous les jours.\n\nCe n'est pas la seule raison. Acheter d'occasion, c'est aussi une façon de jeter moins. Pour fabriquer un téléphone ou une armoire, il faut de l'énergie et des matières premières, et on transporte souvent le produit sur des milliers de kilomètres. Si un objet fonctionne encore, il est donc logique de lui donner une deuxième vie. Dans mon quartier, des voisins organisent une grande vente chaque printemps. Les vêtements d'enfants passent d'une famille à l'autre, et presque rien ne finit à la poubelle.\n\nVoilà pourquoi je regarde toujours les petites annonces avant d'aller au magasin. J'achète neuf seulement quand je ne peux pas faire autrement. Selon moi, on devrait tous avoir ce réflexe : il est bon pour notre budget et pour la planète."
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "Pour ma part, je pense que c'est une bonne idée.",
+      "en": "For my part, I think it is a good idea."
+    },
+    {
+      "fr": "Je suis tout à fait pour.",
+      "en": "I am completely in favour."
+    },
+    {
+      "fr": "Je suis plutôt contre cette idée.",
+      "en": "I am rather against this idea."
+    },
+    {
+      "fr": "La première raison, c'est l'argent.",
+      "en": "The first reason is money."
+    },
+    {
+      "fr": "Prenons l'exemple de ma voisine.",
+      "en": "Let's take the example of my neighbour."
+    },
+    {
+      "fr": "Je pense, par exemple, à mon arrivée au Canada.",
+      "en": "I am thinking, for example, of my arrival in Canada."
+    },
+    {
+      "fr": "Ce n'est pas la seule raison.",
+      "en": "That is not the only reason."
+    },
+    {
+      "fr": "Il y a aussi une autre raison.",
+      "en": "There is also another reason."
+    },
+    {
+      "fr": "C'est pour ces raisons que je préfère le train.",
+      "en": "It is for these reasons that I prefer the train."
+    },
+    {
+      "fr": "Voilà pourquoi je suis favorable à cette mesure.",
+      "en": "That is why I am in favour of this measure."
+    }
+  ]
+}

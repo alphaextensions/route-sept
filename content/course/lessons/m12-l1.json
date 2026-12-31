@@ -1,0 +1,333 @@
+{
+  "id": "m12-l1",
+  "minutes": 30,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "Three looks at the clock",
+      "body": [
+        "Listening gives you 39 questions in 35 minutes: a little under a minute each, with the recording included. The recordings set the pace. Your job is to be free, with your answer chosen, when the next one starts.",
+        "Reading gives you 39 questions in 60 minutes, so you set the pace. The average is about a minute and a half, but the first texts need less and the last ones need more.",
+        "Use three checkpoints. They are our advice, not an exam rule, so adjust them after a full practice paper. Aim to reach question 13 by about minute 12, question 26 by about minute 32, and question 39 by about minute 55. The last five minutes are for the questions you left.",
+        "Look at the clock at those points, not after every text. If you are late, spend less time on the next questions you find hard. Don't rush the ones you can do."
+      ],
+      "examples": [
+        {
+          "fr": "J'en suis à la question vingt-six.",
+          "en": "I'm on question twenty-six.",
+          "note": "where you are"
+        },
+        {
+          "fr": "Je suis dans les temps.",
+          "en": "I'm on schedule.",
+          "note": "carry on"
+        },
+        {
+          "fr": "J'ai pris du retard.",
+          "en": "I've fallen behind.",
+          "note": "shorten the next hard ones"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "Reading paper, 32 minutes gone. Which candidate is keeping to the checkpoints we suggest?",
+      "options": [
+        "J'en suis à la question vingt-six et je garde le même rythme.",
+        "J'en suis à la question quinze, car je relis chaque texte.",
+        "J'en suis à la question dix-neuf, mais j'ai revérifié le début.",
+        "J'en suis à la question douze, car je m'arrête à chaque mot."
+      ],
+      "answer": 0,
+      "why": "At about minute 32 our checkpoint is «la question vingt-six». The other three name the habits that cost time: «je relis», «j'ai revérifié» and «je m'arrête à chaque mot»."
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Say how much time is left.",
+      "sentence": "Dépêchons-nous : il ne nous ___ que dix minutes avant la fin de l'épreuve.",
+      "answers": [
+        "reste"
+      ],
+      "hint": "The verb is «rester».",
+      "why": "«Il nous reste» + a quantity says what is left. The verb stays singular because its subject is the impersonal «il», and «ne… que» means 'only'."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "After a hard question: choose, let go, reset",
+      "body": [
+        "One hard question costs you one answer. Thinking about it during the next recording can cost you two. So give yourself a fixed routine.",
+        "Choose: rule out the options you know are wrong, then pick the best one left. A blank can't be right, so always put something. Let go: say «question suivante» in your head. Reset: breathe out, and look at the next question.",
+        "In reading, we suggest you stop after about two and a half minutes. Choose an answer for now. If your test centre's instructions say you can go back to a question, return to it in the last five minutes.",
+        "Questions get harder through the paper, and harder questions count for more. So a difficult text near the end is normal. It doesn't mean that you are doing badly, and it deserves the time you saved at the start."
+      ],
+      "examples": [
+        {
+          "fr": "J'hésite entre deux réponses.",
+          "en": "I'm hesitating between two answers.",
+          "note": "choose one"
+        },
+        {
+          "fr": "Tant pis, je passe à la suite.",
+          "en": "Never mind, I'm moving on.",
+          "note": "let go"
+        },
+        {
+          "fr": "J'y reviendrai à la fin.",
+          "en": "I'll come back to it at the end.",
+          "note": "reading only"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "Listening paper. You missed a key sentence, and the next recording is about to start. Which thought protects the next question?",
+      "options": [
+        "J'élimine deux réponses, j'en choisis une et j'écoute la suite.",
+        "J'essaie de retrouver la phrase pendant le prochain document.",
+        "Je laisse la réponse vide et j'attends que le document repasse.",
+        "Je relis les quatre réponses jusqu'à ce que je sois certain."
+      ],
+      "answer": 0,
+      "why": "«J'en choisis une et j'écoute la suite» is the whole routine: choose, let go, reset. Each recording is played once, so «j'attends que le document repasse» can't work."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Type the sentence to think after a hard reading question.",
+      "text": "Je passe à la suite, cette question attendra la fin.",
+      "en": "I'm moving on; this question will wait until the end."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Put the words in order: your plan for the last five minutes of reading.",
+      "words": [
+        "S'il",
+        "me reste",
+        "du temps",
+        "je",
+        "relirai",
+        "cette question"
+      ],
+      "en": "If I have time left, I will reread this question.",
+      "why": "After «si», French uses the present: «s'il me reste». The future comes in the other half: «je relirai»."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "Eight questions, easy to hard",
+      "body": [
+        "Now do a short run that climbs as the papers do, with listening and reading mixed. Do it in one sitting, without a dictionary.",
+        "The times here are our suggestion. Recordings: listen once, then choose within about ten seconds. Texts: give the first one about a minute, the next two about a minute and a half, and the last one up to two and a half minutes.",
+        "After each answer, read the explanation once and leave it there. The skill you are training is arriving fresh at the next question, whatever happened in the last one."
+      ]
+    },
+    {
+      "id": "l1",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Bonjour, ici la clinique dentaire du Parc, à Moncton. Votre rendez-vous de jeudi matin doit malheureusement être déplacé, car la dentiste sera absente toute la journée. Nous vous proposons vendredi à la même heure. Si cela vous convient, vous n'avez pas besoin de nous joindre : c'est déjà noté. Sinon, rappelez-nous avant mercredi midi pour choisir un autre moment. Merci de votre compréhension et à bientôt."
+        }
+      ],
+      "question": "Que doit faire le patient s'il est libre vendredi ?",
+      "options": [
+        "Se présenter à la clinique ce jour-là",
+        "Rappeler la clinique avant mercredi",
+        "Choisir une nouvelle heure de rendez-vous",
+        "Confirmer sa présence par téléphone"
+      ],
+      "answer": 0,
+      "why": "If Friday suits him, «vous n'avez pas besoin de nous joindre : c'est déjà noté». He only has to come. Calling back comes after «sinon», so it is for people who are not free."
+    },
+    {
+      "id": "r1",
+      "type": "read",
+      "kind": "Courriel",
+      "text": "Bonjour à tous,\n\nComme chaque automne, nous préparons l'immeuble pour l'hiver. Le lundi 17 novembre, une équipe passera dans tous les appartements pour vérifier les fenêtres et le chauffage. La visite dure environ quinze minutes et aura lieu entre 9 h et 16 h.\n\nVotre présence n'est pas nécessaire : le concierge accompagnera l'équipe et ouvrira les portes. En revanche, nous vous demandons de dégager l'espace devant les fenêtres et les radiateurs la veille au soir. Si un meuble trop lourd bloque l'accès, écrivez-nous cette semaine et quelqu'un viendra vous aider à le déplacer.\n\nSi vous avez un chien ou un chat, merci de le garder dans une pièce fermée pendant la visite ou de le confier à un voisin.\n\nMerci de votre collaboration,\nNadia Fortin, gestionnaire",
+      "question": "Qu'est-ce que tous les locataires doivent faire ?",
+      "options": [
+        "Libérer l'accès aux fenêtres et aux radiateurs",
+        "Rester chez eux pendant la visite de l'équipe",
+        "Écrire à la gestionnaire avant la visite",
+        "Confier leur animal à quelqu'un de l'immeuble"
+      ],
+      "answer": 0,
+      "why": "«Nous vous demandons de dégager l'espace» is for everyone, and «dégager» means «libérer». Writing is only for people with a heavy piece of furniture, and the last point is only for pet owners."
+    },
+    {
+      "id": "l2",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Karim, tu t'es finalement inscrit à la formation en gestion de projet ?"
+        },
+        {
+          "voice": "M",
+          "text": "J'ai failli. Le programme est excellent et l'employeur paie tout."
+        },
+        {
+          "voice": "F",
+          "text": "Alors, qu'est-ce qui te retient ? Les cours du soir ?"
+        },
+        {
+          "voice": "M",
+          "text": "Non, j'ai l'habitude, j'ai fait tout mon diplôme comme ça. C'est plutôt l'engagement : si je quitte l'entreprise dans les deux ans, je dois rendre l'argent. Or ma conjointe vient de postuler à Halifax."
+        },
+        {
+          "voice": "F",
+          "text": "Je comprends. À ta place, j'attendrais d'en savoir plus."
+        }
+      ],
+      "question": "Pourquoi Karim hésite-t-il à s'inscrire ?",
+      "options": [
+        "Il risque de devoir rembourser la formation.",
+        "Il trouve les cours du soir trop fatigants.",
+        "Il n'a pas les moyens de payer les cours.",
+        "Il doute de la qualité du programme."
+      ],
+      "answer": 0,
+      "why": "If he leaves within two years, «je dois rendre l'argent», and his partner may get a job in Halifax. «Rendre l'argent» becomes «rembourser». Evening classes are not the problem: «j'ai l'habitude»."
+    },
+    {
+      "id": "r2",
+      "type": "read",
+      "kind": "Article",
+      "text": "Réparer plutôt que jeter\n\nÀ Sherbrooke, un atelier de réparation ouvre ses portes un samedi par mois dans le sous-sol d'une école. On y apporte un grille-pain en panne, une lampe ou un manteau déchiré, et des bénévoles aident à les remettre en état. « Au début, on pensait surtout réduire les déchets, raconte Odile Gagnon, qui a lancé le projet. Les gens venaient pour économiser, ce qui est bien normal. Mais aujourd'hui, beaucoup reviennent alors qu'ils n'ont plus rien à réparer. Ils s'assoient, ils boivent un café, ils montrent à quelqu'un d'autre ce qu'ils ont appris. »\n\nLes organisateurs ont d'ailleurs refusé d'ouvrir tous les samedis. Selon eux, l'atelier perdrait son âme s'il devenait un service comme un autre : on y déposerait son appareil et on repasserait le chercher, sans parler à personne.",
+      "question": "Pourquoi l'atelier n'ouvre-t-il pas plus souvent ?",
+      "options": [
+        "Pour rester un lieu d'échange entre les gens",
+        "Pour éviter de produire davantage de déchets",
+        "Parce qu'il manque de bénévoles le samedi",
+        "Parce qu'il a de moins en moins de visiteurs"
+      ],
+      "answer": 0,
+      "why": "The organisers fear a service where people drop things off «sans parler à personne». So what they protect is the contact between people. Nothing says that volunteers or visitors are lacking: «beaucoup reviennent»."
+    },
+    {
+      "id": "l3",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Vous dirigez une petite librairie à Québec, et vous vendez aussi en ligne. C'est l'avenir ?"
+        },
+        {
+          "voice": "M",
+          "text": "C'est une obligation, en tout cas. Pendant longtemps, j'ai refusé d'avoir un site, par principe. Puis une cliente âgée m'a expliqué qu'en janvier, avec la glace sur les trottoirs, elle n'osait plus sortir. Je me suis senti un peu bête. Aujourd'hui, le site représente une vente sur cinq. Cela dit, personne ne m'a jamais écrit pour me remercier d'un colis bien emballé. En revanche, on me reparle, des années après, d'un roman que j'ai conseillé au comptoir. C'est pour ces moments-là que je me lève le matin."
+        }
+      ],
+      "question": "Que pense le libraire de la vente en ligne ?",
+      "options": [
+        "Elle est utile, mais elle ne remplace pas le contact.",
+        "Elle a sauvé sa librairie, qui allait bientôt fermer.",
+        "Elle est contraire à ses principes, il va y renoncer.",
+        "Elle plaît plus à ses clients que ses conseils."
+      ],
+      "answer": 0,
+      "why": "The story of the older customer shows that the site helps people. But after «cela dit», what he values is a novel «que j'ai conseillé au comptoir». His refusal «par principe» belongs to the past."
+    },
+    {
+      "id": "r3",
+      "type": "read",
+      "kind": "Chronique",
+      "text": "Fini les amendes, vraiment ?\n\nPlusieurs bibliothèques ont supprimé les amendes de retard. Leurs adversaires prédisaient le pire : sans sanction, disaient-ils, plus personne ne rapporterait ses livres et les rayons se videraient. J'avoue avoir partagé cette crainte. Payer quelques dollars pour un oubli me semblait une leçon utile, presque une question de respect envers les autres lecteurs.\n\nOr une bibliothécaire m'a fait remarquer une chose que je n'avais pas vue. Les usagers qui pouvaient payer payaient sans y penser, et rendaient leurs livres tout aussi tard. Les autres, eux, cessaient tout simplement de venir, parfois pour une dette de quinze dollars. Autrement dit, l'amende ne corrigeait pas les distraits ; elle éloignait ceux qui avaient le plus besoin de la bibliothèque.\n\nFaut-il pour autant renoncer à toute règle ? Certainement pas. Un livre perdu doit être remplacé, et un rappel envoyé à temps n'a jamais fait de mal à personne. Mais une institution ouverte à tous ne devrait pas commencer par présenter la facture.",
+      "question": "Qu'est-ce qui a fait changer l'auteur d'avis ?",
+      "options": [
+        "Les amendes faisaient fuir les usagers les plus modestes.",
+        "Les livres reviennent plus vite depuis la fin des amendes.",
+        "Les amendes coûtaient plus cher qu'elles ne rapportaient.",
+        "Les usagers aisés refusaient de payer leurs retards."
+      ],
+      "answer": 0,
+      "why": "The turn is «or»: those who couldn't pay «cessaient tout simplement de venir», so the fine «éloignait ceux qui avaient le plus besoin de la bibliothèque». Those who could pay did pay, «sans y penser»."
+    },
+    {
+      "id": "l4",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "On me demande souvent si les écrans empêchent les adolescents de dormir. À mon sens, la question est mal posée. Bien sûr, un téléphone sous l'oreiller n'aide personne. Mais en interrogeant des élèves, nous avons souvent constaté l'inverse de ce que les parents imaginent : ces jeunes ne dorment pas mal parce qu'ils regardent leur écran, ils le regardent parce que l'angoisse les tient éveillés. Confisquer l'appareil, dans ces cas-là, c'est casser le thermomètre pour faire baisser la fièvre. Avant d'interdire quoi que ce soit, il vaudrait mieux demander à l'enfant à quoi il pense à minuit."
+        }
+      ],
+      "question": "Selon cette spécialiste, que révèle souvent l'usage du téléphone la nuit ?",
+      "options": [
+        "Une inquiétude qui empêche de dormir",
+        "Une dépendance qui prive de sommeil",
+        "Un besoin de s'opposer aux parents",
+        "Un manque d'intérêt pour l'école"
+      ],
+      "answer": 0,
+      "why": "She reverses cause and effect: they look at the screen «parce que l'angoisse les tient éveillés». The thermometer image says the same: the phone shows the problem, it doesn't create it."
+    },
+    {
+      "id": "r4",
+      "type": "read",
+      "kind": "Article d'opinion",
+      "text": "Le mirage des petites villes\n\nDepuis que le télétravail s'est répandu, on annonce la renaissance des petites villes. Des familles lassées des loyers de Toronto ou de Montréal s'installent dans des localités que les jeunes quittaient il y a dix ans à peine. Les maires s'en félicitent, et on les comprend : des écoles menacées de fermeture retrouvent des élèves.\n\nIl serait pourtant imprudent de confondre un arrivant avec un habitant. Beaucoup de ces nouveaux venus touchent un salaire de métropole et font leurs achats en ligne. Leur présence fait monter le prix des maisons plus sûrement qu'elle ne remplit les commerces de la rue principale. Quant aux jeunes du coin, payés au tarif local, ils découvrent qu'ils ne peuvent plus se loger là où ils ont grandi.\n\nPersonne ne propose de fermer la porte. Mais une municipalité qui se contente de compter ses nouvelles boîtes aux lettres se trompe d'indicateur. La bonne question n'est pas de savoir combien de personnes arrivent, mais ce que leur arrivée change pour celles qui étaient déjà là.",
+      "question": "Que reproche l'auteur à certaines municipalités ?",
+      "options": [
+        "De mesurer leur succès au seul nombre d'arrivants",
+        "D'accueillir les nouveaux venus avec méfiance",
+        "De fermer des écoles malgré l'arrivée de familles",
+        "De négliger les besoins des télétravailleurs"
+      ],
+      "answer": 0,
+      "why": "A town that «se contente de compter ses nouvelles boîtes aux lettres» counts arrivals and nothing else. The author's worry is for «celles qui étaient déjà là», not for the newcomers."
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "Il ne nous reste que dix minutes.",
+      "en": "We only have ten minutes left."
+    },
+    {
+      "fr": "J'en suis à la question vingt-six.",
+      "en": "I'm on question twenty-six."
+    },
+    {
+      "fr": "J'hésite entre deux réponses.",
+      "en": "I'm hesitating between two answers."
+    },
+    {
+      "fr": "Tant pis, je passe à la suite.",
+      "en": "Never mind, I'm moving on."
+    },
+    {
+      "fr": "J'y reviendrai à la fin.",
+      "en": "I'll come back to it at the end."
+    },
+    {
+      "fr": "S'il me reste du temps, je relirai mes réponses.",
+      "en": "If I have time left, I'll reread my answers."
+    },
+    {
+      "fr": "Si cela vous convient, vous n'avez rien à faire.",
+      "en": "If that suits you, you don't need to do anything."
+    },
+    {
+      "fr": "Qu'est-ce qui te retient ?",
+      "en": "What's holding you back?"
+    },
+    {
+      "fr": "À ta place, j'attendrais d'en savoir plus.",
+      "en": "If I were you, I'd wait until I knew more."
+    },
+    {
+      "fr": "À mon sens, la question est mal posée.",
+      "en": "In my view, that's the wrong question."
+    },
+    {
+      "fr": "Il vaudrait mieux lui demander.",
+      "en": "It would be better to ask him or her."
+    }
+  ]
+}

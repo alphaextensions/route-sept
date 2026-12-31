@@ -1,0 +1,272 @@
+{
+  "id": "m07-l2",
+  "minutes": 27,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "The conditional makes a request polite",
+      "body": [
+        "To form the conditional, take the stem of the future and add the endings of the imparfait: «-ais», «-ais», «-ait», «-ions», «-iez», «-aient». «Je parlerai» becomes «je parlerais». If you know the future, you know the irregular stems too: «ser-», «aur-», «ir-», «fer-», «pourr-», «voudr-», «devr-».",
+        "In a message to someone you don't know well, the present can sound like an order. «Je veux un rendez-vous» demands; «je voudrais un rendez-vous» asks. Change the verb and the tone follows.",
+        "In an opinion, «on devrait» and «il faudrait» suggest a solution without giving orders."
+      ],
+      "examples": [
+        {
+          "fr": "Pourriez-vous me rappeler demain ?",
+          "en": "Could you call me back tomorrow?",
+          "note": "request"
+        },
+        {
+          "fr": "Auriez-vous une place samedi ?",
+          "en": "Would you have a spot on Saturday?",
+          "note": "request"
+        },
+        {
+          "fr": "On devrait planter plus d'arbres.",
+          "en": "We should plant more trees.",
+          "note": "suggestion"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "You write to a daycare manager you have never met. Which sentence fits best?",
+      "options": [
+        "Pourriez-vous m'indiquer vos horaires ?",
+        "Je veux connaître vos horaires.",
+        "Tu pourrais me donner tes horaires ?",
+        "Donnez-moi vos horaires aujourd'hui."
+      ],
+      "answer": 0,
+      "why": "«Pourriez-vous» joins the conditional and the formal «vous». «Je veux» and «donnez-moi» sound like orders, and «tu» is too familiar here."
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Complete the polite sentence.",
+      "sentence": "J'___ savoir si le logement est encore libre.",
+      "answers": [
+        "aimerais"
+      ],
+      "hint": "aimer, in the conditional",
+      "why": "Future stem «aimer-» and the ending «-ais»: «j'aimerais». It is a softer way to say «je veux»."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "Complete the polite request.",
+      "sentence": "Est-ce que vous ___ m'envoyer le formulaire par courriel ?",
+      "answers": [
+        "pourriez"
+      ],
+      "hint": "pouvoir, in the conditional",
+      "why": "The future stem of «pouvoir» is «pourr-», with two «r». Add «-iez» for «vous»: «pourriez»."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "Two patterns with «si»",
+      "body": [
+        "Ask: is it a real possibility, or an imagined situation?",
+        "Real possibility: «si» + present, then the future, the present or an order. «S'il pleut, je prendrai l'autobus.»",
+        "Imagined situation: «si» + imparfait, then the conditional. «Si j'étais riche, je voyagerais.» The imparfait does not talk about the past here: it says that the situation is not real now.",
+        "One rule protects you from the most common mistake: when «si» introduces a condition, never put a future or a conditional in the «si» part. French ears notice «si j'aurais» at once. Note also «s'il» and «s'ils», but «si elle» and «si on».",
+        "The rule is only for conditions. When «si» means \"whether\", as in «je ne sais pas si je viendrai», the future is correct."
+      ],
+      "examples": [
+        {
+          "fr": "Si le train est à l'heure, nous arriverons à midi.",
+          "en": "If the train is on time, we will arrive at noon.",
+          "note": "real: present, then future"
+        },
+        {
+          "fr": "Si le train était gratuit, je le prendrais tous les jours.",
+          "en": "If the train were free, I would take it every day.",
+          "note": "imagined: imparfait, then conditional"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "Choose the words that complete the sentence.",
+      "context": "Si les loyers …, plus de familles resteraient en ville.",
+      "options": [
+        "baissaient",
+        "baisseraient",
+        "baisseront",
+        "auraient baissé"
+      ],
+      "answer": 0,
+      "why": "The result, «resteraient», is conditional, so the situation is imagined: «si» + imparfait, «baissaient». The other forms are a future or conditionals, which can't follow this «si»."
+    },
+    {
+      "id": "g3",
+      "type": "gap",
+      "prompt": "Complete with the imparfait, the future or the conditional. Type one word.",
+      "sentence": "Si j'avais le choix, je ___ à la maison trois jours par semaine.",
+      "answers": [
+        "travaillerais"
+      ],
+      "hint": "travailler",
+      "why": "«Si j'avais» is imparfait: the situation is imagined, so the result is in the conditional. Note the final «-s»: «travaillerais»."
+    },
+    {
+      "id": "g4",
+      "type": "gap",
+      "prompt": "Complete with the imparfait, the future or the conditional. Type one word.",
+      "sentence": "S'il y ___ plus d'autobus le soir, je vendrais ma voiture.",
+      "answers": [
+        "avait"
+      ],
+      "hint": "avoir",
+      "why": "The result «je vendrais» is conditional, so «si» takes the imparfait: «s'il y avait». «S'il y aurait» is the mistake to avoid."
+    },
+    {
+      "id": "g5",
+      "type": "gap",
+      "prompt": "Complete with the imparfait, the future or the conditional. Type one word.",
+      "sentence": "C'est certain : si la ville construit ce pont l'an prochain, le quartier ___ très différent dans dix ans.",
+      "answers": [
+        "sera"
+      ],
+      "hint": "être",
+      "why": "«Si la ville construit» is in the present: a real possibility. «Dans dix ans» places the result in the future: «le quartier sera». «C'est certain» rules out the conditional."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Build the sentence. It starts with the capital letter.",
+      "words": [
+        "Si",
+        "j'étais",
+        "maire",
+        "je rendrais",
+        "les musées gratuits"
+      ],
+      "en": "If I were mayor, I would make museums free.",
+      "why": "Imagined situation: «si» + imparfait («j'étais»), then the conditional («je rendrais»)."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "Talk about what did not happen",
+      "body": [
+        "To imagine a different past, move one step back: «si» + plus-que-parfait, then the past conditional. The past conditional is «avoir» or «être» in the conditional, with a past participle: «j'aurais choisi», «je serais venu».",
+        "If the result is about now, keep the simple conditional: «Si j'avais étudié la médecine, je serais médecin aujourd'hui.»",
+        "In speaking task 3 and writing task 3, a sentence with «si» gives you a quick argument: show what would happen without your solution. «Si on fermait cette école, les enfants passeraient deux heures par jour dans l'autobus.»"
+      ],
+      "examples": [
+        {
+          "fr": "Si nous avions su, nous aurions choisi un autre quartier.",
+          "en": "If we had known, we would have chosen another neighbourhood.",
+          "note": "imagined past, past result"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "Choose the words that complete the sentence.",
+      "context": "Si on avait planté des arbres il y a vingt ans, cette rue … plus agréable aujourd'hui.",
+      "options": [
+        "serait",
+        "sera",
+        "soit",
+        "a été"
+      ],
+      "answer": 0,
+      "why": "The first part imagines a different past, and «aujourd'hui» puts the result in the present: simple conditional, «serait»."
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Match each condition with its result.",
+      "pairs": [
+        {
+          "left": "S'il neige demain matin,",
+          "right": "l'autobus aura du retard."
+        },
+        {
+          "left": "S'il neigeait moins au Canada,",
+          "right": "on roulerait à vélo toute l'année."
+        },
+        {
+          "left": "S'il avait neigé hier,",
+          "right": "l'école aurait fermé plus tôt."
+        },
+        {
+          "left": "Si vous ne trouvez pas le bureau,",
+          "right": "demandez votre chemin à l'accueil."
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen and type the sentence.",
+      "text": "Si j'avais plus de temps, je ferais du bénévolat.",
+      "en": "If I had more time, I would volunteer."
+    },
+    {
+      "id": "w1",
+      "type": "write",
+      "task": 1,
+      "prompt": "Vous cherchez un logement à Halifax et vous avez vu une annonce intéressante. Écrivez un message à la propriétaire : présentez-vous, posez des questions sur le logement et proposez un moment pour le visiter.",
+      "minWords": 60,
+      "maxWords": 120,
+      "checklist": [
+        "I said who I am and why I am writing.",
+        "I asked at least two questions, politely, with the conditional.",
+        "I used one sentence with «si», with no future or conditional in the «si» part.",
+        "I suggested a time for the visit.",
+        "My message has a greeting, a close and 60 to 120 words."
+      ],
+      "modelAnswer": "Bonjour Madame,\n\nJ'ai vu votre annonce et j'aimerais avoir quelques renseignements sur l'appartement. Je m'appelle Karim Haddad. Je suis infirmier et je viens d'accepter un poste à Halifax.\n\nPourriez-vous me dire si le chauffage est compris dans le loyer ? Serait-il possible d'emménager dès le premier mars ? Enfin, accepteriez-vous un chat ? Le mien est très calme.\n\nJe serais disponible pour une visite samedi matin. Si ce moment ne vous convient pas, je pourrai aussi passer lundi, après dix-sept heures.\n\nJe vous remercie d'avance de votre réponse.\n\nCordialement,\nKarim Haddad"
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "Pourriez-vous me dire si… ?",
+      "en": "Could you tell me if…?"
+    },
+    {
+      "fr": "J'aimerais avoir quelques renseignements.",
+      "en": "I would like some information."
+    },
+    {
+      "fr": "Serait-il possible de changer la date ?",
+      "en": "Would it be possible to change the date?"
+    },
+    {
+      "fr": "Je vous serais reconnaissant de me répondre avant vendredi.",
+      "en": "I would be grateful if you could reply before Friday. (said by a man)"
+    },
+    {
+      "fr": "Si ce moment ne vous convient pas, …",
+      "en": "If that time doesn't suit you, …"
+    },
+    {
+      "fr": "Si j'étais à votre place, j'accepterais.",
+      "en": "If I were in your place, I would accept."
+    },
+    {
+      "fr": "Si j'avais le choix, je resterais ici.",
+      "en": "If I had the choice, I would stay here."
+    },
+    {
+      "fr": "On devrait en parler davantage.",
+      "en": "We should talk about it more."
+    },
+    {
+      "fr": "Il faudrait trouver une autre solution.",
+      "en": "We would need to find another solution."
+    },
+    {
+      "fr": "Si j'avais su, je serais venu plus tôt.",
+      "en": "If I had known, I would have come earlier. (said by a man)"
+    }
+  ]
+}

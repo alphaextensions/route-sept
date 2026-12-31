@@ -1,0 +1,339 @@
+{
+  "id": "m12-l3",
+  "minutes": 30,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "Seven days, one aim each",
+      "body": [
+        "This plan is our suggestion. In the last week you will learn little that is new, but you can get better at using what you know. Give each day one aim and stop when it is done.",
+        "Day 7: listening and reading, timed, and your test centre's instructions, read to the end. Day 6: go back over the mistakes and look for their cause. Day 5: the three writing tasks in 60 minutes. Day 4: the three speaking tasks, recorded, then played back.",
+        "Day 3: your two most frequent mistakes, and nothing else. Day 2: phrases you know, then one more look at your test centre's instructions and your route. Day 1: twenty easy minutes of French, your things ready, and an early night.",
+        "If you have less time each day, keep the order and shorten the work: one writing task instead of three, half a paper instead of a whole one."
+      ],
+      "examples": [
+        {
+          "fr": "Je m'entraîne avec un minuteur.",
+          "en": "I practise with a timer.",
+          "note": "days 7, 5 and 4"
+        },
+        {
+          "fr": "Je reprends mes erreurs les plus fréquentes.",
+          "en": "I go back over my most frequent mistakes.",
+          "note": "days 6 and 3"
+        },
+        {
+          "fr": "La veille, je lève le pied.",
+          "en": "The day before, I ease off.",
+          "note": "day 1"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Match each part of the plan to its purpose.",
+      "pairs": [
+        {
+          "left": "Je fais une épreuve complète avec un minuteur.",
+          "right": "Test your pace"
+        },
+        {
+          "left": "Je cherche la cause de chacune de mes erreurs.",
+          "right": "Learn from what went wrong"
+        },
+        {
+          "left": "J'enregistre ma réponse et je la réécoute.",
+          "right": "Hear how you sound"
+        },
+        {
+          "left": "Je relis ma convocation et je repère le trajet.",
+          "right": "Sort out the practical side"
+        },
+        {
+          "left": "Je range mes cahiers et je me couche tôt.",
+          "right": "Arrive rested"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "Three days to go. Who is making the best use of the time?",
+      "options": [
+        "Inès : « Je reprends les deux erreurs que je fais le plus souvent. »",
+        "Marc : « J'ouvre enfin le gros livre de grammaire de l'an dernier. »",
+        "Lina : « Je fais des épreuves complètes tous les soirs jusqu'à minuit. »",
+        "Omar : « J'apprends par cœur des réponses entières pour l'oral. »"
+      ],
+      "answer": 0,
+      "why": "«Les deux erreurs que je fais le plus souvent» is a small aim that three days can improve. The others start something too big, lose sleep, or learn answers that may not fit the question."
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Give a friend this advice. Use the verb «lire».",
+      "sentence": "Il faut que tu ___ ta convocation dès que tu la reçois.",
+      "answers": [
+        "lises"
+      ],
+      "hint": "lire, in the subjunctive with «tu»",
+      "why": "«Il faut que» takes the subjunctive. «Lire» has the stem «lis-» there: «que je lise, que tu lises»."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "The practical side, in French",
+      "body": [
+        "What to bring, when to arrive and what is allowed in the room depend on your test centre. Read the instructions it sends you, all the way through, early in the week. This course can't tell you those rules, and neither can a friend who took the exam somewhere else.",
+        "What you can prepare here is the French you may meet. Learn the five words in the next exercise, and have one polite sentence ready to ask for a missing detail.",
+        "Then make a list of three lines, copied from those instructions: what my centre asks for, the time and address it gives, and my route with a second option in case of snow or delays."
+      ],
+      "examples": [
+        {
+          "fr": "Voici les documents que vous m'avez demandés.",
+          "en": "Here are the documents you asked me for."
+        },
+        {
+          "fr": "Je cherche la salle d'examen, s'il vous plaît.",
+          "en": "I'm looking for the exam room, please."
+        },
+        {
+          "fr": "Pourriez-vous me confirmer l'adresse ?",
+          "en": "Could you confirm the address for me?"
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "type": "match",
+      "prompt": "Match each term to its definition.",
+      "pairs": [
+        {
+          "left": "la convocation",
+          "right": "Elle indique où et quand vous présenter."
+        },
+        {
+          "left": "une pièce d'identité",
+          "right": "Elle prouve officiellement qui vous êtes."
+        },
+        {
+          "left": "la salle d'examen",
+          "right": "Les candidats y passent les épreuves."
+        },
+        {
+          "left": "le surveillant",
+          "right": "Il veille au bon déroulement de l'épreuve."
+        },
+        {
+          "left": "l'attestation de résultats",
+          "right": "On y lit les résultats officiels d'un candidat."
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "Your exam letter doesn't say which entrance to use. Which message would you send to the test centre?",
+      "options": [
+        "Pourriez-vous me préciser par quelle entrée je dois passer ?",
+        "Dis-moi par quelle entrée je dois passer, s'il te plaît.",
+        "Je veux que vous me dites par quelle entrée je dois passer.",
+        "Pourriez-vous me préciser par quelle entrée dois-je passer ?"
+      ],
+      "answer": 0,
+      "why": "«Pourriez-vous» is polite, and the indirect question keeps the order «je dois». «Dis-moi» is too familiar, «je veux que» needs «disiez», and «dois-je» belongs in a direct question."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Put the words in order to ask your test centre about documents.",
+      "words": [
+        "Je voudrais",
+        "savoir",
+        "quels",
+        "documents",
+        "je dois",
+        "apporter"
+      ],
+      "en": "I would like to know which documents I have to bring.",
+      "why": "This is an indirect question: «quels documents je dois apporter», with no inversion. «Quels» agrees with «documents», masculine plural."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "You ask your test centre about the day of the exam. Type the answer.",
+      "text": "Relisez bien les instructions que le centre vous a envoyées.",
+      "en": "Read the instructions the centre sent you again carefully."
+    },
+    {
+      "id": "l1",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Demain, tu pars à quelle heure pour ton examen ?"
+        },
+        {
+          "voice": "M",
+          "text": "En principe, il me faut vingt minutes en métro. Mais hier, j'ai fait le trajet pour voir, et j'ai mis le double : la sortie la plus proche est fermée pour travaux, et le bâtiment est mal indiqué."
+        },
+        {
+          "voice": "F",
+          "text": "Tu as bien fait de vérifier. Tu veux que je te conduise ?"
+        },
+        {
+          "voice": "M",
+          "text": "C'est gentil, mais avec la neige qu'on annonce, j'ai plus confiance dans le métro. Je vais simplement partir plus tôt."
+        }
+      ],
+      "question": "Que va faire l'homme demain ?",
+      "options": [
+        "Prendre le métro en prévoyant plus de temps",
+        "Accepter que son amie le conduise en voiture",
+        "Faire le trajet à pied à cause de la neige",
+        "Passer par la sortie la plus proche du bâtiment"
+      ],
+      "answer": 0,
+      "why": "«J'ai plus confiance dans le métro» and «partir plus tôt» give the answer. He turns down the lift politely with «c'est gentil, mais», and the nearest exit «est fermée»."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "On the day",
+      "body": [
+        "You know the shape of the exam: four papers, with recordings that play once, texts that get harder, three writing tasks and an examiner for the speaking. For the order of the papers and any breaks, look at your test centre's instructions.",
+        "Some things may still surprise you: a cough during a recording, a topic you find dull, a word that won't come. Expect one or two, and use the routine from the first lesson of this module: choose, let go, reset.",
+        "If there is a real problem, such as sound that doesn't work, tell the staff at once and politely. Between papers, don't go over your answers with other people. That paper is finished, and the next one needs you."
+      ],
+      "examples": [
+        {
+          "fr": "Excusez-moi, il y a un problème avec le son.",
+          "en": "Excuse me, there's a problem with the sound."
+        },
+        {
+          "fr": "Excusez-moi, je n'ai pas bien compris la consigne.",
+          "en": "Excuse me, I didn't quite understand the instruction."
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "The recording has started, but there is no sound for you. What do you say to the person in charge?",
+      "options": [
+        "Excusez-moi, je n'entends rien. Pourriez-vous vérifier le son ?",
+        "Excusez-moi, je n'écoute rien. Pourriez-vous vérifier le son ?",
+        "Excusez-moi, je n'entends rien. Pourriez-vous vérifiez le son ?",
+        "Excusez-moi, je n'entends rien. Peux-tu vérifier le son, toi ?"
+      ],
+      "answer": 0,
+      "why": "«Entendre» is what your ears receive; «écouter» is a choice, so «je n'écoute rien» says you are not paying attention. After «pourriez-vous», use the infinitive «vérifier», and keep «vous»."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "Explain why you prepare your things the day before. The missing word starts with a.",
+      "sentence": "Je prépare mes affaires la veille ___ de ne rien oublier le matin.",
+      "answers": [
+        "afin"
+      ],
+      "hint": "With «de», it means 'in order to'.",
+      "why": "«Afin de» + infinitive gives a purpose, like «pour». In the negative, «ne rien» stays together before the infinitive: «ne rien oublier»."
+    },
+    {
+      "id": "t1",
+      "type": "tip",
+      "title": "Let the site carry the plan",
+      "body": [
+        "During the week, open /today for your daily work and /review for the phrases that are due. On day 3, look at /progress to see which skill needs you most.",
+        "On the last day, a short review is enough. Close the site after twenty minutes and do something you enjoy."
+      ]
+    },
+    {
+      "id": "r1",
+      "type": "read",
+      "kind": "Article",
+      "text": "Réviser moins, mais mieux\n\nÀ l'approche d'un examen, beaucoup de candidats allongent leurs journées de travail. L'intention est louable, mais le calcul est souvent mauvais. « La dernière semaine, on n'apprend presque plus rien de nouveau ; on apprend à se servir de ce qu'on sait », explique Hélène Roy, qui prépare des adultes aux examens de langue à Gatineau.\n\nElle conseille de courtes séances, toujours à la même heure, et une journée plus légère avant l'épreuve. Elle se méfie surtout des soirées entières consacrées aux exercices les plus difficiles. « Mes étudiants y perdent le sommeil, et parfois la confiance. Le lendemain, ils ratent des questions auxquelles ils répondaient très bien une semaine plus tôt. »\n\nNe rien faire du tout ? Ce serait, selon elle, tomber dans l'excès inverse. Mieux vaut relire ses propres erreurs, écouter un peu de français chaque jour et garder du temps pour marcher, cuisiner ou voir des amis.",
+      "question": "Quel est le conseil principal d'Hélène Roy ?",
+      "options": [
+        "Entretenir ce qu'on sait sans s'épuiser",
+        "Arrêter tout travail une semaine avant",
+        "Garder le plus difficile pour la fin",
+        "Apprendre des mots nouveaux chaque soir"
+      ],
+      "answer": 0,
+      "why": "She wants people to learn «à se servir de ce qu'on sait», in «de courtes séances». Doing nothing would be «l'excès inverse», and long evenings on hard exercises cost sleep and confidence."
+    },
+    {
+      "id": "l2",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "On dit souvent qu'il faut éliminer le stress avant un examen. Vous êtes d'accord ?"
+        },
+        {
+          "voice": "M",
+          "text": "Pas vraiment. Un peu de tension réveille l'attention ; les comédiens le savent bien. Ce qui pose problème, c'est l'histoire qu'on se raconte autour. Si mon cœur bat plus vite et que je me dis que je vais échouer, je ne pense plus à la question, je pense à moi. Si je me dis que mon corps se prépare, je peux continuer à travailler. Je ne demande donc pas à mes patients de se calmer à tout prix. Je leur demande de remarquer la tension, puis de revenir à la tâche."
+        }
+      ],
+      "question": "Selon cet homme, que faut-il faire du stress ?",
+      "options": [
+        "L'accepter et se concentrer sur son travail",
+        "Le faire disparaître avant l'épreuve",
+        "En chercher la cause dans son passé",
+        "Le cacher aux autres pour rester calme"
+      ],
+      "answer": 0,
+      "why": "He answers «pas vraiment» to the idea of removing stress. His advice comes at the end: «remarquer la tension, puis de revenir à la tâche». He even says a little tension «réveille l'attention»."
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "Voici les documents que vous m'avez demandés.",
+      "en": "Here are the documents you asked me for."
+    },
+    {
+      "fr": "Je cherche la salle d'examen, s'il vous plaît.",
+      "en": "I'm looking for the exam room, please."
+    },
+    {
+      "fr": "Pourriez-vous me confirmer l'adresse ?",
+      "en": "Could you confirm the address for me?"
+    },
+    {
+      "fr": "Je voudrais savoir quels documents je dois apporter.",
+      "en": "I would like to know which documents I have to bring."
+    },
+    {
+      "fr": "Excusez-moi, je n'entends rien.",
+      "en": "Excuse me, I can't hear anything."
+    },
+    {
+      "fr": "Excusez-moi, je n'ai pas bien compris la consigne.",
+      "en": "Excuse me, I didn't quite understand the instruction."
+    },
+    {
+      "fr": "Je reprends mes erreurs les plus fréquentes.",
+      "en": "I go back over my most frequent mistakes."
+    },
+    {
+      "fr": "La veille, je lève le pied.",
+      "en": "The day before, I ease off."
+    },
+    {
+      "fr": "Je prépare tout afin de ne rien oublier.",
+      "en": "I get everything ready so as not to forget anything."
+    },
+    {
+      "fr": "Tu as bien fait de vérifier.",
+      "en": "You were right to check."
+    },
+    {
+      "fr": "Je vais simplement partir plus tôt.",
+      "en": "I'm going to leave earlier, that's all."
+    }
+  ]
+}

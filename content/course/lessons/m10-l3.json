@@ -1,0 +1,297 @@
+{
+  "id": "m10-l3",
+  "minutes": 30,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "Take away the facts",
+      "body": [
+        "Two writers can report the same fact and feel differently about it. To find the attitude, take away the facts and look at the words that are left. Those words belong to the writer.",
+        "Check three kinds of words. Adjectives and adverbs: «bienvenu», «dérisoire», «malheureusement», «enfin». Verbs: «se réjouir de», «saluer», «déplorer», «prétendre». The size words: «seulement», «à peine», «ne… que» often make a thing look small.",
+        "If nothing is left, the writer is neutral. A neutral article gives each opinion to someone: «selon la mairie», «d'après les commerçants», «les résidents craignent que». These people have an attitude. The journalist does not show one."
+      ],
+      "examples": [
+        {
+          "fr": "La Ville a planté 200 arbres, selon le rapport annuel.",
+          "en": "The city planted 200 trees, according to the annual report.",
+          "note": "Neutral: fact + source"
+        },
+        {
+          "fr": "La Ville a planté 200 arbres, une initiative bienvenue.",
+          "en": "The city planted 200 trees, a welcome initiative.",
+          "note": "Approves: «bienvenue»"
+        },
+        {
+          "fr": "La Ville n'a planté que 200 arbres.",
+          "en": "The city planted only 200 trees.",
+          "note": "Suggests criticism: «ne… que» makes 200 look like too few"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Match each word or phrase with what it shows.",
+      "pairs": [
+        {
+          "left": "se réjouir de",
+          "right": "to be glad about something"
+        },
+        {
+          "left": "déplorer",
+          "right": "to say that something is a great pity"
+        },
+        {
+          "left": "prétendre",
+          "right": "to claim something, perhaps without proof"
+        },
+        {
+          "left": "dérisoire",
+          "right": "so small that it is almost worthless"
+        },
+        {
+          "left": "salutaire",
+          "right": "having a good effect on us"
+        },
+        {
+          "left": "d'après",
+          "right": "only names the source"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "The fact is the same. Which writer criticises the city?",
+      "options": [
+        "La piscine n'ouvrira que trois heures par jour, ce qui est dérisoire.",
+        "La piscine ouvrira trois heures par jour, une excellente nouvelle.",
+        "La piscine ouvrira trois heures par jour, a indiqué la mairie.",
+        "La piscine ouvrira enfin, et trois heures par jour suffiront."
+      ],
+      "answer": 0,
+      "why": "«Ne… que» makes the three hours look small, and «dérisoire» judges them ridiculous. The version with «a indiqué la mairie» gives only the fact and its source."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "Which sentence is neutral?",
+      "options": [
+        "Selon la direction, la mesure touchera environ 300 employés.",
+        "La direction ose présenter cette mesure comme un progrès.",
+        "Très attendue, la mesure facilitera la vie de 300 employés.",
+        "Malheureusement, la mesure touchera environ 300 employés."
+      ],
+      "answer": 0,
+      "why": "«Selon la direction» names the source and nothing judges the fact. «Ose» and «malheureusement» show disapproval; «très attendue» and «facilitera la vie» show approval."
+    },
+    {
+      "id": "r1",
+      "type": "read",
+      "kind": "Article",
+      "text": "Un péage au centre-ville à l'étude\n\nLe conseil municipal examinera mardi un projet de péage pour les voitures qui entrent au centre-ville. Le tarif proposé est de 5 $ par jour, du lundi au vendredi, entre 7 h et 18 h.\n\nSelon les responsables du projet, la mesure réduirait la circulation de 15 % et financerait deux nouvelles lignes d'autobus. Ils s'appuient sur l'expérience de plusieurs villes européennes de taille comparable.\n\nL'association des commerçants, de son côté, craint une baisse de la clientèle et demande une étude indépendante. Un groupe de résidents souligne que les travailleurs des banlieues mal desservies par les transports en commun n'auraient pas d'autre choix que de payer.\n\nUne consultation publique aura lieu en février, et le vote final est prévu avant l'été. Si le projet est adopté, les premières bornes seront installées l'année suivante.",
+      "question": "Quelle est l'attitude du journaliste envers le projet ?",
+      "options": [
+        "Il présente les deux camps sans donner son avis.",
+        "Il soutient le projet, qui réduirait la circulation.",
+        "Il s'inquiète surtout pour les commerces du centre.",
+        "Il reproche à la Ville de ne consulter personne."
+      ],
+      "answer": 0,
+      "why": "Each opinion has an owner: «selon les responsables», «l'association des commerçants, de son côté, craint», «un groupe de résidents souligne». No adjective judges the project. The wrong options give the journalist an opinion that belongs to someone else, or that no line supports."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "Irony: when praise means blame",
+      "body": [
+        "In an opinion column, a writer may say the opposite of what he or she thinks, to make you smile. If you read each word at face value, you choose the opposite stance.",
+        "Use the match test. Put the praise next to the fact. «Un service rapide» next to «trois heures d'attente»: they do not match, so the praise is ironic. The facts tell you the truth.",
+        "Other signs: praise that is too big for a small thing, «quelle chance», «bien entendu», words in quotation marks that the writer borrows from an official, and a false good reason. One sign alone is not proof. Two signs in the same direction are enough to decide."
+      ],
+      "examples": [
+        {
+          "fr": "Le service est d'une rapidité admirable : ma lettre a mis un mois.",
+          "en": "The service is admirably fast: my letter took a month.",
+          "note": "Praise + bad fact = irony"
+        },
+        {
+          "fr": "La mairie parle d'une rue « rénovée ». On y compte vingt trous.",
+          "en": "City hall speaks of a \"renovated\" street. It has twenty holes.",
+          "note": "The quotation marks keep the word at a distance."
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "How does the writer feel?",
+      "context": "Quelle chance ! Après deux heures d'attente au téléphone, un robot m'a remercié de ma patience, puis il a raccroché.",
+      "options": [
+        "Il est agacé par ce service.",
+        "Il est touché par ce message.",
+        "Il est satisfait de la rapidité.",
+        "Il est amusé par sa propre erreur."
+      ],
+      "answer": 0,
+      "why": "Use the match test: «quelle chance» does not match «deux heures d'attente». The praise is ironic, and thanks from a robot make it worse."
+    },
+    {
+      "id": "r2",
+      "type": "read",
+      "kind": "Humour column",
+      "text": "Mon réfrigérateur me veut du bien\n\nJ'ai enfin un réfrigérateur intelligent. Il était temps : pendant quarante ans, j'avais ouvert la porte moi-même pour savoir s'il restait du lait. Quelle époque barbare !\n\nDésormais, une caméra surveille mes yogourts et m'envoie un message au bureau quand ils approchent de leur fin. Mardi, en pleine réunion, j'ai ainsi appris la mort prochaine d'un concombre. Mes collègues étaient très émus.\n\nCertes, l'appareil a coûté le prix d'une voiture d'occasion. Certes, il refuse de faire des glaçons tant que je n'ai pas accepté ses nouvelles conditions d'utilisation, longues de trente-quatre pages. Mais on ne va pas se plaindre du progrès.\n\nHier, une panne d'Internet l'a rendu muet pendant six heures. J'ai dû, comme mes ancêtres, ouvrir la porte et regarder. Il restait du lait. Je ne m'étais pas senti aussi efficace depuis longtemps.",
+      "question": "Que pense vraiment l'auteur de ce type d'appareil ?",
+      "options": [
+        "Il le trouve cher et plutôt inutile.",
+        "Il est ravi de ne plus surveiller ses aliments.",
+        "Il regrette de ne pas l'avoir acheté plus tôt.",
+        "Il le juge pratique, malgré quelques pannes."
+      ],
+      "answer": 0,
+      "why": "The praise is too big for the facts: opening a door was «quelle époque barbare», and a cucumber interrupts a meeting. The facts are the price, the thirty-four pages and the failure. In the end he opens the door himself and feels «efficace». «Il était temps» is ironic too."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "How strong is the attitude?",
+      "body": [
+        "Harder questions offer two options that go in the same direction, one mild and one strong. Direction first, then strength.",
+        "Many writers mix praise and criticism. Find which one has the last word. «Le film est trop long, mais il touche juste» is favourable. «Le film touche juste, mais il est trop long» leaves a less happy impression.",
+        "Learn the polite words of criticism, because French reviews can sound softer than they are: «on regrettera que», «laisse à désirer», «gagnerait à être plus court», «peine à convaincre». And be careful with options that say «parfait», «totalement» or «refuse»: the text must be that strong too."
+      ],
+      "examples": [
+        {
+          "fr": "Malgré quelques longueurs, le livre se lit avec plaisir.",
+          "en": "Despite a few slow passages, the book is a pleasure to read.",
+          "note": "Favourable, with a reservation"
+        },
+        {
+          "fr": "L'idée est belle, mais le résultat peine à convaincre.",
+          "en": "The idea is beautiful, but the result is not convincing.",
+          "note": "Unfavourable, with one good point"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Complete with the right preposition.",
+      "sentence": "L'auteure se félicite ___ cette décision, qu'elle attendait depuis des années.",
+      "answers": [
+        "de"
+      ],
+      "why": "«Se féliciter de quelque chose» means to be very pleased about it. Here the decision is someone else's, so she is not congratulating herself. In a text, it shows approval."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "Complete this polite but clear criticism.",
+      "sentence": "L'entretien des wagons laisse à ___ : les sièges sont sales et les portes ferment mal.",
+      "answers": [
+        "désirer"
+      ],
+      "hint": "An infinitive. The noun of the same family is «désir».",
+      "why": "«Laisser à désirer» means to be not good enough. It sounds polite, but it is a criticism, as the dirty seats confirm."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Put the words in order.",
+      "words": [
+        "On",
+        "ne peut",
+        "que",
+        "saluer",
+        "le courage",
+        "de cette équipe"
+      ],
+      "en": "One can only applaud this team's courage.",
+      "why": "«Ne pouvoir que» + infinitive means there is no other choice: the writer fully approves. Here «saluer» means to praise, not to greet."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen and write the sentence.",
+      "text": "Les mesures proposées sont utiles, mais elles restent insuffisantes.",
+      "en": "The proposed measures are useful, but they are still not enough."
+    },
+    {
+      "id": "r3",
+      "type": "read",
+      "kind": "Film review",
+      "text": "Les Gens du quai\n\nPour son premier documentaire, la réalisatrice a passé un an dans un petit port de pêche. Elle y filme les dernières familles de pêcheurs, leurs départs avant l'aube et leurs longues soirées d'hiver.\n\nLes images sont superbes. Sans commentaire ni musique inutile, la caméra laisse parler les visages, et la scène où un père apprend à sa fille à réparer un filet vaut à elle seule le déplacement.\n\nOn regrettera pourtant que le film évite les questions difficiles. Pourquoi les jeunes s'en vont-ils ? Qui rachète les bateaux ? Le spectateur n'en saura rien. Avec ses deux heures vingt, l'ensemble aurait aussi gagné à être plus court.\n\nCes réserves n'enlèvent rien au talent de la cinéaste. Son film n'explique pas tout, mais il touche juste, et on attend déjà le suivant avec impatience.",
+      "question": "Quel jugement la critique porte-t-elle sur ce film ?",
+      "options": [
+        "Un avis favorable, avec quelques réserves",
+        "Un avis très favorable, sans aucune réserve",
+        "Un avis défavorable, à cause de sa longueur",
+        "Un avis neutre, limité au résumé du film"
+      ],
+      "answer": 0,
+      "why": "The last word is praise: «il touche juste», and the reviewer is waiting for the next film «avec impatience». But «on regrettera» and «aurait aussi gagné à être plus court» are real criticisms, so «sans aucune réserve» is too strong."
+    },
+    {
+      "id": "r4",
+      "type": "read",
+      "kind": "Opinion piece",
+      "text": "Des bancs pour ne pas s'asseoir\n\nLa Ville vient d'installer quarante nouveaux bancs au centre. Métal froid, dossier absent, barre au milieu pour que personne ne s'y allonge : on les dirait conçus par quelqu'un qui déteste les bancs.\n\nLa mairie parle d'un mobilier « moderne et accueillant ». Accueillant, vraiment ? Dix minutes suffisent pour avoir mal au dos, et les personnes âgées, pour qui une pause est parfois une nécessité, ont du mal à s'en relever.\n\nOn nous explique qu'il fallait éviter que des sans-abri y passent la nuit. Comme si un banc inconfortable donnait un toit à qui que ce soit. On n'a pas réglé le problème : on l'a déplacé de deux rues, en privant au passage tout le monde d'un endroit où se reposer.\n\nUne ville se juge aussi à la place qu'elle laisse à ceux qui n'achètent rien. De ce point de vue, la nôtre vient de reculer.",
+      "question": "Quelle est l'attitude de l'auteure envers la décision de la mairie ?",
+      "options": [
+        "Elle la critique, car elle nuit à tous sans rien régler.",
+        "Elle l'approuve, car les nouveaux bancs sont modernes.",
+        "Elle la comprend, car il fallait protéger les sans-abri.",
+        "Elle l'explique, sans dire si elle est pour ou contre."
+      ],
+      "answer": 0,
+      "why": "«On n'a pas réglé le problème» and «en privant au passage tout le monde» give both halves of the answer, and the last line confirms it: «la nôtre vient de reculer». «Moderne et accueillant» is what city hall says, and «vraiment ?» rejects it."
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "une initiative bienvenue",
+      "en": "a welcome initiative"
+    },
+    {
+      "fr": "On ne peut que saluer cette décision.",
+      "en": "One can only applaud this decision."
+    },
+    {
+      "fr": "se féliciter d'une décision",
+      "en": "to be very pleased about a decision"
+    },
+    {
+      "fr": "Le service laisse à désirer.",
+      "en": "The service leaves something to be desired."
+    },
+    {
+      "fr": "Le résultat peine à convaincre.",
+      "en": "The result is not very convincing."
+    },
+    {
+      "fr": "On regrettera que le film soit si long.",
+      "en": "It is a pity that the film is so long."
+    },
+    {
+      "fr": "Il aurait gagné à être plus court.",
+      "en": "It would have been better if it were shorter."
+    },
+    {
+      "fr": "malgré quelques réserves",
+      "en": "despite a few reservations"
+    },
+    {
+      "fr": "Selon la mairie, le projet coûtera moins cher.",
+      "en": "According to city hall, the project will cost less."
+    },
+    {
+      "fr": "un effort dérisoire",
+      "en": "a pitifully small effort"
+    },
+    {
+      "fr": "Les commerçants craignent une baisse de la clientèle.",
+      "en": "Shop owners fear a drop in customers."
+    }
+  ]
+}

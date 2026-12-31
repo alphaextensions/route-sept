@@ -1,0 +1,293 @@
+{
+  "id": "m07-l1",
+  "minutes": 28,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "Fact or feeling: one question to ask",
+      "body": [
+        "Most sentences you say are in the indicative: they state what is, was or will be. After some triggers followed by «que», French changes the verb to the subjunctive. In an opinion, a few of these sentences used correctly show real control.",
+        "When you write «que», look at the words before it and ask: do they present the idea as true, or do they react to it? «Je sais que», «je pense que» and «il est clair que» present it as true: indicative. A need («il faut que»), a wish («je veux que»), a feeling («j'ai peur que»), a judgement («il est important que») or a doubt («je doute que») reacts to it: subjunctive.",
+        "Three connectors also need the subjunctive every time, whatever the meaning: «bien que» (although), «pour que» (so that) and «avant que» (before). Learn them as blocks."
+      ],
+      "examples": [
+        {
+          "fr": "Il faut que chacun soit prudent.",
+          "en": "Everyone must be careful.",
+          "note": "need: subjunctive"
+        },
+        {
+          "fr": "Je sais que chacun est prudent.",
+          "en": "I know that everyone is careful.",
+          "note": "presented as true: indicative"
+        },
+        {
+          "fr": "Bien qu'il soit tard, je reste.",
+          "en": "Although it is late, I am staying.",
+          "note": "«bien que»: always subjunctive"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "Choose the form that completes the sentence.",
+      "context": "Il faut que la ville … plus de logements abordables.",
+      "options": [
+        "construise",
+        "construit",
+        "construira",
+        "construisait"
+      ],
+      "answer": 0,
+      "why": "«Il faut que» expresses a need, so the verb is in the subjunctive: «construise». «Construit» is the indicative."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "Choose the form that completes the sentence.",
+      "context": "Je pense que le télétravail … utile pour les parents.",
+      "options": [
+        "est",
+        "soit",
+        "soient",
+        "être"
+      ],
+      "answer": 0,
+      "why": "«Je pense que» presents the idea as true, so French uses the indicative: «est». This surprises many learners, because an opinion feels like a trigger."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "Build the form in two moves",
+      "body": [
+        "Take the «ils» form of the present and remove «-ent»: «ils finissent» gives «finiss-». Add «-e», «-es», «-e», «-ent» for «je», «tu», «il» and «ils»: «que je finisse».",
+        "For «nous» and «vous», the form is the same as the imparfait for almost all verbs: «que nous prenions», «que vous veniez».",
+        "A few very common verbs are irregular, and they are the ones you need most. Learn them with «il faut que»: «que je sois», «que j'aie», «que j'aille», «que je fasse», «que je puisse», «que je sache», «que je veuille». With «nous», «faire», «pouvoir» and «savoir» keep the irregular stem: «que nous fassions», «que nous puissions», «que nous sachions». «Aller» and «vouloir» don't: «que nous allions», «que nous voulions»."
+      ],
+      "examples": [
+        {
+          "fr": "Il faut que nous soyons patients.",
+          "en": "We must be patient.",
+          "note": "être: «soyons», with no «i» after the «y»"
+        },
+        {
+          "fr": "Je veux que vous ayez le choix.",
+          "en": "I want you to have the choice.",
+          "note": "avoir: «ayez»"
+        },
+        {
+          "fr": "Il est important que les jeunes aillent voter.",
+          "en": "It is important that young people go and vote.",
+          "note": "aller: «aillent»"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Match each verb with its subjunctive.",
+      "pairs": [
+        {
+          "left": "aller",
+          "right": "qu'elle aille"
+        },
+        {
+          "left": "avoir",
+          "right": "qu'elle ait"
+        },
+        {
+          "left": "être",
+          "right": "qu'elle soit"
+        },
+        {
+          "left": "faire",
+          "right": "qu'elle fasse"
+        },
+        {
+          "left": "pouvoir",
+          "right": "qu'elle puisse"
+        },
+        {
+          "left": "savoir",
+          "right": "qu'elle sache"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Complete with the verb in the right form. Decide first: subjunctive or not?",
+      "sentence": "Beaucoup de parents veulent que l'école ___ plus tard.",
+      "answers": [
+        "finisse"
+      ],
+      "hint": "finir, in the present",
+      "why": "«Vouloir que» expresses a wish: subjunctive. «Ils finissent» gives «finiss-», then «-e»: «finisse»."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "Complete with the verb in the right form. Decide first: subjunctive or not?",
+      "sentence": "Bien que les grandes villes ___ un métro, beaucoup d'habitants gardent leur voiture.",
+      "answers": [
+        "aient"
+      ],
+      "hint": "avoir, in the present",
+      "why": "«Bien que» always takes the subjunctive. The plural of «avoir» is «aient»; the indicative «ont» is the usual mistake."
+    },
+    {
+      "id": "g3",
+      "type": "gap",
+      "prompt": "Complete with the verb in the right form. Decide first: subjunctive or not?",
+      "sentence": "Il faut ajouter des bancs pour que les personnes âgées ___ se reposer.",
+      "answers": [
+        "puissent"
+      ],
+      "hint": "pouvoir, in the present",
+      "why": "«Pour que» always takes the subjunctive. «Pouvoir» becomes «puiss-», and the plural subject adds «-ent»."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "Three traps to avoid",
+      "body": [
+        "Trap 1: the person who wishes or feels is also the one who acts. Then drop «que» and use the infinitive. Say «je veux partir», not «je veux que je parte». In the same way, when both parts have the same subject, «pour que» becomes «pour» and «avant que» becomes «avant de»: «je travaille pour réussir».",
+        "Trap 2: some expressions look like triggers but take the indicative. «Espérer que» looks like a wish, yet we say «j'espère que vous allez bien». «Il est probable que» and «parce que» also take the indicative. So does «après que» in careful French, unlike «avant que».",
+        "Trap 3: the negative turns certainty into doubt. «Je pense que c'est juste», but «je ne pense pas que ce soit juste». You may also hear the indicative after «je ne pense pas que», but the subjunctive is the safe choice in the exam. This pair is very useful in writing task 3 and speaking task 3: it lets you disagree politely.",
+        "At the end of this lesson you will speak for two minutes. In the exam, task 3 lasts 4 minutes 30."
+      ],
+      "examples": [
+        {
+          "fr": "Je ne crois pas que ce soit la meilleure solution.",
+          "en": "I don't think it is the best solution.",
+          "note": "doubt: subjunctive"
+        },
+        {
+          "fr": "Je suis venu ici pour étudier.",
+          "en": "I came here to study.",
+          "note": "same person: infinitive"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "Choose the words that complete the sentence.",
+      "context": "Je voudrais … de chez moi deux jours par semaine.",
+      "options": [
+        "travailler",
+        "que je travaille",
+        "que je travaillerais",
+        "de travailler"
+      ],
+      "answer": 0,
+      "why": "The same person wishes and works, so «vouloir» takes the infinitive, with no «que» and no «de» before it: «je voudrais travailler»."
+    },
+    {
+      "id": "g4",
+      "type": "gap",
+      "prompt": "Complete with the verb in the right form. Decide first: subjunctive or not?",
+      "sentence": "J'espère que vous ___ comprendre mon point de vue.",
+      "answers": [
+        "pouvez"
+      ],
+      "hint": "pouvoir, in the present",
+      "why": "«Espérer que» takes the indicative, unlike «vouloir que» or «souhaiter que». So «vous pouvez», not «vous puissiez»."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Build the sentence. It starts with the capital letter.",
+      "words": [
+        "Je ne crois pas",
+        "que",
+        "la voiture",
+        "soit",
+        "indispensable en ville"
+      ],
+      "en": "I don't think a car is essential in the city.",
+      "why": "«Je ne crois pas que» expresses doubt, so «être» is in the subjunctive: «soit»."
+    },
+    {
+      "id": "o2",
+      "type": "order",
+      "prompt": "Build the sentence. It starts with the capital letter.",
+      "words": [
+        "Il est essentiel",
+        "que",
+        "chaque enfant",
+        "apprenne",
+        "à nager"
+      ],
+      "en": "It is essential that every child learns to swim.",
+      "why": "«Il est essentiel que» is a judgement: subjunctive. «Ils apprennent» gives «apprenne»."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen and type the sentence.",
+      "text": "Il faut que nous fassions attention à notre santé.",
+      "en": "We must take care of our health."
+    },
+    {
+      "id": "s1",
+      "type": "speak",
+      "task": 3,
+      "prompt": "Selon vous, faut-il interdire le téléphone portable à l'école ? Donnez votre opinion et défendez-la.",
+      "prepSeconds": 0,
+      "seconds": 120,
+      "ideas": [
+        "Your position, with «il faut que» or «je ne pense pas que»",
+        "One reason, with «il est important que»",
+        "A short example from a school you know",
+        "The other side, then your answer to it",
+        "A close, with «pour que»"
+      ],
+      "modelAnswer": "À mon avis, il faut que l'école limite le téléphone, mais je ne pense pas qu'une interdiction totale soit la meilleure solution.\n\nD'abord, il est important que les élèves se concentrent. Quand un téléphone sonne, toute la classe perd le fil. Je voudrais donc que les appareils restent dans les sacs pendant les cours. Ensuite, la récréation doit rester un moment où les jeunes se parlent. Par exemple, dans l'école de ma nièce, à Moncton, on range les téléphones dans une boîte le matin. Au début, les élèves étaient fâchés. Maintenant, ils jouent de nouveau dehors.\n\nPar contre, je doute qu'une interdiction totale prépare les jeunes à la vie adulte. Le téléphone peut aussi être un bon outil, par exemple pour chercher un mot ou pour filmer une expérience de sciences. Il est donc normal que l'enseignant puisse l'autoriser de temps en temps.\n\nCertains parents ont peur que leur enfant soit difficile à joindre, et je les comprends. Il faut donc que l'école propose une solution, comme un téléphone au secrétariat.\n\nBien que cette règle demande un peu d'organisation, elle me semble juste. En résumé, je suis pour une limite claire, pour que les élèves apprennent mieux et qu'ils sachent aussi vivre sans écran."
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "Il faut que la situation change.",
+      "en": "The situation must change."
+    },
+    {
+      "fr": "Il est important que chacun puisse choisir.",
+      "en": "It is important that everyone can choose."
+    },
+    {
+      "fr": "Je ne pense pas que ce soit une bonne idée.",
+      "en": "I don't think it is a good idea."
+    },
+    {
+      "fr": "Je pense que c'est une bonne idée.",
+      "en": "I think it is a good idea."
+    },
+    {
+      "fr": "bien que ce soit difficile",
+      "en": "although it is difficult"
+    },
+    {
+      "fr": "pour que tout le monde y ait accès",
+      "en": "so that everyone has access to it"
+    },
+    {
+      "fr": "J'aimerais que les loyers soient plus bas.",
+      "en": "I would like rents to be lower."
+    },
+    {
+      "fr": "Je doute que cela suffise.",
+      "en": "I doubt that it is enough."
+    },
+    {
+      "fr": "J'espère que vous comprenez ma position.",
+      "en": "I hope you understand my position."
+    },
+    {
+      "fr": "avant qu'il soit trop tard",
+      "en": "before it is too late"
+    }
+  ]
+}

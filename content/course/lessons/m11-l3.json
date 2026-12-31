@@ -1,0 +1,383 @@
+{
+  "id": "m11-l3",
+  "minutes": 35,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "Four angles that give you ideas",
+      "body": [
+        "Many opinion questions touch daily life: work, the environment, technology, school, the city. You can't know the question in advance, but you can have a quick way to find ideas.",
+        "Go through four angles: money, time, health, other people. Two angles that support your view become your two reasons. An angle that supports the other side becomes the point you grant.",
+        "The examples show the four angles on one question: «Faut-il ouvrir les bibliothèques le dimanche ?» Don't learn whole speeches by heart, because they rarely fit the question you get. Learn words and ideas that you can move from one topic to another."
+      ],
+      "examples": [
+        {
+          "fr": "Cela coûte cher à la ville.",
+          "en": "It costs the city a lot.",
+          "note": "Money: a point to grant"
+        },
+        {
+          "fr": "Beaucoup de gens sont libres seulement le dimanche.",
+          "en": "Many people are free only on Sundays.",
+          "note": "Time"
+        },
+        {
+          "fr": "C'est un lieu calme où l'on se repose du bruit.",
+          "en": "It is a quiet place where you can rest from the noise.",
+          "note": "Health"
+        },
+        {
+          "fr": "Les gens du quartier s'y rencontrent.",
+          "en": "People from the neighbourhood meet there.",
+          "note": "Other people"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "The question is «Faut-il marcher davantage en ville ?» Which idea comes from the angle of money?",
+      "options": [
+        "On dépense moins en essence et en stationnement.",
+        "On respire mieux et on dort plus profondément.",
+        "On croise ses voisins et on prend des nouvelles.",
+        "On met plus longtemps pour rentrer chez soi."
+      ],
+      "answer": 0,
+      "why": "«On dépense moins» is about money. The others use health («on dort»), other people («ses voisins») and time («plus longtemps»)."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "Work, technology, environment",
+      "body": [
+        "Work: «Faut-il passer à la semaine de quatre jours ?» For: rested staff, fewer commutes, more time for the family. Against: longer days, and hard to organise in a shop or a hospital.",
+        "Technology: «Les réseaux sociaux nous rapprochent-ils vraiment ?» Yes: family abroad, people who share an interest. No: less time face to face, and people compare their lives.",
+        "Environment: «Les gestes de chacun suffisent-ils à protéger l'environnement ?» Yes: small actions add up, and shops follow their customers. No: companies and governments have more power.",
+        "Learn words inside sentences, like the ones below. Say each one aloud, then change one part so that it becomes true for you. You will record a short answer on work and on technology soon, and on the environment at the end of the lesson."
+      ],
+      "examples": [
+        {
+          "fr": "Je cherche un équilibre entre le travail et la vie privée.",
+          "en": "I am looking for a balance between work and private life.",
+          "note": "Work"
+        },
+        {
+          "fr": "Ma charge de travail a beaucoup augmenté.",
+          "en": "My workload has increased a lot.",
+          "note": "Work"
+        },
+        {
+          "fr": "Un congé permet de revenir plus motivé.",
+          "en": "Time off lets you come back more motivated.",
+          "note": "Work"
+        },
+        {
+          "fr": "Je garde le contact avec mes proches grâce à mon téléphone.",
+          "en": "I keep in touch with my family and close friends thanks to my phone.",
+          "note": "Technology"
+        },
+        {
+          "fr": "On partage ses données personnelles sans y penser.",
+          "en": "People share their personal data without thinking about it.",
+          "note": "Technology"
+        },
+        {
+          "fr": "Il faut lutter contre le gaspillage et réduire nos déchets.",
+          "en": "We must fight waste and cut down on our garbage.",
+          "note": "Environment"
+        },
+        {
+          "fr": "Le covoiturage permet de moins polluer.",
+          "en": "Carpooling makes it possible to pollute less.",
+          "note": "Environment"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Match each expression with its meaning.",
+      "pairs": [
+        {
+          "left": "la charge de travail",
+          "right": "tout ce qu'on doit faire dans son emploi"
+        },
+        {
+          "left": "un congé",
+          "right": "une période où l'on ne travaille pas"
+        },
+        {
+          "left": "les données personnelles",
+          "right": "le nom, l'adresse ou les photos de quelqu'un"
+        },
+        {
+          "left": "le gaspillage",
+          "right": "le fait de jeter ce qui peut encore servir"
+        },
+        {
+          "left": "le covoiturage",
+          "right": "un trajet à plusieurs dans la même voiture"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Topic: work. Complete the sentence with one word.",
+      "sentence": "Avec un horaire flexible, on trouve un meilleur ___ entre le travail et la vie privée.",
+      "answers": [
+        "équilibre"
+      ],
+      "hint": "The French for \"balance\"",
+      "why": "\"Work-life balance\" is «l'équilibre entre le travail et la vie privée». The noun is masculine: «un meilleur équilibre»."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Topic: the environment. Put the words in order.",
+      "words": [
+        "Les grandes entreprises",
+        "devraient",
+        "réduire",
+        "leurs emballages",
+        "en plastique"
+      ],
+      "en": "Large companies should cut down on their plastic packaging.",
+      "why": "«Devraient» is the conditional of «devoir»: a recommendation, softer than «doivent». An infinitive follows, «réduire»."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "The question is «Les réseaux sociaux nous rapprochent-ils vraiment ?» The speaker says no. Which answer supports that view?",
+      "options": [
+        "Non : à table, mes amis regardent leur téléphone au lieu de se parler.",
+        "Non : grâce à eux, je vois mes neveux de Dakar grandir chaque semaine.",
+        "Non : mon nouveau téléphone prend de meilleures photos que l'ancien.",
+        "Non : il en existe plusieurs, et chacun choisit celui qu'il préfère."
+      ],
+      "answer": 0,
+      "why": "«Au lieu de se parler» shows people who are further apart. Seeing the nephews grow up supports yes, although the sentence starts with «non». Photos and the choice of network don't answer the question."
+    },
+    {
+      "id": "l1",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Chez nous, dans une petite imprimerie de Moncton, on a essayé la semaine de quatre jours pendant six mois. J'étais contre, je l'avoue. Je pensais qu'on n'arriverait jamais à finir les commandes. En réalité, on a supprimé les réunions inutiles, et on livre toujours à temps. Pourtant, ce n'est pas ça qui m'a convaincue. C'est que plus personne ne cherche à partir. Avant, on perdait deux ou trois employés par an, et il fallait tout réexpliquer aux nouveaux. Les journées sont plus longues, c'est vrai, et le jeudi soir, je suis épuisée. Mais je ne reviendrais pas en arrière."
+        }
+      ],
+      "question": "Qu'est-ce qui a surtout convaincu cette femme ?",
+      "options": [
+        "Les employés restent dans l'entreprise.",
+        "Les commandes sont livrées plus vite.",
+        "Les journées de travail sont plus courtes.",
+        "Les réunions sont devenues plus utiles."
+      ],
+      "answer": 0,
+      "why": "After «ce n'est pas ça qui m'a convaincue», she gives the real reason: «plus personne ne cherche à partir». Orders are on time as before, not faster, and the days are longer."
+    },
+    {
+      "id": "s4",
+      "type": "speak",
+      "task": 3,
+      "prompt": "Faut-il passer à la semaine de quatre jours ?",
+      "prepSeconds": 0,
+      "seconds": 60,
+      "ideas": [
+        "Position: for every job, or only for some?",
+        "Reason 1: rest, with someone you know as an example",
+        "Reason 2: time for private life",
+        "Grant: shops and hospitals, then answer the point",
+        "Close: what you would choose"
+      ],
+      "modelAnswer": "Oui, à mon avis, la semaine de quatre jours est une bonne idée dans beaucoup de métiers. D'abord, un employé reposé travaille mieux. Ma cousine, par exemple, est comptable à Regina. Depuis qu'elle a son vendredi libre, elle fait moins d'erreurs et elle revient motivée le lundi. Ensuite, on gagne du temps pour sa vie privée. On peut voir ses enfants, faire du sport ou aller chez le dentiste sans demander un congé. Certes, c'est plus difficile à organiser dans un hôpital ou un magasin. Cependant, les équipes peuvent se relayer pour que le service reste ouvert toute la semaine. Voilà pourquoi, si mon employeur me proposait cet horaire, j'accepterais tout de suite."
+    },
+    {
+      "id": "s5",
+      "type": "speak",
+      "task": 3,
+      "prompt": "Les réseaux sociaux nous rapprochent-ils vraiment ?",
+      "prepSeconds": 0,
+      "seconds": 60,
+      "ideas": [
+        "Position: yes, no, or it depends how we use them",
+        "Reason 1: family far away, with an example",
+        "Reason 2: people who share an interest",
+        "Grant: less time face to face, then answer the point",
+        "Close: your position in new words"
+      ],
+      "modelAnswer": "Je dirais que oui, si on les utilise bien. D'abord, ils permettent de garder le contact avec des proches qui vivent loin. Mes parents, par exemple, habitent à Casablanca. Grâce aux photos et aux appels vidéo, ils voient grandir leur petite-fille presque chaque jour. Ensuite, on rencontre des gens qui partagent nos intérêts. Moi, j'ai trouvé mon groupe de randonnée en ligne, et nous marchons ensemble tous les dimanches. Il est vrai que certaines personnes regardent leur écran au lieu de parler à leurs amis. Cependant, je ne pense pas que ce soit la faute des réseaux : cela dépend de nos habitudes. En somme, un bon réseau social nous donne envie de nous voir en personne."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "School and city life",
+      "body": [
+        "School: «Faut-il supprimer les notes à l'école ?» For: less stress, and comments say more than a number. Against: grades are clear for parents, and some students like the challenge.",
+        "City life: «Vaut-il mieux vivre en ville ou à la campagne ?» City: services, jobs, culture, no need for a car. Country: calm, space, cheaper housing, neighbours who know each other.",
+        "After each recording, write down three words that you were missing, look them up and say them in a sentence. This short list, made from your own ideas, is the vocabulary you will need most."
+      ],
+      "examples": [
+        {
+          "fr": "Les notes créent de la pression chez certains élèves.",
+          "en": "Grades create pressure for some students.",
+          "note": "School"
+        },
+        {
+          "fr": "L'école doit donner les mêmes chances à tous.",
+          "en": "School must give everyone the same chances.",
+          "note": "School"
+        },
+        {
+          "fr": "Un enfant a besoin d'encouragements pour progresser.",
+          "en": "A child needs encouragement to make progress.",
+          "note": "School"
+        },
+        {
+          "fr": "En ville, tous les services sont à proximité.",
+          "en": "In the city, all services are close by.",
+          "note": "City"
+        },
+        {
+          "fr": "Le coût de la vie est plus élevé dans les grandes villes.",
+          "en": "The cost of living is higher in big cities.",
+          "note": "City"
+        },
+        {
+          "fr": "À la campagne, on a plus d'espace et moins de bruit.",
+          "en": "In the country, you have more space and less noise.",
+          "note": "City"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "Which idea would you use to argue that schools should keep grades?",
+      "options": [
+        "Les notes montrent clairement aux parents où en est leur enfant.",
+        "Les notes découragent les élèves qui progressent plus lentement.",
+        "Un commentaire précis aide davantage l'élève qu'un simple chiffre.",
+        "Sans évaluation chiffrée, les élèves osent davantage poser des questions."
+      ],
+      "answer": 0,
+      "why": "«Montrent clairement aux parents» gives a use for grades. The others speak against them: they discourage, they say less than a comment, and students are freer without them."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "Topic: city life. Complete the sentence with one word.",
+      "sentence": "Le ___ de la vie est plus élevé à Vancouver que dans un petit village.",
+      "answers": [
+        "coût",
+        "cout",
+        "prix"
+      ],
+      "hint": "What you pay for rent, food and transport",
+      "why": "\"The cost of living\" is «le coût de la vie», the phrase to learn. «Le prix de la vie» is also accepted here. The usual spelling has a circumflex, «coût»; the 1990 spelling «cout» is correct too."
+    },
+    {
+      "id": "s1",
+      "type": "speak",
+      "task": 3,
+      "prompt": "Faut-il supprimer les notes à l'école ?",
+      "prepSeconds": 0,
+      "seconds": 90,
+      "ideas": [
+        "Position: at every age, or only for young children?",
+        "Pressure and stress, with a child you know as an example",
+        "What a comment says that a number doesn't",
+        "Grant: parents understand grades easily",
+        "Close: what you would do first"
+      ],
+      "modelAnswer": "À l'école primaire, oui, je pense qu'il faudrait supprimer les notes. Au secondaire, c'est différent, et je garderais un système plus classique.\n\nD'abord, les notes créent beaucoup de pression chez les plus jeunes. Mon neveu, qui a huit ans, pleurait le dimanche soir parce qu'il avait peur des évaluations de mathématiques. L'année suivante, son enseignante a remplacé les notes par des commentaires. Il a recommencé à poser des questions, et il a progressé.\n\nEnsuite, un chiffre n'explique rien. Si un élève reçoit cinq sur dix, il sait qu'il a mal réussi, mais il ne sait pas quoi travailler. En revanche, une phrase comme « tu as compris la méthode, mais fais attention aux calculs » lui donne une direction.\n\nBien sûr, certains parents aiment les notes parce qu'elles sont faciles à comprendre, et c'est normal. Cependant, une courte rencontre avec l'enseignante leur en dirait bien plus.\n\nVoilà pourquoi je commencerais sans notes au primaire, pour que les enfants aient d'abord envie d'apprendre."
+    },
+    {
+      "id": "s2",
+      "type": "speak",
+      "task": 3,
+      "prompt": "Les gestes de chacun suffisent-ils à protéger l'environnement ?",
+      "prepSeconds": 0,
+      "seconds": 120,
+      "ideas": [
+        "Position: yes, no, or not alone",
+        "Reason 1: what you can't do because of where you live",
+        "Reason 2: what companies decide, such as packaging",
+        "Grant: small actions add up",
+        "Turn: who else must act",
+        "Close: citizens, companies, governments"
+      ],
+      "modelAnswer": "Non, à mon avis, les gestes de chacun ne suffisent pas, mais ils restent indispensables.\n\nLa première raison, c'est que nos choix dépendent souvent de ce qui existe autour de nous. Moi, par exemple, je voudrais bien laisser ma voiture au garage. Or, j'habite en banlieue de Halifax, et l'arrêt d'autobus le plus proche est à vingt minutes de marche. En janvier, avec deux enfants, ce n'est pas réaliste. Si la ville ajoutait une ligne, des centaines de personnes pourraient changer leurs habitudes en même temps.\n\nLa deuxième raison, c'est que les entreprises décident de ce qu'on trouve dans les magasins. Je peux trier mes déchets avec soin, mais si chaque fruit est vendu dans du plastique, ma poubelle sera toujours pleine. Une loi sur les emballages aurait donc beaucoup plus d'effet que mes efforts seuls.\n\nIl est vrai que les petits gestes s'additionnent. Quand beaucoup de clients refusent un produit, le magasin finit par changer. Et puis, un enfant qui voit ses parents réparer un vélo apprend à ne pas jeter. Je continue donc à faire ma part. Cependant, ces gestes ne doivent pas servir d'excuse à ceux qui polluent le plus.\n\nEn somme, il faut que chacun agisse à son niveau : les citoyens, les entreprises et les gouvernements. C'est seulement ensemble qu'on obtiendra des résultats durables."
+    },
+    {
+      "id": "s3",
+      "type": "speak",
+      "task": 3,
+      "prompt": "À votre avis, vaut-il mieux vivre en ville ou à la campagne ?",
+      "prepSeconds": 0,
+      "seconds": 120,
+      "ideas": [
+        "Position: choose one, perhaps for one stage of life",
+        "Reason 1: services and transport, with your daily routine",
+        "Reason 2: people, work and activities, with an example",
+        "Grant: what the other place does better",
+        "Answer the point: how you find a balance",
+        "Close: today, and perhaps later in life"
+      ],
+      "modelAnswer": "Pour ma part, je préfère vivre en ville, du moins à cette étape de ma vie.\n\nMa première raison est très concrète : tout est proche. Je vais au travail à pied, l'épicerie est au coin de la rue et la clinique se trouve à deux stations de métro. Je n'ai pas besoin de voiture, et cela change mon budget. Quand j'habitais dans un village, au contraire, il fallait conduire pour tout, même pour acheter du pain.\n\nEnsuite, la ville offre des rencontres et des occasions qu'on trouve plus difficilement ailleurs. Par exemple, je me suis inscrite à une chorale de quartier dès mon arrivée. J'y ai rencontré des gens d'une dizaine de pays, et c'est grâce à l'un d'eux que j'ai trouvé mon emploi actuel.\n\nCertes, la campagne a de vrais avantages. On y respire mieux, on a plus d'espace et les maisons coûtent souvent moins cher. Bien que j'aime la ville, le bruit me pèse parfois. Cela dit, on peut trouver un équilibre. J'habite près d'un grand parc, et je quitte la ville une fin de semaine par mois.\n\nAu fond, il n'y a pas une seule bonne réponse pour toute la vie. Plus tard, j'aurai peut-être envie d'un jardin et de silence. Mais pour le moment, si je devais choisir de nouveau, je choisirais la ville sans hésiter."
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "un équilibre entre le travail et la vie privée",
+      "en": "a balance between work and private life"
+    },
+    {
+      "fr": "la charge de travail",
+      "en": "the workload"
+    },
+    {
+      "fr": "garder le contact avec ses proches",
+      "en": "to keep in touch with family and close friends"
+    },
+    {
+      "fr": "protéger ses données personnelles",
+      "en": "to protect one's personal data"
+    },
+    {
+      "fr": "lutter contre le gaspillage",
+      "en": "to fight waste"
+    },
+    {
+      "fr": "réduire ses déchets",
+      "en": "to cut down on one's garbage"
+    },
+    {
+      "fr": "trier ses déchets",
+      "en": "to sort one's garbage for recycling"
+    },
+    {
+      "fr": "donner les mêmes chances à tous",
+      "en": "to give everyone the same chances"
+    },
+    {
+      "fr": "avoir besoin d'encouragements",
+      "en": "to need encouragement"
+    },
+    {
+      "fr": "avoir tous les services à proximité",
+      "en": "to have all services close by"
+    },
+    {
+      "fr": "le coût de la vie",
+      "en": "the cost of living"
+    },
+    {
+      "fr": "gagner du temps",
+      "en": "to save time"
+    }
+  ]
+}

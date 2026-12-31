@@ -1,0 +1,339 @@
+{
+  "id": "m11-l2",
+  "minutes": 30,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "Grant a point, then turn",
+      "body": [
+        "When you admit that the other side has a point, your own view sounds more solid, not weaker. It shows that you have looked at the whole question. This is step 5 of the skeleton.",
+        "It has two halves. First, grant one precise point: «Il est vrai que…», «Certes, …», «Je reconnais que…». Then turn with a short word or phrase: «mais», «cependant», «pourtant» or «cela dit».",
+        "These openers take the ordinary form of the verb, the indicative, so they are safe when you speak fast. «Bien que» does the same job in one sentence, but it needs the subjunctive: «bien que ce soit cher».",
+        "The second half matters most. Always finish on your own side, so that your position stays clear."
+      ],
+      "examples": [
+        {
+          "fr": "Il est vrai que l'autobus est parfois en retard, mais il coûte bien moins cher qu'une voiture.",
+          "en": "It is true that the bus is sometimes late, but it costs far less than a car."
+        },
+        {
+          "fr": "Certes, ce choix demande des efforts. Cependant, les résultats sont là.",
+          "en": "Admittedly, this choice takes effort. However, the results are there."
+        },
+        {
+          "fr": "Je reconnais que ce n'est pas facile. Pourtant, c'est possible.",
+          "en": "I admit that it isn't easy. Yet it is possible."
+        },
+        {
+          "fr": "C'est un bon argument. Cela dit, il ne me convainc pas tout à fait.",
+          "en": "That is a good argument. That said, it doesn't quite convince me."
+        },
+        {
+          "fr": "Bien que ce soit plus long, je préfère prendre le train.",
+          "en": "Although it takes longer, I prefer to take the train."
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Grant a point. Complete the phrase with one word.",
+      "sentence": "Il est ___ que les hivers sont longs ici, mais on s'y habitue vite.",
+      "answers": [
+        "vrai"
+      ],
+      "hint": "The opposite of «faux»",
+      "why": "«Il est vrai que» grants a point and is followed by the indicative, here «sont». The turn comes with «mais»."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Put the words in order to grant a point and turn.",
+      "words": [
+        "Je reconnais que",
+        "les travaux",
+        "coûtent cher",
+        "mais cet argent",
+        "profite",
+        "à toute la ville"
+      ],
+      "en": "I admit that the construction work is expensive, but this money benefits the whole city.",
+      "why": "«Je reconnais que» grants the point, «mais» turns. The verbs show who does what: «les travaux coûtent», «cet argent profite»."
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "The speaker wants museums to be free. Which sentence grants a point and still defends that view?",
+      "options": [
+        "Certes, la gratuité coûte cher à la ville, mais elle ouvre la culture à tous.",
+        "Certes, la gratuité ouvre la culture à tous, mais elle coûte cher à la ville.",
+        "Certes, la gratuité coûte cher à la ville, et en plus les musées sont déjà pleins.",
+        "Certes, la gratuité est une idée intéressante, mais je connais mal les musées."
+      ],
+      "answer": 0,
+      "why": "What comes after «mais» is what you defend. Here it is «elle ouvre la culture à tous», a reason for free museums. When «elle coûte cher» comes after «mais», the cost wins."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "Four ways to answer a point",
+      "body": [
+        "Your turn must answer the point you have granted, not another one. Four answers work with almost any objection.",
+        "Limit it: it is true, but only sometimes. Weigh it: it is true, but something else matters more. Solve it: it is true, but there is a solution. Compare it: it is true, but the other choice has the same problem.",
+        "Below, the objection is always the same: «Le vélo, c'est dangereux en ville.» When you speak, choose the first answer that comes to you. One is enough."
+      ],
+      "examples": [
+        {
+          "fr": "C'est vrai sur les grands boulevards, mais pas dans les rues calmes.",
+          "en": "That is true on the main boulevards, but not on quiet streets.",
+          "note": "Limit it"
+        },
+        {
+          "fr": "Il y a un risque, mais l'essentiel, pour moi, c'est de bouger tous les jours.",
+          "en": "There is a risk, but for me, the main thing is to move every day.",
+          "note": "Weigh it"
+        },
+        {
+          "fr": "C'est vrai, mais il suffit de construire de vraies pistes cyclables.",
+          "en": "That is true, but all it takes is building proper bike paths.",
+          "note": "Solve it"
+        },
+        {
+          "fr": "C'est vrai, mais la voiture aussi cause des accidents.",
+          "en": "That is true, but cars cause accidents too.",
+          "note": "Compare it"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Match each objection with the reply that answers it.",
+      "pairs": [
+        {
+          "left": "Les cours du soir fatiguent les adultes.",
+          "right": "Oui, mais deux soirs par semaine suffisent."
+        },
+        {
+          "left": "Un chien coûte cher.",
+          "right": "Oui, mais sa compagnie n'a pas de prix."
+        },
+        {
+          "left": "Les vêtements de qualité sont plus chers.",
+          "right": "Oui, mais on les garde bien plus longtemps."
+        },
+        {
+          "left": "Les enfants s'ennuient au musée.",
+          "right": "Oui, mais certaines visites sont conçues comme un jeu."
+        },
+        {
+          "left": "Le train est plus lent que l'avion.",
+          "right": "Oui, mais on peut y travailler pendant le trajet."
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "You defend online courses. Which reply answers this objection?",
+      "context": "Les cours en ligne, c'est moins efficace : on est seul devant son écran.",
+      "options": [
+        "Ce n'est pas toujours le cas : beaucoup de cours prévoient des échanges en petit groupe.",
+        "Je ne suis pas d'accord : les cours en ligne commencent souvent à dix-huit heures.",
+        "C'est possible, mais les ordinateurs coûtent moins cher qu'il y a quelques années.",
+        "Vous avez raison, et c'est pour cela que je préfère suivre mes cours en classe."
+      ],
+      "answer": 0,
+      "why": "The objection is about being alone. «Des échanges en petit groupe» answers that very point and limits it with «pas toujours». Timetables and prices are other subjects, and «vous avez raison… je préfère suivre mes cours en classe» changes sides."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "Turn after a granted point. Complete the sentence with a phrase that means \"all the same\".",
+      "sentence": "C'est un peu cher, mais ça vaut ___ la peine.",
+      "answers": [
+        "quand même",
+        "tout de même",
+        "malgré tout"
+      ],
+      "hint": "Two or three words. The most common phrase starts with the French for \"when\".",
+      "why": "«Quand même» means \"all the same\" and is very common in speech. «Tout de même» and «malgré tout» are also correct. The phrase goes after the verb: «ça vaut quand même la peine»."
+    },
+    {
+      "id": "l1",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "On me demande souvent si la colocation est une bonne solution à mon âge. J'ai quarante-deux ans, et je réponds oui sans hésiter. D'abord, je partage le loyer, et je peux donc vivre près du centre. Ensuite, il y a toujours quelqu'un à qui parler le soir. Je reconnais que la cuisine est rarement propre, et ça m'agace. Cela dit, nous avons fait un tableau avec les tâches de chacun, et les choses vont déjà mieux. Pour rien au monde je ne retournerais vivre seul dans un studio."
+        }
+      ],
+      "question": "Quel inconvénient cet homme reconnaît-il ?",
+      "options": [
+        "Le ménage est mal fait dans la cuisine.",
+        "Le loyer reste trop élevé pour son budget.",
+        "Il se sent souvent seul le soir.",
+        "Son logement est loin du centre-ville."
+      ],
+      "answer": 0,
+      "why": "«Je reconnais que» opens the granted point: «la cuisine est rarement propre». The rent, the company in the evening and the location are his reasons for sharing a home."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "Disagree politely, and stay on your side",
+      "body": [
+        "Disagree with the idea, not with the person: «Je ne suis pas tout à fait d'accord», «Je vois les choses autrement», «Je ne partage pas cet avis». Then give a reason at once.",
+        "Grant something small: one case, one group of people, one moment. If you grant the heart of your view, you have changed sides, and your close will no longer fit.",
+        "If someone makes a point you can't answer, don't fight it. Grant it, then go back to your strongest reason: «Vous avez raison sur ce point. Cela dit, …»"
+      ],
+      "examples": [
+        {
+          "fr": "Je vois les choses autrement.",
+          "en": "I see things differently."
+        },
+        {
+          "fr": "Je ne partage pas tout à fait cet avis.",
+          "en": "I don't quite share that opinion."
+        },
+        {
+          "fr": "C'est peut-être vrai pour certains, mais pas pour la majorité.",
+          "en": "That may be true for some, but not for the majority."
+        },
+        {
+          "fr": "Vous avez raison sur ce point. Cela dit, ma position reste la même.",
+          "en": "You are right on that point. That said, my position stays the same."
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "Someone says that young people no longer read. Which reply disagrees politely and gives a reason?",
+      "options": [
+        "Je vois les choses autrement : ils lisent beaucoup, mais souvent sur leur téléphone.",
+        "C'est n'importe quoi : vous ne connaissez pas du tout les jeunes d'aujourd'hui.",
+        "Vous avez tout à fait raison : les jeunes passent trop de temps devant les écrans.",
+        "Je ne sais pas trop : c'est une question difficile, et chacun a son avis."
+      ],
+      "answer": 0,
+      "why": "«Je vois les choses autrement» disagrees with the idea, and «ils lisent beaucoup» gives the reason. «Vous ne connaissez pas du tout les jeunes» attacks the person, «vous avez tout à fait raison» changes sides, and «je ne sais pas trop» takes no position."
+    },
+    {
+      "id": "g3",
+      "type": "gap",
+      "prompt": "Say \"you are right\" about one point. Complete the sentence with one word.",
+      "sentence": "Vous avez ___ sur ce point. Cela dit, je ne change pas d'avis.",
+      "answers": [
+        "raison"
+      ],
+      "why": "\"To be right\" is «avoir raison», with «avoir» and no article. «Sur ce point» limits what you grant."
+    },
+    {
+      "id": "o2",
+      "type": "order",
+      "prompt": "Put the words in order to admit a problem and give a solution.",
+      "words": [
+        "Ce problème",
+        "existe",
+        "mais",
+        "il suffit",
+        "de mieux informer",
+        "les familles"
+      ],
+      "en": "This problem exists, but all it takes is to inform families better.",
+      "why": "«Il suffit de» is followed by an infinitive. «Mieux» goes before the infinitive: «de mieux informer»."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen, then type the sentence you hear.",
+      "text": "Je comprends votre point de vue, mais je ne le partage pas.",
+      "en": "I understand your point of view, but I don't share it."
+    },
+    {
+      "id": "s1",
+      "type": "speak",
+      "task": 3,
+      "prompt": "Certains disent que le télétravail isole les employés. Êtes-vous d'accord ?",
+      "prepSeconds": 0,
+      "seconds": 90,
+      "ideas": [
+        "Position: agree, disagree or partly",
+        "One reason with an example: time, family, your own job",
+        "Grant: who can feel alone, and when",
+        "Answer the point: limit it, weigh it, solve it or compare it",
+        "Close on your own side"
+      ],
+      "modelAnswer": "Je ne suis pas tout à fait d'accord. Pour ma part, je pense que le télétravail peut même rapprocher les gens, à condition qu'il soit bien organisé.\n\nD'abord, quand on travaille chez soi, on gagne du temps pour ses proches. Moi, je passais presque deux heures par jour dans l'autobus. Aujourd'hui, je vais chercher ma fille à l'école, et je connais enfin les autres parents du quartier.\n\nCertes, certaines personnes se sentent seules, surtout quand elles viennent de s'installer dans une ville. Je l'ai vu avec un collègue de Calgary, qui ne parlait à personne pendant la journée. Cependant, il existe une solution assez simple : il suffit de prévoir un ou deux jours au bureau chaque semaine, pour que chacun puisse voir ses collègues. C'est ce que notre équipe a choisi. Le mardi, on se retrouve, on mange ensemble et on règle les questions difficiles. Depuis, ce collègue va beaucoup mieux.\n\nEn somme, ce n'est pas le télétravail qui isole, c'est le manque de contact. Avec un bon équilibre, on peut travailler chez soi et garder une vraie vie d'équipe."
+    },
+    {
+      "id": "s2",
+      "type": "speak",
+      "task": 3,
+      "prompt": "Faut-il rendre les transports en commun gratuits pour tous ?",
+      "prepSeconds": 0,
+      "seconds": 180,
+      "ideas": [
+        "Position: for, against, or for some people only",
+        "Reason 1: the family budget, with someone you know as an example",
+        "Reason 2: traffic, noise and air, with a place as an example",
+        "Grant: someone has to pay",
+        "Answer the point: who could travel free first",
+        "Close: what you would vote for"
+      ],
+      "modelAnswer": "Oui, je suis favorable à la gratuité des transports en commun, et je vais vous expliquer pourquoi.\n\nMa première raison, c'est la justice. Pour beaucoup de familles, le transport est une grosse dépense, après le loyer et l'épicerie. Or, sans autobus ni métro, elles ne peuvent pas aller travailler, étudier ou se faire soigner. Prenons l'exemple de ma voisine. Elle élève seule deux adolescents et elle travaille dans deux résidences pour personnes âgées, à l'autre bout de la ville. Chaque mois, elle achète trois abonnements. Si le transport était gratuit, elle pourrait payer une activité sportive à ses enfants. Pour elle, ce ne serait pas un détail, ce serait un vrai changement.\n\nLa deuxième raison concerne la ville elle-même. Quand l'autobus est gratuit, on hésite moins à laisser sa voiture à la maison. S'il y a moins de voitures, il y a moins de bruit, moins de bouchons et un air plus propre. Même les automobilistes y gagnent, puisqu'ils avancent plus vite. Dans la ville où j'ai grandi, les transports étaient gratuits pendant le festival d'été. On voyait tout de suite la différence : les rues étaient calmes et les terrasses étaient pleines.\n\nJe reconnais que la gratuité a un prix. Les chauffeurs, l'entretien, les nouveaux autobus, tout cela coûte cher. On peut aussi me répondre qu'il vaudrait mieux améliorer le service avant de supprimer les billets. C'est un argument sérieux, car un autobus gratuit qui ne passe jamais ne sert à personne. Cependant, les deux ne s'opposent pas. Il faudrait que la ville commence par les jeunes, les aînés et les personnes à faible revenu, puis qu'elle élargisse la mesure petit à petit. De cette façon, la ville aurait le temps d'acheter des autobus et de trouver l'argent nécessaire.\n\nEn conclusion, je crois que le transport est un service essentiel, comme l'école ou la bibliothèque. Tout le monde en profite, même les gens qui ne l'utilisent pas. C'est pourquoi, si ma ville proposait la gratuité demain, je voterais pour, sans hésiter."
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "Il est vrai que c'est cher, mais ça vaut la peine.",
+      "en": "It is true that it is expensive, but it is worth it."
+    },
+    {
+      "fr": "Certes, ce n'est pas facile.",
+      "en": "Admittedly, it isn't easy."
+    },
+    {
+      "fr": "Je reconnais que ce problème existe.",
+      "en": "I admit that this problem exists."
+    },
+    {
+      "fr": "Cela dit, ma position reste la même.",
+      "en": "That said, my position stays the same."
+    },
+    {
+      "fr": "Ce n'est pas toujours le cas.",
+      "en": "That is not always the case."
+    },
+    {
+      "fr": "L'essentiel, pour moi, c'est la santé.",
+      "en": "For me, the main thing is health."
+    },
+    {
+      "fr": "Il suffit de mieux informer les gens.",
+      "en": "All it takes is to inform people better."
+    },
+    {
+      "fr": "Vous avez raison sur ce point.",
+      "en": "You are right on that point."
+    },
+    {
+      "fr": "Je vois les choses autrement.",
+      "en": "I see things differently."
+    },
+    {
+      "fr": "Je ne suis pas tout à fait d'accord.",
+      "en": "I don't quite agree."
+    },
+    {
+      "fr": "On peut me répondre que cela coûte cher.",
+      "en": "People may answer that it costs a lot."
+    },
+    {
+      "fr": "Bien que ce soit cher, c'est utile.",
+      "en": "Although it is expensive, it is useful."
+    }
+  ]
+}

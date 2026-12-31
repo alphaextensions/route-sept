@@ -1,0 +1,202 @@
+{
+  "id": "m12-check",
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Say how far you have got in the paper.",
+      "sentence": "J'en suis ___ la question vingt, donc je suis dans les temps.",
+      "answers": [
+        "à"
+      ],
+      "why": "«En être à» + a point says how far you have got: «j'en suis à la question vingt». «Je suis dans les temps» means that you are on schedule."
+    },
+    {
+      "id": "l1",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Bonjour, vous êtes bien au service des inscriptions du centre communautaire Laurier. En raison d'une panne informatique, nous ne pouvons pas traiter les demandes en ligne aujourd'hui. Les dossiers déjà envoyés ne sont pas perdus : ils seront étudiés dès demain matin. Si vous n'avez pas encore envoyé le vôtre, vous pouvez le déposer au comptoir jusqu'à dix-huit heures ou patienter jusqu'à demain. Il n'est pas nécessaire de laisser un message."
+        }
+      ],
+      "question": "Que doivent faire les personnes qui ont déjà envoyé leur dossier ?",
+      "options": [
+        "Attendre sans rien faire de plus",
+        "Renvoyer leur dossier dès demain",
+        "Déposer une copie au comptoir",
+        "Laisser un message au service"
+      ],
+      "answer": 0,
+      "why": "Files already sent «ne sont pas perdus : ils seront étudiés dès demain matin», so there is nothing to do. The counter is for people who have not sent theirs yet."
+    },
+    {
+      "id": "r1",
+      "type": "read",
+      "kind": "Chronique",
+      "text": "Répondre tout de suite ?\n\nUn courriel arrive, et déjà on se sent en faute. Dans bien des bureaux, la rapidité est devenue une preuve de sérieux : celui qui répond en cinq minutes passe pour un collègue engagé, celui qui attend le lendemain, pour quelqu'un de négligent. J'ai longtemps joué à ce jeu, et j'étais même assez fière de mes réflexes.\n\nPuis j'ai relu mes réponses. Elles étaient rapides, certes, mais souvent incomplètes ; il fallait deux ou trois messages de plus pour réparer ce que le premier avait oublié. Je gagnais cinq minutes le matin et j'en perdais trente l'après-midi, sans compter le temps de mes collègues.\n\nDepuis, je lis mes messages deux fois par jour et je réponds à tête reposée. Certains s'impatientent, c'est vrai. La plupart, toutefois, ont cessé de m'écrire trois fois pour la même question.",
+      "question": "Que défend l'auteure de ce texte ?",
+      "options": [
+        "Des réponses moins rapides, mais plus complètes",
+        "Des messages plus courts entre les collègues",
+        "Des après-midi de travail sans aucun courriel",
+        "Des réponses immédiates pour chaque message"
+      ],
+      "answer": 0,
+      "why": "Her fast answers were «souvent incomplètes», so she now replies «à tête reposée», twice a day. The immediate reply is the habit she gave up."
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "Speaking task 3, no preparation. The question is «Faut-il interdire les téléphones à l'école ?». Which start gives you a position and a plan?",
+      "options": [
+        "Je pense que oui, et je vous donnerai deux raisons.",
+        "C'est une question que beaucoup de gens se posent.",
+        "Le téléphone a été inventé il y a déjà longtemps.",
+        "Il y a des gens pour, et il y a des gens contre."
+      ],
+      "answer": 0,
+      "why": "«Je pense que oui» is the position and «deux raisons» is the plan. The other three delay your answer, and time is short."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Put the words in order to start a comparison in writing task 3.",
+      "words": [
+        "Les deux auteurs",
+        "ne",
+        "partagent",
+        "pas",
+        "le même",
+        "avis"
+      ],
+      "en": "The two authors don't share the same opinion.",
+      "why": "«Ne… pas» goes around the verb: «ne partagent pas». «Partager le même avis» is a ready-made way to report agreement or disagreement."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "Finish the comparison of the two documents with the word that answers «le premier».",
+      "sentence": "Le premier auteur est favorable au projet ; le ___, au contraire, s'y oppose.",
+      "answers": [
+        "second",
+        "deuxième"
+      ],
+      "why": "After «le premier», «le second» or «le deuxième» points to the other author without repeating the noun. It is masculine singular, like «auteur»."
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "It is the week of the exam. Match each situation to the best action.",
+      "pairs": [
+        {
+          "left": "Je ne sais plus à quelle heure me présenter.",
+          "right": "Relire la convocation"
+        },
+        {
+          "left": "On me demande qui je suis.",
+          "right": "Montrer une pièce d'identité"
+        },
+        {
+          "left": "J'ignore combien de temps dure le trajet.",
+          "right": "Faire le chemin à l'avance"
+        },
+        {
+          "left": "L'enregistrement commence, mais je n'entends rien.",
+          "right": "Prévenir le surveillant"
+        },
+        {
+          "left": "C'est la veille et je me sens fatigué.",
+          "right": "Se coucher tôt"
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Il te reste cinq jours. Tu fais encore des épreuves complètes ?"
+        },
+        {
+          "voice": "F",
+          "text": "J'en ai fait une hier, la dernière. Elle s'est bien passée, d'ailleurs."
+        },
+        {
+          "voice": "M",
+          "text": "Alors pourquoi t'arrêter ?"
+        },
+        {
+          "voice": "F",
+          "text": "Parce que mes erreurs sont toujours les mêmes : les chiffres à l'oral et les pronoms à l'écrit. Je préfère y passer vingt minutes par jour et arriver reposée."
+        },
+        {
+          "voice": "M",
+          "text": "Moi, à ta place, j'aurais peur de perdre le rythme."
+        },
+        {
+          "voice": "F",
+          "text": "J'y ai pensé. Je garde un petit exercice minuté chaque matin."
+        }
+      ],
+      "question": "Comment la femme organise-t-elle ses derniers jours ?",
+      "options": [
+        "Elle travaille ses points faibles en courtes séances.",
+        "Elle refait une épreuve complète tous les matins.",
+        "Elle se repose et ne fait plus aucun exercice.",
+        "Elle étudie des points de grammaire nouveaux."
+      ],
+      "answer": 0,
+      "why": "She spends «vingt minutes par jour» on mistakes that are «toujours les mêmes». The full paper was «la dernière», and she keeps one short timed exercise."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "You ask for directions at the test centre. Type the answer.",
+      "text": "La salle d'examen se trouve au bout du couloir, à gauche.",
+      "en": "The exam room is at the end of the hall, on the left."
+    },
+    {
+      "id": "r2",
+      "type": "read",
+      "kind": "Courriel",
+      "text": "Bonjour Mei,\n\nMerci de m'avoir transmis tes résultats. Tu me demandes s'il faut reprendre les quatre compétences. À mon avis, non. Tu as atteint ton objectif en lecture, en expression écrite et en expression orale ; un peu de pratique chaque semaine suffira pour ne pas perdre ces acquis.\n\nEn revanche, la compréhension orale te résiste encore. Tu me dis que tu manques de vocabulaire, mais j'en doute : quand je te donne la transcription, tu comprends tout. Ce sont plutôt les mots enchaînés, à vitesse normale, que tu ne reconnais pas. Des listes de mots n'y changeront rien.\n\nJe te propose donc un exercice de dix minutes par jour. Écoute un court extrait sans le texte, note ce que tu as saisi, puis vérifie avec la transcription. On en reparle dans trois semaines.\n\nBien à toi,\nLaurence",
+      "question": "D'après Laurence, d'où vient la difficulté de Mei ?",
+      "options": [
+        "Elle reconnaît mal les mots à l'écoute.",
+        "Elle connaît trop peu de mots en français.",
+        "Elle ne s'exerce pas assez souvent.",
+        "Elle lit trop lentement les transcriptions."
+      ],
+      "answer": 0,
+      "why": "The problem is «les mots enchaînés, à vitesse normale». Mei blames her vocabulary, but Laurence answers «j'en doute», because with the transcript «tu comprends tout»."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "Sami's goal is NCLC 7 in each skill. What is the most useful plan for his next month?",
+      "context": "Sami dépasse son objectif en compréhension écrite. Il l'atteint en compréhension orale et en expression écrite, mais il est encore en dessous en expression orale.",
+      "options": [
+        "Parler tous les jours et entretenir le reste",
+        "Lire davantage, puisque c'est son point fort",
+        "Partager son temps à égalité entre les quatre",
+        "Ne rien changer, car sa moyenne est bonne"
+      ],
+      "answer": 0,
+      "why": "Only «l'expression orale» is below the goal, so it gets most of the time while the rest is kept alive. With a goal in each skill, an average or a strong point doesn't make up for it."
+    },
+    {
+      "id": "g3",
+      "type": "gap",
+      "prompt": "Say which skill you will work on.",
+      "sentence": "Pendant un mois, je vais me concentrer ___ l'expression écrite.",
+      "answers": [
+        "sur"
+      ],
+      "why": "«Se concentrer» takes «sur»: «se concentrer sur une compétence». English uses 'on' here too."
+    }
+  ],
+  "phrases": []
+}
