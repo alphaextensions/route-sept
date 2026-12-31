@@ -1,0 +1,315 @@
+{
+  "id": "m03-l3",
+  "minutes": 25,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "The big promise and the small words",
+      "body": [
+        "An ad says yes in large letters and «yes, but» in small ones. A question about an ad can test the limits instead of the promise: who can have the offer, when, on what, and what it leaves out.",
+        "So read an ad in two passes. First pass: what is offered? Second pass: hunt for the signal words that limit it, and put each limit in one of four boxes: who, when, which product, how much.",
+        "The trap is an option that repeats the promise and forgets the limit. If the text says «15 $ de rabais sur les casques, le samedi seulement», then «15 $ de rabais sur un casque le mardi» uses the right number and the right product, and is still wrong."
+      ],
+      "examples": [
+        {
+          "fr": "sauf les articles en solde",
+          "en": "except sale items",
+          "note": "Leaves something out. Also «à l'exception de»."
+        },
+        {
+          "fr": "en magasin seulement",
+          "en": "in store only",
+          "note": "Closes every other way. Also «uniquement»."
+        },
+        {
+          "fr": "sur présentation de la carte",
+          "en": "when you show the card",
+          "note": "A condition to meet."
+        },
+        {
+          "fr": "dans la limite des places disponibles",
+          "en": "as long as places are available",
+          "note": "No guarantee."
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Match each small print to its meaning.",
+      "pairs": [
+        {
+          "left": "à condition de réserver",
+          "right": "only if you book"
+        },
+        {
+          "left": "jusqu'à épuisement des stocks",
+          "right": "until everything is sold"
+        },
+        {
+          "left": "réservé aux membres",
+          "right": "for members and nobody else"
+        },
+        {
+          "left": "taxes en sus",
+          "right": "tax is added to the price"
+        },
+        {
+          "left": "valable un an",
+          "right": "can be used for twelve months"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "What does this price tell you?",
+      "context": "Chambres à partir de 89 $ la nuit",
+      "options": [
+        "Some rooms cost more than $89.",
+        "Every room costs $89.",
+        "No room costs more than $89.",
+        "Rooms cost $89 from tonight."
+      ],
+      "answer": 0,
+      "why": "«À partir de 89 $» gives the lowest price, so other rooms cost more. With a date, «à partir de» gives a start; with a price, it gives a minimum."
+    },
+    {
+      "id": "r1",
+      "type": "read",
+      "kind": "Store offer",
+      "text": "GRANDE VENTE D'AUTOMNE\n\nDu 2 au 15 octobre, profitez de 30 % de rabais sur tous les manteaux et de 20 % sur les chaussures, en magasin seulement. Cette offre ne s'applique pas aux articles déjà en solde.\n\nLes membres du club reçoivent aussi un bon de 10 $, valable à partir du 1er novembre sur un achat de 50 $ ou plus.\n\nLes articles achetés pendant la vente peuvent être échangés, mais ils ne sont pas remboursés.",
+      "question": "Dans quel cas a-t-on droit à 30 % de rabais ?",
+      "options": [
+        "Si on achète au magasin un manteau à prix normal",
+        "Si on commande un manteau sur le site du magasin",
+        "Si on achète des chaussures avant le 15 octobre",
+        "Si on choisit au magasin un manteau déjà en solde"
+      ],
+      "answer": 0,
+      "why": "Three limits apply: «les manteaux», «en magasin seulement» and not «aux articles déjà en solde». Shoes get 20%, and the other two options each break one limit."
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Complete with one word. You can go on any day but Monday.",
+      "sentence": "Le café est ouvert tous les jours, ___ le lundi.",
+      "answers": [
+        "sauf",
+        "excepté",
+        "hormis"
+      ],
+      "hint": "The most common answer has four letters.",
+      "why": "«Sauf» takes one thing out of a general statement. «Excepté» and «hormis» mean the same, but «sauf» is by far the most common in ads and notices."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "Job ads: needed or nice to have",
+      "body": [
+        "Job ads mix two lists: what you must have, and what would help. A question such as «Quelle condition faut-il remplir ?» wants the first list only.",
+        "Sort by the word near each item. «Exigé», «requis», «obligatoire» and «vous devez» mean no exception. «Un atout», «souhaité», «de préférence» and «idéalement» mean it helps, but you can apply without it.",
+        "Look also at what the employer gives: «formation offerte», «nous fournissons l'uniforme». A frequent trap turns something they give into something you need."
+      ],
+      "examples": [
+        {
+          "fr": "Permis de conduire exigé.",
+          "en": "A driver's licence is required.",
+          "note": "Needed."
+        },
+        {
+          "fr": "La connaissance de l'espagnol est un atout.",
+          "en": "Knowing Spanish is a plus.",
+          "note": "Nice to have."
+        },
+        {
+          "fr": "Expérience souhaitée, mais non obligatoire.",
+          "en": "Experience welcome but not required.",
+          "note": "Nice to have."
+        },
+        {
+          "fr": "Formation offerte par l'employeur.",
+          "en": "Training is given by the employer.",
+          "note": "They give it; you don't need it first."
+        }
+      ]
+    },
+    {
+      "id": "r2",
+      "type": "read",
+      "kind": "Job ad",
+      "text": "PERSONNE À L'ACCUEIL, CLINIQUE DENTAIRE, MONCTON\n\nVous accueillerez les patients et gérerez les rendez-vous, 25 heures par semaine, y compris un samedi sur deux.\n\nUn diplôme d'études secondaires et une bonne maîtrise du français et de l'anglais sont exigés. Une première expérience dans une clinique serait un atout. Nous offrons une formation de deux semaines sur notre logiciel.\n\nSalaire : 22 $ l'heure. Envoyez votre CV avant le 30 juin ; seules les personnes retenues seront contactées.",
+      "question": "Quelle condition le candidat doit-il remplir ?",
+      "options": [
+        "Bien parler deux langues",
+        "Avoir travaillé dans une clinique",
+        "Être libre tous les samedis",
+        "Connaître déjà le logiciel"
+      ],
+      "answer": 0,
+      "why": "The word «exigés» covers the diploma and «une bonne maîtrise du français et de l'anglais». Clinic experience is only «un atout», the software is taught, and the work is «un samedi sur deux», every other Saturday."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "What does this line in a job ad tell you?",
+      "context": "Seules les personnes retenues seront contactées.",
+      "options": [
+        "Only the people selected will get a reply.",
+        "Everyone who applies will get a reply.",
+        "Only the people selected should call back.",
+        "People who apply late will get a reply."
+      ],
+      "answer": 0,
+      "why": "«Seules les personnes retenues» limits the reply to one group, and «seront contactées» means the employer contacts them. Here «retenues» means chosen, not held back or late."
+    },
+    {
+      "id": "r3",
+      "type": "read",
+      "kind": "Rental ad",
+      "text": "APPARTEMENT À LOUER, QUÉBEC\n\nGrand appartement de deux chambres, au deuxième étage, libre le 1er juillet. Loyer : 1 350 $ par mois, chauffage et eau chaude compris. L'électricité et Internet sont à la charge du locataire. Cuisinière et réfrigérateur fournis.\n\nPossibilité de stationnement pour 60 $ de plus par mois. Les chats sont acceptés, mais pas les chiens.\n\nVisites le samedi matin, uniquement sur rendez-vous.",
+      "question": "Qu'est-ce qui est déjà inclus dans le loyer ?",
+      "options": [
+        "Le chauffage",
+        "L'électricité",
+        "Le stationnement",
+        "La connexion Internet"
+      ],
+      "answer": 0,
+      "why": "«Chauffage et eau chaude compris» means they are already in the rent. «À la charge du locataire» means the tenant pays, and parking costs «60 $ de plus»."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Put the words in order.",
+      "words": [
+        "Cette offre",
+        "ne s'applique",
+        "pas",
+        "aux articles",
+        "déjà en solde"
+      ],
+      "en": "This offer does not apply to items already on sale.",
+      "why": "«S'appliquer à» takes «à», so «à + les articles» becomes «aux articles». The description «déjà en solde» follows its noun."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "Put a person in the ad",
+      "body": [
+        "When a question asks who can use an offer, test each option as if a real customer stood at the counter. Check every condition against that person: who, when, which product, how much.",
+        "One failed condition is enough to reject the option, even if all the others fit. This is slower than going by feeling, but on a short ad it takes a few seconds and it is reliable."
+      ],
+      "examples": [
+        {
+          "fr": "Gratuit pour les moins de 6 ans",
+          "en": "Free for children under 6",
+          "note": "A child of exactly 6 pays."
+        },
+        {
+          "fr": "Offre réservée aux nouveaux clients",
+          "en": "Offer for new customers only",
+          "note": "A former customer who comes back is not new."
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "Who gets this discount?",
+      "context": "Rabais de 15 % pour les étudiants de moins de 25 ans, du lundi au jeudi, sur présentation de la carte étudiante.",
+      "options": [
+        "Léa, 22 ans, étudiante, vient mardi avec sa carte.",
+        "Marc, 27 ans, étudiant, vient lundi avec sa carte.",
+        "Zoé, 20 ans, étudiante, vient samedi avec sa carte.",
+        "Ali, 19 ans, étudiant, vient mercredi sans sa carte."
+      ],
+      "answer": 0,
+      "why": "Léa meets all four conditions: student, under 25, card shown, Monday to Thursday. Marc is too old, Zoé comes on the wrong day, and Ali fails «sur présentation de la carte»."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen and write the sentence.",
+      "text": "Cette offre est réservée aux nouveaux clients.",
+      "en": "This offer is for new customers only."
+    },
+    {
+      "id": "r4",
+      "type": "read",
+      "kind": "Gym offer",
+      "text": "PREMIER MOIS GRATUIT !\n\nInscrivez-vous au gym au plus tard le 31 janvier et ne payez rien le premier mois. L'abonnement coûte ensuite 45 $ par mois, avec un engagement d'un an.\n\nVous pouvez annuler sans frais pendant les trente premiers jours ; après ce délai, des frais de 90 $ s'appliquent. Les cours collectifs sont compris, sauf le yoga, offert à 8 $ la séance.\n\nOffre réservée aux personnes qui n'ont jamais été membres.",
+      "question": "Qui peut profiter du mois gratuit ?",
+      "options": [
+        "Une personne qui s'abonne pour la première fois en janvier",
+        "Un ancien membre qui revient au gym en janvier",
+        "Une personne qui s'abonne pour la première fois en février",
+        "Un membre actuel qui accepte de payer 90 $ de frais"
+      ],
+      "answer": 0,
+      "why": "Two conditions must hold: sign up «au plus tard le 31 janvier», and be one of the people who «n'ont jamais été membres». A former member fails the second, and February is too late."
+    },
+    {
+      "id": "r5",
+      "type": "read",
+      "kind": "Train offer",
+      "text": "TRAIN : TARIF ÉVASION\n\nVoyagez entre Montréal et Québec à partir de 39 $ l'aller simple. Les places à ce prix sont limitées et doivent être achetées au moins sept jours avant le départ.\n\nLe billet peut être échangé une fois, avec des frais de 15 $, mais il n'est pas remboursable. Une valise par personne est comprise. Les enfants de moins de deux ans voyagent gratuitement sur les genoux d'un adulte.\n\nCe tarif n'est pas offert pendant les fêtes de fin d'année.",
+      "question": "Que peut faire un voyageur qui a ce billet et qui veut partir un autre jour ?",
+      "options": [
+        "Changer son billet en payant un supplément",
+        "Changer son billet une fois sans rien payer",
+        "Rendre son billet et récupérer son argent",
+        "Changer son billet autant de fois qu'il veut"
+      ],
+      "answer": 0,
+      "why": "The text allows an exchange with a cost: «échangé une fois, avec des frais de 15 $». The ticket «n'est pas remboursable», so nobody gets the money back."
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "en magasin seulement",
+      "en": "in store only"
+    },
+    {
+      "fr": "à partir de 39 $",
+      "en": "from $39"
+    },
+    {
+      "fr": "sur présentation de la carte",
+      "en": "when you show the card"
+    },
+    {
+      "fr": "jusqu'à épuisement des stocks",
+      "en": "while stocks last"
+    },
+    {
+      "fr": "Cette offre ne s'applique pas aux articles en solde.",
+      "en": "This offer does not apply to sale items."
+    },
+    {
+      "fr": "chauffage compris",
+      "en": "heating included"
+    },
+    {
+      "fr": "à la charge du locataire",
+      "en": "paid by the tenant"
+    },
+    {
+      "fr": "Une première expérience serait un atout.",
+      "en": "Some experience would be a plus."
+    },
+    {
+      "fr": "Permis de conduire exigé.",
+      "en": "A driver's licence is required."
+    },
+    {
+      "fr": "annuler sans frais",
+      "en": "to cancel free of charge"
+    },
+    {
+      "fr": "un samedi sur deux",
+      "en": "every other Saturday"
+    }
+  ]
+}

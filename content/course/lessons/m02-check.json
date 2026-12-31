@@ -1,0 +1,227 @@
+{
+  "id": "m02-check",
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "k1",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Mesdames et messieurs, bonsoir. Le spectacle va commencer dans cinq minutes. Nous vous prions de regagner vos places et d'éteindre vos téléphones. Il est interdit de filmer. À l'entracte, le bar du premier étage sera ouvert."
+        }
+      ],
+      "question": "Où entend-on cette annonce ?",
+      "options": [
+        "Dans un théâtre.",
+        "Dans un bar.",
+        "Dans un avion.",
+        "Dans une école."
+      ],
+      "answer": 0,
+      "why": "«Le spectacle», «vos places» and «l'entracte» (the break between two parts) belong to a theatre. The bar is only a service inside it."
+    },
+    {
+      "id": "k2",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Votre attention, s'il vous plaît. En raison d'un incident, le métro ne circule plus sur la ligne verte entre les stations du Parc et de l'Université. Des autobus gratuits vous attendent à la sortie. Le service est normal sur les autres lignes."
+        }
+      ],
+      "question": "Que propose-t-on aux voyageurs de la ligne verte ?",
+      "options": [
+        "De prendre un autobus gratuit.",
+        "D'attendre le prochain métro.",
+        "D'acheter un billet d'autobus.",
+        "De marcher jusqu'à l'université."
+      ],
+      "answer": 0,
+      "why": "The solution is «Des autobus gratuits vous attendent à la sortie». They are free, so there is no ticket to buy, and the metro «ne circule plus» there."
+    },
+    {
+      "id": "k3",
+      "type": "order",
+      "prompt": "Put the announcement in order.",
+      "words": [
+        "Les visiteurs",
+        "sont priés",
+        "de",
+        "se présenter",
+        "à l'accueil"
+      ],
+      "en": "Visitors are asked to go to the front desk.",
+      "why": "«Être prié de» + infinitive is the polite order of announcements. The infinitive here is «se présenter», followed by the place."
+    },
+    {
+      "id": "k4",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Bonjour, madame Roy, ici la pharmacie. Vos médicaments sont prêts. Le total est de soixante-quatorze dollars vingt. Vous pouvez passer aujourd'hui jusqu'à vingt et une heures, ou demain à partir de neuf heures."
+        }
+      ],
+      "question": "Combien madame Roy doit-elle payer ?",
+      "options": [
+        "74,20 $",
+        "64,20 $",
+        "94,20 $",
+        "74,12 $"
+      ],
+      "answer": 0,
+      "why": "«Soixante-quatorze» is 60 + 14 = 74, and the figure after «dollars» gives the cents: «vingt», 20. «Soixante-quatre» would be 64."
+    },
+    {
+      "id": "k5",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Bonjour, ici le centre de langues. Le cours du soir commencera le onze mars, et non le quatre comme prévu. Il aura lieu de dix-huit heures quinze à vingt heures. Le prix ne change pas : quatre-vingt-dix dollars, livre compris."
+        }
+      ],
+      "question": "Quand le cours commencera-t-il ?",
+      "options": [
+        "Le 11 mars, à 18 h 15.",
+        "Le 4 mars, à 18 h 15.",
+        "Le 11 mars, à 20 h.",
+        "Le 4 mars, à 20 h."
+      ],
+      "answer": 0,
+      "why": "«Le onze mars, et non le quatre» replaces the old date. In «de dix-huit heures quinze à vingt heures», the first time is the start."
+    },
+    {
+      "id": "k6",
+      "type": "gap",
+      "prompt": "Write the amount in figures.",
+      "sentence": "Le billet coûte « soixante-dix-sept dollars », donc ___ $.",
+      "answers": [
+        "77"
+      ],
+      "why": "«Soixante-dix-sept» is 60 + 17 = 77. Without «dix», «soixante-sept» would be 67."
+    },
+    {
+      "id": "k7",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Bonjour, monsieur Costa, ici Valérie, de la garderie. Votre fille a un peu de fièvre depuis midi. Ce n'est pas grave, mais elle ne peut pas rester avec les autres enfants. Pourriez-vous venir la chercher avant quinze heures ?"
+        }
+      ],
+      "question": "Que demande Valérie à monsieur Costa ?",
+      "options": [
+        "De venir chercher sa fille.",
+        "D'appeler un médecin.",
+        "D'apporter un médicament.",
+        "De garder d'autres enfants."
+      ],
+      "answer": 0,
+      "why": "The request follows «Pourriez-vous»: «venir la chercher», where «la» is his daughter. The fever is the reason for the call, but no doctor or medicine is mentioned."
+    },
+    {
+      "id": "k8",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Salut, Zoé, c'est Félix. Pour ce soir, j'ai déjà les billets, pas besoin d'en acheter. Par contre, le concert commence plus tôt, alors on se retrouve devant la salle au lieu du café. Si tu es en retard, envoie-moi un texto, je ne pourrai pas répondre au téléphone."
+        }
+      ],
+      "question": "Que doit faire Zoé ce soir ?",
+      "options": [
+        "Aller directement à la salle de concert.",
+        "Retrouver Félix au café.",
+        "Acheter deux billets pour le concert.",
+        "Téléphoner à Félix si elle est en retard."
+      ],
+      "answer": 0,
+      "why": "«Devant la salle au lieu du café» gives the new meeting place. «Pas besoin d'en acheter» cancels the tickets, and he wants a text, not a call."
+    },
+    {
+      "id": "k9",
+      "type": "dictation",
+      "prompt": "Listen, then write the caller's request.",
+      "text": "Pourriez-vous nous rappeler au sujet de votre commande ?",
+      "en": "Could you call us back about your order?"
+    },
+    {
+      "id": "k10",
+      "type": "match",
+      "prompt": "Match what you hear to its full form.",
+      "pairs": [
+        {
+          "left": "Y a personne.",
+          "right": "Il n'y a personne."
+        },
+        {
+          "left": "Y avait personne.",
+          "right": "Il n'y avait personne."
+        },
+        {
+          "left": "T'as rien vu.",
+          "right": "Tu n'as rien vu."
+        },
+        {
+          "left": "J'ai rien vu.",
+          "right": "Je n'ai rien vu."
+        },
+        {
+          "left": "Faut attendre.",
+          "right": "Il faut attendre."
+        },
+        {
+          "left": "Faut pas attendre.",
+          "right": "Il ne faut pas attendre."
+        }
+      ]
+    },
+    {
+      "id": "k11",
+      "type": "choice",
+      "prompt": "You hear «Le film commence à deu-zeur». What time does it start?",
+      "options": [
+        "Deux heures.",
+        "Douze heures.",
+        "Dix heures.",
+        "Onze heures."
+      ],
+      "answer": 0,
+      "why": "The z sound is the liaison between «deux» and «heures». «Dix heures» also has a z, but you would hear «di-zeur», and «douze heures» sounds like «dou-zeur»."
+    },
+    {
+      "id": "k12",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Alors, t'as commencé ton nouveau boulot ?"
+        },
+        {
+          "voice": "F",
+          "text": "Ouais, lundi. Les collègues sont super, mais j'ai pas encore d'ordi, alors je fais pas grand-chose."
+        },
+        {
+          "voice": "M",
+          "text": "T'en as parlé à ta chef ?"
+        },
+        {
+          "voice": "F",
+          "text": "Elle est pas là avant jeudi."
+        }
+      ],
+      "question": "Quel est le problème de la femme ?",
+      "options": [
+        "Elle attend encore son ordinateur.",
+        "Elle n'aime pas ses collègues.",
+        "Elle a beaucoup trop de travail.",
+        "Elle ne commence pas avant jeudi."
+      ],
+      "answer": 0,
+      "why": "«J'ai pas encore d'ordi» is «Je n'ai pas encore d'ordinateur». She has little to do, not too much, and Thursday is when her boss returns."
+    }
+  ],
+  "phrases": []
+}

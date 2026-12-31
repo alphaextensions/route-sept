@@ -1,0 +1,121 @@
+{
+  "id": "m01-check",
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "q1", "type": "choice", "prompt": "Which task is this candidate describing?",
+      "context": "J'ai d'abord deux minutes pour préparer mes questions. Ensuite, c'est moi qui interroge l'examinatrice.",
+      "options": ["Speaking, task 2", "Speaking, task 1", "Speaking, task 3", "Writing, task 1"],
+      "answer": 0,
+      "why": "Only speaking task 2 gives you preparation time, and «c'est moi qui interroge l'examinatrice» shows that you ask the questions."
+    },
+    {
+      "id": "q2", "type": "gap", "prompt": "Complete the name of the paper.",
+      "sentence": "Pendant l'épreuve de compréhension ___, je n'entends chaque document qu'une fois.",
+      "answers": ["orale"], "hint": "The channel is sound. Mind the agreement.",
+      "why": "«J'entends» points to the listening paper, «la compréhension orale». «Compréhension» is feminine, so the adjective takes an e."
+    },
+    {
+      "id": "q3", "type": "match", "prompt": "Match each instruction to its task.",
+      "pairs": [
+        { "left": "Écrivez à un ami pour l'inviter chez vous.", "right": "Writing, task 1" },
+        { "left": "Pour un site de voyage, racontez un séjour qui vous a marqué.", "right": "Writing, task 2" },
+        { "left": "Lisez ces deux avis, comparez-les par écrit et donnez le vôtre.", "right": "Writing, task 3" },
+        { "left": "Parlez-moi de votre famille et de vos loisirs.", "right": "Speaking, task 1" },
+        { "left": "À votre avis, faut-il interdire les voitures au centre-ville ? Dites-moi pourquoi.", "right": "Speaking, task 3" }
+      ]
+    },
+    {
+      "id": "q4", "type": "choice", "prompt": "Which answer says it, explains it and shows it?",
+      "context": "Préférez-vous travailler seul ou en équipe ?",
+      "options": [
+        "En équipe, parce qu'on s'entraide. Hier, une collègue m'a aidé à finir un rapport.",
+        "En équipe, parce que je préfère vraiment ça. Travailler seul, je n'aime pas du tout.",
+        "En équipe. Dans mon bureau, nous sommes huit personnes et nous avons deux directrices.",
+        "Seul ou en équipe, ça dépend. C'est une question difficile et très intéressante."
+      ],
+      "answer": 0,
+      "why": "«Parce qu'on s'entraide» gives a real reason, and the colleague's help yesterday shows it. The second option has «parce que», but only repeats the preference."
+    },
+    {
+      "id": "q5", "type": "listen",
+      "script": [
+        { "voice": "F", "text": "Au bureau, je comprends bien mes collègues, même quand ils parlent vite. J'écris aussi beaucoup de courriels, et on me dit qu'ils sont clairs. Mais dès que je dois prendre la parole en réunion, je cherche mes mots et je préfère me taire." }
+      ],
+      "question": "Qu'est-ce qui est encore difficile pour elle ?",
+      "options": [
+        "S'exprimer devant ses collègues",
+        "Suivre une conversation rapide",
+        "Rédiger des messages clairs",
+        "Lire les courriels du bureau"
+      ],
+      "answer": 0,
+      "why": "After «mais», she says that when she has to «prendre la parole en réunion», she searches for words. She follows fast speech well, and her emails are «clairs»."
+    },
+    {
+      "id": "q6", "type": "order", "prompt": "Put the words in order to say what you can do.",
+      "words": ["J'arrive", "à expliquer", "pourquoi", "je", "ne suis", "pas", "d'accord"],
+      "en": "I can explain why I don't agree.",
+      "why": "«Arriver à» + infinitive says what you manage to do. After «pourquoi» inside a sentence, the subject comes before the verb: «pourquoi je ne suis pas d'accord»."
+    },
+    {
+      "id": "q7", "type": "choice", "prompt": "What does this question ask you to find?",
+      "context": "D'après l'auteur, quel est le principal avantage du vélo ?",
+      "options": [
+        "The benefit that matters most to the writer",
+        "The benefit that matters most to you",
+        "All the benefits listed in the text",
+        "The problem that the writer mentions first"
+      ],
+      "answer": 0,
+      "why": "«D'après l'auteur» asks for the writer's view, not yours, and «le principal avantage» asks for one benefit, the most important."
+    },
+    {
+      "id": "q8", "type": "gap", "prompt": "Add the word that marks the exception.",
+      "sentence": "Tous les documents sont obligatoires, ___ la lettre, que vous pouvez envoyer plus tard.",
+      "answers": ["sauf"], "hint": "It means 'except'. Four letters, starting with s.",
+      "why": "«Sauf» introduces an exception: the letter is the only document you don't need now. In a question or a notice, this word changes everything after it."
+    },
+    {
+      "id": "q9", "type": "dictation", "prompt": "Listen to the instruction and type it.",
+      "text": "Comparez les opinions, puis donnez votre avis.",
+      "en": "Compare the opinions, then give your view."
+    },
+    {
+      "id": "q10", "type": "listen",
+      "script": [
+        { "voice": "M", "text": "Bonjour madame Lavoie, ici le garage Dubois. Votre voiture devait être prête ce soir, mais nous attendons encore une pièce. Elle arrivera demain matin, et nous finirons la réparation avant midi. Vous pourrez donc passer en début d'après-midi. Désolé pour ce retard." }
+      ],
+      "question": "Quand madame Lavoie pourra-t-elle reprendre sa voiture ?",
+      "options": ["Demain après-midi", "Demain matin", "Ce soir", "Après-demain"],
+      "answer": 0,
+      "why": "«Ce soir» was the first plan, before the turn «mais». Tomorrow morning is when the part arrives; she can come «en début d'après-midi»."
+    },
+    {
+      "id": "q11", "type": "read", "kind": "Annonce",
+      "text": "Le Centre communautaire de Sudbury offre des ateliers gratuits aux personnes qui cherchent un emploi. Chaque mercredi, à 18 h, une conseillère vous aide à améliorer votre CV. Les places sont limitées : inscrivez-vous sur notre site au plus tard le lundi précédent. Nous n'acceptons pas les inscriptions par téléphone. Si vous n'avez pas d'ordinateur portable, nous vous en prêterons un sur place.",
+      "question": "Que faut-il faire pour participer à un atelier ?",
+      "options": [
+        "S'inscrire en ligne avant la date limite",
+        "Venir le mercredi soir sans inscription",
+        "Téléphoner au centre avant le lundi",
+        "Apporter son propre ordinateur portable"
+      ],
+      "answer": 0,
+      "why": "The proof is «inscrivez-vous sur notre site au plus tard le lundi précédent»: online, and before the Wednesday. You must sign up first, but not by phone, and the centre can lend a laptop."
+    },
+    {
+      "id": "q12", "type": "choice", "prompt": "Compare meanings, not words. Which sentence says the same thing?",
+      "context": "Le concert de vendredi est reporté à cause de la neige.",
+      "options": [
+        "Le concert aura lieu un autre jour.",
+        "Le concert de vendredi se fera sous la neige.",
+        "Le concert finira plus tôt vendredi.",
+        "Le concert n'aura jamais lieu."
+      ],
+      "answer": 0,
+      "why": "«Reporté» means moved to a later date, so there will still be a concert. «Annulé» would mean that it won't take place at all."
+    }
+  ],
+  "phrases": []
+}

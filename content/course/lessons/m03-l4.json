@@ -1,0 +1,312 @@
+{
+  "id": "m03-l4",
+  "minutes": 25,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "The right answer often changes clothes",
+      "body": [
+        "In a reading question, the right option often says the same thing as the text in other words. An option that copies three words from the text feels safe, but copied words prove nothing. Only the meaning counts.",
+        "Use this order. Find the sentence that answers the question. Look away from the options and say its idea in your own words, in French or in English. Then choose the option that matches your idea.",
+        "Four kinds of rewording come back all the time: a word with the same meaning, the opposite with a negative, a general word for a precise one, and the same event seen from the other side. Look at the examples and find the idea that stays the same in each."
+      ],
+      "examples": [
+        {
+          "fr": "La réunion est reportée. → La réunion aura lieu plus tard.",
+          "en": "The meeting is postponed. → The meeting will take place later.",
+          "note": "Same meaning. Also «La réunion est remise à plus tard»."
+        },
+        {
+          "fr": "Le musée est fermé le lundi. → Le musée n'ouvre pas le lundi.",
+          "en": "The museum is closed on Mondays. → The museum doesn't open on Mondays.",
+          "note": "Opposite with a negative"
+        },
+        {
+          "fr": "Apportez votre passeport. → Apportez une pièce d'identité.",
+          "en": "Bring your passport. → Bring identification.",
+          "note": "General word"
+        },
+        {
+          "fr": "L'école lui a donné un ordinateur. → Il a reçu un ordinateur de l'école.",
+          "en": "The school gave him a computer. → He got a computer from the school.",
+          "note": "Seen from the other side"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Match the phrases with the same meaning.",
+      "pairs": [
+        {
+          "left": "sans rien payer",
+          "right": "gratuitement"
+        },
+        {
+          "left": "Il n'y a plus de place.",
+          "right": "C'est complet."
+        },
+        {
+          "left": "Le concert n'aura pas lieu.",
+          "right": "Le concert est annulé."
+        },
+        {
+          "left": "Le concert aura lieu plus tard.",
+          "right": "Le concert est reporté."
+        },
+        {
+          "left": "Il faut le faire.",
+          "right": "C'est obligatoire."
+        },
+        {
+          "left": "On peut le faire ou non.",
+          "right": "C'est facultatif."
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "Which sentence says the same thing?",
+      "context": "Le bureau est fermé le lundi.",
+      "options": [
+        "Il est impossible d'y aller le lundi.",
+        "Il faut y aller le lundi.",
+        "Le bureau ferme plus tôt le lundi.",
+        "Le bureau fermera définitivement lundi."
+      ],
+      "answer": 0,
+      "why": "«Fermé le lundi» means closed every Monday, so nobody can go that day. «Le lundi» with «le» is a habit; «lundi» alone is one particular Monday."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "Which sentence says the same thing?",
+      "context": "À cause de la neige, le spectacle a été remis au 12 mai.",
+      "options": [
+        "Le public devra attendre une autre date.",
+        "Le public a vu le spectacle malgré la neige.",
+        "Le public ne verra jamais ce spectacle.",
+        "Le public a remis un prix aux artistes."
+      ],
+      "answer": 0,
+      "why": "«Remis au 12 mai» means moved to a later date, so the show will still happen. «Remettre un prix» uses the same verb with another meaning: to present an award."
+    },
+    {
+      "id": "r1",
+      "type": "read",
+      "kind": "Staff memo",
+      "text": "NOTE AUX EMPLOYÉS\n\nÀ partir du 1er mars, vous pourrez travailler de la maison deux jours par semaine, avec l'accord de votre responsable. Le mardi reste réservé aux réunions d'équipe : tout le monde doit être au bureau ce jour-là.\n\nL'entreprise prête un ordinateur portable à ceux qui n'en ont pas, mais elle ne paie pas la connexion Internet.\n\nLes demandes se font en ligne, au moins une semaine à l'avance.",
+      "question": "Que dit la note sur le mardi ?",
+      "options": [
+        "La présence de tous est nécessaire.",
+        "Les réunions se font en ligne.",
+        "Le bureau est réservé aux responsables.",
+        "C'est le jour où on fait les demandes."
+      ],
+      "answer": 0,
+      "why": "«Tout le monde doit être au bureau» becomes «la présence de tous est nécessaire»: almost no shared words, same idea. The wrong options reuse «réunions», «réservé» and «en ligne» but attach them to other facts."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "Four traps with a name",
+      "body": [
+        "When two options look possible, name the trap. It is easier to reject an option when you can say what is wrong with it.",
+        "Same words, other meaning: the option copies the text but changes who, when or how. True but not asked: the text says it, and the question is about something else.",
+        "Too strong or too general: the option adds «tous», «toujours», «jamais» or «seulement», or it turns one case into a rule. Not in the text: it sounds likely in real life, but no line says it.",
+        "For each option you doubt, put your finger on the line that proves it. No line, no answer."
+      ],
+      "examples": [
+        {
+          "fr": "Texte : Certains cours ont lieu le soir.",
+          "en": "Text: Some classes are in the evening.",
+          "note": "What the text says"
+        },
+        {
+          "fr": "Option : Tous les cours ont lieu le soir.",
+          "en": "Option: All the classes are in the evening.",
+          "note": "Too general: «certains» became «tous»."
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "The question is «Quel avantage les employés ont-ils ?». Someone chooses «Ils peuvent manger à la cafétéria». Why is that wrong?",
+      "context": "La cafétéria est ouverte à tous. Les employés paient leur repas 8 $ au lieu de 12 $.",
+      "options": [
+        "It is true, but it is not special to employees.",
+        "It says the opposite of what the text says.",
+        "It is likely, but no line of the text says it.",
+        "It is too strong, because it adds a word like «toujours»."
+      ],
+      "answer": 0,
+      "why": "The text says the cafeteria is «ouverte à tous», so eating there is no advantage. What employees get is a lower price: «8 $ au lieu de 12 $»."
+    },
+    {
+      "id": "r2",
+      "type": "read",
+      "kind": "Email",
+      "text": "Bonjour Thomas,\n\nMerci de votre candidature au poste de jardinier. Votre expérience nous a beaucoup plu. Malheureusement, la Ville vient de réduire notre budget et nous n'engagerons personne cet été.\n\nNous aimerions toutefois garder votre dossier, car un poste pourrait s'ouvrir au printemps prochain. Si vous êtes d'accord, il suffit de répondre à ce message.\n\nCordialement,\nSophie Lavoie",
+      "question": "Pourquoi Thomas n'a-t-il pas obtenu le poste ?",
+      "options": [
+        "L'organisme n'a pas assez d'argent.",
+        "Il manque d'expérience pour ce travail.",
+        "Une autre personne a été choisie.",
+        "Il a envoyé son dossier trop tard."
+      ],
+      "answer": 0,
+      "why": "«La Ville vient de réduire notre budget» is reworded as not having enough money. His experience «nous a beaucoup plu», and nobody else got the job: «nous n'engagerons personne»."
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Complete the second sentence so that it means the same as the first.",
+      "sentence": "Il est interdit de fumer ici. = On n'a pas le ___ de fumer ici.",
+      "answers": [
+        "droit"
+      ],
+      "hint": "The same word can also mean «law».",
+      "why": "«Ne pas avoir le droit de» + infinitive means not to be allowed to. It is the everyday way to reword «il est interdit de»."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Put the words in order.",
+      "words": [
+        "Il",
+        "n'y a",
+        "plus",
+        "de places",
+        "pour",
+        "le cours",
+        "de samedi"
+      ],
+      "en": "There are no more places for Saturday's class.",
+      "why": "«Ne… plus» means no longer or no more. After it, «des places» becomes «de places». This is another way to say «le cours est complet»."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "Check the whole option",
+      "body": [
+        "Some wrong options are right for five words and false for one. You recognise the good part, relax, and choose. Before you decide, read the option again to the last word.",
+        "Ask of each part: does the text say this too? Take the option «Les cours sont gratuits pour tous les adultes». The classes, yes. Free, yes. All adults? If the text says «gratuits pour les nouveaux arrivants», the option fails.",
+        "Watch the certainty as well. «Un poste pourrait s'ouvrir» is a possibility. An option with «un poste va s'ouvrir» turns it into a fact. Watch «ne… plus que» too: it sets a limit, it does not mean the end."
+      ],
+      "examples": [
+        {
+          "fr": "L'horaire pourrait changer.",
+          "en": "The schedule might change.",
+          "note": "Possible, not decided"
+        },
+        {
+          "fr": "L'horaire va changer.",
+          "en": "The schedule is going to change.",
+          "note": "Decided"
+        },
+        {
+          "fr": "Le café n'ouvre plus que le soir.",
+          "en": "The café now opens only in the evening.",
+          "note": "Still open, but less than before"
+        }
+      ]
+    },
+    {
+      "id": "r3",
+      "type": "read",
+      "kind": "Transit notice",
+      "text": "LIGNE 12 : CHANGEMENTS EN AOÛT\n\nDu 3 au 28 août, à cause de travaux sur le pont, l'autobus 12 ne s'arrêtera pas à la gare. Vous pourrez descendre à l'arrêt du marché, à cinq minutes à pied.\n\nLe dernier autobus partira à 22 h au lieu de minuit. Le prix des billets reste le même.\n\nUne navette gratuite circulera entre le marché et la gare, de 7 h à 19 h, pour les personnes qui ont du mal à marcher.",
+      "question": "Qu'est-ce qui change sur la ligne 12 du 3 au 28 août ?",
+      "options": [
+        "Le service se termine plus tôt le soir.",
+        "Les billets coûtent moins cher.",
+        "Une navette remplace tous les autobus.",
+        "L'arrêt du marché est fermé."
+      ],
+      "answer": 0,
+      "why": "«Le dernier autobus partira à 22 h au lieu de minuit» means the service ends earlier. The shuttle exists, but it only links the market and the station: «tous les autobus» is too strong."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen and write the sentence.",
+      "text": "Le rendez-vous est remis à la semaine prochaine.",
+      "en": "The appointment has been moved to next week."
+    },
+    {
+      "id": "r4",
+      "type": "read",
+      "kind": "Newsletter",
+      "text": "Chers membres,\n\nDepuis dix ans, notre atelier de réparation de vélos vous accueille chaque samedi. Faute de bénévoles, il n'ouvrira plus que le premier samedi du mois à partir d'avril.\n\nLes outils resteront à votre disposition et les conseils seront toujours gratuits ; seules les pièces seront à payer.\n\nVous aimez bricoler ? Écrivez-nous : avec cinq personnes de plus, nous pourrions reprendre l'ancien horaire.\n\nL'équipe de l'atelier",
+      "question": "Qu'est-ce que ce message annonce ?",
+      "options": [
+        "L'atelier ouvrira moins souvent.",
+        "L'atelier fermera ses portes en avril.",
+        "Les conseils deviendront payants.",
+        "Cinq bénévoles vont rejoindre l'équipe."
+      ],
+      "answer": 0,
+      "why": "«Il n'ouvrira plus que le premier samedi du mois» means once a month instead of every Saturday. «Ne… plus que» is a limit, not a closure, and the five people are a wish: «nous pourrions»."
+    },
+    {
+      "id": "r5",
+      "type": "read",
+      "kind": "Product recall",
+      "text": "RAPPEL D'UNE BOUILLOIRE\n\nNous rappelons les bouilloires du modèle K20 vendues entre mars et juin. La poignée peut se détacher quand l'appareil est chaud. Aucun accident n'a été signalé, mais nous vous demandons de ne plus utiliser ce produit.\n\nRapportez votre bouilloire dans l'un de nos magasins : on vous donnera un modèle K30 à la place, même si vous n'avez plus votre facture.\n\nLes autres modèles ne sont pas concernés.",
+      "question": "Que doivent faire les clients qui ont une bouilloire K20 ?",
+      "options": [
+        "Aller l'échanger dans un magasin",
+        "Retrouver la facture pour être remboursés",
+        "La laisser refroidir avant de s'en servir",
+        "Appeler pour signaler un accident"
+      ],
+      "answer": 0,
+      "why": "«Rapportez votre bouilloire» and «on vous donnera un modèle K30 à la place» together mean an exchange. The option about «la facture» copies a word, but the text says you don't need it."
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "La réunion est reportée.",
+      "en": "The meeting is postponed."
+    },
+    {
+      "fr": "Le concert n'aura pas lieu.",
+      "en": "The concert will not take place."
+    },
+    {
+      "fr": "Il n'y a plus de places.",
+      "en": "There are no places left."
+    },
+    {
+      "fr": "On n'a pas le droit de fumer ici.",
+      "en": "You are not allowed to smoke here."
+    },
+    {
+      "fr": "8 $ au lieu de 12 $",
+      "en": "$8 instead of $12"
+    },
+    {
+      "fr": "faute de bénévoles",
+      "en": "for lack of volunteers"
+    },
+    {
+      "fr": "L'atelier n'ouvre plus que le samedi.",
+      "en": "The workshop now opens only on Saturdays."
+    },
+    {
+      "fr": "Il suffit de répondre à ce message.",
+      "en": "All you need to do is reply to this message."
+    },
+    {
+      "fr": "L'horaire pourrait changer.",
+      "en": "The schedule might change."
+    },
+    {
+      "fr": "à votre disposition",
+      "en": "available for you to use"
+    }
+  ]
+}

@@ -1,0 +1,298 @@
+{
+  "id": "m03-l1",
+  "minutes": 25,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "Question first, notice second",
+      "body": [
+        "A notice is not a story. It holds eight or ten facts, and the question wants one of them. If you read the notice first, you try to remember all of them. If you read the question first, you know what to look for. Your time in the exam is limited, so this matters.",
+        "Use the same five moves every time. 1. Read the question and say what kind of answer it wants: a day, a time, a place, a rule. 2. Pick its key word, the thing the question is about. 3. Locate that word, or a word close to it, by moving your eyes down the text. 4. Confirm: read the whole sentence around it, and the next one. 5. Reject the trap.",
+        "The usual trap in a notice is a true fact about something else. A question about the garage will offer you the time for the lift. The number is really in the text, but it is attached to another thing. So check what each number belongs to before you choose."
+      ],
+      "examples": [
+        {
+          "fr": "Quand le garage rouvrira-t-il ?",
+          "en": "When will the garage reopen?",
+          "note": "Kind of answer: a day or a time. Key word: «garage»."
+        },
+        {
+          "fr": "Qui faut-il prévenir en cas d'absence ?",
+          "en": "Who must you tell if you are away?",
+          "note": "Kind of answer: a person. Key word: «absence»."
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "The question is «Quel jour les bureaux seront-ils fermés ?». Which line answers it?",
+      "options": [
+        "Nos bureaux n'ouvriront pas le vendredi 3 mars.",
+        "Nos bureaux se trouvent maintenant au 3e étage.",
+        "Les bureaux d'occasion sont en vente le lundi 6 mars.",
+        "Fermez bien la porte de votre bureau le soir."
+      ],
+      "answer": 0,
+      "why": "The question wants a day when the offices are closed: «n'ouvriront pas le vendredi 3 mars». The line about «bureaux d'occasion» has a day too, but there «bureaux» means desks for sale."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "Small words that move a date",
+      "body": [
+        "When you have found the right number, read the two or three words before it. They decide whether the date is a start, an end or an exception. Many wrong options keep the right number and change its meaning.",
+        "Read the words after it too. «Le bureau est ouvert tous les jours, sauf le lundi» looks like a rule about every day until the last three words."
+      ],
+      "examples": [
+        {
+          "fr": "À partir du 3 juin, l'entrée se fait par la rue Cartier.",
+          "en": "From 3 June, the entrance is on Cartier Street.",
+          "note": "«À partir de» and «dès» give a start."
+        },
+        {
+          "fr": "Le stationnement est gratuit jusqu'au 3 juin.",
+          "en": "Parking is free until 3 June.",
+          "note": "«Jusqu'à» gives an end."
+        },
+        {
+          "fr": "Répondez au plus tard le 3 juin.",
+          "en": "Reply by 3 June at the latest.",
+          "note": "3 June is still in time."
+        },
+        {
+          "fr": "Les travaux seront terminés d'ici vendredi.",
+          "en": "The work will be finished by Friday.",
+          "note": "At some point between now and then."
+        },
+        {
+          "fr": "La veille de votre départ, rendez les clés.",
+          "en": "The day before you leave, hand in the keys.",
+          "note": "«La veille» is the day before, «le lendemain» the day after."
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Match each question to what your eyes should look for.",
+      "pairs": [
+        {
+          "left": "Jusqu'à quand peut-on s'inscrire ?",
+          "right": "the last possible day"
+        },
+        {
+          "left": "À partir de quand la salle est-elle ouverte ?",
+          "right": "the first day or time"
+        },
+        {
+          "left": "À qui faut-il s'adresser ?",
+          "right": "a person or an office"
+        },
+        {
+          "left": "Combien de temps durent les travaux ?",
+          "right": "a length of time"
+        },
+        {
+          "left": "Que doit-on apporter ?",
+          "right": "an object or a document"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "What does this line tell a tenant?",
+      "context": "Le loyer de mai doit être payé au plus tard le 10 mai.",
+      "options": [
+        "10 May is still in time to pay.",
+        "Payments start on 10 May.",
+        "10 May is already too late to pay.",
+        "The rent can only be paid on 10 May."
+      ],
+      "answer": 0,
+      "why": "«Au plus tard le 10 mai» sets the last possible day, and that day is included. You may pay earlier, so 10 May is not the only day."
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Complete with one word. The pool is free now, and 31 August is the last free day.",
+      "sentence": "La piscine est gratuite ___ 31 août inclus.",
+      "answers": [
+        "jusqu'au"
+      ],
+      "hint": "It gives the end, not the start.",
+      "why": "An end date takes «jusqu'à». Before «le 31 août», «à + le» becomes «au», so you get «jusqu'au 31 août»."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Put the words in order.",
+      "words": [
+        "Les clés",
+        "doivent",
+        "être",
+        "rendues",
+        "au plus tard le 30 juin"
+      ],
+      "en": "The keys must be returned by 30 June at the latest.",
+      "why": "«Doivent être rendues» is a passive rule: «devoir» + «être» + past participle. You will also read «le 30 juin au plus tard», with the same meaning."
+    },
+    {
+      "id": "r1",
+      "type": "read",
+      "kind": "Building notice",
+      "text": "AVIS AUX LOCATAIRES\n\nEn raison de travaux de plomberie, l'eau sera coupée le mardi 14 mai, de 9 h à 15 h, dans tous les appartements. L'eau chaude reviendra seulement vers 18 h. Nous vous conseillons de remplir quelques bouteilles la veille.\n\nLa buanderie du sous-sol restera fermée toute la journée et rouvrira le lendemain à 8 h.\n\nPour toute question, appelez le concierge, M. Tremblay, avant le lundi 13 mai à 17 h.",
+      "question": "Quand pourra-t-on de nouveau utiliser la buanderie ?",
+      "options": [
+        "Le mercredi 15 mai à 8 h",
+        "Le mardi 14 mai à 15 h",
+        "Le mardi 14 mai vers 18 h",
+        "Le lundi 13 mai à 17 h"
+      ],
+      "answer": 0,
+      "why": "The laundry room «rouvrira le lendemain à 8 h», and the day after «mardi 14 mai» is Wednesday 15 May. The other times belong to the cold water, the hot water and the phone call."
+    },
+    {
+      "id": "r2",
+      "type": "read",
+      "kind": "Library rules",
+      "text": "BIBLIOTHÈQUE : RÈGLES DE PRÊT\n\nAvec votre carte, vous pouvez emprunter jusqu'à vingt documents à la fois. Les livres se gardent trois semaines, les films et les revues, une semaine.\n\nVous pouvez prolonger un prêt deux fois, en ligne ou par téléphone, sauf si une autre personne a réservé le document.\n\nLes retards ne coûtent rien, mais votre compte est bloqué après trente jours. La carte est gratuite pour les résidents ; apportez une preuve d'adresse.",
+      "question": "Dans quel cas ne peut-on pas prolonger un prêt ?",
+      "options": [
+        "Quand quelqu'un d'autre attend le document",
+        "Quand on a déjà vingt documents chez soi",
+        "Quand on téléphone au lieu d'aller en ligne",
+        "Quand on a emprunté un film et non un livre"
+      ],
+      "answer": 0,
+      "why": "The key word is «prolonger», and the limit follows it: «sauf si une autre personne a réservé le document». Twenty documents is the limit for borrowing, not for renewing."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "Rule, advice or permission",
+      "body": [
+        "Notices also give rules, and the question often asks what you must do. Not every line of a notice is a rule. Sort each one: must, must not, may, or good idea.",
+        "The trap is advice turned into a rule. If the text says «il est conseillé de réserver», an option that says «il faut réserver» is wrong, even though every other word matches."
+      ],
+      "examples": [
+        {
+          "fr": "Le port du casque est obligatoire.",
+          "en": "You must wear a helmet.",
+          "note": "A rule. Also «exigé»."
+        },
+        {
+          "fr": "Il est interdit de fumer dans l'entrée.",
+          "en": "Smoking in the entrance is not allowed.",
+          "note": "A rule against something."
+        },
+        {
+          "fr": "Il est conseillé d'arriver tôt.",
+          "en": "It is a good idea to arrive early.",
+          "note": "Advice. Also «recommandé»."
+        },
+        {
+          "fr": "L'inscription est facultative.",
+          "en": "You can sign up or not.",
+          "note": "Your choice."
+        }
+      ]
+    },
+    {
+      "id": "r3",
+      "type": "read",
+      "kind": "Pool rules",
+      "text": "PISCINE DU CENTRE COMMUNAUTAIRE\n\nLa douche est obligatoire avant la baignade. Le bonnet de bain est recommandé, mais il n'est pas exigé. Les enfants de moins de huit ans doivent être accompagnés d'un adulte dans l'eau.\n\nIl est interdit de manger au bord du bassin ; des tables sont à votre disposition dans le hall. Les casiers fonctionnent avec une pièce de 1 $, qui vous est rendue.\n\nBain libre tous les jours de midi à 13 h 30, sauf le dimanche.",
+      "question": "Qu'est-ce que tous les nageurs doivent faire ?",
+      "options": [
+        "Se laver avant d'entrer dans l'eau",
+        "Porter un bonnet de bain",
+        "Nager avec une autre personne",
+        "Mettre leurs affaires dans un casier"
+      ],
+      "answer": 0,
+      "why": "Only one line says what every swimmer must do: «La douche est obligatoire avant la baignade». The cap is «recommandé», and swimming with an adult concerns «les enfants de moins de huit ans»."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen and write the sentence.",
+      "text": "Il est interdit de stationner devant la porte du garage.",
+      "en": "Parking in front of the garage door is not allowed."
+    },
+    {
+      "id": "r4",
+      "type": "read",
+      "kind": "City notice",
+      "text": "STATIONNEMENT D'HIVER\n\nDu 1er décembre au 31 mars, il est interdit de stationner dans la rue entre minuit et 7 h, les nuits où la Ville annonce une opération de déneigement. L'annonce est publiée au plus tard à 18 h sur le site de la Ville.\n\nPendant l'opération, vous pouvez laisser votre voiture gratuitement à l'aréna, mais vous devez la retirer avant 8 h.\n\nLes véhicules laissés dans la rue seront remorqués aux frais du propriétaire.",
+      "question": "Jusqu'à quelle heure peut-on laisser sa voiture à l'aréna ?",
+      "options": [
+        "Jusqu'à 8 h",
+        "Jusqu'à 7 h",
+        "Jusqu'à 18 h",
+        "Jusqu'à minuit"
+      ],
+      "answer": 0,
+      "why": "Locate «aréna», then read to the end of the sentence: «vous devez la retirer avant 8 h». 7 a.m. ends the ban in the street, and 6 p.m. is the time of the announcement."
+    },
+    {
+      "id": "r5",
+      "type": "read",
+      "kind": "Health notice",
+      "text": "VACCINATION CONTRE LA GRIPPE\n\nLa clinique de vaccination aura lieu du 4 au 22 novembre à l'école Saint-Laurent, et non au centre de santé comme l'an dernier.\n\nDu lundi au vendredi, vous devez prendre rendez-vous en ligne. Le samedi, présentez-vous sans rendez-vous, entre 9 h et 13 h.\n\nApportez votre carte d'assurance maladie et portez un vêtement à manches courtes. Le vaccin est gratuit pour tous. Après l'injection, vous devrez attendre quinze minutes sur place.",
+      "question": "Que faut-il faire pour se faire vacciner un mercredi ?",
+      "options": [
+        "Réserver une place sur Internet",
+        "Arriver entre 9 h et 13 h",
+        "Se présenter au centre de santé",
+        "Payer le vaccin à l'avance"
+      ],
+      "answer": 0,
+      "why": "Wednesday falls in «du lundi au vendredi», when «vous devez prendre rendez-vous en ligne». Coming between 9 a.m. and 1 p.m. is the rule for Saturday, and the health centre was last year's place."
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "en raison de travaux",
+      "en": "because of building work"
+    },
+    {
+      "fr": "à partir du 3 juin",
+      "en": "from 3 June"
+    },
+    {
+      "fr": "jusqu'au 31 août inclus",
+      "en": "up to and including 31 August"
+    },
+    {
+      "fr": "au plus tard le 10 mai",
+      "en": "by 10 May at the latest"
+    },
+    {
+      "fr": "la veille et le lendemain",
+      "en": "the day before and the day after"
+    },
+    {
+      "fr": "tous les jours, sauf le lundi",
+      "en": "every day except Monday"
+    },
+    {
+      "fr": "Il est interdit de stationner ici.",
+      "en": "Parking is not allowed here."
+    },
+    {
+      "fr": "Le port du casque est obligatoire.",
+      "en": "You must wear a helmet."
+    },
+    {
+      "fr": "Il est conseillé de réserver.",
+      "en": "It is a good idea to book."
+    },
+    {
+      "fr": "aux frais du propriétaire",
+      "en": "at the owner's expense"
+    }
+  ]
+}

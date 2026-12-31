@@ -1,0 +1,323 @@
+{
+  "id": "m05-l3",
+  "minutes": 27,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "A place in four sentences",
+      "body": [
+        "When a prompt says «vous décrivez», three or four precise sentences are enough. Use this order: what it is and where, one thing you can see, one practical detail, why you like it.",
+        "Be concrete. «C'est très bien» could describe anything. «Il y a de grandes fenêtres et une odeur de café» describes one place. Ask yourself: could the reader draw it?",
+        "Use «c'est» before a noun with «un», «une», «le» or «mon»: «c'est un quartier calme». Use «il est» or «elle est» before an adjective alone, when you talk about something you have already named: «J'aime ce quartier : il est calme». You will also hear «c'est calme», about a place or a situation in general, and that is correct. The form to avoid is «il est» before «un» or «une» and a noun.",
+        "Most adjectives follow the noun: «une table ronde». A few short common ones go before it: «petit», «grand», «beau», «vieux», «nouveau», «bon». Before a masculine singular noun that starts with a vowel sound, three of them change: «un bel endroit», «un vieil immeuble», «un nouvel ami»."
+      ],
+      "examples": [
+        {
+          "fr": "C'est un petit marché couvert, à deux pas de la gare.",
+          "en": "It's a small covered market, a stone's throw from the station.",
+          "note": "What and where"
+        },
+        {
+          "fr": "Il y a une vingtaine de marchands et une bonne odeur de pain chaud.",
+          "en": "There are about twenty vendors and a nice smell of warm bread.",
+          "note": "What you see or smell"
+        },
+        {
+          "fr": "On peut manger sur place, même en hiver.",
+          "en": "You can eat there, even in winter.",
+          "note": "A practical detail"
+        },
+        {
+          "fr": "C'est mon endroit préféré le samedi matin.",
+          "en": "It's my favourite place on Saturday mornings.",
+          "note": "Why you like it"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "Which description would let your reader picture the café?",
+      "options": [
+        "Le café est petit et lumineux, avec une longue table en bois.",
+        "Le café est vraiment très bien, avec beaucoup de bonnes choses.",
+        "Le café est beau, et tous mes amis le trouvent beau aussi.",
+        "Le café est un endroit où les gens viennent pour le café."
+      ],
+      "answer": 0,
+      "why": "«Petit et lumineux» and «une longue table en bois» are details you can see. The other sentences could describe any café."
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Complete with «c'est» or «il est».",
+      "sentence": "J'habite à Rosemont. ___ un quartier calme, avec beaucoup d'arbres.",
+      "answers": [
+        "C'est"
+      ],
+      "why": "Before a noun with «un», use «c'est»: «c'est un quartier calme». «Il est» comes before an adjective alone: «il est calme»."
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Match these useful place words to their meaning.",
+      "pairs": [
+        {
+          "left": "à deux pas du métro",
+          "right": "very close to the subway"
+        },
+        {
+          "left": "en plein centre-ville",
+          "right": "right downtown"
+        },
+        {
+          "left": "au rez-de-chaussée",
+          "right": "on the ground floor"
+        },
+        {
+          "left": "qui donne sur le parc",
+          "right": "that overlooks the park"
+        },
+        {
+          "left": "bien desservi",
+          "right": "easy to reach by public transit"
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "Put the adjective in the right form.",
+      "sentence": "J'ai trouvé un ___ appartement près du parc. (nouveau)",
+      "answers": [
+        "nouvel"
+      ],
+      "why": "«Appartement» is masculine and starts with a vowel sound, so «nouveau» becomes «nouvel»: «un nouvel appartement»."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "Which phrase has the adjectives in the right place?",
+      "options": [
+        "une belle maison blanche avec un grand jardin",
+        "une belle blanche maison avec un grand jardin",
+        "une blanche maison belle avec un jardin grand",
+        "une maison blanche belle avec un jardin grand"
+      ],
+      "answer": 0,
+      "why": "«Belle» and «grand» are short common adjectives that go before the noun. Colours follow it: «une belle maison blanche»."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Describe a shop in one sentence.",
+      "words": [
+        "C'est",
+        "une petite",
+        "boulangerie",
+        "chaleureuse",
+        "à deux pas",
+        "du métro"
+      ],
+      "en": "It's a small, friendly bakery very close to the subway.",
+      "why": "«Petite» goes before the noun and «chaleureuse» after it. The place comes last: «à deux pas du métro»."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "A person: role, look, character, proof",
+      "body": [
+        "Start with who the person is for you: «ma collègue», «un ami d'enfance». Add one or two details about how they look only if the prompt needs it, for example when someone has to recognise them.",
+        "Then give one quality, and prove it with a fact. «Elle est généreuse» is an opinion. «Elle m'a prêté sa voiture pendant un mois» shows it.",
+        "Agreement matters here, because every adjective agrees with the person: «il est discret», «elle est discrète». Watch the feminine forms that change sound: «gentil, gentille», «sportif, sportive», «sérieux, sérieuse».",
+        "The same rule as for places applies: «c'est une amie», but «elle est patiente». A job can go either way: «c'est une infirmière» with «une», or «elle est infirmière» without it."
+      ],
+      "examples": [
+        {
+          "fr": "Sonia est ma collègue depuis trois ans.",
+          "en": "Sonia has been my colleague for three years.",
+          "note": "Role"
+        },
+        {
+          "fr": "Elle est grande, avec les cheveux courts et des lunettes rondes.",
+          "en": "She is tall, with short hair and round glasses.",
+          "note": "Look"
+        },
+        {
+          "fr": "C'est quelqu'un de très patient.",
+          "en": "She's a very patient person.",
+          "note": "Character; after «quelqu'un de», the adjective stays masculine"
+        },
+        {
+          "fr": "Elle m'a tout expliqué le premier jour.",
+          "en": "She explained everything to me on the first day.",
+          "note": "Proof"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "You describe Madame Simard. Which sentence is correct?",
+      "options": [
+        "C'est une voisine discrète, et elle est toujours souriante.",
+        "Elle est une voisine discrète, et c'est toujours souriante.",
+        "C'est une voisine discret, et elle est toujours souriant.",
+        "C'est une voisine discrète, et il est toujours souriant."
+      ],
+      "answer": 0,
+      "why": "«C'est» goes with a noun («une voisine») and «elle est» with an adjective alone («souriante»). Both adjectives are feminine: «discrète», «souriante»."
+    },
+    {
+      "id": "g3",
+      "type": "gap",
+      "prompt": "Put the adjective in the right form.",
+      "sentence": "Ma nouvelle directrice est très ___. (gentil)",
+      "answers": [
+        "gentille"
+      ],
+      "why": "«Directrice» is feminine, so the adjective is too. «Gentil» doubles its «l»: «gentille»."
+    },
+    {
+      "id": "r1",
+      "type": "read",
+      "kind": "Message",
+      "text": "Salut Mehdi,\n\nMerci encore d'aller chercher ma cousine à la gare vendredi. Elle s'appelle Clara et son train arrive à 17 h 40. Elle a vingt-cinq ans, elle est assez petite et elle a les cheveux noirs, très courts. D'habitude, elle porte un manteau rouge, mais vendredi, elle mettra sa veste grise. Elle aura surtout un gros étui à guitare : tu ne peux pas la manquer !\n\nC'est quelqu'un de très bavard, alors tu ne vas pas t'ennuyer.\n\nÀ vendredi,\nJulie",
+      "question": "What will help Mehdi recognise Clara on Friday?",
+      "options": [
+        "The guitar case she will be carrying",
+        "The red coat she will be wearing",
+        "The long black hair she will have",
+        "The grey suitcase she will be carrying"
+      ],
+      "answer": 0,
+      "why": "«Elle aura surtout un gros étui à guitare : tu ne peux pas la manquer !» gives the clearest sign. The red coat is only for other days, her hair is short, and what is grey is her jacket."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "An event: frame, facts, feeling",
+      "body": [
+        "An event needs three things. The frame: what, when, where. The facts: what happens first, then next. The feeling: one sentence on the mood or on what you thought of it.",
+        "For an event that is over, use the passé composé for what happened («nous avons dansé») and the imparfait for the scene and your impression («il y avait du monde», «c'était magnifique»). For an event to come, use the present or the future: «le concert commence à 20 h», «il y aura des jeux».",
+        "To make the feeling stronger, use «si… que»: «Il faisait si froid que nous sommes rentrés.» It also links two ideas in one sentence."
+      ],
+      "examples": [
+        {
+          "fr": "Dimanche, nous avons visité le Vieux-Port pendant le festival.",
+          "en": "On Sunday, we visited the Old Port during the festival.",
+          "note": "Frame"
+        },
+        {
+          "fr": "D'abord, nous avons écouté un groupe acadien, puis nous avons dansé.",
+          "en": "First we listened to an Acadian band, then we danced.",
+          "note": "Facts"
+        },
+        {
+          "fr": "Il y avait beaucoup de monde et l'ambiance était formidable.",
+          "en": "There were a lot of people and the atmosphere was great.",
+          "note": "Feeling"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "type": "choice",
+      "prompt": "Which sentence tells about a finished event with the right tenses?",
+      "options": [
+        "Je suis allée au carnaval : il faisait froid, mais l'ambiance était géniale.",
+        "Je suis allée au carnaval : il fera froid, mais l'ambiance était géniale.",
+        "Je vais au carnaval demain : il faisait froid, mais l'ambiance était géniale.",
+        "J'irai au carnaval : il a fait froid, mais l'ambiance a été géniale."
+      ],
+      "answer": 0,
+      "why": "«Je suis allée» tells what happened. «Il faisait froid» and «l'ambiance était géniale» describe the scene, so they are in the imparfait. The others mix the past with the future."
+    },
+    {
+      "id": "o2",
+      "type": "order",
+      "prompt": "Give a strong impression of a show.",
+      "words": [
+        "Le spectacle",
+        "était",
+        "si beau",
+        "que",
+        "nous sommes",
+        "restés jusqu'à la fin"
+      ],
+      "en": "The show was so beautiful that we stayed until the end.",
+      "why": "«Si» + adjective + «que» links an impression to its result: «si beau que nous sommes restés»."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen and write the sentence. It describes a scene in the past.",
+      "text": "Il y avait de la musique et beaucoup d'enfants.",
+      "en": "There was music and there were lots of children."
+    },
+    {
+      "id": "w1",
+      "type": "write",
+      "task": 1,
+      "prompt": "Vous avez découvert dans votre ville un endroit que vous aimez beaucoup (un café, un parc, un marché…). Vous écrivez à un ami : vous décrivez cet endroit, vous racontez votre première visite et vous lui proposez d'y aller ensemble.",
+      "minWords": 60,
+      "maxWords": 120,
+      "checklist": [
+        "I say what the place is and where it is.",
+        "I give at least two details the reader can picture.",
+        "I tell what happened on my first visit, in the past.",
+        "I suggest going together, with a day or a time.",
+        "I checked «c'est» or «il est», and every adjective agrees with its noun.",
+        "I use «tu» everywhere, with an informal greeting and sign-off."
+      ],
+      "modelAnswer": "Salut Mamadou,\n\nJ'ai découvert un endroit que tu vas adorer ! C'est un petit café de quartier, à deux pas de la bibliothèque. La salle est claire, avec de vieux fauteuils verts et des plantes partout. En plus, les gâteaux sont faits sur place.\n\nJ'y suis entré par hasard dimanche dernier : il neigeait très fort et je voulais me réchauffer. Un musicien jouait du piano et la patronne m'a offert un chocolat chaud. Je suis resté deux heures !\n\nÇa te dirait d'y aller avec moi samedi ? On pourrait se retrouver là-bas vers 15 heures.\n\nÀ très bientôt,\nHugo"
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "C'est un quartier calme et bien desservi.",
+      "en": "It's a quiet neighbourhood, easy to reach by transit."
+    },
+    {
+      "fr": "Le café est à deux pas du métro.",
+      "en": "The café is very close to the subway."
+    },
+    {
+      "fr": "Ma chambre donne sur le parc.",
+      "en": "My room overlooks the park."
+    },
+    {
+      "fr": "On peut manger sur place.",
+      "en": "You can eat there."
+    },
+    {
+      "fr": "C'est mon endroit préféré.",
+      "en": "It's my favourite place."
+    },
+    {
+      "fr": "C'est quelqu'un de très patient.",
+      "en": "He or she is a very patient person."
+    },
+    {
+      "fr": "Elle a les cheveux courts et des lunettes rondes.",
+      "en": "She has short hair and round glasses."
+    },
+    {
+      "fr": "Il y avait beaucoup de monde.",
+      "en": "There were a lot of people."
+    },
+    {
+      "fr": "L'ambiance était formidable.",
+      "en": "The atmosphere was great."
+    },
+    {
+      "fr": "Il faisait si froid que nous sommes rentrés.",
+      "en": "It was so cold that we went home."
+    },
+    {
+      "fr": "J'ai découvert un endroit que tu vas adorer.",
+      "en": "I've found a place you're going to love."
+    }
+  ]
+}

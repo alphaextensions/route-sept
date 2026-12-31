@@ -1,0 +1,322 @@
+{
+  "id": "m05-l2",
+  "minutes": 28,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "Invite and inform",
+      "body": [
+        "Most messages are built from four moves: invite, inform, thank, apologise. For each one, learn one informal phrase and one formal phrase by heart. In the exam, you then only have to add the details.",
+        "An invitation needs four things: the occasion, the time, the place and a clear question. If one is missing, the reader has to write back and ask.",
+        "To inform, put the news first and the detail after: what, then when, then what it changes for the reader. «J'ai une bonne nouvelle» works with a friend. «Je vous informe que» works with a group or an office.",
+        "Watch the small word after each phrase: «inviter à», «ça te dirait de», «informer que». Learn the phrase with that word attached."
+      ],
+      "examples": [
+        {
+          "fr": "Ça te dirait de souper avec nous vendredi ?",
+          "en": "Would you like to have dinner with us on Friday?",
+          "note": "Invite, informal: «de» + infinitive. In Canada, «souper» is the evening meal; in France, people say «dîner»"
+        },
+        {
+          "fr": "J'ai le plaisir de vous inviter à notre soirée.",
+          "en": "I am pleased to invite you to our evening event.",
+          "note": "Invite, formal: «à» + noun, or «à» + infinitive"
+        },
+        {
+          "fr": "J'ai une bonne nouvelle : j'ai trouvé un emploi !",
+          "en": "I have good news: I found a job!",
+          "note": "Inform, informal"
+        },
+        {
+          "fr": "Je vous informe que le bureau sera fermé lundi.",
+          "en": "I am writing to let you know that the office will be closed on Monday.",
+          "note": "Inform, formal: «que» + sentence"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "Which invitation gives the occasion, the time and the place, and asks a clear question?",
+      "options": [
+        "Je fête mon anniversaire samedi à 18 h, chez moi. Ça te dirait de venir ?",
+        "Je fête mon anniversaire bientôt, chez moi. Ça te dirait de venir ?",
+        "Je fête mon anniversaire samedi à 18 h. Ça te dirait de venir ?",
+        "Je fête mon anniversaire samedi à 18 h, chez moi. J'ai déjà trente ans !"
+      ],
+      "answer": 0,
+      "why": "It has «mon anniversaire», «samedi à 18 h», «chez moi» and the question «Ça te dirait de venir ?». Each other version misses the time, the place or the invitation itself."
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Match each beginning to its ending. Look at the small words.",
+      "pairs": [
+        {
+          "left": "Je t'invite",
+          "right": "à ma fête d'anniversaire."
+        },
+        {
+          "left": "Ça te dirait",
+          "right": "de souper avec nous ce soir ?"
+        },
+        {
+          "left": "Je vous informe",
+          "right": "que la réunion aura lieu mardi."
+        },
+        {
+          "left": "Merci beaucoup",
+          "right": "pour tes bons conseils."
+        },
+        {
+          "left": "Je te présente",
+          "right": "toutes mes excuses."
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Complete with the right small word.",
+      "sentence": "Nous vous invitons ___ participer à la fête des voisins.",
+      "answers": [
+        "à"
+      ],
+      "why": "The verb is «inviter quelqu'un à» + infinitive: «nous vous invitons à participer»."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "You invite your manager to a company evening. Which sentence fits?",
+      "options": [
+        "J'ai le plaisir de vous inviter à notre soirée du 12 juin.",
+        "Ça te dirait de passer à notre soirée du 12 juin ?",
+        "Viens donc à notre soirée du 12 juin, ce sera sympa.",
+        "Je vous invite à notre soirée du 12 juin, tu vas voir."
+      ],
+      "answer": 0,
+      "why": "«J'ai le plaisir de vous inviter à» is formal and complete. «Ça te dirait» and «viens» are for friends, and the last version mixes «vous» and «tu»."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Build a formal piece of news.",
+      "words": [
+        "Nous avons",
+        "le plaisir",
+        "de vous annoncer",
+        "l'ouverture",
+        "de notre",
+        "nouvelle boutique"
+      ],
+      "en": "We are pleased to announce the opening of our new store.",
+      "why": "«Avoir le plaisir de» is followed by an infinitive: «de vous annoncer». Then comes the news: «l'ouverture de notre nouvelle boutique»."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "Thank and apologise",
+      "body": [
+        "A good thank-you names the thing and says what it changed for you: «Merci pour ton aide. Grâce à toi, j'ai fini à temps.» That second sentence makes it personal.",
+        "With a noun, «merci pour» always works: «merci pour ton aide». Formal messages often use «de» instead: «merci de votre patience». With a verb, use «merci de» and the infinitive. For something already done, use «avoir» or «être» and the past participle: «merci de m'avoir aidé», «merci d'être venu».",
+        "An apology has three parts: say sorry, give the reason in one sentence, repair. The repair is what learners forget: suggest another date, offer to pay, say what you will do next time.",
+        "«Je suis désolé(e) de» takes an infinitive. For the negative, keep «ne pas» together in front of it: «désolée de ne pas pouvoir venir»."
+      ],
+      "examples": [
+        {
+          "fr": "Merci de m'avoir prêté ta voiture.",
+          "en": "Thank you for lending me your car.",
+          "note": "Thank, informal"
+        },
+        {
+          "fr": "Je vous remercie de votre patience.",
+          "en": "Thank you for your patience.",
+          "note": "Thank, formal"
+        },
+        {
+          "fr": "Je suis désolée de ne pas pouvoir venir.",
+          "en": "I'm sorry I can't come.",
+          "note": "Apologise, informal; a man writes «désolé»"
+        },
+        {
+          "fr": "Je vous prie de m'excuser pour ce retard.",
+          "en": "Please accept my apologies for this delay.",
+          "note": "Apologise, formal"
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "Thank a friend for help you already received. Complete with one word.",
+      "sentence": "Merci de m'___ aidée pendant mon déménagement.",
+      "answers": [
+        "avoir"
+      ],
+      "hint": "Think of «j'ai aidé»: which verb comes before «aidé»?",
+      "why": "For something already done, «merci de» takes a past infinitive. «Aider» uses «avoir»: «merci de m'avoir aidée». The last «-e» shows that a woman is writing."
+    },
+    {
+      "id": "g3",
+      "type": "gap",
+      "prompt": "Same structure, another verb. Complete with one word.",
+      "sentence": "Merci d'___ venus à notre mariage.",
+      "answers": [
+        "être"
+      ],
+      "hint": "Think of «vous êtes venus».",
+      "why": "«Venir» forms its past with «être», so the past infinitive is «être venus»: «merci d'être venus»."
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "You missed a lunch with a friend. Which message says sorry, gives a reason and repairs?",
+      "options": [
+        "Désolé pour hier : mon train a eu du retard. Je t'invite au restaurant jeudi ?",
+        "Désolé pour hier : mon train a eu du retard. Le voyage a été très long.",
+        "Désolé pour hier, vraiment désolé. Je t'invite au restaurant jeudi ?",
+        "Mon train a eu du retard hier. Tu as bien mangé au restaurant ?"
+      ],
+      "answer": 0,
+      "why": "«Désolé pour hier» says sorry, «mon train a eu du retard» is the reason, and «Je t'invite au restaurant jeudi ?» repairs. The others leave out at least one part."
+    },
+    {
+      "id": "o2",
+      "type": "order",
+      "prompt": "Apologise for a late reply.",
+      "words": [
+        "Je suis",
+        "désolée",
+        "de ne pas",
+        "t'avoir",
+        "répondu plus tôt"
+      ],
+      "en": "I'm sorry I didn't answer you sooner.",
+      "why": "«Ne pas» stays together before the infinitive, and the pronoun «t'» goes right before «avoir»: «de ne pas t'avoir répondu»."
+    },
+    {
+      "id": "g4",
+      "type": "gap",
+      "prompt": "Complete this formal apology.",
+      "sentence": "Je vous prie ___ m'excuser pour cette erreur.",
+      "answers": [
+        "de"
+      ],
+      "why": "The set phrase is «prier quelqu'un de» + infinitive: «je vous prie de m'excuser». Learn it as one block."
+    },
+    {
+      "id": "r1",
+      "type": "read",
+      "kind": "Message",
+      "text": "Bonjour Monsieur Gagnon,\n\nJe vous écris pour m'excuser du bruit de samedi soir. C'était l'anniversaire de ma fille et la fête a duré plus longtemps que prévu. Je sais que vous vous levez tôt le dimanche et je suis vraiment désolée.\n\nLa prochaine fois, je vous préviendrai et la musique s'arrêtera à 22 heures. En attendant, j'aimerais vous apporter un gâteau demain soir, si vous êtes chez vous.\n\nEncore toutes mes excuses,\nNadia Benali",
+      "question": "What will Nadia do the next time there is a party?",
+      "options": [
+        "Warn him in advance and stop the music at 10 p.m.",
+        "Bring him a cake on the evening of the party",
+        "Hold the party on a Sunday, during the day",
+        "Invite him to the party with his family"
+      ],
+      "answer": 0,
+      "why": "She writes «La prochaine fois, je vous préviendrai et la musique s'arrêtera à 22 heures». The cake is for tomorrow evening, not for the next party."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "Close and sign off",
+      "body": [
+        "The closing is one sentence that looks ahead: you wait for a reply, you hope to see the person, or you thank them. It tells the reader what comes next.",
+        "The sign-off is one to three words, then your first name for a friend, or your full name for a formal message. Learn one of each and use them every time.",
+        "When a message has two moves, thank first, then give the bad news, then repair. This order is polite in French, and it gives you your paragraphs."
+      ],
+      "examples": [
+        {
+          "fr": "Dis-moi si ça te va. À bientôt,",
+          "en": "Tell me if that works for you. See you soon,",
+          "note": "Informal"
+        },
+        {
+          "fr": "Dans l'attente de votre réponse, je vous souhaite une bonne journée. Cordialement,",
+          "en": "I look forward to your reply and wish you a good day. Kind regards,",
+          "note": "Formal"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "type": "choice",
+      "prompt": "You are ending a message to your landlord. Which closing fits?",
+      "options": [
+        "Dans l'attente de votre réponse, je vous souhaite une bonne journée.",
+        "Dans l'attente de ta réponse, je te souhaite une bonne journée.",
+        "Réponds-moi vite, s'il te plaît, et passe une bonne journée.",
+        "J'attends votre réponse, gros bisous et bonne journée à toi."
+      ],
+      "answer": 0,
+      "why": "A landlord gets «vous»: «votre réponse», «je vous souhaite». «Ta réponse», «réponds-moi» and «gros bisous» belong in a message to a friend or family."
+    },
+    {
+      "id": "w1",
+      "type": "write",
+      "task": 1,
+      "prompt": "Une amie vous invite à son anniversaire, mais vous n'êtes pas libre ce jour-là. Vous lui répondez : vous la remerciez, vous vous excusez, vous expliquez pourquoi vous ne pouvez pas venir et vous l'invitez à faire quelque chose un autre jour.",
+      "minWords": 60,
+      "maxWords": 120,
+      "checklist": [
+        "I thank my friend for the invitation.",
+        "I say sorry and that I can't come.",
+        "I give the reason in one or two sentences.",
+        "I invite her to do something else, with a day and a clear question.",
+        "I use «tu», «te» and «ton» everywhere, with an informal greeting and sign-off.",
+        "I checked the small words: «merci pour», «désolé(e) de», «ça te dirait de»."
+      ],
+      "modelAnswer": "Salut Inès,\n\nMerci beaucoup pour ton invitation, ça me fait très plaisir ! Je suis vraiment désolé, mais je ne pourrai pas venir samedi prochain. Mes parents arrivent de Moncton ce jour-là et je dois aller les chercher à l'aéroport en fin d'après-midi.\n\nPar contre, j'aimerais fêter ton anniversaire avec toi un autre jour. Ça te dirait de souper avec moi mercredi soir ? Je connais un petit restaurant libanais près de chez toi, et c'est moi qui t'invite !\n\nDis-moi si ça te va. Passe une très belle soirée samedi !\n\nÀ bientôt,\nThomas"
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "Ça te dirait de venir avec nous ?",
+      "en": "Would you like to come with us?"
+    },
+    {
+      "fr": "J'ai le plaisir de vous inviter à notre soirée.",
+      "en": "I am pleased to invite you to our evening event."
+    },
+    {
+      "fr": "J'ai une bonne nouvelle à t'annoncer.",
+      "en": "I have some good news to tell you."
+    },
+    {
+      "fr": "Je vous informe que le bureau sera fermé lundi.",
+      "en": "I am writing to let you know that the office will be closed on Monday."
+    },
+    {
+      "fr": "Merci de m'avoir aidé.",
+      "en": "Thank you for helping me."
+    },
+    {
+      "fr": "Je vous remercie de votre patience.",
+      "en": "Thank you for your patience."
+    },
+    {
+      "fr": "Je suis désolé de ne pas pouvoir venir.",
+      "en": "I'm sorry I can't come."
+    },
+    {
+      "fr": "Je vous prie de m'excuser pour ce retard.",
+      "en": "Please accept my apologies for this delay."
+    },
+    {
+      "fr": "La prochaine fois, je vous préviendrai.",
+      "en": "Next time, I will let you know in advance."
+    },
+    {
+      "fr": "Dis-moi si ça te va.",
+      "en": "Tell me if that works for you."
+    },
+    {
+      "fr": "Dans l'attente de votre réponse, je vous souhaite une bonne journée.",
+      "en": "I look forward to your reply and wish you a good day."
+    }
+  ]
+}

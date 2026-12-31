@@ -1,0 +1,363 @@
+{
+  "id": "m02-l2",
+  "minutes": 25,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "From 70 to 99: wait for the next word",
+      "body": [
+        "In Canada and France, French has no single word for 70 or 90. After 60, it counts up to 79 by adding: «soixante-douze» is 60 + 12, so 72. After 80, it counts up to 99 the same way: «quatre-vingt-douze» is 80 + 12, so 92.",
+        "The trap is writing too soon. You hear «soixante» and write 6, then «douze» arrives and it should have been 7. So when you hear «soixante» or «quatre-vingt», hold your pen until the next word.",
+        "If the next word is from «un» to «neuf», write 6 or 8 first. If it is from «dix» to «dix-neuf», write 7 or 9 first. If no number follows, you have 60 or 80. The small «et» in «soixante et onze» changes nothing: 71. Always note figures, not words: they are faster.",
+        "In recordings from Belgium or Switzerland, you may also hear «septante» for 70 and «nonante» for 90."
+      ],
+      "examples": [
+        {
+          "fr": "soixante-quatre / soixante-quatorze",
+          "en": "64 / 74",
+          "note": "60 + 4, then 60 + 14."
+        },
+        {
+          "fr": "quatre-vingt-un / quatre-vingt-onze",
+          "en": "81 / 91",
+          "note": "80 + 1, then 80 + 11."
+        },
+        {
+          "fr": "quatre-vingts / quatre-vingt-dix",
+          "en": "80 / 90",
+          "note": "Stop after «quatre-vingts»: 80. With «dix»: 90."
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Match the words to the figures.",
+      "pairs": [
+        {
+          "left": "soixante-deux",
+          "right": "62"
+        },
+        {
+          "left": "soixante-douze",
+          "right": "72"
+        },
+        {
+          "left": "soixante-dix-neuf",
+          "right": "79"
+        },
+        {
+          "left": "quatre-vingt-deux",
+          "right": "82"
+        },
+        {
+          "left": "quatre-vingt-douze",
+          "right": "92"
+        },
+        {
+          "left": "quatre-vingt-dix-neuf",
+          "right": "99"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Write the number in figures.",
+      "sentence": "En chiffres, « quatre-vingt-quatorze » s'écrit ___.",
+      "answers": [
+        "94"
+      ],
+      "why": "«Quatre-vingt» is 80 and «quatorze» is 14: 80 + 14 = 94. With «quatre» at the end, it would be 84."
+    },
+    {
+      "id": "l1",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Pour aller à l'hôpital, ne prenez pas le soixante-six, il ne circule pas le dimanche. Prenez plutôt le soixante-seize, juste en face, et descendez au quatrième arrêt. Le trajet dure environ douze minutes."
+        }
+      ],
+      "question": "Quel autobus faut-il prendre ?",
+      "options": [
+        "Le 76.",
+        "Le 66.",
+        "Le 96.",
+        "Le 74."
+      ],
+      "answer": 0,
+      "why": "She says «Prenez plutôt le soixante-seize»: 60 + 16 = 76. The «soixante-six» is the bus that does not run on Sundays."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "Times and dates",
+      "body": [
+        "Announcements, clinics and timetables often use the 24-hour clock. From 13 on, take away 12: «dix-sept heures» is 5 p.m. The minutes follow as a plain number: «dix-sept heures quarante».",
+        "In conversation, people also use the 12-hour clock with «et quart» (15 past), «et demie» (half past) and «moins le quart» (15 minutes before the hour). With «moins», the hour you hear is not the hour you write: «quatre heures moins le quart» is 3:45.",
+        "In dates, the day comes before the month, with no «of»: «le huit mars». Only the first is special: «le premier mars». Listen to the small words around a date: «à partir du» is a start, «jusqu'au» is an end, «du… au…» gives both."
+      ],
+      "examples": [
+        {
+          "fr": "Le bureau ouvre à huit heures et demie.",
+          "en": "The office opens at half past eight."
+        },
+        {
+          "fr": "Le cours finit à vingt heures quinze.",
+          "en": "The class ends at 8:15 p.m."
+        },
+        {
+          "fr": "L'offre est valable jusqu'au premier avril.",
+          "en": "The offer is valid until April 1.",
+          "note": "«jusqu'au» gives the end."
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "What time does the workshop start?",
+      "context": "L'atelier commence à dix-sept heures quarante-cinq.",
+      "options": [
+        "5:45 p.m.",
+        "7:45 p.m.",
+        "5:15 p.m.",
+        "6:45 p.m."
+      ],
+      "answer": 0,
+      "why": "«Dix-sept heures» is 17:00, and 17 − 12 = 5, so 5 p.m. The minutes are «quarante-cinq», 45. If you caught only «sept», you would answer 7:45."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "Complete the second way to say the same time.",
+      "sentence": "Il est 15 h 45 : il est quatre heures ___ le quart.",
+      "answers": [
+        "moins"
+      ],
+      "why": "15:45 is a quarter of an hour before four o'clock, so French says «quatre heures moins le quart»."
+    },
+    {
+      "id": "l2",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Bonjour, ici la clinique du Parc. Votre rendez-vous de mardi, à dix heures et quart, est déplacé. La docteure Morin vous recevra jeudi, à seize heures vingt. Merci d'arriver dix minutes à l'avance avec votre carte d'assurance maladie."
+        }
+      ],
+      "question": "À quelle heure est le nouveau rendez-vous ?",
+      "options": [
+        "À 16 h 20.",
+        "À 10 h 15.",
+        "À 16 h 10.",
+        "À 6 h 20."
+      ],
+      "answer": 0,
+      "why": "The new time comes after «vous recevra»: «jeudi, à seize heures vingt». «Dix heures et quart» is the old time, and 16:10 is when to arrive."
+    },
+    {
+      "id": "d1",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Salut, c'est Karim. Ce soir, le film ne commence pas à sept heures, mais à huit heures moins le quart. On se retrouve devant le cinéma un peu avant, à sept heures et demie. J'ai déjà les billets."
+        }
+      ],
+      "question": "À quelle heure le film commence-t-il ce soir ?",
+      "options": [
+        "À 19 h 45.",
+        "À 20 h 15.",
+        "À 19 h 30.",
+        "À 19 h."
+      ],
+      "answer": 0,
+      "why": "«Huit heures moins le quart» is a quarter of an hour before eight: 7:45 p.m., or 19:45. «Sept heures et demie» is when they meet, and «sept heures» is the time he corrects."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Build the sentence: the price went from $70 to $95.",
+      "words": [
+        "Le prix",
+        "est passé",
+        "de",
+        "soixante-dix",
+        "à",
+        "quatre-vingt-quinze",
+        "dollars"
+      ],
+      "en": "The price went from seventy to ninety-five dollars.",
+      "why": "«Passer de… à…» gives the old figure, then the new one. 70 is 60 + 10, «soixante-dix», and 95 is 80 + 15, «quatre-vingt-quinze»."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "Prices and phone numbers",
+      "body": [
+        "In a price, the word «dollars» sits where English writes the point: «douze dollars quatre-vingt-quinze» is $12.95. You may also hear «cents», or «sous» in Québec, at the end.",
+        "A recording often gives more than one price: the old one, the new one, or the price with something extra. Write both and mark what each one is for. «Coûtait» or «au lieu de» points to the old price. «Maintenant» or «cette semaine» points to the new one.",
+        "In Canada, phone numbers are often read one figure at a time: «cinq un quatre» is 514. In France, they are read in pairs, so «soixante-dix-huit» is 78. When a voicemail repeats a number, use the second time to check, not to start."
+      ],
+      "examples": [
+        {
+          "fr": "Ça fait vingt-sept dollars cinquante.",
+          "en": "That comes to $27.50."
+        },
+        {
+          "fr": "Il est à soixante dollars au lieu de quatre-vingts.",
+          "en": "It is $60 instead of $80.",
+          "note": "«au lieu de» gives the old price."
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Ce manteau d'hiver coûtait deux cent quatre-vingts dollars. Cette semaine, avec la réduction, il est à cent quatre-vingt-quinze dollars. Les gants sont vendus à part, à vingt-cinq dollars."
+        }
+      ],
+      "question": "Combien coûte le manteau seul cette semaine ?",
+      "options": [
+        "195 $",
+        "280 $",
+        "220 $",
+        "175 $"
+      ],
+      "answer": 0,
+      "why": "After «Cette semaine», you hear «cent quatre-vingt-quinze»: 100 + 80 + 15 = 195. «Coûtait» gives the old price, and 220 would be the coat with the gloves."
+    },
+    {
+      "id": "d2",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Nous avons deux forfaits de téléphone. Le premier coûte soixante-cinq dollars par mois, mais il ne comprend pas les appels à l'étranger. Le second comprend tous les appels, au Canada et à l'étranger, et il coûte soixante-quinze dollars par mois."
+        }
+      ],
+      "question": "Combien coûte le forfait qui comprend les appels à l'étranger ?",
+      "options": [
+        "75 $ par mois",
+        "65 $ par mois",
+        "95 $ par mois",
+        "60 $ par mois"
+      ],
+      "answer": 0,
+      "why": "The second plan «comprend tous les appels» and costs «soixante-quinze dollars»: 60 + 15 = 75. The plan at «soixante-cinq» does not include calls abroad."
+    },
+    {
+      "id": "l4",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Vous êtes bien à la garderie Les Petits Pas. Nos bureaux sont fermés jusqu'au trois janvier. En cas d'urgence, composez le quatre un huit, cinq cinq cinq, zéro un sept deux. Je répète : quatre un huit, cinq cinq cinq, zéro un sept deux."
+        }
+      ],
+      "question": "Quel numéro faut-il composer en cas d'urgence ?",
+      "options": [
+        "418 555-0172",
+        "418 555-0162",
+        "418 555-0127",
+        "408 555-0172"
+      ],
+      "answer": 0,
+      "why": "The figures come one by one: «quatre un huit», «cinq cinq cinq», «zéro un sept deux». The last two are 7 then 2, not 2 then 7."
+    },
+    {
+      "id": "l5",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Le festival de cinéma aura lieu du neuf au treize août. Les billets seront en vente en ligne à partir du seize juillet, et au guichet à partir du premier août. Le forfait pour les cinq jours coûte soixante-dix-huit dollars."
+        }
+      ],
+      "question": "À partir de quand peut-on acheter des billets en ligne ?",
+      "options": [
+        "À partir du 16 juillet.",
+        "À partir du 6 juillet.",
+        "À partir du 1er août.",
+        "À partir du 9 août."
+      ],
+      "answer": 0,
+      "why": "«En ligne à partir du seize juillet» gives the answer. August 1 is for the ticket office, «au guichet», and August 9 is the first day of the festival."
+    },
+    {
+      "id": "l6",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Bonjour, je voudrais un aller-retour pour Québec, vendredi matin."
+        },
+        {
+          "voice": "F",
+          "text": "Il y a un train à sept heures dix, à quatre-vingt-dix-neuf dollars, et un autre à neuf heures quarante, à soixante-dix-neuf dollars."
+        },
+        {
+          "voice": "M",
+          "text": "Je prends le moins cher. Tant pis si j'arrive plus tard."
+        }
+      ],
+      "question": "Quel train l'homme choisit-il ?",
+      "options": [
+        "Celui de 9 h 40, à 79 $.",
+        "Celui de 7 h 10, à 99 $.",
+        "Celui de 9 h 40, à 99 $.",
+        "Celui de 7 h 10, à 79 $."
+      ],
+      "answer": 0,
+      "why": "He takes «le moins cher», the cheaper one: «soixante-dix-neuf», 79. That is the train at «neuf heures quarante», which arrives later."
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "Il est quatre heures moins le quart.",
+      "en": "It is a quarter to four."
+    },
+    {
+      "fr": "à dix-sept heures trente",
+      "en": "at 5:30 p.m."
+    },
+    {
+      "fr": "à partir du premier mars",
+      "en": "from March 1"
+    },
+    {
+      "fr": "jusqu'au quinze avril",
+      "en": "until April 15"
+    },
+    {
+      "fr": "du neuf au treize août",
+      "en": "from August 9 to 13"
+    },
+    {
+      "fr": "Ça fait quatre-vingt-dix dollars.",
+      "en": "That comes to ninety dollars."
+    },
+    {
+      "fr": "soixante dollars au lieu de quatre-vingts",
+      "en": "sixty dollars instead of eighty"
+    },
+    {
+      "fr": "Je prends le moins cher.",
+      "en": "I'll take the cheaper one."
+    },
+    {
+      "fr": "Merci d'arriver dix minutes à l'avance.",
+      "en": "Please arrive ten minutes early."
+    },
+    {
+      "fr": "En cas d'urgence, composez ce numéro.",
+      "en": "In an emergency, dial this number."
+    }
+  ]
+}

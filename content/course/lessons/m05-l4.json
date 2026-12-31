@@ -1,0 +1,283 @@
+{
+  "id": "m05-l4",
+  "minutes": 28,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "Four passes, thirty seconds each",
+      "body": [
+        "Keep the last two minutes of task 1 to check your message. Reading it once «for everything» finds little, because your eye sees what you meant to write. Read it four times instead, and look for one thing each time.",
+        "Pass 1, points and length: tick each point of the prompt, then check the word count. Pass 2, endings: verbs with their subject, adjectives with their noun, past participles. Pass 3, accents and small words: «à», «où», «é» or «er». Pass 4, tone: «tu» or «vous» from the greeting to the sign-off.",
+        "This site counts as one word anything between two spaces, so «j'ai» is one word. Aim for 75 to 110 words, to stay clear of both limits. If you are short, add a detail to a point. If you are long, cut what the prompt did not ask for."
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "The prompt asks you to invite a friend to a concert, describe the programme and explain how to get there. This draft has 26 words. What do you do first?",
+      "context": "Salut Ana, je t'écris pour t'inviter au concert de ma chorale. Il aura lieu samedi à 19 h. J'espère que tu pourras venir ! À bientôt, Luc",
+      "options": [
+        "Add the missing points: the programme and the way there",
+        "Add two or three polite sentences before the sign-off",
+        "Repeat the invitation at the end, in different words",
+        "Add a paragraph about your work and your week"
+      ],
+      "answer": 0,
+      "why": "The draft covers the invitation («t'inviter au concert») but not the programme or the way there. Adding missing points fixes the content and the length at the same time."
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Each sentence on the left has one mistake. Match it to its correction.",
+      "pairs": [
+        {
+          "left": "Elle est très content de son travail.",
+          "right": "the adjective must be feminine: «contente»"
+        },
+        {
+          "left": "Les magasins ferme à 17 heures.",
+          "right": "the verb must be plural: «ferment»"
+        },
+        {
+          "left": "Je vais travaillé demain matin.",
+          "right": "the second verb must be an infinitive: «travailler»"
+        },
+        {
+          "left": "Nous arrivons a Laval ce soir.",
+          "right": "the small word needs an accent: «à»"
+        },
+        {
+          "left": "Bonjour Madame, comment vas-tu ?",
+          "right": "the tone must stay formal: «comment allez-vous»"
+        }
+      ]
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "Endings and accents: where to look",
+      "body": [
+        "For endings, put your finger on each verb and ask «who?». Then do the same with each adjective and ask «which noun?». This is slow at first and gets quicker with practice.",
+        "For past participles, one check covers most cases. With «être», the participle agrees with the subject: «elles sont parties». With «avoir», it does not agree with the subject: «elles ont mangé». Some reflexive verbs, and an object placed before «avoir», follow finer rules that you can leave for later.",
+        "The endings «-er», «-é» and «-ez» sound the same. Try the verb «vendre» in its place. If «vendre» fits, write «-er»: «je vais (vendre) travailler». If «vendu» fits, write «-é»: «j'ai (vendu) travaillé». After «vous» as the subject, write «-ez»: «vous travaillez».",
+        "For small words, use a swap too. If you can say «avait», write «a»; if not, write «à». «Ou» means «or», and «où» is for a place or a moment: «la ville où j'habite», «le jour où je suis arrivé»."
+      ],
+      "examples": [
+        {
+          "fr": "Ma sœur est arrivée hier.",
+          "en": "My sister arrived yesterday.",
+          "note": "«être»: feminine, like «ma sœur»"
+        },
+        {
+          "fr": "Ma sœur a téléphoné hier.",
+          "en": "My sister called yesterday.",
+          "note": "«avoir»: no agreement with «ma sœur»"
+        },
+        {
+          "fr": "Il a rendez-vous à la clinique.",
+          "en": "He has an appointment at the clinic.",
+          "note": "«Il avait rendez-vous» works, so the first word is «a»"
+        },
+        {
+          "fr": "Vous pouvez entrer.",
+          "en": "You can come in.",
+          "note": "«Vous pouvez vendre» works, so «-er»"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Write the past participle. Check its ending.",
+      "sentence": "Mes parents sont ___ hier soir. (arriver)",
+      "answers": [
+        "arrivés"
+      ],
+      "why": "With «être», the participle agrees with the subject. «Mes parents» is masculine plural: «arrivés»."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "Write the past participle. Check its ending.",
+      "sentence": "Nous avons ___ nos billets en ligne. (acheter)",
+      "answers": [
+        "acheté"
+      ],
+      "why": "With «avoir», the participle does not agree with the subject «nous». The object «nos billets» comes after the verb, so nothing changes: «acheté»."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "Which version has all its accents right?",
+      "options": [
+        "Où est-ce qu'on se retrouve ? Je serai à la gare à midi.",
+        "Ou est-ce qu'on se retrouve ? Je serai à la gare à midi.",
+        "Où est-ce qu'on se retrouve ? Je serai a la gare à midi.",
+        "Où est-ce qu'on se retrouve ? Je serai à là gare à midi."
+      ],
+      "answer": 0,
+      "why": "The question is about a place, so «où». After «je serai», «avait» cannot replace the small word, so write «à». The article before «gare» is «la», without an accent."
+    },
+    {
+      "id": "r1",
+      "type": "read",
+      "kind": "Message",
+      "text": "Bonjour à tous,\n\nMerci d'être venus à la réunion de mardi. Nous avons choisi la date du 14 mai pour la fête de l'immeuble. Les enfants pourront jouer dans la cour, et chaque famille apportera un plat.\n\nDeux voisines sont déjà prêtes à nous aider pour la décoration. Il reste une question : qui peut prêté des chaises ?\n\nRépondez-moi avant vendredi, s'il vous plaît.\n\nBonne semaine,\nPaul",
+      "question": "This message has one spelling mistake. Which word is wrong?",
+      "options": [
+        "«prêté» in «qui peut prêté des chaises»",
+        "«venus» in «Merci d'être venus»",
+        "«choisi» in «Nous avons choisi»",
+        "«prêtes» in «Deux voisines sont déjà prêtes»"
+      ],
+      "answer": 0,
+      "why": "After «peut», the verb is an infinitive: «qui peut vendre» works, so the correct form is «qui peut prêter». «Venus» agrees with the group, «choisi» follows «avoir», and «prêtes» agrees with «voisines»."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "Tone and flow",
+      "body": [
+        "For the tone pass, look only at five places: the greeting, the pronouns, the commands, the words for «your», and the sign-off. All five must belong to the same reader.",
+        "Commands and requests are easy to miss. «Dis-moi» becomes «dites-moi», «réponds» becomes «répondez», «peux-tu» becomes «pouvez-vous». For a formal request, «pourriez-vous» is softer than «pouvez-vous».",
+        "Then listen to the flow. Three short sentences in a row sound like a list. Join two of them with a word that shows the link: «parce que» for a reason, «donc» for a result, «mais» for a contrast. One or two in each paragraph is enough."
+      ],
+      "examples": [
+        {
+          "fr": "Dites-moi quel jour vous convient.",
+          "en": "Tell me which day suits you.",
+          "note": "Formal command"
+        },
+        {
+          "fr": "Je vous serais reconnaissant de bien vouloir me répondre.",
+          "en": "I would be grateful if you would reply.",
+          "note": "Very formal request; a woman writes «reconnaissante»"
+        },
+        {
+          "fr": "Le bureau était fermé, donc j'ai laissé un message.",
+          "en": "The office was closed, so I left a message.",
+          "note": "«Donc» shows a result"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "Which single change gives this message one register?",
+      "context": "Bonjour Madame Côté, je vous remercie de votre message. Je suis libre mardi ou jeudi. Dis-moi quel jour vous convient. Cordialement, Omar Haddad",
+      "options": [
+        "«Dis-moi» must become «Dites-moi»",
+        "«votre message» must become «ton message»",
+        "«Cordialement» must become «Je t'embrasse»",
+        "«vous convient» must become «te convient»"
+      ],
+      "answer": 0,
+      "why": "Everything else is formal: «Madame Côté», «je vous remercie», «vous convient», «Cordialement». Only the command «Dis-moi» is in the «tu» form."
+    },
+    {
+      "id": "g3",
+      "type": "gap",
+      "prompt": "Make «Peux-tu me rappeler ce soir ?» formal. Keep the present tense.",
+      "sentence": "___-vous me rappeler ce soir ?",
+      "answers": [
+        "Pouvez"
+      ],
+      "why": "The «vous» form of «pouvoir» in the present is «pouvez». «Me rappeler» stays the same, because it is about you, the writer."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Build a very formal request.",
+      "words": [
+        "Je vous serais",
+        "reconnaissante",
+        "de bien",
+        "vouloir",
+        "me répondre"
+      ],
+      "en": "I would be grateful if you would reply.",
+      "why": "Learn it as one block: «je vous serais reconnaissante de bien vouloir» + infinitive. The ending «-e» shows that a woman is writing."
+    },
+    {
+      "id": "c4",
+      "type": "choice",
+      "prompt": "Which version links these three ideas in a logical way?",
+      "context": "Je ne peux pas venir samedi. Je travaille. Je passerai dimanche.",
+      "options": [
+        "Je ne peux pas venir samedi parce que je travaille, mais je passerai dimanche.",
+        "Je ne peux pas venir samedi mais je travaille, parce que je passerai dimanche.",
+        "Je ne peux pas venir samedi, donc je travaille, par exemple je passerai dimanche.",
+        "Je ne peux pas venir samedi, pourtant je travaille, car je passerai dimanche."
+      ],
+      "answer": 0,
+      "why": "Work is the reason, so «parce que je travaille». Sunday is the contrast with Saturday, so «mais je passerai dimanche»."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen and write the sentence. Then check its accents and endings.",
+      "text": "Où est-ce que je peux déposer le chèque après le travail ?",
+      "en": "Where can I drop off the cheque after work?"
+    },
+    {
+      "id": "w1",
+      "type": "write",
+      "task": 1,
+      "prompt": "Le chauffage de votre appartement fonctionne mal depuis quelques jours. Vous écrivez à votre propriétaire : vous décrivez le problème, vous expliquez ce que vous avez déjà fait et vous lui demandez d'agir rapidement.",
+      "minWords": 60,
+      "maxWords": 120,
+      "checklist": [
+        "Pass 1: I describe the problem, say what I have done and ask for action, in 60 to 120 words.",
+        "Pass 2: each verb agrees with its subject, and each adjective with its noun.",
+        "Pass 2: each past participle has the right ending, with «être» or with «avoir».",
+        "Pass 3: I checked «a» or «à», «ou» or «où», and «-é» or «-er».",
+        "Pass 4: I use «vous» and «votre» from the greeting to the sign-off.",
+        "I linked my ideas with two or three words such as «mais», «donc» or «parce que»."
+      ],
+      "modelAnswer": "Bonjour Monsieur Pelletier,\n\nJe vous écris parce que le chauffage de mon appartement fonctionne mal depuis trois jours. Dans le salon, il fait à peine quinze degrés, et la chambre de mon fils est encore plus froide.\n\nJ'ai déjà vérifié le thermostat et j'ai changé les piles, mais le problème continue. J'ai aussi parlé à ma voisine : chez elle, tout est normal.\n\nPourriez-vous envoyer un technicien rapidement, si possible avant la fin de la semaine ? Je suis chez moi tous les jours à partir de 16 heures.\n\nJe vous remercie d'avance.\n\nCordialement,\nElena Marin"
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "Où est-ce qu'on se retrouve ?",
+      "en": "Where shall we meet?"
+    },
+    {
+      "fr": "Je serai à la gare à midi.",
+      "en": "I'll be at the station at noon."
+    },
+    {
+      "fr": "Dites-moi quel jour vous convient.",
+      "en": "Tell me which day suits you. (formal)"
+    },
+    {
+      "fr": "Pouvez-vous me rappeler ce soir ?",
+      "en": "Can you call me back this evening? (formal)"
+    },
+    {
+      "fr": "Répondez-moi avant vendredi, s'il vous plaît.",
+      "en": "Please reply before Friday. (formal)"
+    },
+    {
+      "fr": "Je vous serais reconnaissant de bien vouloir me répondre.",
+      "en": "I would be grateful if you would reply. (very formal)"
+    },
+    {
+      "fr": "Le chauffage fonctionne mal depuis trois jours.",
+      "en": "The heating has not been working properly for three days."
+    },
+    {
+      "fr": "J'ai déjà vérifié, mais le problème continue.",
+      "en": "I've already checked, but the problem is still there."
+    },
+    {
+      "fr": "Pourriez-vous envoyer un technicien ?",
+      "en": "Could you send a technician? (formal)"
+    },
+    {
+      "fr": "Je suis chez moi à partir de 16 heures.",
+      "en": "I'm at home from 4 p.m."
+    }
+  ]
+}

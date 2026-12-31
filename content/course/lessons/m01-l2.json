@@ -1,0 +1,154 @@
+{
+  "id": "m01-l2",
+  "minutes": 25,
+  "steps": [
+    {
+      "id": "e1", "type": "explain", "title": "From facts to ideas",
+      "body": [
+        "NCLC is the Canadian scale for French. It describes what a person can do with the language, not how many rules they know. NCLC 7 is the level many immigration programs ask for.",
+        "At about B1, you can usually handle facts: a time, a price, what happened on Saturday. At about NCLC 7, you can usually handle ideas too: why someone thinks so, what they suggest, how two views differ.",
+        "NCLC 7 is not perfection. A learner at about this level still misses words and makes mistakes, but other people can usually follow without much effort.",
+        "The examples show one thing that a learner at about this level can usually do in each skill. They are our summary, not the official definition. For the exact wording, read the official NCLC descriptors."
+      ],
+      "examples": [
+        { "fr": "Je comprends l'essentiel d'une émission de radio, même si un mot m'échappe.", "en": "I understand the main points of a radio show, even if I miss a word.", "note": "listening" },
+        { "fr": "Je comprends ce que pense l'auteur d'un article.", "en": "I understand what the writer of an article thinks.", "note": "reading" },
+        { "fr": "J'écris un texte organisé, avec des idées bien reliées.", "en": "I write an organised text with well-linked ideas.", "note": "writing" },
+        { "fr": "Je donne mon avis et je l'explique sans préparer mes phrases.", "en": "I give my opinion and explain it without preparing my sentences.", "note": "speaking" }
+      ]
+    },
+    {
+      "id": "m1", "type": "match", "prompt": "Which skill is each person describing?",
+      "pairs": [
+        { "left": "J'arrive à suivre une discussion rapide entre collègues.", "right": "Listening" },
+        { "left": "Je repère l'opinion d'un journaliste dans son article.", "right": "Reading" },
+        { "left": "Je rédige un courriel clair pour régler un problème.", "right": "Writing" },
+        { "left": "Je défends mon idée quand on me contredit en réunion.", "right": "Speaking" }
+      ]
+    },
+    {
+      "id": "c1", "type": "choice", "prompt": "Four people describe their listening. Who is closest to NCLC 7?",
+      "options": [
+        "Je saisis les idées principales d'un reportage et la plupart des détails.",
+        "Je reconnais quelques mots quand on me parle très lentement.",
+        "Je comprends les prix et les heures si on me les répète.",
+        "Je comprends chaque mot, même les jeux de mots et tous les accents."
+      ],
+      "answer": 0,
+      "why": "«Les idées principales» and «la plupart des détails» describe solid understanding with some gaps. Needing slow speech or repeats is an earlier stage, and catching «chaque mot» is far more than this level needs."
+    },
+    {
+      "id": "e2", "type": "explain", "title": "Say it, explain it, show it",
+      "body": [
+        "You can often hear the difference between two levels in one short answer. Take the question «Aimez-vous l'hiver ?». «Oui, j'aime l'hiver» is correct French, but it gives a fact and stops.",
+        "To move towards NCLC 7, take three steps. Say it: give your answer. Explain it: add a reason with «parce que». Show it: add a detail from real life with «par exemple».",
+        "You can do this with the grammar you already have. Practise it on small questions all day long: your lunch, your bus, your street."
+      ],
+      "examples": [
+        { "fr": "Oui, j'aime l'hiver.", "en": "Yes, I like winter.", "note": "say it" },
+        { "fr": "Oui, j'aime l'hiver parce que la ville est plus calme.", "en": "Yes, I like winter because the city is quieter.", "note": "say it, explain it" },
+        { "fr": "Oui, j'aime l'hiver parce que la ville est plus calme. Par exemple, le dimanche, je marche seul au bord de la rivière.", "en": "Yes, I like winter because the city is quieter. For example, on Sundays I walk alone by the river.", "note": "say it, explain it, show it" }
+      ]
+    },
+    {
+      "id": "c2", "type": "choice", "prompt": "Which answer says it, explains it and shows it?",
+      "context": "Aimez-vous votre quartier ?",
+      "options": [
+        "Oui, parce que tout est proche. Par exemple, je vais au travail à pied.",
+        "Oui, beaucoup. C'est un beau quartier, et je l'aime vraiment beaucoup.",
+        "Oui, mon quartier est à Winnipeg. Il y a des maisons et des magasins.",
+        "Oui, parce que c'est un quartier que j'aime depuis très longtemps."
+      ],
+      "answer": 0,
+      "why": "«Parce que tout est proche» is a real reason and «je vais au travail à pied» shows it. The last option says «parce que», but it only repeats that the person likes the area."
+    },
+    {
+      "id": "g1", "type": "gap", "prompt": "Add the word that introduces the reason.",
+      "sentence": "Je prends le bus ___ que le stationnement coûte trop cher au centre-ville.",
+      "answers": ["parce"], "hint": "It answers «pourquoi ?». It starts with p.",
+      "why": "«Parce que» introduces a cause: the price of parking explains the choice of the bus. Before a vowel it becomes «parce qu'»."
+    },
+    {
+      "id": "g2", "type": "gap", "prompt": "Add the missing word to announce the detail.",
+      "sentence": "Mon travail est varié. Par ___, hier, j'ai réparé un vélo et servi des clients.",
+      "answers": ["exemple"], "hint": "The 'show it' step. Watch the spelling: it differs from English.",
+      "why": "«Par exemple» introduces a concrete case. French writes «exemple» with an e in the middle, where English has an a."
+    },
+    {
+      "id": "e3", "type": "explain", "title": "Where do you stand today?",
+      "body": [
+        "Many learners are uneven: strong in reading, slower in speaking, for example. So ask the question four times, once for each skill.",
+        "For each skill, look back at the examples at the start of this lesson and choose one of three answers: «J'y arrive» (I can do it), «J'y arrive parfois» (I can sometimes) or «Pas encore» (not yet). Be honest and think of a real moment from last week. Give most of your time to the skill with the lowest answer.",
+        "For a second opinion, take the initial test on this site. It gives a rough level, not an official result, but it is a useful starting point. These French phrases help you talk about where you stand."
+      ],
+      "examples": [
+        { "fr": "J'arrive à suivre une réunion.", "en": "I can follow a meeting.", "note": "arriver à + infinitive" },
+        { "fr": "J'ai du mal à écrire vite.", "en": "I find it hard to write fast.", "note": "avoir du mal à + infinitive" },
+        { "fr": "Je me débrouille à l'oral.", "en": "I get by in speaking.", "note": "se débrouiller" }
+      ]
+    },
+    {
+      "id": "m2", "type": "match", "prompt": "Match each phrase to its meaning.",
+      "pairs": [
+        { "left": "Je me débrouille.", "right": "I get by." },
+        { "left": "J'ai du mal à suivre.", "right": "I find it hard to keep up." },
+        { "left": "J'y arrive sans aide.", "right": "I can do it on my own." },
+        { "left": "Il me manque des mots.", "right": "I don't have all the words I need." },
+        { "left": "J'ai fait des progrès.", "right": "I have improved." }
+      ]
+    },
+    {
+      "id": "o1", "type": "order", "prompt": "Put the words in order to say what is still difficult.",
+      "words": ["J'ai", "encore du mal", "à", "suivre", "une conversation entre collègues"],
+      "en": "I still find it hard to follow a conversation between colleagues.",
+      "why": "The pattern is «avoir du mal à» + infinitive. «Encore» comes right after the verb «ai»."
+    },
+    {
+      "id": "d1", "type": "dictation", "prompt": "Listen and type the sentence.",
+      "text": "Je comprends l'idée principale, mais je rate certains détails.",
+      "en": "I understand the main idea, but I miss some details."
+    },
+    {
+      "id": "l1", "type": "listen",
+      "script": [
+        { "voice": "M", "text": "Moi, je lis le journal en français tous les matins, et ça va bien. Au travail, je discute sans problème avec mes collègues. Par contre, quand je dois leur envoyer un courriel, je cherche mes mots pendant une heure et je ne sais pas comment organiser mes idées." }
+      ],
+      "question": "Que doit-il travailler en priorité ?",
+      "options": ["L'expression écrite", "L'expression orale", "La compréhension écrite", "La compréhension orale"],
+      "answer": 0,
+      "why": "The turn is «par contre»: when he has to «envoyer un courriel», he searches for his words. Reading the paper and talking with colleagues both go well."
+    },
+    {
+      "id": "r1", "type": "read", "kind": "Message sur un forum",
+      "text": "Bonjour à tous,\n\nL'an dernier, je comprenais presque tout à la radio, mais je répondais toujours par une seule phrase. Mon professeur m'a dit : « Ton français est correct, mais tu ne dis jamais pourquoi. » Depuis, chaque fois que je parle, je donne une raison et un exemple, même pour choisir un restaurant. Je fais encore des fautes, bien sûr. Pourtant, mes collègues me demandent plus souvent mon avis, et nos discussions durent plus longtemps.\n\nNadia, Moncton",
+      "question": "Qu'est-ce qui a changé chez Nadia ?",
+      "options": [
+        "Elle développe davantage ses réponses.",
+        "Elle parle maintenant sans faire de fautes.",
+        "Elle comprend enfin les émissions de radio.",
+        "Elle demande plus souvent l'avis des autres."
+      ],
+      "answer": 0,
+      "why": "«Une seule phrase» has become «une raison et un exemple»: she says more. She still makes mistakes («je fais encore des fautes»), and it is her colleagues who ask for her opinion."
+    },
+    {
+      "id": "s1", "type": "speak", "task": 1,
+      "prompt": "Parlez de votre français. Qu'est-ce que vous arrivez à faire ? Qu'est-ce qui est encore difficile ? Donnez une raison et un exemple.",
+      "prepSeconds": 0, "seconds": 90,
+      "ideas": ["Where you use French now", "One thing you can do: «J'arrive à…»", "One thing that is hard: «J'ai du mal à…»", "Why, and an example from last week"],
+      "modelAnswer": "J'apprends le français depuis trois ans. J'arrive à lire des articles assez longs, parce que je lis les nouvelles tous les matins dans le train. À l'oral, je me débrouille. Par exemple, la semaine dernière, j'ai appelé mon propriétaire pour lui expliquer un problème de chauffage, et il m'a compris tout de suite. Par contre, j'ai encore du mal à suivre un film sans sous-titres, parce que les acteurs parlent vite et utilisent des mots familiers. Il me manque aussi du vocabulaire pour parler de mon métier. Je voudrais donc écouter la radio en français chaque jour."
+    }
+  ],
+  "phrases": [
+    { "fr": "J'arrive à suivre une réunion.", "en": "I can follow a meeting." },
+    { "fr": "J'ai encore du mal à écrire vite.", "en": "I still find it hard to write fast." },
+    { "fr": "Je me débrouille à l'oral.", "en": "I get by in speaking." },
+    { "fr": "Il me manque des mots.", "en": "I don't have all the words I need." },
+    { "fr": "J'ai fait des progrès.", "en": "I have improved." },
+    { "fr": "Je comprends l'essentiel, même si un mot m'échappe.", "en": "I understand the main points, even if I miss a word." },
+    { "fr": "Je cherche mes mots.", "en": "I'm searching for my words." },
+    { "fr": "J'aime mon quartier parce que tout est proche.", "en": "I like my area because everything is close by." },
+    { "fr": "Par exemple, je vais au travail à pied.", "en": "For example, I walk to work." },
+    { "fr": "Par contre, j'écris lentement.", "en": "On the other hand, I write slowly." }
+  ]
+}

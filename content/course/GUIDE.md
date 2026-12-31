@@ -43,6 +43,13 @@ A checkpoint has exactly 12 marked steps and nothing else. It samples all four l
 ## Truth and tone
 
 - Never promise a score or a result. Say what a method helps with.
-- State facts about the exam only where you are certain: four papers; listening and reading are multiple choice with one right answer of four and a recording played once; writing has three tasks in 60 minutes; speaking has three tasks with an examiner. For anything else, such as fees, dates, booking or score tables, tell the learner to check with their test centre or the official site.
+- State only these facts about the exam:
+  - Listening: 39 questions, 35 minutes, one right answer of four, each recording played once.
+  - Reading: 39 questions, 60 minutes, one right answer of four.
+  - Writing: 3 tasks in 60 minutes. Task 1 is a message of 60 to 120 words; task 2 an article or report of an experience, 120 to 150 words; task 3 compares two opinions from documents and adds the writer's own, 120 to 180 words.
+  - Speaking: 3 tasks, 12 minutes, with an examiner. Task 1 is a guided interview of about 2 minutes with no preparation; task 2 is asking questions in a given situation, 5 minutes 30 with 2 minutes of preparation; task 3 is giving and defending a view, 4 minutes 30 with no preparation.
+  - Questions get harder through the listening and reading papers, and harder questions count for more.
+  - NCLC 7 is the level many immigration programs ask for.
+  For anything else, such as fees, dates, booking, score numbers or the rules of the room, tell the learner to check with their test centre or the official site.
 - Kind and plain. No exclamation marks in English, no "simply" or "just", no streaks, no pressure.
 - English: short sentences, common words, sentence case in titles.

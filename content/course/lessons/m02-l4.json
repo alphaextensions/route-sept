@@ -1,0 +1,390 @@
+{
+  "id": "m02-l4",
+  "minutes": 25,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "Small words disappear",
+      "body": [
+        "In textbooks, you read «Je ne sais pas». In the street, you hear «j'sais pas», or even «chais pas». The words are not new. They are shorter.",
+        "First, «ne» often disappears in relaxed speech: «Il vient pas». So don't wait for «ne» to know that a sentence is negative. Listen for the second word: «pas», «plus», «rien», «jamais», «personne».",
+        "Second, «tu» becomes «t'» before a vowel sound: «t'as», «t'es». Third, «il» often falls: «y a» for «il y a», and «faut» for «il faut».",
+        "When a sentence sounds strange, rebuild the full form: add the missing «ne» or «il». With practice, you will need this step less often. Keep the full forms in the writing tasks: these spellings only show how people speak."
+      ],
+      "examples": [
+        {
+          "fr": "Y a pas de train ce soir.",
+          "en": "There's no train tonight.",
+          "note": "Full form: «Il n'y a pas de train ce soir.»"
+        },
+        {
+          "fr": "T'es jamais chez toi.",
+          "en": "You're never home.",
+          "note": "Full form: «Tu n'es jamais chez toi.»"
+        },
+        {
+          "fr": "Faut pas s'inquiéter.",
+          "en": "No need to worry.",
+          "note": "Full form: «Il ne faut pas s'inquiéter.»"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Match what you hear to its full form.",
+      "pairs": [
+        {
+          "left": "T'as le temps ?",
+          "right": "Tu as le temps ?"
+        },
+        {
+          "left": "T'as pas le temps ?",
+          "right": "Tu n'as pas le temps ?"
+        },
+        {
+          "left": "Y a du monde.",
+          "right": "Il y a du monde."
+        },
+        {
+          "left": "Y a pas grand monde.",
+          "right": "Il n'y a pas grand monde."
+        },
+        {
+          "left": "Faut partir.",
+          "right": "Il faut partir."
+        },
+        {
+          "left": "Faut pas partir.",
+          "right": "Il ne faut pas partir."
+        }
+      ]
+    },
+    {
+      "id": "l1",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "T'as pas vu mes clés ? Je les trouve pas."
+        },
+        {
+          "voice": "M",
+          "text": "Y en a sur la table de la cuisine, mais j'sais pas si c'est les tiennes."
+        },
+        {
+          "voice": "F",
+          "text": "Non, celles-là, c'est les clés du bureau. Tant pis, je suis en retard, je prends les tiennes."
+        }
+      ],
+      "question": "Quel est le problème de la femme ?",
+      "options": [
+        "Elle ne trouve pas ses clés.",
+        "Elle a laissé ses clés au bureau.",
+        "Elle a perdu les clés du bureau.",
+        "Elle ne peut pas ouvrir la cuisine."
+      ],
+      "answer": 0,
+      "why": "«Je les trouve pas» is «Je ne les trouve pas»: the word «pas» carries the negative. The office keys are the ones on the kitchen table, so they are not lost."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen, then write the short spoken form you hear. Use an apostrophe and don't add «ne».",
+      "text": "T'as pas reçu mon message ?",
+      "en": "Didn't you get my message?"
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "You hear «Y a plus de café», with a silent s in «plus». Rebuild the full form.",
+      "words": [
+        "Il",
+        "n'y",
+        "a",
+        "plus",
+        "de café"
+      ],
+      "en": "There's no coffee left.",
+      "why": "Speech drops «il» and «ne». With a silent s, «plus» is negative: none is left. If you hear the s, as in «Y a plus de café qu'hier», it means more."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "Shortened words and fillers",
+      "body": [
+        "Some words lose their end. «Resto», «appart», «ordi», «proprio» and «dispo» stand for «restaurant», «appartement», «ordinateur», «propriétaire» and «disponible». The start of the word is enough to recognise them.",
+        "Other words merge. «Je suis» can sound like «chuis», and «je sais pas» like «chais pas». When you hear a «ch» sound at the start of a sentence, think of «je» followed by a consonant: «j'peux» also sounds like «chpeux».",
+        "Fillers carry little meaning: «ben» (said like «bain»), «bon», «alors là», «tu vois». They give you half a second to breathe. «Ouais» is a relaxed «oui».",
+        "Two expressions are worth knowing whole. «T'as qu'à demander» gives advice: all you have to do is ask. «C'est pas mal» is a positive opinion, close to «c'est assez bon»."
+      ],
+      "examples": [
+        {
+          "fr": "Chuis crevé, j'ai pas dormi.",
+          "en": "I'm exhausted, I didn't sleep.",
+          "note": "Full form: «Je suis crevé, je n'ai pas dormi.»"
+        },
+        {
+          "fr": "Bon, t'as qu'à prendre un taxi.",
+          "en": "Well, take a taxi, then.",
+          "note": "Advice, not a question. Full form: «Tu n'as qu'à prendre un taxi.»"
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "type": "match",
+      "prompt": "Match the spoken phrase to its meaning.",
+      "pairs": [
+        {
+          "left": "J'ai appelé le proprio.",
+          "right": "I called the landlord."
+        },
+        {
+          "left": "J'ai prêté mon ordi.",
+          "right": "I lent my computer."
+        },
+        {
+          "left": "J'ai cherché un appart.",
+          "right": "I looked for an apartment."
+        },
+        {
+          "left": "J'ai trouvé un boulot.",
+          "right": "I found a job."
+        },
+        {
+          "left": "J'ai réservé un resto.",
+          "right": "I booked a restaurant."
+        },
+        {
+          "left": "J'ai vérifié s'il était dispo.",
+          "right": "I checked if he was free."
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "What is the full form of this sentence?",
+      "context": "Chuis pas sûr qu'y ait de la place.",
+      "options": [
+        "Je ne suis pas sûr qu'il y ait de la place.",
+        "Je suis sûr qu'il n'y a pas de place.",
+        "Je suis sûr qu'il y a de la place.",
+        "Je ne sais pas où est ma place."
+      ],
+      "answer": 0,
+      "why": "«Chuis pas» is «Je ne suis pas», and «qu'y ait» is «qu'il y ait». The «pas» goes with «sûr»: the speaker has a doubt, not a certainty."
+    },
+    {
+      "id": "l2",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "T'es dispo samedi ? Je déménage et j'ai pas assez de bras."
+        },
+        {
+          "voice": "F",
+          "text": "Samedi, j'peux pas, je travaille. Mais dimanche, y a pas de problème."
+        },
+        {
+          "voice": "M",
+          "text": "Dimanche, c'est trop tard. Faut que je rende les clés samedi soir."
+        },
+        {
+          "voice": "F",
+          "text": "Bon, t'as qu'à demander à Hugo."
+        }
+      ],
+      "question": "Pourquoi la femme ne peut-elle pas aider l'homme ?",
+      "options": [
+        "Elle travaille samedi.",
+        "Elle déménage aussi samedi.",
+        "Elle est occupée dimanche.",
+        "Elle a mal au bras."
+      ],
+      "answer": 0,
+      "why": "«J'peux pas, je travaille» gives the reason. On Sunday, «y a pas de problème»: she is free, but that is too late for him. «Pas assez de bras» means not enough helpers."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "Liaisons: where does the word start?",
+      "body": [
+        "A final consonant that is normally silent can wake up before a vowel. It then attaches to the next word. «Les amis» sounds like «lé-zami», so your ear looks for a word that starts with z. If the word you hear does not exist, take away its first sound: «zami» becomes «amis».",
+        "The most frequent links are z, after «les», «des», «mes», «deux», «ils» or «nous»; n, after «un», «on» or «en»; and t, after «c'est», «quand» or «petit». In «neuf heures» and «neuf ans», the f sounds like v. Not every link is made: some are optional, and there is never one after «et».",
+        "One link changes the meaning. «Ils ont», with a z sound, is the verb «avoir». «Ils sont», with an s sound, is the verb «être»."
+      ],
+      "examples": [
+        {
+          "fr": "Nous avons deux enfants.",
+          "en": "We have two children.",
+          "note": "You hear «nou-zavon» and «deu-zenfan»."
+        },
+        {
+          "fr": "On arrive dans un instant.",
+          "en": "We'll be there in a moment.",
+          "note": "You hear «on-narive» and «un-ninstan»."
+        },
+        {
+          "fr": "Il est neuf heures.",
+          "en": "It is nine o'clock.",
+          "note": "You hear «neu-veur»."
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "You hear «il-zon froid», with a z sound. Which sentence is it?",
+      "options": [
+        "Ils ont froid.",
+        "Ils sont froids.",
+        "Il est froid.",
+        "Ils auront froid."
+      ],
+      "answer": 0,
+      "why": "The z sound is the liaison of «ils» before a vowel, so the verb is «ont», from «avoir». «Ils sont» has an s sound."
+    },
+    {
+      "id": "d2",
+      "type": "dictation",
+      "prompt": "Listen for the liaisons, then write the sentence.",
+      "text": "Nos autres amis arrivent ce soir avec leurs enfants.",
+      "en": "Our other friends arrive this evening with their children."
+    },
+    {
+      "id": "l3",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Alors, ce resto, c'était bon ?"
+        },
+        {
+          "voice": "M",
+          "text": "Bon, ce qu'on a mangé, c'était pas mal du tout. Mais y avait trop de bruit, on s'entendait pas. J'y retournerai pas."
+        },
+        {
+          "voice": "F",
+          "text": "Dommage. Moi qui voulais y fêter mon anniversaire !"
+        }
+      ],
+      "question": "Que pense l'homme du restaurant ?",
+      "options": [
+        "On y mange bien, mais il est trop bruyant.",
+        "On y mange mal, mais il est calme.",
+        "On y mange bien et il est agréable.",
+        "On y mange mal et il est trop bruyant."
+      ],
+      "answer": 0,
+      "why": "«Pas mal du tout» is praise for the food, even with the word «mal». The problem is «trop de bruit», which is why «j'y retournerai pas»."
+    },
+    {
+      "id": "l4",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Tu viens pas à la soirée de Mehdi ?"
+        },
+        {
+          "voice": "M",
+          "text": "J'sais pas encore. J'ai personne pour garder les enfants."
+        },
+        {
+          "voice": "F",
+          "text": "T'as qu'à les amener, y aura d'autres enfants."
+        },
+        {
+          "voice": "M",
+          "text": "Ah bon ? Mehdi m'a rien dit. Alors là, c'est parfait, j'arrive avec eux à sept heures."
+        }
+      ],
+      "question": "Que va faire l'homme ?",
+      "options": [
+        "Aller à la soirée avec ses enfants.",
+        "Aller à la soirée sans ses enfants.",
+        "Rester chez lui avec ses enfants.",
+        "Chercher quelqu'un pour garder ses enfants."
+      ],
+      "answer": 0,
+      "why": "She suggests «T'as qu'à les amener», and he accepts: «c'est parfait, j'arrive avec eux». «Eux» is the children. The babysitter was the problem at the start."
+    },
+    {
+      "id": "l5",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "T'as eu le proprio au téléphone ?"
+        },
+        {
+          "voice": "F",
+          "text": "Ouais. Y a toujours pas de chauffage, et le technicien vient pas avant lundi."
+        },
+        {
+          "voice": "M",
+          "text": "On va quand même pas passer la fin de semaine à treize degrés !"
+        },
+        {
+          "voice": "F",
+          "text": "Non, moi, je reste pas ici. J'appelle ma sœur, elle a une chambre d'amis."
+        }
+      ],
+      "question": "Que veut faire la femme ?",
+      "options": [
+        "Aller dormir chez sa sœur.",
+        "Inviter sa sœur chez elle.",
+        "Appeler un autre technicien.",
+        "Attendre lundi à la maison."
+      ],
+      "answer": 0,
+      "why": "«Je reste pas ici» is negative even without «ne»: she wants to leave. Her sister «a une chambre d'amis», a spare room where she can sleep."
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "J'sais pas.",
+      "en": "I don't know. (spoken form of «Je ne sais pas»)"
+    },
+    {
+      "fr": "Y a pas de problème.",
+      "en": "No problem. (spoken form of «Il n'y a pas de problème»)"
+    },
+    {
+      "fr": "T'as le temps ?",
+      "en": "Do you have time? (spoken form of «Tu as le temps ?»)"
+    },
+    {
+      "fr": "Faut que j'y aille.",
+      "en": "I have to go. (spoken form of «Il faut que j'y aille»)"
+    },
+    {
+      "fr": "T'as qu'à demander.",
+      "en": "All you have to do is ask."
+    },
+    {
+      "fr": "C'est pas mal du tout.",
+      "en": "It's really quite good."
+    },
+    {
+      "fr": "T'es dispo samedi ?",
+      "en": "Are you free on Saturday?"
+    },
+    {
+      "fr": "Y a plus de café.",
+      "en": "There's no coffee left. (the s of «plus» is silent)"
+    },
+    {
+      "fr": "Ils ont faim.",
+      "en": "They're hungry. (z sound: «avoir»)"
+    },
+    {
+      "fr": "J'ai trouvé un boulot.",
+      "en": "I found a job. (informal)"
+    }
+  ]
+}

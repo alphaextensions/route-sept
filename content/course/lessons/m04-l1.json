@@ -1,0 +1,293 @@
+{
+  "id": "m04-l1",
+  "minutes": 28,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "Backdrop or action",
+      "body": [
+        "Think of your story as a scene in a play. Some sentences paint the backdrop: the weather, the place, how people felt, what was already going on. Other sentences are the action: what happened, one thing after another.",
+        "The backdrop takes the imparfait. The action takes the passé composé.",
+        "For each verb, ask one question: does this move the story on? If you could put «ensuite» (then) in front of it, it is action, so use the passé composé. If it answers \"what was it like?\" or \"what was going on?\", it is backdrop, so use the imparfait."
+      ],
+      "examples": [
+        {
+          "fr": "Il neigeait et les rues étaient vides.",
+          "en": "It was snowing and the streets were empty.",
+          "note": "Backdrop: two verbs in the imparfait."
+        },
+        {
+          "fr": "Le bus est arrivé et je suis monté.",
+          "en": "The bus came and I got on.",
+          "note": "Action: two events, one after the other."
+        },
+        {
+          "fr": "J'attendais le bus quand Marc m'a appelé.",
+          "en": "I was waiting for the bus when Marc called me.",
+          "note": "Backdrop first, then the event that cuts into it."
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "Which ending moves the story on?",
+      "context": "Il pleuvait très fort. Soudain, …",
+      "options": [
+        "la lumière s'est éteinte.",
+        "la lumière s'éteignait.",
+        "la lumière va s'éteindre.",
+        "la lumière s'éteindra."
+      ],
+      "answer": 0,
+      "why": "«Soudain» announces a single event that moves the story on, so the verb is in the passé composé: «s'est éteinte». The imparfait «s'éteignait» would describe something in progress, and the two future forms don't fit a story told in the past."
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Match each sentence with the reason for its tense.",
+      "pairs": [
+        {
+          "left": "Il faisait moins vingt.",
+          "right": "the weather"
+        },
+        {
+          "left": "L'autobus est tombé en panne.",
+          "right": "one event in the story"
+        },
+        {
+          "left": "Chaque matin, je prenais le train.",
+          "right": "a habit in the past"
+        },
+        {
+          "left": "J'étais très stressé.",
+          "right": "a feeling, with no clear end"
+        },
+        {
+          "left": "J'ai vécu à Halifax pendant trois ans.",
+          "right": "a period that is over and counted"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Put the verb in the right past tense.",
+      "sentence": "Quand j'étais étudiante, je ___ (travailler) dans un café tous les samedis.",
+      "answers": [
+        "travaillais"
+      ],
+      "hint": "It happened again and again.",
+      "why": "«Tous les samedis» shows a habit in the past, so the verb is in the imparfait: «je travaillais»."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "Put the verb in the right past tense.",
+      "sentence": "Samedi dernier, nous ___ (visiter) trois appartements, puis nous avons choisi le moins cher.",
+      "answers": [
+        "avons visité"
+      ],
+      "hint": "What happened first, before the choice?",
+      "why": "«Puis» shows two events in a row. The first one is action too, so it takes the passé composé: «nous avons visité»."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "Three mistakes to stop making",
+      "body": [
+        "Mistake 1: using the imparfait because something lasted a long time. Length doesn't matter. When you give the whole length, with «pendant deux ans» or «de 2019 à 2021», the period is closed and counted: use the passé composé. «Depuis» is different, because the period was still going on: «j'habitais là depuis deux ans quand j'ai rencontré Paul».",
+        "Mistake 2: putting feelings and descriptions in the passé composé. To say how you were at that moment, use the imparfait: «j'étais fatigué», «il y avait du monde», «je ne savais pas». In the passé composé, these verbs usually tell an event or a sudden change: «il y a eu un accident», «j'ai eu peur» (I got scared).",
+        "Mistake 3: the wrong helper verb. Verbs such as «aller», «venir», «partir», «arriver», «sortir», «rester» and «tomber», and all verbs with «se», take «être»: «je suis allé», not «j'ai allé». With «aller» and the others in this list, the participle agrees with the subject: «elle est partie». One exception: «sortir» takes «avoir» when it has an object, as in «j'ai sorti le chien»."
+      ],
+      "examples": [
+        {
+          "fr": "J'ai habité à Winnipeg pendant deux ans.",
+          "en": "I lived in Winnipeg for two years.",
+          "note": "The whole period is counted: passé composé."
+        },
+        {
+          "fr": "À cette époque, j'habitais à Winnipeg.",
+          "en": "At that time, I was living in Winnipeg.",
+          "note": "No start or end: imparfait."
+        },
+        {
+          "fr": "J'étais nerveuse, mais tout s'est bien passé.",
+          "en": "I was nervous, but everything went well.",
+          "note": "A feeling, then what happened."
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "Choose the right verb.",
+      "context": "Mon frère … deux ans à Calgary, puis il a trouvé un emploi à Toronto.",
+      "options": [
+        "est resté",
+        "restait",
+        "a resté",
+        "restera"
+      ],
+      "answer": 0,
+      "why": "«Deux ans» gives the whole length of the stay and «puis» moves on to the next event, so the passé composé is needed, not the imparfait. «Rester» takes «être»: «il est resté»."
+    },
+    {
+      "id": "g3",
+      "type": "gap",
+      "prompt": "Put the verb in the right past tense.",
+      "sentence": "Je ___ (dormir) quand le téléphone a sonné.",
+      "answers": [
+        "dormais"
+      ],
+      "hint": "What was going on when the phone rang?",
+      "why": "Sleeping was already going on when the phone cut in: «je dormais» is the backdrop, «a sonné» is the event."
+    },
+    {
+      "id": "g4",
+      "type": "gap",
+      "prompt": "Put the verb in the right past tense.",
+      "sentence": "Il faisait très froid, alors Karim ___ (mettre) son manteau et il est sorti.",
+      "answers": [
+        "a mis"
+      ],
+      "hint": "He did this, and then he went out.",
+      "why": "«Alors» introduces what he did because of the cold: it is action, so «a mis». The participle of «mettre» is «mis»."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Build the sentence. It starts with the capital letter.",
+      "words": [
+        "Nous",
+        "regardions",
+        "un film",
+        "quand",
+        "quelqu'un",
+        "a frappé à la porte"
+      ],
+      "en": "We were watching a film when someone knocked at the door.",
+      "why": "What was going on is in the imparfait («regardions»). The event that cuts in after «quand» is in the passé composé («a frappé»)."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen and type the sentence.",
+      "text": "Il neigeait quand nous avons quitté le bureau.",
+      "en": "It was snowing when we left the office."
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "What does this sentence mean?",
+      "context": "Quand je suis arrivé, Léa préparait le café.",
+      "options": [
+        "Léa was already making coffee when I arrived.",
+        "Léa started making coffee after I arrived.",
+        "Léa had finished making coffee before I arrived.",
+        "Léa made coffee every time I arrived."
+      ],
+      "answer": 0,
+      "why": "«Préparait» is in the imparfait: the action was in progress at the moment of the event «je suis arrivé». «A préparé» would mean that she did it once I was there."
+    },
+    {
+      "id": "g5",
+      "type": "gap",
+      "prompt": "Put the verb in the right past tense.",
+      "sentence": "À notre arrivée, la salle ___ (être) déjà pleine.",
+      "answers": [
+        "était"
+      ],
+      "hint": "What was the room like?",
+      "why": "This describes how the room was at that moment, so it is backdrop: «était», in the imparfait."
+    },
+    {
+      "id": "li1",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Hier soir, je rentrais du travail à vélo. Il faisait déjà noir et la route était mouillée. Au coin de ma rue, une voiture a tourné sans regarder. J'ai freiné très fort et je suis tombée. Heureusement, je portais mon casque. Le conducteur s'est arrêté et il m'a aidée."
+        }
+      ],
+      "question": "Que s'est-il passé hier soir ?",
+      "options": [
+        "Elle est tombée en évitant une voiture.",
+        "Elle est tombée parce qu'elle roulait sans casque.",
+        "Une voiture l'a renversée et est repartie.",
+        "Elle a aidé un conducteur en panne."
+      ],
+      "answer": 0,
+      "why": "The events are in the passé composé: «une voiture a tourné», «j'ai freiné», «je suis tombée». The imparfait gives the backdrop: «je portais mon casque». The driver did stop: «s'est arrêté»."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "A plan for a story in the exam",
+      "body": [
+        "Writing task 2 can ask you to tell an experience. Plan it in three parts before you write.",
+        "First, the backdrop, in two or three sentences: when, where, with whom, what it was like. Mostly imparfait. Then the action: three to five events in order, in the passé composé, with «d'abord», «puis», «ensuite» and «finalement». Add a detail in the imparfait here and there. Last, the end and what you thought of it.",
+        "When you reread, stop at each past verb and ask the question again: does it move the story on?"
+      ]
+    },
+    {
+      "id": "w1",
+      "type": "write",
+      "task": 2,
+      "prompt": "Vous avez vécu une journée où rien ne s'est passé comme prévu. Racontez cette journée sur votre blogue : décrivez la situation, dites ce qui s'est passé et donnez vos impressions.",
+      "minWords": 120,
+      "maxWords": 150,
+      "checklist": [
+        "I set the scene with at least three verbs in the imparfait.",
+        "I told at least four events in the passé composé, in order.",
+        "I used «être» with «aller», «partir», «tomber» and verbs with «se».",
+        "I said what I thought or felt about the day.",
+        "My text has 120 to 150 words."
+      ],
+      "modelAnswer": "Samedi dernier, je voulais passer une journée tranquille à la montagne avec ma sœur. Il faisait beau, la route était calme et nous étions de très bonne humeur.\n\nVers dix heures, la voiture a fait un bruit bizarre, puis elle s'est arrêtée. Il n'y avait pas de réseau et nous ne savions pas quoi faire. Nous avons marché une demi-heure et nous avons trouvé une petite ferme. La propriétaire préparait des confitures. Elle a appelé un garagiste, puis elle nous a gentiment montré ses animaux.\n\nFinalement, nous n'avons pas vu la montagne, mais nous avons passé l'après-midi à cueillir des pommes en attendant la voiture. Quand nous sommes rentrées, nous étions fatiguées, mais très contentes. Ce jour-là, j'ai compris une chose : les meilleurs souvenirs ne sont pas toujours prévus."
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "Il faisait beau et la route était calme.",
+      "en": "The weather was nice and the road was quiet."
+    },
+    {
+      "fr": "Il y avait beaucoup de monde.",
+      "en": "There were a lot of people."
+    },
+    {
+      "fr": "À cette époque, j'habitais seul.",
+      "en": "At that time, I was living alone."
+    },
+    {
+      "fr": "Soudain, quelqu'un a frappé à la porte.",
+      "en": "Suddenly, someone knocked at the door."
+    },
+    {
+      "fr": "J'attendais le bus quand Marc m'a appelé.",
+      "en": "I was waiting for the bus when Marc called me."
+    },
+    {
+      "fr": "J'ai travaillé là pendant deux ans.",
+      "en": "I worked there for two years."
+    },
+    {
+      "fr": "Je ne savais pas quoi faire.",
+      "en": "I didn't know what to do."
+    },
+    {
+      "fr": "Rien ne s'est passé comme prévu.",
+      "en": "Nothing went as planned."
+    },
+    {
+      "fr": "Finalement, tout s'est bien passé.",
+      "en": "In the end, everything went well."
+    },
+    {
+      "fr": "Ce jour-là, j'ai compris une chose.",
+      "en": "That day, I understood something."
+    }
+  ]
+}

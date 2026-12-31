@@ -1,0 +1,333 @@
+{
+  "id": "m06-l2",
+  "minutes": 30,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "You ask, in three forms",
+      "body": [
+        "In task 2, you lead. You get a situation, such as renting a flat or joining a club, and the examiner plays the other person. The task takes 5 minutes 30, with 2 minutes of preparation. Your job is to get information, so your questions are what counts.",
+        "French has three forms for a yes or no question. Intonation: keep the sentence and let your voice rise. «Est-ce que»: put it in front and change nothing else. Inversion: put the verb before the pronoun, with a hyphen.",
+        "«Est-ce que» works with everyone and is the safest when you are nervous. Intonation sounds natural in a relaxed talk. Inversion is more formal. Use «est-ce que» as your base and add a few of the other two, so your questions do not all start the same way.",
+        "Look at who the examiner plays. Say «vous» to an employee or a stranger, and «tu» to a friend. Keep the same one to the end."
+      ],
+      "examples": [
+        {
+          "fr": "Vous avez des places le mardi ?",
+          "en": "Do you have places on Tuesdays?",
+          "note": "Intonation: the voice rises"
+        },
+        {
+          "fr": "Est-ce que vous avez des places le mardi ?",
+          "en": "Do you have places on Tuesdays?",
+          "note": "«Est-ce que» + normal order"
+        },
+        {
+          "fr": "Avez-vous des places le mardi ?",
+          "en": "Do you have places on Tuesdays?",
+          "note": "Inversion: verb, hyphen, pronoun"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "Which question is correct?",
+      "options": [
+        "Est-ce que le cours commence à neuf heures ?",
+        "Est-ce que commence le cours à neuf heures ?",
+        "Est-ce que le cours commence-t-il à neuf heures ?",
+        "Est-ce le cours commence à neuf heures ?"
+      ],
+      "answer": 0,
+      "why": "After «est-ce que», keep the order of a normal sentence: subject «le cours», then verb «commence». Never mix «est-ce que» with inversion."
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Match each spoken question with its more formal form.",
+      "pairs": [
+        {
+          "left": "Vous avez un dépliant ?",
+          "right": "Avez-vous un dépliant ?"
+        },
+        {
+          "left": "Il y a un ascenseur ?",
+          "right": "Y a-t-il un ascenseur ?"
+        },
+        {
+          "left": "On peut venir à pied ?",
+          "right": "Peut-on venir à pied ?"
+        },
+        {
+          "left": "C'est loin du métro ?",
+          "right": "Est-ce loin du métro ?"
+        },
+        {
+          "left": "Elle parle anglais ?",
+          "right": "Parle-t-elle anglais ?"
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "type": "gap",
+      "prompt": "Make «Vous acceptez les chiens ?» more formal. Type the verb and the pronoun, with inversion.",
+      "sentence": "___ les chiens ?",
+      "answers": [
+        "Acceptez-vous"
+      ],
+      "why": "In an inversion, the verb comes first, then a hyphen, then the pronoun: «Acceptez-vous». No extra «t» is needed, because the verb does not end in a vowel."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "Question words go first",
+      "body": [
+        "To ask for a fact, put the question word first, then one of the forms you know: «Quand est-ce que ça commence ?» or «Quand commence-t-il ?» The «t» between two vowels is there for the sound. With a noun, formal French keeps the noun and adds the pronoun: «Quand le cours commence-t-il ?»",
+        "«Quel» agrees with its noun: «quel jour», «quelle heure», «quels documents». It also goes before «être»: «Quels sont vos tarifs ?» To say \"what\" before a subject and a verb, use «qu'est-ce que»: «Qu'est-ce que je dois faire ?»",
+        "A small word such as «à», «de» or «avec» goes in front of the question word: «Avec qui est-ce que je vais travailler ?» English often leaves \"with\" at the end; French does not.",
+        "In relaxed speech, the question word can also come last, with no other change: «C'est combien ?», «On se retrouve où ?» Keep this for friends and short questions."
+      ],
+      "examples": [
+        {
+          "fr": "Combien de temps est-ce que ça dure ?",
+          "en": "How long does it last?"
+        },
+        {
+          "fr": "À quelle heure est-ce que vous ouvrez ?",
+          "en": "What time do you open?"
+        },
+        {
+          "fr": "Quels sont vos tarifs ?",
+          "en": "What are your prices?"
+        },
+        {
+          "fr": "À qui est-ce que je dois m'adresser ?",
+          "en": "Who should I speak to?"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Ask what you need to bring. Complete the question with one word.",
+      "sentence": "Qu'est-ce ___ je dois apporter ?",
+      "answers": [
+        "que"
+      ],
+      "why": "«Qu'est-ce que» asks \"what\" when it is the object of the verb. It is followed by the subject and the verb: «je dois»."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "Ask from what time guests can arrive. Complete the question with one word.",
+      "sentence": "À partir de ___ heure est-ce qu'on peut arriver ?",
+      "answers": [
+        "quelle"
+      ],
+      "why": "«Quel» agrees with its noun. «Heure» is feminine singular, so it is «quelle heure»."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Put the words in order to make a question. Start with «À».",
+      "words": [
+        "À",
+        "qui",
+        "est-ce que",
+        "je",
+        "dois",
+        "envoyer",
+        "mon dossier"
+      ],
+      "en": "Who should I send my file to?",
+      "why": "The preposition «à» goes before «qui», at the start. After «est-ce que», the order is normal: «je dois envoyer mon dossier»."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "You want to know the start date of «la formation». Which question is correct?",
+      "options": [
+        "Quand la formation commence-t-elle ?",
+        "Quand la formation commence-elle ?",
+        "Quand la formation est-ce que commence ?",
+        "Quand est-ce que commence-t-elle la formation ?"
+      ],
+      "answer": 0,
+      "why": "With inversion, a verb that ends in a vowel needs «-t-» before «elle»: «commence-t-elle». «Est-ce que» comes right after «quand» and is never mixed with inversion."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "Five areas that fit almost any situation",
+      "body": [
+        "In the two minutes of preparation, do not write full questions. Work through five areas: price, place, time, conditions, bring. Find one or two key words for each. If you can take notes, write only those words; if not, count the areas on your fingers.",
+        "Price: «C'est combien ?», «Est-ce que le matériel est compris ?» Place: «Où est-ce que ça se trouve ?» Time: «Quand ?», «Combien de temps ?» Conditions: «Est-ce qu'on peut annuler ?», «Est-ce qu'il y a une limite d'âge ?» Bring: «Qu'est-ce qu'il faut apporter ?»",
+        "Two questions in each area give you ten. Start with a greeting and one sentence that says why you are asking, and finish with a thank you.",
+        "Here you practise alone, so the other person is silent. After each question, stop for about two seconds and imagine a short answer. Then ask the next one."
+      ],
+      "examples": [
+        {
+          "fr": "Bonjour, je vous appelle au sujet de votre annonce.",
+          "en": "Hello, I am calling about your ad."
+        },
+        {
+          "fr": "J'aurais quelques questions à vous poser.",
+          "en": "I have a few questions to ask you."
+        },
+        {
+          "fr": "Je vous remercie pour ces renseignements.",
+          "en": "Thank you for this information."
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "type": "match",
+      "prompt": "Match each area with the question that covers it.",
+      "pairs": [
+        {
+          "left": "Price",
+          "right": "Quel est le tarif pour un enfant ?"
+        },
+        {
+          "left": "Place",
+          "right": "Où est-ce qu'on se retrouve ?"
+        },
+        {
+          "left": "Time",
+          "right": "Combien de temps dure la sortie ?"
+        },
+        {
+          "left": "Conditions",
+          "right": "Peut-on annuler en cas de pluie ?"
+        },
+        {
+          "left": "What to bring",
+          "right": "Faut-il prendre des bottes ?"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "You want to know if you can get your money back when you are ill. Which question asks this?",
+      "options": [
+        "Est-ce que je peux être remboursé si je tombe malade ?",
+        "Est-ce que je peux être remplacé si je tombe malade ?",
+        "Est-ce que je dois vous rembourser si je tombe malade ?",
+        "Est-ce que je peux payer plus tard si je tombe malade ?"
+      ],
+      "answer": 0,
+      "why": "«Être remboursé» means to get your money back, and the subject is «je». «Je dois vous rembourser» would mean that you pay the other person back. «Remplacé» means that someone takes your place, and «payer plus tard» is about when you pay."
+    },
+    {
+      "id": "l1",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Alors, il faut compter quarante-cinq dollars par mois. Cela comprend la piscine et la salle de sport, mais pas les cours de yoga. Pour les étudiants, c'est trente dollars, sur présentation d'une carte valide."
+        }
+      ],
+      "question": "Quelle question a-t-on posée à cet employé ?",
+      "options": [
+        "Combien coûte l'abonnement ?",
+        "Quand ont lieu les cours de yoga ?",
+        "Où se trouve la salle de sport ?",
+        "Quels documents faut-il apporter ?"
+      ],
+      "answer": 0,
+      "why": "The whole answer gives prices: «quarante-cinq dollars par mois», then «trente dollars» for students. The pool, the yoga and the card are only details of the price."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen, then type the sentence you hear.",
+      "text": "Est-ce qu'il y a des places le samedi matin ?",
+      "en": "Are there places on Saturday mornings?"
+    },
+    {
+      "id": "s1",
+      "type": "speak",
+      "task": 2,
+      "prompt": "Je suis votre ami Karim. Je vends mon vélo et vous avez envie de l'acheter. Posez-moi au moins cinq questions pour obtenir des informations (prix, état du vélo, raison de la vente, essai, etc.).",
+      "prepSeconds": 60,
+      "seconds": 75,
+      "ideas": [
+        "Say «tu», and use at least two question forms",
+        "Leave two seconds after each question for Karim's answer",
+        "Price: how much, and what comes with it",
+        "The bike: age, size, condition",
+        "Why he is selling it",
+        "Where and when you can try it"
+      ],
+      "modelAnswer": "Salut Karim ! J'ai vu que tu vendais ton vélo, et ça m'intéresse.\n\nTu le vends combien ?\n\nEst-ce que tu l'as depuis longtemps ?\n\nIl est en bon état ?\n\nEst-ce qu'il est assez grand pour moi ?\n\nPourquoi est-ce que tu veux le vendre ?\n\nEst-ce que le cadenas est compris dans le prix ?\n\nQuand est-ce que je peux l'essayer ?\n\nOn se retrouve où ?\n\nMerci, à bientôt !"
+    },
+    {
+      "id": "s2",
+      "type": "speak",
+      "task": 2,
+      "prompt": "Vous voulez vous inscrire à une fin de semaine dans un parc national. Je travaille pour le club qui l'organise. Posez-moi au moins huit questions pour obtenir les informations dont vous avez besoin (prix, lieu, horaires, conditions, matériel, etc.).",
+      "prepSeconds": 120,
+      "seconds": 150,
+      "ideas": [
+        "Say hello and why you are calling; leave two seconds after each question",
+        "Price: how much, and what is included",
+        "Place: meeting point, where you sleep",
+        "Time: departure, return, length of the walks",
+        "Conditions: level, age, cancelling",
+        "What to bring: clothes, food, equipment"
+      ],
+      "modelAnswer": "Bonjour, je vous appelle au sujet de la sortie au parc national. J'aurais quelques questions à vous poser.\n\nTout d'abord, combien coûte la fin de semaine ?\n\nEst-ce que les repas sont compris dans le prix ?\n\nD'où est-ce qu'on part ?\n\nÀ quelle heure faut-il arriver au point de rendez-vous ?\n\nEt le dimanche, vers quelle heure est-ce qu'on rentre ?\n\nOù est-ce qu'on dort, en tente ou dans un chalet ?\n\nCombien de temps durent les randonnées ?\n\nEst-ce qu'il faut être très sportif ?\n\nMon fils a douze ans. Peut-il venir avec moi ?\n\nQu'est-ce qu'il faut apporter comme vêtements ?\n\nEst-ce que vous prêtez du matériel ?\n\nUne dernière question : peut-on annuler en cas de maladie ?\n\nTrès bien, je vous remercie pour ces renseignements. Bonne journée !"
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "Je vous appelle au sujet de votre annonce.",
+      "en": "I am calling about your ad."
+    },
+    {
+      "fr": "J'aurais quelques questions à vous poser.",
+      "en": "I have a few questions to ask you."
+    },
+    {
+      "fr": "Combien de temps est-ce que ça dure ?",
+      "en": "How long does it last?"
+    },
+    {
+      "fr": "À quelle heure est-ce que ça commence ?",
+      "en": "What time does it start?"
+    },
+    {
+      "fr": "Où est-ce que ça se trouve ?",
+      "en": "Where is it?"
+    },
+    {
+      "fr": "Est-ce que le repas est compris dans le prix ?",
+      "en": "Is the meal included in the price?"
+    },
+    {
+      "fr": "Qu'est-ce qu'il faut apporter ?",
+      "en": "What do I need to bring?"
+    },
+    {
+      "fr": "Y a-t-il une limite d'âge ?",
+      "en": "Is there an age limit?"
+    },
+    {
+      "fr": "Peut-on annuler sans frais ?",
+      "en": "Can you cancel free of charge?"
+    },
+    {
+      "fr": "À qui est-ce que je dois m'adresser ?",
+      "en": "Who should I speak to?"
+    },
+    {
+      "fr": "Je vous remercie pour ces renseignements.",
+      "en": "Thank you for this information."
+    }
+  ]
+}

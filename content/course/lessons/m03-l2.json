@@ -1,0 +1,330 @@
+{
+  "id": "m03-l2",
+  "minutes": 25,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "Why was this written?",
+      "body": [
+        "Many questions about an email ask for its purpose: «Pourquoi écrit-il ?», «Quel est le but de ce message ?». The answer is what the writer wants to happen after you read it. The rest of the message is background.",
+        "Look in three places. First the subject line and the greeting: who writes to whom? Then the sentence that carries the main verb of the message: «je vous informe», «je voudrais», «pourriez-vous». Then the last paragraph, where the request often sits.",
+        "Finish this sentence in your own words before you look at the options: this person writes in order to… Then find the option that says the same. The trap is a detail that is true but is only the reason or the background. If someone writes «ma voiture est en panne, je ne pourrai pas venir», the purpose is to cancel, not to talk about the car."
+      ],
+      "examples": [
+        {
+          "fr": "Je vous écris au sujet de votre annonce.",
+          "en": "I am writing about your ad.",
+          "note": "Names the topic, not yet the purpose."
+        },
+        {
+          "fr": "Je vous informe que le bureau déménage.",
+          "en": "I am writing to tell you that the office is moving.",
+          "note": "Purpose: to inform."
+        },
+        {
+          "fr": "Pourriez-vous m'envoyer le formulaire ?",
+          "en": "Could you send me the form?",
+          "note": "Purpose: to ask for something."
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "Which sentence states the purpose of the message, not the background?",
+      "options": [
+        "Je voudrais donc annuler mon abonnement.",
+        "Je suis abonné à votre revue depuis 2019.",
+        "J'ai déménagé à Regina il y a deux mois.",
+        "Votre revue arrive en général le lundi."
+      ],
+      "answer": 0,
+      "why": "«Je voudrais donc annuler» says what the writer wants to happen. The other three sentences are facts that explain the situation."
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Match each sentence to its purpose.",
+      "pairs": [
+        {
+          "left": "Je tiens à vous dire merci pour votre accueil.",
+          "right": "to thank"
+        },
+        {
+          "left": "Je regrette de ne pas avoir pu venir.",
+          "right": "to apologise"
+        },
+        {
+          "left": "Le chauffage est encore en panne, c'est inacceptable.",
+          "right": "to complain"
+        },
+        {
+          "left": "Nous serions heureux de vous recevoir le 8 juin.",
+          "right": "to invite"
+        },
+        {
+          "left": "Sachez que nos horaires changent lundi.",
+          "right": "to inform"
+        },
+        {
+          "left": "Auriez-vous l'adresse du garage ?",
+          "right": "to ask for information"
+        }
+      ]
+    },
+    {
+      "id": "r1",
+      "type": "read",
+      "kind": "Email from a landlord",
+      "text": "Objet : fenêtres de votre appartement\n\nBonjour Madame Nguyen,\n\nComme vous le savez, les fenêtres de l'immeuble sont anciennes, et plusieurs locataires ont eu froid l'hiver dernier. Nous avons donc décidé de les remplacer. Les ouvriers passeront chez vous le 6 septembre, entre 8 h et midi.\n\nPourriez-vous nous dire si vous serez présente ce jour-là ? Sinon, le concierge leur ouvrira, avec votre accord. Votre loyer ne changera pas.\n\nCordialement,\nLuc Gagnon, gestionnaire",
+      "question": "Pourquoi M. Gagnon écrit-il à Mme Nguyen ?",
+      "options": [
+        "Pour organiser des travaux dans son appartement",
+        "Pour savoir si elle a eu froid l'hiver dernier",
+        "Pour lui annoncer une augmentation de loyer",
+        "Pour lui proposer un appartement plus récent"
+      ],
+      "answer": 0,
+      "why": "He announces that the windows will be replaced and asks «si vous serez présente ce jour-là», so he is arranging the work. The cold last winter is only the reason, and the rent «ne changera pas»."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "How formal is it?",
+      "body": [
+        "Tone tells you how the writer and the reader stand to each other: strangers, colleagues, friends. A question may ask who is writing to whom, and the answer is often in the first and last lines.",
+        "Check three signs: the greeting, «tu» or «vous», and the closing. When all three agree, you have your answer. «Vous» alone does not prove distance, because it is also the plural: «Salut les amis, vous venez ?» is friendly."
+      ],
+      "examples": [
+        {
+          "fr": "Madame, Monsieur, … Veuillez agréer mes salutations distinguées.",
+          "en": "Dear Sir or Madam, … Yours faithfully,",
+          "note": "Very formal: often someone you don't know."
+        },
+        {
+          "fr": "Bonjour Madame Roy, … Cordialement,",
+          "en": "Hello Ms Roy, … Kind regards,",
+          "note": "Polite and professional: work, school, services."
+        },
+        {
+          "fr": "Bonjour Samir, … Bonne journée,",
+          "en": "Hello Samir, … Have a good day,",
+          "note": "Relaxed: colleagues, neighbours."
+        },
+        {
+          "fr": "Salut Inès, … Bises,",
+          "en": "Hi Inès, … Love,",
+          "note": "Friends and family."
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "type": "match",
+      "prompt": "Match each formal phrase to the everyday way of saying it.",
+      "pairs": [
+        {
+          "left": "Je vous prie de m'excuser.",
+          "right": "Désolé."
+        },
+        {
+          "left": "Je vous remercie de votre aide.",
+          "right": "Merci pour ton coup de main."
+        },
+        {
+          "left": "Pourriez-vous me répondre rapidement ?",
+          "right": "Tu me réponds vite ?"
+        },
+        {
+          "left": "Nous avons le plaisir de vous inviter.",
+          "right": "Viens, ça me ferait plaisir."
+        },
+        {
+          "left": "Je vous informe de mon absence.",
+          "right": "Au fait, je ne serai pas là."
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "Who is most likely writing this message?",
+      "context": "Bonjour Samir,\nPeux-tu m'envoyer la liste des clients avant midi ? La réunion a été avancée à 13 h.\nMerci d'avance et bonne journée,\nNadia",
+      "options": [
+        "A person who works with Samir",
+        "A client who has never met Samir",
+        "A city office that Samir has contacted",
+        "A friend inviting Samir to a party"
+      ],
+      "answer": 0,
+      "why": "«Peux-tu» and the first name show that they know each other, and «la liste des clients» and «la réunion» place them at work. A new client or an office would write «pourriez-vous»."
+    },
+    {
+      "id": "r2",
+      "type": "read",
+      "kind": "Message",
+      "text": "Salut Inès,\n\nJe suis vraiment désolé pour samedi. J'avais promis de t'aider à déménager, mais ma fille était malade et je n'ai même pas pensé à t'appeler. J'espère que tout s'est bien passé avec le camion.\n\nJeudi prochain, je fais des crêpes à la maison. Viens si tu es libre, tu me parleras de ton nouveau quartier !\n\nBises,\nKarim",
+      "question": "Quel est le but principal de ce message ?",
+      "options": [
+        "S'excuser de ne pas avoir tenu sa promesse",
+        "Proposer son aide pour un déménagement",
+        "Donner des nouvelles de la santé de sa fille",
+        "Demander l'adresse d'un nouvel appartement"
+      ],
+      "answer": 0,
+      "why": "He opens with «Je suis vraiment désolé» and explains the promise he broke: «J'avais promis de t'aider». The move is already over, and the sick child is his reason, not his purpose."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "Orders in polite clothes",
+      "body": [
+        "Formal French often hides a request inside polite words. If you miss it, you may think the writer is thanking or informing when they are asking you to act.",
+        "The most useful one to know is «Merci de» followed by an infinitive. The action has not happened yet, so it is a request, not thanks. «Merci de votre visite» thanks you. «Merci de fermer la porte» tells you to close it. With a past form, as in «Merci d'avoir fermé la porte», the action is done and it is real thanks."
+      ],
+      "examples": [
+        {
+          "fr": "Merci de répondre avant vendredi.",
+          "en": "Please reply before Friday.",
+          "note": "A request."
+        },
+        {
+          "fr": "Veuillez signer les deux copies.",
+          "en": "Please sign both copies.",
+          "note": "«Veuillez» + infinitive: a formal instruction."
+        },
+        {
+          "fr": "Vous êtes priés de laisser l'entrée libre.",
+          "en": "You are asked to keep the entrance clear.",
+          "note": "A formal instruction."
+        },
+        {
+          "fr": "Je vous serais reconnaissante de me rappeler.",
+          "en": "I would be grateful if you called me back.",
+          "note": "A very polite request, written by a woman."
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "What is the writer doing here?",
+      "context": "Merci de libérer le garage avant jeudi, car le sol sera repeint.",
+      "options": [
+        "Asking the tenants to empty the garage",
+        "Thanking the tenants for cleaning the garage",
+        "Telling the tenants that the garage is full",
+        "Offering the tenants a free place in the garage"
+      ],
+      "answer": 0,
+      "why": "«Merci de» + infinitive, here «libérer», is a request about something still to do. In this sentence «libérer» means to empty, and has nothing to do with a free price."
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Complete this formal instruction with one word.",
+      "sentence": "___ remplir le formulaire ci-joint et nous le renvoyer.",
+      "answers": [
+        "Veuillez"
+      ],
+      "hint": "It comes from the verb «vouloir».",
+      "why": "«Veuillez» + infinitive is the formal way to say please do something. It is the imperative of «vouloir»."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Put the words in order.",
+      "words": [
+        "Nous",
+        "avons",
+        "le regret",
+        "de vous informer",
+        "que",
+        "votre demande",
+        "a été refusée"
+      ],
+      "en": "We are sorry to inform you that your request has been refused.",
+      "why": "«Avoir le regret de» + infinitive opens bad news in formal letters. When you see it, expect a refusal or a cancellation."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen and write the sentence.",
+      "text": "Veuillez nous répondre par écrit avant la fin du mois.",
+      "en": "Please reply to us in writing before the end of the month."
+    },
+    {
+      "id": "r3",
+      "type": "read",
+      "kind": "Email from a school",
+      "text": "Objet : sortie au musée\n\nChers parents,\n\nLes élèves de 4e année visiteront le Musée des sciences le vendredi 18 octobre. Le transport et l'entrée sont payés par l'école, mais chaque enfant doit apporter son repas froid.\n\nNous cherchons encore trois adultes pour accompagner le groupe, de 8 h 30 à 15 h. Si vous êtes disponible, merci de l'indiquer à Mme Roy avant le 10 octobre.\n\nMerci de votre collaboration,\nLa direction",
+      "question": "Quelle aide l'école demande-t-elle aux parents ?",
+      "options": [
+        "Passer la journée avec les élèves",
+        "Conduire les enfants au musée",
+        "Payer une partie des billets",
+        "Préparer un repas pour le groupe"
+      ],
+      "answer": 0,
+      "why": "The request is «Nous cherchons encore trois adultes pour accompagner le groupe», for the whole school day. Transport and tickets «sont payés par l'école», and each family makes a meal for its own child only."
+    },
+    {
+      "id": "r4",
+      "type": "read",
+      "kind": "Letter",
+      "text": "Madame, Monsieur,\n\nLe 3 février, j'ai commandé une table sur votre site. Elle m'a été livrée le 20 février avec un pied cassé. J'ai téléphoné deux fois à votre service à la clientèle, qui a promis de me rappeler. Personne ne l'a fait.\n\nJe ne souhaite pas recevoir une autre table : je vous demande de reprendre celle-ci et de me rembourser la totalité de mon achat. Vous trouverez ci-joint une photo et ma facture.\n\nVeuillez agréer mes salutations distinguées.\n\nClaire Bouchard",
+      "question": "Que veut obtenir Mme Bouchard ?",
+      "options": [
+        "Le remboursement de la table",
+        "La livraison d'une table neuve",
+        "La réparation du pied cassé",
+        "Un appel du service à la clientèle"
+      ],
+      "answer": 0,
+      "why": "Her request comes after «je vous demande de»: take the table back and «me rembourser la totalité de mon achat». She refuses another table, and the missing call is background."
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "Je vous écris au sujet de votre annonce.",
+      "en": "I am writing about your ad."
+    },
+    {
+      "fr": "Je vous informe que le bureau déménage.",
+      "en": "I am writing to tell you that the office is moving."
+    },
+    {
+      "fr": "Pourriez-vous m'envoyer le formulaire ?",
+      "en": "Could you send me the form?"
+    },
+    {
+      "fr": "Merci de répondre avant vendredi.",
+      "en": "Please reply before Friday."
+    },
+    {
+      "fr": "Veuillez trouver ci-joint ma facture.",
+      "en": "Please find my invoice attached."
+    },
+    {
+      "fr": "Nous avons le regret de vous informer que…",
+      "en": "We are sorry to inform you that…"
+    },
+    {
+      "fr": "Je vous prie de m'excuser.",
+      "en": "Please accept my apologies."
+    },
+    {
+      "fr": "Je vous remercie de votre aide.",
+      "en": "Thank you for your help."
+    },
+    {
+      "fr": "Cordialement,",
+      "en": "Kind regards,"
+    },
+    {
+      "fr": "Veuillez agréer mes salutations distinguées.",
+      "en": "Yours faithfully,"
+    }
+  ]
+}
