@@ -2,14 +2,16 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { courseFile, lessonFile, tooLong, type CourseFile, type LessonFile } from "../content/course/schema.ts";
+import { courseFile, lessonFile, paperFile, paperSkills, tooLong, type CourseFile, type LessonFile, type PaperFile } from "../content/course/schema.ts";
 
 export const courseFolder = fileURLToPath(new URL("../content/course", import.meta.url));
 
 type Result = {
   course?: CourseFile;
   lessons: Record<string, LessonFile>;
-  /** Lessons in the outline without a file. */
+  /** The papers of the mock exams. */
+  papers: Record<string, PaperFile>;
+  /** Lessons and papers in the outline without a file. */
   missing: string[];
   /** One line each, naming the file. */
   problems: string[];
@@ -18,9 +20,9 @@ type Result = {
 /** The outline alone, without its lessons. */
 export const readOutline = (folder: string): Result => readCourse(folder, folder, [], false);
 
-/** `only` keeps to the lessons whose id starts with one of these, such as "m02". Empty means all. */
+/** `only` keeps to the lessons and papers whose id starts with one of these, such as "m02" or "x01". Empty means all. */
 export function readCourse(folder: string, lessonsFolder = join(folder, "lessons"), only: string[] = [], withLessons = true): Result {
-  const result: Result = { lessons: {}, missing: [], problems: [] };
+  const result: Result = { lessons: {}, papers: {}, missing: [], problems: [] };
   function report(file: string, issues: { path: PropertyKey[]; message: string }[]) {
     for (const { path, message } of issues) result.problems.push(`${file}: ${path.join(".") || "(root)"}: ${message}`);
   }
@@ -46,6 +48,8 @@ export function readCourse(folder: string, lessonsFolder = join(folder, "lessons
   const levels = new Map(course.data.modules.map(({ id, level }) => [id, level]));
   const isWanted = (id: string) => !only.length || only.some((start) => id.startsWith(start));
   const ids = course.data.modules.flatMap((module) => [...module.lessons.map((lesson) => lesson.id), `${module.id}-check`]);
+  const papers = new Set(course.data.mocks.flatMap(({ id }) => paperSkills.map((skill) => `${id}-${skill}`)));
+  ids.push(...papers);
   const wanted = ids.filter(isWanted);
   for (const start of only) {
     if (!ids.some((id) => id.startsWith(start))) result.problems.push(`No lesson starts with "${start}".`);
@@ -59,6 +63,13 @@ export function readCourse(folder: string, lessonsFolder = join(folder, "lessons
     }
     const raw = read(path, file);
     if (raw === undefined) continue;
+    if (papers.has(id)) {
+      const paper = paperFile.safeParse(raw);
+      if (!paper.success) report(file, paper.error.issues);
+      else if (paper.data.id !== id) report(file, [{ path: ["id"], message: `Expected "${id}"` }]);
+      else result.papers[id] = paper.data;
+      continue;
+    }
     const lesson = lessonFile.safeParse(raw);
     if (!lesson.success) report(file, lesson.error.issues);
     else if (lesson.data.id !== id) report(file, [{ path: ["id"], message: `Expected "${id}"` }]);

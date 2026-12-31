@@ -151,6 +151,71 @@ export function tooLong(steps: LessonFile["steps"], level: keyof typeof MAX_WORD
   });
 }
 
+/** The four papers of a mock exam, in the order of the exam. `minutes` is for the whole paper, except in speaking, where each task has its own time. */
+export const PAPERS = {
+  listening: { minutes: 35, steps: 39 },
+  reading: { minutes: 60, steps: 39 },
+  writing: { minutes: 60, steps: 3 },
+  speaking: { minutes: 12, steps: 3 },
+} as const;
+export type PaperSkill = keyof typeof PAPERS;
+export const paperSkills = Object.keys(PAPERS) as PaperSkill[];
+/** The most words of a recording or text in each third of its paper, and of all of them together: what fits the time. */
+const PAPER_WORDS = { listening: { thirds: [60, 120, 200], all: 2_800 }, reading: { thirds: [120, 200, 300], all: 4_800 } } as const;
+const WRITING_WORDS = [[60, 120], [120, 150], [120, 180]] as const;
+const SPEAKING_SECONDS = [[0, 120], [120, 210], [0, 270]] as const;
+const paperStep = {
+  listening: { type: "listen", id: "q" }, reading: { type: "read", id: "q" }, writing: { type: "write", id: "w" }, speaking: { type: "speak", id: "s" },
+} as const;
+
+/** One paper of a mock exam, in `lessons/<mock>-<skill>.json`. Its questions go from easier to harder, 13 of each third. */
+export const paperFile = z
+  .object({ id: z.string().regex(/^x\d\d-(listening|reading|writing|speaking)$/), steps: z.array(step) })
+  .strict()
+  .superRefine((paper, ctx) => {
+    const issue = (path: PropertyKey[], message: string) => ctx.addIssue({ code: "custom", path, message });
+    const skill = paper.id.slice(4) as PaperSkill;
+    // Zod runs this also when the id is wrong.
+    if (!(skill in PAPERS)) return;
+    const { type, id } = paperStep[skill];
+    const { steps: count } = PAPERS[skill];
+    if (paper.steps.length !== count) issue(["steps"], `A ${skill} paper has exactly ${count} steps`);
+    let all = 0;
+    paper.steps.forEach((s, i) => {
+      const at = (key: string) => ["steps", i, key];
+      if (s.id !== `${id}${i + 1}`) issue(at("id"), `Expected "${id}${i + 1}"`);
+      if (s.type !== type) return issue(at("type"), `A ${skill} paper has only ${type} steps`);
+      if (s.type === "listen" || s.type === "read") {
+        if (s.lesson !== undefined) issue(at("lesson"), "Only checkpoint steps name a lesson");
+        const { thirds } = PAPER_WORDS[s.type === "listen" ? "listening" : "reading"];
+        const words = countWords(s.type === "listen" ? s.script.map((line) => line.text).join(" ") : s.text);
+        const most = thirds[Math.min(Math.floor((i * 3) / count), 2)];
+        all += words;
+        if (words > most) issue(at(s.type === "listen" ? "script" : "text"), `has ${words} words, more than ${most} in this third of the paper`);
+      }
+      if (s.type !== "write" && s.type !== "speak") return;
+      if (i > 2) return;
+      if (s.task !== i + 1) issue(at("task"), `Expected ${i + 1}: the tasks are in order`);
+      if (s.type === "write") {
+        const [least, most] = WRITING_WORDS[i];
+        if (s.minWords !== least || s.maxWords !== most) issue(at("minWords"), `Task ${i + 1} has ${least} to ${most} words`);
+        return;
+      }
+      const [prepare, speak] = SPEAKING_SECONDS[i];
+      if (s.prepSeconds !== prepare || s.seconds !== speak) issue(at("seconds"), `Task ${i + 1} has prepSeconds ${prepare} and seconds ${speak}`);
+      if (!s.checklist) issue(at("checklist"), "Every speaking task of a paper has a checklist");
+      if (i === 0 && !s.questions) issue(at("questions"), "Task 1 has the examiner's questions");
+      // About five seconds to ask each one.
+      const needed = s.questions?.reduce((sum, { seconds }) => sum + seconds + 5, 0) ?? 0;
+      if (needed > speak) issue(at("questions"), `take ${needed} seconds with 5 to ask each one, more than ${speak}`);
+    });
+    if (skill === "listening" || skill === "reading") {
+      const most = PAPER_WORDS[skill].all;
+      if (all > most) issue(["steps"], `have ${all} words together, more than ${most}`);
+    }
+  });
+export type PaperFile = z.infer<typeof paperFile>;
+
 const lessonEntry = z.object({ id: z.string().regex(/^m\d\d-l[1-4]$/), title: text, goal: text }).strict();
 export const courseFile = z
   .object({
@@ -165,6 +230,8 @@ export const courseFile = z
         lessons: z.array(lessonEntry).length(4),
       }).strict(),
     ).min(1),
+    /** Whole practice exams. Each has four papers, `lessons/<id>-<skill>.json`, and stands on the course page after the module `after`. */
+    mocks: z.array(z.object({ id: z.string().regex(/^x\d\d$/), title: text, after: z.string() }).strict()).default([]),
   })
   .strict()
   .superRefine((course, ctx) => {
@@ -178,8 +245,14 @@ export const courseFile = z
         }
       });
     });
+    course.mocks.forEach((mock, m) => {
+      if (course.mocks.findIndex(({ id }) => id === mock.id) < m) ctx.addIssue({ code: "custom", path: ["mocks", m, "id"], message: `Duplicate mock exam id "${mock.id}"` });
+      if (!seen.has(mock.after)) ctx.addIssue({ code: "custom", path: ["mocks", m, "after"], message: `No module "${mock.after}"` });
+    });
   });
 export type CourseFile = z.infer<typeof courseFile>;
 
-/** `bundle.json`, written by `scripts/build-course.ts`: the outline and every lesson written so far, by id. */
-export const courseBundle = z.object({ course: courseFile, lessons: z.record(z.string(), lessonFile) }).strict();
+/** `bundle.json`, written by `scripts/build-course.ts`: the outline, and every lesson and paper of a mock exam written so far, by id. */
+export const courseBundle = z
+  .object({ course: courseFile, lessons: z.record(z.string(), lessonFile), papers: z.record(z.string(), paperFile).default({}) })
+  .strict();

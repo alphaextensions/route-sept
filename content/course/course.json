@@ -542,5 +542,9 @@
         }
       ]
     }
+  ],
+  "mocks": [
+    { "id": "x01", "title": "Mock exam 1", "after": "m08" },
+    { "id": "x02", "title": "Mock exam 2", "after": "m12" }
   ]
 }

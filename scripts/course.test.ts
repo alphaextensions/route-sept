@@ -3,7 +3,7 @@ import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync,
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { testCheckpoint, testLesson } from "../content/course/test-lesson";
+import { testCheckpoint, testLesson, testPaper } from "../content/course/test-lesson";
 
 // Each test starts Node several times, which takes long on a busy machine.
 vi.setConfig({ testTimeout: 60_000 });
@@ -32,7 +32,7 @@ describe("check-course", () => {
     write("m02-l1.json", testLesson("m02-l1"));
     const result = check("m02");
     expect(result).toMatchObject({ status: 0, stderr: "" });
-    expect(result.stdout).toBe("Not written yet (4): m02-l2, m02-l3, m02-l4, m02-check\nCourse OK: 1 lesson files checked.\n");
+    expect(result.stdout).toBe("Not written yet (4): m02-l2, m02-l3, m02-l4, m02-check\nCourse OK: 1 lesson files and 0 mock exam papers checked.\n");
     expect(check("m02", "--all").status).toBe(1);
   });
 
@@ -59,6 +59,16 @@ describe("check-course", () => {
     write("m15-l1.json", long("m15-l1"));
     expect(check("m15").status).toBe(0);
     expect(check("m02")).toMatchObject({ status: 1, stderr: "lessons/m02-l1.json: steps.7.script: has 150 words, more than 60 (B1)\n" });
+  });
+
+  test("checks the papers of a mock exam", () => {
+    write("x01-listening.json", testPaper("x01-listening"));
+    expect(check("x01")).toMatchObject({ status: 0, stdout: "Not written yet (3): x01-reading, x01-writing, x01-speaking\nCourse OK: 0 lesson files and 1 mock exam papers checked.\n" });
+    write("x01-reading.json", { ...testPaper("x01-reading"), minutes: 60 });
+    write("x01-writing.json", testPaper("x02-writing"));
+    const { status, stderr } = check("x01");
+    expect(status).toBe(1);
+    expect(stderr).toBe('lessons/x01-reading.json: (root): Unrecognized key: "minutes"\nlessons/x01-writing.json: id: Expected "x01-writing"\n');
   });
 
   test("a module's check leaves out the files of other modules", () => {
@@ -91,11 +101,13 @@ describe("build-course", () => {
   test("bundles the outline and the written lessons, the same whatever the order of keys", () => {
     write("m01-check.json", testCheckpoint());
     write("m01-l1.json", testLesson());
+    write("x01-reading.json", testPaper("x01-reading"));
     expect(build()).toMatchObject({ status: 0, stderr: "" });
     const first = bundle();
     expect(JSON.parse(first)).toEqual({
       course: JSON.parse(readFileSync("content/course/course.json", "utf8")),
       lessons: { "m01-check": testCheckpoint(), "m01-l1": testLesson() },
+      papers: { "x01-reading": testPaper("x01-reading") },
     });
     expect(Object.keys(JSON.parse(first).lessons["m01-l1"])).toEqual(["id", "minutes", "phrases", "steps"]);
 

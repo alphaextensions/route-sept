@@ -1,8 +1,8 @@
 import { describe, expect, test } from "vitest";
 import rawCourse from "./course.json";
-import { courseFile, lessonFile, tooLong, type LessonFile, type Step } from "./schema";
+import { courseFile, lessonFile, paperFile, paperSkills, tooLong, type LessonFile, type Step } from "./schema";
 import { isMarked } from "./steps";
-import { testCheckpoint, testLesson } from "./test-lesson";
+import { testCheckpoint, testLesson, testPaper } from "./test-lesson";
 
 function issues(lesson: LessonFile) {
   return lessonFile.safeParse(lesson).error?.issues.map(({ path, message }) => `${path.join(".")}: ${message}`) ?? [];
@@ -200,6 +200,54 @@ describe("the lesson that a checkpoint step is about", () => {
   });
 });
 
+describe("a paper of a mock exam", () => {
+  const issues = (paper: unknown) => paperFile.safeParse(paper).error?.issues.map(({ path, message }) => `${path.join(".")}: ${message}`) ?? [];
+  const words = (count: number) => "mot ".repeat(count).trim();
+  function changed(id: string, i: number, change: object) {
+    const paper = testPaper(id);
+    Object.assign(paper.steps[i], change);
+    return issues(paper);
+  }
+
+  test.each(paperSkills)("%s passes", (skill) => expect(issues(testPaper(`x01-${skill}`))).toEqual([]));
+
+  test("has its number of steps, of its own kind, numbered from 1", () => {
+    const paper = testPaper("x01-reading");
+    paper.steps.pop();
+    expect(issues(paper)).toEqual(["steps: A reading paper has exactly 39 steps"]);
+    expect(changed("x01-reading", 2, { id: "r3" })).toEqual(['steps.2.id: Expected "q3"']);
+    const mixed = testPaper("x01-listening");
+    mixed.steps[4] = { ...testPaper("x01-reading").steps[4] };
+    expect(issues(mixed)).toEqual(["steps.4.type: A listening paper has only listen steps"]);
+  });
+
+  test("has no fields of a lesson", () => {
+    expect(issues({ ...testPaper(), phrases: [] })).toHaveLength(1);
+    expect(changed("x01-listening", 0, { lesson: "m01-l1" })).toEqual(["steps.0.lesson: Only checkpoint steps name a lesson"]);
+  });
+
+  test("a recording is as long as its third allows, and all fit the time", () => {
+    const script = (count: number) => ({ script: [{ voice: "F", text: words(count) }] });
+    expect(changed("x01-listening", 12, script(61))).toEqual(["steps.12.script: has 61 words, more than 60 in this third of the paper"]);
+    expect(changed("x01-listening", 13, script(120))).toEqual([]);
+    expect(changed("x01-listening", 26, script(200))).toEqual([]);
+    expect(changed("x01-reading", 26, { text: words(301) })).toEqual(["steps.26.text: has 301 words, more than 300 in this third of the paper"]);
+    const long = testPaper("x01-listening");
+    long.steps.slice(-13).concat(long.steps.slice(13, 18)).forEach((step, i) => Object.assign(step, script(i < 13 ? 200 : 50)));
+    expect(issues(long)).toEqual([expect.stringMatching(/^steps: have \d+ words together, more than 2800$/)]);
+  });
+
+  test("the tasks have the exam's order, lengths and times", () => {
+    expect(changed("x01-writing", 1, { maxWords: 160 })).toEqual(["steps.1.minWords: Task 2 has 120 to 150 words"]);
+    expect(changed("x01-writing", 2, { task: 2 })).toEqual(["steps.2.task: Expected 3: the tasks are in order"]);
+    expect(changed("x01-speaking", 1, { prepSeconds: 60 })).toEqual(["steps.1.seconds: Task 2 has prepSeconds 120 and seconds 210"]);
+    expect(changed("x01-speaking", 2, { checklist: undefined })).toEqual(["steps.2.checklist: Every speaking task of a paper has a checklist"]);
+    expect(changed("x01-speaking", 0, { questions: undefined })).toEqual(["steps.0.questions: Task 1 has the examiner's questions"]);
+    const questions = Array(6).fill({ text: "Oui ?", seconds: 16 });
+    expect(changed("x01-speaking", 0, { questions })).toEqual(["steps.0.questions: take 126 seconds with 5 to ask each one, more than 120"]);
+  });
+});
+
 describe("the course outline", () => {
   test("course.json passes", () => {
     expect(courseFile.safeParse(rawCourse).success).toBe(true);
@@ -215,5 +263,10 @@ describe("the course outline", () => {
     const course = structuredClone(rawCourse);
     course.modules[1] = course.modules[0];
     expect(courseFile.safeParse(course).error?.issues).toMatchObject([{ path: ["modules", 1, "id"], message: 'Duplicate module id "m01"' }]);
+  });
+  test("fails when a mock exam comes twice or after no module", () => {
+    const course = structuredClone(rawCourse);
+    course.mocks = [course.mocks[0], { ...course.mocks[0], after: "m99" }];
+    expect(courseFile.safeParse(course).error?.issues.map(({ message }) => message)).toEqual(['Duplicate mock exam id "x01"', 'No module "m99"']);
   });
 });

@@ -6,6 +6,7 @@ The learner is an adult at about B1 who needs NCLC 7 on TCF Canada, often for im
 
 - `course.json` lists the modules and lessons, with each lesson's title and goal. Don't change it.
 - Each lesson is `lessons/<id>.json`; each module ends with a checkpoint, `lessons/<module>-check.json`.
+- Mock exams have their own files and rules: see "Mock exams" at the end.
 - `schema.ts` defines the format, with a comment on every step type. Check your files with `node scripts/check-course.ts m02` (your module's id).
 
 ## A lesson
@@ -61,3 +62,34 @@ A checkpoint has exactly 12 marked steps and nothing else. It samples all four l
 - Kind and plain. No exclamation marks in English, no "simply" or "just", no streaks, no pressure.
 - English: short sentences, common words, sentence case in titles.
 - Never point at an option, item or chunk by its position or letter ("the last option", "option B", "on the left"): the page shuffles them for each learner. Quote its words instead.
+
+## Mock exams
+
+A mock exam is a whole practice exam: four papers with the exam's numbers and times. `course.json` lists them as `x01` (after module 8) and `x02` (after the last module). Don't change it. Each paper is one file:
+
+| File | Steps | Time on the page |
+|---|---|---|
+| `lessons/x01-listening.json` | 39 `listen` steps, ids `q1` to `q39` | 35 minutes for the paper |
+| `lessons/x01-reading.json` | 39 `read` steps, ids `q1` to `q39` | 60 minutes for the paper |
+| `lessons/x01-writing.json` | 3 `write` steps, ids `w1` to `w3` | 60 minutes for the paper |
+| `lessons/x01-speaking.json` | 3 `speak` steps, ids `s1` to `s3` | each task its own time, 12 minutes in all |
+
+A file is `{ "id": "x01-listening", "steps": [ … ] }` and nothing else: no `minutes`, no `phrases`, no `explain` or `tip` steps, and no `lesson` on a step. The steps have the same fields as in a lesson. Check with `node scripts/check-course.ts x01` (or `x01-listening` for one file, and `--lessons <folder>` for drafts).
+
+On the page, listening plays each recording once, then speaks and shows the question, and never goes back. In reading the learner may move between questions. Nothing is marked before the paper ends. Then the learner sees how many answers were right in each third, and every question with its `why`.
+
+**Listening and reading.** Everything the learner hears or reads in the paper is French: `question` and all `options` too. Only `why` is in English, and `kind` names the document as in lessons.
+
+- The questions get harder: `q1` to `q13` are the easier third (A2 to B1: signs, messages, short exchanges, one fact), `q14` to `q26` the middle third (B1 to B2: interviews, articles, the main idea, a reason), `q27` to `q39` the harder third (B2 to C1: debates, talks, essays, what is meant but not said).
+- Most words of one recording, by third: 60, 120, 200. All 39 together at most 2,800, or the 35 minutes would not leave time to answer. Aim for about 30, 65 and 110 on average.
+- Most words of one text, by third: 120, 200, 300. All 39 together at most 4,800. Aim for about 50, 110 and 180 on average.
+- One question for each recording or text. The question must make sense when it is heard once after the recording. Options are short, at most about 12 words, because the learner looks at them while listening.
+- New subjects and sentences: nothing copied from a lesson, from the other mock exam or from a published test. Vary the documents, the voices (`F` and `M`) and the subjects, and don't ask the same kind of question twice in a row.
+
+**Writing.** Task 1 has `minWords` 60 and `maxWords` 120, task 2 has 120 and 150, task 3 has 120 and 180, in this order. The `prompt` is in French and complete, as on an exam paper. For task 3 it holds the question and the two documents, 80 to 100 words each, with opposed opinions, and the instruction in two parts (the two opinions in 40 to 60 words, then the learner's own in 80 to 120). Each has a `checklist` and a `modelAnswer` within the limits.
+
+**Speaking.** Every task has a `checklist`, `ideas` and a `modelAnswer`.
+
+- `s1`: task 1, `prepSeconds` 0, `seconds` 120, with `questions`: 5 or 6 of the examiner's. Their seconds plus 5 for asking each one come to at most 120, for example 6 questions of 15 seconds.
+- `s2`: task 2, `prepSeconds` 120, `seconds` 210. The `prompt` gives the situation and who the examiner plays. `questions` is optional: then each is a reply that ends with a question, fits whatever the learner asked, and the same sum of at most 210 holds.
+- `s3`: task 3, `prepSeconds` 0, `seconds` 270. `questions` is optional: 5 of at most 49 seconds, the first asking for the learner's view, the others interrupting with an objection or a request for an example. The sum of at most 270 holds.

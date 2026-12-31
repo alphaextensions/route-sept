@@ -1,4 +1,4 @@
-import type { LessonFile } from "./schema";
+import type { LessonFile, PaperFile, Step } from "./schema";
 
 const options = ["Un", "Deux", "Trois", "Quatre"];
 
@@ -41,4 +41,23 @@ export function testCheckpoint(id = "m01-check"): LessonFile {
     })),
     phrases: [],
   };
+}
+
+const range = (count: number) => Array.from({ length: count }, (_, i) => i + 1);
+
+/** A small valid paper of a mock exam, for tests. */
+export function testPaper(id = "x01-listening"): PaperFile {
+  const like = <T extends Step["type"]>(type: T) => testLesson().steps.find((step): step is Extract<Step, { type: T }> => step.type === type)!;
+  const steps: Record<string, () => Step[]> = {
+    listening: () => range(39).map((n) => ({ ...like("listen"), id: `q${n}`, script: [{ voice: "F", text: `Voici le café ${n}.` }] })),
+    reading: () => range(39).map((n) => ({ ...like("read"), id: `q${n}`, text: `Voici le café ${n}.` })),
+    writing: () => ([[60, 120], [120, 150], [120, 180]] as const).map(([minWords, maxWords], i) => ({
+      ...like("write"), id: `w${i + 1}`, task: ([1, 2, 3] as const)[i], prompt: `Sujet ${i + 1}`, minWords, maxWords, modelAnswer: "mot ".repeat(120).trim(),
+    })),
+    speaking: () => ([[0, 120], [120, 210], [0, 270]] as const).map(([prepSeconds, seconds], i) => ({
+      ...like("speak"), id: `s${i + 1}`, task: ([1, 2, 3] as const)[i], prompt: `Sujet ${i + 1}`, prepSeconds, seconds, checklist: ["One", "Two", "Three"],
+      ...(i === 0 && { questions: range(5).map((n) => ({ text: `Question ${n} ?`, seconds: 15 })) }),
+    })),
+  };
+  return { id, steps: steps[id.slice(4)]() };
 }

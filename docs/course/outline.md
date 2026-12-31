@@ -2,7 +2,7 @@
 
 # Route Sept: the road to NCLC 7
 
-12 modules and 48 lessons. Each module ends with a checkpoint of 12 questions on its lessons.
+18 modules and 72 lessons. Each module ends with a checkpoint of 12 questions on its lessons. Mock exams: 2.
 
 ## 1. Start here
 
@@ -92,6 +92,15 @@ Tell an experience in an article, then compare two opinions and give your own.
 3. **Task 3: give your own position.** You can add your position with two reasons and an example.
 4. **Sixty minutes, three tasks.** You can split your time across the three tasks and still check each one.
 
+## Mock exam 1
+
+All four papers with the exam's times · Premium
+
+- **Listening.** 39 questions, 35 minutes
+- **Reading.** 39 questions, 60 minutes
+- **Writing.** 3 tasks, 60 minutes
+- **Speaking.** 3 tasks, 12 minutes
+
 ## 9. Listening 2: interviews and radio
 
 Listening · B2 · Premium
@@ -125,7 +134,73 @@ Take a position, defend it with reasons and examples, and answer the other side.
 3. **Topics you can expect.** You have ideas and vocabulary ready for work, environment, technology, school and city life.
 4. **Speak for four minutes.** You can keep speaking with structure for the whole task, without repeating yourself.
 
-## 12. Exam ready
+## 12. Grammar 3: reporting and referring
+
+Grammar · B2 · Premium
+
+Report what people said, and link ideas with pronouns and relatives, the way B2 writing and speaking need.
+
+1. **Reported speech.** You can report what someone said or asked, and shift the tenses when the reporting verb is in the past.
+2. **Two pronouns together.** You can use two object pronouns in one sentence, in the right order, in simple and compound tenses.
+3. **Relatives beyond qui and que.** You can join two ideas with « dont », « auquel », « duquel » and « dans laquelle », and choose the right one.
+4. **Ce qui, ce que, ce dont, and strong negatives.** You can refer to a whole idea with « ce qui », « ce que » and « ce dont », and deny with « aucun », « ni… ni » and « nul ».
+
+## 13. Grammar 4: precision
+
+Grammar · B2 · Premium
+
+The forms that make B2 French exact: two actions at once, the future seen from the future, verbs with their prepositions, and agreement.
+
+1. **Doing two things at once: the gérondif.** You can say how, when or on what condition something happens with the gérondif, and recognise the present participle in written French.
+2. **The future before the future.** You can use the futur antérieur for what will be finished first, and combine it with « quand », « dès que » and « une fois que ».
+3. **Verbs and their prepositions.** You can choose « à », « de » or nothing after common verbs, and replace the complement with « y », « en » or a pronoun.
+4. **Agreement of the past participle.** You can agree a past participle with a direct object that comes before it, in writing and when you check your own text.
+
+## 14. Listening 3: long recordings
+
+Listening · B2 · Premium
+
+Follow talks, reports and debates of a minute or more: the long recordings at the hard end of the listening paper.
+
+1. **Follow a talk from start to end.** You can keep the thread of a talk of more than a minute and say what its main point and its conclusion are.
+2. **Radio reports: facts, sources and figures.** You can pick out who says what in a radio report, and keep figures and facts apart from opinion.
+3. **A debate between two speakers.** You can follow two people who disagree, and say what each one defends and where they meet.
+4. **Lectures and interviews on abstract subjects.** You can follow an explanation of an idea, and answer a question about what is implied, not said.
+
+## 15. Reading 3: long and dense texts
+
+Reading · B2 · Premium
+
+Read the longest texts of the reading paper: literary extracts, science writing, official texts and reports with figures.
+
+1. **A literary extract.** You can read a page of narrative, follow who feels what, and understand what the author suggests without saying.
+2. **Science for the general reader.** You can follow an explanation of a study, and tell its result from its limits and from the journalist's comment.
+3. **Administrative and official texts.** You can find the rule, the condition and the exception in an official text, and say what a person must do.
+4. **Essays and reports with figures.** You can follow an argument built on figures, and judge whether a conclusion follows from them.
+
+## 16. Writing 3: tasks 2 and 3 in full
+
+Writing · B2 · Premium
+
+Write whole task 2 and task 3 texts, on new subjects, within the word limits and against the clock.
+
+1. **Task 2: tell an experience and judge it.** You can write a full task 2 text that tells what happened and gives your judgement, in 120 to 150 words.
+2. **Task 3, part one: two opinions in your own words.** You can sum up two opposed opinions from two documents in 40 to 60 words, without copying their sentences.
+3. **Task 3, part two: your position.** You can defend your own position in 80 to 120 words, with two reasons, an example and a concession.
+4. **Tasks 2 and 3 back to back.** You can write task 2 and task 3 one after the other, plan your minutes, and check your text before time runs out.
+
+## 17. Speaking 3: answer an examiner
+
+Speaking · B2 · Premium
+
+Speak with someone, not to silence: answer questions, react to replies and handle an interruption.
+
+1. **Task 1 as a real interview.** You can answer an examiner's questions about yourself one by one, in a few full sentences each, without a prepared speech.
+2. **Task 2: react to the answers.** You can ask your questions, listen to the reply, and follow up on what you heard.
+3. **Task 3: hold your view when interrupted.** You can answer an examiner's question in the middle of your argument, and come back to your point.
+4. **A whole speaking paper.** You can do the three speaking tasks in order, in exam time, and judge your recording with a checklist.
+
+## 18. Exam ready
 
 The exam · B2 · Premium
 
@@ -135,3 +210,12 @@ Put it together under the clock, plan the last week, and know what happens on th
 2. **Writing and speaking under the clock.** You can start each productive task quickly and finish it inside its time.
 3. **The last week and exam day.** You have a plan for the last seven days and know what to expect on the day.
 4. **After your result.** You can read your result against NCLC 7 and choose what to work on next.
+
+## Mock exam 2
+
+All four papers with the exam's times · Premium
+
+- **Listening.** 39 questions, 35 minutes
+- **Reading.** 39 questions, 60 minutes
+- **Writing.** 3 tasks, 60 minutes
+- **Speaking.** 3 tasks, 12 minutes
