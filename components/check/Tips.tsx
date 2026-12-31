@@ -15,7 +15,7 @@ export function TipList({ tips }: { tips: ReactNode[] }) {
 }
 
 /** What the automatic checks found, as a section of its own. */
-export function Tips({ tips, children }: { tips: ReactNode[]; children?: ReactNode }) {
+export function Tips({ tips, passed, children }: { tips: ReactNode[]; /** The checks with nothing to flag, in words. */ passed?: ReactNode; children?: ReactNode }) {
   const id = useId();
   return (
     <section aria-labelledby={id} className="panel flex flex-col gap-3 p-6 sm:p-8">
@@ -23,6 +23,7 @@ export function Tips({ tips, children }: { tips: ReactNode[]; children?: ReactNo
         {tipsTitle(tips)}
       </h2>
       <TipList tips={tips} />
+      {passed && <p>{passed}</p>}
       {children && <p className="text-muted">{children}</p>}
     </section>
   );

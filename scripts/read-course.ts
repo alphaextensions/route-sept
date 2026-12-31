@@ -2,7 +2,8 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { courseFile, lessonFile, paperFile, paperSkills, tooLong, type CourseFile, type LessonFile, type PaperFile } from "../content/course/schema.ts";
+import { courseFile, lessonFile, paperFile, tooLong, type CourseFile, type LessonFile, type PaperFile } from "../content/course/schema.ts";
+import { paperSkills } from "../content/course/steps.ts";
 
 export const courseFolder = fileURLToPath(new URL("../content/course", import.meta.url));
 

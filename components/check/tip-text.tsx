@@ -5,6 +5,8 @@ import type { Speech } from "@/lib/exam/speech";
 import { writingTips, type WritingTip } from "@/lib/exam/writing-tips";
 import { wordsText } from "./words-text";
 
+const slips = (found: { wrote: string; write: string }[]) => found.map(({ wrote, write }) => `« ${write} », not « ${wrote} »`).join("; ");
+
 /** Never "you forgot": the checks only know the words in our lists. */
 function writingTipText(tip: WritingTip): string {
   switch (tip.kind) {
@@ -16,6 +18,10 @@ function writingTipText(tip: WritingTip): string {
       return `${tip.simple ? "We found only simple linking words." : "We didn’t find any linking words."} Try « en plus », « donc » or « par contre ».`;
     case "repeated":
       return `You used « ${tip.word} » ${tip.times} times.`;
+    case "elision":
+      return `Drop the vowel before another one: ${slips(tip.found)}.`;
+    case "accents":
+      return `An accent or cedilla is missing: ${slips(tip.found)}.`;
     case "greeting":
       return "We didn’t find a greeting, such as « Salut ».";
     case "sign-off":
@@ -32,6 +38,29 @@ export function tipsForWriting(text: string, task: TaskLimits): ReactNode[] {
   // In TCF Canada the first writing task is always a message to someone.
   return writingTips(text, { minWords, maxWords, message: task.task === 1 }).map((tip) => withFrench(writingTipText(tip)));
 }
+
+const checkNames: Record<WritingTip["kind"], string> = {
+  length: "the number of words",
+  paragraphs: "paragraphs",
+  linking: "linking words",
+  elision: "words such as « je » before a vowel",
+  accents: "the accents of common words",
+  repeated: "repeated words",
+  greeting: "a greeting",
+  "sign-off": "a sign-off",
+};
+/** The checks that found nothing to flag, by name. Empty for an empty text, where only the length was checked. */
+export function passedChecks(text: string, { task, minWords, maxWords }: TaskLimits): ReactNode {
+  if (!text.trim()) return null;
+  const flagged = new Set(writingTips(text, { minWords, maxWords, message: task === 1 }).map(({ kind }) => kind));
+  const passed = (Object.keys(checkNames) as WritingTip["kind"][])
+    .filter((kind) => !flagged.has(kind) && (task === 1 || (kind !== "greeting" && kind !== "sign-off")))
+    .map((kind) => checkNames[kind]);
+  return passed.length ? withFrench(`Checked, with nothing to flag: ${passed.join(", ")}.`) : null;
+}
+/** Beside the tips for a text, wherever they stand. */
+export const WRITING_CHECKS_LIMIT =
+  "These are automatic checks. They look at the shape of your text and a few common slips, not the quality of your French, and they miss most mistakes. No teacher reads or marks it.";
 
 /** Only the numbers are kept, so nobody knows why there are none. */
 function speechText(speech: Speech | null, maxSeconds: number): string {

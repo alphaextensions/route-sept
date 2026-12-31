@@ -89,7 +89,7 @@ export function CheckSummary({
         </Row>
       </ul>
       <p className="border-t-2 border-line pt-5 text-muted">
-        The writing and speaking checks only count things, such as words and pauses. They don’t look at the quality of your French.
+        The writing and speaking checks are automatic. They count things such as words and pauses, and catch a few common slips. They don’t judge the quality of your French.
       </p>
     </section>
   );

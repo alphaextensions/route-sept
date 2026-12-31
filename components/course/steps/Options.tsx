@@ -11,6 +11,7 @@ export function Options({
   why,
   seed,
   answered,
+  open = true,
   onChecked,
   onNext,
 }: {
@@ -21,6 +22,8 @@ export function Options({
   why: string;
   seed: string;
   answered: boolean;
+  /** The question has been asked. Before that the options can be read, and one chosen, but not checked. */
+  open?: boolean;
   onChecked: (right: boolean) => void;
   onNext: () => void;
 }) {
@@ -33,7 +36,7 @@ export function Options({
       className="flex flex-col gap-5"
       onSubmit={(event) => {
         event.preventDefault();
-        if (chosen !== null && !mark) check(chosen === right ? "right" : "wrong");
+        if (open && chosen !== null && !mark) check(chosen === right ? "right" : "wrong");
       }}
     >
       <OptionList
@@ -56,7 +59,7 @@ export function Options({
           onNext={onNext}
         />
       ) : (
-        <CheckButtons ready={chosen !== null} missing="Choose an answer first." answered={answered} onNext={onNext} />
+        open && <CheckButtons ready={chosen !== null} missing="Choose an answer first." answered={answered} onNext={onNext} />
       )}
     </form>
   );

@@ -185,8 +185,26 @@ function Body({ step }: { step: Step }) {
             Task {step.task}, {step.prepSeconds} seconds to prepare, {step.seconds} seconds to speak
           </p>
           <French>{step.prompt}</French>
+          {step.questions && (
+            <>
+              <h4 className="font-bold">The examiner’s questions</h4>
+              <ol className="grid list-decimal gap-1 pl-5">
+                {step.questions.map(({ text, seconds }) => (
+                  <li key={text}>
+                    <span lang="fr">{unbroken(text)}</span> <span className="text-muted">({seconds} seconds)</span>
+                  </li>
+                ))}
+              </ol>
+            </>
+          )}
           <h4 className="font-bold">Ideas</h4>
           <Texts items={step.ideas} />
+          {step.checklist && (
+            <>
+              <h4 className="font-bold">Checklist</h4>
+              <Texts items={step.checklist} />
+            </>
+          )}
           <h4 className="font-bold">Model answer</h4>
           <French>{step.modelAnswer}</French>
         </>

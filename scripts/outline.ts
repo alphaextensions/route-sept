@@ -6,7 +6,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { PAPERS, paperSkills } from "../content/course/schema.ts";
+import { PAPERS, paperSkills } from "../content/course/steps.ts";
 import { courseFolder, readOutline } from "./read-course.ts";
 
 const { values } = parseArgs({

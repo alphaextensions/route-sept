@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import rawCourse from "./course.json";
-import { courseFile, lessonFile, paperFile, paperSkills, tooLong, type LessonFile, type Step } from "./schema";
-import { isMarked } from "./steps";
+import { courseFile, lessonFile, paperFile, tooLong, type LessonFile, type Step } from "./schema";
+import { isMarked, paperSkills } from "./steps";
 import { testCheckpoint, testLesson, testPaper } from "./test-lesson";
 
 function issues(lesson: LessonFile) {

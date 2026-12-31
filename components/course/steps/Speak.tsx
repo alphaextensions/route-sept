@@ -3,6 +3,7 @@ import { flushSync } from "react-dom";
 import { SpeakingQuestion, timeText } from "@/components/check/SpeakingQuestion";
 import { unbroken } from "@/components/French";
 import type { Step } from "@/content/course/steps";
+import { Checklist } from "../Checklist";
 import { LessonText } from "../LessonText";
 import { stepNames } from "../step-names";
 import { MainAction, StepTitle, type StepProps } from "./parts";
@@ -54,7 +55,7 @@ export function Speak({ step, onNext }: StepProps<Extract<Step, { type: "speak" 
           {unbroken(step.prompt)}
         </p>
         <p className="text-lg">
-          You have {timeText(step.prepSeconds)} to prepare, then up to {timeText(step.seconds)} to speak.
+          You have {timeText(step.prepSeconds)} to prepare, then {step.questions ? "the examiner speaks with you" : `up to ${timeText(step.seconds)} to speak`}.
         </p>
         {ideas}
         <div className="step-row flex flex-wrap items-center gap-x-5 gap-y-2">
@@ -74,6 +75,7 @@ export function Speak({ step, onNext }: StepProps<Extract<Step, { type: "speak" 
       title={title}
       heading="h2"
       question={{ text: step.prompt }}
+      interview={step.questions}
       maxSeconds={step.seconds}
       prepareSeconds={step.prepSeconds}
       microphone={microphone}
@@ -85,10 +87,16 @@ export function Speak({ step, onNext }: StepProps<Extract<Step, { type: "speak" 
       skip={skip}
       afterwards={(speech) => (
         <>
-          {speech && (
+          {/* With an examiner, the recording holds both voices. */}
+          {speech && !step.questions && (
             <p className="text-lg">
               You spoke for about {timeText(speech.seconds)} of {timeText(step.seconds)}.
             </p>
+          )}
+          {step.checklist && (
+            <Checklist title="Check your recording" items={step.checklist}>
+              Play your recording and tick what you hear. This list isn’t saved, like the recording.
+            </Checklist>
           )}
           <ModelAnswer text={step.modelAnswer}>One way to answer. Yours can be different: compare the ideas, then record it again if you like.</ModelAnswer>
         </>

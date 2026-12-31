@@ -1,13 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import type { LostItem, Outbox } from "./outbox";
+import { lessonPlace } from "./places";
 
-/** "m02-l1" as the course page numbers it. */
-export function lessonPlace(id: string): string {
-  const [, module, lesson] = /^m(\d+)-(?:l(\d+)|check)$/.exec(id) ?? [];
-  if (!module) return "An earlier lesson";
-  return `Module ${Number(module)}, ${lesson ? `lesson ${lesson}` : "checkpoint"}`;
-}
 /** The texts as one file to keep. */
 export const copyOf = (texts: Pick<LostItem, "lesson" | "text">[]) => texts.map(({ lesson, text }) => `${lessonPlace(lesson)}\n\n${text}\n`).join("\n\n");
 

@@ -1,4 +1,6 @@
+import { readdirSync, readFileSync } from "node:fs";
 import { expect, test } from "vitest";
+import type { LessonFile } from "@/content/course/steps";
 import { content } from "@/lib/content";
 import { writingTips } from "./writing-tips";
 
@@ -187,4 +189,37 @@ test.each([
 
 test.each(["Viens si tu veux.", "Appelle quand tu arrives.", "Alors viens."])("%s is only simply linked", (text) => {
   expect(kinds(text)).toContain("linking");
+});
+
+const slips = (text: string, kind: "elision" | "accents") =>
+  tips(text).flatMap((tip) => (tip.kind === kind ? tip.found.map(({ wrote, write }) => `${wrote} > ${write}`) : []));
+
+test("a vowel that should have been dropped is shown with the right form, once", () => {
+  expect(slips("Je habite ici parce que il est tard. Ce est bien si il vient. je habite là.", "elision")).toEqual([
+    "je habite > j'habite", "parce que il > parce qu'il", "ce est > c'est", "si il > s'il",
+  ]);
+});
+
+test("words that take no elision are left alone", () => {
+  const right = "Le onze mai, le oui, le yaourt, la une du journal, le haut, la Hollande. Ce à quoi je pense. Puis-je avoir ça ? Si elle vient, si on part. Prends-le avec toi.";
+  expect(slips(right, "elision")).toEqual([]);
+});
+
+test("common words without their accents are shown, and « a » before a time", () => {
+  expect(slips("La semaine derniere etait tres belle. Rendez-vous a 18 heures.", "accents")).toEqual([
+    "derniere > dernière", "etait > était", "tres > très", "a 18 heures > à 18 heures",
+  ]);
+  expect(slips("Il a 18 ans et il a mangé à 18 h.", "accents")).toEqual([]);
+});
+
+test("nothing in the course's own French is taken for a slip", () => {
+  const lessons = readdirSync("content/course/lessons").map((name) => JSON.parse(readFileSync(`content/course/lessons/${name}`, "utf8")) as LessonFile);
+  const french = lessons.flatMap(({ steps, phrases }) => [
+    ...phrases.map(({ fr }) => fr),
+    ...steps.flatMap((step) =>
+      step.type === "write" || step.type === "speak" ? [step.modelAnswer, step.prompt] : step.type === "read" ? [step.text] : step.type === "listen" ? step.script.map(({ text }) => text) : [],
+    ),
+  ]);
+  expect(french.length).toBeGreaterThan(700);
+  expect(french.flatMap((text) => [...slips(text, "elision"), ...slips(text, "accents")])).toEqual([]);
 });

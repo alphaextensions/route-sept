@@ -380,7 +380,7 @@ test("a short single block shows the length, paragraph, linking and sign-off tip
     /^We didn’t find a sign-off, such as «.À bientôt.»\.$/,
   ]);
   await expect(main(page)).toContainText("Not scored");
-  await expect(main(page)).toContainText("They look at the shape of your text, not the quality of your French.");
+  await expect(main(page)).toContainText("They look at the shape of your text and a few common slips, not the quality of your French");
   expect(await shown(page)).toContain(task.modelAnswer);
   expect(await shown(page)).not.toMatch(/NCLC|correct|well done|you forgot/i);
   await expect(page.getByRole("link", { name: "Go on to speaking" })).toHaveAttribute("href", "/start/speaking");

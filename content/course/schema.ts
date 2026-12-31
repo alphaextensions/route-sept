@@ -1,7 +1,7 @@
 // Relative imports with extensions: plain Node runs this file for the scripts.
 import { z } from "zod";
 import { countWords } from "../../lib/exam/words.ts";
-import { isMarked } from "./steps.ts";
+import { isMarked, PAPERS, type PaperSkill } from "./steps.ts";
 
 /**
  * The course: `course.json` lists modules and lessons; each lesson's steps live in `lessons/<id>.json`.
@@ -151,15 +151,6 @@ export function tooLong(steps: LessonFile["steps"], level: keyof typeof MAX_WORD
   });
 }
 
-/** The four papers of a mock exam, in the order of the exam. `minutes` is for the whole paper, except in speaking, where each task has its own time. */
-export const PAPERS = {
-  listening: { minutes: 35, steps: 39 },
-  reading: { minutes: 60, steps: 39 },
-  writing: { minutes: 60, steps: 3 },
-  speaking: { minutes: 12, steps: 3 },
-} as const;
-export type PaperSkill = keyof typeof PAPERS;
-export const paperSkills = Object.keys(PAPERS) as PaperSkill[];
 /** The most words of a recording or text in each third of its paper, and of all of them together: what fits the time. */
 const PAPER_WORDS = { listening: { thirds: [60, 120, 200], all: 2_800 }, reading: { thirds: [120, 200, 300], all: 4_800 } } as const;
 const WRITING_WORDS = [[60, 120], [120, 150], [120, 180]] as const;

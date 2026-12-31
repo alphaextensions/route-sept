@@ -1,10 +1,12 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
+import outline from "@/content/course/course.json";
 import type { Step } from "@/content/course/steps";
 import { testCheckpoint, testLesson } from "@/content/course/test-lesson";
 import type { Progress } from "@/lib/course/progress";
 import { LessonPlayer } from "./LessonPlayer";
-import { copyOf, lessonPlace, LostList } from "./LostWork";
+import { copyOf, LostList } from "./LostWork";
+import { lessonPlace, MODULES } from "./places";
 import { Upgrade } from "./Upgrade";
 
 const covers = [1, 2, 3, 4].map((n) => ({ id: `m12-l${n}`, title: `Lesson ${n}` }));
@@ -78,7 +80,12 @@ test("nothing is called saved before the device's own storage has been read", ()
 });
 
 test("texts that can't be saved are copied with the place they come from", () => {
-  expect(["m02-l1", "m12-check", "other"].map(lessonPlace)).toEqual(["Module 2, lesson 1", "Module 12, checkpoint", "An earlier lesson"]);
+  // The number is the place in the course, as on the course page, whatever the id.
+  expect(MODULES).toEqual(outline.modules.map(({ id }) => id));
+  const last = outline.modules.length;
+  expect(["m02-l1", "m13-l4", "m12-check", "x01-writing", "other"].map(lessonPlace)).toEqual([
+    "Module 2, lesson 1", "Module 12, lesson 4", `Module ${last}, checkpoint`, "Mock exam 1, writing", "An earlier lesson",
+  ]);
   expect(copyOf([{ lesson: "m02-l1", text: "Un" }, { lesson: "m03-l2", text: "Deux" }])).toBe("Module 2, lesson 1\n\nUn\n\n\nModule 3, lesson 2\n\nDeux\n");
 });
 

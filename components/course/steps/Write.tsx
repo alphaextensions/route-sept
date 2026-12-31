@@ -2,7 +2,7 @@ import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { ChooseText, TextConflict } from "@/components/check/ChooseText";
 import { createDraft } from "@/components/check/draft";
 import { TextBox } from "@/components/check/TextBox";
-import { tipsForWriting } from "@/components/check/tip-text";
+import { passedChecks, tipsForWriting, WRITING_CHECKS_LIMIT } from "@/components/check/tip-text";
 import { Tips } from "@/components/check/Tips";
 import { useDraft } from "@/components/check/use-draft";
 import { wordsText } from "@/components/check/words-text";
@@ -12,9 +12,10 @@ import type { Step } from "@/content/course/steps";
 import type { Draft } from "@/lib/checks/types";
 import { countWords } from "@/lib/exam/words";
 import type { CourseApi } from "../api";
-import { LessonText } from "../LessonText";
+import { Checklist } from "../Checklist";
 import { workKey } from "../outbox";
 import { SaveNotice } from "../SaveNotice";
+import { StepClock } from "../StepClock";
 import { saveText } from "../save-text";
 import { stepNames } from "../step-names";
 import { Continue, MainAction, StepTitle, type StepProps } from "./parts";
@@ -76,6 +77,7 @@ export function Write({
       <p lang="fr" className="note py-4 text-lg leading-relaxed whitespace-pre-line">
         {unbroken(step.prompt)}
       </p>
+      <StepClock over={done} hint="In the exam the three tasks share 60 minutes." />
       {done ? (
         <section aria-labelledby="your-text" className="grid gap-3">
           <h3 id="your-text" ref={result} tabIndex={-1} className="font-display text-xl font-extrabold">
@@ -116,25 +118,10 @@ export function Write({
       )}
       {done ? (
         <>
-          <Tips tips={tipsForWriting(text, step)}>They look at the shape of your text, not the quality of your French.</Tips>
-          <fieldset className="panel px-5 py-5 sm:px-8">
-            <legend className="sr-only">Check your text</legend>
-            <p aria-hidden="true" className="font-display text-2xl font-extrabold">
-              Check your text
-            </p>
-            <ul className="mt-3 grid">
-              {step.checklist.map((item) => (
-                <li key={item}>
-                  <label className="flex min-h-12 cursor-pointer items-start gap-3 py-2 text-lg">
-                    <input type="checkbox" className="mt-0.5 size-6 shrink-0 cursor-pointer accent-spruce" />
-                    <span>
-                      <LessonText>{item}</LessonText>
-                    </span>
-                  </label>
-                </li>
-              ))}
-            </ul>
-          </fieldset>
+          <Tips tips={tipsForWriting(text, step)} passed={passedChecks(text, step)}>
+            {WRITING_CHECKS_LIMIT}
+          </Tips>
+          <Checklist title="Check your text" items={step.checklist} />
           <ModelAnswer text={step.modelAnswer}>One good way to do this task, to compare with yours.</ModelAnswer>
           <Continue onNext={onNext}>{backTo ? `Go back to step ${backTo}` : "Continue"}</Continue>
         </>

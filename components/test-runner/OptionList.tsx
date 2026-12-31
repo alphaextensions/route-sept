@@ -41,13 +41,16 @@ export function OptionList({
             name={name}
             checked={chosen === position}
             disabled={checked}
+            // A screen reader says the name of a control in the control's own language.
+            lang={languages?.[position] === "en" ? undefined : "fr"}
             onChange={() => onChoose(position as NonNullable<AnswerInput["position"]>)}
             // Invisible over the whole row, so that touch screen readers find it where it shows.
             className="peer absolute inset-0 enabled:cursor-pointer opacity-0"
           />
           <span
             aria-hidden="true"
-            className="grid size-8 place-items-center rounded-full bg-soft font-display font-bold text-muted peer-checked:bg-spruce peer-checked:text-on-spruce"
+            // With forced colours the filled circle is what shows the choice: borders and backgrounds are all the same there.
+            className="grid size-8 place-items-center rounded-full bg-soft font-display font-bold text-muted peer-checked:bg-spruce peer-checked:text-on-spruce forced-colors:forced-color-adjust-none forced-colors:bg-[Canvas] forced-colors:text-[CanvasText] forced-colors:peer-checked:bg-[Highlight] forced-colors:peer-checked:text-[HighlightText]"
           >
             {LETTERS[position]}
           </span>

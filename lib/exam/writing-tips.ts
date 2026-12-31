@@ -61,6 +61,25 @@ const smallWords = new Set(
     .split(" "),
 );
 
+/** Without their accents these are no French words, so they can only be slips. */
+const accented = new Map(
+  (
+    "très après déjà être même problème école était étais étaient voilà bientôt numéro téléphone février décembre français française ça garçon " +
+    "dernière première année années journée soirée réponse étudiant étudiante événement intéressant intéressante préfère désolé désolée fête " +
+    "père mère frère élève bibliothèque hôpital hôtel théâtre musée café équipe échange économie écrire étude études également peut-être " +
+    "expérience différent différente différents nécessaire santé société qualité sécurité liberté cinéma médecin système règle problèmes"
+  )
+    .split(" ")
+    .map((word) => [bareOf(word), word]),
+);
+/** What loses its last letter before a vowel. "ce" only before être: "ce à quoi" is right. */
+const short = "je|me|te|se|ne|de|le|la|que|jusque|lorsque|puisque|parce que";
+/** Before these, and before other words with a silent h, too. "onze", "oui" and the like take no elision. */
+const vowelStart = "(?!(?:onz|oui|ouistiti|un(?:e)?(?![\\p{L}])|y(?=[aeiouo])))(?:[aeiouàâéèêëîïôûœæ]|y(?![\\p{L}])|h(?:abit|eure|omme|istoire|ôpital|ôtel|iver|ier|umain|uile|ygiène|erbe|éberg|ésit))[\\p{L}-]*";
+const missedElision = new RegExp(`(?<![\\p{L}\\p{N}'-])(?:(${short})\\s+(${vowelStart})|(ce)\\s+(est|était|étaient)|(si)\\s+(ils?))(?![\\p{L}])`, "giu");
+/** "a 18 heures", "a 18 h 30". */
+const missedAt = /(?<![\p{L}\p{N}'-])a\s+(\d{1,2}\s?h(?:eures?)?)(?![\p{L}])/giu;
+
 // The apostrophe is part of these words, so they aren't split there.
 const wordPattern = /(?:aujourd'hui|quelqu'une?|presqu'îles?)|[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)*/gu;
 
@@ -71,7 +90,36 @@ export type WritingTip =
   | { kind: "linking"; simple: boolean }
   | { kind: "repeated"; word: string; times: number }
   | { kind: "greeting" }
-  | { kind: "sign-off" };
+  | { kind: "sign-off" }
+  /** `wrote` is the learner's, `write` the right form. */
+  | { kind: "elision" | "accents"; found: { wrote: string; write: string }[] };
+
+/** A function, because the list above needs it before this line is reached. */
+function bareOf(text: string): string {
+  return text.normalize("NFD").replace(/\p{M}/gu, "");
+}
+const MOST_SLIPS = 4;
+/** Each slip once, the first ones only. */
+const firstOf = (found: { wrote: string; write: string }[]) =>
+  found.filter(({ wrote }, i) => found.findIndex((other) => other.wrote === wrote) === i).slice(0, MOST_SLIPS);
+
+/** « je habite », « parce que il », « si il ». */
+function elisions(text: string) {
+  return firstOf(
+    [...text.matchAll(missedElision)].map(([, one, two, three, four, five, six]) => {
+      const [before, after] = [one ?? three ?? five, two ?? four ?? six].map((part) => part.toLowerCase().replace(/\s+/g, " "));
+      return { wrote: `${before} ${after}`, write: `${before.slice(0, -1)}'${after}` };
+    }),
+  );
+}
+/** Common words that lost their accents, and « a » for « à » before a time. */
+function lostAccents(text: string) {
+  const words = [...text.toLowerCase().matchAll(wordPattern)].flatMap(([word]) => {
+    const write = accented.get(word);
+    return write ? [{ wrote: word, write }] : [];
+  });
+  return firstOf([...words, ...[...text.matchAll(missedAt)].map(([, time]) => ({ wrote: `a ${time}`, write: `à ${time}` }))]);
+}
 
 /** Without accents, capitals or punctuation, and padded, so that a phrase matches whole words only. */
 function plain(text: string): string {
@@ -111,6 +159,9 @@ export function writingTips(
 
   if (!clean.includes("\n")) tips.push({ kind: "paragraphs" });
   if (!hasAny(clean, linkingWords)) tips.push({ kind: "linking", simple: simpleLinkingWord.test(clean) });
+  for (const [kind, found] of [["elision", elisions(clean)], ["accents", lostAccents(clean)]] as const) {
+    if (found.length) tips.push({ kind, found });
+  }
   for (const [word, times] of repeatedWords(clean)) tips.push({ kind: "repeated", word, times });
   if (task.message) {
     const [firstLine] = clean.split("\n");

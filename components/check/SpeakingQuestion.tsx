@@ -1,5 +1,7 @@
 import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from "react";
 import { unbroken } from "@/components/French";
+import { createInterview, type ExaminerQuestion, type InterviewState } from "@/components/course/interview";
+import { speaker } from "@/components/course/speak-text";
 import type { Speech } from "@/lib/exam/speech";
 import { canRecord, createRecorder, type Recorder, type Take } from "./recorder";
 import { SoundButton } from "./SoundButton";
@@ -26,6 +28,10 @@ export function timeText(seconds: number): string {
   return `${Math.floor(seconds / 60)} minutes${rest ? ` ${rest}` : ""}`;
 }
 
+/** More than asking one question can take, so that the recorder never stops before the last answer. */
+const ASKING_SECONDS = 20;
+const askAloud = (text: string) => speaker.speak([{ text }]);
+
 const soon = (seconds: number) => performance.now() + seconds * 1000;
 
 /**
@@ -36,6 +42,7 @@ export function SpeakingQuestion({
   title,
   heading: Heading = "h1",
   question,
+  interview,
   maxSeconds,
   prepareSeconds,
   microphone,
@@ -52,6 +59,8 @@ export function SpeakingQuestion({
   heading?: "h1" | "h2";
   /** `audio`: its recording, if there is one. */
   question: { text: string; audio?: string };
+  /** The examiner's questions, asked one after the other while the learner is recorded. Each has its own time, so `maxSeconds` isn't used. */
+  interview?: ExaminerQuestion[];
   maxSeconds: number;
   /** 0: no time to prepare. */
   prepareSeconds: number;
@@ -84,7 +93,11 @@ export function SpeakingQuestion({
   /** Why the last answer ended, unless the learner stopped it. */
   const [ending, setEnding] = useState<"limit" | "hidden" | null>(null);
 
+  const [asking, setAsking] = useState<InterviewState | null>(null);
+
   const box = useRef<HTMLDivElement>(null);
+  /** The interview has come to its end, so the recording that stops now is complete. */
+  const complete = useRef(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const message = useRef<HTMLParagraphElement>(null);
   const main = useRef<HTMLButtonElement>(null);
@@ -122,6 +135,24 @@ export function SpeakingQuestion({
     };
   }, [phase]);
 
+  const onAsked = useEffectEvent(() => {
+    complete.current = true;
+    if (phase === "answering") stopAloud(true);
+    else void current.current?.stop();
+  });
+  const speakingNow = phase === "recording" || phase === "answering";
+  useEffect(() => {
+    if (!speakingNow || !interview) return;
+    complete.current = false;
+    const examiner = createInterview({ questions: interview, ask: askAloud, onChange: setAsking, onEnd: onAsked });
+    examiner.start();
+    return () => {
+      examiner.stop();
+      speaker.stop();
+      setAsking(null);
+    };
+  }, [speakingNow, interview]);
+
   const sounds = () => [...box.current!.querySelectorAll("audio")];
   const silence = () => sounds().forEach((sound) => sound.pause());
 
@@ -129,8 +160,9 @@ export function SpeakingQuestion({
     if (busy || current.current) return;
     silence();
     let until = 0;
-    const recorder = createRecorder(maxSeconds, async () => {
-      const why = until <= soon(1) ? "limit" : document.visibilityState === "hidden" ? "hidden" : null;
+    const longest = interview ? interview.reduce((sum, { seconds }) => sum + seconds + ASKING_SECONDS, 0) : maxSeconds;
+    const recorder = createRecorder(longest, async () => {
+      const why = complete.current || until <= soon(1) ? "limit" : document.visibilityState === "hidden" ? "hidden" : null;
       setPhase("saving");
       const made = await recorder.stop();
       if (current.current !== recorder) return;
@@ -147,7 +179,7 @@ export function SpeakingQuestion({
     // The learner has left meanwhile.
     if (current.current !== recorder) return;
     if (outcome === "recording") {
-      until = soon(maxSeconds);
+      until = soon(longest);
       kept.current?.release();
       kept.current = null;
       setTake(null);
@@ -199,7 +231,9 @@ export function SpeakingQuestion({
 
   const ended =
     ending === "limit"
-      ? `The ${timeText(maxSeconds)} are up. `
+      ? interview
+        ? "That was the last question. "
+        : `The ${timeText(maxSeconds)} are up. `
       : ending === "hidden"
         ? "The recording stopped when this page was out of sight. "
         : "";
@@ -244,7 +278,9 @@ export function SpeakingQuestion({
         </Heading>
         <p className="mt-3 text-lg">
           {prepareSeconds > 0 && `You have ${timeText(prepareSeconds)} to prepare, and you can start earlier. `}
-          Speak for up to {timeText(maxSeconds)}.
+          {interview
+            ? `The examiner asks ${interview.length} questions, one after the other. After each one you have ${secondsOf(interview)} to answer, and then the next one comes.`
+            : `Speak for up to ${timeText(maxSeconds)}.`}
         </p>
       </div>
       <div className="note flex flex-col items-start gap-4 py-5">
@@ -258,6 +294,20 @@ export function SpeakingQuestion({
           </div>
         )}
       </div>
+      {asking && interview && (
+        <div className="grid gap-2">
+          <p className="font-bold">
+            Question {asking.index + 1} of {interview.length}
+          </p>
+          <p lang="fr" className="text-2xl font-bold text-balance">
+            {unbroken(interview[asking.index].text)}
+          </p>
+          {/* Read out by a screen reader only when the device has no voice for it. */}
+          <p role="status" lang="fr" className="sr-only">
+            {asking.silent && interview[asking.index].text}
+          </p>
+        </div>
+      )}
       {!over && ideas}
       {/* Always there, or a screen reader could miss the first message. Empty, it takes no room. */}
       <div role="status" className="empty:sr-only">
@@ -282,7 +332,13 @@ export function SpeakingQuestion({
         <p className="flex items-center gap-3 text-lg font-bold">
           <span aria-hidden="true" className="size-3 rounded-full bg-speaking" />
           <span>{phase === "recording" ? "Recording" : "Speak now"}</span>
-          <Countdown until={speakUntil} onEnd={phase === "answering" ? () => stopAloud(true) : undefined} />
+          {!interview ? (
+            <Countdown until={speakUntil} onEnd={phase === "answering" ? () => stopAloud(true) : undefined} />
+          ) : asking?.until ? (
+            <Countdown key={asking.until} until={asking.until} />
+          ) : (
+            <span className="font-normal">{asking?.silent ? "Read the question" : "Listen to the question"}</span>
+          )}
         </p>
       )}
       {over ? (
@@ -327,6 +383,13 @@ export function SpeakingQuestion({
       )}
     </div>
   );
+}
+
+/** "15 seconds", or "15 to 25 seconds". */
+function secondsOf(questions: ExaminerQuestion[]): string {
+  const all = questions.map(({ seconds }) => seconds);
+  const [least, most] = [Math.min(...all), Math.max(...all)];
+  return `${least === most ? "" : `${least} to `}${most} seconds`;
 }
 
 /** Never read out unasked, and calm to the end. */
