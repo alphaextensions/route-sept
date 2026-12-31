@@ -126,3 +126,46 @@ export function answerRequestOf(email: string, yes: boolean, daysAgo = 0): void 
     { email, yes: String(yes), ago: `${daysAgo} days` },
   );
 }
+
+/** Makes this learner staff, or ends it. */
+export function setStaff(email: string, staff = true): void {
+  run("select set_staff_by_script(id, :'staff'::boolean) from auth.users where email = :'email';", { email, staff: String(staff) });
+}
+
+/** This account's id. */
+export const idOf = (email: string): string => run("select id from auth.users where email = :'email';", { email });
+
+/** Whether this learner has the premium course now. */
+export const hasPremium = (email: string): boolean =>
+  run(
+    `select count(*) from entitlements where revoked_at is null and starts_at <= now() and expires_at > now()
+       and user_id = (select id from auth.users where email = :'email');`,
+    { email },
+  ) !== "0";
+
+/** Files a request for access that has waited longer than any other, so that it is at the top of the staff's list. */
+export function askLongAgo(email: string, note: string): void {
+  run("insert into access_requests (user_id, note, created_at) select id, :'note', '2001-01-01' from auth.users where email = :'email';", { email, note });
+}
+
+/** Files a problem report about a step. */
+export function reportStep(email: string, lesson: string, step: string, note: string): void {
+  run(
+    `insert into problem_reports (user_id, lesson_id, step_id, note)
+     select id, :'lesson', :'step', :'note' from auth.users where email = :'email';`,
+    { email, lesson, step, note },
+  );
+}
+
+/** How many reports of this learner are open. */
+export const openReportsBy = (email: string): number =>
+  Number(run("select count(*) from problem_reports where resolved_at is null and user_id = (select id from auth.users where email = :'email');", { email }));
+
+/** Puts a text into a writing step of this learner. */
+export function writeText(email: string, lesson: string, step: string, body: string): void {
+  run(
+    `insert into lesson_work (user_id, lesson_id, step_id, body, rev, writer)
+     select id, :'lesson', :'step', :'body', 1, gen_random_uuid() from auth.users where email = :'email';`,
+    { email, lesson, step, body },
+  );
+}

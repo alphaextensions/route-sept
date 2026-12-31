@@ -5,7 +5,7 @@ const names = new Map(
   course.modules.flatMap((module, m) =>
     module.lessons.map((lesson, l) => [
       lesson.id,
-      lesson.kind === "checkpoint" ? `${m + 1} Checkpoint: ${module.title}` : `${m + 1}.${l + 1} ${lesson.title}`,
+      lesson.kind === "checkpoint" ? `Checkpoint ${m + 1}: ${module.title}` : `${m + 1}.${l + 1} ${lesson.title}`,
     ]),
   ),
 );

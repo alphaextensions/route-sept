@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { withFrench } from "@/components/French";
 import { count, percent } from "@/components/admin/parts";
 import { lessonName, lessonPath } from "@/lib/admin/lessons";
 import { lessonResults } from "@/lib/admin/service";
 import { requireStaff } from "@/lib/admin/staff";
+import { staffTitle } from "@/lib/admin/title";
 import { course, getLesson } from "@/lib/course/content";
 
-export const metadata: Metadata = { title: "Content · Staff · Route Sept" };
+export const generateMetadata = staffTitle("Content");
 
 export default async function ContentPage() {
   await requireStaff();

@@ -9,7 +9,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 /** Rows on one page of a list. */
 export const PER_PAGE = 25;
 /** The latest few, on the page of one learner. */
-const LATEST = 20;
+export const LATEST = 20;
 export type Page<Row> = { rows: Row[]; more: boolean };
 
 const iso = (time: string) => new Date(time).toISOString();

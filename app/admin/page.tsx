@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { withFrench } from "@/components/French";
 import { count } from "@/components/admin/parts";
 import { lessonName, lessonPath } from "@/lib/admin/lessons";
 import { getOverview, lessonResults } from "@/lib/admin/service";
 import { requireStaff } from "@/lib/admin/staff";
+import { staffTitle } from "@/lib/admin/title";
 import { lessonOrder } from "@/lib/course/content";
 
-export const metadata: Metadata = { title: "Overview · Staff · Route Sept" };
+export const generateMetadata = staffTitle("Overview");
 
 const SHOWN = 8;
 

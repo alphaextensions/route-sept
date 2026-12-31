@@ -1,17 +1,17 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { withFrench } from "@/components/French";
 import { ActionForm } from "@/components/admin/ActionForm";
-import { LearnerLink, pageFrom, Pager, When } from "@/components/admin/parts";
+import { LearnerLink, NoteHelp, pageFrom, Pager, When } from "@/components/admin/parts";
 import { stepNames, stepText } from "@/components/course/step-names";
 import { lessonName, lessonPath } from "@/lib/admin/lessons";
 import { listReports, type ReportRow } from "@/lib/admin/service";
 import { requireStaff } from "@/lib/admin/staff";
+import { staffTitle } from "@/lib/admin/title";
 import { getLesson } from "@/lib/course/content";
 import { resolveProblemReport } from "../actions";
 
-export const metadata: Metadata = { title: "Reports · Staff · Route Sept" };
+export const generateMetadata = staffTitle("Reports");
 
 /** Reports about the same step stand next to each other in the list. */
 function byStep(rows: ReportRow[]): ReportRow[][] {
@@ -67,7 +67,7 @@ function Group({ rows }: { rows: ReportRow[] }) {
                 name={`Resolve the report of ${email}`}
                 action={resolveProblemReport}
                 fields={{ report: id }}
-                noteLabel="Note"
+                noteLabel="Note (optional)"
                 buttons={[{ label: "Resolve", quiet: true }]}
               />
             )}
@@ -90,6 +90,7 @@ export default async function ReportsPage({ searchParams }: PageProps<"/admin/re
       <div>
         <h1 className="text-3xl sm:text-4xl">Problem reports</h1>
         <p className="mt-2 text-muted">What learners say is wrong in a lesson. Lessons are files, so a mistake is corrected there, then resolved here.</p>
+        <NoteHelp />
       </div>
       {open.length > 0 ? (
         <section aria-labelledby="open" className="grid gap-4">

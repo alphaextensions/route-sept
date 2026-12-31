@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { AuditList } from "@/components/admin/AuditList";
 import { pageFrom, Pager } from "@/components/admin/parts";
 import { listAudit } from "@/lib/admin/service";
 import { requireStaff } from "@/lib/admin/staff";
+import { staffTitle } from "@/lib/admin/title";
 
-export const metadata: Metadata = { title: "Audit · Staff · Route Sept" };
+export const generateMetadata = staffTitle("Audit");
 
 export default async function AuditPage({ searchParams }: PageProps<"/admin/audit">) {
   await requireStaff();

@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { withFrench } from "@/components/French";
@@ -8,9 +7,10 @@ import { PhraseList } from "@/components/course/PhraseList";
 import { lessonName, lessonPath } from "@/lib/admin/lessons";
 import { lessonResults, openReportsOf, stepResults } from "@/lib/admin/service";
 import { requireStaff } from "@/lib/admin/staff";
+import { staffTitle } from "@/lib/admin/title";
 import { getLesson, lessonOrder } from "@/lib/course/content";
 
-export const metadata: Metadata = { title: "A lesson · Staff · Route Sept" };
+export const generateMetadata = staffTitle("A lesson");
 
 export default async function LessonPreviewPage({ params }: PageProps<"/admin/content/[lesson]">) {
   await requireStaff();
@@ -45,7 +45,7 @@ export default async function LessonPreviewPage({ params }: PageProps<"/admin/co
             answered it in their latest run.
           </p>
         </div>
-        <ol className="grid gap-5">
+        <ol className="grid max-w-4xl gap-5">
           {lesson.steps.map((step, i) => (
             <StepPreview key={step.id} step={step} number={i + 1} result={steps.get(step.id)} openReports={reports.get(step.id) ?? 0} />
           ))}

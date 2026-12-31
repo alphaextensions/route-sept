@@ -15,7 +15,7 @@ const pages = [
 export function AdminNav() {
   const path = usePathname();
   return (
-    <nav aria-label="Staff pages" className="-mx-2 grid grid-cols-3 border-b-2 border-line pb-2 sm:flex">
+    <nav aria-label="Staff pages" className="grid grid-cols-3 border-b-2 border-line pb-2 sm:flex">
       {pages.map(({ href, label }) => {
         const below = href !== "/admin" && path.startsWith(`${href}/`);
         return (

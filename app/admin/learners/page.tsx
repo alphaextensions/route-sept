@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -6,9 +5,10 @@ import { count, LearnerLink, pageFrom, Pager, When } from "@/components/admin/pa
 import { ACCESS_FILTERS, listLearners, PER_PAGE, type AccessFilter } from "@/lib/admin/service";
 import { SEARCH_COOKIE, SEARCH_PATH } from "@/lib/admin/settings";
 import { requireStaff } from "@/lib/admin/staff";
+import { staffTitle } from "@/lib/admin/title";
 import { searchLearners } from "../actions";
 
-export const metadata: Metadata = { title: "Learners · Staff · Route Sept" };
+export const generateMetadata = staffTitle("Learners");
 
 const filterNames: Record<AccessFilter, string> = { all: "Everyone", premium: "Premium", free: "Free" };
 const pathOf = (access: AccessFilter) => (access === "all" ? SEARCH_PATH : `${SEARCH_PATH}?access=${access}`);

@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { ActionForm } from "@/components/admin/ActionForm";
-import { LearnerLink, pageFrom, Pager, When } from "@/components/admin/parts";
+import { LearnerLink, NoteHelp, pageFrom, Pager, When } from "@/components/admin/parts";
 import { listRequests, type RequestRow } from "@/lib/admin/service";
 import { requireStaff } from "@/lib/admin/staff";
+import { staffTitle } from "@/lib/admin/title";
 import { answerAccessRequest } from "../actions";
 
-export const metadata: Metadata = { title: "Requests · Staff · Route Sept" };
+export const generateMetadata = staffTitle("Requests");
 
 function Request({ row: { userId, email, premiumUntil, note, createdAt, answer } }: { row: RequestRow }) {
   return (
@@ -14,14 +14,16 @@ function Request({ row: { userId, email, premiumUntil, note, createdAt, answer }
       <div>
         <LearnerLink id={userId} email={email} />
         <p className="text-sm text-muted">
-          Asked on <When iso={createdAt} />.{" "}
-          {premiumUntil ? (
-            <>
-              Has premium until <When day iso={premiumUntil} />.
-            </>
-          ) : (
-            "Has free access."
-          )}
+          Asked on <When iso={createdAt} />
+          <span className="block">
+            {premiumUntil ? (
+              <>
+                Has premium until <When day iso={premiumUntil} />
+              </>
+            ) : (
+              "Has free access"
+            )}
+          </span>
         </p>
         <p className="mt-2 wrap-anywhere whitespace-pre-line">{note || <span className="text-muted">No message.</span>}</p>
       </div>
@@ -38,7 +40,7 @@ function Request({ row: { userId, email, premiumUntil, note, createdAt, answer }
           action={answerAccessRequest}
           fields={{ learner: userId }}
           endDate
-          noteLabel="Note"
+          noteLabel="Note (optional)"
           buttons={[
             { label: "Accept", answer: "accept" },
             {
@@ -66,6 +68,7 @@ export default async function RequestsPage({ searchParams }: PageProps<"/admin/r
       <div>
         <h1 className="text-3xl sm:text-4xl">Requests</h1>
         <p className="mt-2 text-muted">Accepting gives premium at once. No email is sent: learners see it on their account page.</p>
+        <NoteHelp />
       </div>
       {waiting.length > 0 ? (
         <section aria-labelledby="waiting" className="grid gap-4">

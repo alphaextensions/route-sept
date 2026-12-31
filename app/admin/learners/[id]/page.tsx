@@ -1,14 +1,14 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import { withFrench } from "@/components/French";
 import { ActionForm } from "@/components/admin/ActionForm";
 import { AuditList } from "@/components/admin/AuditList";
-import { count, Facts, When } from "@/components/admin/parts";
+import { Facts, NoteHelp, When } from "@/components/admin/parts";
 import { lessonName, lessonPath } from "@/lib/admin/lessons";
-import { getLearner, type LearnerDetail } from "@/lib/admin/service";
+import { getLearner, LATEST, type LearnerDetail } from "@/lib/admin/service";
 import { requireStaff } from "@/lib/admin/staff";
+import { staffTitle } from "@/lib/admin/title";
 import { course } from "@/lib/course/content";
 import { courseOverview, type ModuleRow } from "@/lib/course/overview";
 import { getProgress } from "@/lib/course/progress";
@@ -17,7 +17,7 @@ import { formatDay } from "@/lib/format-date";
 import { endPremium, givePremium } from "../../actions";
 
 // Without the email, which would stay in the browser's history.
-export const metadata: Metadata = { title: "A learner · Staff · Route Sept" };
+export const generateMetadata = staffTitle("A learner");
 
 function accessState({ startsAt, expiresAt, revokedAt }: LearnerDetail["access"][number], now: number) {
   if (revokedAt) return <>ended by staff on <When day iso={revokedAt} /></>;
@@ -43,6 +43,7 @@ export default async function LearnerPage({ params }: PageProps<"/admin/learners
   // eslint-disable-next-line react-hooks/purity -- rendered once, on the server
   const now = Date.now();
   const section = "grid gap-4 border-t-2 border-line pt-6";
+  const latest = <p className="text-sm text-muted">Only the latest {LATEST} are shown.</p>;
   return (
     <main className="flex flex-col gap-8">
       <div>
@@ -79,6 +80,7 @@ export default async function LearnerPage({ params }: PageProps<"/admin/learners
 
       <section aria-labelledby="premium" className={section}>
         <h2 id="premium">Premium</h2>
+        <NoteHelp />
         {request && !request.handledAt && (
           <p className="note">
             This learner’s request for access is waiting.{" "}
@@ -96,7 +98,7 @@ export default async function LearnerPage({ params }: PageProps<"/admin/learners
               action={givePremium}
               fields={{ learner: learner.id }}
               endDate
-              noteLabel="Reason"
+              noteLabel="Reason (optional)"
               buttons={[{ label: "Give premium" }]}
             />
           </div>
@@ -107,7 +109,7 @@ export default async function LearnerPage({ params }: PageProps<"/admin/learners
                 name="End premium"
                 action={endPremium}
                 fields={{ learner: learner.id }}
-                noteLabel="Reason"
+                noteLabel="Reason (optional)"
                 buttons={[
                   {
                     label: "End premium",
@@ -183,12 +185,13 @@ export default async function LearnerPage({ params }: PageProps<"/admin/learners
             ))}
           </ul>
         )}
+        {reports.length === LATEST && latest}
       </section>
 
       <section aria-labelledby="audit" className={section}>
         <h2 id="audit">What staff did</h2>
         {audit.length === 0 ? <p>Nothing yet.</p> : <AuditList entries={audit} />}
-        {audit.length > 1 && <p className="text-sm text-muted">The latest {count(audit.length, "action")}.</p>}
+        {audit.length === LATEST && latest}
       </section>
     </main>
   );

@@ -23,7 +23,7 @@ function endOfDay(day: string): string {
   return Number.isNaN(end.getTime()) ? day : end.toISOString();
 }
 
-/** One staff action: its fields, its buttons and what came of it. */
+/** One staff action: its fields, its buttons and what came of it. The page around it has <NoteHelp>, once for all its forms. */
 export function ActionForm({
   name,
   action,
@@ -83,12 +83,12 @@ export function ActionForm({
         else send(button);
       }}
     >
-      <fieldset className="grid gap-4">
+      <fieldset className={`grid gap-4 ${endDate ? "" : "sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end"}`}>
         <legend className="sr-only">{name}</legend>
         {Object.entries(fields).map(([key, value]) => (
           <input key={key} type="hidden" name={key} value={value} />
         ))}
-        <div className="grid items-start gap-4 sm:grid-cols-[14rem_minmax(0,1fr)]">
+        <div className={`grid items-start gap-4 ${endDate ? "sm:grid-cols-[14rem_minmax(0,1fr)]" : ""}`}>
           {endDate && (
             <div className="grid gap-1">
               <label htmlFor={`${id}-day`} className="font-bold">
@@ -108,14 +108,11 @@ export function ActionForm({
               </p>
             </div>
           )}
-          <div className={`grid gap-1 ${endDate ? "" : "sm:col-span-2"}`}>
+          <div className="grid gap-1">
             <label htmlFor={`${id}-note`} className="font-bold">
               {noteLabel}
             </label>
-            <input id={`${id}-note`} name="note" maxLength={NOTE_MAX_LENGTH} autoComplete="off" aria-describedby={`${id}-note-help`} className="field w-full" />
-            <p id={`${id}-note-help`} className="text-sm text-muted">
-              Only staff see it. It stays in the audit for good, so leave out names and contact details.
-            </p>
+            <input id={`${id}-note`} name="note" maxLength={NOTE_MAX_LENGTH} autoComplete="off" aria-describedby="note-help" className="field w-full" />
           </div>
         </div>
         {state.dateError && (
@@ -124,7 +121,7 @@ export function ActionForm({
           </p>
         )}
         {state.error && (
-          <p role="alert" className="warning">
+          <p role="alert" className="warning sm:col-span-full">
             {state.error}
           </p>
         )}
