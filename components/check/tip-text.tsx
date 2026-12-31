@@ -11,8 +11,8 @@ const slips = (found: Slip[]) => found.map(({ wrote, write }) => (write ? `« ${
 
 /** The rule behind each mistake, short. What the learner wrote follows. */
 const grammarRules: Record<GrammarRule, string> = {
-  auxiliary: "Verbs such as « aller », « venir », « arriver » and « rester » take « être » in the past",
-  reflexive: "Verbs with « se » take « être » in the past",
+  auxiliary: "Verbs such as « aller », « venir », « arriver » and « rester » take « être » in the past, as in « je suis allé(e) »",
+  reflexive: "Verbs with « se » take « être » in the past, as in « je me suis levé(e) »",
   agreement: "After « être », the word agrees with the person or thing",
   negation: "In writing, « pas » keeps its « ne »",
   participle: "After « avoir », the past form ends in « -é », though it sounds the same",

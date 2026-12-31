@@ -10,7 +10,8 @@ const shown = (text: string) =>
 
 test("a mistake that the course teaches is shown with its rule and the right form", () => {
   const page = shown("Salut Léa, hier j’ai allé au travail et il y avait beaucoup des clients. À bientôt");
-  expect(page).toContain("take « être » in the past: « je suis allé », not « j'ai allé ».");
+  expect(page).toContain("take « être » in the past, as in « je suis allé(e) »: « je suis allé », not « j'ai allé ».");
+  expect(shown("Salut, Marie a allé au parc.")).toContain("as in « je suis allé(e) »: look again at « a allé ».");
   expect(page).toContain("use « de » alone: « beaucoup de clients », not « beaucoup des clients ».");
 });
 

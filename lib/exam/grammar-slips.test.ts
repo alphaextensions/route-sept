@@ -15,11 +15,40 @@ test.each([
   ["La nourriture, c'est pas bon.", "negation: c'est pas > ce n'est pas"],
   // The others that the course teaches.
   ["Nous avons arrivés tard.", "auxiliary: Nous avons arrivés > nous sommes arrivés"],
+  // Every form that the page shows as right agrees with its subject, and keeps « ne ».
+  ["Elle a allé au marché.", "auxiliary: Elle a allé > elle est allée"],
+  ["Elles ont venu hier.", "auxiliary: Elles ont venu > elles sont venues"],
+  ["Nous avons arrivé tard.", "auxiliary: Nous avons arrivé > nous sommes arrivés"],
+  ["Ils ont tous parti.", "auxiliary: Ils ont tous parti > ils sont tous partis"],
+  ["J'ai pas allé.", "auxiliary: J'ai pas allé > je ne suis pas allé"],
+  ["J'y ai jamais allée.", "auxiliary: J'y ai jamais allée > je n'y suis jamais allée"],
+  ["Elle n'a pas venu.", "auxiliary: Elle n'a pas venu > elle n'est pas venue"],
+  ["Je avais parti.", "auxiliary: Je avais parti > j'étais parti"],
+  ["Elle s'a pas levé.", "reflexive: Elle s'a pas levé > elle ne s'est pas levée"],
+  ["Elle s'a inscrit.", "reflexive: Elle s'a inscrit > elle s'est inscrite"],
+  ["Tu t'as levé tôt.", "reflexive: Tu t'as levé > tu t'es levé"],
+  ["J'ai pas manger.", "participle: J'ai pas manger > je n'ai pas mangé"],
+  ["Si il serait là, on irait.", "si: Si il serait > s'il était"],
+  ["Si j'aurais pas faim, je partirais.", "si: Si j'aurais pas > si je n'avais pas"],
+  ["Il faut que il est là.", "subjunctive: faut que il est > faut qu'il soit"],
+  ["J'espere de venir.", "espérer: espere de venir > espère venir"],
+  ["J'ai rencontré beaucoup des hommes.", "quantity: beaucoup des hommes > beaucoup d'hommes"],
+  // No form where it depends on what the check can't know.
+  ["Marie a allé au marché.", "auxiliary: a allé"],
+  ["Ils a venu.", "auxiliary: Ils a venu"],
+  ["Mon frère et elles ont venu.", "auxiliary: elles ont venu"],
+  ["Il y a arrivé un accident.", "auxiliary: Il y a arrivé"],
+  ["Elle s'a acheté une robe.", "reflexive: Elle s'a acheté"],
+  ["La réunion est fermé.", "agreement: La réunion est fermé"],
+  ["Les pommes que j'ai manger.", "participle: j'ai manger"],
+  ["Si je serait riche, je voyagerais.", "si: Si je serait"],
+  ["Je veux que tu est là.", "subjunctive: veux que tu est"],
+  ["Je hais pas ça.", "negation: Je hais pas"],
   ["Je n'ai pas venu.", "auxiliary: Je n'ai pas venu > je ne suis pas venu"],
   ["Elle a pas resté longtemps, elle a devenue médecin.", "auxiliary: elle a devenue > elle est devenue"],
-  ["Je m'ai levé tôt.", "reflexive: m'ai levé > me suis levé"],
-  ["Ils s'ont rencontrés à Lyon.", "reflexive: s'ont rencontrés > se sont rencontrés"],
-  ["Nous nous avons promené.", "reflexive: Nous nous avons promené > nous nous sommes promené"],
+  ["Je m'ai levé tôt.", "reflexive: Je m'ai levé > je me suis levé"],
+  ["Ils s'ont rencontrés à Lyon.", "reflexive: Ils s'ont rencontrés > ils se sont rencontrés"],
+  ["Nous nous avons promené.", "reflexive: Nous nous avons promené > nous nous sommes promenés"],
   ["Elle est allé au marché.", "agreement: Elle est allé > Elle est allée"],
   ["Ils sont parti hier.", "agreement: ils sont parti > ils sont partis"],
   ["Elles étaient très fatigués.", "agreement: Elles étaient très fatigués > Elles étaient très fatiguées"],
@@ -48,14 +77,30 @@ test.each([
   expect(found(text).map((one) => one.toLowerCase())).toContain(slip.toLowerCase());
 });
 
+test("one mistake is named once, with one right form", () => {
+  expect(found("Si j'aurais pas faim, je partirais. Il faut que je suis pas en retard. J'ai pas allé. J'ai pas manger.")).toEqual([
+    "auxiliary: J'ai pas allé > je ne suis pas allé",
+    "participle: J'ai pas manger > je n'ai pas mangé",
+    "si: Si j'aurais pas > si je n'avais pas",
+    "subjunctive: faut que je suis pas > faut que je ne sois pas",
+  ]);
+});
+
 test("« tu » and « vous » to one person, only in a message", () => {
   const mixed = "Bonjour Madame Tremblay,\nJe t'écris pour vous informer que je suis malade.";
   expect(found(mixed, true)).toEqual(["address: t'"]);
   expect(found(mixed)).toEqual([]);
-  expect(found("Salut Léa,\nJe te remercie pour votre message.", true)).toEqual(["address: te"]);
+  expect(found("Salut Léa,\nJe t'écris pour vous informer que je suis malade.", true)).toEqual(["address: t'"]);
+  expect(found("Madame,\nJe te remercie pour votre message.", true)).toEqual(["address: te"]);
   for (const right of [
     "Salut Léa,\nEst-ce que vous venez samedi, toi et Marc ?",
     "Salut Léa,\nTu viens samedi ? Vous pouvez dormir ici.",
+    "Salut Léa,\nViens avec ta femme, je vous invite tous les deux.",
+    "Salut Léa,\nDis à tes parents que je vous attends.",
+    "Salut Léa,\nJe t'écris pour te dire que vos enfants sont charmants.",
+    "Salut Léa,\nJe te remercie pour votre accueil.",
+    "Salut Léa,\nJe t'écris pour vous dire à tous les deux que je viens.",
+    "Madame,\nJe vous réponds enfin. Le ton de votre lettre m'a surpris.",
     "Bonjour Madame,\nY a-t-il un ascenseur chez vous ? S'il te plaît, répondez.",
   ]) expect(found(right, true), right).toEqual([]);
 });
@@ -81,6 +126,14 @@ test.each([
   "J'ai hier acheté du pain. Il a à manger. Je vais au marché, je peux être aimé.",
   "En France, au Canada, à Québec. En ce moment, le Canada change.",
   "Notre ami est content. Votre fils était fatigué. Notre voisine est contente.",
+  // False alarms that a reviewer found.
+  "T'as installé le logiciel ? T'as levé la main ?",
+  "J'ai vécu beaucoup de choses depuis dix ans. J'ai travaillé dur depuis deux mois pour cet examen.",
+  "J'ai rencontré beaucoup des habitants du quartier. J'ai vu beaucoup des jeunes acteurs de ce film.",
+  "J'espère de votre part une réponse rapide.",
+  "Il est capable de les toujours aider. Merci de les rapidement prévenir.",
+  "Si je recuperais mon argent, je partirais. Si tu gerais mieux ton temps ?",
+  "Des idées nous sont venues. Votre collègue est parti. Mon frère et elles sont partis. L'homme avec elle est content.",
   "Nous étions contentes. Nous sommes allées au parc. Elle n'est pas contente.",
 ])("right French is left alone: %s", (text) => {
   expect(found(text, true)).toEqual([]);
