@@ -1,0 +1,238 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect, type ReactNode } from "react";
+import { withFrench } from "@/components/French";
+import { planDay, type DayItem, type DayLesson } from "@/lib/course/day";
+import { paceText } from "@/lib/course/pace";
+import { dueAfter, whenDue } from "@/lib/course/review";
+import type { TodayData } from "@/lib/course/today";
+import { formatDay } from "@/lib/format-date";
+import { localDay } from "./api";
+import { useLocalDay } from "./use-local-day";
+
+/**
+ * The daily page. The server prepares it for each day that it can be for the learner; the browser knows which one it is.
+ * `children`: what goes above the plan.
+ */
+export function TodayView({ data, children }: { data: TodayData; children: ReactNode }) {
+  const router = useRouter();
+  const day = useLocalDay(Object.keys(data.plans), data.serverDay);
+  useEffect(() => {
+    // Back from another tab, or the next morning: things may have changed since.
+    const onReturn = () => {
+      if (document.visibilityState === "visible") router.refresh();
+    };
+    document.addEventListener("visibilitychange", onReturn);
+    return () => document.removeEventListener("visibilitychange", onReturn);
+  }, [router]);
+  return (
+    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-5 py-10">
+      {day === null ? (
+        <>
+          <h1 className="text-4xl sm:text-5xl">Today</h1>
+          <p className="text-muted">Getting your day ready…</p>
+          <noscript>
+            <DayPlan data={data} day={data.serverDay} />
+          </noscript>
+        </>
+      ) : (
+        <>
+          <div>
+            <h1 className="text-4xl sm:text-5xl">Today</h1>
+            <p className="mt-2 text-lg text-muted">{new Intl.DateTimeFormat("en-CA", { dateStyle: "full", timeZone: "UTC" }).format(new Date(day))}</p>
+          </div>
+          {children}
+          <DayPlan data={data} day={day} />
+        </>
+      )}
+    </main>
+  );
+}
+
+const about = (minutes: number) => `About ${minutes} ${minutes === 1 ? "minute" : "minutes"}`;
+const titleOf = ({ kind, title, moduleTitle }: DayLesson) => (kind === "checkpoint" ? `Checkpoint: ${moduleTitle}` : title);
+const phrases = (count: number) => (count === 1 ? "1 phrase" : `${count} phrases`);
+
+/** What an item says, large at the top of the page or as a row below it. */
+function describe(item: DayItem, data: TodayData, waiting: number) {
+  if (item.kind === "test") {
+    return {
+      href: "/start",
+      title: data.test === "begun" ? "Finish the initial test" : "Find your starting point",
+      text: "The initial test covers all four skills. It shows where you stand and which skill needs you most.",
+      time: data.test === "begun" ? "Your answers are kept" : "About 25 minutes",
+      button: data.test === "begun" ? "Carry on with the initial test" : "Take the initial test",
+    };
+  }
+  if (item.kind === "review") {
+    return {
+      href: "/review",
+      title: `Review ${phrases(item.count)}`,
+      text: waiting > item.count
+        ? `${waiting} are waiting, and ${item.count} are enough for one go. Recalling them now is what makes them stay.`
+        : "From lessons you have finished. Recalling them now is what makes them stay.",
+      time: about(item.minutes),
+      button: "Start the review",
+    };
+  }
+  const { lesson } = item;
+  return {
+    href: `/learn/${lesson.id}`,
+    title: titleOf(lesson),
+    text: lesson.goal,
+    time: `${about(lesson.minutes)}${lesson.state === "begun" ? " left" : ""}`,
+    button: { begun: "Continue the lesson", new: "Start the lesson", failed: "Take it again" }[lesson.state].replace("lesson", lesson.kind),
+  };
+}
+
+function Lead({ label, title, children }: { label: string; title: ReactNode; children: ReactNode }) {
+  return (
+    <section aria-labelledby="first" className="panel grid justify-items-start gap-3 p-6 sm:p-8">
+      <p className="font-bold text-muted">{label}</p>
+      <h2 id="first" className="text-2xl sm:text-3xl">
+        {title}
+      </h2>
+      {children}
+    </section>
+  );
+}
+
+function DayPlan({ data, day }: { data: TodayData; day: string }) {
+  const plan = data.plans[day];
+  const finished = data.finished.filter(({ doneAt }) => localDay(new Date(doneAt)) === day);
+  const { items, minutes, enough, more } = planDay({
+    due: plan.reviews,
+    testFirst: data.testFirst,
+    lessons: data.lessons,
+    dailyMinutes: data.dailyMinutes,
+    minutesDone: finished.reduce((sum, lesson) => sum + lesson.minutes, 0),
+  });
+  const [first, ...rest] = items.map((item) => ({ item, ...describe(item, data, plan.reviews) }));
+  const next = dueAfter(data.dueDays, day);
+  const comeBack = next && `${next.count === 1 ? "The next phrase comes" : `The next ${phrases(next.count)} come`} back ${whenDue(next.due, day)}.`;
+  const onlyLocked = !data.lessons.length && plan.lockedLeft > 0;
+  return (
+    <>
+      {first ? (
+        <Lead label={first.item.kind === "lesson" && first.item.lesson.state === "begun" ? "Carry on where you stopped" : rest.length ? "First" : "For today"} title={withFrench(first.title)}>
+          <p className="text-lg">{withFrench(first.text)}</p>
+          <p className="text-muted">{first.time}</p>
+          <Link href={first.href} prefetch={false} className="btn mt-1 max-sm:w-full">
+            {first.button}
+          </Link>
+        </Lead>
+      ) : onlyLocked ? null : enough ? (
+        <Lead label="Well done" title="That is enough for today">
+          <p className="text-lg">The rest can wait until tomorrow. {comeBack}</p>
+        </Lead>
+      ) : (
+        <Lead label="All done" title="You have finished the whole course">
+          <p className="text-lg">You can take any lesson again. {comeBack}</p>
+          <Link href="/learn" prefetch={false} className="btn mt-1 max-sm:w-full">
+            Open the course
+          </Link>
+        </Lead>
+      )}
+
+      {rest.length > 0 && (
+        <section aria-labelledby="then" className="grid gap-3">
+          <div>
+            <h2 id="then" className="text-2xl">
+              Then
+            </h2>
+            {!data.testFirst && (
+              <p className="mt-1 text-muted">
+                {about(minutes)} for everything today.
+                {data.dailyMinutes !== null && minutes > data.dailyMinutes && ` You planned ${data.dailyMinutes}: stop when you like, a lesson keeps your place.`}
+              </p>
+            )}
+          </div>
+          <Rows rows={rest} />
+        </section>
+      )}
+
+      {more && (
+        <section aria-labelledby="more" className="grid gap-3">
+          <h2 id="more" className="text-2xl">
+            If you want more
+          </h2>
+          <Rows rows={[describe({ kind: "lesson", lesson: more }, data, 0)]} />
+        </section>
+      )}
+
+      {onlyLocked && (
+        <section aria-labelledby="premium" className="note grid justify-items-start gap-2 p-5">
+          <h2 id="premium">You have finished every lesson that is open to you</h2>
+          <p>
+            The other {plan.lockedLeft} lessons are part of premium. {comeBack ?? "Your phrases stay yours to review."}
+          </p>
+          <Link href="/pricing" prefetch={false} className="btn mt-1 max-sm:w-full">
+            See what premium adds
+          </Link>
+        </section>
+      )}
+
+      {finished.length > 0 && (
+        <section aria-labelledby="done" className="grid gap-3">
+          <h2 id="done" className="text-2xl">
+            Done today
+          </h2>
+          <ul className="grid gap-2">
+            {finished.map(({ title }) => (
+              <li key={title} className="flex items-center gap-3">
+                <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded-full bg-spruce text-on-spruce">
+                  <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="m5 12.5 5 5 9-11" />
+                  </svg>
+                </span>
+                {withFrench(title)}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section aria-labelledby="exam" className="grid justify-items-start gap-1 border-t-2 border-line pt-6">
+        <h2 id="exam" className="text-2xl">
+          Your exam
+        </h2>
+        <p className="mt-1 text-lg">{paceText(plan, data.testDate)}</p>
+        {data.testDate !== null && plan.daysLeft !== null && plan.daysLeft > 0 && (
+          <p className="text-muted">Exam day: {formatDay(data.testDate, "UTC")}. This is about time only, not a forecast of your result.</p>
+        )}
+        <Link href="/account" prefetch={false} className="link">
+          {data.testDate === null ? "Add my exam date" : "Change the date or my daily minutes"}
+        </Link>
+        {data.test && !data.testFirst && (
+          <p className="mt-3">
+            {data.test === "begun" ? "Your initial test is still open. " : "You haven’t taken the initial test yet. It shows which skill needs you most. "}
+            <Link href="/start" prefetch={false} className="font-bold text-spruce underline underline-offset-4">
+              {data.test === "begun" ? "Carry on with the initial test" : "Take the initial test"}
+            </Link>
+          </p>
+        )}
+      </section>
+    </>
+  );
+}
+
+function Rows({ rows }: { rows: { href: string; title: string; time: string }[] }) {
+  return (
+    <ol className="panel divide-y-2 divide-line">
+      {rows.map(({ href, title, time }) => (
+        <li key={href}>
+          <Link
+            href={href}
+            prefetch={false}
+            className="flex min-h-14 flex-wrap items-center justify-between gap-x-4 px-5 py-3.5 hover:bg-soft"
+          >
+            <span className="font-bold text-spruce underline underline-offset-4">{withFrench(title)}</span>
+            <span className="text-muted">{time}</span>
+          </Link>
+        </li>
+      ))}
+    </ol>
+  );
+}

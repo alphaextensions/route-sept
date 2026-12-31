@@ -11,6 +11,10 @@ import { listResults, settleUnfinished } from "@/lib/attempts/service";
 import { requireUser } from "@/lib/auth";
 import { latestCheck, latestFinishedCheck, WRITING_TASK } from "@/lib/checks/service";
 import { getWritingTask } from "@/lib/content";
+import { hasPremium } from "@/lib/course/access";
+import { course } from "@/lib/course/content";
+import { courseOverview } from "@/lib/course/overview";
+import { getProgress } from "@/lib/course/progress";
 import { formatDate } from "@/lib/format-date";
 import { signOut } from "./actions";
 import { Unfinished } from "./Unfinished";
@@ -34,6 +38,8 @@ export default async function ProgressPage({ searchParams }: PageProps<"/progres
   const latest = page === 1 ? await latestCheck(user.id) : null;
   const underWay = !!latest && !latest.finishedAt;
   const finished = underWay ? await latestFinishedCheck(user.id) : latest;
+  const lessons = page === 1 ? await getProgress(user.id) : new Map();
+  const inCourse = lessons.size > 0 ? courseOverview(course.modules, lessons, await hasPremium(user.id)) : null;
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-10 px-5 py-10">
       <div className="flex flex-col gap-5">
@@ -44,6 +50,24 @@ export default async function ProgressPage({ searchParams }: PageProps<"/progres
               <Unfinished key={attempt.id} attempt={attempt} userId={user.id} />
             ))}
           </ul>
+        )}
+        {inCourse && (
+          <section aria-labelledby="course" className="panel grid justify-items-start gap-3 p-5 sm:p-7">
+            <h2 id="course" className="text-2xl">
+              The course
+            </h2>
+            <div className="w-full">
+              <p className="font-bold">
+                {inCourse.done} of {inCourse.total} done
+              </p>
+              <div aria-hidden="true" className="mt-2 h-2.5 overflow-hidden rounded-full bg-line">
+                <div className="h-full rounded-full bg-spruce" style={{ width: `${(inCourse.done / inCourse.total) * 100}%` }} />
+              </div>
+            </div>
+            <Link href="/learn" prefetch={false} className="link">
+              See every lesson
+            </Link>
+          </section>
         )}
         {finished && <CheckSummary check={finished} task={getWritingTask(WRITING_TASK)!} latest={!underWay} />}
         {finished && !underWay && (

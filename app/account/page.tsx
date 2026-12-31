@@ -1,0 +1,90 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { LocalDate } from "@/components/LocalDate";
+import { signOut } from "@/app/progress/actions";
+import { getSettings } from "@/lib/account/service";
+import { requireUser } from "@/lib/auth";
+import { premiumUntil } from "@/lib/course/access";
+import { formatDay } from "@/lib/format-date";
+import { DeleteAccount } from "./DeleteAccount";
+import { SettingsForm } from "./SettingsForm";
+
+export const metadata: Metadata = { title: "Your account · Route Sept" };
+
+export default async function AccountPage({ searchParams }: PageProps<"/account">) {
+  const user = await requireUser();
+  const [{ testDate, dailyMinutes }, until] = await Promise.all([getSettings(user.id), premiumUntil(user.id)]);
+  const { download } = await searchParams;
+  const section = "grid justify-items-start gap-4 border-t-2 border-line pt-6";
+  return (
+    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-10 px-5 py-10">
+      <h1 className="text-4xl sm:text-5xl">Your account</h1>
+
+      <section aria-labelledby="plan" className="panel grid gap-5 p-6 sm:p-8">
+        <h2 id="plan" className="text-2xl">
+          Your plan
+        </h2>
+        <SettingsForm learner={user.id} testDate={testDate ?? ""} dailyMinutes={dailyMinutes === null ? "" : String(dailyMinutes)} />
+      </section>
+
+      <section aria-labelledby="access" className={section}>
+        <h2 id="access" className="text-2xl">
+          Your access
+        </h2>
+        {until ? (
+          <p>
+            You have <strong>premium</strong> until <LocalDate day iso={until.toISOString()} utc={`${formatDay(until.toISOString(), "UTC")} (UTC)`} />. The
+            whole course is open to you.
+          </p>
+        ) : (
+          <>
+            <p>You have free access: the first module of the course, the initial test and the listening test.</p>
+            <Link href="/pricing" prefetch={false} className="btn btn-quiet max-sm:w-full">
+              See what premium adds
+            </Link>
+          </>
+        )}
+      </section>
+
+      <section aria-labelledby="sign-in" className={section}>
+        <h2 id="sign-in" className="text-2xl">
+          Signing in
+        </h2>
+        <p className="max-w-full break-words">
+          You sign in with <strong>{user.email}</strong>. We send a link to it each time, so there is no password.
+        </p>
+        <form action={signOut} className="max-sm:w-full">
+          <button type="submit" className="btn btn-quiet max-sm:w-full">
+            Sign out on this device
+          </button>
+        </form>
+      </section>
+
+      <section aria-labelledby="data" className={section}>
+        <h2 id="data" className="text-2xl">
+          Your data
+        </h2>
+        <p>
+          Download everything we hold about you in one file: your progress, texts, phrases, test results and requests. Recordings aren’t in
+          it: they never leave your device.
+        </p>
+        {download === "failed" && (
+          <p role="alert" className="note">
+            We couldn’t prepare the file just now. Please try again in a moment.
+          </p>
+        )}
+        {/* A file, not a page. */}
+        <a href="/api/account/export" className="btn btn-quiet max-sm:w-full">
+          Download my data
+        </a>
+        <h3 className="mt-4 font-display text-xl font-extrabold">Delete your account</h3>
+        <p>
+          This deletes everything we store for you, for good. Download your data first if you want to keep it. What stays is a record of what
+          our staff did, such as giving you access, under a number and without your name or email. Our sign-in service keeps a security
+          log of its own, which can hold your email address.
+        </p>
+        <DeleteAccount learner={user.id} />
+      </section>
+    </main>
+  );
+}

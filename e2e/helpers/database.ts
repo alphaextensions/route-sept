@@ -85,3 +85,22 @@ export const textOf = (email: string, lesson: string, step: string): string =>
     "select body from lesson_work where lesson_id = :'lesson' and step_id = :'step' and user_id = (select id from auth.users where email = :'email');",
     { email, lesson, step },
   );
+
+/** Puts phrases into this learner's review. `due`: the day they come back, YYYY-MM-DD. */
+export function addPhrases(email: string, phrases: { fr: string; en: string; due: string; stage?: number }[]): void {
+  run(
+    `insert into review_cards (user_id, card_id, fr, en, due, stage)
+     select u.id, md5(p.fr), p.fr, p.en, p.due, coalesce(p.stage, 0)
+     from auth.users u, jsonb_to_recordset(:'phrases') as p (fr text, en text, due date, stage int) where u.email = :'email';`,
+    { email, phrases: JSON.stringify(phrases) },
+  );
+}
+
+/** When each phrase of this learner comes back, by its French. */
+export function reviewOf(email: string): Record<string, string> {
+  const query = `select coalesce(jsonb_object_agg(fr, due), '{}') from review_cards
+    where user_id = (select id from auth.users where email = :'email');`;
+  return JSON.parse(run(query, { email }));
+}
+
+export const hasAccount = (email: string): boolean => run("select count(*) from auth.users where email = :'email';", { email }) === "1";
