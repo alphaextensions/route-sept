@@ -613,14 +613,12 @@ html:not([data-signed-in]) .landing .for-learner {
 }
 
 /* The modules, read down each column. */
-.course-modules {
-  display: grid;
-  gap: 0 3rem;
+.course-modules li {
+  break-inside: avoid;
 }
 @media (min-width: 48rem) {
   .course-modules {
-    grid-template-rows: repeat(6, auto);
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(0, 1fr);
+    columns: 2;
+    column-gap: 3rem;
   }
 }

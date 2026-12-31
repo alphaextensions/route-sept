@@ -86,7 +86,7 @@ export default function Home() {
             </a>
           </div>
           <p className="for-learner mt-4">
-            It has your next lesson, and any phrases to review.<br />
+            It shows what to do next, and any phrases to review.<br />
             Looking for a result?{" "}
             <Link href="/progress" prefetch={false} className="font-bold underline underline-offset-4">Open your progress</Link>
           </p>

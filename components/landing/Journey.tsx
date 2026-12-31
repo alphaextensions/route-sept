@@ -1,6 +1,6 @@
 import { courseFacts } from "@/lib/course/offer";
 
-const { all } = courseFacts;
+const { all, free } = courseFacts;
 
 const stops = [
   {
@@ -10,7 +10,7 @@ const stops = [
   },
   {
     title: "Work through the course",
-    text: `Take the ${all.modules} modules in order, or open the skill that holds you back. A daily page tells you what comes next.`,
+    text: `The first module is free. Premium opens the other ${all.modules - free.modules}: take them in order, or start with the skill that holds you back. A daily page tells you what comes next.`,
     ready: "First module open now, free",
   },
   {
