@@ -51,22 +51,25 @@ function deviceId(storage: KeyValue): string {
 }
 
 /**
- * The text of the writing part: stored on the device at every key, then sent in the background until the
- * server has it. Every change has a higher revision than the text it changes. When another device has changed the
+ * The text of the writing part, or of a lesson's writing step: stored on the device at every key, then sent in the
+ * background until the server has it. Every change has a higher revision than the text it changes. When another device has changed the
  * text too, neither replaces the other: the learner chooses. `saved` is what the server had when it made the page.
+ * `key`: its name on the device. A lesson's text has another one, because a new test removes the drafts of older ones.
  */
 export function createDraft({
   checkId,
   saved,
   storage,
   api,
+  key = draftKey(checkId),
 }: {
   checkId: string;
   saved: Draft;
   storage: KeyValue;
-  api: Pick<CheckApi, "loadDraft" | "saveDraft" | "submitWriting">;
+  /** A lesson's text is never handed in, so it does without `submitWriting`. */
+  api: Pick<CheckApi, "loadDraft" | "saveDraft"> & Partial<Pick<CheckApi, "submitWriting">>;
+  key?: string;
 }) {
-  const key = draftKey(checkId);
   function read(): Stored | null {
     const { text, rev, seen, startedAt } = readObject(storage, key) as Partial<Stored>;
     return typeof text === "string" && typeof rev === "number" && seen ? { text, rev, seen, startedAt: startedAt ?? null } : null;
@@ -129,7 +132,7 @@ export function createDraft({
   function close() {
     clearTimeout(timer);
     saves.stop();
-    forgetDraft(storage, checkId);
+    storage.removeItem(key);
     update({ done: true, submitting: false, notice: null, submitNotice: null, other: null });
   }
 
@@ -242,7 +245,7 @@ export function createDraft({
         receive(await api.loadDraft(checkId));
         if (state.done) return;
         if (state.other) return update({ submitting: false });
-        await api.submitWriting(checkId, state.text);
+        await api.submitWriting?.(checkId, state.text);
       } catch (error) {
         const reason = reasonOf(error);
         if (state.done) return;

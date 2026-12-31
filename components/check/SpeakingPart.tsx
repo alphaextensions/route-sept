@@ -96,7 +96,7 @@ export function SpeakingPart({
   const question = step !== "intro" && (
     <SpeakingQuestion
       key={`${step} ${round}`}
-      number={step === "i3" ? 1 : 2}
+      title={`Question ${step === "i3" ? 1 : 2} of 2`}
       question={questions[step]}
       maxSeconds={SPEAKING_SECONDS[step]}
       prepareSeconds={step === "t1" ? PREPARE_SECONDS : 0}

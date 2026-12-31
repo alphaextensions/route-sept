@@ -1,5 +1,6 @@
 "use client";
 
+import { unbroken, withFrench } from "@/components/French";
 import type { AnswerInput } from "@/lib/attempts/types";
 
 export const LETTERS = ["A", "B", "C", "D"];
@@ -10,27 +11,39 @@ export function OptionList({
   options,
   chosen,
   onChoose,
+  languages,
+  right,
 }: {
   name: string;
   labelledBy: string;
   options: string[];
   chosen: number | null;
   onChoose: (position: NonNullable<AnswerInput["position"]>) => void;
+  /** Of each option. French when missing, as in the exam. */
+  languages?: ("fr" | "en")[];
+  /** The right option's position, once the answer is checked. Then nothing can be chosen any more. */
+  right?: number;
 }) {
+  const checked = right !== undefined;
+  const look = (position: number) => {
+    if (!checked) return "cursor-pointer border-control hover:border-spruce has-checked:border-spruce has-checked:bg-soft";
+    return position === right ? "border-spruce bg-soft" : position === chosen ? "border-text" : "border-line";
+  };
   return (
     <div role="radiogroup" aria-labelledby={labelledBy} className="grid gap-2.5">
       {options.map((option, position) => (
         <label
           key={position}
-          className="relative grid min-h-14 cursor-pointer grid-cols-[auto_minmax(0,1fr)] items-center gap-3 rounded-xl border-2 border-control px-3.5 py-2.5 shadow-[0_3px_0_var(--line)] hover:border-spruce has-checked:border-spruce has-checked:bg-soft has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-spruce"
+          className={`relative grid min-h-14 grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 rounded-xl border-2 px-3.5 py-2.5 shadow-[0_3px_0_var(--line)] ${look(position)} has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-spruce`}
         >
           <input
             type="radio"
             name={name}
             checked={chosen === position}
+            disabled={checked}
             onChange={() => onChoose(position as NonNullable<AnswerInput["position"]>)}
             // Invisible over the whole row, so that touch screen readers find it where it shows.
-            className="peer absolute inset-0 cursor-pointer opacity-0"
+            className="peer absolute inset-0 enabled:cursor-pointer opacity-0"
           />
           <span
             aria-hidden="true"
@@ -38,7 +51,21 @@ export function OptionList({
           >
             {LETTERS[position]}
           </span>
-          <span lang="fr">{option}</span>
+          {languages?.[position] === "en" ? <span>{withFrench(option)}</span> : <span lang="fr">{unbroken(option)}</span>}
+          {checked && (right === position || chosen === position) && (
+            <span className="col-start-2 flex flex-wrap gap-x-4 text-sm font-bold">
+              {right === position && (
+                <span className="text-spruce">
+                  <span aria-hidden="true">✓ </span>Right answer
+                </span>
+              )}
+              {chosen === position && (
+                <span>
+                  {right !== position && <span aria-hidden="true">✗ </span>}Your answer
+                </span>
+              )}
+            </span>
+          )}
         </label>
       ))}
     </div>

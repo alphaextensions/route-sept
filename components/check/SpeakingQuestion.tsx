@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from "react";
 import { unbroken } from "@/components/French";
 import type { Speech } from "@/lib/exam/speech";
 import { canRecord, createRecorder, type Recorder, type Take } from "./recorder";
@@ -19,6 +19,13 @@ type Phase =
 
 const HIDDEN_START_MS = 2_000;
 
+/** As the exam says it: "90 seconds", "5 minutes 30". */
+export function timeText(seconds: number): string {
+  if (seconds <= 90) return `${seconds} seconds`;
+  const rest = seconds % 60;
+  return `${Math.floor(seconds / 60)} minutes${rest ? ` ${rest}` : ""}`;
+}
+
 const soon = (seconds: number) => performance.now() + seconds * 1000;
 
 /**
@@ -26,7 +33,8 @@ const soon = (seconds: number) => performance.now() + seconds * 1000;
  * and the focus stays where it is, because the microphone would pick up a screen reader.
  */
 export function SpeakingQuestion({
-  number,
+  title,
+  heading: Heading = "h1",
   question,
   maxSeconds,
   prepareSeconds,
@@ -35,9 +43,15 @@ export function SpeakingQuestion({
   busy,
   next,
   onNext,
+  ideas,
+  skip,
+  afterwards,
 }: {
-  number: 1 | 2;
-  question: { text: string; audio: string };
+  title: string;
+  /** Its level on the page. */
+  heading?: "h1" | "h2";
+  /** `audio`: its recording, if there is one. */
+  question: { text: string; audio?: string };
   maxSeconds: number;
   /** 0: no time to prepare. */
   prepareSeconds: number;
@@ -49,6 +63,12 @@ export function SpeakingQuestion({
   /** The words on the button that goes on. */
   next: string;
   onNext: (speech: Speech | null) => void;
+  /** Shown until the learner has answered. */
+  ideas?: ReactNode;
+  /** A way on without an answer, until there is one. */
+  skip?: ReactNode;
+  /** Shown once the learner has answered. */
+  afterwards?: (speech: Speech | null) => ReactNode;
 }) {
   const [phase, setPhase] = useState<Phase>("ready");
   const [take, setTake] = useState<Take | null>(null);
@@ -179,7 +199,7 @@ export function SpeakingQuestion({
 
   const ended =
     ending === "limit"
-      ? `The ${maxSeconds} seconds are up. `
+      ? `The ${timeText(maxSeconds)} are up. `
       : ending === "hidden"
         ? "The recording stopped when this page was out of sight. "
         : "";
@@ -219,12 +239,12 @@ export function SpeakingQuestion({
       onPauseCapture={() => setSounding(sounds().some((sound) => !sound.paused))}
     >
       <div>
-        <h1 ref={heading} tabIndex={-1} className="text-4xl sm:text-5xl">
-          Question {number} of 2
-        </h1>
+        <Heading ref={heading} tabIndex={-1} className={Heading === "h1" ? "text-4xl sm:text-5xl" : "text-2xl"}>
+          {title}
+        </Heading>
         <p className="mt-3 text-lg">
-          {prepareSeconds > 0 && `You have ${prepareSeconds} seconds to prepare, and you can start earlier. `}
-          Speak for up to {maxSeconds} seconds.
+          {prepareSeconds > 0 && `You have ${timeText(prepareSeconds)} to prepare, and you can start earlier. `}
+          Speak for up to {timeText(maxSeconds)}.
         </p>
       </div>
       <div className="note flex flex-col items-start gap-4 py-5">
@@ -232,10 +252,13 @@ export function SpeakingQuestion({
           {unbroken(question.text)}
         </p>
         {/* Keeps its room while the learner speaks, so that nothing moves. */}
-        <div className={waiting || over ? "" : "invisible"}>
-          <SoundButton src={question.audio} label="Listen to the question" onFail={setSoundFailed} />
-        </div>
+        {question.audio && (
+          <div className={waiting || over ? "" : "invisible"}>
+            <SoundButton src={question.audio} label="Listen to the question" onFail={setSoundFailed} />
+          </div>
+        )}
       </div>
+      {!over && ideas}
       {/* Always there, or a screen reader could miss the first message. Empty, it takes no room. */}
       <div role="status" className="empty:sr-only">
         {soundFailed && !speaking && <p>The sound didn’t play. You can try again.</p>}
@@ -271,6 +294,7 @@ export function SpeakingQuestion({
             </button>
             {tryAgain}
           </div>
+          {afterwards?.(take?.speech ?? null)}
           <div>
             <button
               type="button"
@@ -285,7 +309,7 @@ export function SpeakingQuestion({
           </div>
         </>
       ) : (
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           {/* One button through all of this, so that it keeps the focus. */}
           <button ref={main} type="button" onClick={press} aria-disabled={waits} className="btn aria-disabled:cursor-default max-sm:w-full">
             {name}
@@ -296,6 +320,7 @@ export function SpeakingQuestion({
               Go on without it
             </button>
           )}
+          {skip}
         </div>
       )}
     </div>
