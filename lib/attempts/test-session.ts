@@ -10,6 +10,29 @@ export async function newUser(): Promise<string> {
   return data.user.id;
 }
 
+/** Gives the learner the premium course from long ago, as tests may move the clock back, until a year from now. For tests only. */
+export async function givePremium(
+  userId: string,
+  dates: { starts_at?: string; expires_at?: string; revoked_at?: string } = {},
+): Promise<void> {
+  const { error } = await createAdminClient()
+    .from("entitlements")
+    .insert({
+      user_id: userId,
+      product: "course",
+      starts_at: "2020-01-01T00:00:00Z",
+      expires_at: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString(),
+      ...dates,
+    });
+  if (error) throw error;
+}
+
+/** For tests only. */
+export async function makeStaff(userId: string): Promise<void> {
+  const { error } = await createAdminClient().from("staff").insert({ user_id: userId });
+  if (error) throw error;
+}
+
 /** A database session that stays open between commands, so a test can hold a lock. For tests only. */
 export async function openSession() {
   const psql = spawn("docker", [

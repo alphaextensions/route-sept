@@ -1,0 +1,70 @@
+// Runs against the local Supabase: npm run test:db
+import { afterEach, beforeEach, expect, test } from "vitest";
+import { newUser } from "@/lib/attempts/test-session";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { answerCard, countDue, dueCards } from "./cards";
+
+const db = createAdminClient();
+const TODAY = "2026-03-02";
+
+let a: string;
+let b: string;
+beforeEach(async () => {
+  [a, b] = await Promise.all([newUser(), newUser()]);
+});
+afterEach(async () => {
+  await Promise.all([a, b].map((id) => db.auth.admin.deleteUser(id)));
+});
+
+async function addCards(userId: string, cards: Record<string, { due: string; stage?: number }>) {
+  const rows = Object.entries(cards).map(([card_id, { due, stage = 0 }]) => ({ user_id: userId, card_id, fr: `fr ${card_id}`, en: `en ${card_id}`, due, stage }));
+  await db.from("review_cards").insert(rows).throwOnError();
+}
+
+test("cards are due from their day on, the longest waiting first, and only the learner's own", async () => {
+  await addCards(a, { c1: { due: TODAY }, c2: { due: "2026-02-20" }, c3: { due: "2026-03-03" } });
+  await addCards(b, { b1: { due: TODAY } });
+  expect(await dueCards(a, TODAY)).toEqual([
+    { id: "c2", fr: "fr c2", en: "en c2", due: "2026-02-20", stage: 0 },
+    { id: "c1", fr: "fr c1", en: "en c1", due: TODAY, stage: 0 },
+  ]);
+  expect(await countDue(a, TODAY)).toBe(2);
+  expect(await countDue(a, "2026-03-03")).toBe(3);
+  expect(await countDue(a, "2026-01-01")).toBe(0);
+});
+
+test("at most 20 cards come at once, but all are counted", async () => {
+  await addCards(a, Object.fromEntries(Array.from({ length: 25 }, (_, i) => [`c${i}`, { due: TODAY }])));
+  expect(await dueCards(a, TODAY)).toHaveLength(20);
+  expect(await dueCards(a, TODAY, 5)).toHaveLength(5);
+  expect(await countDue(a, TODAY)).toBe(25);
+});
+
+test("a remembered card comes back after 3, 7, 16, 35 and 35 days", async () => {
+  await addCards(a, { c1: { due: TODAY } });
+  let day = TODAY;
+  const dues: string[] = [];
+  for (let i = 0; i < 5; i++) dues.push((day = (await answerCard(a, "c1", true, day)).due));
+  expect(dues).toEqual(["2026-03-05", "2026-03-12", "2026-03-28", "2026-05-02", "2026-06-06"]);
+  expect(await dueCards(a, day)).toEqual([{ id: "c1", fr: "fr c1", en: "en c1", due: day, stage: 4 }]);
+});
+
+test("a late answer counts from the day it is given, and a forgotten card starts again tomorrow", async () => {
+  await addCards(a, { c1: { due: "2026-02-01", stage: 1 }, c2: { due: TODAY, stage: 3 } });
+  expect(await answerCard(a, "c1", true, TODAY)).toMatchObject({ stage: 2, due: "2026-03-09" });
+  expect(await answerCard(a, "c2", false, TODAY)).toMatchObject({ stage: 0, due: "2026-03-03" });
+});
+
+test("the same answer sent again, or many at once, moves the card one step", async () => {
+  await addCards(a, { c1: { due: TODAY } });
+  await Promise.all(Array.from({ length: 5 }, () => answerCard(a, "c1", true, TODAY)));
+  expect(await answerCard(a, "c1", true, TODAY)).toMatchObject({ stage: 1, due: "2026-03-05" });
+  expect(await answerCard(a, "c1", false, TODAY)).toMatchObject({ stage: 1, due: "2026-03-05" });
+});
+
+test("another learner's card and an unknown one are not found", async () => {
+  await addCards(a, { c1: { due: TODAY } });
+  await expect(answerCard(b, "c1", true, TODAY)).rejects.toThrow("NOT_FOUND");
+  await expect(answerCard(a, "c9", true, TODAY)).rejects.toThrow("NOT_FOUND");
+  expect(await dueCards(a, TODAY)).toMatchObject([{ id: "c1", stage: 0 }]);
+});

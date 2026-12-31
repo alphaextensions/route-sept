@@ -4,7 +4,15 @@ import { configDefaults, defineConfig } from "vitest/config";
 const path = (relative: string) => fileURLToPath(new URL(relative, import.meta.url));
 
 // These need the local Supabase: npm run test:db
-const needsDatabase = ["lib/attempts/service.test.ts", "lib/checks/service.test.ts", "lib/supabase/passwords.test.ts"];
+const needsDatabase = [
+  "lib/admin/staff.test.ts",
+  "lib/attempts/service.test.ts",
+  "lib/checks/service.test.ts",
+  "lib/course/access.test.ts",
+  "lib/course/cards.test.ts",
+  "lib/course/progress.test.ts",
+  "lib/supabase/passwords.test.ts",
+];
 
 export default defineConfig({
   resolve: {

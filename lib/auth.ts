@@ -5,7 +5,7 @@ import { PATH_HEADER, safeNext } from "./next-path";
 import { createClient } from "./supabase/server";
 
 /** The signed-in user as confirmed by the auth server; a cookie alone is not trusted. */
-async function verifiedUser() {
+export async function verifiedUser() {
   const supabase = await createClient();
   const { data, error } = await supabase.auth.getUser();
   // A 4xx means there is no session, or not a good one. Anything else (no answer, a server

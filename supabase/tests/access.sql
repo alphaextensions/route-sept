@@ -20,6 +20,13 @@ insert into usage_daily (user_id,kind,used) values ('00000000-0000-0000-0000-000
 insert into official_results (user_id,taken_on,listening,reading,writing,speaking) values ('00000000-0000-0000-0000-00000000000b','2026-01-15',458,453,10,10);
 insert into checks (id,user_id,submission_id) values ('30000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-00000000000b','20000000-0000-0000-0000-000000000001');
 insert into checks (user_id) values ('00000000-0000-0000-0000-00000000000a');
+insert into lesson_progress (user_id,lesson_id) values ('00000000-0000-0000-0000-00000000000b','m01-l1');
+insert into lesson_work (user_id,lesson_id,step_id,body) values ('00000000-0000-0000-0000-00000000000b','m01-l1','w1','Salut');
+insert into review_cards (user_id,card_id,fr,en,due) values ('00000000-0000-0000-0000-00000000000b','c1','Salut','Hi','2026-03-02');
+insert into access_requests (user_id,note) values ('00000000-0000-0000-0000-00000000000b','Please');
+insert into staff (user_id) values ('00000000-0000-0000-0000-00000000000b');
+insert into admin_audit (staff_id,action,target_user) values ('00000000-0000-0000-0000-00000000000b','grant','00000000-0000-0000-0000-00000000000b');
+insert into problem_reports (user_id,lesson_id,step_id,note) values ('00000000-0000-0000-0000-00000000000b','m01-l1','c1','Two right answers');
 do $$ begin
   assert (select count(*) from profiles where id in ('00000000-0000-0000-0000-00000000000a','00000000-0000-0000-0000-00000000000b')) = 2, 'a profile is made for each new user';
   assert use_quota('00000000-0000-0000-0000-00000000000a','writing',2) and use_quota('00000000-0000-0000-0000-00000000000a','writing',2), 'two uses allowed';
@@ -30,7 +37,7 @@ end $$;
 
 -- B, who owns both attempts.
 reset role; set local role authenticated; set local request.jwt.claims = '{"sub":"00000000-0000-0000-0000-00000000000b","role":"authenticated"}';
-do $$ begin
+do $$ declare t text; c text; begin
   assert (select count(*) from attempts where id = '10000000-0000-0000-0000-000000000001') = 0, 'running attempt hidden from its owner';
   assert (select count(*) from responses where attempt_id = '10000000-0000-0000-0000-000000000001') = 0, 'running answers hidden from their owner';
   assert (select count(*) from attempts where id = '10000000-0000-0000-0000-000000000002') = 1, 'finished attempt visible';
@@ -38,6 +45,19 @@ do $$ begin
   assert (select count(*) from attempts) = 1 and (select count(*) from responses) = 1 and (select count(*) from submissions) = 1 and (select count(*) from feedback) = 1 and (select count(*) from entitlements) = 1, 'owner sees own rows';
   assert (select count(*) from drafts) = 1 and (select count(*) from usage_daily) = 1 and (select count(*) from official_results) = 1, 'owner sees own drafts, usage and official results';
   assert (select array_agg(id) from checks) = '{30000000-0000-0000-0000-000000000001}', 'owner sees exactly their own initial test';
+  assert (select count(*) from lesson_progress) = 1 and (select count(*) from lesson_work) = 1 and (select count(*) from review_cards) = 1 and (select count(*) from access_requests) = 1, 'owner sees own course rows';
+  foreach t in array array['staff','admin_audit','problem_reports'] loop
+    assert chk.fails(format('select from %I', t)), 'even staff cannot read in the browser: ' || t;
+  end loop;
+  foreach t in array array['lesson_progress','lesson_work','review_cards','access_requests','staff','admin_audit','problem_reports'] loop
+    c := case t when 'admin_audit' then 'staff_id' else 'user_id' end;
+    assert chk.fails(format('insert into %I (%I) values (''00000000-0000-0000-0000-00000000000b'')', t, c)), 'cannot insert into ' || t;
+    assert chk.fails(format('update %I set %I = ''00000000-0000-0000-0000-00000000000b''', t, c)), 'cannot change ' || t;
+    assert chk.fails(format('delete from %I', t)), 'cannot delete from ' || t;
+  end loop;
+  assert chk.fails($q$update profiles set daily_minutes = 30$q$), 'cannot change the daily minutes';
+  assert chk.fails($q$select save_lesson('00000000-0000-0000-0000-00000000000b','m01-l1',1,'{}',true,'{}','[]','2026-03-01',now())$q$), 'the owner cannot call save_lesson';
+  assert chk.fails($q$select save_lesson_work('00000000-0000-0000-0000-00000000000b','m01-l1','w1','x',1,now())$q$), 'the owner cannot call save_lesson_work';
   assert chk.fails($q$insert into checks (user_id) values ('00000000-0000-0000-0000-00000000000b')$q$), 'cannot insert an initial test';
   assert chk.fails($q$update checks set finished_at = now()$q$), 'cannot change an initial test';
   assert chk.fails($q$delete from checks$q$), 'cannot delete an initial test';
@@ -64,6 +84,7 @@ do $$ declare n bigint; begin
   assert (select count(*) from official_results) = 0, 'cannot read another user''s official results';
   assert (select count(*) from usage_daily where user_id <> '00000000-0000-0000-0000-00000000000a') = 0, 'cannot read another user''s usage';
   assert (select count(*) from checks where user_id <> '00000000-0000-0000-0000-00000000000a') = 0, 'cannot read another user''s initial test';
+  assert (select count(*) from lesson_progress) + (select count(*) from lesson_work) + (select count(*) from review_cards) + (select count(*) from access_requests) = 0, 'cannot read another user''s course rows';
   update profiles set test_date = '2027-03-01';
   get diagnostics n = row_count;
   assert n = 1, 'can change exactly their own profile';
@@ -89,6 +110,8 @@ do $$ declare t text; begin
   assert chk.fails($q$select merge_answers('10000000-0000-0000-0000-000000000001','[]')$q$), 'a signed-out visitor cannot call merge_answers';
   assert chk.fails($q$select submit_check_writing('00000000-0000-0000-0000-00000000000b','30000000-0000-0000-0000-000000000001','A1','x',1,now())$q$), 'a signed-out visitor cannot call submit_check_writing';
   assert chk.fails($q$select save_check_draft('00000000-0000-0000-0000-00000000000b','30000000-0000-0000-0000-000000000001','A1','x',1,0,gen_random_uuid(),now())$q$), 'a signed-out visitor cannot call save_check_draft';
+  assert chk.fails($q$select save_lesson('00000000-0000-0000-0000-00000000000b','m01-l1',1,'{}',true,'{}','[]','2026-03-01',now())$q$), 'a signed-out visitor cannot call save_lesson';
+  assert chk.fails($q$select save_lesson_work('00000000-0000-0000-0000-00000000000b','m01-l1','w1','x',1,now())$q$), 'a signed-out visitor cannot call save_lesson_work';
 end $$;
 
 -- The schema as a whole.
@@ -112,7 +135,7 @@ do $$ declare found text; begin
     select c.relname || '.' || t.attname || ':' || a.privilege_type from pg_class c join pg_attribute t on t.attrelid = c.oid, aclexplode(t.attacl) a
       where c.relnamespace = 'public'::regnamespace and a.grantee in (0, 'authenticated'::regrole)
   ) grants;
-  assert found = 'attempts:SELECT checks:SELECT drafts:DELETE drafts:INSERT drafts:SELECT drafts:UPDATE entitlements:SELECT feedback:SELECT official_results:DELETE official_results:INSERT official_results:SELECT profiles.display_name:UPDATE profiles.exam:UPDATE profiles.target_nclc:UPDATE profiles.test_date:UPDATE profiles.ui_lang:UPDATE profiles:SELECT responses:SELECT submissions:SELECT usage_daily:SELECT',
+  assert found = 'access_requests:SELECT attempts:SELECT checks:SELECT drafts:DELETE drafts:INSERT drafts:SELECT drafts:UPDATE entitlements:SELECT feedback:SELECT lesson_progress:SELECT lesson_work:SELECT official_results:DELETE official_results:INSERT official_results:SELECT profiles.display_name:UPDATE profiles.exam:UPDATE profiles.target_nclc:UPDATE profiles.test_date:UPDATE profiles.ui_lang:UPDATE profiles:SELECT responses:SELECT review_cards:SELECT submissions:SELECT usage_daily:SELECT',
     'grants of authenticated differ from the expected list: ' || found;
 end $$;
 
@@ -133,8 +156,15 @@ do $$ begin
     and not exists (select 1 from drafts where user_id = '00000000-0000-0000-0000-00000000000b')
     and not exists (select 1 from usage_daily where user_id = '00000000-0000-0000-0000-00000000000b')
     and not exists (select 1 from official_results where user_id = '00000000-0000-0000-0000-00000000000b')
-    and not exists (select 1 from checks where user_id = '00000000-0000-0000-0000-00000000000b'),
+    and not exists (select 1 from checks where user_id = '00000000-0000-0000-0000-00000000000b')
+    and not exists (select 1 from lesson_progress where user_id = '00000000-0000-0000-0000-00000000000b')
+    and not exists (select 1 from lesson_work where user_id = '00000000-0000-0000-0000-00000000000b')
+    and not exists (select 1 from review_cards where user_id = '00000000-0000-0000-0000-00000000000b')
+    and not exists (select 1 from access_requests where user_id = '00000000-0000-0000-0000-00000000000b')
+    and not exists (select 1 from staff where user_id = '00000000-0000-0000-0000-00000000000b')
+    and not exists (select 1 from problem_reports where user_id = '00000000-0000-0000-0000-00000000000b'),
     'deleting the account deletes its data';
+  assert (select count(*) from admin_audit where target_user = '00000000-0000-0000-0000-00000000000b') = 1, 'the record of what staff did stays';
 end $$;
 
 rollback;
