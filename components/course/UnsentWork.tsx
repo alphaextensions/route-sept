@@ -4,23 +4,19 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { learnerStorage } from "@/components/test-runner/learner-storage";
 import { PlaceContext } from "@/components/test-runner/place";
-import { createRequest } from "@/components/test-runner/api";
-import { nearDays } from "@/lib/course/review";
-import { createCourseApi, localDay } from "./api";
+import { createCourseApi } from "./api";
 import { createOutbox, emptyOutbox, type OutboxItem } from "./outbox";
+import { createReviewApi } from "./review-api";
 import { SaveNotice } from "./SaveNotice";
 
 export function createCourseOutbox(userId: string, onSent?: () => void) {
-  const request = createRequest(userId);
   return createOutbox({
     storage: learnerStorage(userId),
     api(lesson) {
       const { session, work } = createCourseApi(userId, lesson);
       return { save: session.save, ...work };
     },
-    // The server takes no day further off than these. An answer that has waited longer counts from the day it is sent.
-    review: (card, { remembered, day }) =>
-      request("PUT", `/api/review/${card}`, { remembered, today: nearDays().includes(day) ? day : localDay() }),
+    review: createReviewApi(userId),
     onSent,
   });
 }

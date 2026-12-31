@@ -8,8 +8,7 @@ export async function PUT(request: Request, { params }: RouteContext<"/api/revie
   return respond(request, async (userId) => {
     const card = cardIdSchema.safeParse((await params).card);
     if (!card.success) throw new AttemptError("NOT_FOUND");
-    const { remembered, today } = await readBody(request, cardAnswerSchema);
-    const { due } = await answerCard(userId, card.data, remembered, today);
+    const { due } = await answerCard(userId, card.data, await readBody(request, cardAnswerSchema));
     return { due };
   });
 }

@@ -11,13 +11,12 @@ import { REVIEW_SESSION } from "@/lib/course/limits";
 import { checkPhrase } from "@/lib/course/recall";
 import { addDays, dueAfter, dueBy, nextBack, nextStage, phrases, whenDue, type DueDay } from "@/lib/course/review";
 import { formatDay } from "@/lib/format-date";
-import { localDay } from "./api";
-import { emptyOutbox, reviewKey, type ReviewAnswer } from "./outbox";
+import { emptyOutbox, isAnswered, reviewKey, type OutboxItem, type ReviewAnswer } from "./outbox";
 import { PhraseList } from "./PhraseList";
 import { HearPhrase } from "./SpeakButton";
 import { speaker } from "./speak-text";
 import { createCourseOutbox, UnsentNotice } from "./UnsentWork";
-import { useLocalDay } from "./use-local-day";
+import { useLearnerDay } from "./use-local-day";
 
 export type Phrase = Pick<Card, "id" | "fr" | "en" | "due" | "stage">;
 type DeckProps = {
@@ -35,8 +34,8 @@ function Shell({ children }: { children: ReactNode }) {
 
 /** The review of the phrases that are due. */
 export function ReviewDeck({ days, serverDay, ...deck }: DeckProps & { days: string[]; serverDay: string }) {
-  const day = useLocalDay(days, serverDay);
-  if (day === null) {
+  const today = useLearnerDay(days, serverDay);
+  if (!today) {
     return (
       <Shell>
         <h1 className="text-4xl sm:text-5xl">Review</h1>
@@ -45,32 +44,37 @@ export function ReviewDeck({ days, serverDay, ...deck }: DeckProps & { days: str
       </Shell>
     );
   }
-  return <Review {...deck} day={day} />;
+  return <Review {...deck} {...today} />;
 }
 
 type Result = { card: Phrase } & ReviewAnswer;
+/** Other work that waits to be sent has nothing to do with the review. */
+const isReview = ({ lesson }: OutboxItem) => lesson === null;
 
 /**
- * One review, from its first phrase to its end. What it is about stays the same while it lasts, whatever is saved
- * meanwhile. Before and after, it follows the server and the day.
+ * One review, from its first phrase to its end. What it is about stays the same from the first letter typed or the first
+ * answer, whatever is saved meanwhile. Before and after, it follows the server and the day.
  */
-function Review({ userId, load, cards, dueDays, day }: DeckProps & { day: string }) {
+function Review({ userId, load, cards, dueDays, day, now }: DeckProps & { day: string; now: () => string }) {
   const router = useRouter();
   const [storage] = useState(() => learnerStorage(userId));
   const take = () => {
     const due = cards.filter((card) => card.due <= day);
     // Answered already, though the server doesn't know yet.
-    const open = due.filter(({ id }) => storage.getItem(reviewKey(id)) === null);
+    const open = due.filter((card) => !isAnswered(storage, card));
     const waiting = due.length - open.length;
     return { load, day, cards: open, waiting, total: dueBy(dueDays, day) - waiting, next: dueAfter(dueDays, day) };
   };
   const [review, setReview] = useState(take);
   const [results, setResults] = useState<Result[]>([]);
   const [position, setPosition] = useState(0);
+  const [begun, setBegun] = useState(false);
   const empty = !review.cards.length;
-  const over = position >= review.cards.length;
-  if (over && (review.load !== load || (empty && review.day !== day))) {
+  const underWay = begun && position < review.cards.length;
+  // At the end of a review the cards at hand are old, so a new day alone is not enough there.
+  if (!underWay && (review.load !== load || (!begun && review.day !== day))) {
     setReview(take());
+    setBegun(false);
     setResults([]);
     setPosition(0);
   } else if (review.load !== load) {
@@ -78,10 +82,11 @@ function Review({ userId, load, cards, dueDays, day }: DeckProps & { day: string
   }
 
   const [outbox] = useState(() => createCourseOutbox(userId));
-  const { unsent, items } = useSyncExternalStore(outbox.subscribe, outbox.getState, () => emptyOutbox);
+  const { items } = useSyncExternalStore(outbox.subscribe, outbox.getState, () => emptyOutbox);
+  const unsent = items.some(isReview);
   const answered = useRef(false);
   const onReturn = useEffectEvent(() => {
-    if (document.visibilityState === "visible" && over && (empty || localDay() !== review.day)) router.refresh();
+    if (document.visibilityState === "visible" && !underWay && (empty || now() !== review.day)) router.refresh();
   });
   const onOutbox = useEffectEvent((sent: boolean) => {
     // Phrases answered on an earlier page have reached the server: the next ones may be due.
@@ -90,7 +95,7 @@ function Review({ userId, load, cards, dueDays, day }: DeckProps & { day: string
   useEffect(() => {
     let waiting = false;
     const unsubscribe = outbox.subscribe(() => {
-      const { unsent } = outbox.getState();
+      const unsent = outbox.getState().items.some(isReview);
       onOutbox(waiting && !unsent);
       waiting = unsent;
     });
@@ -110,7 +115,8 @@ function Review({ userId, load, cards, dueDays, day }: DeckProps & { day: string
 
   function answer(card: Phrase, remembered: boolean) {
     // The day may have changed since the review began.
-    const given = { remembered, day: localDay() };
+    const given = { remembered, day: now(), due: card.due };
+    setBegun(true);
     answered.current = true;
     setResults((all) => [...all, { card, ...given }]);
     storage.setItem(reviewKey(card.id), JSON.stringify(given));
@@ -141,10 +147,12 @@ function Review({ userId, load, cards, dueDays, day }: DeckProps & { day: string
         </div>
         {card ? (
           <Question
-            key={`${review.load} ${card.id}`}
+            // Not by load: a phrase that is being answered stays as it is when the server makes the page again.
+            key={card.id}
             card={card}
             first={position === 0}
             last={position === review.cards.length - 1}
+            onBegin={() => setBegun(true)}
             onAnswer={(remembered) => answer(card, remembered)}
             onNext={() => {
               speaker.stop();
@@ -185,10 +193,11 @@ function Nothing({ next, day, waiting, more }: { next: DueDay | null; day: strin
 /** Not answered yet; right but for its accents, which the learner corrects; or over, in one of four ways. */
 type Mark = "open" | "almost" | "right" | "corrected" | "wrong" | "shown";
 
-function Question({ card, first, last, onAnswer, onNext }: {
+function Question({ card, first, last, onBegin, onAnswer, onNext }: {
   card: Phrase;
   first: boolean;
   last: boolean;
+  onBegin: () => void;
   /** Called once. */
   onAnswer: (remembered: boolean) => void;
   onNext: () => void;
@@ -274,7 +283,10 @@ function Question({ card, first, last, onAnswer, onNext }: {
           lang="fr"
           rows={2}
           value={typed}
-          onChange={({ target }) => setTyped(target.value)}
+          onChange={({ target }) => {
+            setTyped(target.value);
+            onBegin();
+          }}
           onKeyDown={(event) => {
             // One phrase: Enter checks it, as in a line of text.
             if (event.key !== "Enter" || event.nativeEvent.isComposing) return;

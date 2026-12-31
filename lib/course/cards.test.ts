@@ -55,22 +55,22 @@ test("a remembered card comes back after 3, 7, 16, 35 and 35 days", async () => 
   await addCards(a, { c1: { due: TODAY } });
   let day = TODAY;
   const dues: string[] = [];
-  for (let i = 0; i < 5; i++) dues.push((day = (await answerCard(a, "c1", true, day)).due));
+  for (let i = 0; i < 5; i++) dues.push((day = (await answerCard(a, "c1", { remembered: true, due: day, today: day })).due));
   expect(dues).toEqual(["2026-03-05", "2026-03-12", "2026-03-28", "2026-05-02", "2026-06-06"]);
   expect(await dueCards(a, day)).toEqual([{ id: "c1", fr: "fr c1", en: "en c1", due: day, stage: 4 }]);
 });
 
 test("a late answer counts from the day it is given, and a forgotten card starts again tomorrow", async () => {
   await addCards(a, { c1: { due: "2026-02-01", stage: 1 }, c2: { due: TODAY, stage: 3 } });
-  expect(await answerCard(a, "c1", true, TODAY)).toMatchObject({ stage: 2, due: "2026-03-09" });
-  expect(await answerCard(a, "c2", false, TODAY)).toMatchObject({ stage: 0, due: "2026-03-03" });
+  expect(await answerCard(a, "c1", { remembered: true, due: "2026-02-01", today: TODAY })).toMatchObject({ stage: 2, due: "2026-03-09" });
+  expect(await answerCard(a, "c2", { remembered: false, due: TODAY, today: TODAY })).toMatchObject({ stage: 0, due: "2026-03-03" });
 });
 
 test("of two different answers at the same moment one counts, and both devices are told the same", async () => {
   await addCards(a, { c1: { due: TODAY, stage: 2 } });
   const [one, other] = await atOnce(`review_cards where user_id = '${a}'`, "review_cards", [
-    () => answerCard(a, "c1", true, TODAY),
-    () => answerCard(a, "c1", false, TODAY),
+    () => answerCard(a, "c1", { remembered: true, due: TODAY, today: TODAY }),
+    () => answerCard(a, "c1", { remembered: false, due: TODAY, today: TODAY }),
   ]);
   expect(one).toEqual(other);
   expect([[3, "2026-03-18"], [0, "2026-03-03"]]).toContainEqual([one.stage, one.due]);
@@ -78,14 +78,25 @@ test("of two different answers at the same moment one counts, and both devices a
 
 test("the same answer sent again, or many at once, moves the card one step", async () => {
   await addCards(a, { c1: { due: TODAY } });
-  await Promise.all(Array.from({ length: 5 }, () => answerCard(a, "c1", true, TODAY)));
-  expect(await answerCard(a, "c1", true, TODAY)).toMatchObject({ stage: 1, due: "2026-03-05" });
-  expect(await answerCard(a, "c1", false, TODAY)).toMatchObject({ stage: 1, due: "2026-03-05" });
+  await Promise.all(Array.from({ length: 5 }, () => answerCard(a, "c1", { remembered: true, due: TODAY, today: TODAY })));
+  expect(await answerCard(a, "c1", { remembered: true, due: TODAY, today: TODAY })).toMatchObject({ stage: 1, due: "2026-03-05" });
+  expect(await answerCard(a, "c1", { remembered: false, due: TODAY, today: TODAY })).toMatchObject({ stage: 1, due: "2026-03-05" });
+});
+
+test("an answer that arrives again after the phrase has moved on changes nothing, even once it is due again", async () => {
+  await addCards(a, { c1: { due: TODAY } });
+  const answer = { remembered: true, due: TODAY, today: TODAY };
+  expect(await answerCard(a, "c1", answer)).toMatchObject({ stage: 1, due: "2026-03-05" });
+  // The reply never came, and the device sends it again days later, as an answer of that day.
+  for (const today of ["2026-03-05", "2026-03-06"]) {
+    expect(await answerCard(a, "c1", { ...answer, today })).toMatchObject({ stage: 1, due: "2026-03-05" });
+  }
+  expect(await answerCard(a, "c1", { remembered: true, due: "2026-03-05", today: "2026-03-06" })).toMatchObject({ stage: 2, due: "2026-03-13" });
 });
 
 test("another learner's card and an unknown one are not found", async () => {
   await addCards(a, { c1: { due: TODAY } });
-  await expect(answerCard(b, "c1", true, TODAY)).rejects.toThrow("NOT_FOUND");
-  await expect(answerCard(a, "c9", true, TODAY)).rejects.toThrow("NOT_FOUND");
+  await expect(answerCard(b, "c1", { remembered: true, due: TODAY, today: TODAY })).rejects.toThrow("NOT_FOUND");
+  await expect(answerCard(a, "c9", { remembered: true, due: TODAY, today: TODAY })).rejects.toThrow("NOT_FOUND");
   expect(await dueCards(a, TODAY)).toMatchObject([{ id: "c1", stage: 0 }]);
 });

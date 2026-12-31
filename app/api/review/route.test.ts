@@ -10,7 +10,7 @@ vi.mock("@/lib/course/cards", () => ({ answerCard }));
 const id = "0cc175b9c0f1b6a831c399e269772661";
 const day = (offset: number) => new Date(Date.now() + offset * 86_400_000).toISOString().slice(0, 10);
 const kept = { id, fr: "Je bloque.", en: "I'm stuck.", due: day(3), stage: 1 };
-const answer = (body: unknown = { remembered: true, today: day(0) }, card = id, learner = "user-1") =>
+const answer = (body: unknown = { remembered: true, due: day(-3), today: day(0) }, card = id, learner = "user-1") =>
   PUT(
     new Request(`http://localhost:3100/api/review/${card}`, { method: "PUT", body: JSON.stringify(body), headers: { "X-Learner": learner } }),
     { params: Promise.resolve({ card }) },
@@ -31,18 +31,19 @@ async function expectError(response: Response, status: number, error: string) {
 
 test("an answer moves the learner's own card, counted from the learner's day, and says when it comes back", async () => {
   for (const [remembered, today] of [[true, day(0)], [false, day(-1)], [true, day(1)]] as const) {
-    const response = await answer({ remembered, today });
+    const response = await answer({ remembered, due: day(-3), today });
     expect(response.status).toBe(200);
     expect(response.headers.get("cache-control")).toBe("private, no-store");
     expect(await response.json()).toEqual({ due: kept.due });
-    expect(answerCard).toHaveBeenLastCalledWith("user-1", id, remembered, today);
+    expect(answerCard).toHaveBeenLastCalledWith("user-1", id, { remembered, due: day(-3), today });
   }
 });
 
 test.each([
-  null, {}, { remembered: "yes", today: day(0) }, { remembered: true }, { remembered: true, today: "2026-02-30" },
-  { remembered: true, today: day(-2) }, { remembered: true, today: day(2) }, { remembered: true, today: day(0), user: "user-2" },
-])("400 for wrong content %#", async (body) => {
+  null, {}, { remembered: "yes" }, { remembered: undefined }, { due: undefined }, { due: "2026-02-30" }, { due: "soon" }, { today: undefined },
+  { today: "2026-02-30" }, { today: day(-2) }, { today: day(2) }, { user: "user-2" },
+])("400 for wrong content %#", async (changes) => {
+  const body = changes && Object.keys(changes).length ? { remembered: true, due: day(-3), today: day(0), ...changes } : changes;
   await expectError(await answer(body), 400, "INVALID");
   expect(answerCard).not.toHaveBeenCalled();
 });

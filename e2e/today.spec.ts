@@ -306,6 +306,26 @@ test.describe("review", () => {
       await expect(main(page)).toContainText("Phrase 1 of 1");
     });
 
+    test("a review not begun yet takes the new day's phrases", async ({ page }) => {
+      const email = await learner(page, "/account");
+      addPhrases(email, [{ ...three[0], due: utc(-1) }, { ...three[1], due: utc(0) }]);
+      await page.clock.setFixedTime(Date.now() - DAY);
+      await page.goto("/review");
+      await expect(main(page)).toContainText("Phrase 1 of 1");
+      await comeBack(page, 0);
+      await expect(main(page)).toContainText("Phrase 1 of 2");
+    });
+
+    test("on a device whose clock is days off, answers are saved by the server's day", async ({ page }) => {
+      const email = await learner(page, "/account");
+      addPhrases(email, [{ ...three[0], due: utc(0) }]);
+      await page.clock.setFixedTime(Date.now() + 10 * DAY);
+      await page.goto("/review");
+      await button(page, "Show me").click();
+      await button(page, "Finish the review").click();
+      await expect.poll(() => reviewOf(email)[three[0].fr]).toBe(utc(1));
+    });
+
     test("an answer after midnight counts from the new day", async ({ page }) => {
       const email = await learner(page, "/account");
       addPhrases(email, three.slice(0, 2).map((phrase, i) => ({ ...phrase, due: utc(i - 3) })));
@@ -328,16 +348,26 @@ test.describe("review", () => {
     addPhrases(email, [{ ...three[0], due: today() }, { ...three[1], due: today() }]);
     await page.goto("/review");
     const again = page.getByRole("navigation", { name: "Your pages" }).getByRole("link", { name: "Review" });
+    /** Presses Review, and waits until what came back is on the page. */
+    const press = async () => {
+      const looked = page.waitForResponse((response) => response.url().includes("/review") && response.request().method() === "GET");
+      await again.click();
+      await (await looked).finished();
+      await page.waitForTimeout(700);
+    };
+    // Not in the middle of one: what is typed stays, and so does an answer.
     await box(page).fill("j'arr");
-    const looked = page.waitForResponse((response) => response.url().includes("/review") && response.request().method() === "GET");
-    await again.click();
-    await looked;
-    // Not in the middle of one.
+    await press();
     await expect(box(page)).toHaveValue("j'arr");
-    for (const name of ["Next phrase", "Finish the review"]) {
-      await button(page, "Show me").click();
-      await button(page, name).click();
-    }
+    await button(page, "Show me").click();
+    await expect.poll(() => Object.values(reviewOf(email)).sort()).toEqual([today(), inDays(1)]);
+    await press();
+    await expect(result(page)).toHaveAccessibleName("Here it is");
+    await expect(main(page)).toContainText("Phrase 1 of 2");
+    await button(page, "Next phrase").click();
+    await button(page, "Show me").click();
+    await button(page, "Finish the review").click();
+    await expect(main(page)).toContainText("You knew 0 of 2. The other 2 come back tomorrow");
     await expect(main(page)).toContainText("Review done");
     await expect.poll(() => Object.values(reviewOf(email))).toEqual([inDays(1), inDays(1)]);
     await again.click();
@@ -443,6 +473,24 @@ test.describe("review", () => {
     await page.unroute("**/api/review/**");
     await page.evaluate(() => void dispatchEvent(new Event("online")));
     await expect(main(page)).toContainText("Phrase 1 of 1");
+  });
+
+  test("other work that can't be sent doesn't hold back the next phrases", async ({ page }) => {
+    const email = await learner(page, "/account");
+    const id = await page.locator("input[name=learner]").first().inputValue();
+    // Answers in a lesson that is locked by now.
+    await page.evaluate(
+      (key) => localStorage.setItem(key, JSON.stringify({ run: 1, step: 1, answers: {}, done: false, unsaved: true })),
+      `route-sept:${id}:lesson:m02-l1`,
+    );
+    addPhrases(email, Array.from({ length: 16 }, (_, i) => ({ fr: `Phrase ${i}`, en: `Sentence ${i}`, due: today() })));
+    await page.goto("/review");
+    for (let i = 0; i < 15; i++) {
+      await button(page, "Show me").click();
+      await button(page, i < 14 ? "Next phrase" : "Finish the review").click();
+    }
+    await expect(main(page)).toContainText("Some work from an earlier lesson can’t be saved");
+    await expect(page.getByRole("link", { name: "Review 1 more" })).toBeVisible();
   });
 
   test("before the first lesson it says where phrases come from", async ({ page }) => {

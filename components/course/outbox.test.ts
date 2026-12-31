@@ -5,7 +5,7 @@ import { learnerStorage } from "@/components/test-runner/learner-storage";
 import { memoryStorage } from "@/components/test-runner/test-storage";
 import type { Draft, DraftInput } from "@/lib/checks/types";
 import type { Progress, StepInput } from "@/lib/course/progress";
-import { createOutbox } from "./outbox";
+import { createOutbox, isAnswered } from "./outbox";
 
 const none = { runFirstRight: null, runMarked: null, firstRight: null, marked: null, doneAt: null };
 const ANSWERS = { c1: { right: true, tries: 1 } };
@@ -191,7 +191,7 @@ test("an answer given in another tab while its lesson is on its way is not taken
   expect(outbox.getState().unsent).toBe(false);
 });
 
-const KNOWN = { remembered: true, day: "2026-03-01" };
+const KNOWN = { remembered: true, day: "2026-03-01", due: "2026-02-27" };
 
 test("answers of a review are kept on the device until the server has them", async () => {
   down = new ApiError("unreachable");
@@ -223,6 +223,32 @@ test("an answer to a phrase that is gone is let go, and one that can't be read t
   await settle();
   expect(reviews).toEqual([["c", KNOWN]]);
   expect(outbox.getState()).toEqual({ unsent: false, items: [] });
+});
+
+test("an answer whose reply was lost is sent again as it was, for the day the phrase was due", async () => {
+  storage.setItem("review:a", JSON.stringify(KNOWN));
+  const sent: object[] = [];
+  const first = createOutbox({
+    storage, api,
+    async review(_card, answer) {
+      sent.push(answer);
+      throw new ApiError("unreachable");
+    },
+  });
+  first.start();
+  await settle();
+  first.stop();
+  open();
+  await settle();
+  expect([sent, reviews]).toEqual([[KNOWN], [["a", KNOWN]]]);
+});
+
+test("an answer counts as given only for the day its phrase was due", () => {
+  const card = { id: "a", due: KNOWN.due };
+  expect(isAnswered(storage, card)).toBe(false);
+  storage.setItem("review:a", JSON.stringify(KNOWN));
+  expect(isAnswered(storage, card)).toBe(true);
+  expect(isAnswered(storage, { ...card, due: "2026-03-04" })).toBe(false);
 });
 
 test("without a connection one request is enough to know it", async () => {

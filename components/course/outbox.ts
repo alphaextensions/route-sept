@@ -10,8 +10,11 @@ export const lessonKey = (lesson: string) => `lesson:${lesson}`;
 export const workKey = (lesson: string, step: string) => `work:${lesson}:${step}`;
 
 export const reviewKey = (card: string) => `review:${card}`;
-/** An answer to a phrase of the review. `day`: the learner's when they gave it, YYYY-MM-DD. */
-export type ReviewAnswer = { remembered: boolean; day: string };
+/** An answer to a phrase of the review. `day`: the learner's when they gave it. `due`: the phrase's then. Both YYYY-MM-DD. */
+export type ReviewAnswer = { remembered: boolean; day: string; due: string };
+/** Whether this device holds an answer to the phrase that the server doesn't have yet. */
+export const isAnswered = (storage: LearnerStorage, { id, due }: { id: string; due: string }) =>
+  (readObject(storage, reviewKey(id)) as Partial<ReviewAnswer>).due === due;
 
 type LessonApi = Pick<SessionApi, "save"> & Pick<CheckApi, "loadDraft" | "saveDraft">;
 /** What the page has open and sends by itself. */
@@ -99,9 +102,9 @@ export function createOutbox({ storage, api, review, onSent }: {
   }
   async function sendReview(key: string): Promise<void> {
     const sent = storage.getItem(key);
-    const { remembered, day } = readObject(storage, key) as Partial<ReviewAnswer>;
+    const { remembered, day, due } = readObject(storage, key) as Partial<ReviewAnswer>;
     try {
-      if (typeof remembered === "boolean" && typeof day === "string") await review(key.split(":")[1], { remembered, day });
+      if (typeof remembered === "boolean" && day && due) await review(key.split(":")[1], { remembered, day, due });
     } catch (error) {
       // The phrase is gone, and its answer with it.
       if (!(error instanceof ApiError && error.reason === "missing")) throw error;

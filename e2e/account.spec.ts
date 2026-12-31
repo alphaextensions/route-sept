@@ -74,6 +74,25 @@ test.describe("settings", () => {
     }
   });
 
+  test("saving with Enter in a field leaves the focus in it", async ({ page }) => {
+    await learner(page);
+    const status = main(page).getByRole("status");
+    const date = page.getByLabel("Exam date");
+    await date.fill(inDays(70));
+    await date.press("Enter");
+    await expect(status).toContainText("Saved.");
+    await expect(date).toBeFocused();
+    await expect(date).toHaveValue(inDays(70));
+    const minutes = page.getByRole("radio", { name: "45 min" });
+    await minutes.check();
+    await minutes.press("Enter");
+    await expect(status).toHaveText("");
+    await expect(status).toContainText("Saved.");
+    await expect(minutes).toBeFocused();
+    await expect(minutes).toBeChecked();
+    await expect(date).toHaveValue(inDays(70));
+  });
+
   test("a day that has passed is refused kindly, and nothing typed is lost", async ({ page }) => {
     await learner(page);
     await page.getByLabel("Exam date").fill(inDays(-1));

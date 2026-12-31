@@ -70,18 +70,23 @@ async function cardOrThrow(userId: string, cardId: string): Promise<Card> {
   return data;
 }
 
-/** Moves the card by the schedule and returns it. A card that isn't due stays as it is: its answer was sent twice. */
-export async function answerCard(userId: string, cardId: string, remembered: boolean, today: string): Promise<Card> {
+/**
+ * Moves the card by the schedule and returns it. `due` is the day the card was due when the learner answered. Every answer
+ * moves that day, so with another one the card has been answered since, here or on another device, and stays as it is.
+ */
+export async function answerCard(
+  userId: string, cardId: string, { remembered, due, today }: { remembered: boolean; due: string; today: string },
+): Promise<Card> {
   const card = await cardOrThrow(userId, cardId);
-  if (card.due > today) return card;
+  if (card.due !== due || due > today) return card;
   const { stage, days } = nextStage(card.stage, remembered);
   const { data, error } = await createAdminClient()
     .from("review_cards")
     .update({ stage, due: addDays(today, days), updated_at: new Date().toISOString() })
     .eq("user_id", userId)
     .eq("card_id", cardId)
-    // Every answer changes the day, so this finds nothing if another device has answered since.
-    .eq("due", card.due)
+    // Finds nothing if another device has answered in this moment.
+    .eq("due", due)
     .select(COLUMNS)
     .maybeSingle<Card>();
   if (error) throw databaseFault(error);
