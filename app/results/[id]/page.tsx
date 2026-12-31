@@ -21,7 +21,8 @@ export default async function ResultPage({ params, searchParams }: PageProps<"/r
   if (attempt.status === "running" && attempt.setKind === "level") redirect("/start");
   // Once the time is up, a new test is no use, and the list of tests says what happens to this one.
   if (attempt.status === "running") redirect(attempt.serverNow > attempt.deadlineAt ? "/progress" : "/practice/listening");
-  if (attempt.nclc === null) return <LevelResult attempt={attempt} />;
+  if (attempt.setKind === "level") return <LevelResult attempt={attempt} />;
+  const nclc = attempt.nclc!; // only a level test has none
 
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-5 py-10">
@@ -38,10 +39,10 @@ export default async function ResultPage({ params, searchParams }: PageProps<"/r
               {attempt.correct} of {attempt.total}
             </h1>
             <p className="mt-2 text-xl font-bold">
-              <Level nclc={attempt.nclc} />
+              <Level nclc={nclc} />
             </p>
           </div>
-          <Dial needles={[{ name: "Listening", level: attempt.nclc, colour: "var(--listening)" }]} className="max-w-72 max-sm:mx-auto" />
+          <Dial needles={[{ name: "Listening", level: nclc, colour: "var(--listening)" }]} className="max-w-72 max-sm:mx-auto" />
           <p className="text-muted sm:col-span-2">
             This is an estimate, not an official score. Twelve questions give only a hint of your level. Harder
             questions count for more.
