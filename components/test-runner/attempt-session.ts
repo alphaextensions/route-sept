@@ -10,7 +10,7 @@ export type SessionState = {
   index: number;
   /** Chosen option position per question. */
   answers: Record<string, number | null>;
-  /** Questions whose recording started, and so can't start again. The question shows once it is "played" or "failed". */
+  /** Questions whose recording started, and so can't start again. The question shows once it is "played" or "failed". Empty in reading. */
   heard: Record<string, "playing" | "played" | "failed">;
   transcripts: Record<string, string>;
   /** Why the server doesn't have everything yet; null when nothing is wrong. */
@@ -225,7 +225,7 @@ export function createAttemptSession({
       finish("time");
       return false;
     }
-    return ["played", "failed"].includes(state.heard[current().id]);
+    return view.paper === "R" || ["played", "failed"].includes(state.heard[current().id]);
   }
 
   /** From here on the current recording never starts again, even after a reload. */

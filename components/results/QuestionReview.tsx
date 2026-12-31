@@ -65,10 +65,10 @@ export function QuestionReview({ number, item }: { number: number; item: Reviewe
           <p>{withFrench(item.why)}</p>
         </div>
         <div className="note grid gap-3">
-          <h3 className="font-bold">Listen again</h3>
-          <Replay src={item.audio} number={number} />
+          <h3 className="font-bold">{item.text === null ? "Listen again" : "Read it again"}</h3>
+          {item.text === null && <Replay src={item.audio} number={number} />}
           <p lang="fr" className="whitespace-pre-line">
-            {markQuoted(item.script, item.why)}
+            {markQuoted(item.text ?? item.script, item.why)}
           </p>
           {item.why.includes("«") && <p className="text-sm text-muted">The marked words are the ones quoted in “Why”.</p>}
         </div>

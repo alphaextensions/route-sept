@@ -19,9 +19,12 @@ test("nothing is marked when nothing is quoted", () => {
   expect(html("Bonjour.", "She greets him.")).toBe("Bonjour.");
 });
 
-test("every listening explanation that quotes its recording marks something in it", () => {
-  const unmarked = content.listening
+test("every explanation that quotes its recording or text marks something in it", () => {
+  const unmarked = [
+    ...content.listening.map(({ id, why, script }) => ({ id, why, source: script.map(({ text }) => text).join("\n") })),
+    ...content.reading.map(({ id, why, text }) => ({ id, why, source: text })),
+  ]
     .filter(({ why }) => why.includes("«"))
-    .filter(({ script, why }) => !html(script.map(({ text }) => text).join("\n"), why).includes("<mark>"));
+    .filter(({ source, why }) => !html(source, why).includes("<mark>"));
   expect(unmarked.map(({ id }) => id)).toEqual([]);
 });
