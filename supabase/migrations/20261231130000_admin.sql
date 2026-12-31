@@ -1,5 +1,5 @@
--- For the staff pages: what they read across all learners, and staff actions that keep a note.
--- Only adds to the database. The staff functions without a note stay for the site as it was before.
+-- For the staff pages: what they read across all learners, and what staff do, with a note for the record.
+-- Only adds to the database.
 
 -- The latest staff actions about one learner.
 create index admin_audit_target on public.admin_audit (target_user, id desc);
@@ -137,9 +137,10 @@ language sql stable set search_path = public, pg_temp as $$
   from lesson_progress, jsonb_each(answers) where lesson_id = p_lesson group by key
 $$;
 
--- What staff do, with a note for the record: '' for none, at most 500 characters. Otherwise as the functions of the same names
--- in the migration of the course: the change and its row in admin_audit together or neither, 'finished' when nothing was left to
--- change, 'missing' also when p_staff isn't staff. No argument may be null, unless it says so. Learners can read their own row in
+-- What staff do, with a note for the record: '' for none, at most 500 characters. Each function changes the data and records it in
+-- admin_audit together, or does neither. They return 'ok', 'finished' (nothing was left to change, so nothing is recorded) or
+-- 'missing' (also when p_staff isn't staff). The row in staff is locked, so that someone removed at the same moment has either acted
+-- before that or not at all. No argument may be null, unless it says so. Learners can read their own row in
 -- access_requests, so the note is kept in admin_audit alone. p_request names the form: once it was answered 'ok' or
 -- 'finished' it does nothing more, and the answer is 'repeated'. (A report that is resolved stays so, and needs no such memory.)
 

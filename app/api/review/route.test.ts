@@ -39,9 +39,14 @@ test("an answer moves the learner's own card, counted from the learner's day, an
   }
 });
 
+test("a device with a wrong date is answered on the server's day", async () => {
+  for (const today of [day(-2), day(2)]) expect((await answer({ remembered: true, due: day(-3), today })).status).toBe(200);
+  expect(answerCard.mock.calls.map(([, , { today }]) => today)).toEqual([day(0), day(0)]);
+});
+
 test.each([
   null, {}, { remembered: "yes" }, { remembered: undefined }, { due: undefined }, { due: "2026-02-30" }, { due: "soon" }, { today: undefined },
-  { today: "2026-02-30" }, { today: day(-2) }, { today: day(2) }, { user: "user-2" },
+  { today: "2026-02-30" }, { user: "user-2" },
 ])("400 for wrong content %#", async (changes) => {
   const body = changes && Object.keys(changes).length ? { remembered: true, due: day(-3), today: day(0), ...changes } : changes;
   await expectError(await answer(body), 400, "INVALID");

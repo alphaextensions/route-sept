@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: "Your account · Route Sept" };
 
 export default async function AccountPage({ searchParams }: PageProps<"/account">) {
   const user = await requireUser();
-  const [{ testDate, dailyMinutes }, access, staff] = await Promise.all([getSettings(user.id), getAccess(user.id), isStaff(user.id)]);
+  const [{ testDate, dailyMinutes, extraTime }, access, staff] = await Promise.all([getSettings(user.id), getAccess(user.id), isStaff(user.id)]);
   const { download } = await searchParams;
   const section = "grid justify-items-start gap-4 border-t-2 border-line pt-6";
   return (
@@ -31,7 +31,12 @@ export default async function AccountPage({ searchParams }: PageProps<"/account"
         <h2 id="plan" className="text-2xl">
           Your plan
         </h2>
-        <SettingsForm learner={user.id} testDate={testDate ?? ""} dailyMinutes={dailyMinutes === null ? "" : String(dailyMinutes)} />
+        <SettingsForm
+          learner={user.id}
+          testDate={testDate ?? ""}
+          dailyMinutes={dailyMinutes === null ? "" : String(dailyMinutes)}
+          extraTime={extraTime === null ? "" : String(extraTime)}
+        />
       </section>
 
       <section aria-labelledby="access" className={section}>

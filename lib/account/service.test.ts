@@ -68,12 +68,12 @@ async function rowsOf(userId: string): Promise<Record<string, number>> {
 }
 
 test("settings start empty, are kept, and can be emptied again", async () => {
-  expect(await getSettings(a)).toEqual({ testDate: null, dailyMinutes: null });
-  await saveSettings(a, { testDate: "2027-03-01", dailyMinutes: 45 });
-  expect(await getSettings(a)).toEqual({ testDate: "2027-03-01", dailyMinutes: 45 });
-  expect(await getSettings(b)).toEqual({ testDate: null, dailyMinutes: null });
-  await saveSettings(a, { testDate: null, dailyMinutes: null });
-  expect(await getSettings(a)).toEqual({ testDate: null, dailyMinutes: null });
+  expect(await getSettings(a)).toEqual({ testDate: null, dailyMinutes: null, extraTime: null });
+  await saveSettings(a, { testDate: "2027-03-01", dailyMinutes: 45, extraTime: 25 });
+  expect(await getSettings(a)).toEqual({ testDate: "2027-03-01", dailyMinutes: 45, extraTime: 25 });
+  expect(await getSettings(b)).toEqual({ testDate: null, dailyMinutes: null, extraTime: null });
+  await saveSettings(a, { testDate: null, dailyMinutes: null, extraTime: null });
+  expect(await getSettings(a)).toEqual({ testDate: null, dailyMinutes: null, extraTime: null });
 });
 
 test("the download has every kind of row of the learner, and nothing of another's", async () => {

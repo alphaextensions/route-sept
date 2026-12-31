@@ -144,6 +144,10 @@ function repeatedWords(text: string) {
     .slice(0, 3);
 }
 
+/** Shorter texts, and tasks that ask for no more, are often right in one paragraph. */
+const PARAGRAPHS_FROM = 80;
+export const needsParagraphs = (words: number, maxWords: number) => Math.min(words, maxWords) >= PARAGRAPHS_FROM;
+
 export function writingTips(
   text: string,
   task: { minWords: number; maxWords: number; message: boolean },
@@ -157,7 +161,7 @@ export function writingTips(
   }
   if (!clean) return tips;
 
-  if (!clean.includes("\n")) tips.push({ kind: "paragraphs" });
+  if (needsParagraphs(words, task.maxWords) && !clean.includes("\n")) tips.push({ kind: "paragraphs" });
   if (!hasAny(clean, linkingWords)) tips.push({ kind: "linking", simple: simpleLinkingWord.test(clean) });
   for (const [kind, found] of [["elision", elisions(clean)], ["accents", lostAccents(clean)]] as const) {
     if (found.length) tips.push({ kind, found });

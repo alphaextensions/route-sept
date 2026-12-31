@@ -9,6 +9,7 @@ import { answerRequest, endAccess, giveAccess, removeNote, requireStaff, resolve
 import { AttemptError } from "@/lib/attempts/errors";
 import { NOTE_MAX_LENGTH } from "@/lib/course/limits";
 import { logFault } from "@/lib/log";
+import { storable } from "@/lib/storable";
 import { endOfSiteDay, monthsAfter, siteDay } from "@/lib/site-time";
 
 // Anyone can call these directly, so each one asks first whether it is staff who calls. Anyone else gets "not found".
@@ -18,7 +19,7 @@ export type ActionState = { done?: string; dateError?: string; error?: string };
 
 const textOf = (form: FormData, name: string) => {
   const value = form.get(name);
-  return typeof value === "string" ? value.trim() : "";
+  return typeof value === "string" ? storable(value).trim() : "";
 };
 const ROW_ID = z.string().regex(/^[1-9]\d{0,14}$/);
 const OUT_OF_DATE = { error: "This page is out of date. Load it again, then try once more." };

@@ -3,10 +3,12 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { NextResponse, type NextRequest } from "next/server";
 import { KNOWN, STAFF } from "@/lib/addresses";
 import { isStaff } from "@/lib/admin/staff";
+import { contentPolicy, NONCE_HEADER } from "@/lib/content-policy";
 import { env } from "@/lib/env";
 import { logFault } from "@/lib/log";
 import { PATH_HEADER } from "@/lib/next-path";
-import { cookieOptions } from "@/lib/supabase/cookie-options";
+import { sessionCookieOptions } from "@/lib/supabase/cookie-options";
+import { flagFor } from "@/lib/supabase/session-cookie";
 
 type Renewed = { cookies: Parameters<NextResponse["cookies"]["set"]>[]; headers: [name: string, value: string][] };
 
@@ -14,7 +16,7 @@ type Renewed = { cookies: Parameters<NextResponse["cookies"]["set"]>[]; headers:
 const NOWHERE = "/not-here";
 
 /**
- * Refreshes an expiring session, which pages can't do themselves, and tells them their own address. For anyone who isn't
+ * Refreshes an expiring session, which pages can't do themselves, tells them their own address, and says which scripts may run. For anyone who isn't
  * staff, the staff pages are addresses that don't exist, whatever kind of request it is.
  */
 export async function proxy(request: NextRequest) {
@@ -23,7 +25,7 @@ export async function proxy(request: NextRequest) {
     env("NEXT_PUBLIC_SUPABASE_URL"),
     env("NEXT_PUBLIC_SUPABASE_ANON_KEY"),
     {
-      cookieOptions,
+      cookieOptions: sessionCookieOptions,
       cookies: {
         getAll: () => request.cookies.getAll(),
         setAll: (list, cacheHeaders) => {
@@ -37,16 +39,24 @@ export async function proxy(request: NextRequest) {
   // This only renews a session that is about to run out. It proves nothing about who is signed in: pages
   // and API routes ask the auth server themselves (lib/auth.ts), so asking here too would double every check.
   await supabase.auth.getSession();
+  const flag = flagFor(request.cookies.getAll());
+  if (flag) renewed.cookies.push([flag.name, flag.value, flag.options]);
 
   const { pathname } = request.nextUrl;
   const [first] = pathname.split("/")[1].split("."); // "/learn.rsc" is a way to ask for "/learn"
   const exists = KNOWN.has(first) || first.startsWith("__next") || (first === STAFF && (await isStaffHere(supabase)));
 
+  const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
+  const policy = contentPolicy(nonce);
   const headers = new Headers(request.headers);
+  // Next.js reads the nonce from the policy and puts it on its own scripts; the layout needs it for ours.
+  headers.set("Content-Security-Policy", policy);
+  headers.set(NONCE_HEADER, nonce);
   headers.set(PATH_HEADER, pathname + request.nextUrl.search);
   const response = exists
     ? NextResponse.next({ request: { headers } })
     : NextResponse.rewrite(new URL(NOWHERE, request.url), { request: { headers } });
+  response.headers.set("Content-Security-Policy", policy);
   renewed.cookies.forEach((cookie) => response.cookies.set(...cookie));
   renewed.headers.forEach(([name, value]) => response.headers.set(name, value));
   return response;

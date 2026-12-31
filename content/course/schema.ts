@@ -102,7 +102,7 @@ export type Step = z.infer<typeof step>;
 export const lessonFile = z
   .object({
     id: z.string().regex(/^m\d\d-(l[1-4]|check)$/),
-    minutes: z.number().int().min(10).max(60),
+    minutes: z.number().int().min(10).max(150),
     steps: z.array(step).min(8).max(22),
     /** Phrases worth keeping. They come back in spaced review. */
     phrases: z.array(phrase).max(12),

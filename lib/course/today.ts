@@ -69,7 +69,8 @@ export async function loadToday(userId: string, now = new Date()): Promise<Today
 
   const planFor = (day: string) =>
     today({
-      lessonOrder: rows.map(({ id }) => id), done: doneIds, open: (id) => open.has(id), dueCards: dueBy(days, day), now: day, ...settings,
+      lessons: rows.map((row) => ({ id: row.id, minutes: minutesLeft(row, progress.get(row.id), row.state) })),
+      done: doneIds, open: (id) => open.has(id), dueCards: dueBy(days, day), now: day, ...settings,
     });
   const near = nearDays(now);
   return {

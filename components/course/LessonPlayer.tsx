@@ -9,6 +9,7 @@ import { PlaceContext } from "@/components/test-runner/place";
 import { isMarked, type LessonFile, type Step } from "@/content/course/steps";
 import type { Draft } from "@/lib/checks/types";
 import type { Progress } from "@/lib/course/progress";
+import { minutesText } from "@/lib/course/time";
 import { createCourseApi, type CourseApi } from "./api";
 import { createLessonSession, type LessonSession, type LessonState } from "./lesson-session";
 import { LessonEnd } from "./LessonEnd";
@@ -160,7 +161,7 @@ export function LessonPlayer({
             <>
               {position === 0 && (
                 <p className="text-muted">
-                  {withFrench(lesson.goal)} About {lesson.minutes} minutes: stop at any step and carry on later.
+                  {withFrench(lesson.goal)} About {minutesText(lesson.minutes!)}: stop at any step and carry on later.
                 </p>
               )}
               <p className="mt-1 text-sm font-bold">

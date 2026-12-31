@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
-import { hasSessionCookie } from "@/lib/supabase/session-cookie";
+import { seemsSignedIn } from "@/lib/supabase/session-cookie";
 
 const pages = [
   { href: "/today", label: "Today", icon: "M5 5.5h14v14H5zM5 10h14M9 3v4M15 3v4M9.5 14.5l2 2 3.5-3.5" },
@@ -27,7 +27,7 @@ function currentOf(href: string, path: string): "page" | "true" | undefined {
 export function SiteNav() {
   const path = usePathname();
   useEffect(() => {
-    document.documentElement.toggleAttribute("data-signed-in", hasSessionCookie(document.cookie));
+    document.documentElement.toggleAttribute("data-signed-in", seemsSignedIn(document.cookie));
   }, [path]);
   return (
     <nav aria-label="Your pages" className="site-nav">

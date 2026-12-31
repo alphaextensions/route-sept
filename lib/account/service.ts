@@ -1,5 +1,6 @@
 import "server-only";
 import { databaseFault } from "@/lib/attempts/database";
+import type { ExtraTime } from "@/lib/exam/extra-time";
 import { ServerFault } from "@/lib/attempts/errors";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { everyRow } from "@/lib/supabase/every-row";
@@ -7,22 +8,27 @@ import { everyRow } from "@/lib/supabase/every-row";
 // The admin client skips row level security, so every query names the user.
 
 /** `testDate` as YYYY-MM-DD. */
-export type Settings = { testDate: string | null; dailyMinutes: number | null };
+export type Settings = { testDate: string | null; dailyMinutes: number | null; extraTime: ExtraTime };
 
 export async function getSettings(userId: string): Promise<Settings> {
   const { data, error } = await createAdminClient()
     .from("profiles")
-    .select("testDate:test_date, dailyMinutes:daily_minutes")
+    .select("testDate:test_date, dailyMinutes:daily_minutes, extraTime:extra_time")
     .eq("id", userId)
     .single<Settings>();
   if (error) throw databaseFault(error);
   return data;
 }
 
-export async function saveSettings(userId: string, { testDate, dailyMinutes }: Settings): Promise<void> {
+/** What the learner has on top of the exam's time, in every timed part. */
+export async function getExtraTime(userId: string): Promise<ExtraTime> {
+  return (await getSettings(userId)).extraTime;
+}
+
+export async function saveSettings(userId: string, { testDate, dailyMinutes, extraTime }: Settings): Promise<void> {
   const { error } = await createAdminClient()
     .from("profiles")
-    .update({ test_date: testDate, daily_minutes: dailyMinutes })
+    .update({ test_date: testDate, daily_minutes: dailyMinutes, extra_time: extraTime })
     .eq("id", userId);
   if (error) throw databaseFault(error);
 }
@@ -32,7 +38,7 @@ export async function saveSettings(userId: string, { testDate, dailyMinutes }: S
  * changes. Left out are ids of staff, and the order of a test's options, which would give away one that is still running.
  */
 const tables = {
-  profiles: { owner: "id", columns: "display_name, ui_lang, exam, test_date, target_nclc, daily_minutes, created_at", order: ["id"] },
+  profiles: { owner: "id", columns: "display_name, ui_lang, exam, test_date, target_nclc, daily_minutes, extra_time, created_at", order: ["id"] },
   lesson_progress: {
     owner: "user_id",
     columns: "lesson_id, run, step, answers, run_first_right, run_marked, first_right, marked, done_at, started_at, updated_at",

@@ -4,13 +4,14 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
 import { withFrench } from "@/components/French";
-import { planDay, type DayItem, type DayLesson } from "@/lib/course/day";
+import { daysFor, planDay, type DayItem, type DayLesson } from "@/lib/course/day";
 import { paceText } from "@/lib/course/pace";
 import { dueAfter, nextBack, phrases } from "@/lib/course/review";
+import { USUAL_DAILY_MINUTES } from "@/lib/course/plan";
+import { minutesText } from "@/lib/course/time";
 import type { TodayData } from "@/lib/course/today";
 import { formatDay } from "@/lib/format-date";
-import { localDay } from "./api";
-import { useLocalDay } from "./use-local-day";
+import { dayOf, useLocalDay } from "./use-local-day";
 
 /**
  * The daily page. The server prepares it for each day that it can be for the learner; the browser knows which one it is.
@@ -51,7 +52,7 @@ export function TodayView({ data, children }: { data: TodayData; children: React
   );
 }
 
-const about = (minutes: number) => `About ${minutes} ${minutes === 1 ? "minute" : "minutes"}`;
+const about = (minutes: number) => `About ${minutesText(minutes)}`;
 const titleOf = ({ kind, title, moduleTitle }: DayLesson) => (kind === "checkpoint" ? `Checkpoint: ${moduleTitle}` : title);
 
 /** What an item says, large at the top of the page or as a row below it. */
@@ -77,11 +78,12 @@ function describe(item: DayItem, data: TodayData, waiting: number) {
     };
   }
   const { lesson } = item;
+  const days = daysFor(lesson.minutes, data.dailyMinutes);
   return {
     href: `/learn/${lesson.id}`,
     title: titleOf(lesson),
     text: lesson.goal,
-    time: `${about(lesson.minutes)}${lesson.state === "begun" ? " left" : ""}`,
+    time: `${about(lesson.minutes)}${lesson.state === "begun" ? " left" : ""}${days > 1 ? `: ${days} days at ${data.dailyMinutes ?? USUAL_DAILY_MINUTES} minutes a day. Stop when you like, it keeps your place` : ""}`,
     button: { begun: "Continue the lesson", new: "Start the lesson", failed: "Take it again" }[lesson.state].replace("lesson", lesson.kind),
   };
 }
@@ -100,7 +102,7 @@ function Lead({ label, title, children }: { label: string; title: ReactNode; chi
 
 function DayPlan({ data, day }: { data: TodayData; day: string }) {
   const plan = data.plans[day];
-  const finished = data.finished.filter(({ doneAt }) => localDay(new Date(doneAt)) === day);
+  const finished = data.finished.filter(({ doneAt }) => dayOf(doneAt, Object.keys(data.plans)) === day);
   const { items, minutes, enough, more } = planDay({
     due: plan.reviews,
     testFirst: data.testFirst,

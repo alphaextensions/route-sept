@@ -1,0 +1,49 @@
+// Runs against the local Supabase: npm run test:db
+import { randomUUID } from "node:crypto";
+import { afterAll, expect, test } from "vitest";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { clientOf, LINKS_PER_ADDRESS, LINKS_PER_CLIENT, mayAskForLink } from "./sign-in-limit";
+
+const db = createAdminClient();
+// Far from the times of real links, so that the clean-up of old ones takes none of those away.
+const NOW = new Date("2001-03-10T12:00:00Z");
+const later = (minutes: number) => new Date(NOW.getTime() + minutes * 60_000);
+afterAll(async () => void (await db.from("sign_in_links").delete().lt("at", "2002-01-01").throwOnError()));
+
+const someone = () => `${randomUUID()}@example.test`;
+let last = 0;
+/** A visitor from a network that no other test uses. */
+const from = (address = `2001:db8:${(++last).toString(16)}:${Math.floor(Math.random() * 65_535).toString(16)}::1`) => new Headers({ "x-forwarded-for": address });
+const allowed = (outcomes: boolean[]) => outcomes.filter(Boolean).length;
+
+test("one address gets so many links in an hour, whoever asks and however it is written; then again", async () => {
+  const email = someone();
+  const ask = (at: Date) => mayAskForLink(Math.random() < 0.5 ? email : email.toUpperCase(), from(), at);
+  const outcomes = await Promise.all(Array.from({ length: LINKS_PER_ADDRESS + 5 }, () => ask(NOW)));
+  expect(allowed(outcomes)).toBe(LINKS_PER_ADDRESS);
+  expect(await ask(later(59))).toBe(false);
+  expect(await ask(later(61))).toBe(true);
+  expect(await mayAskForLink(someone(), from(), NOW)).toBe(true);
+});
+
+test("one visitor asks for so many links in an hour, for whatever addresses, also many at once", async () => {
+  const visitor = from();
+  const outcomes = await Promise.all(Array.from({ length: LINKS_PER_CLIENT + 5 }, () => mayAskForLink(someone(), visitor, NOW)));
+  expect(allowed(outcomes)).toBe(LINKS_PER_CLIENT);
+  expect(await mayAskForLink(someone(), visitor, later(61))).toBe(true);
+});
+
+test("neither the email nor the network address is stored", async () => {
+  await mayAskForLink(someone(), from("203.0.113.77"), NOW);
+  const { data } = await db.from("sign_in_links").select().lt("at", "2002-01-01").throwOnError();
+  expect(data.length).toBeGreaterThan(0);
+  expect(JSON.stringify(data)).not.toMatch(/example|203\.0/);
+  for (const row of data) expect(row.address).toMatch(/^[0-9a-f]{64}$/);
+});
+
+test.each([
+  ["203.0.113.7", "203.0.113.7"], ["203.0.113.7, 10.0.0.1", "203.0.113.7"], ["::ffff:203.0.113.7", "203.0.113.7"],
+  ["2001:db8:1:2:3:4:5:6", "2001:db8:1:2"], ["2001:0DB8:0001::9", "2001:db8:1:0"], ["127.0.0.1", null], ["::1", null], ["", null],
+])("a visitor from %s counts as %s", (address, client) => {
+  expect(clientOf(new Headers({ "x-forwarded-for": address }))).toBe(client);
+});

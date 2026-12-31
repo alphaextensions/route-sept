@@ -103,6 +103,8 @@ test.each([
   { skipped: false, i3: null, t1: null },
   { skipped: false, i3: { seconds: 1, pauses: 0 }, t1: { seconds: 1, pauses: 0 } },
   { skipped: false, i3: { seconds: 45, pauses: 30 }, t1: { seconds: 90, pauses: 30 } },
+  // With the most extra time.
+  { skipped: false, i3: { seconds: 68, pauses: 30 }, t1: { seconds: 135, pauses: 30 } },
 ])("speaking: 204, with the numbers given to the service: %j", async (input) => {
   const response = await call("speaking", input);
   expect(response.status).toBe(204);
@@ -134,7 +136,7 @@ const wrong: [Name, unknown][] = [
     {},
     [],
     ...[
-      { ...answer, seconds: 46 },
+      { ...answer, seconds: 69 },
       { ...answer, seconds: 0 },
       { ...answer, seconds: 1.5 },
       { ...answer, seconds: "32" },
@@ -145,7 +147,7 @@ const wrong: [Name, unknown][] = [
       { seconds: 32 },
       32,
     ].map((i3) => ({ skipped: false, i3, t1: null })),
-    { skipped: false, i3: null, t1: { ...answer, seconds: 91 } },
+    { skipped: false, i3: null, t1: { ...answer, seconds: 136 } },
   ].map((body): [Name, unknown] => ["speaking", body]),
 ];
 test.each(wrong.map(([name, body], i) => ({ name, i, body })))("$name: 400 for wrong content $i", async ({ name, body }) => {

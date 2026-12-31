@@ -47,6 +47,30 @@ test("a session that has run out is renewed, for the page and for the browser", 
   expect(response.headers.get("x-middleware-request-cookie")).toContain("sb-auth-auth-token=");
 });
 
+test("the session is out of reach of scripts, and a flag that they can read says that there is one", async () => {
+  const fresh = { access_token: "d.e.f", refresh_token: "r2", token_type: "bearer", expires_in: 3600, expires_at: now() + 3600, user: { id: "u1" } };
+  fetch.mockResolvedValue(Response.json(fresh));
+  const cookies = (await visit(1)).headers.getSetCookie();
+  expect(cookies.find((cookie) => cookie.startsWith("sb-auth-auth-token="))).toMatch(/; HttpOnly/i);
+  const flag = cookies.find((cookie) => cookie.startsWith("signed-in=1"));
+  expect(flag).toBeDefined();
+  expect(flag).not.toMatch(/HttpOnly/i);
+  expect((await visit()).headers.getSetCookie()).toEqual([]);
+});
+
+test("only scripts with this visit's nonce run, and the page gets that nonce", async () => {
+  const [one, two] = [await visit(), await visit(undefined, "/nope")];
+  const policy = one.headers.get("content-security-policy")!;
+  const script = policy.split("; ").find((rule) => rule.startsWith("script-src"))!;
+  const nonce = script.match(/'nonce-([^']+)'/)![1];
+  expect(script).not.toMatch(/unsafe/);
+  expect(one.headers.get("x-middleware-request-x-nonce")).toBe(nonce);
+  expect(one.headers.get("x-middleware-request-content-security-policy")).toBe(policy);
+  for (const rule of ["default-src 'self'", "object-src 'none'", "base-uri 'none'", "form-action 'self'", "frame-ancestors 'none'"]) expect(policy).toContain(rule);
+  expect(two.headers.get("content-security-policy")).toContain("'nonce-");
+  expect(two.headers.get("content-security-policy")).not.toContain(nonce);
+});
+
 const sentTo = (response: Response) => response.headers.get("x-middleware-rewrite");
 const NOWHERE = "http://localhost:3100/not-here";
 /** The auth server's answer to "who is this?". */

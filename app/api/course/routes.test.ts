@@ -64,6 +64,11 @@ test("the learner's day may be the one before or after the server's", async () =
   for (const today of [day(-1), day(1)]) expect((await call("save", { ...input, today })).status).toBe(200);
 });
 
+test("a device with a wrong date saves all the same, on the server's day", async () => {
+  for (const today of [day(-2), day(2), "2019-01-01"]) expect((await call("save", { ...input, today })).status).toBe(200);
+  expect(service.saveStep.mock.calls.map(([, , , today]) => today)).toEqual([day(0), day(0), day(0)]);
+});
+
 test("starting again names the run it starts from", async () => {
   expect(await (await call("restart")).json()).toEqual({ run: 3 });
   expect(service.restartLesson.mock.calls).toEqual([["user-1", lesson, 2]]);
@@ -109,7 +114,7 @@ const wrong: [Name, unknown][] = [
   ...[
     ...[-1, 1.5, "3", null].map((step) => saveWith({ step })),
     ...[0, -1, 1.5, null].map((run) => saveWith({ run })),
-    ...[undefined, "2026-02-30", "today", day(-2), day(2), `${day(0)}T00:00:00Z`].map((today) => saveWith({ today })),
+    ...[undefined, "2026-02-30", "today", `${day(0)}T00:00:00Z`].map((today) => saveWith({ today })),
     saveWith({ done: "true" }),
     saveWith({ user: "user-2" }),
     ...[0, -1, 1.5, MAX_TRIES + 1, "1"].map((tries) => answers({ right: true, tries })),
@@ -120,8 +125,8 @@ const wrong: [Name, unknown][] = [
     null,
   ].map((body): [Name, unknown] => ["save", body]),
   ...[{}, { run: 0 }, { run: "2" }, { run: 1, step: 3 }].map((body): [Name, unknown] => ["restart", body]),
-  ...[{ body: "é".repeat(9_001) }, { rev: 0 }, { base: -1 }, { writer: "phone" }].map((changes): [Name, unknown] => ["work", { ...routes.work.body, ...changes }]),
-  ...[{ note: text }, { stepId: "c1" }, { stepId: "c1", note: "x".repeat(501) }, { stepId: "", note: "" }].map((body): [Name, unknown] => ["report", body]),
+  ...[{ body: "é".repeat(9_001) }, { rev: 0 }, { base: -1 }, { writer: "phone" }, { body: "a\0b" }, { body: "a\ud83d" }].map((changes): [Name, unknown] => ["work", { ...routes.work.body, ...changes }]),
+  ...[{ note: text }, { stepId: "c1" }, { stepId: "c1", note: "x".repeat(501) }, { stepId: "", note: "" }, { stepId: "c1", note: "a\0b" }, { stepId: "c1", note: "\ude00" }].map((body): [Name, unknown] => ["report", body]),
 ];
 test.each(wrong.map(([name, body], i) => ({ name, i, body })))("$name: 400 for wrong content $i", async ({ name, body }) => {
   await expectError(await call(name, body), 400, "INVALID");

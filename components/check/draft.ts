@@ -3,6 +3,7 @@ import type { Notice } from "@/components/test-runner/attempt-session";
 import { readObject, type KeyValue, type LearnerStorage } from "@/components/test-runner/learner-storage";
 import { createRetrier } from "@/components/test-runner/retrier";
 import type { Draft } from "@/lib/checks/types";
+import { storable } from "@/lib/storable";
 import type { CheckApi } from "./api";
 
 const PAUSE_MS = 1_000;
@@ -240,7 +241,9 @@ export function createDraft({
     follow,
     leave,
     look: () => void look(),
-    change(text: string) {
+    change(typed: string) {
+      // The server would refuse what it can't keep, and with it all that is written after it.
+      const text = storable(typed);
       if (state.done || state.submitting || text === state.text) return;
       refresh();
       keep({ text, rev: current.rev + 1, startedAt: current.startedAt ?? Date.now() });

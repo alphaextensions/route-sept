@@ -23,7 +23,7 @@ function form(fields: Record<string, string>) {
   for (const [name, value] of Object.entries({ learner: "user-1", today: day(0), ...fields })) data.set(name, value);
   return data;
 }
-const save = (fields: Record<string, string>) => saveMySettings({ testDate: "", dailyMinutes: "" }, form(fields));
+const save = (fields: Record<string, string>) => saveMySettings({ testDate: "", dailyMinutes: "", extraTime: "" }, form(fields));
 const remove = (fields: Record<string, string>) => deleteMyAccount({}, form(fields));
 
 let logged: ReturnType<typeof vi.spyOn>;
@@ -41,20 +41,20 @@ beforeEach(() => {
 });
 
 test("an exam date and daily minutes are saved for the signed-in learner", async () => {
-  expect(await save({ testDate: day(60), dailyMinutes: "45" })).toEqual({ testDate: day(60), dailyMinutes: "45", saved: true });
-  expect(mocks.saveSettings.mock.calls).toEqual([["user-1", { testDate: day(60), dailyMinutes: 45 }]]);
+  expect(await save({ testDate: day(60), dailyMinutes: "45", extraTime: "25" })).toEqual({ testDate: day(60), dailyMinutes: "45", extraTime: "25", saved: true });
+  expect(mocks.saveSettings.mock.calls).toEqual([["user-1", { testDate: day(60), dailyMinutes: 45, extraTime: 25 }]]);
 });
 
-test("both may be left empty", async () => {
+test("all may be left empty", async () => {
   expect(await save({ testDate: "" })).toMatchObject({ saved: true });
-  expect(mocks.saveSettings).toHaveBeenCalledWith("user-1", { testDate: null, dailyMinutes: null });
+  expect(mocks.saveSettings).toHaveBeenCalledWith("user-1", { testDate: null, dailyMinutes: null, extraTime: null });
 });
 
 test("today counts as the learner's own day; a date before it is refused, and what was typed stays", async () => {
   expect(await save({ testDate: day(-1), today: day(-1) })).toMatchObject({ saved: true });
   mocks.saveSettings.mockClear();
   const refused = await save({ testDate: day(-1), dailyMinutes: "30" });
-  expect(refused).toEqual({ testDate: day(-1), dailyMinutes: "30", dateError: "This day has already passed. Choose your next exam date, or leave it empty." });
+  expect(refused).toEqual({ testDate: day(-1), dailyMinutes: "30", extraTime: "", dateError: "This day has already passed. Choose your next exam date, or leave it empty." });
   // A page whose clock is wrong doesn't decide what is past.
   expect(await save({ testDate: day(-9), today: day(-9) })).toHaveProperty("dateError");
   expect(await save({ testDate: day(-9), today: "x" })).toHaveProperty("dateError");
@@ -75,6 +75,11 @@ test.each([
 
 test("minutes other than the four on the page are not taken", async () => {
   for (const dailyMinutes of ["20", "-15", "abc", "15.5"]) expect(await save({ dailyMinutes })).toHaveProperty("error");
+  expect(mocks.saveSettings).not.toHaveBeenCalled();
+});
+
+test("extra time other than the two on the page is not taken", async () => {
+  for (const extraTime of ["10", "100", "-25", "x"]) expect(await save({ extraTime })).toHaveProperty("error");
   expect(mocks.saveSettings).not.toHaveBeenCalled();
 });
 
@@ -100,7 +105,7 @@ test("an account is deleted only with the word typed, then signed out", async ()
   // Nothing tells a learner of the staff pages.
   expect(mocks.deleteCookie).not.toHaveBeenCalled();
   // Tells the next page, and only that one, whose work to take off the device.
-  expect(mocks.setCookie.mock.calls).toEqual([["deleted-account", "user-1", { path: "/account/deleted", maxAge: 300, sameSite: "lax" }]]);
+  expect(mocks.setCookie.mock.calls).toEqual([["deleted-account", "user-1", { path: "/account/deleted", maxAge: 300, sameSite: "lax", secure: false }]]);
 });
 
 test("what staff searched for goes with their account; who they are is asked before it is deleted", async () => {

@@ -1,6 +1,7 @@
 // Runs against the local Supabase: npm run test:db
 import { randomUUID } from "node:crypto";
 import { afterAll, beforeAll, beforeEach, expect, test, vi } from "vitest";
+import { saveSettings } from "@/lib/account/service";
 import { content, getItem } from "@/lib/content";
 import { createAdminClient } from "@/lib/supabase/admin";
 import {
@@ -62,6 +63,21 @@ async function saved(id: string) {
   return { position, rev };
 }
 const chosen = (result: AttemptResult, itemId: string) => result.review.find((item) => item.id === itemId)!.chosen;
+
+test("extra time from the account moves the deadline of the next test, and its result says so", async () => {
+  const usual = await start();
+  await saveSettings(a, { testDate: null, dailyMinutes: null, extraTime: 50 });
+  try {
+    expect(((await getAttempt(a, usual.id, at(30))) as AttemptView).deadlineAt).toBe(at(DEADLINE).toISOString());
+    const view = await start();
+    expect(view.deadlineAt).toBe(at(DEADLINE * 1.5).toISOString());
+    for (const { id } of [usual, view]) await finishAttempt(a, id, await answersTo(id, true), at(60));
+    expect(((await getAttempt(a, usual.id, at(70))) as AttemptResult).extraTime).toBeNull();
+    expect(((await getAttempt(a, view.id, at(70))) as AttemptResult).extraTime).toBe(50);
+  } finally {
+    await saveSettings(a, { testDate: null, dailyMinutes: null, extraTime: null });
+  }
+});
 
 test("a new attempt has the 12 questions, a server deadline and dealt options", async () => {
   const view = await start();
@@ -265,7 +281,8 @@ test("all right gives 12 of 12, points null, NCLC 10, with the review in display
   const { id, questions } = await start();
   const answers = await answersTo(id, true);
   const result = await finishAttempt(a, id, answers, at(60));
-  const { review, ...summary } = result;
+  const { review, extraTime, ...summary } = result;
+  expect(extraTime).toBeNull();
   expect(summary).toEqual({
     status: "finished", id, paper: "L", setKind: "short", finishedAt: at(60).toISOString(),
     correct: 12, total: 12, points: null, nclc: 10,
@@ -450,8 +467,8 @@ test("results are listed newest first, without running attempts or other learner
     const [older, newer] = [await start(user), await start(user)];
     await start(user);
     await finishAttempt(user, newer.id, await answersTo(newer.id, true), at(200));
-    const { review, ...summary } = await finishAttempt(user, older.id, [], at(100));
-    expect(review).toHaveLength(12);
+    const { review, extraTime, ...summary } = await finishAttempt(user, older.id, [], at(100));
+    expect([review.length, extraTime]).toEqual([12, null]);
     const { results: list, more } = await listResults(user);
     expect(more).toBe(false);
     expect(list.map(({ id }) => id)).toEqual([newer.id, older.id]);

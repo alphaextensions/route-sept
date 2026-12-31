@@ -1,8 +1,9 @@
 import { daysBetween } from "./review";
 
-/** Needing more lessons a week than this is tight, whatever time the learner has. */
-const TIGHT_PER_WEEK = 5;
-export const MINUTES_PER_LESSON = 30;
+/** Needing more minutes of lessons a week than this is tight, whatever time the learner has: five of half an hour. */
+const TIGHT_PER_WEEK = 150;
+/** A day, beside the lessons: about ten phrases. */
+export const REVIEW_MINUTES = 5;
 /** Until the learner says how many minutes a day they have. */
 export const USUAL_DAILY_MINUTES = 30;
 
@@ -26,14 +27,16 @@ export type Plan = {
    * In the last week this can be more than the lessons left.
    */
   perWeek: number | null;
+  /** The lessons and a daily review, for each day until the exam. Null like `perWeek`. */
+  minutesADay: number | null;
 };
 
 /**
  * What to do today. `now` is today and `testDate` the exam, both as YYYY-MM-DD in the learner's calendar.
- * `lessonOrder` holds written lessons only: the others would count as locked.
+ * `lessons` holds written ones only, in order: the others would count as locked. `minutes`: what is left of each.
  */
-export function today({ lessonOrder, done, open, dueCards, testDate, dailyMinutes, now }: {
-  lessonOrder: string[];
+export function today({ lessons, done, open, dueCards, testDate, dailyMinutes, now }: {
+  lessons: { id: string; minutes: number }[];
   done: Set<string>;
   open: (id: string) => boolean;
   dueCards: number;
@@ -41,17 +44,18 @@ export function today({ lessonOrder, done, open, dueCards, testDate, dailyMinute
   dailyMinutes: number | null;
   now: string;
 }): Plan {
-  const undone = lessonOrder.filter((id) => !done.has(id));
-  const left = undone.filter(open);
+  const undone = lessons.filter(({ id }) => !done.has(id));
+  const left = undone.filter(({ id }) => open(id));
   const lockedLeft = undone.length - left.length;
-  const plan = { next: left[0] ?? null, reviews: dueCards, lessonsLeft: left.length, lockedLeft };
-  if (testDate === null) return { ...plan, pace: "none", daysLeft: null, perWeek: null };
+  const plan = { next: left[0]?.id ?? null, reviews: dueCards, lessonsLeft: left.length, lockedLeft };
+  if (testDate === null) return { ...plan, pace: "none", daysLeft: null, perWeek: null, minutesADay: null };
   const daysLeft = daysBetween(now, testDate);
-  if (daysLeft < 0) return { ...plan, pace: "past", daysLeft: null, perWeek: null };
-  if (!left.length && lockedLeft) return { ...plan, pace: "none", daysLeft, perWeek: null };
+  if (daysLeft < 0) return { ...plan, pace: "past", daysLeft: null, perWeek: null, minutesADay: null };
+  if (!left.length && lockedLeft) return { ...plan, pace: "none", daysLeft, perWeek: null, minutesADay: null };
 
-  const needed = (left.length * 7) / Math.max(daysLeft, 1);
-  const possible = ((dailyMinutes ?? USUAL_DAILY_MINUTES) * 7) / MINUTES_PER_LESSON;
-  const pace = needed > TIGHT_PER_WEEK ? "tight" : needed <= possible / 2 ? "ahead" : "on-track";
-  return { ...plan, pace, daysLeft, perWeek: Math.ceil(needed) };
+  const days = Math.max(daysLeft, 1);
+  const daily = left.reduce((sum, { minutes }) => sum + minutes, 0) / days;
+  const minutesADay = daily && daily + REVIEW_MINUTES;
+  const pace = daily * 7 > TIGHT_PER_WEEK ? "tight" : minutesADay <= (dailyMinutes ?? USUAL_DAILY_MINUTES) / 2 ? "ahead" : "on-track";
+  return { ...plan, pace, daysLeft, perWeek: Math.ceil((left.length * 7) / days), minutesADay };
 }

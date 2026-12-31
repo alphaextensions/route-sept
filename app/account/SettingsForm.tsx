@@ -3,16 +3,17 @@
 import { startTransition, useActionState, useEffect, useRef } from "react";
 import { localDay } from "@/components/course/api";
 import { DAILY_MINUTES } from "@/lib/account/settings";
+import { EXTRA_TIMES } from "@/lib/exam/extra-time";
 import { saveMySettings, type SettingsState } from "./actions";
 
-export function SettingsForm({ learner, testDate, dailyMinutes }: { learner: string } & Pick<SettingsState, "testDate" | "dailyMinutes">) {
+export function SettingsForm({ learner, testDate, dailyMinutes, extraTime }: { learner: string } & Pick<SettingsState, "testDate" | "dailyMinutes" | "extraTime">) {
   const [state, action, pending] = useActionState<SettingsState, FormData>(
     (previous, form) => {
       // The server can't know which day it is for the learner.
       form.set("today", localDay());
       return saveMySettings(previous, form);
     },
-    { testDate, dailyMinutes },
+    { testDate, dailyMinutes, extraTime },
   );
   const date = useRef<HTMLInputElement>(null);
   useEffect(() => {
@@ -74,9 +75,28 @@ export function SettingsForm({ learner, testDate, dailyMinutes }: { learner: str
           ))}
         </div>
       </fieldset>
+      <fieldset id="extra-time" className="grid scroll-mt-6 gap-2">
+        <legend className="font-bold">Extra time in timed tests</legend>
+        <p className="text-muted">
+          For anyone who needs longer to read, write or listen, for example with a screen reader or with dyslexia. It applies to every clock
+          that you start from then on: the initial test, the listening test and the mock exams. For the real exam, ask your test centre about
+          extra time before you register.
+        </p>
+        <div className="mt-1 grid gap-3 sm:grid-cols-3">
+          {["", ...EXTRA_TIMES.map(String)].map((extra) => (
+            <label
+              key={extra}
+              className="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border-2 border-control px-4 font-bold hover:bg-soft has-checked:border-spruce has-checked:bg-soft"
+            >
+              <input type="radio" name="extraTime" value={extra} defaultChecked={state.extraTime === extra} className="size-5 accent-spruce" />
+              {extra ? `${extra}% more` : "Off"}
+            </label>
+          ))}
+        </div>
+      </fieldset>
       {/* Above the button: below it, the bar at the bottom of a phone would hide them. */}
       <p role="status" className="note empty:sr-only">
-        {!pending && state.saved && "Saved. Your daily page uses it from now on."}
+        {!pending && state.saved && "Saved. Your daily page and your next timed tests use it from now on."}
       </p>
       {state.error && (
         <p role="alert" className="note">

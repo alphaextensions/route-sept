@@ -13,7 +13,8 @@ const NOW = new Date();
 const later = (days: number) => new Date(NOW.getTime() + days * 86_400_000);
 /** Others use this database too, so everything here is found by names that only this file has. */
 const mark = `admin-${randomUUID().slice(0, 8)}`;
-const LESSON = `${mark}-lesson`;
+/** Like the ids of lessons, which begin with "m": a mock exam is no lesson. */
+const LESSON = `m-${mark}`;
 const SECRET = "Texte privé de l'apprenant";
 
 const made: string[] = [];
@@ -39,6 +40,7 @@ beforeAll(async () => {
       user_id: ann, lesson_id: LESSON, step: 9, first_right: 1, marked: 2, done_at: NOW.toISOString(), updated_at: later(-1).toISOString(),
       answers: { c1: { right: true, tries: 1 }, c2: { right: true, tries: 2 } },
     },
+    { user_id: ann, lesson_id: "x01-reading", step: 39, first_right: 1, marked: 2, done_at: later(-1).toISOString(), updated_at: later(-1).toISOString(), answers: {} },
     { user_id: ben, lesson_id: LESSON, step: 2, updated_at: later(-20).toISOString(), answers: { c1: { right: false, tries: 1 } } },
   ]).throwOnError();
   await db.from("lesson_work").insert({

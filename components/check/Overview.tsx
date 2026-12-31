@@ -45,7 +45,7 @@ export function Overview({
       )}
       <div className="panel flex flex-col gap-6 p-6 sm:p-10">
         <h1 className="text-4xl sm:text-5xl">Initial test</h1>
-        <p className="text-lg">Four parts, about 25 minutes. Stop after any part and carry on later, on any device.</p>
+        <p className="text-lg">Four parts, about {Object.values(minutes).reduce((sum, part) => sum + part, 0)} minutes. Stop after any part and carry on later, on any device.</p>
         <ol className="grid">
           {PARTS.map((part, i) => {
             const state = stateOf(part, current, started);

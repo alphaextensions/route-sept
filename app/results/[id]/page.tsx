@@ -9,6 +9,7 @@ import { RepeatTest } from "@/components/results/RepeatTest";
 import { getAttempt } from "@/lib/attempts/service";
 import type { AttemptResult } from "@/lib/attempts/types";
 import { requireUser } from "@/lib/auth";
+import type { ExtraTime } from "@/lib/exam/extra-time";
 import { byBand } from "@/lib/exam/gaps";
 import { bandText, roughBand } from "@/lib/exam/rough-level";
 
@@ -45,7 +46,7 @@ export default async function ResultPage({ params, searchParams }: PageProps<"/r
           <Dial needles={[{ name: "Listening", level: nclc, colour: "var(--listening)" }]} className="max-w-72 max-sm:mx-auto" />
           <p className="text-muted sm:col-span-2">
             This is an estimate, not an official score. Twelve questions give only a hint of your level. Harder
-            questions count for more.
+            questions count for more.<WithExtra extra={attempt.extraTime} />
           </p>
         </div>
       </div>
@@ -62,6 +63,9 @@ export default async function ResultPage({ params, searchParams }: PageProps<"/r
   );
 }
 
+/** The result means a little less for the exam itself when there was more time. */
+const WithExtra = ({ extra }: { extra: ExtraTime }) => extra && ` You had ${extra}% extra time.`;
+
 /** The listening or reading part of an initial test. */
 function LevelResult({ attempt }: { attempt: AttemptResult }) {
   return (
@@ -73,7 +77,7 @@ function LevelResult({ attempt }: { attempt: AttemptResult }) {
           {attempt.correct} of {attempt.total}
         </h1>
         <p className="mt-2 text-xl font-bold">Rough level: {bandText[roughBand(attempt.correct)]}</p>
-        <p className="mt-4 text-muted">Six questions give only a rough idea of your level.</p>
+        <p className="mt-4 text-muted">Six questions give only a rough idea of your level.<WithExtra extra={attempt.extraTime} /></p>
       </div>
       <Explanations review={attempt.review} />
       <div className="border-t border-line pt-8">

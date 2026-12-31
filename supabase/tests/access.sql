@@ -43,10 +43,6 @@ end $$;
 -- Still the server, as B, who is staff: nothing is done at a time that is missing, or for a missing yes or no.
 do $$ declare q text; b text := $q$'00000000-0000-0000-0000-00000000000b'$q$; begin
   foreach q in array array[
-    format('staff_end_premium(%s,%s,null)', b, b),
-    format('staff_answer_request(%s,%s,null,null)', b, b),
-    format('staff_answer_request(%s,%s,now() + interval ''1 year'',null)', b, b),
-    format('staff_resolve_report(%s,(select id from problem_reports where user_id = %s),null)', b, b),
     format('staff_end_premium(%s,%s,'''',gen_random_uuid(),null)', b, b),
     format('staff_answer_request(%s,%s,false,null,'''',gen_random_uuid(),null)', b, b),
     format('staff_resolve_report(%s,(select id from problem_reports where user_id = %s),'''',gen_random_uuid(),null)', b, b),
@@ -74,7 +70,7 @@ do $$ declare t text; c text; begin
   assert (select count(*) from drafts) = 1 and (select count(*) from usage_daily) = 1 and (select count(*) from official_results) = 1, 'owner sees own drafts, usage and official results';
   assert (select array_agg(id) from checks) = '{30000000-0000-0000-0000-000000000001}', 'owner sees exactly their own initial test';
   assert (select count(*) from lesson_progress) = 1 and (select count(*) from lesson_work) = 1 and (select count(*) from review_cards) = 1 and (select count(*) from access_requests) = 1, 'owner sees own course rows';
-  foreach t in array array['staff','admin_audit','problem_reports','staff_used_forms'] loop
+  foreach t in array array['staff','admin_audit','problem_reports','staff_used_forms','sign_in_links'] loop
     assert chk.fails(format('select from %I', t)), 'even staff cannot read in the browser: ' || t;
   end loop;
   foreach t in array array['lesson_progress','lesson_work','review_cards','access_requests','staff','admin_audit','problem_reports','staff_used_forms'] loop
@@ -87,10 +83,6 @@ do $$ declare t text; c text; begin
   assert chk.fails($q$select save_lesson('00000000-0000-0000-0000-00000000000b','m01-l1',1,1,'{}',true,'{}','[]','2026-03-01',now())$q$), 'the owner cannot call save_lesson';
   assert chk.fails($q$select save_lesson_work('00000000-0000-0000-0000-00000000000b','m01-l1','w1','x',1,0,gen_random_uuid(),now())$q$), 'the owner cannot call save_lesson_work';
   assert chk.fails($q$select restart_lesson('00000000-0000-0000-0000-00000000000b','m01-l1',1,now())$q$), 'the owner cannot call restart_lesson';
-  assert chk.fails($q$select staff_give_premium('00000000-0000-0000-0000-00000000000b','00000000-0000-0000-0000-00000000000b',now() + interval '1 year',now())$q$), 'even staff cannot call staff_give_premium in the browser';
-  assert chk.fails($q$select staff_end_premium('00000000-0000-0000-0000-00000000000b','00000000-0000-0000-0000-00000000000b',now())$q$), 'even staff cannot call staff_end_premium in the browser';
-  assert chk.fails($q$select staff_answer_request('00000000-0000-0000-0000-00000000000b','00000000-0000-0000-0000-00000000000b',null,now())$q$), 'even staff cannot call staff_answer_request in the browser';
-  assert chk.fails($q$select staff_resolve_report('00000000-0000-0000-0000-00000000000b',1,now())$q$), 'even staff cannot call staff_resolve_report in the browser';
   assert chk.fails($q$select report_problem('00000000-0000-0000-0000-00000000000b','m01-l1','c1',null,now(),10)$q$), 'the owner cannot call report_problem';
   assert chk.fails($q$select admin_overview(now())$q$), 'even staff cannot call admin_overview in the browser';
   assert chk.fails($q$select admin_learners('','all',1,0,now())$q$), 'even staff cannot call admin_learners in the browser';
@@ -102,11 +94,17 @@ do $$ declare t text; c text; begin
   assert chk.fails($q$select premium_at(now())$q$), 'even staff cannot call premium_at in the browser';
   assert chk.fails($q$select staff_note('x')$q$), 'even staff cannot call staff_note in the browser';
   assert chk.fails($q$select staff_form_used(gen_random_uuid())$q$), 'even staff cannot call staff_form_used in the browser';
-  assert chk.fails($q$select staff_give_premium('00000000-0000-0000-0000-00000000000b','00000000-0000-0000-0000-00000000000b',now() + interval '1 year','',gen_random_uuid(),now())$q$), 'even staff cannot call staff_give_premium with a note in the browser';
-  assert chk.fails($q$select staff_end_premium('00000000-0000-0000-0000-00000000000b','00000000-0000-0000-0000-00000000000b','',gen_random_uuid(),now())$q$), 'even staff cannot call staff_end_premium with a note in the browser';
-  assert chk.fails($q$select staff_answer_request('00000000-0000-0000-0000-00000000000b','00000000-0000-0000-0000-00000000000b',false,null,'',gen_random_uuid(),now())$q$), 'even staff cannot call staff_answer_request with a note in the browser';
-  assert chk.fails($q$select staff_resolve_report('00000000-0000-0000-0000-00000000000b',1,'',gen_random_uuid(),now())$q$), 'even staff cannot call staff_resolve_report with a note in the browser';
+  assert chk.fails($q$select staff_give_premium('00000000-0000-0000-0000-00000000000b','00000000-0000-0000-0000-00000000000b',now() + interval '1 year','',gen_random_uuid(),now())$q$), 'even staff cannot call staff_give_premium in the browser';
+  assert chk.fails($q$select staff_end_premium('00000000-0000-0000-0000-00000000000b','00000000-0000-0000-0000-00000000000b','',gen_random_uuid(),now())$q$), 'even staff cannot call staff_end_premium in the browser';
+  assert chk.fails($q$select staff_answer_request('00000000-0000-0000-0000-00000000000b','00000000-0000-0000-0000-00000000000b',false,null,'',gen_random_uuid(),now())$q$), 'even staff cannot call staff_answer_request in the browser';
+  assert chk.fails($q$select staff_resolve_report('00000000-0000-0000-0000-00000000000b',1,'',gen_random_uuid(),now())$q$), 'even staff cannot call staff_resolve_report in the browser';
   assert chk.fails($q$select staff_remove_note('00000000-0000-0000-0000-00000000000b',1,now())$q$), 'even staff cannot call staff_remove_note in the browser';
+  assert (select array_agg(note) from access_requests) = '{Please}' and chk.fails('select handled_by from access_requests'), 'the owner reads their request, but not who answered it';
+  assert chk.fails($q$insert into drafts (task_id,body) values ('A1','Bonjour')$q$), 'cannot write a draft past the server';
+  assert chk.fails($q$update drafts set body = 'x'$q$) and chk.fails('delete from drafts'), 'cannot change a draft past the server';
+  assert chk.fails($q$insert into official_results (taken_on,listening,reading,writing,speaking) values ('2026-01-15',458,453,10,10)$q$) and chk.fails('delete from official_results'), 'cannot write official results past the server';
+  assert chk.fails($q$update profiles set extra_time = 50$q$), 'more time is saved by the server alone';
+  assert chk.fails($q$select take_sign_in_link('a','c',now(),5,5)$q$), 'the owner cannot call take_sign_in_link';
   assert chk.fails($q$select request_access('00000000-0000-0000-0000-00000000000b',null,null,now(),0)$q$), 'the owner cannot call request_access';
   assert chk.fails($q$select set_staff_by_script('00000000-0000-0000-0000-00000000000b',true)$q$), 'even staff cannot call set_staff_by_script in the browser';
   assert chk.fails($q$insert into checks (user_id) values ('00000000-0000-0000-0000-00000000000b')$q$), 'cannot insert an initial test';
@@ -141,7 +139,6 @@ do $$ declare n bigint; begin
   assert n = 1, 'can change exactly their own profile';
   assert chk.fails($q$update profiles set created_at = now()$q$), 'cannot change a profile column outside the granted five';
   assert chk.fails($q$update profiles set id = '00000000-0000-0000-0000-00000000000b'$q$), 'cannot change a profile id';
-  insert into drafts (task_id, body) values ('A1','Bonjour');
   assert chk.fails($q$insert into entitlements (user_id,product,expires_at) values ('00000000-0000-0000-0000-00000000000a','course',now())$q$), 'cannot grant own access';
   assert chk.fails($q$update attempts set points = 699$q$), 'cannot change a score';
   assert chk.fails($q$update usage_daily set used = 0$q$), 'cannot reset quota';
@@ -164,10 +161,6 @@ do $$ declare t text; begin
   assert chk.fails($q$select save_lesson('00000000-0000-0000-0000-00000000000b','m01-l1',1,1,'{}',true,'{}','[]','2026-03-01',now())$q$), 'a signed-out visitor cannot call save_lesson';
   assert chk.fails($q$select save_lesson_work('00000000-0000-0000-0000-00000000000b','m01-l1','w1','x',1,0,gen_random_uuid(),now())$q$), 'a signed-out visitor cannot call save_lesson_work';
   assert chk.fails($q$select restart_lesson('00000000-0000-0000-0000-00000000000b','m01-l1',1,now())$q$), 'a signed-out visitor cannot call restart_lesson';
-  assert chk.fails($q$select staff_give_premium('00000000-0000-0000-0000-00000000000b','00000000-0000-0000-0000-00000000000b',now() + interval '1 year',now())$q$), 'a signed-out visitor cannot call staff_give_premium';
-  assert chk.fails($q$select staff_end_premium('00000000-0000-0000-0000-00000000000b','00000000-0000-0000-0000-00000000000b',now())$q$), 'a signed-out visitor cannot call staff_end_premium';
-  assert chk.fails($q$select staff_answer_request('00000000-0000-0000-0000-00000000000b','00000000-0000-0000-0000-00000000000b',null,now())$q$), 'a signed-out visitor cannot call staff_answer_request';
-  assert chk.fails($q$select staff_resolve_report('00000000-0000-0000-0000-00000000000b',1,now())$q$), 'a signed-out visitor cannot call staff_resolve_report';
   assert chk.fails($q$select report_problem('00000000-0000-0000-0000-00000000000b','m01-l1','c1',null,now(),10)$q$), 'a signed-out visitor cannot call report_problem';
   assert chk.fails($q$select admin_overview(now())$q$), 'a signed-out visitor cannot call admin_overview';
   assert chk.fails($q$select admin_learners('','all',1,0,now())$q$), 'a signed-out visitor cannot call admin_learners';
@@ -179,11 +172,12 @@ do $$ declare t text; begin
   assert chk.fails($q$select premium_at(now())$q$), 'a signed-out visitor cannot call premium_at';
   assert chk.fails($q$select staff_note('x')$q$), 'a signed-out visitor cannot call staff_note';
   assert chk.fails($q$select staff_form_used(gen_random_uuid())$q$), 'a signed-out visitor cannot call staff_form_used';
-  assert chk.fails($q$select staff_give_premium('00000000-0000-0000-0000-00000000000b','00000000-0000-0000-0000-00000000000b',now() + interval '1 year','',gen_random_uuid(),now())$q$), 'a signed-out visitor cannot call staff_give_premium with a note';
-  assert chk.fails($q$select staff_end_premium('00000000-0000-0000-0000-00000000000b','00000000-0000-0000-0000-00000000000b','',gen_random_uuid(),now())$q$), 'a signed-out visitor cannot call staff_end_premium with a note';
-  assert chk.fails($q$select staff_answer_request('00000000-0000-0000-0000-00000000000b','00000000-0000-0000-0000-00000000000b',false,null,'',gen_random_uuid(),now())$q$), 'a signed-out visitor cannot call staff_answer_request with a note';
-  assert chk.fails($q$select staff_resolve_report('00000000-0000-0000-0000-00000000000b',1,'',gen_random_uuid(),now())$q$), 'a signed-out visitor cannot call staff_resolve_report with a note';
+  assert chk.fails($q$select staff_give_premium('00000000-0000-0000-0000-00000000000b','00000000-0000-0000-0000-00000000000b',now() + interval '1 year','',gen_random_uuid(),now())$q$), 'a signed-out visitor cannot call staff_give_premium';
+  assert chk.fails($q$select staff_end_premium('00000000-0000-0000-0000-00000000000b','00000000-0000-0000-0000-00000000000b','',gen_random_uuid(),now())$q$), 'a signed-out visitor cannot call staff_end_premium';
+  assert chk.fails($q$select staff_answer_request('00000000-0000-0000-0000-00000000000b','00000000-0000-0000-0000-00000000000b',false,null,'',gen_random_uuid(),now())$q$), 'a signed-out visitor cannot call staff_answer_request';
+  assert chk.fails($q$select staff_resolve_report('00000000-0000-0000-0000-00000000000b',1,'',gen_random_uuid(),now())$q$), 'a signed-out visitor cannot call staff_resolve_report';
   assert chk.fails($q$select staff_remove_note('00000000-0000-0000-0000-00000000000b',1,now())$q$), 'a signed-out visitor cannot call staff_remove_note';
+  assert chk.fails($q$select take_sign_in_link('a','c',now(),5,5)$q$), 'a signed-out visitor cannot call take_sign_in_link';
   assert chk.fails($q$select request_access('00000000-0000-0000-0000-00000000000b',null,null,now(),0)$q$), 'a signed-out visitor cannot call request_access';
   assert chk.fails($q$select set_staff_by_script('00000000-0000-0000-0000-00000000000b',true)$q$), 'a signed-out visitor cannot call set_staff_by_script';
 end $$;
@@ -209,7 +203,7 @@ do $$ declare found text; begin
     select c.relname || '.' || t.attname || ':' || a.privilege_type from pg_class c join pg_attribute t on t.attrelid = c.oid, aclexplode(t.attacl) a
       where c.relnamespace = 'public'::regnamespace and a.grantee in (0, 'authenticated'::regrole)
   ) grants;
-  assert found = 'access_requests:SELECT attempts:SELECT checks:SELECT drafts:DELETE drafts:INSERT drafts:SELECT drafts:UPDATE entitlements:SELECT feedback:SELECT lesson_progress:SELECT lesson_work:SELECT official_results:DELETE official_results:INSERT official_results:SELECT profiles.display_name:UPDATE profiles.exam:UPDATE profiles.target_nclc:UPDATE profiles.test_date:UPDATE profiles.ui_lang:UPDATE profiles:SELECT responses:SELECT review_cards:SELECT submissions:SELECT usage_daily:SELECT',
+  assert found = 'access_requests.created_at:SELECT access_requests.handled_at:SELECT access_requests.note:SELECT access_requests.user_id:SELECT attempts:SELECT checks:SELECT drafts:SELECT entitlements:SELECT feedback:SELECT lesson_progress:SELECT lesson_work:SELECT official_results:SELECT profiles.display_name:UPDATE profiles.exam:UPDATE profiles.target_nclc:UPDATE profiles.test_date:UPDATE profiles.ui_lang:UPDATE profiles:SELECT responses:SELECT review_cards:SELECT submissions:SELECT usage_daily:SELECT',
     'grants of authenticated differ from the expected list: ' || found;
 end $$;
 

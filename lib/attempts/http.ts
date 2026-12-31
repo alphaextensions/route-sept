@@ -19,11 +19,20 @@ function send(status: number, body?: unknown): Response {
   return body === undefined ? new Response(null, { status: 204, headers }) : Response.json(body, { status, headers });
 }
 
+/** Whether one of our own pages sent this. Something that is no browser may say nothing about it: it has no visitor's cookies to misuse. */
+function fromThisSite({ headers }: Request): boolean {
+  const site = headers.get("sec-fetch-site");
+  if (site) return site === "same-origin";
+  const origin = headers.get("origin");
+  return origin === null || URL.parse(origin)?.host === (headers.get("x-forwarded-host") ?? headers.get("host"));
+}
+
 /**
  * Runs `work` for the signed-in user and sends what it returns, or `{ error: code }`. A page says which
  * learner it was made for: someone else may have signed in since, in another tab.
  */
 export async function respond(request: Request, work: (userId: string) => Promise<unknown>): Promise<Response> {
+  if (request.method !== "GET" && !fromThisSite(request)) return send(403, { error: "OTHER_SITE" });
   let user;
   try {
     user = await apiUser();

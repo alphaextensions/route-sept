@@ -1,5 +1,6 @@
 import type { Draft, DraftInput } from "@/lib/checks/types";
 import { ApiError, createRequest } from "@/components/test-runner/api";
+import { storable } from "@/lib/storable";
 import type { Progress, StepInput } from "@/lib/course/progress";
 import type { SessionApi } from "./lesson-session";
 
@@ -39,7 +40,7 @@ export function createCourseApi(userId: string, lessonId: string) {
     },
     /** "open": the learner has an open report about this step already, so nothing was added. */
     async report(stepId: string, note: string): Promise<"ok" | "open"> {
-      const { outcome } = (await request("POST", `${path}/report`, { stepId, note })).json;
+      const { outcome } = (await request("POST", `${path}/report`, { stepId, note: storable(note) })).json;
       if (outcome !== "ok" && outcome !== "open") throw new ApiError("unreachable");
       return outcome;
     },

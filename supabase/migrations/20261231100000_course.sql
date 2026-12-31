@@ -217,86 +217,6 @@ begin
   return jsonb_build_object('body', w.body, 'rev', w.rev, 'writer', w.writer, 'conflict', w.writer <> p_writer);
 end $$;
 
--- What staff do. Each function changes the data and records it in admin_audit together, or does neither.
--- They return 'ok', 'finished' (nothing was left to change, so nothing is recorded) or 'missing' (also when p_staff isn't
--- staff). The row in staff is locked, so that someone removed at the same moment has either acted before that or not at all.
-
--- Gives the course from now until p_until. 'finished' when the learner has it that long already.
-create function public.staff_give_premium(p_staff uuid, p_user uuid, p_until timestamptz, p_now timestamptz) returns text
-language plpgsql set search_path = public, pg_temp as $$
-begin
-  if p_until is null or p_now is null or p_until <= p_now then
-    raise exception 'bad value' using errcode = 'invalid_parameter_value';
-  end if;
-  perform from staff where user_id = p_staff for share;
-  if not found then return 'missing'; end if;
-  -- One at a time for each learner, so that a double click gives access once.
-  perform from profiles where id = p_user for update;
-  if not found then return 'missing'; end if;
-  insert into entitlements (user_id, product, starts_at, expires_at)
-    select p_user, 'course', p_now, p_until where not exists (
-      select from entitlements where user_id = p_user and product = 'course' and revoked_at is null
-        and starts_at <= p_now and expires_at >= p_until
-    );
-  if not found then return 'finished'; end if;
-  insert into admin_audit (staff_id, action, target_user, detail)
-    values (p_staff, 'premium.give', p_user, jsonb_build_object('until', p_until));
-  return 'ok';
-end $$;
-
--- Ends the course now, along with any access that would start later.
-create function public.staff_end_premium(p_staff uuid, p_user uuid, p_now timestamptz) returns text
-language plpgsql set search_path = public, pg_temp as $$
-begin
-  perform from staff where user_id = p_staff for share;
-  if not found then return 'missing'; end if;
-  perform from profiles where id = p_user for update;
-  if not found then return 'missing'; end if;
-  update entitlements set revoked_at = p_now
-    where user_id = p_user and product = 'course' and revoked_at is null and expires_at > p_now;
-  if not found then return 'finished'; end if;
-  insert into admin_audit (staff_id, action, target_user) values (p_staff, 'premium.end', p_user);
-  return 'ok';
-end $$;
-
--- Answers a request for access: grants the course until p_until, or declines when that is null.
-create function public.staff_answer_request(p_staff uuid, p_user uuid, p_until timestamptz, p_now timestamptz) returns text
-language plpgsql set search_path = public, pg_temp as $$
-declare v access_requests;
-begin
-  if p_until <= p_now then raise exception 'bad value' using errcode = 'invalid_parameter_value'; end if;
-  perform from staff where user_id = p_staff for share;
-  if not found then return 'missing'; end if;
-  perform from profiles where id = p_user for update;
-  select * into v from access_requests where user_id = p_user for update;
-  if not found then return 'missing'; end if;
-  if v.handled_at is not null then return 'finished'; end if;
-  update access_requests set handled_at = p_now, handled_by = p_staff where user_id = p_user;
-  if p_until is not null then
-    insert into entitlements (user_id, product, starts_at, expires_at) values (p_user, 'course', p_now, p_until);
-  end if;
-  insert into admin_audit (staff_id, action, target_user, detail) values (
-    p_staff, case when p_until is null then 'request.decline' else 'request.grant' end, p_user,
-    case when p_until is null then '{}' else jsonb_build_object('until', p_until) end
-  );
-  return 'ok';
-end $$;
-
-create function public.staff_resolve_report(p_staff uuid, p_report bigint, p_now timestamptz) returns text
-language plpgsql set search_path = public, pg_temp as $$
-declare v problem_reports;
-begin
-  perform from staff where user_id = p_staff for share;
-  if not found then return 'missing'; end if;
-  select * into v from problem_reports where id = p_report for update;
-  if not found then return 'missing'; end if;
-  if v.resolved_at is not null then return 'finished'; end if;
-  update problem_reports set resolved_at = p_now where id = p_report;
-  insert into admin_audit (staff_id, action, target_user, detail)
-    values (p_staff, 'report.resolve', v.user_id, jsonb_build_object('report', p_report));
-  return 'ok';
-end $$;
-
 -- For scripts/staff.ts, which no staff member runs from the site: the record names the script instead.
 create function public.set_staff_by_script(p_user uuid, p_staff boolean) returns text
 language plpgsql set search_path = public, pg_temp as $$
@@ -316,19 +236,11 @@ revoke all on function
   public.save_lesson(uuid, text, int, int, jsonb, boolean, text[], jsonb, date, timestamptz),
   public.restart_lesson(uuid, text, int, timestamptz),
   public.save_lesson_work(uuid, text, text, text, int, int, uuid, timestamptz),
-  public.staff_give_premium(uuid, uuid, timestamptz, timestamptz),
-  public.staff_end_premium(uuid, uuid, timestamptz),
-  public.staff_answer_request(uuid, uuid, timestamptz, timestamptz),
-  public.staff_resolve_report(uuid, bigint, timestamptz),
   public.set_staff_by_script(uuid, boolean)
   from public, anon, authenticated;
 grant execute on function
   public.save_lesson(uuid, text, int, int, jsonb, boolean, text[], jsonb, date, timestamptz),
   public.restart_lesson(uuid, text, int, timestamptz),
   public.save_lesson_work(uuid, text, text, text, int, int, uuid, timestamptz),
-  public.staff_give_premium(uuid, uuid, timestamptz, timestamptz),
-  public.staff_end_premium(uuid, uuid, timestamptz),
-  public.staff_answer_request(uuid, uuid, timestamptz, timestamptz),
-  public.staff_resolve_report(uuid, bigint, timestamptz),
   public.set_staff_by_script(uuid, boolean)
   to service_role;

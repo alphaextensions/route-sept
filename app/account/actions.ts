@@ -8,22 +8,31 @@ import { DAILY_MINUTES, DELETE_WORD, DELETED_COOKIE, DELETED_PATH } from "@/lib/
 import { forgetSearch, maySearch } from "@/lib/admin/search";
 import { requireUser } from "@/lib/auth";
 import { nearDays } from "@/lib/course/review";
+import { EXTRA_TIMES } from "@/lib/exam/extra-time";
 import { logFault } from "@/lib/log";
+import { cookieOptions } from "@/lib/supabase/cookie-options";
 import { createClient } from "@/lib/supabase/server";
 
 /** What the form holds, and what came of it. */
-export type SettingsState = { testDate: string; dailyMinutes: string; saved?: true; dateError?: string; error?: string };
+export type SettingsState = { testDate: string; dailyMinutes: string; extraTime: string; saved?: true; dateError?: string; error?: string };
 export type DeleteState = { wordError?: string; error?: string };
 
 const OTHER_ACCOUNT = "Another account is signed in now. Load the page again, then try once more.";
 
 export async function saveMySettings(_previous: SettingsState, form: FormData): Promise<SettingsState> {
   const user = await requireUser();
-  const typed = { testDate: String(form.get("testDate") ?? ""), dailyMinutes: String(form.get("dailyMinutes") ?? "") };
+  const typed = {
+    testDate: String(form.get("testDate") ?? ""),
+    dailyMinutes: String(form.get("dailyMinutes") ?? ""),
+    extraTime: String(form.get("extraTime") ?? ""),
+  };
   // Someone else may have signed in since, in another tab.
   if (form.get("learner") !== user.id) return { ...typed, error: OTHER_ACCOUNT };
   const minutes = DAILY_MINUTES.find((choice) => String(choice) === typed.dailyMinutes) ?? null;
   if (typed.dailyMinutes && minutes === null) return { ...typed, error: "Choose 15, 30, 45 or 60 minutes." };
+
+  const extra = EXTRA_TIMES.find((choice) => String(choice) === typed.extraTime) ?? null;
+  if (typed.extraTime && extra === null) return { ...typed, error: "Choose no extra time, 25% or 50%." };
 
   const near = nearDays();
   const today = near.find((day) => day === form.get("today")) ?? near[1];
@@ -33,7 +42,7 @@ export async function saveMySettings(_previous: SettingsState, form: FormData): 
       // The stored date may have passed since. That is no reason to refuse a change of the minutes.
       if (dateError && typed.testDate !== (await getSettings(user.id)).testDate) return { ...typed, dateError };
     }
-    await saveSettings(user.id, { testDate: typed.testDate || null, dailyMinutes: minutes });
+    await saveSettings(user.id, { testDate: typed.testDate || null, dailyMinutes: minutes, extraTime: extra });
   } catch (error) {
     logFault("Settings not saved:", error);
     return { ...typed, error: "Something went wrong on our side. Please save again in a moment." };
@@ -60,6 +69,6 @@ export async function deleteMyAccount(_previous: DeleteState, form: FormData): P
   await supabase.auth.signOut({ scope: "local" });
   if (isStaff) await forgetSearch();
   // For the next page alone: it takes this learner's work off the device.
-  (await cookies()).set(DELETED_COOKIE, user.id, { path: DELETED_PATH, maxAge: 300, sameSite: "lax" });
+  (await cookies()).set(DELETED_COOKIE, user.id, { path: DELETED_PATH, maxAge: 300, sameSite: "lax", ...cookieOptions });
   redirect(DELETED_PATH);
 }

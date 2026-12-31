@@ -26,9 +26,13 @@ test("60 and 120 words are inside, 59 and 121 are not", () => {
   expect(tips(filler(121))).toContainEqual({ kind: "length", words: 121, min: 60, max: 120 });
 });
 
-test("one block gets the paragraphs tip", () => {
-  expect(kinds("Salut.\nÀ bientôt.")).not.toContain("paragraphs");
-  expect(kinds("Salut. À bientôt.\n\n")).toContain("paragraphs");
+test("one block gets the paragraphs tip, unless the text is short or the task asks for a single paragraph", () => {
+  expect(kinds(`Salut.\n${filler(100)}`)).not.toContain("paragraphs");
+  expect(kinds(`Salut. ${filler(100)}\n\n`)).toContain("paragraphs");
+  expect(kinds(filler(80))).toContain("paragraphs");
+  expect(kinds(filler(79))).not.toContain("paragraphs");
+  // A summary of 40 to 60 words, that came out too long.
+  expect(writingTips(filler(100), { minWords: 40, maxWords: 60, message: false }).map(({ kind }) => kind)).toEqual(["length", "linking"]);
 });
 
 test("a word used 5 times is named, 4 times is not", () => {
@@ -95,11 +99,11 @@ test.each([
 });
 
 test("no greeting or sign-off tip when the task is not a message", () => {
-  expect(writingTips("Je suis là.", { ...task, message: false }).map((tip) => tip.kind)).toEqual(["length", "paragraphs", "linking"]);
+  expect(writingTips("Je suis là.", { ...task, message: false }).map((tip) => tip.kind)).toEqual(["length", "linking"]);
 });
 
 test("tips come in the order of the design's table", () => {
-  expect(kinds("parc ".repeat(5))).toEqual(["length", "paragraphs", "linking", "repeated", "greeting", "sign-off"]);
+  expect(kinds("parc ".repeat(130))).toEqual(["length", "paragraphs", "linking", "repeated", "greeting", "sign-off"]);
 });
 
 test("aujourd'hui and presqu'île are named whole", () => {

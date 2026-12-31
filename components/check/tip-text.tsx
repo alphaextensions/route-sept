@@ -2,7 +2,8 @@ import type { ReactNode } from "react";
 import { withFrench } from "@/components/French";
 import { SPEAKING_SECONDS, type SpeakingInput } from "@/lib/checks/types";
 import type { Speech } from "@/lib/exam/speech";
-import { writingTips, type WritingTip } from "@/lib/exam/writing-tips";
+import { countWords } from "@/lib/exam/words";
+import { needsParagraphs, writingTips, type WritingTip } from "@/lib/exam/writing-tips";
 import { wordsText } from "./words-text";
 
 const slips = (found: { wrote: string; write: string }[]) => found.map(({ wrote, write }) => `« ${write} », not « ${wrote} »`).join("; ");
@@ -54,7 +55,7 @@ export function passedChecks(text: string, { task, minWords, maxWords }: TaskLim
   if (!text.trim()) return null;
   const flagged = new Set(writingTips(text, { minWords, maxWords, message: task === 1 }).map(({ kind }) => kind));
   const passed = (Object.keys(checkNames) as WritingTip["kind"][])
-    .filter((kind) => !flagged.has(kind) && (task === 1 || (kind !== "greeting" && kind !== "sign-off")))
+    .filter((kind) => !flagged.has(kind) && (kind !== "paragraphs" || needsParagraphs(countWords(text), maxWords)) && (task === 1 || (kind !== "greeting" && kind !== "sign-off")))
     .map((kind) => checkNames[kind]);
   return passed.length ? withFrench(`Checked, with nothing to flag: ${passed.join(", ")}.`) : null;
 }
@@ -66,7 +67,8 @@ export const WRITING_CHECKS_LIMIT =
 function speechText(speech: Speech | null, maxSeconds: number): string {
   if (!speech) return "There is no feedback for this one: nothing was recorded, or we couldn’t measure it.";
   const { seconds, pauses } = speech;
-  const spoken = `You spoke for about ${seconds} of ${maxSeconds} seconds.`;
+  // More than that takes extra time.
+  const spoken = `You spoke for about ${seconds} ${seconds > maxSeconds ? "seconds, with your extra time" : `of ${maxSeconds} seconds`}.`;
   return pauses ? `${spoken} About ${pauses} ${pauses === 1 ? "pause" : "pauses"} longer than 3 seconds.` : spoken;
 }
 

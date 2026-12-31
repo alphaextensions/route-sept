@@ -1,3 +1,4 @@
+import type { ExtraTime } from "@/lib/exam/extra-time";
 import type { Level, Paper, SetKind } from "@/lib/exam/types";
 
 /** What the browser sees. Every option position is 0 to 3 as displayed, never the original index. */
@@ -49,6 +50,8 @@ export type AttemptResult = {
   points: number | null;
   /** Null for a level test, which gives only a rough band. */
   nclc: number | null;
+  /** What the learner had on top of the exam's time. */
+  extraTime: ExtraTime;
   review: {
     id: string;
     level: Level;
@@ -63,4 +66,4 @@ export type AttemptResult = {
   }[];
 };
 /** A result in the learner's list, which has no level tests. */
-export type AttemptSummary = Omit<AttemptResult, "review" | "nclc"> & { nclc: number };
+export type AttemptSummary = Omit<AttemptResult, "review" | "nclc" | "extraTime"> & { nclc: number };

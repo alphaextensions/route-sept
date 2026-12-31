@@ -11,7 +11,7 @@ The learner is an adult at about B1 who needs NCLC 7 on TCF Canada, often for im
 
 ## A lesson
 
-One lesson teaches the one ability named in its goal. 12 to 16 steps, about 25 minutes, in this order:
+One lesson teaches the one ability named in its goal. 12 to 16 steps, about 25 minutes, in this order. `minutes` says honestly how long it takes, from 10 to 150: a lesson with whole exam tasks to write can take an hour or two, and the daily page then spreads it over several days.
 
 1. **Explain** (1 to 3 steps, spread out): what to do and how, in plain English, each followed by practice. Two to four short paragraphs each. Give a method the learner can repeat, not a list of facts.
 2. **Practise** (8 to 11 marked steps), easy to hard, mixing at least three step types. Each one must need the lesson's ability.

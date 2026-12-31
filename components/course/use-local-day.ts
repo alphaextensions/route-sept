@@ -17,6 +17,13 @@ export function useLocalDay(days: string[], serverDay: string): string | null {
   return day === null || days.includes(day) ? day : serverDay;
 }
 
+/**
+ * The learner's day of a moment that the server noted. `prepared`: the days that it can be now. When the device's own day isn't one
+ * of them, its clock or time zone is wrong, and the server's day counts here as everywhere on the page.
+ */
+export const dayOf = (moment: string, prepared: string[], local = localDay()) =>
+  prepared.includes(local) ? localDay(new Date(moment)) : new Date(moment).toISOString().slice(0, 10);
+
 /** How many days to add to the device's day to get the learner's: none, unless its clock is further off than any time zone. */
 export const clockOffset = (local: string, days: string[], serverDay: string) => (days.includes(local) ? 0 : daysBetween(local, serverDay));
 

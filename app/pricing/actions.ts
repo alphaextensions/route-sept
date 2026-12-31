@@ -7,13 +7,14 @@ import { NOTE_MAX_LENGTH } from "@/lib/course/limits";
 import { askForAccess } from "@/lib/course/requests";
 import { nearDays } from "@/lib/course/review";
 import { logFault } from "@/lib/log";
+import { storable } from "@/lib/storable";
 
 /** What was typed, and why it wasn't sent. Once it is, the page shows the request in place of the form. */
 export type RequestState = { note: string; testDate: string; noteError?: string; dateError?: string; error?: string; signIn?: true };
 
 export async function requestAccess(_previous: RequestState, form: FormData): Promise<RequestState> {
   // Browsers send a line break as two characters, and count it as one.
-  const note = String(form.get("note") ?? "").replaceAll("\r\n", "\n").trim();
+  const note = storable(String(form.get("note") ?? "")).replaceAll("\r\n", "\n").trim();
   const typed = { note, testDate: String(form.get("testDate") ?? "") };
   try {
     // Not requireUser, which would send the learner away from what they wrote.

@@ -21,6 +21,3 @@ export function itemIds(paper: Paper, kind: SetKind): string[] {
 export function durationSeconds(paper: Paper, kind: SetKind): number {
   return kind === "full" ? fullSeconds[paper] : itemIds(paper, kind).length * shortSecondsPerItem[paper];
 }
-
-/** Rounded, for telling learners. */
-export const levelMinutes = (paper: Paper) => Math.round(durationSeconds(paper, "level") / 60);

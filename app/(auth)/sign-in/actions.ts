@@ -1,15 +1,31 @@
 "use server";
 
 import { createClient } from "@supabase/supabase-js";
+import { headers } from "next/headers";
 import { z } from "zod";
 import { env } from "@/lib/env";
+import { logFault } from "@/lib/log";
 import { safeNext } from "@/lib/next-path";
+import { mayAskForLink } from "@/lib/sign-in-limit";
 
 export type SignInState = { email: string; sent?: true; error?: string; invalid?: true };
 
 export async function sendLink(_previous: SignInState, form: FormData): Promise<SignInState> {
   const email = String(form.get("email") ?? "").trim();
   if (!z.email().safeParse(email).success) return { email, error: "Please enter your email address.", invalid: true };
+
+  // Supabase sees every request come from this server, so its limits can't tell visitors apart.
+  try {
+    if (!(await mayAskForLink(email, await headers()))) {
+      return {
+        email,
+        error: "Many links have been asked for in the last hour, so we can’t send another one yet. The newest link in your inbox may still work: look in your spam folder too. Otherwise, please try again in an hour.",
+      };
+    }
+  } catch (error) {
+    logFault("Sign-in link not sent:", error);
+    return { email, error: "We couldn’t send the link just now. Please try again in a moment." };
+  }
 
   // Not the cookie-based client: that one ties the link to this browser (PKCE), and a
   // learner may well open the mail on another device.

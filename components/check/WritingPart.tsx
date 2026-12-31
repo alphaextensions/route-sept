@@ -3,12 +3,14 @@
 import { useContext, useEffect, useRef, useState } from "react";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { unbroken } from "@/components/French";
+import { ExtraTimeNote } from "@/components/ExtraTimeNote";
 import type { Notice as Reason } from "@/components/test-runner/attempt-session";
 import { Clock } from "@/components/test-runner/Clock";
 import { learnerStorage } from "@/components/test-runner/learner-storage";
 import { Notice } from "@/components/test-runner/Notice";
 import { PlaceContext } from "@/components/test-runner/place";
 import { WRITING_MINUTES, type Draft } from "@/lib/checks/types";
+import { withExtra, type ExtraTime } from "@/lib/exam/extra-time";
 import { createCheckApi } from "./api";
 import { ChooseText, TextConflict } from "./ChooseText";
 import { createDraft } from "./draft";
@@ -40,6 +42,7 @@ export function WritingPart({
   prompt,
   minWords,
   maxWords,
+  extra,
 }: {
   userId: string;
   checkId: string;
@@ -48,6 +51,7 @@ export function WritingPart({
   prompt: string;
   minWords: number;
   maxWords: number;
+  extra: ExtraTime;
 }) {
   const [draft, state] = useDraft(() =>
     createDraft({ checkId, saved, storage: learnerStorage(userId), api: createCheckApi(userId) }),
@@ -61,6 +65,8 @@ export function WritingPart({
     if (held) question.current?.focus();
   }, [held]);
   const place = { ...useContext(PlaceContext), home: partPath("writing") };
+
+  const minutes = withExtra(WRITING_MINUTES, extra);
 
   const done = !!state?.done;
   useFeedbackOnce(done);
@@ -99,11 +105,12 @@ export function WritingPart({
         </section>
         <TextBox ref={box} text={text} onChange={draft.change} readOnly={!state || busy} minWords={minWords} maxWords={maxWords}>
           {startedAt === null ? (
-            <p className="text-muted">{WRITING_MINUTES} minutes, from your first key</p>
+            <p className="text-muted">{minutes} minutes, from your first key</p>
           ) : (
-            <Countdown deadline={startedAt + WRITING_MINUTES * 60_000} />
+            <Countdown minutes={minutes} deadline={startedAt + minutes * 60_000} />
           )}
         </TextBox>
+        {startedAt === null && <ExtraTimeNote extra={extra} />}
         <div role="status" className="empty:sr-only">
           {notice && !submitNotice && <Notice notice={notice}>{messages[notice] ?? FAULT}</Notice>}
         </div>
@@ -145,13 +152,13 @@ export function WritingPart({
 }
 
 /** Shows the pace of the exam. At zero it only says so. */
-function Countdown({ deadline }: { deadline: number }) {
+function Countdown({ minutes, deadline }: { minutes: number; deadline: number }) {
   const [up, setUp] = useState(() => Date.now() >= deadline);
   const [warning, setWarning] = useState("");
   return (
     <>
       <div role="status" className={up ? "text-muted" : "sr-only"}>
-        {up ? `${WRITING_MINUTES} minutes are up. Take the time you need to finish.` : warning}
+        {up ? `${minutes} minutes are up. Take the time you need to finish.` : warning}
       </div>
       {!up && <Clock deadline={deadline} now={Date.now} onWarning={setWarning} onEnd={() => setUp(true)} />}
     </>

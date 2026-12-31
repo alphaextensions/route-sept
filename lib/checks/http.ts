@@ -1,8 +1,10 @@
 import "server-only";
 import { z } from "zod";
+import { withExtra } from "@/lib/exam/extra-time";
+import { isStorable } from "@/lib/storable";
 import { MAX_PAUSES, SPEAKING_SECONDS, WRITING_MAX_LENGTH } from "./types";
 
-const body = z.string().max(WRITING_MAX_LENGTH);
+const body = z.string().max(WRITING_MAX_LENGTH).refine(isStorable);
 
 const MAX_REV = 1_000_000;
 
@@ -15,8 +17,9 @@ export const draftSchema = z.strictObject({
 });
 export const writingSchema = z.strictObject({ body });
 
+/** Up to the most extra time that a learner can have. */
 const speech = (maxSeconds: number) =>
-  z.strictObject({ seconds: z.int().min(1).max(maxSeconds), pauses: z.int().min(0).max(MAX_PAUSES) }).nullable();
+  z.strictObject({ seconds: z.int().min(1).max(withExtra(maxSeconds, 50)), pauses: z.int().min(0).max(MAX_PAUSES) }).nullable();
 
 /** Only numbers: a recording has no way in. */
 export const speakingSchema = z.discriminatedUnion("skipped", [

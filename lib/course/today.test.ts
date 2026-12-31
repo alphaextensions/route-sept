@@ -58,7 +58,7 @@ test("a lesson that was begun comes first, with what is left of it", async () =>
 
 test("the pace follows the exam date and the learner's day", async () => {
   await givePremium(a);
-  await saveSettings(a, { testDate: "2026-03-31", dailyMinutes: 15 });
+  await saveSettings(a, { testDate: "2026-03-31", dailyMinutes: 15, extraTime: null });
   const data = await loadToday(a, NOW);
   expect(data).toMatchObject({ testDate: "2026-03-31", dailyMinutes: 15 });
   expect([YESTERDAY, TODAY, TOMORROW].map((day) => data.plans[day].daysLeft)).toEqual([31, 30, 29]);

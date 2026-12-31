@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { headers } from "next/headers";
 import Link from "next/link";
 import { Disclaimer } from "@/components/Disclaimer";
 import { SiteNav } from "@/components/SiteNav";
-import { SESSION_COOKIE } from "@/lib/supabase/session-cookie";
+import { NONCE_HEADER } from "@/lib/content-policy";
+import { SESSION_FLAG } from "@/lib/supabase/session-cookie";
 import "./globals.css";
 
 const heading = localFont({
@@ -32,14 +34,17 @@ export const viewport: Viewport = {
 };
 
 /** Runs before the first paint, so that the links of a signed-in learner don't jump in. */
-const markSignedIn = `if(${SESSION_COOKIE}.test(document.cookie))document.documentElement.setAttribute("data-signed-in","")`;
+const markSignedIn = `if(${SESSION_FLAG}.test(document.cookie))document.documentElement.setAttribute("data-signed-in","")`;
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  // Asking for it also makes every page wait for a visit: one that is built beforehand can have no nonce.
+  const nonce = (await headers()).get(NONCE_HEADER) ?? undefined;
   return (
     // The script below changes this element before React sees it.
     <html lang="en" suppressHydrationWarning className={`${heading.variable} ${text.variable} h-full antialiased`}>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: markSignedIn }} />
+        {/* The browser hides a nonce from the page, so React finds an empty one. */}
+        <script nonce={nonce} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: markSignedIn }} />
       </head>
       <body className="flex min-h-full flex-col font-sans">
         <header className="site-header flex items-center justify-between gap-4 border-b border-line px-5">

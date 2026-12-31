@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { withFrench } from "@/components/French";
 import type { courseOverview, LessonRow } from "@/lib/course/overview";
 import { neededToPass } from "@/lib/course/result";
+import { minutesText } from "@/lib/course/time";
 import { ModulePanel } from "./ModulePanel";
 
 const icon = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 3, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true } as const;
@@ -11,7 +12,7 @@ function standing({ kind, state, result, minutes }: LessonRow): string {
   const score = result && `${result.firstRight} of ${result.marked}`;
   if (state === "done") return `${kind === "checkpoint" ? "Passed" : "Done"}: ${score} right first time`;
   if (state === "failed") return `Not passed yet: ${score}, and ${neededToPass(result!.marked)} pass`;
-  return `${state === "begun" ? "In progress, about" : "About"} ${minutes} minutes`;
+  return `${state === "begun" ? "In progress, about" : "About"} ${minutesText(minutes!)}`;
 }
 
 function Lesson({ lesson, locked, current }: { lesson: LessonRow; locked: boolean; current: boolean }) {
@@ -20,7 +21,7 @@ function Lesson({ lesson, locked, current }: { lesson: LessonRow; locked: boolea
     <li>
       <Link
         href={`/learn/${id}`}
-        prefetch={false} // sixty rows would be sixty requests
+        prefetch={false} // every row would be a request
         className="-mx-2 flex min-h-14 items-center gap-3.5 rounded-xl px-2 py-2.5 hover:bg-soft"
       >
         <span

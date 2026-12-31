@@ -3,15 +3,15 @@ import { paceText } from "./pace";
 import { today } from "./plan";
 
 const text = (lessons: number, testDate: string | null, { locked = 0, dailyMinutes = null as number | null } = {}) => {
-  const lessonOrder = Array.from({ length: lessons + locked }, (_, i) => `l${i}`);
+  const all = Array.from({ length: lessons + locked }, (_, i) => ({ id: `l${i}`, minutes: 30 }));
   const open = (id: string) => Number(id.slice(1)) < lessons;
-  return paceText(today({ lessonOrder, done: new Set(), open, dueCards: 0, testDate, dailyMinutes, now: "2026-03-01" }), testDate, dailyMinutes);
+  return paceText(today({ lessons: all, done: new Set(), open, dueCards: 0, testDate, dailyMinutes, now: "2026-03-01" }), testDate, dailyMinutes);
 };
 
 test("each pace in plain words", () => {
   expect(text(10, null)).toBe("Add your exam date, and this page tells you how many lessons a week to plan.");
   expect(text(10, "2026-05-10")).toBe("Your exam is in 70 days. One lesson a week is enough to finish the 10 that are left, so you have time to spare.");
-  expect(text(40, "2026-05-10")).toBe("Your exam is in 70 days. 4 lessons a week, about 20 minutes a day, finish the 40 that are left in time.");
+  expect(text(40, "2026-05-10")).toBe("Your exam is in 70 days. 4 lessons a week, about 25 minutes a day with your review, finish the 40 that are left in time.");
   expect(text(60, "2026-05-10")).toBe(
     "Your exam is in 70 days. Finishing all 60 lessons left would take 6 a week, which is a lot. You don’t have to finish them all: go in order, and every one you do is practice that counts.",
   );
@@ -33,12 +33,12 @@ test("nothing left to do, and only locked lessons left", () => {
 
 test("a pace that needs more time than the learner planned says so", () => {
   expect(text(40, "2026-05-10", { dailyMinutes: 15 })).toBe(
-    "Your exam is in 70 days. 4 lessons a week, about 20 minutes a day, finish the 40 that are left in time. That is more than the 15 minutes a day you planned: you can change them on the account page.",
+    "Your exam is in 70 days. 4 lessons a week, about 25 minutes a day with your review, finish the 40 that are left in time. That is more than the 15 minutes a day you planned: you can change them on the account page.",
   );
   expect(text(60, "2026-05-10", { dailyMinutes: 15 })).toBe(
-    "Your exam is in 70 days. Finishing all 60 lessons left would take 6 a week, about 30 minutes a day. That is more than the 15 minutes a day you planned: you can change them on the account page. You don’t have to finish them all: go in order, and every one you do is practice that counts.",
+    "Your exam is in 70 days. Finishing all 60 lessons left would take 6 a week, about 35 minutes a day with your review. That is more than the 15 minutes a day you planned: you can change them on the account page. You don’t have to finish them all: go in order, and every one you do is practice that counts.",
   );
-  for (const dailyMinutes of [null, 30, 60]) expect(text(40, "2026-05-10", { dailyMinutes })).not.toContain("you planned");
+  for (const dailyMinutes of [null, 45, 60]) expect(text(40, "2026-05-10", { dailyMinutes })).not.toContain("you planned");
   // An easy pace fits any plan.
   expect(text(10, "2026-05-10", { dailyMinutes: 15 })).not.toContain("you planned");
 });
