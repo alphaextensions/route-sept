@@ -4,6 +4,8 @@ import type { Step } from "@/content/course/steps";
 import { testCheckpoint, testLesson } from "@/content/course/test-lesson";
 import type { Progress } from "@/lib/course/progress";
 import { LessonPlayer } from "./LessonPlayer";
+import { copyOf, lessonPlace } from "./LostWork";
+import { Upgrade } from "./Upgrade";
 
 const covers = [1, 2, 3, 4].map((n) => ({ id: `m12-l${n}`, title: `Lesson ${n}` }));
 const next = { id: "m13-l1", title: "Later", kind: "lesson", locked: false } as const;
@@ -54,4 +56,28 @@ test("a speaking task keeps the lines of its prompt", () => {
     const speak = { ...testLesson().steps.find(({ type }) => type === "speak")!, prompt: "Une ligne.\nUne autre.", prepSeconds } as Step;
     expect(player({ steps: [speak] }, "lesson", null)).toMatch(/<p lang="fr" class="[^"]*whitespace-pre-line[^"]*">Une ligne\.\nUne autre\./);
   }
+});
+
+test("a request that was closed without an answer on record: its card says when to ask again, and has no form", () => {
+  const html = renderToStaticMarkup(<Upgrade learner="u" testDate={null} access={{ state: "none", askFrom: "2026-03-08T12:00:00Z" }} />);
+  expect(html).toContain("Your request is closed");
+  expect(html).toMatch(/You can ask again from <time[^>]*>March 8, 2026/);
+  expect(html).not.toMatch(/<form|Send a request/);
+  expect(renderToStaticMarkup(<Upgrade learner="u" testDate={null} access={{ state: "none", askFrom: null }} />)).toMatch(/Send a request[^]*<form/);
+});
+
+test("premium ends on the day that staff chose, wherever the learner is", () => {
+  // The last second of 5 March in Toronto: already the 6th in UTC and in Paris.
+  const html = renderToStaticMarkup(<Upgrade learner="u" testDate={null} access={{ state: "premium", until: "2027-03-06T04:59:59Z", asked: false }} />);
+  expect(html).toMatch(/until <time[^>]*>March 5, 2027</);
+});
+
+test("nothing is called saved before the device's own storage has been read", () => {
+  const write = testLesson().steps.filter(({ type }) => type === "write");
+  for (const steps of [write, testLesson().steps]) expect(player({ steps }, "lesson", null)).not.toMatch(/>(Saved|Saving…|Not saved yet)</);
+});
+
+test("texts that can't be saved are copied with the place they come from", () => {
+  expect(["m02-l1", "m12-check", "other"].map(lessonPlace)).toEqual(["Module 2, lesson 1", "Module 12, checkpoint", "An earlier lesson"]);
+  expect(copyOf([{ lesson: "m02-l1", step: "w1", text: "Un" }, { lesson: "m03-l2", step: "w1", text: "Deux" }])).toBe("Module 2, lesson 1\n\nUn\n\n\nModule 3, lesson 2\n\nDeux\n");
 });

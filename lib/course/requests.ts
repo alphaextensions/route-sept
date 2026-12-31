@@ -32,8 +32,8 @@ export async function answersTo(userIds: string[]): Promise<Map<string, RequestA
 
 /**
  * A learner's premium access, or how far they are in asking for it. `asked`: they got it by asking. `ended`: they had access,
- * asked for or not, until `on`. `declined`: their last request got a no, and they have had no access since. `askFrom`: when a new
- * request can be sent; null when it can be now.
+ * asked for or not, until `on`. `declined`: their last request got a no, and they have had no access since. `none`: neither; they
+ * may have asked, if the request was closed without an answer on record. `askFrom`: when a new request can be sent; null when it can be now.
  */
 export type Access =
   | { state: "premium"; until: string; asked: boolean }

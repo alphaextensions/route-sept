@@ -105,7 +105,7 @@ test.describe("today", () => {
     await expect(main(page)).toContainText(outline.modules[0].lessons[0].title);
     await expect(region(page, "Done today")).toHaveCount(0);
     await page.unroute("**/api/course/**");
-    await page.goto("/today");
+    await page.evaluate(() => void dispatchEvent(new Event("online")));
     await expect(region(page, "Done today")).toContainText(outline.modules[0].lessons[0].title);
   });
 
@@ -296,6 +296,37 @@ test.describe("review", () => {
       await expect(main(page)).toContainText("Phrase 1 of 2");
     });
 
+    test("phrases added since the page was made come with the new day", async ({ page }) => {
+      await page.addInitScript(() => {
+        const listeners = new Set<unknown>();
+        Object.assign(window, { onReturn: listeners });
+        const { addEventListener, removeEventListener } = document;
+        document.addEventListener = (type: string, listener: never, options?: never) => {
+          if (type === "visibilitychange") listeners.add(listener);
+          addEventListener.call(document, type, listener, options);
+        };
+        document.removeEventListener = (type: string, listener: never, options?: never) => {
+          if (type === "visibilitychange") listeners.delete(listener);
+          removeEventListener.call(document, type, listener, options);
+        };
+      });
+      const email = await learner(page, "/account");
+      addPhrases(email, [{ ...three[0], due: utc(-1) }]);
+      await page.clock.setFixedTime(Date.now() - DAY);
+      await page.goto("/review");
+      await expect(main(page)).toContainText("Phrase 1 of 1");
+      addPhrases(email, [{ ...three[1], due: utc(0) }]);
+      await page.clock.setFixedTime(Date.now());
+      // Unlike a script, the browser lets React show the new day before it tells the next listener of the return.
+      await page.evaluate(async () => {
+        for (const listener of (window as unknown as { onReturn: Set<() => void> }).onReturn) {
+          listener();
+          await new Promise((resolve) => setTimeout(resolve));
+        }
+      });
+      await expect(main(page)).toContainText("Phrase 1 of 2");
+    });
+
     test("nothing to review becomes a review when its day comes", async ({ page }) => {
       const email = await learner(page, "/account");
       addPhrases(email, [{ ...three[0], due: utc(0) }]);
@@ -350,10 +381,9 @@ test.describe("review", () => {
     const again = page.getByRole("navigation", { name: "Your pages" }).getByRole("link", { name: "Review" });
     /** Presses Review, and waits until what came back is on the page. */
     const press = async () => {
-      const looked = page.waitForResponse((response) => response.url().includes("/review") && response.request().method() === "GET");
+      const load = (await main(page).getAttribute("data-load"))!;
       await again.click();
-      await (await looked).finished();
-      await page.waitForTimeout(700);
+      await expect(main(page)).not.toHaveAttribute("data-load", load);
     };
     // Not in the middle of one: what is typed stays, and so does an answer.
     await box(page).fill("j'arr");

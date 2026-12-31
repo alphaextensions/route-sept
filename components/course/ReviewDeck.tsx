@@ -28,8 +28,13 @@ type DeckProps = {
   dueDays: DueDay[];
 };
 
-function Shell({ children }: { children: ReactNode }) {
-  return <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-5 py-10">{children}</main>;
+/** `load`: which of the server's pages this shows. The browser tests wait for the next one. */
+function Shell({ load, children }: { load?: string; children: ReactNode }) {
+  return (
+    <main data-load={load} className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-5 py-10">
+      {children}
+    </main>
+  );
 }
 
 /** The review of the phrases that are due. */
@@ -88,6 +93,17 @@ function Review({ userId, load, cards, dueDays, day, now }: DeckProps & { day: s
   const onReturn = useEffectEvent(() => {
     if (document.visibilityState === "visible" && !underWay && (empty || now() !== review.day)) router.refresh();
   });
+  /** The new day's phrases may not be here yet: the server made this page the day before. */
+  const onNewDay = useEffectEvent(() => {
+    // Where a review is under way or over, `onReturn` asks once the learner comes back to it.
+    if (!begun) router.refresh();
+  });
+  const dayShown = useRef(day);
+  useEffect(() => {
+    // By the time that a return to the page is heard above, this page may have moved to the new day already.
+    if (dayShown.current !== day) onNewDay();
+    dayShown.current = day;
+  }, [day]);
   const onOutbox = useEffectEvent((sent: boolean) => {
     // Phrases answered on an earlier page have reached the server: the next ones may be due.
     if (sent && empty) router.refresh();
@@ -126,7 +142,7 @@ function Review({ userId, load, cards, dueDays, day, now }: DeckProps & { day: s
   const card = review.cards[position];
   return (
     <PlaceContext value={{ home: "/review", stillRunning: "", lastButton: "", done: "", ready: { text: "", link: "" }, after: () => "/review" }}>
-      <Shell>
+      <Shell load={load}>
         <div className="grid gap-3">
           <h1 className={card ? "text-2xl" : "text-4xl sm:text-5xl"}>Review</h1>
           {card && (
@@ -142,9 +158,7 @@ function Review({ userId, load, cards, dueDays, day, now }: DeckProps & { day: s
             </>
           )}
         </div>
-        <div role="status" className="grid gap-3 empty:sr-only">
-          <UnsentNotice items={items} />
-        </div>
+        <UnsentNotice outbox={outbox} items={items} />
         {card ? (
           <Question
             // Not by load: a phrase that is being answered stays as it is when the server makes the page again.

@@ -12,13 +12,22 @@ const courseSchema = {
   message: "It brings Zod to the browser. Import types with `import type`, and isMarked from content/course/steps.",
 };
 
+/** The same file, as those beside it and below it write it. */
+const nearCourseSchema = { ...courseSchema, group: ["./schema", "./schema.ts", "../schema", "../schema.ts"] };
+const noImports = (...patterns) => ({ "@typescript-eslint/no-restricted-imports": ["error", { patterns }] });
+
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
   {
     files: ["**/*.{ts,tsx}"],
     ignores: ["lib/course/content.ts", "scripts/**"],
-    rules: { "@typescript-eslint/no-restricted-imports": ["error", { patterns: [courseBundle, courseSchema] }] },
+    rules: noImports(courseBundle, courseSchema),
+  },
+  {
+    files: ["content/course/**/*.{ts,tsx}"],
+    ignores: ["**/*.test.ts"],
+    rules: noImports(courseBundle, courseSchema, nearCourseSchema),
   },
   // Override default ignores of eslint-config-next.
   globalIgnores([

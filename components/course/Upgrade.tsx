@@ -7,7 +7,7 @@ import { NOTE_MAX_LENGTH } from "@/lib/course/limits";
 import type { Access } from "@/lib/course/requests";
 import { formatDay } from "@/lib/format-date";
 import { localDay } from "./api";
-import { Day, RequestStatus, SIGN_IN_TO_ASK } from "./RequestStatus";
+import { PremiumDay, RequestStatus, SIGN_IN_TO_ASK } from "./RequestStatus";
 
 const titles: Record<Access["state"], string> = {
   premium: "You have premium",
@@ -31,13 +31,13 @@ export function Upgrade({ learner, access, testDate }: { learner: string; access
   return (
     <div className="panel grid gap-5 p-6 sm:p-8">
       <h3 ref={heading} tabIndex={-1} className="font-display text-2xl font-extrabold">
-        {titles[access.state]}
+        {access.state === "none" && askFrom ? "Your request is closed" : titles[access.state]}
       </h3>
       <RequestStatus access={access} />
       {access.state === "premium" && (
         <>
           <p>
-            The whole course is open to you until <Day iso={access.until} />.
+            The whole course is open to you until <PremiumDay iso={access.until} />.
           </p>
           <Link href="/learn" prefetch={false} className="btn justify-self-start max-sm:w-full">
             Go to the course

@@ -1,11 +1,16 @@
 import { LocalDate } from "@/components/LocalDate";
 import type { Access } from "@/lib/course/requests";
 import { formatDay } from "@/lib/format-date";
+import { SITE_TIME_ZONE } from "@/lib/site-time";
 
 /** Signing in comes back to the form. */
 export const SIGN_IN_TO_ASK = `/sign-in?next=${encodeURIComponent("/pricing#access")}`;
 
+/** A moment that matters to the learner, on their own calendar. */
 export const Day = ({ iso }: { iso: string }) => <LocalDate day iso={iso} utc={`${formatDay(iso, "UTC")} (UTC)`} />;
+
+/** The last day of premium. Staff choose that day on the site's calendar, so it is the same wherever the learner is. */
+export const PremiumDay = ({ iso }: { iso: string }) => <time dateTime={iso}>{formatDay(iso, SITE_TIME_ZONE)}</time>;
 
 /** Where the learner's access or their request for it stands, in a sentence or two. Nothing when they have had neither. */
 export function RequestStatus({ access }: { access: Access }) {
@@ -26,7 +31,7 @@ export function RequestStatus({ access }: { access: Access }) {
             "We couldn’t give you premium this time. Everything that is free stays open to you, and your progress is kept."
           ) : (
             <>
-              Your premium access ended on <Day iso={access.on} />. Your progress is kept, and everything that is free stays open to you.
+              Your premium access ended on <PremiumDay iso={access.on} />. Your progress is kept, and everything that is free stays open to you.
             </>
           )}{" "}
           {access.askFrom ? (
@@ -39,6 +44,11 @@ export function RequestStatus({ access }: { access: Access }) {
         </p>
       );
     case "none":
-      return null;
+      // A request that was closed without an answer on record.
+      return access.askFrom ? (
+        <p>
+          Your last request is closed. You can ask again from <Day iso={access.askFrom} />.
+        </p>
+      ) : null;
   }
 }

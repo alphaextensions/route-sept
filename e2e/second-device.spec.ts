@@ -262,6 +262,11 @@ test("search engines are kept out of every page", async ({ page }) => {
     await page.goto(path);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, nofollow");
   }
+  // Without a token that page leads on to another, and leaves none of its own title and tags there.
+  await expect(page).toHaveURL(/\/sign-in\?expired=1/);
+  await expect(page).toHaveTitle("This link has expired · Route Sept");
+  await expect(page.locator("head title")).toHaveCount(1);
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(1);
 });
 
 test("the front page and the header lead to saved results", async ({ page }) => {

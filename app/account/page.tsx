@@ -4,7 +4,7 @@ import { signOut } from "@/app/progress/actions";
 import { getSettings } from "@/lib/account/service";
 import { isStaff } from "@/lib/admin/staff";
 import { requireUser } from "@/lib/auth";
-import { Day, RequestStatus } from "@/components/course/RequestStatus";
+import { PremiumDay, RequestStatus } from "@/components/course/RequestStatus";
 import { getAccess } from "@/lib/course/requests";
 import { DeleteAccount } from "./DeleteAccount";
 import { SettingsForm } from "./SettingsForm";
@@ -40,7 +40,7 @@ export default async function AccountPage({ searchParams }: PageProps<"/account"
         </h2>
         {access.state === "premium" ? (
           <p>
-            You have <strong>premium</strong> until <Day iso={access.until} />. The
+            You have <strong>premium</strong> until <PremiumDay iso={access.until} />. The
             whole course is open to you.
           </p>
         ) : (

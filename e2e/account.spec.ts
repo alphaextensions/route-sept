@@ -184,6 +184,8 @@ test("deleting an account asks twice, removes the learner everywhere, and nobody
   await button(page, "Delete everything").click();
   await expect(page).toHaveURL("/account/deleted");
   await expect(page.getByRole("heading", { name: "Your account is deleted" })).toBeFocused();
+  // The title comes a moment after the page.
+  await expect(page).toHaveTitle("Account deleted · Route Sept");
   await checkAccessibility(page, "account deleted");
   expect(hasAccount(email)).toBe(false);
   expect(await stored()).toEqual([]);
