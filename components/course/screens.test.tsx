@@ -6,7 +6,10 @@ import { testCheckpoint, testLesson } from "@/content/course/test-lesson";
 import type { Progress } from "@/lib/course/progress";
 import { LessonPlayer } from "./LessonPlayer";
 import { copyOf, LostList } from "./LostWork";
+import { SampleQuestion } from "@/components/landing/SampleQuestion";
 import { lessonPlace, MOCKS, MODULES } from "./places";
+import { PhraseList } from "./PhraseList";
+import { Match } from "./steps/Match";
 import { Upgrade } from "./Upgrade";
 
 const covers = [1, 2, 3, 4].map((n) => ({ id: `m12-l${n}`, title: `Lesson ${n}` }));
@@ -130,4 +133,17 @@ test("before work is removed, all that goes is named: the texts, and the answers
   expect(only).not.toContain("Download");
   // A text that the learner had emptied is nothing to copy, but it is named.
   expect(renderToStaticMarkup(<LostList items={[{ ...text, text: "" }]} />)).toContain("Module 2, lesson 1: a text that you emptied");
+});
+
+test("a screen reader is told which words are French, in controls and in notes", () => {
+  const phrases = renderToStaticMarkup(<PhraseList phrases={[{ fr: "Merci.", en: "Not « désolé »", note: "Also « merci bien »" }]} />);
+  expect(phrases).toMatch(/<span lang="fr">«[^<]*désolé/);
+  expect(phrases).toMatch(/<span lang="fr">«[^<]*merci bien/);
+  const pairs = [{ left: "Écrire un court message", right: "Writing, task 1" }, { left: "Défendre son point de vue", right: "Speaking, task 3" }];
+  const match = renderToStaticMarkup(<Match step={{ id: "m2", type: "match", prompt: "Match", pairs }} seed="s" answered={false} onAnswer={() => {}} onNext={() => {}} />);
+  const buttons = [...match.matchAll(/<button[^>]*>/g)].map(([tag]) => tag);
+  expect(buttons.filter((tag) => tag.includes("aria-expanded")).every((tag) => tag.includes('lang="fr"'))).toBe(true);
+  expect(buttons.filter((tag) => tag.includes('lang="en"')).length).toBeGreaterThan(0);
+  const sample = renderToStaticMarkup(<SampleQuestion audio="" question="Où ?" options={["Ici", "Là", "Loin", "Près"]} solution={0} because="" said="" />);
+  expect(sample.match(/<button[^>]*lang="fr"/g)).toHaveLength(4);
 });
