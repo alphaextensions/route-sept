@@ -18,9 +18,9 @@ function fromThisSite(headers: Headers): boolean {
   return origin === URL.parse(env("SITE_URL"))?.origin;
 }
 
-/** Goes on to `next` with this session, or signs it out again when it can't be made safe. The link is spent by then, so it takes a new one. */
-async function goOn(supabase: Awaited<ReturnType<typeof createClient>>, session: Session | null, next: string, expired: string): Promise<Response> {
-  const outcome = session ? await secureFirstSignIn(supabase, session) : { fault: "no session" };
+/** `verified`: this request has just spent an emailed link, and Supabase gave this session for it. Goes on to `next` with this session, or signs it out again when it can't be made safe. The link is spent by then, so it takes a new one. */
+async function goOn(supabase: Awaited<ReturnType<typeof createClient>>, session: Session | null, verified: boolean, next: string, expired: string): Promise<Response> {
+  const outcome = session ? await secureFirstSignIn(supabase, session, verified) : { fault: "no session" };
   // The page that says so leads on to `next`.
   if (outcome.fault === null) return sendTo(outcome.ended ? `/auth/signed-out-elsewhere?next=${encodeURIComponent(next)}` : next);
   console.error("A first sign-in could not be made safe:", outcome.fault);
@@ -28,7 +28,10 @@ async function goOn(supabase: Awaited<ReturnType<typeof createClient>>, session:
   return sendTo(expired);
 }
 
-/** Signs in with the session that Supabase's standard email link brings. Supabase checks that it is real. */
+/**
+ * Signs in with the session that Supabase's standard email link brings. Supabase checks that it is real, but it spent the link itself,
+ * so this may as well be an old session that somebody kept: the account is never marked as safe here (lib/first-sign-in.ts).
+ */
 async function keepSession(access_token: string, refresh_token: string, next: string): Promise<Response> {
   const supabase = await createClient();
   const expired = `/sign-in?expired=1&next=${encodeURIComponent(next)}`;
@@ -43,7 +46,7 @@ async function keepSession(access_token: string, refresh_token: string, next: st
     await supabase.auth.signOut({ scope: "local" });
     return sendTo(expired);
   }
-  return goOn(supabase, data.session, next, expired);
+  return goOn(supabase, data.session, false, next, expired);
 }
 
 /** Spends the one-time token from the emailed link, when the learner presses the button. */
@@ -66,7 +69,7 @@ export async function POST(request: Request) {
 
   const supabase = await createClient();
   const { data, error } = await supabase.auth.verifyOtp({ type: "email", token_hash: tokenHash });
-  if (!error) return goOn(supabase, data.session, next, expired);
+  if (!error) return goOn(supabase, data.session, true, next, expired);
   if (error.code === "otp_expired") return sendTo(expired);
 
   // Something else went wrong, so the link may still be good: offer the button again.

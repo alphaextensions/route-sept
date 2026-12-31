@@ -133,6 +133,14 @@ export function setStaff(email: string, staff = true): void {
   run("select set_staff_by_script(id, :'staff'::boolean) from auth.users where email = :'email';", { email, staff: String(staff) });
 }
 
+/** Moves this account to another address, as only somebody with the database can. */
+export function moveAccount(email: string, to: string): void {
+  run("update auth.users set email = :'to' where email = :'email';", { email, to });
+}
+
+/** Whether the server has marked this account as safe, for whatever address. */
+export const markOfAccount = (email: string): string => run("select coalesce(raw_app_meta_data ->> 'secured_for', '') from auth.users where email = :'email';", { email });
+
 /** This account's id. */
 export const idOf = (email: string): string => run("select id from auth.users where email = :'email';", { email });
 

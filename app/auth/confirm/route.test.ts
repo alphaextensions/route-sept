@@ -136,15 +136,16 @@ const first = () => {
 const recorded = ["u1", { app_metadata: known }];
 const expired = "/sign-in?expired=1&next=%2Fprogress%3Ftab%3D2";
 
-test.each(ways)("the first sign-in by %s sets a password nobody knows, ends the other sessions, and is recorded", async (_, body) => {
+test.each(ways)("the first sign-in by %s sets a password nobody knows and ends the other sessions; only our link is recorded", async (_, body) => {
+  const last = body ? [] : [recorded];
   first();
   expect(await location(post(sameOrigin, body))).toBe("/progress?tab=2");
-  expect(updateUserById.mock.calls).toEqual([["u1", { password: expect.stringMatching(/^[\w-]{43}-aA1$/) }], recorded]);
+  expect(updateUserById.mock.calls).toEqual([["u1", { password: expect.stringMatching(/^[\w-]{43}-aA1$/) }], ...last]);
   expect(endOthers.mock.calls).toEqual([[token("link"), "others"]]);
   expect(signOut).not.toHaveBeenCalled();
   const passwords = [updateUserById.mock.calls[0][1].password];
   await post(sameOrigin, body);
-  expect(updateUserById.mock.calls[2][1].password).not.toBe(passwords[0]);
+  expect(updateUserById.mock.calls[1 + last.length][1].password).not.toBe(passwords[0]);
   expect(logged).not.toHaveBeenCalled();
 });
 
@@ -161,6 +162,17 @@ test.each([
   expect(await location(post())).toBe("/progress?tab=2");
   expect(updateUserById.mock.calls).toEqual([["u1", { password: expect.any(String) }], recorded]);
   expect(endOthers).toHaveBeenCalledOnce();
+});
+
+test("an old session, brought here after the account moved to another address, never marks it", async () => {
+  setSession.mockResolvedValue(session("attacker", { secured_for: markOf("attacker@example.test") }));
+  await post(sameOrigin, standard);
+  expect(updateUserById.mock.calls).toEqual([["u1", { password: expect.any(String) }]]);
+  // So the owner's own link still ends the sessions, and marks it.
+  verifyOtp.mockResolvedValue(session("owner", { secured_for: markOf("attacker@example.test") }));
+  await post();
+  expect(endOthers).toHaveBeenLastCalledWith(token("owner"), "others");
+  expect(updateUserById).toHaveBeenLastCalledWith(...recorded);
 });
 
 test("only a learner whose account was open before is told that other devices were signed out", async () => {

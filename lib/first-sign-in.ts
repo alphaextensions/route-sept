@@ -18,9 +18,9 @@ export const isSecured = ({ email, app_metadata }: Pick<User, "email" | "app_met
 const wasOpen = ({ email_confirmed_at, last_sign_in_at }: User) =>
   !!email_confirmed_at && !!last_sign_in_at && Date.parse(last_sign_in_at) - Date.parse(email_confirmed_at) > 5_000;
 
-/** How Supabase says that a session came from a link in the mailbox. "password" is what somebody without it can have. */
+/** How Supabase says that a session came from a link in some mailbox. "password" is what somebody without one can have. */
 const byMail = ["otp", "magiclink", "email/signup", "invite", "recovery"];
-/** Whether this session, which Supabase has checked, was opened from an emailed link. */
+/** Whether this session, which Supabase has checked, was once opened from an emailed link. It doesn't say when, or to which address. */
 export function fromEmail(accessToken: string): boolean {
   try {
     const { amr } = JSON.parse(Buffer.from(accessToken.split(".")[1], "base64url").toString()) as { amr?: (string | { method: string })[] };
@@ -33,16 +33,19 @@ export function fromEmail(accessToken: string): boolean {
 /**
  * At the first sign-in by link with this address: makes any password of the account useless and ends its other sessions. Someone
  * may have registered the address before its owner did, or moved an account of their own to it, and would go on reading what the
- * owner writes. Later sign-ins leave the learner's other devices alone. `fault`: what went wrong; then nobody may stay signed in
+ * owner writes. Later sign-ins leave the learner's other devices alone.
+ * `verified`: this very request spent a link that was mailed to the address. Only then is the account marked as safe. A session
+ * that was brought here proves nothing about the address, so it is made safe again each time, until such a link is used.
+ * `fault`: what went wrong; then nobody may stay signed in
  * here. `ended`: other devices may have been signed out, so say so.
  */
-export async function secureFirstSignIn(client: Client, session: Session): Promise<{ fault: string } | { fault: null; ended: boolean }> {
+export async function secureFirstSignIn(client: Client, session: Session, verified: boolean): Promise<{ fault: string } | { fault: null; ended: boolean }> {
   if (isSecured(session.user)) return { fault: null, ended: false };
-  const fault = await secure(client, session);
+  const fault = await secure(client, session, verified);
   return fault === null ? { fault, ended: wasOpen(session.user) } : { fault };
 }
 
-async function secure(client: Client, { access_token, user }: Session): Promise<string | null> {
+async function secure(client: Client, { access_token, user }: Session, verified: boolean): Promise<string | null> {
   // Every sign-in here is by email.
   if (!user.email) return "no email";
   const { admin } = createAdminClient().auth;
@@ -61,6 +64,7 @@ async function secure(client: Client, { access_token, user }: Session): Promise<
   }
   if (error) return error.code ?? error.name;
 
+  if (!verified) return null;
   // If this fails, the next sign-in does it all once more, which harms nobody.
   const { error: unmarked } = await admin.updateUserById(user.id, { app_metadata: { [SECURED]: markOf(user.email) } });
   if (unmarked) console.error("The first sign-in could not be recorded:", unmarked.code ?? unmarked.name);

@@ -237,5 +237,25 @@ do $$ begin
   assert (select count(*) from admin_audit where target_user = '00000000-0000-0000-0000-00000000000b') = 1, 'the record of what staff did stays';
 end $$;
 
+-- The auth server may not move an account to another address, nor note down a new one. Its role can't be taken on here, so its
+-- trigger is tried on a copy of the table by another role.
+create table chk.users as select id, email, email_change, email_confirmed_at, last_sign_in_at, deleted_at from auth.users where false;
+grant select, update on chk.users to authenticated;
+do $$ begin
+  execute (select replace(pg_get_triggerdef(oid), 'auth.users', 'chk.users') from pg_trigger where tgname = 'no_email_change' and tgrelid = 'auth.users'::regclass);
+  insert into chk.users (id, email, email_change) values (gen_random_uuid(), 'a@example.test', ''), (gen_random_uuid(), null, '');
+end $$;
+set local role authenticated;
+do $$ begin
+  assert chk.fails('update chk.users set email = ''b@example.test'' where email is not null'), 'an address cannot be changed';
+  assert chk.fails('update chk.users set email = null where email is not null'), 'nor taken away';
+  assert chk.fails('update chk.users set email_change = ''b@example.test'' where email is not null'), 'nor can a new one wait to be confirmed';
+  update chk.users set email = 'c@example.test' where email is null;
+  update chk.users set email = email, email_change = '', email_confirmed_at = now(), last_sign_in_at = now();
+  update chk.users set email = 'gone', email_change = 'gone', deleted_at = now() where email = 'a@example.test';
+end $$;
+reset role;
+update auth.users set email = 'moved@example.test' where id = '00000000-0000-0000-0000-00000000000a';
+
 rollback;
 \echo ALL DATABASE CHECKS PASS

@@ -61,6 +61,23 @@ test("a password set with the server's key doesn't work either", async () => {
   await expectRefused(email);
 });
 
+test("a signed-in learner can't move the account to another address, and nor can the server's key", async () => {
+  const [email, other] = [newEmail(), newEmail()];
+  const learner = await signInByLink(email);
+  const { id } = (await learner.auth.getUser()).data.user!;
+  expect((await learner.auth.updateUser({ email: other })).error).not.toBeNull();
+  expect((await admin.auth.admin.updateUserById(id, { email: other, email_confirm: true })).error).not.toBeNull();
+  const { user } = (await admin.auth.admin.getUserById(id)).data;
+  expect(user).toMatchObject({ email });
+  expect(user?.new_email).toBeFalsy();
+  // Everything else about the account still works, and nobody has the other address.
+  expect((await learner.auth.updateUser({ data: { a: 1 } })).error).toBeNull();
+  expect((await (await signInByLink(email)).auth.getUser()).data.user?.id).toBe(id);
+  expect((await (await signInByLink(other)).auth.getUser()).data.user?.id).not.toBe(id);
+  // An account that is only marked as deleted loses its address.
+  expect((await admin.auth.admin.deleteUser(id, true)).error).toBeNull();
+});
+
 test("signing in by link still works, the first time and later", async () => {
   const email = newEmail();
   for (let i = 0; i < 2; i++) {
