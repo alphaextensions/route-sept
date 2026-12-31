@@ -11,6 +11,7 @@ const needsDatabase = [
   "lib/course/access.test.ts",
   "lib/course/cards.test.ts",
   "lib/course/progress.test.ts",
+  "lib/course/reports.test.ts",
   "lib/supabase/passwords.test.ts",
 ];
 
