@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
-import { createInterview, readingSeconds, type InterviewState } from "./interview";
+import { createInterview, interviewWords, readingSeconds, totalSeconds, type InterviewState } from "./interview";
 import type { Outcome } from "./speak-text";
 
 const questions = [{ text: "Où habitez-vous ?", seconds: 15 }, { text: "Que faites-vous dans la vie ?", seconds: 20 }];
@@ -59,4 +59,20 @@ test("stopped, it asks nothing more and doesn't end", async () => {
   await vi.advanceTimersByTimeAsync(120_000);
   expect(asked).toHaveLength(1);
   expect(onEnd).not.toHaveBeenCalled();
+});
+
+test("in tasks 1 and 3 the examiner asks; in task 2 the learner does, and hears replies", () => {
+  const asks = interviewWords(questions, false);
+  expect(asks.intro).toMatch(/^The examiner asks 2 questions, one after the other\. After each one you have 15 to 20 seconds to answer\./);
+  expect([asks.place(0), asks.end]).toEqual(["Question 1 of 2", "That was the last question. "]);
+  const replies = interviewWords(questions, true);
+  expect(replies.intro).toMatch(/^You ask the questions, and the examiner replies 2 times\. After each reply you have 15 to 20 seconds to react and ask your next question\./);
+  expect([replies.place(1), replies.listen, replies.end]).toEqual(["Reply 2 of 2", "Listen to the reply", "That was the last reply. "]);
+  expect(JSON.stringify([replies.intro, replies.place(0), replies.read])).not.toMatch(/asks|Question/);
+});
+
+test("the total counts the examiner's own time on top of the time to answer", () => {
+  const eight = Array.from({ length: 8 }, () => ({ text: "La plupart des rencontres ont lieu dans nos bureaux, au centre-ville.", seconds: 25 }));
+  expect(totalSeconds(eight)).toBe(240); // 200 to answer
+  expect(interviewWords(eight, true).intro).toContain("It takes about 4 minutes in all");
 });

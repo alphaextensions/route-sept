@@ -187,7 +187,7 @@ function Body({ step }: { step: Step }) {
           <French>{step.prompt}</French>
           {step.questions && (
             <>
-              <h4 className="font-bold">The examiner’s questions</h4>
+              <h4 className="font-bold">{step.task === 2 ? "The examiner’s replies" : "The examiner’s questions"}</h4>
               <ol className="grid list-decimal gap-1 pl-5">
                 {step.questions.map(({ text, seconds }) => (
                   <li key={text}>

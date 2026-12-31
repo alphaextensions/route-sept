@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from "react";
 import { unbroken } from "@/components/French";
-import { createInterview, type ExaminerQuestion, type InterviewState } from "@/components/course/interview";
+import { createInterview, interviewWords, timeText, type ExaminerQuestion, type InterviewState } from "@/components/course/interview";
 import { speaker } from "@/components/course/speak-text";
 import type { Speech } from "@/lib/exam/speech";
 import { canRecord, createRecorder, type Recorder, type Take } from "./recorder";
@@ -21,13 +21,6 @@ type Phase =
 
 const HIDDEN_START_MS = 2_000;
 
-/** As the exam says it: "90 seconds", "5 minutes 30". */
-export function timeText(seconds: number): string {
-  if (seconds <= 90) return `${seconds} seconds`;
-  const rest = seconds % 60;
-  return `${Math.floor(seconds / 60)} minutes${rest ? ` ${rest}` : ""}`;
-}
-
 /** More than asking one question can take, so that the recorder never stops before the last answer. */
 const ASKING_SECONDS = 20;
 const askAloud = (text: string) => speaker.speak([{ text }]);
@@ -43,6 +36,7 @@ export function SpeakingQuestion({
   heading: Heading = "h1",
   question,
   interview,
+  replies = false,
   maxSeconds,
   prepareSeconds,
   microphone,
@@ -61,6 +55,8 @@ export function SpeakingQuestion({
   question: { text: string; audio?: string };
   /** The examiner's questions, asked one after the other while the learner is recorded. Each has its own time, so `maxSeconds` isn't used. */
   interview?: ExaminerQuestion[];
+  /** The learner is the one who asks, so these are the examiner's replies. */
+  replies?: boolean;
   maxSeconds: number;
   /** 0: no time to prepare. */
   prepareSeconds: number;
@@ -94,6 +90,8 @@ export function SpeakingQuestion({
   const [ending, setEnding] = useState<"limit" | "hidden" | null>(null);
 
   const [asking, setAsking] = useState<InterviewState | null>(null);
+
+  const words = interview && interviewWords(interview, replies);
 
   const box = useRef<HTMLDivElement>(null);
   /** The interview has come to its end, so the recording that stops now is complete. */
@@ -231,8 +229,8 @@ export function SpeakingQuestion({
 
   const ended =
     ending === "limit"
-      ? interview
-        ? "That was the last question. "
+      ? words
+        ? words.end
         : `The ${timeText(maxSeconds)} are up. `
       : ending === "hidden"
         ? "The recording stopped when this page was out of sight. "
@@ -278,8 +276,8 @@ export function SpeakingQuestion({
         </Heading>
         <p className="mt-3 text-lg">
           {prepareSeconds > 0 && `You have ${timeText(prepareSeconds)} to prepare, and you can start earlier. `}
-          {interview
-            ? `The examiner asks ${interview.length} questions, one after the other. After each one you have ${secondsOf(interview)} to answer, and then the next one comes.`
+          {words
+            ? words.intro
             : `Speak for up to ${timeText(maxSeconds)}.`}
         </p>
       </div>
@@ -294,10 +292,10 @@ export function SpeakingQuestion({
           </div>
         )}
       </div>
-      {asking && interview && (
+      {asking && interview && words && (
         <div className="grid gap-2">
           <p className="font-bold">
-            Question {asking.index + 1} of {interview.length}
+            {words.place(asking.index)}
           </p>
           <p lang="fr" className="text-2xl font-bold text-balance">
             {unbroken(interview[asking.index].text)}
@@ -332,12 +330,15 @@ export function SpeakingQuestion({
         <p className="flex items-center gap-3 text-lg font-bold">
           <span aria-hidden="true" className="size-3 rounded-full bg-speaking" />
           <span>{phase === "recording" ? "Recording" : "Speak now"}</span>
-          {!interview ? (
+          {!words ? (
             <Countdown until={speakUntil} onEnd={phase === "answering" ? () => stopAloud(true) : undefined} />
           ) : asking?.until ? (
-            <Countdown key={asking.until} until={asking.until} />
+            <>
+              <span className="font-normal">{words.turn}</span>
+              <Countdown key={asking.until} until={asking.until} />
+            </>
           ) : (
-            <span className="font-normal">{asking?.silent ? "Read the question" : "Listen to the question"}</span>
+            <span className="font-normal">{asking?.silent ? words.read : words.listen}</span>
           )}
         </p>
       )}
@@ -383,13 +384,6 @@ export function SpeakingQuestion({
       )}
     </div>
   );
-}
-
-/** "15 seconds", or "15 to 25 seconds". */
-function secondsOf(questions: ExaminerQuestion[]): string {
-  const all = questions.map(({ seconds }) => seconds);
-  const [least, most] = [Math.min(...all), Math.max(...all)];
-  return `${least === most ? "" : `${least} to `}${most} seconds`;
 }
 
 /** Never read out unasked, and calm to the end. */

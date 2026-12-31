@@ -40,7 +40,7 @@ A checkpoint has exactly 12 marked steps and nothing else. It samples all four l
 - `write`: follows the exam's tasks. Task 1 is a message of 60 to 120 words; task 2 an article of 120 to 150 words; task 3 compares two opinions and adds the writer's own, in 120 to 180 words. The model answer must respect the limits, cover the whole prompt and be at the module's level.
 - `speak`: task 1 is talking about yourself, task 2 asking questions to get information, task 3 giving and defending a view. `ideas` are short English prompts; `modelAnswer` is a French sample of what could be said. Two optional fields:
   - `checklist`: 3 to 6 short English lines that the learner ticks while listening to their own recording, such as "I gave my position in the first two sentences". Write each as something the learner can hear for themselves.
-  - `questions`: 2 to 8 items `{ "text": "Que faites-vous dans la vie ?", "seconds": 20 }`, the examiner's words in French and the time to answer, 10 to 60 seconds. The page asks each question aloud, gives its seconds, then asks the next, and records throughout. The step's `seconds` must be at least the sum of the questions' seconds. With `questions`, `modelAnswer` answers them in the same order.
+  - `questions`: 2 to 8 items `{ "text": "Que faites-vous dans la vie ?", "seconds": 20 }`, the examiner's words in French and the time to answer, 10 to 60 seconds. In task 2 the learner asks, so these are the examiner's replies, and the page calls them that: it plays a reply, then gives its seconds to react and ask the next question. The page says each one aloud, gives its seconds, then goes on to the next, and records throughout. The time to say them comes on top, and the page tells the learner the real total. The step's `seconds` must be at least the sum of the questions' seconds. With `questions`, `modelAnswer` answers them in the same order.
 - `phrases`: `{ "fr": "Je suis convaincu que…", "en": "I am convinced that…", "also": ["Je suis convaincue que…"] }`. `also` is optional: 1 to 6 other answers that are as right as `fr` when the phrase comes back in review, such as the feminine, « on » for « nous », or an elision. List whole phrases. Differences in capitals and punctuation need no entry.
 - Step ids are short and unique in the file: `e1`, `c1`, `g1`, and so on.
 
@@ -57,6 +57,8 @@ A checkpoint has exactly 12 marked steps and nothing else. It samples all four l
   - In listening the question comes after the recording. When the four choices are printed, the candidate can look at them while listening; never tell learners to read the question first.
   - Writing task 3 has two parts in its instructions: the two opinions in the candidate's own words, 40 to 60 words, then the candidate's position, 80 to 120 words. The three tasks are done in order.
   - A text can be refused a level if a task is outside its word limits, missing or off topic, copies sentences from the documents, or was learned by heart.
+  - In listening and reading a wrong answer costs nothing, and a blank earns nothing.
+  - In writing, one word is anything between two spaces.
   - In speaking task 3 the examiner may interrupt with questions, and an answer that sounds memorised can count against the candidate.
   For anything else, such as fees, dates, booking, other score numbers or the rules of the room, tell the learner to check with their test centre or the official site.
 - Kind and plain. No exclamation marks in English, no "simply" or "just", no streaks, no pressure.

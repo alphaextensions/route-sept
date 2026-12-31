@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { flushSync } from "react-dom";
-import { SpeakingQuestion, timeText } from "@/components/check/SpeakingQuestion";
+import { SpeakingQuestion } from "@/components/check/SpeakingQuestion";
 import { unbroken } from "@/components/French";
 import type { Step } from "@/content/course/steps";
 import { Checklist } from "../Checklist";
+import { interviewWords, timeText } from "../interview";
 import { LessonText } from "../LessonText";
 import { stepNames } from "../step-names";
 import { MainAction, StepTitle, type StepProps } from "./parts";
@@ -55,7 +56,8 @@ export function Speak({ step, onNext }: StepProps<Extract<Step, { type: "speak" 
           {unbroken(step.prompt)}
         </p>
         <p className="text-lg">
-          You have {timeText(step.prepSeconds)} to prepare, then {step.questions ? "the examiner speaks with you" : `up to ${timeText(step.seconds)} to speak`}.
+          You have {timeText(step.prepSeconds)} to prepare
+          {step.questions ? `. ${interviewWords(step.questions, step.task === 2).intro}` : `, then up to ${timeText(step.seconds)} to speak.`}
         </p>
         {ideas}
         <div className="step-row flex flex-wrap items-center gap-x-5 gap-y-2">
@@ -76,6 +78,7 @@ export function Speak({ step, onNext }: StepProps<Extract<Step, { type: "speak" 
       heading="h2"
       question={{ text: step.prompt }}
       interview={step.questions}
+      replies={step.task === 2}
       maxSeconds={step.seconds}
       prepareSeconds={step.prepSeconds}
       microphone={microphone}

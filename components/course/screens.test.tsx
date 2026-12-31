@@ -60,6 +60,17 @@ test("a speaking task keeps the lines of its prompt", () => {
   }
 });
 
+test("a speaking task with an examiner is worded by who asks, before the preparation and after it", () => {
+  const questions = [{ text: "Bonjour, je vous écoute.", seconds: 20 }, { text: "Il reste une place.", seconds: 20 }];
+  for (const [task, prepSeconds] of [[1, 0], [2, 0], [2, 120], [3, 0]] as const) {
+    const speak = { ...testLesson().steps.find(({ type }) => type === "speak")!, task, prepSeconds, seconds: 60, questions } as Step;
+    const html = player({ steps: [speak] }, "lesson", null);
+    expect(html).toContain(task === 2 ? "the examiner replies 2 times" : "The examiner asks 2 questions");
+    expect(html.includes("The examiner asks")).toBe(task !== 2);
+    expect(html).toContain("It takes about 50 seconds in all");
+  }
+});
+
 test("a request that was closed without an answer on record: its card says when to ask again, and has no form", () => {
   const html = renderToStaticMarkup(<Upgrade learner="u" testDate={null} access={{ state: "none", askFrom: "2026-03-08T12:00:00Z" }} />);
   expect(html).toContain("Your request is closed");
