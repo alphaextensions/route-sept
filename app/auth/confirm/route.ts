@@ -14,7 +14,8 @@ const sendTo = (path: string) =>
 
 /** The page that mails a new link, which says why: this one is too old or used, or something went wrong on our side. */
 const expired = (next: string) => `/sign-in?expired=1&next=${encodeURIComponent(next)}`;
-const failed = (next: string) => `/sign-in?failed=1&next=${encodeURIComponent(next)}`;
+/** `why`: what has become of a password, if one is concerned (lib/first-sign-in.ts). */
+const failed = (next: string, why = "1") => `/sign-in?failed=${why}&next=${encodeURIComponent(next)}`;
 
 /**
  * Whether our own page sent this, so that another site can't sign a visitor in to an account
@@ -42,7 +43,7 @@ async function goOn(supabase: Awaited<ReturnType<typeof createClient>>, session:
   const next = signUp && chosen !== null ? signUp.next : link;
   const outcome = session ? await afterLink(supabase, session, verified, chosen) : { fault: "no session" };
   if ("fault" in outcome && outcome.fault === null) {
-    if (outcome.password === "asked" || outcome.password === "weak") return sendTo(choosePath(link, { weak: outcome.password === "weak", ended: outcome.ended }));
+    if (outcome.password === "asked" || outcome.password === "weak") return sendTo(choosePath(link, { weak: outcome.password === "weak", ended: outcome.ended, removed: outcome.removed }));
     // The page that says so leads on to `next`.
     return sendTo(outcome.ended ? `/auth/signed-out-elsewhere?next=${encodeURIComponent(next)}` : next);
   }
@@ -52,7 +53,7 @@ async function goOn(supabase: Awaited<ReturnType<typeof createClient>>, session:
     return sendTo(savedPath(next));
   }
   console.error("A first sign-in could not be made safe:", outcome.fault);
-  return sendTo(failed(link));
+  return sendTo(failed(link, outcome.lost));
 }
 
 /**

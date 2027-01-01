@@ -45,9 +45,9 @@ export async function choosePassword(_previous: PasswordState, form: FormData): 
     }
     const result = await setPassword(supabase, user, password);
     if ("weak" in result) return { error: LEAKED, field: "password" };
-    if ("fault" in result && result.gone) {
-      console.error("A password was taken away: somebody else’s was in its place:", result.fault);
-      return { error: GONE };
+    if ("fault" in result && result.unset) {
+      console.error("Password not changed:", result.fault);
+      return { error: UNSET };
     }
     if ("saved" in result) {
       console.error("Password saved, but it couldn’t sign in yet:", result.saved);
@@ -65,7 +65,7 @@ export async function choosePassword(_previous: PasswordState, form: FormData): 
 }
 
 const LEAKED = "This password was stolen from another website, so it is not safe. Choose a different one.";
-const GONE = "We could not save your password, and you may have none now. Go to the sign-in page, ask for a link, and choose a password again.";
+const UNSET = "Your password was not changed. Please try again in a moment. If you are signed out now, sign in the way you did before.";
 
 /** Mails a link to the learner's own address, which opens this page again without asking for the current password. */
 export async function mailMeALink(_previous: PasswordState, form: FormData): Promise<PasswordState> {

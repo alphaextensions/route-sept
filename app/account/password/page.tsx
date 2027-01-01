@@ -38,6 +38,9 @@ export default async function PasswordPage({ searchParams }: PageProps<"/account
       {query.weak !== undefined && (
         <p className="warning">The password you typed at sign-up was stolen from another website, so it is not safe. Choose a different one.</p>
       )}
+      {query.removed !== undefined && !has && (
+        <p className="warning">We removed the old password of this account, because we could not be sure that it was yours. It no longer works.</p>
+      )}
       <p className="max-w-full break-words">
         {has || !fresh ? "" : "Next time, you can sign in with it without waiting for an email. "}
         This password is for <strong>{email}</strong>.

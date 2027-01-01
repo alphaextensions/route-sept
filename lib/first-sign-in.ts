@@ -1,7 +1,7 @@
 import "server-only";
 import { createHmac } from "node:crypto";
 import { isAuthSessionMissingError, type Session, type User } from "@supabase/supabase-js";
-import { noPassword, setPassword } from "@/lib/chosen-password";
+import { hasPassword, noPassword, setPassword } from "@/lib/chosen-password";
 import { env } from "@/lib/env";
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { createClient } from "@/lib/supabase/server";
@@ -29,30 +29,32 @@ const wasOpen = ({ email_confirmed_at, last_sign_in_at }: User) =>
  * `verified`: this very request spent a link that was mailed to the address. Only then is the account marked as safe. A session
  * that was brought here proves nothing about the address, so it is made safe again each time, until such a link is used.
  *
- * `fault`: what went wrong; then nobody may stay signed in here. `ended`: other devices may have been signed out, so say so.
- * `saved`: the chosen password is there, but it couldn't open a session now, so nobody is signed in here either. The account isn't
- * marked as safe then, as nothing has shown yet that the password is the chosen one.
+ * `fault`: what went wrong; then nobody may stay signed in here. `lost`, if a password is concerned: the chosen one was not set, nobody can
+ * tell whether it was, or the one that the account had may be gone. `ended`: other devices may have been signed out, so say so.
+ * `saved`: the chosen password is there, but it couldn't open a session now, so nobody is signed in here either.
  * `password`: what has come of it. "asked": there is none now, so ask for one. "weak": the chosen one is known from a leak, so ask
- * for another. "as it was": nothing was done.
+ * for another. "as it was": nothing was done. `removed`: the account had one, which was taken away.
  */
-export type Outcome = { fault: string } | { saved: string } | { fault: null; ended: boolean; password: "chosen" | "asked" | "weak" | "as it was" };
+export type Outcome = { fault: string; lost?: "not-set" | "unsure" | "removed" } | { saved: string } | { fault: null; ended: boolean; password: "chosen" | "asked" | "weak" | "as it was"; removed?: boolean };
 
 export async function afterLink(client: Client, session: Session, verified: boolean, chosen: string | null): Promise<Outcome> {
   const { user } = session;
   let weak = false;
   if (chosen !== null) {
     const result = await setPassword(client, user, chosen);
-    if ("fault" in result) return { fault: result.fault };
-    if ("saved" in result) return result;
-    if ("done" in result) {
+    if ("fault" in result) return { fault: result.fault, lost: result.unset ? "not-set" : "unsure" };
+    if (!("weak" in result)) {
       if (verified && !isSecured(user)) await markAsSafe(user);
+      if ("saved" in result) return result;
       return { fault: null, ended: wasOpen(user), password: "chosen" };
     }
     weak = true;
   }
   if (isSecured(user)) return { fault: null, ended: false, password: weak ? "weak" : "as it was" };
+  const removed = hasPassword(user);
   const fault = await secure(client, session, verified);
-  return fault === null ? { fault, ended: wasOpen(user), password: weak ? "weak" : "asked" } : { fault };
+  if (fault === null) return { fault, ended: wasOpen(user), password: weak ? "weak" : "asked", removed };
+  return { fault, lost: weak ? "not-set" : removed ? "removed" : undefined };
 }
 
 /** Tried twice: without it the next sign-in by link does it all once more, and the learner has to choose a password again. */

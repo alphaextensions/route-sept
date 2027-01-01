@@ -7,6 +7,7 @@ import { env } from "@/lib/env";
 import { logFault } from "@/lib/log";
 import { forgetPasswordTry, takePasswordTry } from "@/lib/sign-in-limit";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { authFetch } from "@/lib/supabase/auth-fetch";
 import type { createClient } from "@/lib/supabase/server";
 
 /**
@@ -18,6 +19,9 @@ export const PASSWORD_FOR = "password_for";
 export const passwordMark = (email: string) => createHash("sha256").update(`password:${email.toLowerCase()}`).digest("hex");
 /** Whether the learner has chosen a password for this account. */
 export const hasPassword = ({ email, app_metadata }: Pick<User, "email" | "app_metadata">) => !!email && app_metadata[PASSWORD_FOR] === passwordMark(email);
+
+/** Goes with a new password, in the app metadata, and proves to the database that the site sent it. The database takes it out at once. */
+const LEAVE = "password_leave";
 
 /** How long after an emailed link was used its session may choose a password without the current one. */
 const FRESH_SECONDS = 1_800;
@@ -33,7 +37,10 @@ export function isFreshFromLink(accessToken: string | undefined, now = Date.now(
 
 /** Without cookies, so what it finds out signs nobody in by itself. */
 export const plainClient = () =>
-  createPlainClient(env("NEXT_PUBLIC_SUPABASE_URL"), env("NEXT_PUBLIC_SUPABASE_ANON_KEY"), { auth: { persistSession: false, autoRefreshToken: false } });
+  createPlainClient(env("NEXT_PUBLIC_SUPABASE_URL"), env("NEXT_PUBLIC_SUPABASE_ANON_KEY"), {
+    auth: { persistSession: false, autoRefreshToken: false },
+    global: { fetch: authFetch().fetch },
+  });
 
 /**
  * Checks a password, within the limits on wrong ones. "wrong" is also the answer when there is no such account, it has no password,
@@ -58,51 +65,60 @@ export async function checkPassword(email: string, password: string, headers: He
 const [WRONG, WEAK] = ["invalid_credentials", "weak_password"];
 /** Supabase's limit on sign-ins lets one more through every two seconds or so. */
 const AGAIN_AFTER_MS = [500, 1_500, 2_500];
+/** No new try after this long, for when Supabase also takes its time to answer. */
+const TRY_FOR_MS = 6_000;
+
+/**
+ * Whether the write that was given this leave has put its password in place; null when the database can't say. What is left of the
+ * leave is taken back, so after "no" that write can't land later either. A leave that stays behind ends by itself after a minute.
+ */
+async function wasWritten(user: string, leave: string): Promise<boolean | null> {
+  const { data } = await createAdminClient().from("password_notes").delete().eq("user_id", user).eq("leave", leave).select("used");
+  return data?.[0]?.used ?? null;
+}
+
+export type PasswordOutcome = { done: Session } | { weak: true } | { saved: string } | { fault: string; unset: boolean };
+
 /**
  * Gives the signed-in account this password, ends every session it has, and opens a new one here. Ask for it only after the
- * mailbox or the current password was proven. "weak": Supabase knows the password from a leak, and nothing has changed.
+ * mailbox or the current password was proven. It never takes a password away: the old one stays until this one is in its place.
+ * "weak": Supabase knows the password from a leak, and nothing has changed.
  * `saved`: the new password is there, but for this reason it couldn't open a session now, so nobody is signed in here.
- * `fault`: what went wrong. `gone`: the account has been left without a password and without sessions, because somebody else's was in the way.
+ * `fault`: what went wrong. `unset`: the new password is surely not there; otherwise nobody can tell.
  */
-export async function setPassword(client: Awaited<ReturnType<typeof createClient>>, user: User, password: string): Promise<{ done: Session } | { weak: true } | { saved: string } | { fault: string; gone?: true }> {
+export async function setPassword(client: Awaited<ReturnType<typeof createClient>>, user: User, password: string): Promise<PasswordOutcome> {
   // Every account here is for an address.
-  if (!user.email) return { fault: "no email" };
+  if (!user.email) return { fault: "no email", unset: true };
   const { admin } = createAdminClient().auth;
-  // The database lets one password through after this, within a minute, and drops any other.
+  // The database lets one password through with this leave, within a minute, and drops any other: one that somebody with a session of
+  // this account sends at the same moment too. So it also knows, without asking Supabase, whether this one was written.
+  let leave: string;
   try {
-    await call("note_password", { p_user: user.id });
+    leave = await call("note_password", { p_user: user.id });
   } catch (error) {
-    return { fault: (error as ServerFault).code };
+    return { fault: (error as ServerFault).code, unset: true };
   }
-  const { error: refused } = await admin.updateUserById(user.id, { password });
-  if (refused) {
-    // What is left of the leave is taken back. If it is used up, then by this write, whose answer was lost, or by somebody else's.
-    const { data: left } = await createAdminClient().from("password_notes").delete().eq("user_id", user.id).select();
-    if (left?.length) return refused.code === WEAK ? { weak: true } : { fault: refused.code ?? refused.name };
-    // Surely not by this one. Otherwise signing in tells.
-    if (refused.code === WEAK) {
-      await dropPassword(user.id);
-      return { fault: WEAK, gone: true };
-    }
-  }
+  const { error: refused } = await admin.updateUserById(user.id, { password, app_metadata: { [LEAVE]: leave } });
+  const written = await wasWritten(user.id, leave);
+  if (refused?.code === WEAK) return { weak: true };
+  const fault = refused?.code ?? refused?.name ?? "not written";
+  if (written === false) return { fault, unset: true };
+
   // The new password ended every session, this one too.
   const signIn = () => client.auth.signInWithPassword({ email: user.email!, password });
+  const until = Date.now() + TRY_FOR_MS;
   let { data, error } = await signIn();
   for (const wait of AGAIN_AFTER_MS) {
-    if (!error || error.code === WRONG) break;
+    if (!error || error.code === WRONG || Date.now() + wait > until) break;
     await new Promise((done) => setTimeout(done, wait));
     ({ data, error } = await signIn());
   }
-  if (error?.code === WRONG) {
-    // Someone with a session of this account wrote a password of their own in between, in place of this one, and may be in with it.
-    await dropPassword(user.id);
-    return { fault: WRONG, gone: true };
-  }
-  // No answer, or a limit that all learners share. That says nothing against the password, so nothing is taken away.
-  if (error || !data.session) return refused ? { fault: refused.code ?? refused.name } : { saved: error?.code ?? error?.name ?? "no session" };
+  // Another password has come since, which was proven just as well; or this one never came.
+  if (error?.code === WRONG) return { fault: WRONG, unset: false };
+  if (error || !data.session) return written ? { saved: error?.code ?? error?.name ?? "no session" } : { fault, unset: false };
   // Nothing should be left to end. Asked all the same: who changes a password may do it because of somebody else's session.
   const { error: left } = await admin.signOut(data.session.access_token, "others");
-  return left ? { fault: left.code ?? left.name } : { done: data.session };
+  return left ? { saved: left.code ?? left.name } : { done: data.session };
 }
 
 /**
@@ -110,9 +126,3 @@ export async function setPassword(client: Awaited<ReturnType<typeof createClient
  * password; the database keeps none once the mark is gone.
  */
 export const noPassword = () => ({ password: `${randomBytes(32).toString("base64url")}-aA1`, app_metadata: { [PASSWORD_FOR]: null } });
-async function dropPassword(id: string): Promise<void> {
-  const drop = () => createAdminClient().auth.admin.updateUserById(id, noPassword());
-  let { error } = await drop();
-  if (error) ({ error } = await drop());
-  if (error) console.error("A password that may be somebody else’s is still there:", error.code ?? error.name);
-}

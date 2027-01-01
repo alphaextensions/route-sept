@@ -2,7 +2,7 @@
 // Supabase's public API takes passwords from anyone, for any address. Only one that was chosen on this site may ever work.
 import { execFileSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
-import { createClient } from "@supabase/supabase-js";
+import { AuthApiError, createClient } from "@supabase/supabase-js";
 import { afterAll, expect, test, vi } from "vitest";
 import { checkPassword, hasPassword, isFreshFromLink, PASSWORD_FOR, setPassword } from "@/lib/chosen-password";
 import { env } from "@/lib/env";
@@ -74,25 +74,38 @@ test("the database takes one password for each note, within a minute, and drops 
   made.push(id);
   const set = async (attributes: object) => void expect((await admin.auth.admin.updateUserById(id, attributes)).error).toBeNull();
   const works = async (typed = password) => (await visitor().auth.signInWithPassword({ email, password: typed })).error === null;
-  const note = async () => void (await admin.rpc("note_password", { p_user: id }).throwOnError());
+  let leave = "";
+  const note = async () => void (leave = (await admin.rpc("note_password", { p_user: id }).throwOnError()).data as string);
+  /** As the site does it: with the leave that the database gave. */
+  const setWith = (typed: string, which = leave) => set({ password: typed, app_metadata: { password_leave: which } });
   const second = `${password}-2`;
   expect(await works()).toBe(false);
   await set({ password });
   expect(await works()).toBe(false);
   await note();
   await admin.from("password_notes").update({ at: new Date(Date.now() - 61_000).toISOString() }).eq("user_id", id).throwOnError();
-  await set({ password });
+  await setWith(password);
   expect(await works()).toBe(false);
 
   await note();
+  // Not without the leave, which then still waits.
   await set({ password });
+  expect(await works()).toBe(false);
+  await setWith(password);
   expect(await works()).toBe(true);
+  // The leave itself is kept nowhere in the account.
+  expect((await admin.auth.admin.getUserById(id)).data.user!.app_metadata).not.toHaveProperty("password_leave");
   // It is used up, and the old one stays, also through other changes of the account.
-  await set({ password: second });
+  await setWith(second);
   await set({ user_metadata: { a: 1 } });
   expect([await works(), await works(second)]).toEqual([true, false]);
+  // A write that arrives after a newer leave was given is too late.
   await note();
-  await set({ password: second });
+  const old = leave;
+  await note();
+  await setWith(second, old);
+  expect([await works(), await works(second)]).toEqual([true, false]);
+  await setWith(second);
   expect([await works(), await works(second)]).toEqual([false, true]);
   await set({ app_metadata: { [PASSWORD_FOR]: null } });
   expect(await works(second)).toBe(false);
@@ -136,7 +149,7 @@ test("a link used in another browser leaves the account without a password, and 
   const email = newEmail();
   await visitor().auth.signUp({ email, password });
   const { client, outcome } = await spendLink(email, null);
-  expect(outcome).toEqual({ fault: null, ended: false, password: "asked" });
+  expect(outcome).toEqual({ fault: null, ended: false, password: "asked", removed: false });
   await expectRefused(email);
   expect(await check(email, password)).toBe("wrong");
   // The victim chooses one there.
@@ -175,23 +188,41 @@ test("whoever holds the session of an account with a password can't replace that
   expect(await check(email, mine)).toMatchObject({ user: { email } });
 });
 
-test("someone who gets a password in between the note and the write keeps neither it nor a session", async () => {
+test("someone with a stolen session can't get a password in between the note and the write, or use up the leave", async () => {
   const email = newEmail();
   const { client: stranger } = await spendLink(email, mine);
   const { client } = await spendLink(email, null);
   const user = (await client.auth.getUser()).data.user!;
-  const late = visitor();
-  // Their write lands first, and right after ours, which is dropped, they sign in with it.
-  const signIn = client.auth.signInWithPassword.bind(client.auth);
-  vi.spyOn(client.auth, "signInWithPassword").mockImplementationOnce(async (typed) => {
-    await createAdminClient().rpc("note_password", { p_user: user.id }).throwOnError();
-    await admin.auth.admin.updateUserById(user.id, { password });
-    expect((await late.auth.signInWithPassword({ email, password })).error).toBeNull();
-    return signIn(typed);
+  const real = fetch;
+  // Theirs lands right before ours; then Supabase gives no clear answer to any sign-in.
+  vi.stubGlobal("fetch", async (url: string, init: RequestInit) => {
+    if (String(url).endsWith(`/admin/users/${user.id}`) && init.method === "PUT") {
+      vi.stubGlobal("fetch", real);
+      await stranger.auth.updateUser({ password });
+    }
+    return real(url, init);
   });
-  expect(await setPassword(client as never, user, "another-tram-orage-43")).toEqual({ fault: "invalid_credentials", gone: true });
+  const busy = vi.spyOn(client.auth, "signInWithPassword").mockResolvedValue({ data: { user: null, session: null }, error: new AuthApiError("no", 429, "over_request_rate_limit") });
+  expect(await setPassword(client as never, user, "another-tram-orage-43")).toEqual({ saved: "over_request_rate_limit" });
+  expect(busy).toHaveBeenCalledTimes(4);
+  vi.unstubAllGlobals();
   await expectRefused(email);
-  expect([await isIn(late), await isIn(stranger), (await late.auth.refreshSession()).error === null]).toEqual([false, false, false]);
+  expect(await check(email, mine)).toBe("wrong");
+  expect(await check(email, "another-tram-orage-43")).toMatchObject({ user: { email } });
+  expect([await isIn(stranger), (await stranger.auth.refreshSession()).error === null]).toEqual([false, false]);
+  expect((await admin.from("password_notes").select().eq("user_id", user.id).throwOnError()).data).toEqual([]);
+});
+
+test("a leaked password changes nothing, and a leave that stays behind opens nothing", async () => {
+  const email = newEmail();
+  const { client } = await spendLink(email, mine);
+  const { client: stranger } = await spendLink(email, null);
+  const user = (await client.auth.getUser()).data.user!;
+  await admin.rpc("note_password", { p_user: user.id }).throwOnError();
+  await stranger.auth.updateUser({ password });
+  await admin.auth.admin.updateUserById(user.id, { password });
+  await expectRefused(email);
+  expect(await check(email, mine)).toMatchObject({ user: { email } });
 });
 
 test("without a password the account has no mark that says it has one", async () => {
@@ -260,4 +291,22 @@ test("signing in by link still works, the first time and later", async () => {
     const { data } = await (await signInByLink(email)).auth.getUser();
     expect(data.user?.email).toBe(email);
   }
+});
+
+test("the order in which the auth server writes the password and the leave doesn't matter, but both must come in one transaction", async () => {
+  const email = newEmail();
+  const { client } = await spendLink(email, mine);
+  const { id } = (await client.auth.getUser()).data.user!;
+  const sql = (input: string) => execFileSync("docker", ["exec", "-i", "supabase_db_route-sept", "psql", "-X", "-q", "-A", "-t", "-U", "postgres", "-v", "ON_ERROR_STOP=1", "-v", `id=${id}`], { input }).toString().trim();
+  const write = (text: string) => `update auth.users set encrypted_password = '${text}' where id = :'id';`;
+  const give = "update auth.users set raw_app_meta_data = raw_app_meta_data || jsonb_build_object('password_leave', (select leave from password_notes where user_id = :'id')) where id = :'id';";
+  const kept = () => sql("select encrypted_password from auth.users where id = :'id';");
+  const before = kept();
+  const note = "select note_password(:'id') \\g /dev/null\n";
+  sql(`${note}${write("apart")}${give}`);
+  expect(kept()).toBe(before);
+  sql(`${note}begin;${give}${write("leave first")}commit;`);
+  expect(kept()).toBe("leave first");
+  sql(`${note}begin;${write("password first")}${give}commit;`);
+  expect(kept()).toBe("password first");
 });

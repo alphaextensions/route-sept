@@ -286,7 +286,7 @@ test("when a press of that button comes to nothing, it can be pressed again, wit
   await page.goto("/auth/callback?next=%2Fprogress#access_token=one&refresh_token=two");
   await button(page, "Continue to Route Sept").click();
   await expect(button(page, "One moment…")).toHaveAttribute("aria-disabled", "true");
-  await page.clock.fastForward(21_000);
+  await page.clock.fastForward(31_000);
   await button(page, "Continue to Route Sept").click();
   await expect(button(page, "One moment…")).toBeVisible();
   expect(posts).toEqual(["one", "one"]);
@@ -315,6 +315,35 @@ test("a fault of ours isn't called an old link", async ({ page }) => {
   await expect(page).toHaveTitle("We couldn’t sign you in · Route Sept");
   await expect(main(page)).toContainText("Something went wrong on our side");
   await checkAccessibility(page, "a fault of ours");
+});
+
+test("the pages say plainly when a password was not set or was removed", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const [why, words] of [["not-set", "was not saved"], ["unsure", "can’t tell whether"], ["removed", "may no longer work"]]) {
+    await page.goto(`/sign-in?failed=${why}&next=%2Fprogress`);
+    await expect(heading(page, "We couldn’t sign you in")).toBeVisible();
+    await expect(main(page)).toContainText(words);
+    await expect(button(page, "Send a new link")).toBeVisible();
+  }
+  await checkAccessibility(page, "a fault that concerns a password");
+  await signIn(page, newEmail());
+  await page.goto("/account/password?next=%2Fprogress&removed=1");
+  await expect(main(page)).toContainText("We removed the old password of this account");
+  await checkAccessibility(page, "a password that was removed");
+});
+
+test("a password in Japanese that is too long is called so while typing, at its field, and one that fits isn't", async ({ page }) => {
+  await page.goto("/sign-up");
+  const field = page.getByLabel("Password");
+  await expect(page.locator("#password-hint")).toContainText("in Japanese the most is 24");
+  await field.fill("電車青朝雨花".repeat(4));
+  await expect(page.locator("#password-hint")).toHaveText(/good length/i);
+  await field.press("End");
+  await field.pressSequentially("木");
+  await expect(field).toHaveAccessibleDescription(/This password is too long\. Make it shorter/);
+  await expect(page.locator("#password-hint")).toHaveAttribute("aria-live", "polite");
+  await field.press("Backspace");
+  await expect(page.locator("#password-hint")).not.toContainText("too long");
 });
 
 test("a new password that is saved but can't sign in yet: the sign-in page says so and offers both ways", async ({ page }) => {

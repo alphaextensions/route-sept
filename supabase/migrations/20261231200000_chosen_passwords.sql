@@ -6,40 +6,64 @@
 -- nothing, also when a mail scanner opens the link and so confirms the address. And whoever holds a learner's session can't use
 -- Supabase's public API to replace the password: the old one stays. The code that is live now never calls note_password, so nothing
 -- changes for it.
+--
+-- note_password gives a leave, a random name for that one write. The server sends it along in the app metadata, which nobody else can
+-- write. So a password that somebody with a session sends at the same moment doesn't get through in its place, and the server can ask
+-- here whether its own was written, without signing in with it.
 create table public.password_notes (
   user_id uuid primary key references auth.users on delete cascade,
+  leave uuid not null default gen_random_uuid(),
+  used boolean not null default false,
   at timestamptz not null default clock_timestamp()
 );
 alter table public.password_notes enable row level security; -- no policy: no browser role reads it
 revoke all on public.password_notes from public, anon, authenticated;
 grant all on public.password_notes to service_role;
 
--- Lets the next password of this account through, within a minute.
-create function public.note_password(p_user uuid) returns void
+-- Lets the password of this account through that comes with the returned leave, within a minute. An older leave is worth nothing then.
+create function public.note_password(p_user uuid) returns uuid
 language sql set search_path = public, pg_temp as $$
-  insert into password_notes (user_id) values (p_user) on conflict (user_id) do update set at = clock_timestamp();
+  insert into password_notes (user_id) values (p_user)
+  on conflict (user_id) do update set leave = gen_random_uuid(), used = false, at = clock_timestamp()
+  returning leave;
 $$;
 revoke all on function public.note_password(uuid) from public, anon, authenticated;
 grant execute on function public.note_password(uuid) to service_role;
 
--- As its owner, because the auth server has no right to the notes. A note is used up by the write that it lets through, in the same
--- transaction. What the account keeps then is for which address its password was chosen, in the app metadata, which only the server's
--- key can write. Taking that away takes the password away too.
+-- As its owner, because the auth server has no right to the notes. The auth server writes the password and the app metadata in one
+-- transaction, but one after the other. So each waits for the other in a setting that ends with the transaction, and until both are
+-- there the old password stays. What the account keeps then is for which address its password was chosen, in the app metadata, which
+-- only the server's key can write. Taking that away takes the password away too.
 -- It can't tell a new password from an old one that the auth server stores in another form (encrypted, or with another key): see README.md.
 create or replace function public.drop_password() returns trigger
 language plpgsql security definer set search_path = '' as $$
 declare
   v_mark text := encode(sha256(convert_to('password:' || lower(new.email), 'UTF8')), 'hex');
+  v_mine text := new.id || ' ';
+  v_waiting text;
 begin
   if tg_op = 'INSERT' then
     new.encrypted_password := '';
-  elsif coalesce(new.encrypted_password, '') <> '' and new.encrypted_password is distinct from old.encrypted_password then
-    delete from public.password_notes where user_id = new.id and at > clock_timestamp() - interval '1 minute';
-    if found then
-      new.raw_app_meta_data := coalesce(new.raw_app_meta_data, '{}') || jsonb_build_object('password_for', v_mark);
-      return new;
+    new.raw_app_meta_data := new.raw_app_meta_data - 'password_leave';
+  else
+    if coalesce(new.encrypted_password, '') <> '' and new.encrypted_password is distinct from old.encrypted_password then
+      perform set_config('route_sept.password', v_mine || new.encrypted_password, true);
+      new.encrypted_password := coalesce(old.encrypted_password, '');
     end if;
-    new.encrypted_password := coalesce(old.encrypted_password, '');
+    if new.raw_app_meta_data ? 'password_leave' then
+      perform set_config('route_sept.leave', v_mine || coalesce(new.raw_app_meta_data ->> 'password_leave', ''), true);
+      new.raw_app_meta_data := new.raw_app_meta_data - 'password_leave';
+    end if;
+    v_waiting := current_setting('route_sept.password', true);
+    if starts_with(v_waiting, v_mine) and starts_with(current_setting('route_sept.leave', true), v_mine) then
+      update public.password_notes set used = true
+        where user_id = new.id and not used and v_mine || leave = current_setting('route_sept.leave', true) and at > clock_timestamp() - interval '1 minute';
+      if found then
+        new.encrypted_password := substr(v_waiting, length(v_mine) + 1);
+        new.raw_app_meta_data := coalesce(new.raw_app_meta_data, '{}') || jsonb_build_object('password_for', v_mark);
+      end if;
+      perform set_config('route_sept.password', '', true), set_config('route_sept.leave', '', true);
+    end if;
   end if;
   if new.raw_app_meta_data ->> 'password_for' is distinct from v_mark then
     new.encrypted_password := '';

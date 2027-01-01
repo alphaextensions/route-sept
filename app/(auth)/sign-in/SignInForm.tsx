@@ -8,11 +8,19 @@ import { EmailField } from "../EmailField";
 import { Sent } from "../Sent";
 import { sendLink, signIn, type SignInState } from "./actions";
 
+/** What has become of the password, when a link failed on our side. */
+const LOST = {
+  "not-set": "The password you typed at sign-up was not saved. After you open the new link, you can choose one.",
+  unsure: "We can’t tell whether the password you typed at sign-up was saved. After you open the new link, you can choose one again.",
+  removed: "The old password of this account may no longer work. After you open the new link, you can choose a new one.",
+};
+
 /**
  * `broken`: a link didn't sign in, so this is about a new one. "old": it is used or too old. "fault": something went wrong on our side.
+ * `lost`: what to say about the password then.
  * `saved`: a new password was saved, but it couldn't sign in yet.
  */
-export function SignInForm({ next, broken, saved }: { next: string; broken?: "old" | "fault"; saved?: boolean }) {
+export function SignInForm({ next, broken, lost, saved }: { next: string; broken?: "old" | "fault"; lost?: keyof typeof LOST; saved?: boolean }) {
   const { state, pending, sending, form } = useFormState<SignInState>(broken ? sendLink : signIn, { email: "" });
   const query = `?next=${encodeURIComponent(next)}`;
 
@@ -36,6 +44,7 @@ export function SignInForm({ next, broken, saved }: { next: string; broken?: "ol
             : "Something went wrong on our side, and your link can’t be used again."}{" "}
           Enter your email and we’ll send a new one.
         </p>
+        {broken === "fault" && lost && <p className="warning">{LOST[lost]}</p>}
         <form {...form} className="flex flex-col gap-3">
           <input type="hidden" name="next" value={next} />
           {email}
