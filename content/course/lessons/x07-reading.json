@@ -68,7 +68,7 @@
       "text": "ÉCHANGE DE CONVERSATION, SUDBURY\n\nJe parle espagnol et j'apprends le français. Vous parlez français et vous apprenez l'espagnol ? Voyons-nous une heure par semaine dans un café : trente minutes dans chaque langue.\n\nJe ne suis pas professeure et je ne demande pas d'argent.\n\nGabriela",
       "question": "Que propose Gabriela ?",
       "options": [
-        "De s'aider à apprendre une langue",
+        "De s'entraider pour apprendre",
         "De donner des cours d'espagnol payants",
         "De payer un professeur de français",
         "De travailler ensemble dans un café"
@@ -83,7 +83,7 @@
       "text": "Objet : balade de dimanche\n\nBonjour à tous,\n\nDépart à 9 h devant la fontaine. Nous roulerons vingt kilomètres, lentement, avec beaucoup d'arrêts. Le repas de midi à la ferme est compris dans le prix. Le casque est obligatoire et nous n'en prêtons pas. En cas de problème avec votre vélo, Luc aura ses outils.\n\nÀ dimanche,\nÉtienne",
       "question": "Qu'est-ce qui est vrai au sujet de cette balade ?",
       "options": [
-        "On n'a pas besoin d'apporter son repas.",
+        "On ne paie pas le repas à part.",
         "On peut emprunter un casque.",
         "On doit rouler assez vite.",
         "On doit apporter ses outils."
@@ -439,17 +439,17 @@
     {
       "id": "q30",
       "type": "read",
-      "kind": "Science article",
-      "text": "Le casque, la perruque et le mètre ruban\n\nLes automobilistes frôlent-ils davantage les cyclistes casqués ? Pour le savoir, le psychologue Hugo Marchetti a parcouru trois cents kilomètres sur un vélo muni d'un capteur, la moitié du temps avec un casque, l'autre moitié sans. Les voitures qui le doublaient lui laissaient en moyenne huit centimètres de moins quand il le portait. Coiffé d'une perruque blonde, il en gagnait six.\n\nLa presse a aussitôt annoncé que le casque était dangereux. C'était aller vite en besogne. Une seconde équipe a repris les mesures : l'écart concernait surtout des voitures qui passaient à plus d'un mètre et demi. Parmi les dépassements vraiment serrés, il n'y avait plus aucune différence.\n\nLes mêmes chiffres recelaient en revanche un résultat que personne n'avait relevé. Sur une chaussée large, les voitures s'écartaient de quarante centimètres de plus que sur une chaussée étroite, que le cycliste fût casqué, tête nue ou blond. « On m'interroge toujours sur la perruque, soupire le chercheur, qui ne sort jamais sans son casque. Jamais sur la rue. »",
-      "question": "D'après ces mesures, de quoi dépend surtout la distance laissée par les voitures ?",
+      "kind": "Article",
+      "text": "Le basilic, le violoncelle et la règle\n\nLes plantes poussent-elles mieux en musique ? Pour en avoir le cœur net, Hugo Marchetti, violoncelliste amateur, a semé du basilic dans soixante pots, des grands et des petits. Chaque matin, il jouait une demi-heure devant la moitié d'entre eux ; les autres grandissaient en silence, dans la pièce voisine. Au bout de deux mois, les plants mélomanes mesuraient en moyenne un centimètre de plus.\n\nLe journal du quartier a aussitôt annoncé que le basilic aimait Bach. C'était aller vite en besogne. Une voisine, comptable à la retraite, a repris les mesures : l'écart tenait à trois plants géants. Sans eux, il n'y avait plus aucune différence.\n\nLe même carnet recelait en revanche un résultat que personne n'avait relevé. Dans les grands pots, les plants dépassaient de neuf centimètres ceux des petits, qu'ils eussent entendu du Bach ou rien du tout. « On m'interroge toujours sur le violoncelle, soupire le musicien, qui n'a pas cessé de jouer pour son basilic. Jamais sur les pots. »",
+      "question": "D'après ces mesures, de quoi dépend surtout la hauteur des plants ?",
       "options": [
-        "De la largeur de la chaussée",
-        "Du port du casque",
-        "De la coiffure du cycliste",
-        "De la vitesse du cycliste"
+        "De la taille des pots",
+        "De la musique entendue",
+        "Du calme de la pièce",
+        "De la quantité d'eau reçue"
       ],
       "answer": 0,
-      "why": "On a wide road, cars left «quarante centimètres de plus», whatever the rider had on his head; the helmet changed eight and the wig six. The researcher regrets that people never ask him about the street. Speed isn't among the things he measured."
+      "why": "In the large pots, the plants were taller by «neuf centimètres», whether they had heard music or not. The centimetre that the cello seemed to add came from «trois plants géants»: «Sans eux, il n'y avait plus aucune différence», so neither music nor silence matters. The musician regrets that people never ask him about the pots. Nobody mentions water."
     },
     {
       "id": "q31",
@@ -499,9 +499,9 @@
     {
       "id": "q34",
       "type": "read",
-      "kind": "Science article",
-      "text": "Le bac bleu et la bonne conscience\n\nRecycler nous rend-il plus économes ? Une équipe de Kingston en doutait. Elle a demandé à 240 volontaires d'emballer des cadeaux, sans leur révéler le but de l'expérience. Chacun disposait d'un rouleau de papier gratuit et travaillait seul.\n\nDans la première salle, il n'y avait qu'une poubelle. Dans la deuxième, on avait ajouté un bac de recyclage. Résultat : les participants y ont employé un tiers de papier de plus, pour des paquets identiques. Dans la troisième, le bac était surmonté d'une affiche qui rappelait combien d'eau et d'énergie exige le recyclage. L'écart a presque disparu.\n\n« Le bac agit comme une permission, avance Nora Estrada, qui a dirigé l'étude. On ne se demande plus si l'on gaspille, puisque rien ne sera perdu. » Elle reconnaît que le papier ne coûtait rien et que, chez soi, devant un rouleau qu'on a payé, on hésiterait peut-être davantage.\n\nFaut-il supprimer les bacs ? Surtout pas, répond-elle : ce qui s'y trouve vaut mieux là qu'au dépotoir. Mais un bac plein n'est pas une victoire.",
-      "question": "Comment la chercheuse explique-t-elle le résultat de la deuxième salle ?",
+      "kind": "Article",
+      "text": "Le bac bleu et la bonne conscience\n\nRecycler nous rend-il plus économes ? Le club de sciences d'une école de Kingston en doutait. Un jour de fête, il a demandé à soixante parents d'emballer des cadeaux, sans leur révéler le but du jeu. Chacun disposait d'un rouleau de papier gratuit et travaillait seul.\n\nDans la première salle, il n'y avait qu'une poubelle. Dans la deuxième, on avait ajouté un bac de recyclage. Résultat : les participants y ont employé un tiers de papier de plus, pour des paquets identiques. Dans la troisième, le bac était surmonté d'une affiche qui rappelait combien d'eau et d'énergie exige le recyclage. L'écart a presque disparu.\n\n« Le bac agit comme une permission, avance Nora Estrada, qui anime le club. On ne se demande plus si l'on gaspille, puisque rien ne sera perdu. » Elle reconnaît que le papier ne coûtait rien et que, chez soi, devant un rouleau qu'on a payé, on hésiterait peut-être davantage.\n\nFaut-il supprimer les bacs ? Surtout pas, répond-elle : ce qui s'y trouve vaut mieux là qu'au dépotoir. Mais un bac plein n'est pas une victoire.",
+      "question": "Comment Nora Estrada explique-t-elle le résultat de la deuxième salle ?",
       "options": [
         "Le bac fait oublier l'idée de gaspillage.",
         "Le papier y était gratuit pour tous.",
