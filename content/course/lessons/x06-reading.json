@@ -1,0 +1,590 @@
+{
+  "id": "x06-reading",
+  "steps": [
+    {
+      "id": "q1",
+      "type": "read",
+      "kind": "Sign",
+      "text": "CUISINE POUR ADULTES, SALLE 104\n\nCe soir, le cours commence à 18 h 30, et non à 18 h.\n\nLa salle sera fermée à clé jusqu'à cette heure-là, mais la cafétéria est ouverte.\n\nMerci de laisser vos bottes à l'entrée.",
+      "question": "Où les élèves peuvent-ils attendre le début du cours ?",
+      "options": [
+        "À la cafétéria",
+        "Dans la salle 104",
+        "Dans la cuisine",
+        "Devant l'école"
+      ],
+      "answer": 0,
+      "why": "The room is «fermée à clé» until 6:30 p.m., «mais la cafétéria est ouverte». The entrance is only the place for boots, and nobody has to wait outside."
+    },
+    {
+      "id": "q2",
+      "type": "read",
+      "kind": "Text message",
+      "text": "Coucou Élise ! Je suis à la quincaillerie, mais il n'y a plus une seule pelle. Le magasin en recevra d'autres demain. J'ai quand même acheté du sel pour l'escalier. Pour ce soir, peux-tu demander à Madame Roy de nous prêter sa pelle ? Merci ! Jules",
+      "question": "Que doit faire Élise ?",
+      "options": [
+        "Emprunter une pelle à Madame Roy",
+        "Acheter du sel pour l'escalier",
+        "Retourner au magasin demain",
+        "Rendre sa pelle à Madame Roy"
+      ],
+      "answer": 0,
+      "why": "Jules asks her to «demander à Madame Roy de nous prêter sa pelle». To lend goes from Madame Roy to them, so there is nothing to give back. He has already bought the salt."
+    },
+    {
+      "id": "q3",
+      "type": "read",
+      "kind": "Product label",
+      "text": "PROTECTION POUR BOTTES DE CUIR\n\nNettoyer les bottes et les laisser sécher. Tenir la bouteille à 20 cm et vaporiser. Attendre 12 heures avant de marcher dans la neige.\n\nAttention : ce produit sent fort. À utiliser dehors seulement. Garder loin des enfants.",
+      "question": "Où faut-il utiliser ce produit ?",
+      "options": [
+        "À l'extérieur",
+        "Dans la salle de bain",
+        "Près d'un radiateur",
+        "Dans une pièce fermée"
+      ],
+      "answer": 0,
+      "why": "The label says «À utiliser dehors seulement», because the product «sent fort». Every indoor place is excluded."
+    },
+    {
+      "id": "q4",
+      "type": "read",
+      "kind": "Shop notice",
+      "text": "LE PANIER DE ROSE\n\nNotre magasin de la rue Principale fermera pour toujours le 31 janvier. Merci pour ces vingt belles années !\n\nVous avez un bon cadeau ? Venez choisir vos articles avant cette date. Les bons ne seront pas remboursés.",
+      "question": "Que doit faire une cliente qui a un bon cadeau ?",
+      "options": [
+        "L'utiliser avant la fin de janvier",
+        "Demander à être remboursée",
+        "L'échanger contre un autre bon",
+        "Attendre la réouverture du magasin"
+      ],
+      "answer": 0,
+      "why": "She has to come and choose something «avant cette date», 31 January. The vouchers «ne seront pas remboursés», and the shop closes «pour toujours», so there is no reopening."
+    },
+    {
+      "id": "q5",
+      "type": "read",
+      "kind": "Volunteer ad",
+      "text": "LECTEURS RECHERCHÉS, KINGSTON\n\nÀ la résidence des Pins, beaucoup de personnes âgées voient mal et adorent les romans. Venez leur faire la lecture une heure par semaine ! Aucune expérience nécessaire. Nous avons les livres. Nous demandons seulement aux bénévoles de rester au moins trois mois.",
+      "question": "Qu'est-ce que la résidence demande aux bénévoles ?",
+      "options": [
+        "De venir chaque semaine pendant trois mois",
+        "D'avoir déjà travaillé avec des aînés",
+        "D'apporter des romans pour les résidents",
+        "D'habiter tout près de la résidence"
+      ],
+      "answer": 0,
+      "why": "Volunteers read «une heure par semaine» and stay «au moins trois mois». No experience is needed, «Nous avons les livres», and the ad doesn't say where volunteers should live."
+    },
+    {
+      "id": "q6",
+      "type": "read",
+      "kind": "Email",
+      "text": "Objet : votre test de français\n\nBonjour Madame Sow,\n\nVotre test aura lieu jeudi à 17 h, dans la salle 210. Il dure une heure. Le dictionnaire est interdit ; un crayon suffit. Vous recevrez votre résultat par courriel le lendemain. Vous pourrez alors choisir votre cours.\n\nMarc Dubé",
+      "question": "Quand Madame Sow connaîtra-t-elle son résultat ?",
+      "options": [
+        "Vendredi",
+        "Jeudi soir",
+        "Juste après le test",
+        "Au premier cours"
+      ],
+      "answer": 0,
+      "why": "The test is on Thursday and the result comes «le lendemain», so on Friday. She chooses her course once she has it."
+    },
+    {
+      "id": "q7",
+      "type": "read",
+      "kind": "Note",
+      "text": "Chère Madame Kim,\n\nJ'ai enlevé la neige devant chez vous ce matin, avant de partir au travail. C'est gratuit, bien sûr ! Par contre, ma machine a cassé votre petit sapin, à gauche du garage. J'en suis désolé. Je vous en offrirai un autre au printemps.\n\nAndré, au numéro 14",
+      "question": "Pourquoi André s'excuse-t-il ?",
+      "options": [
+        "Il a abîmé un arbre.",
+        "Il a fait du bruit trop tôt.",
+        "Il n'a pas enlevé la neige.",
+        "Il a abîmé la porte du garage."
+      ],
+      "answer": 0,
+      "why": "André is «désolé» because his machine «a cassé votre petit sapin». The garage only says where the tree was. He did clear the snow, and he doesn't speak of noise."
+    },
+    {
+      "id": "q8",
+      "type": "read",
+      "kind": "Delivery notice",
+      "text": "AVIS DE PASSAGE\n\nNous sommes passés chez vous aujourd'hui à 14 h 10, mais personne n'a répondu.\n\nVotre colis vous attend au dépanneur Lachance, 45, rue Laval, dès demain midi. Apportez cet avis et une pièce d'identité. Après dix jours, le colis retournera chez le vendeur.",
+      "question": "Comment le client peut-il recevoir son colis ?",
+      "options": [
+        "En allant le chercher au dépanneur",
+        "En attendant une deuxième visite",
+        "En téléphonant à la poste",
+        "En écrivant au vendeur"
+      ],
+      "answer": 0,
+      "why": "The parcel «vous attend au dépanneur Lachance». No second visit is promised. The seller gets it back only if nobody collects it in ten days."
+    },
+    {
+      "id": "q9",
+      "type": "read",
+      "kind": "Form",
+      "text": "FICHE DE BÉNÉVOLE\n\nNom : Tomas Ferreira\nLangues : français, portugais\nLibre : le samedi, de 9 h à 13 h\nPermis de conduire : non\nAime : dessiner, jouer avec les enfants\nNe peut pas : porter des objets lourds\nRemarque : Tomas ne veut pas travailler à la cuisine.",
+      "question": "Quelle activité convient à Tomas ?",
+      "options": [
+        "Un atelier de dessin pour enfants, samedi à 10 h",
+        "Une fête pour enfants, samedi à 15 h",
+        "La préparation d'un repas, samedi à 11 h",
+        "Le transport de personnes âgées, samedi à 9 h"
+      ],
+      "answer": 0,
+      "why": "Tomas likes «dessiner, jouer avec les enfants» and is free on Saturday «de 9 h à 13 h». The party is too late, he refuses the kitchen, and he has no driving licence."
+    },
+    {
+      "id": "q10",
+      "type": "read",
+      "kind": "Customer review",
+      "text": "Lampe Aurore, achetée en ligne : 2 étoiles sur 5\n\nLa lampe est jolie, exactement comme sur la photo, et le prix est correct. Mais je l'ai attendue six semaines ! J'ai écrit trois fois au service à la clientèle : aucune réponse. La prochaine fois, j'irai dans un magasin.\n\nHélène",
+      "question": "Pourquoi Hélène n'est-elle pas satisfaite ?",
+      "options": [
+        "La lampe est arrivée très tard.",
+        "La lampe est différente de la photo.",
+        "La lampe était cassée à l'arrivée.",
+        "La lampe coûte trop cher."
+      ],
+      "answer": 0,
+      "why": "Her complaint is «je l'ai attendue six semaines». The lamp looks «exactement comme sur la photo», and the price «est correct»."
+    },
+    {
+      "id": "q11",
+      "type": "read",
+      "kind": "Work email",
+      "text": "Objet : nouvel horaire\n\nBonjour à tous,\n\nÀ partir du 6 mars, le bureau sera fermé le vendredi. Vous travaillerez neuf heures par jour du lundi au jeudi, et votre salaire ne changera pas.\n\nAvant ce vendredi, dites-moi si vous préférez commencer à 7 h 30 ou à 8 h.\n\nClaudia",
+      "question": "Que demande Claudia aux employés cette semaine ?",
+      "options": [
+        "De choisir leur heure d'arrivée",
+        "De rester à la maison vendredi",
+        "D'accepter un nouveau salaire",
+        "De proposer un jour de congé"
+      ],
+      "answer": 0,
+      "why": "They must say «si vous préférez commencer à 7 h 30 ou à 8 h». Fridays off begin only «À partir du 6 mars», the day is already chosen, and pay «ne changera pas»."
+    },
+    {
+      "id": "q12",
+      "type": "read",
+      "kind": "Short news item",
+      "text": "DIPLÔMÉE À 89 ANS\n\nTHUNDER BAY – Rita Saari a reçu hier son diplôme d'études secondaires. À 15 ans, elle avait dû quitter l'école pour aider ses parents à la ferme. « Les cours, c'était un plaisir. Le plus difficile, c'était l'escalier », dit-elle en riant. En mars, elle suivra un cours d'histoire à l'université.",
+      "question": "Pourquoi Rita avait-elle quitté l'école ?",
+      "options": [
+        "Ses parents avaient besoin d'elle.",
+        "Les cours étaient trop difficiles.",
+        "Elle n'aimait pas l'histoire.",
+        "L'école était trop loin de la ferme."
+      ],
+      "answer": 0,
+      "why": "At fifteen she had to leave «pour aider ses parents à la ferme». What she found hard was «l'escalier», and that is a joke about today, not the reason then. History is what she will study next."
+    },
+    {
+      "id": "q13",
+      "type": "read",
+      "kind": "Email",
+      "text": "Objet : mes samedis\n\nBonjour Martine,\n\nDepuis octobre, je sers les repas avec vous chaque samedi, et j'aime beaucoup l'équipe. Mais ma fille joue maintenant au hockey ce jour-là, et c'est moi qui la conduis.\n\nJe ne veux pas arrêter. Est-ce que je pourrais venir le jeudi soir ? Je peux faire le même travail. Je serai encore là les deux prochains samedis, pour vous laisser le temps de me remplacer.\n\nAmadou",
+      "question": "Que souhaite Amadou ?",
+      "options": [
+        "Venir aider un autre jour",
+        "Arrêter son activité de bénévole",
+        "Faire un travail différent",
+        "Venir un samedi sur deux"
+      ],
+      "answer": 0,
+      "why": "He asks «Est-ce que je pourrais venir le jeudi soir ?». He writes «Je ne veux pas arrêter» and offers «le même travail». The next two Saturdays are only to give the team time to replace him."
+    },
+    {
+      "id": "q14",
+      "type": "read",
+      "kind": "Programme information",
+      "text": "BOURSE « RETOUR EN CLASSE »\n\nCette bourse de 3 000 $ aide les adultes qui reprennent des études après une longue interruption.\n\nVous pouvez la demander si :\n– vous avez 25 ans ou plus ;\n– vous n'avez suivi aucune formation à temps plein depuis au moins trois ans ;\n– vous êtes admis à un programme d'au moins six mois, qui mène à un diplôme.\n\nVous avez un emploi ? Ce n'est pas un obstacle, à condition de ne pas travailler plus de 20 heures par semaine pendant vos études.\n\nLes formations en ligne sont acceptées. Les cours de loisirs ne le sont pas.\n\nLa bourse est versée en deux fois : en septembre, puis en janvier, si vous êtes toujours inscrit.",
+      "question": "Ces quatre personnes sont admises à un programme d'un an. Qui peut obtenir la bourse ?",
+      "options": [
+        "Une femme de 40 ans, sans emploi, sans études depuis dix ans",
+        "Un homme de 22 ans, sans emploi, sans études depuis quatre ans",
+        "Une femme de 30 ans, sans emploi, diplômée l'an dernier",
+        "Un homme de 35 ans, qui travaillera 30 heures par semaine"
+      ],
+      "answer": 0,
+      "why": "She is over 25 and has not studied for «au moins trois ans». At 22, the first man is too young: «25 ans ou plus». The woman with a diploma from last year has not waited long enough, and a job is accepted only up to «20 heures par semaine»."
+    },
+    {
+      "id": "q15",
+      "type": "read",
+      "kind": "Personal account",
+      "text": "En janvier, j'ai décidé de ne plus rien acheter en ligne pendant un an. Mes amies pensaient que je le faisais pour les petits magasins, ou pour la planète. En réalité, je voulais surtout retrouver de la place dans mon placard.\n\nJ'avais préparé une liste : tout ce qui me faisait envie, j'irais l'acheter en ville, le samedi. Or, le samedi, il faisait froid, ou je n'avais pas le temps. La semaine suivante, je relisais ma liste et je ne comprenais plus pourquoi j'avais voulu cette nappe ou ce troisième grille-pain.\n\nEn décembre, la liste comptait 84 objets. J'en avais acheté neuf. Ce qui m'étonne le plus, c'est que les autres ne m'ont jamais manqué.",
+      "question": "Qu'est-ce que cette femme a découvert pendant l'année ?",
+      "options": [
+        "Ses envies passaient quand elle attendait.",
+        "Les magasins de la ville étaient mal situés.",
+        "Ses achats en ligne abîmaient la planète.",
+        "Elle avait besoin d'un placard plus grand."
+      ],
+      "answer": 0,
+      "why": "A week later «je ne comprenais plus pourquoi j'avais voulu cette nappe», and the things she didn't buy «ne m'ont jamais manqué». The planet is her friends' idea, and the full cupboard is why she began, not what she learned."
+    },
+    {
+      "id": "q16",
+      "type": "read",
+      "kind": "Article",
+      "text": "Une école sans vendredi\n\nDepuis la rentrée, les 160 élèves de l'école de Lac-aux-Cèdres ne vont en classe que quatre jours, mais chaque journée dure une heure de plus.\n\nOn pourrait croire que la commission scolaire cherchait à réduire ses dépenses. Elle n'a presque rien économisé : il faut toujours chauffer le bâtiment, où une garderie accueille les plus jeunes le vendredi. Quant aux résultats des élèves, ils sont restés les mêmes.\n\nLe but était ailleurs. Depuis deux ans, trois postes d'enseignant demeuraient vides, car peu de candidats acceptaient de s'installer si loin des villes. « Cette année, nous avons reçu 31 candidatures, dit la directrice. Dans chacune, on me parle du vendredi. »",
+      "question": "Pourquoi l'école a-t-elle adopté cet horaire ?",
+      "options": [
+        "Pour attirer des enseignants",
+        "Pour dépenser moins d'argent",
+        "Pour améliorer les résultats",
+        "Pour ouvrir une garderie"
+      ],
+      "answer": 0,
+      "why": "Three teaching posts «demeuraient vides», and now there are «31 candidatures» that mention the Friday. Saving money is the explanation that the article sets aside, results «sont restés les mêmes», and the daycare is a consequence."
+    },
+    {
+      "id": "q17",
+      "type": "read",
+      "kind": "Letter to a newspaper",
+      "text": "Monsieur le rédacteur en chef,\n\nVous félicitez la Ville : deux heures après la dernière tempête, tous les boulevards étaient dégagés. C'est vrai, et les automobilistes ont de la chance.\n\nJe marche avec une canne. Ce matin-là, pour aller à la pharmacie, j'ai suivi les traces des voitures, au milieu de la rue, parce que le trottoir avait disparu sous la neige. Il y est resté trois jours. J'ai croisé une mère qui faisait la même chose avec une poussette.\n\nJe ne demande ni plus de machines ni plus d'employés. Je demande qu'on les envoie d'abord là où les gens n'ont que leurs pieds. Une voiture, elle, peut attendre au garage.\n\nLucien Hébert",
+      "question": "Que propose Lucien Hébert ?",
+      "options": [
+        "De dégager les trottoirs avant les rues",
+        "D'engager davantage de personnel",
+        "D'interdire les voitures après une tempête",
+        "De livrer les médicaments à la maison"
+      ],
+      "answer": 0,
+      "why": "He wants the machines sent «d'abord là où les gens n'ont que leurs pieds», that is, to the pavements. He asks for «ni plus de machines ni plus d'employés». That a car can wait is a remark about priorities, not a ban."
+    },
+    {
+      "id": "q18",
+      "type": "read",
+      "kind": "Health article",
+      "text": "Attrape-t-on vraiment un rhume en sortant sans tuque ?\n\nNos grands-mères en étaient sûres. Pourtant, le froid seul ne donne pas le rhume : il faut un virus, et ce virus vient presque toujours d'une autre personne.\n\nPourquoi, alors, sommes-nous plus souvent malades en hiver ? D'abord parce que nous vivons les uns sur les autres, fenêtres fermées. Ensuite, l'air froid et sec irrite le nez, qui se défend moins bien.\n\nLa tuque reste utile pour avoir chaud et pour protéger ses oreilles. Mais pour éviter le rhume, il vaut mieux se laver les mains et ouvrir la fenêtre dix minutes par jour. Et aller marcher dehors, même en février, ne présente aucun danger de ce côté-là.",
+      "question": "Quelle est l'idée principale de cet article ?",
+      "options": [
+        "En hiver, le rhume passe surtout d'une personne à l'autre.",
+        "En hiver, il vaut mieux éviter de marcher longtemps dehors.",
+        "Une tuque est la meilleure protection contre le rhume.",
+        "Les rhumes sont aussi fréquents en été qu'en hiver."
+      ],
+      "answer": 0,
+      "why": "A cold needs a virus that comes «d'une autre personne», and in winter «nous vivons les uns sur les autres». The hat keeps you warm but doesn't prevent colds, walking outside is safe, and the article agrees that we are ill more often in winter."
+    },
+    {
+      "id": "q19",
+      "type": "read",
+      "kind": "Interview",
+      "text": "« Donnez-leur une date de fin »\n\nAminata Diop dirige un centre d'entraide à Ottawa.\n\nBeaucoup d'associations se plaignent de perdre leurs bénévoles. Et vous ?\nNous en perdions aussi. Nous organisions des soirées de remerciement, nous offrions des chandails. Cela faisait plaisir, mais les gens partaient quand même, souvent sans oser le dire.\n\nQu'avez-vous changé ?\nLa première question. Avant, nous demandions : « Voulez-vous nous aider ? » Les gens entendaient : « pour toujours ». Maintenant, nous proposons dix semaines, pas une de plus. À la fin, on se dit au revoir.\n\nEt ils s'en vont ?\nLes deux tiers se réinscrivent le soir même. On reste plus facilement quand on sait qu'on peut partir.",
+      "question": "Selon Aminata Diop, comment garder ses bénévoles ?",
+      "options": [
+        "En leur proposant une période limitée",
+        "En les remerciant plus souvent",
+        "En leur demandant de s'engager longtemps",
+        "En leur offrant de petits cadeaux"
+      ],
+      "answer": 0,
+      "why": "The centre now offers «dix semaines, pas une de plus», and two thirds sign up again. Thank-you evenings and sweaters came first, but «les gens partaient quand même». Feeling tied «pour toujours» is what made people leave."
+    },
+    {
+      "id": "q20",
+      "type": "read",
+      "kind": "Article",
+      "text": "Douze boutiques, un seul panier\n\nÀ Saint-Aubin, les commerçants de la rue Principale avaient tous fini par ouvrir leur propre site. Le résultat fut décevant : pour acheter un livre, du thé et une paire de bas, il fallait ouvrir trois comptes et payer trois livraisons. Les clients retournaient vers les géants.\n\nIl y a un an, douze boutiques ont réuni leurs produits sur un site commun. Les prix n'ont pas baissé, et la livraison, faite à vélo, prend un jour de plus qu'ailleurs. Pourtant, les ventes ont triplé. « Je commande mon café, le cadeau de ma nièce et des piles, et tout arrive dans le même sac, raconte une cliente. C'est tout ce que je demandais. »",
+      "question": "Qu'est-ce qui plaît aux clients dans le site commun ?",
+      "options": [
+        "On y fait tous ses achats en une fois.",
+        "On y trouve des produits moins chers.",
+        "On y est livré plus vite qu'ailleurs.",
+        "On y choisit les produits avec un vendeur."
+      ],
+      "answer": 0,
+      "why": "Everything «arrive dans le même sac», whereas before there were «trois comptes» and three deliveries. Prices «n'ont pas baissé», and delivery takes «un jour de plus»."
+    },
+    {
+      "id": "q21",
+      "type": "read",
+      "kind": "Email from a training centre",
+      "text": "Objet : votre cours de comptabilité\n\nBonjour Monsieur Nguyen,\n\nSeules sept personnes se sont inscrites au cours du mardi soir. Il en faut douze : nous devons donc l'annuler.\n\nTrois solutions s'offrent à vous. Il reste une place dans le groupe du jeudi, avec la même enseignante. Vous pouvez aussi attendre l'automne ; votre inscription serait alors prioritaire. Enfin, le cours existe en ligne. Je ne vous le recommande pas, cependant : il s'adresse à des gens qui connaissent déjà le logiciel, et vous m'avez dit que vous débutiez.\n\nLa place du jeudi sera offerte à une autre personne lundi matin. Pourriez-vous me répondre d'ici là ?\n\nCordialement,\nSylvie Arsenault",
+      "question": "Pourquoi Sylvie Arsenault déconseille-t-elle le cours en ligne ?",
+      "options": [
+        "Il est trop avancé pour Monsieur Nguyen.",
+        "Il n'y reste plus aucune place.",
+        "Il ne commence qu'à l'automne.",
+        "Il est donné par une autre enseignante."
+      ],
+      "answer": 0,
+      "why": "The online course is for people «qui connaissent déjà le logiciel», and Mr. Nguyen is a beginner: «vous m'avez dit que vous débutiez». Autumn and the limited place belong to the other two solutions, and she doesn't say who teaches online."
+    },
+    {
+      "id": "q22",
+      "type": "read",
+      "kind": "Portrait",
+      "text": "Les tuques de la clôture\n\nChaque dimanche de novembre à mars, Jeanne Cormier accroche des tuques, des foulards et des mitaines à la clôture du parc, à Moncton. Elle les tricote elle-même. Sur chacune, un petit papier dit : « Je ne suis pas perdue. Si tu as froid, prends-moi. »\n\nUn refuge lui a proposé de les distribuer à l'intérieur, au chaud, avec du café. Elle a refusé poliment. « Au refuge, il faut entrer, dire bonjour, expliquer. J'ai connu cela quand j'étais petite. Ma mère préférait que nous ayons froid. »\n\nLe lundi, il ne reste presque rien. Jeanne ignore qui passe, et elle ne cherche pas à le savoir.",
+      "question": "Qu'est-ce qui compte le plus pour Jeanne quand elle donne ses tuques ?",
+      "options": [
+        "Que personne n'ait à les demander",
+        "Que les gens viennent lui parler",
+        "Que les gens les reçoivent au chaud",
+        "Que personne ne perde ses mitaines"
+      ],
+      "answer": 0,
+      "why": "At the shelter «il faut entrer, dire bonjour, expliquer», and her mother found that so hard that she «préférait que nous ayons froid». On the fence, people help themselves unseen, and Jeanne «ignore qui passe». Giving indoors, in the warm, is the shelter's offer, which she refused. «Je ne suis pas perdue» tells people that they may take the hat."
+    },
+    {
+      "id": "q23",
+      "type": "read",
+      "kind": "Article",
+      "text": "Un auditoire patient\n\nTous les mardis, six résidents d'un foyer pour aînés de Gimli s'assoient dans une classe de deuxième année. Chacun écoute un enfant lire pendant vingt minutes.\n\nL'enseignante, Karen Olafson, espérait surtout distraire les aînés. Elle a été surprise par les progrès des enfants, en particulier des plus timides. Pourtant, ces visiteurs n'ont reçu aucune formation, et l'un d'eux s'endort parfois avant la fin.\n\n« Moi, quand un enfant se trompe, je le corrige, c'est plus fort que moi, avoue-t-elle. Eux attendent. L'enfant hésite, recommence, trouve. Certains ont lu une page entière pour la première fois. » Depuis, elle s'exerce à compter jusqu'à dix avant d'ouvrir la bouche.",
+      "question": "D'après l'enseignante, qu'est-ce qui aide les enfants à progresser ?",
+      "options": [
+        "Des adultes qui les laissent chercher",
+        "Des adultes formés à la lecture",
+        "Des adultes qui corrigent chaque erreur",
+        "Des adultes qui lisent à leur place"
+      ],
+      "answer": 0,
+      "why": "The visitors wait: «Eux attendent. L'enfant hésite, recommence, trouve.» The teacher corrects at once and is now learning not to. The visitors «n'ont reçu aucune formation», and it is the children who read."
+    },
+    {
+      "id": "q24",
+      "type": "read",
+      "kind": "Portrait",
+      "text": "Cinquante hivers dans un cahier\n\nChaque matin à sept heures, depuis 1974, Léonard Arsenault sort de sa maison de Chéticamp, lit un thermomètre, mesure la neige et note le tout dans un cahier. Il en a rempli quarante-trois.\n\nLes chercheurs de l'université les ont numérisés l'an dernier : dans la région, aucune station automatique n'a fonctionné aussi longtemps sans interruption.\n\nOn lui demande souvent s'il lui est arrivé de tricher, un jour de tempête, et d'inventer un chiffre bien au chaud. Il secoue la tête. « Un beau matin de juin, n'importe qui peut le noter. Le matin où l'on n'a pas envie de sortir, c'est celui-là qui compte. »",
+      "question": "Que veut dire Léonard par sa dernière phrase ?",
+      "options": [
+        "Les jours difficiles donnent les mesures les plus utiles.",
+        "Les mesures faites en été contiennent plus d'erreurs.",
+        "Il regrette d'avoir inventé des chiffres les jours de tempête.",
+        "Il est devenu trop âgé pour sortir par mauvais temps."
+      ],
+      "answer": 0,
+      "why": "Anyone can note a fine June morning, but «Le matin où l'on n'a pas envie de sortir» is the one that others would miss, so that is where his work has value. He denies inventing figures: «Il secoue la tête»."
+    },
+    {
+      "id": "q25",
+      "type": "read",
+      "kind": "Narrative extract",
+      "text": "Ma mère tenait l'épicerie du village. Quand un client ne pouvait pas payer, elle disait : « Je l'écris », et elle sortait un cahier bleu de sous le comptoir. Mon père soupirait. Il répétait qu'un jour il faudrait bien réclamer tout cet argent.\n\nAprès l'enterrement, c'est moi qui ai vidé le magasin. J'ai retrouvé le cahier derrière les boîtes de thé. J'avais pris un crayon pour faire le total. À chaque page, il y avait une date et un prénom. « Mardi, Louise. » « Jeudi, le petit Paul, qui a grandi. » Nulle part je n'ai trouvé un chiffre.\n\nJ'ai rangé mon crayon.",
+      "question": "Que comprend le narrateur en ouvrant le cahier ?",
+      "options": [
+        "Sa mère ne comptait pas se faire rembourser.",
+        "Sa mère avait perdu beaucoup d'argent.",
+        "Les clients avaient fini par tout payer.",
+        "Son père avait caché les sommes dues."
+      ],
+      "answer": 0,
+      "why": "She wrote «une date et un prénom» but «Nulle part je n'ai trouvé un chiffre»: a debt without an amount can't be claimed. So how much she lost, or whether people paid, can't be known. The father is the one who wanted the money back."
+    },
+    {
+      "id": "q26",
+      "type": "read",
+      "kind": "Article",
+      "text": "Quatre jours, et après ?\n\nIl y a deux ans, une entreprise de logiciels de Halifax a supprimé le vendredi. La direction craignait que le travail n'avance moins vite. Il n'en a rien été : les projets sont livrés à temps, et les clients ne se plaignent pas.\n\nLe changement a eu un effet que personne n'avait prévu. Pour tenir en quatre jours, chacun a raccourci ses pauses et ses conversations. Or c'est autour de la cafetière que les jeunes recrues posaient leurs questions. Aujourd'hui, il leur faut presque deux fois plus de temps pour devenir autonomes.\n\nL'entreprise n'envisage pas de revenir en arrière. Mais le mardi matin, une heure est désormais réservée à une activité officielle : ne rien faire ensemble.",
+      "question": "Quelle conséquence inattendue l'entreprise a-t-elle constatée ?",
+      "options": [
+        "Les nouveaux apprennent plus lentement.",
+        "Les projets prennent du retard.",
+        "Les employés travaillent davantage le soir.",
+        "Les clients sont moins satisfaits."
+      ],
+      "answer": 0,
+      "why": "New employees need «presque deux fois plus de temps pour devenir autonomes», because they used to ask questions «autour de la cafetière». Slower projects were the fear that didn't come true, and customers «ne se plaignent pas»."
+    },
+    {
+      "id": "q27",
+      "type": "read",
+      "kind": "News report",
+      "text": "Des adultes pour sauver une école\n\nPOINTE-AUX-LOUPS – Il manquait onze élèves à l'école du village pour éviter la fermeture. Elle en a trouvé quatorze, dont la plus jeune a 31 ans.\n\nLe règlement du ministère fixe un minimum de vingt-cinq inscrits par établissement. Il ne précise pas leur âge. Les parents s'en sont aperçus au printemps, et ils ont aussitôt demandé à suivre, le soir, les cours de mathématiques et de français que beaucoup d'entre eux n'avaient jamais terminés. L'enseignante a accepté, et la commission scolaire a transmis la liste.\n\nLe ministère n'a pas dit non. Il rappelle toutefois que la règle a été conçue pour des enfants, et il enverra un inspecteur en février. Celui-ci ne s'intéressera ni au bâtiment ni aux notes : il comptera les présents, un mardi soir, sans prévenir.\n\nAu village, on prend la chose au sérieux. « En septembre, j'étais là pour ma fille, reconnaît Denis Poirier, pêcheur. Maintenant, si je manque un cours, l'enseignante m'appelle. Et puis, je veux savoir comment finissent les équations. » Le taux de présence atteint 92 %, soit un peu plus que celui des enfants.",
+      "question": "Qu'est-ce que le ministère cherche à vérifier ?",
+      "options": [
+        "Que les adultes suivent réellement les cours",
+        "Que les adultes ont un niveau suffisant",
+        "Que l'école respecte les règles de sécurité",
+        "Que le nombre d'enfants a augmenté"
+      ],
+      "answer": 0,
+      "why": "The inspector «comptera les présents», without warning: the ministry wants to know whether the adults come or only signed up to save the school. He will look at «ni au bâtiment ni aux notes». The children's number hasn't changed: adults filled the gap."
+    },
+    {
+      "id": "q28",
+      "type": "read",
+      "kind": "Evaluation report",
+      "text": "ÉVALUATION DU PROGRAMME « VOISINS D'HIVER » (extrait)\n\n3. Constats\n\n3.1 Le programme met en relation des bénévoles et des personnes âgées qui ont besoin d'aide pour déneiger leur entrée. L'hiver dernier, 212 bénévoles se sont inscrits. En mars, 96 avaient quitté le programme.\n\n3.2 Les responsables attribuent ces départs à la dureté de la tâche. Les données ne le confirment pas : parmi les bénévoles qui ont déneigé au moins une entrée, neuf sur dix ont continué jusqu'au printemps.\n\n3.3 L'essentiel des pertes se produit avant la première sortie. Entre l'inscription et l'attribution d'une adresse, il s'écoule en moyenne sept semaines, le temps de vérifier les références. Durant cette période, aucun message n'est envoyé aux bénévoles.\n\n3.4 Les personnes âgées se déclarent très satisfaites du service, lorsqu'elles l'obtiennent.\n\n4. Recommandations\n\n4.1 Ouvrir les inscriptions en septembre plutôt qu'en décembre, afin que les vérifications soient terminées avant les premières neiges.\n\n4.2 Tenir les bénévoles informés, chaque semaine, de l'état de leur dossier.\n\n4.3 Reporter la campagne de publicité prévue pour recruter de nouveaux bénévoles.",
+      "question": "Selon ce rapport, pourquoi tant de bénévoles quittent-ils le programme ?",
+      "options": [
+        "Ils attendent trop longtemps avant de commencer.",
+        "Ils trouvent le déneigement trop fatigant.",
+        "Ils reçoivent trop peu de remerciements.",
+        "Ils sont trop nombreux pour les besoins."
+      ],
+      "answer": 0,
+      "why": "Most leave «avant la première sortie», after about «sept semaines» with no news. Hard work is the managers' explanation, but «Les données ne le confirment pas»: nine in ten of those who cleared a drive stayed. Nothing says that there are too many: the report only puts off recruiting until the wait is fixed."
+    },
+    {
+      "id": "q29",
+      "type": "read",
+      "kind": "Editorial",
+      "text": "Le stationnement ne remplira pas nos boutiques\n\nPour ramener les clients au centre-ville, le conseil s'apprête à rendre le stationnement gratuit. L'intention est louable, et personne, dans ces pages, n'a jamais aimé les parcomètres.\n\nAvant de les arracher, allons tout de même faire un tour à Clairmont. Il y a trois ans, cette ville voisine a fait le même choix. Dès huit heures du matin, les places ont été occupées par ceux qui travaillent dans le quartier, et elles le sont restées jusqu'au soir. Les clients, faute de place, ont continué vers le centre commercial. Les parcomètres de Clairmont sont revenus l'automne dernier, à la demande des commerçants.\n\nOn vient au centre-ville parce qu'on y trouve ce que l'écran n'offre pas : un conseil, un essayage, un visage. On y revient si l'on peut s'asseoir, si les trottoirs sont dégagés en hiver et si les vitrines ne sont pas éteintes à dix-sept heures.\n\nGardons donc nos parcomètres, limitons le stationnement à deux heures et consacrons l'argent qu'ils rapportent à des bancs et à de la lumière. Cela se photographie moins bien qu'un ruban que l'on coupe. Mais cela se remarque, un soir de janvier.",
+      "question": "Quel rôle joue l'exemple de Clairmont dans cet éditorial ?",
+      "options": [
+        "Il montre que la gratuité peut éloigner les clients.",
+        "Il prouve que les commerçants refusent tout changement.",
+        "Il donne l'exemple d'une gratuité réussie.",
+        "Il explique le succès des centres commerciaux."
+      ],
+      "answer": 0,
+      "why": "In Clairmont, free spaces were taken all day by «ceux qui travaillent dans le quartier», so customers, «faute de place», drove on. The meters came back «à la demande des commerçants», who therefore did want a change. The shopping centre is only where the lost customers went."
+    },
+    {
+      "id": "q30",
+      "type": "read",
+      "kind": "Popular science article",
+      "text": "Pourquoi la glace glisse-t-elle ?\n\nLa question paraît enfantine. Elle occupe pourtant les physiciens depuis plus d'un siècle et demi.\n\nLongtemps, les manuels ont répondu : la pression. Sous la lame étroite d'un patin, la glace fondrait, et l'on glisserait sur un film d'eau. Le mécanisme existe, mais le calcul est cruel. Le poids d'un patineur n'abaisse le point de fusion que de quelques degrés au plus. Or on patine fort bien à moins quinze. Et que dire du passant en chaussures plates, qui n'exerce presque aucune pression et se retrouve par terre ?\n\nLe frottement fournit une meilleure piste : en glissant, on chauffe la surface. Mais il n'explique pas pourquoi l'on tombe parfois sans avoir bougé.\n\nReste une propriété plus étrange. À la surface de la glace, les molécules ont moins de voisines auxquelles s'accrocher. Elles forment une couche très mince, mobile, qui n'est ni tout à fait solide ni tout à fait liquide, même par grand froid.\n\nLa plupart des spécialistes pensent aujourd'hui que cette couche et le frottement agissent ensemble. Dans quelle proportion ? Sur ce point, les équipes sont loin d'être d'accord. Voilà de quoi se consoler, la prochaine fois que l'on tombera devant chez soi.",
+      "question": "Que reproche-t-on à l'explication par la pression ?",
+      "options": [
+        "Elle ne rend pas compte des chutes en chaussures plates.",
+        "Elle repose sur un phénomène qui n'existe pas.",
+        "Elle ne vaut que lorsqu'il fait très froid.",
+        "Elle suppose que l'on soit déjà en mouvement."
+      ],
+      "answer": 0,
+      "why": "A walker in flat shoes «n'exerce presque aucune pression» and still falls. The effect is real, «Le mécanisme existe», but too weak in hard cold, when people skate all the same. Needing movement is the weak point of the next explanation, friction."
+    },
+    {
+      "id": "q31",
+      "type": "read",
+      "kind": "Humour column",
+      "text": "Enfin libre le vendredi\n\nNotre entreprise est passée à la semaine de quatre jours, et je tiens à dire combien ma vie a changé.\n\nLe lundi, nous commençons à sept heures, afin de libérer le vendredi. Le mardi, nous mangeons devant l'écran, afin de libérer le vendredi. Le mercredi, les réunions durent deux fois moins longtemps ; il y en a donc deux fois plus. Le jeudi soir, je souhaite à tous une bonne fin de semaine et j'emporte mon ordinateur, par prudence.\n\nLe vendredi, je ne travaille pas. Je « prends de l'avance ». La nuance est importante : on ne prend de l'avance que si on le souhaite, et il se trouve que nous le souhaitons tous, entre neuf heures et seize heures. Ma patronne nous a d'ailleurs rappelé que répondre aux courriels du vendredi n'était nullement obligatoire. Son message est arrivé un vendredi. Nous avons tous répondu.\n\nUn journaliste est venu nous interroger. J'ai déclaré que la formule était formidable et que je la recommandais à tout le monde. Il a noté ma phrase, puis il m'a demandé ce que je faisais de mes vendredis. Je lui ai proposé d'en parler la semaine suivante. Un vendredi, de préférence : je suis au bureau, c'est plus calme.",
+      "question": "Que veut montrer l'auteur ?",
+      "options": [
+        "Le cinquième jour de travail n'a pas disparu.",
+        "Les employés s'ennuient pendant leur congé.",
+        "La patronne oblige à travailler le vendredi.",
+        "Les journées sont devenues moins chargées."
+      ],
+      "answer": 0,
+      "why": "On Fridays they all choose to get ahead with their work, «entre neuf heures et seize heures»: it is a working day under another name. The boss doesn't give an order, she even says that it is «nullement obligatoire», and that is the irony. The other days start earlier and have more meetings, so they are fuller."
+    },
+    {
+      "id": "q32",
+      "type": "read",
+      "kind": "Debate article",
+      "text": "Faut-il payer les bénévoles ?\n\nÀ Rive-Nord, le club de soccer ne trouve plus d'entraîneurs. Deux habitués en débattent.\n\nMireille Gagné, trésorière. « Un entraîneur dépense chez nous environ quatre cents dollars par saison : l'essence, le téléphone, les oranges. Que le club rembourse ces frais, c'est la moindre des choses ; nous aurions dû le faire depuis longtemps. Mais j'irais plus loin. Cinquante dollars par match, ce n'est pas un salaire. C'est une façon de dire que ce temps a une valeur. Les jeunes parents qui font deux emplois ne viendront jamais sans cela. »\n\nYves Tran, entraîneur depuis 2009. « Qu'on me rende mon essence, j'y consens volontiers. Le reste me gêne. Le jour où l'on me donnera cinquante dollars, un père mécontent pourra me dire que je suis payé pour faire jouer son fils. Aujourd'hui, il se tait, et il apporte le café. Quant aux parents débordés, ce n'est pas l'argent qui leur manque le samedi matin, ce sont les heures. Partageons plutôt chaque équipe entre trois adultes. »\n\nLe club doit trancher en avril. Il a pour l'instant adopté la seule mesure qui n'ait soulevé aucune objection.",
+      "question": "Quelle mesure le club a-t-il probablement déjà adoptée ?",
+      "options": [
+        "Le remboursement des frais des entraîneurs",
+        "Le versement de cinquante dollars par match",
+        "Le partage de chaque équipe entre trois adultes",
+        "L'interdiction faite aux parents de critiquer"
+      ],
+      "answer": 0,
+      "why": "The one measure with no objection is paying back expenses: she calls it «la moindre des choses», and he says «j'y consens volontiers». The fifty dollars «me gêne», says Yves, and sharing a team is his own idea, to which Mireille hasn't agreed."
+    },
+    {
+      "id": "q33",
+      "type": "read",
+      "kind": "Essay extract",
+      "text": "La politesse du froid\n\nOn prête aux gens du Nord une chaleur particulière, comme si le climat, par compensation, avait réchauffé les cœurs. Je n'y crois guère. J'ai connu à Whitehorse autant d'avares et de grincheux qu'à Lyon.\n\nMais j'y ai vu ceci. Par moins trente-cinq, une voiture s'arrête sur le bord de la route ; celle qui la suit s'arrête aussi. Le conducteur ne descend pas toujours avec le sourire. Il peut même grommeler. Il descend. Chez moi, j'aurais supposé que quelqu'un d'autre s'en occupait. Là-bas, on ne se demande pas si l'inconnu est sympathique, ni s'il a bien fait de partir avec un réservoir vide. On sait qu'il reste peu de temps, et que l'on sera soi-même, un autre soir, au bord de la même route.\n\nJ'appelle cela de la politesse, faute d'un meilleur mot. Ce n'est pas de la bonté : la bonté choisit. C'est une règle, que personne n'a écrite et que chacun suit, parce que chacun peut en avoir besoin.\n\nRevenu dans le Sud, j'ai gardé l'habitude de ralentir. On me fait signe de circuler. Il fait doux, et tout le monde a du réseau.",
+      "question": "D'après l'auteur, pourquoi s'entraide-t-on dans le Nord ?",
+      "options": [
+        "Parce que chacun se sait exposé au même danger",
+        "Parce que les gens y sont plus généreux qu'ailleurs",
+        "Parce que la loi oblige à secourir les conducteurs",
+        "Parce que les habitants se connaissent tous"
+      ],
+      "answer": 0,
+      "why": "Everyone knows that «l'on sera soi-même, un autre soir, au bord de la même route». The generous heart is the popular idea he rejects: «Je n'y crois guère», and «Ce n'est pas de la bonté». The rule is one «que personne n'a écrite», and the driver in trouble is «l'inconnu»."
+    },
+    {
+      "id": "q34",
+      "type": "read",
+      "kind": "Research summary",
+      "text": "Expliquer pour apprendre : une expérience en formation des adultes\n\nRésumé. On affirme souvent que la meilleure façon d'apprendre est d'enseigner. Pour le vérifier, nous avons réparti au hasard 180 adultes inscrits à des cours du soir en trois groupes, qui ont étudié le même texte sur le fonctionnement d'une éolienne.\n\nLe premier groupe a relu le texte. Le deuxième l'a expliqué, seul, devant une caméra. Le troisième l'a expliqué à un autre adulte, qui ne l'avait pas lu. Les trois groupes ont disposé du même temps et passé le même test une semaine plus tard.\n\nLe deuxième groupe n'a pas fait mieux que le premier. Le troisième l'emporte nettement, mais ce résultat cache de grandes différences. Lorsque l'auditeur s'est contenté d'écouter, l'avantage disparaît. Il est très marqué, en revanche, lorsque l'auditeur a interrompu l'explication pour demander un exemple ou avouer qu'il ne suivait plus.\n\nCe serait donc moins le fait de parler qui aide à retenir que l'obligation de reformuler. Notre étude porte sur un seul texte, de nature technique ; il reste à savoir si l'effet se retrouve avec un récit ou une langue étrangère. Nous ne pouvons rien dire non plus de ce qu'ont retenu les auditeurs, que nous n'avons pas interrogés.",
+      "question": "D'après cette expérience, quand est-il utile d'expliquer un texte ?",
+      "options": [
+        "Quand la personne qui écoute pose des questions",
+        "Quand on s'enregistre pour se réécouter ensuite",
+        "Quand la personne qui écoute reste silencieuse",
+        "Quand le texte étudié raconte une histoire"
+      ],
+      "answer": 0,
+      "why": "The advantage is «très marqué» when the listener stopped the speaker «pour demander un exemple». With a silent listener it «disparaît», and talking to a camera was no better than rereading. Stories were not tested: «il reste à savoir» whether the effect is found there too."
+    },
+    {
+      "id": "q35",
+      "type": "read",
+      "kind": "Narrative extract",
+      "text": "À neuf ans, j'accompagnais ma mère aux rencontres avec l'enseignante. Ma mère parlait tamoul, Madame Lacasse parlait français, et moi, entre les deux, je gouvernais.\n\n« Votre fils bavarde sans arrêt », disait Madame Lacasse. Je traduisais : elle dit que je participe beaucoup. « Ses cahiers sont une catastrophe. » Je traduisais : elle dit que j'ai beaucoup de cahiers. Ma mère hochait la tête avec gravité et me prenait la main pour rentrer.\n\nL'année suivante, elle s'est inscrite à un cours du soir. Je n'y ai pas prêté attention. Elle en revenait les bras chargés de feuilles, qu'elle étudiait à la cuisine quand je dormais.\n\nEn novembre, nous étions de nouveau assis sur les petites chaises. Madame Lacasse a soupiré que je rêvais, que je perdais tout, et que c'était dommage, car j'écrivais bien. Je me suis tourné vers ma mère. Elle dit que j'écris bien, ai-je traduit.\n\nMa mère a souri à l'enseignante, puis à moi. « Et le début ? » a-t-elle demandé.\n\nElle l'avait dit en français.",
+      "question": "Que découvre l'enfant à la fin de l'histoire ?",
+      "options": [
+        "Que sa mère a tout compris sans lui",
+        "Que sa mère ne lui fait plus confiance",
+        "Que l'enseignante a appris sa langue",
+        "Que sa mère est déçue par ses résultats"
+      ],
+      "answer": 0,
+      "why": "He translated only the praise, and his mother asks «Et le début ?», «en français»: she had followed every word, after her evening course. She isn't angry or disappointed: she «a souri à l'enseignante, puis à moi». The teacher still speaks only French."
+    },
+    {
+      "id": "q36",
+      "type": "read",
+      "kind": "Official decision",
+      "text": "OFFICE DE LA CONSOMMATION : AVIS 204 (extrait)\n\nLes faits. Le 3 décembre, Mme L. a commandé en ligne une paire de patins à 189 $. Reçus le 9, ils se sont révélés trop étroits. Elle a demandé à les rendre le lendemain. Le marchand a refusé, au motif que les articles en solde étaient « vendus sans retour possible ».\n\nLa position du marchand. Il soutient que cette règle figure sur son site et que Mme L. aurait dû la lire. Il ajoute que les patins n'ont aucun défaut et qu'un tableau des tailles était à sa disposition.\n\nL'analyse. L'Office ne conteste ni l'état des patins ni l'exactitude du tableau. Il reconnaît aussi qu'un marchand peut refuser les retours sur des articles en solde. Encore faut-il que l'acheteur le sache au moment où il s'engage. Or, sur le site, la mention n'apparaissait qu'à la dernière page, après le paiement, ainsi que dans le courriel de confirmation.\n\nLes conclusions. L'Office recommande au marchand de reprendre les patins et de rembourser leur prix. Les frais de renvoi resteront à la charge de Mme L., puisqu'elle s'est trompée de taille. Il l'invite en outre à déplacer cette mention avant la page de paiement.",
+      "question": "Qu'est-ce que l'Office reproche au marchand ?",
+      "options": [
+        "D'avoir annoncé sa règle trop tard",
+        "D'avoir vendu des patins en mauvais état",
+        "D'avoir publié un tableau de tailles inexact",
+        "D'avoir refusé les retours sur les soldes"
+      ],
+      "answer": 0,
+      "why": "The notice appeared only «après le paiement», although the buyer must know «au moment où il s'engage». The Office accepts the state of the skates and the size table, and agrees that a seller «peut refuser les retours sur des articles en solde»: the fault is when the rule was shown, not the rule."
+    },
+    {
+      "id": "q37",
+      "type": "read",
+      "kind": "Formal letter",
+      "text": "Objet : projet d'entrepôt, route de la Rivière\n\nMesdames et Messieurs les conseillers,\n\nL'Association des commerçants a pris connaissance du projet d'entrepôt présenté par la société Colibri. Contrairement à ce qu'on a pu lire, nous n'en demandons pas l'abandon. Cent vingt emplois ne se refusent pas dans une ville qui en a perdu trois cents, et plusieurs de nos membres expédient eux-mêmes leurs produits par ce transporteur.\n\nNous avons examiné avec soin les questions du bruit et de la circulation. Les réponses de l'entreprise nous paraissent sérieuses, et l'interdiction des camions la nuit devrait rassurer les riverains.\n\nUn point nous arrête cependant. Pour convaincre Colibri de s'installer ici, la Ville propose de la dispenser d'impôts locaux pendant dix ans. Or nos boutiques, qui vendent les mêmes articles, les paient chaque année, y compris quand la neige vide les rues pendant trois semaines. On ne saurait demander à un libraire de financer la route qu'emprunteront les camions de son concurrent.\n\nNous souhaitons donc que le projet soit approuvé, et que cette faveur en soit retirée. Si elle devait être maintenue, qu'elle s'applique au moins à tous.\n\nVeuillez agréer, Mesdames et Messieurs les conseillers, nos salutations distinguées.\n\nFarida Mansouri, présidente",
+      "question": "Que demande l'Association au conseil municipal ?",
+      "options": [
+        "De traiter l'entreprise comme les autres commerces",
+        "De refuser la construction de l'entrepôt",
+        "D'interdire aux camions de circuler la nuit",
+        "De verser une aide aux boutiques en hiver"
+      ],
+      "answer": 0,
+      "why": "The letter objects to ten years without local taxes, and wants «que cette faveur en soit retirée» or applied «à tous». It asks that the project «soit approuvé», and the night ban on trucks is already planned. Snow is mentioned to show that shops pay even in bad weeks."
+    },
+    {
+      "id": "q38",
+      "type": "read",
+      "kind": "Opinion column",
+      "text": "Un merci avec un reçu\n\nUne nouvelle application récompense la générosité. Vous déneigez l'entrée d'une voisine : 20 points. Vous gardez un enfant : 35. À 500 points, un café est offert par une banque.\n\nJe n'ai rien contre le café. Et je veux bien croire ses créateurs quand ils affirment que les services rendus ont doublé en trois mois dans les quartiers où elle est offerte. C'est ce qui s'est passé ensuite qui m'intéresse, et que leur communiqué mentionne en une ligne, tout en bas : depuis que le déneigement ne vaut plus que 10 points, la demande « dépasse l'offre ».\n\nAutrement dit, des gens qui, l'an dernier, prenaient leur pelle sans réfléchir regardent à présent combien cela rapporte. Ils n'ont pas changé de cœur. On leur a donné un prix, et un prix, cela se compare.\n\nMa voisine, Madame Haddad, n'a pas de téléphone intelligent. Mardi, j'ai dégagé ses marches. Elle m'a donné des biscuits trop cuits et m'a parlé de son frère pendant une demi-heure que je n'avais pas. Je ne saurais dire ce que j'ai gagné. Je crois que c'est précisément pour cela que j'y retournerai.",
+      "question": "Que reproche l'auteur à cette application ?",
+      "options": [
+        "Elle transforme l'entraide en calcul.",
+        "Elle n'a pas augmenté les services rendus.",
+        "Elle sert surtout à enrichir une banque.",
+        "Elle exclut les personnes âgées."
+      ],
+      "answer": 0,
+      "why": "People who helped «sans réfléchir» now look at «combien cela rapporte», and stop when the points fall. The author accepts that services «ont doublé» at first. The bank only gives the coffee. The neighbour without a phone is there to show help that can't be counted, not to complain that she is left out."
+    },
+    {
+      "id": "q39",
+      "type": "read",
+      "kind": "Essay extract",
+      "text": "À quoi cela sert-il ?\n\nLe mercredi soir, nous sommes onze à apprendre le latin dans une classe de Sudbury dont les chaises ont été faites pour des enfants de dix ans. Il y a un mineur, deux infirmières, un comptable. Personne n'aura de diplôme. Le centre de formation, qui doit justifier chacune de ses salles, nous envoie tous les ans un questionnaire : « En quoi ce cours améliore-t-il votre situation professionnelle ? »\n\nJ'ai longtemps cherché à bien répondre. J'écrivais que le latin éclaire la grammaire, qu'il exerce la mémoire, qu'il rend rigoureux. Tout cela est vrai, et rien de tout cela ne me fait sortir par moins vingt. Je me suis aperçu qu'en défendant ainsi notre cours, je donnais raison à ceux qui voudraient le fermer : j'acceptais qu'il ait à rapporter quelque chose.\n\nCette année, j'ai laissé la case vide. Non par mépris pour l'utile : je suis comptable, et je dors mieux quand les colonnes s'équilibrent. Mais on ne demande à personne en quoi la pêche ou les petits-enfants améliorent sa situation professionnelle. Le mineur, lui, a rempli la sienne. Il a écrit : « Je descends à six cents mètres toute la journée. Le mercredi, je remonte plus loin. »",
+      "question": "Pourquoi l'auteur a-t-il laissé la case vide ?",
+      "options": [
+        "Pour ne pas admettre qu'un cours doive rapporter",
+        "Parce que le latin ne lui a rien appris de vraiment utile",
+        "Pour se moquer des métiers trop pratiques",
+        "Parce qu'il souhaite abandonner le cours"
+      ],
+      "answer": 0,
+      "why": "By listing benefits, «j'acceptais qu'il ait à rapporter quelque chose», and so he agreed with those who would close the course. Yet the benefits are real, «Tout cela est vrai», and he doesn't look down on the practical: «Non par mépris pour l'utile». Nothing suggests that he is leaving."
+    }
+  ]
+}

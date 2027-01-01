@@ -1,0 +1,56 @@
+{
+  "id": "x06-writing",
+  "steps": [
+    {
+      "id": "w1",
+      "type": "write",
+      "task": 1,
+      "prompt": "Votre amie Pauline, qui habite en France, viendra passer une semaine chez vous en février. Vous lui écrivez un message : vous lui décrivez l'hiver dans votre ville, vous lui dites quels vêtements elle doit apporter et vous lui proposez une activité à faire ensemble.\n\nÉcrivez un message de 60 à 120 mots.",
+      "minWords": 60,
+      "maxWords": 120,
+      "checklist": [
+        "Task: I described winter in my city, told Pauline which clothes to bring, and suggested something to do together.",
+        "Limits: my message has 60 to 120 words, counted.",
+        "Structure: I opened with a greeting, gave each subject its own paragraph, and signed off.",
+        "Register: I wrote to a friend, with «tu» all the way through and no formal closing.",
+        "Language: I gave advice in at least two ways, such as «apporte» or «il te faut», and checked each adjective that goes with «neige», «bottes» or «vêtements».",
+        "Model answer: I compared it with my text. The course wrote it, at about the level to aim for; it is not a marked candidate answer."
+      ],
+      "modelAnswer": "Salut Pauline !\n\nJe suis tellement contente que tu viennes me voir ! À Winnipeg, en février, il fait souvent moins vingt, mais le ciel est presque toujours bleu. La neige est partout et elle brille au soleil : c'est magnifique.\n\nSurtout, prépare bien ta valise. Il te faut un manteau très chaud, des gants et des bottes imperméables. N'achète pas de tuque, je t'en prêterai une. Apporte aussi des vêtements légers, parce qu'on a chaud dans les maisons.\n\nSamedi, si tu veux, on pourrait patiner sur la rivière. Après, on boira un chocolat chaud au marché. Tu sais patiner ? Sinon, je t'apprendrai !\n\nDis-moi à quelle heure ton avion arrive.\n\nBises,\nAmina"
+    },
+    {
+      "id": "w2",
+      "type": "write",
+      "task": 2,
+      "prompt": "Vous avez suivi un cours à l'âge adulte (langue, cuisine, informatique, conduite, musique, etc.). Vous écrivez un article pour le site d'un centre de formation : vous racontez cette expérience, vous dites ce qu'elle vous a apporté et vous donnez des conseils aux adultes qui hésitent à s'inscrire.\n\nÉcrivez un article de 120 à 150 mots.",
+      "minWords": 120,
+      "maxWords": 150,
+      "checklist": [
+        "Task: I told what happened on my course, said what it gave me, and gave adults who hesitate at least one piece of advice.",
+        "Limits: my article has 120 to 150 words, counted.",
+        "Structure: my article has a title, and each paragraph has one job: the start, the story, what I gained, the advice.",
+        "Connectors: I put the story in order with words such as «au début» and «peu à peu», and gave a reason with «grâce à» or «parce que».",
+        "Register and language: I spoke to my readers with «vous», and I used the imparfait for how things were and the passé composé for what happened.",
+        "Model answer: I compared it with my text. The course wrote it, at about the level to aim for; it is not a marked candidate answer."
+      ],
+      "modelAnswer": "À quarante ans, je suis retourné en classe\n\nL'hiver dernier, j'ai suivi un cours d'informatique, deux soirs par semaine. Je suis cuisinier, et je demandais toujours à ma fille de remplir mes formulaires. Un jour, elle m'a dit : « Papa, c'est ton tour. »\n\nLe premier soir, j'avais peur d'être le plus vieux et le plus lent. En fait, nous étions tous nerveux. Au début, je n'arrivais même pas à enregistrer un document. Peu à peu, grâce à une enseignante très patiente, j'ai pris confiance. En mars, j'ai créé le menu de mon restaurant tout seul.\n\nCe cours m'a apporté plus que des connaissances : je me suis fait deux bons amis et je n'ai plus honte de poser des questions.\n\nVous hésitez ? Choisissez un cours près de chez vous, parlez-en à votre famille et n'attendez pas d'être prêts. Personne ne l'est le premier soir !"
+    },
+    {
+      "id": "w3",
+      "type": "write",
+      "task": 3,
+      "prompt": "Faire payer les retours des achats en ligne ?\n\nDocument 1\nÀ Trois-Rivières, Valérie Plourde vend des vêtements sur Internet. Il y a un an, quatre colis sur dix lui revenaient : certaines clientes commandaient la même robe en trois tailles. « Un retour gratuit, cela n'existe pas, explique-t-elle. Quelqu'un paie le camion, l'emballage et le tri. » Depuis qu'elle demande huit dollars par retour, leur nombre a diminué de moitié. Elle a perdu quelques acheteuses, mais elle a pu baisser ses prix. Les gens prennent désormais leurs mesures avant de commander, constate-t-elle, et il y a moins de camions sur les routes.\n\nDocument 2\nOlivier Kamara habite un village du Nouveau-Brunswick, à une heure du premier magasin de chaussures. Il trouve absurde, lui aussi, que tant de colis voyagent pour rien. « Mais si je renvoie des bottes, c'est que le quarante-deux d'une marque est le quarante et un d'une autre », dit-il. À son avis, des photos fidèles et des tailles exactes éviteraient la plupart des retours. Faire payer tout le monde punirait surtout ceux qui n'ont pas de boutique près de chez eux. Il accepterait des frais pour une seule catégorie de clients : ceux qui renvoient presque tout, chaque mois.\n\nFaut-il, selon vous, faire payer les retours des achats en ligne ?\n\nRédigez un texte de 120 à 180 mots, en deux parties.\nPremière partie : présentez les deux opinions avec vos propres mots (40 à 60 mots).\nDeuxième partie : donnez votre position sur le sujet (80 à 120 mots).",
+      "minWords": 120,
+      "maxWords": 180,
+      "checklist": [
+        "Task: my first part says what the two people agree on and where they differ, and nothing of what I think.",
+        "Limits: I counted each part, 40 to 60 words and then 80 to 120.",
+        "Structure: my second part has a clear position, two different reasons and an example of my own.",
+        "Connectors and register: I linked the two opinions with words such as «tous deux» and «en revanche», and my reasons with «d'abord» and «de plus», in a neutral, written style.",
+        "Language: I copied no sentence from the documents, and I used at least one conditional, such as «il faudrait», or a subjunctive after «à condition que».",
+        "Model answer: I compared it with my text. The course wrote it, at about the level to aim for; it is not a marked candidate answer."
+      ],
+      "modelAnswer": "Les deux personnes souhaitent que les acheteurs en ligne renvoient moins d'articles, mais elles ne proposent pas la même solution. Valérie Plourde, commerçante, fait payer chaque renvoi, car cela rend ses clientes plus attentives. Olivier Kamara, client éloigné des magasins, préférerait que les vendeurs décrivent mieux leurs produits et que seuls les abus soient facturés.\n\nÀ mon avis, il faudrait demander une petite somme, à condition que le client soit responsable du retour. D'abord, la gratuité encourage de mauvaises habitudes. L'an dernier, par exemple, ma colocataire a commandé cinq manteaux pour en garder un seul ; avec des frais, elle aurait réfléchi davantage. De plus, le transport coûte cher, et il n'est pas normal que les clients raisonnables paient pour les autres. En revanche, si l'article est abîmé ou ne correspond pas à la description, c'est au vendeur de payer. Cette règle serait juste pour tout le monde, même pour les habitants des villages. Elle obligerait aussi les sites à publier des informations exactes."
+    }
+  ]
+}
