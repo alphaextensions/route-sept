@@ -50,9 +50,16 @@ test("a stranger's password, sent to Supabase's own sign-up, opens nothing, whoe
   await expectRefused(email);
   // A mail scanner opens the link of that very mail, which confirms the address, and nobody comes to this site.
   const inbox = "http://127.0.0.1:54324/api/v1";
-  const { messages } = (await (await fetch(`${inbox}/search?query=${encodeURIComponent(`to:${email}`)}`)).json()) as { messages: { ID: string }[] };
-  const { HTML } = (await (await fetch(`${inbox}/message/${messages[0].ID}`)).json()) as { HTML: string };
-  const opened = await visitor().auth.verifyOtp({ type: "email", token_hash: /token_hash=([^&]+)/.exec(HTML)![1] });
+  // The mail server may still be taking the mail in: look until its link is there.
+  let token: string | undefined;
+  for (let tries = 0; !token && tries < 50; tries++) {
+    const { messages } = (await (await fetch(`${inbox}/search?query=${encodeURIComponent(`to:${email}`)}`)).json()) as { messages: { ID: string }[] };
+    const { HTML = "" } = messages[0] ? ((await (await fetch(`${inbox}/message/${messages[0].ID}`)).json()) as { HTML?: string }) : {};
+    token = /token_hash=([^&"]+)/.exec(HTML)?.[1];
+    if (!token) await new Promise((done) => setTimeout(done, 100));
+  }
+  expect(token).toBeTruthy();
+  const opened = await visitor().auth.verifyOtp({ type: "email", token_hash: token! });
   expect(opened.data.user?.email_confirmed_at).toBeTruthy();
   made.push(opened.data.user!.id);
   await expectRefused(email);
