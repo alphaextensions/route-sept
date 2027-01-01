@@ -423,8 +423,10 @@ test("every mock exam stands under its title after its own module, and staff can
   for (const { id, title, after } of course.mocks) {
     const before = course.modules.find(({ id }) => id === after)!;
     const group = main(page).locator("ol > li").filter({ has: page.getByRole("heading", { name: before.title }) });
-    await main(page).getByRole("heading", { name: before.title }).click();
-    await expect(group.getByRole("link", { name: title })).toHaveAttribute("href", `/learn/${id}`);
+    const link = group.getByRole("link", { name: title });
+    // Several may stand after one module: a second click would close it again.
+    if (!(await link.isVisible())) await main(page).getByRole("heading", { name: before.title }).click();
+    await expect(link).toHaveAttribute("href", `/learn/${id}`);
   }
   // Learners see titles, never file names.
   expect(await main(page).innerText()).not.toMatch(/x0\d/);
