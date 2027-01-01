@@ -2,12 +2,13 @@
 
 /** The same as `minimum_password_length` in supabase/config.toml, and as in the hosted project. */
 export const MIN_LENGTH = 10;
-/** Supabase's hash takes no more bytes than this. */
+/** Supabase's hash takes no more bytes than this: a plain letter is one, one with an accent or in Russian two, one in Japanese three, an emoji four or more. */
 const MAX_BYTES = 72;
 /** From here on the hint calls it long. */
 const LONG = 16;
 
 const TOO_SHORT = `Use at least ${MIN_LENGTH} characters.`;
+const TOO_LONG = `This password is too long. Make it shorter: at most ${MAX_BYTES} letters without accents, ${MAX_BYTES / 2} with accents, or ${MAX_BYTES / 3} in a script like Japanese. Emoji take the most room.`;
 const COMMON = "This is one of the first passwords that people try. Choose another one.";
 
 /** Words that lists of leaked passwords begin with, in English and French, and what is near at hand on this site. */
@@ -55,7 +56,7 @@ function isAddress(password: string, email: string): boolean {
 /** Why this can't be the password of this account, in words for the learner; null when it can. */
 export function passwordProblem(password: string, email: string): string | null {
   // First, so that a huge text isn't taken apart.
-  if (password.length > MAX_BYTES || new TextEncoder().encode(password).length > MAX_BYTES) return `This password is too long. Use ${MAX_BYTES} characters or fewer. Accents, emoji and letters of other alphabets count as more than one.`;
+  if (password.length > MAX_BYTES || new TextEncoder().encode(password).length > MAX_BYTES) return TOO_LONG;
   if ([...new Intl.Segmenter().segment(password)].length < MIN_LENGTH) return TOO_SHORT;
   if (isAddress(password, email)) return "Don’t use your email address as your password.";
   return isCommon(password) ? COMMON : null;
@@ -65,7 +66,7 @@ export type Strength = { level: "none" | "short" | "refused" | "enough" | "long"
 
 /** What the page says while someone types. It knows the length and the commonest passwords, so it promises no more than that. */
 export function strengthOf(password: string, email: string): Strength {
-  if (!password) return { level: "none", text: `Use at least ${MIN_LENGTH} characters, and up to about 70. Do not use your email address, a common password or a pattern like 1234567890. Tip: three or four unrelated words.` };
+  if (!password) return { level: "none", text: `Use at least ${MIN_LENGTH} characters and at most ${MAX_BYTES}. Accents, emoji and other alphabets count for more: in Japanese the most is ${MAX_BYTES / 3}. Do not use your email address, a common password or a pattern like 1234567890. Tip: three or four unrelated words.` };
   const problem = passwordProblem(password, email);
   if (problem === TOO_SHORT) return { level: "short", text: `Too short: use at least ${MIN_LENGTH} characters.` };
   if (problem) return { level: "refused", text: problem };

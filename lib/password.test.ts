@@ -61,10 +61,26 @@ test("a short name in the address doesn't forbid a long password that holds it",
 });
 
 test("the hint says only what it knows: the length, and whether the password is a common one", () => {
-  expect(strengthOf("", email)).toEqual({ level: "none", text: "Use at least 10 characters, and up to about 70. Do not use your email address, a common password or a pattern like 1234567890. Tip: three or four unrelated words." });
+  expect(strengthOf("", email)).toEqual({ level: "none", text: "Use at least 10 characters and at most 72. Accents, emoji and other alphabets count for more: in Japanese the most is 24. Do not use your email address, a common password or a pattern like 1234567890. Tip: three or four unrelated words." });
   expect(strengthOf("abc", email)).toEqual({ level: "short", text: "Too short: use at least 10 characters." });
   expect(strengthOf("password123", email)).toEqual({ level: "refused", text: "This is one of the first passwords that people try. Choose another one." });
   expect(strengthOf("vtramoqz7k", email)).toEqual({ level: "enough", text: "Long enough. A longer one is harder to guess." });
   expect(strengthOf("violet-tram-orage", email).level).toBe("long");
   for (const password of ["vtramoqz7k", "violet-tram-orage"]) expect(strengthOf(password, email).text).not.toMatch(/strong|secure|safe/i);
+});
+
+test.each([
+  ["plain letters", "az7-xq", 12, "x"],
+  ["accents", "éàçùôê", 6, "x"],
+  ["Russian", "жшыюцф", 6, "ж"],
+  ["Japanese", "電車青朝雨花", 4, "木"],
+  ["emoji", "🚋🌧🍊🎻🐙🌵", 3, "x"],
+])("the most that fits in %s is never refused, and one more is called too long while typing, with what to do", (_, part, times, more) => {
+  const most = part.repeat(times);
+  expect(passwordProblem(most, email)).toBeNull();
+  expect(["enough", "long"]).toContain(strengthOf(most, email).level);
+  const { level, text } = strengthOf(most + more, email);
+  expect(level).toBe("refused");
+  expect(text).toBe("This password is too long. Make it shorter: at most 72 letters without accents, 36 with accents, or 24 in a script like Japanese. Emoji take the most room.");
+  expect(passwordProblem(most + more, email)).toBe(text);
 });
