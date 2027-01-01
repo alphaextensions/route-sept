@@ -413,7 +413,7 @@
       "text": "ÉVALUATION DU PROGRAMME « VOISINS D'HIVER » (extrait)\n\n3. Constats\n\n3.1 Le programme met en relation des bénévoles et des personnes âgées qui ont besoin d'aide pour déneiger leur entrée. L'hiver dernier, 212 bénévoles se sont inscrits. En mars, 96 avaient quitté le programme.\n\n3.2 Les responsables attribuent ces départs à la dureté de la tâche. Les données ne le confirment pas : parmi les bénévoles qui ont déneigé au moins une entrée, neuf sur dix ont continué jusqu'au printemps.\n\n3.3 L'essentiel des pertes se produit avant la première sortie. Entre l'inscription et l'attribution d'une adresse, il s'écoule en moyenne sept semaines, le temps de vérifier les références. Durant cette période, aucun message n'est envoyé aux bénévoles.\n\n3.4 Les personnes âgées se déclarent très satisfaites du service, lorsqu'elles l'obtiennent.\n\n4. Recommandations\n\n4.1 Ouvrir les inscriptions en septembre plutôt qu'en décembre, afin que les vérifications soient terminées avant les premières neiges.\n\n4.2 Tenir les bénévoles informés, chaque semaine, de l'état de leur dossier.\n\n4.3 Reporter la campagne de publicité prévue pour recruter de nouveaux bénévoles.",
       "question": "Selon ce rapport, pourquoi tant de bénévoles quittent-ils le programme ?",
       "options": [
-        "Ils attendent trop longtemps avant de commencer.",
+        "Ils attendent trop longtemps au début.",
         "Ils trouvent le déneigement trop fatigant.",
         "Ils reçoivent trop peu de remerciements.",
         "Ils sont trop nombreux pour les besoins."
@@ -443,8 +443,8 @@
       "text": "Pourquoi la glace glisse-t-elle ?\n\nLa question paraît enfantine. Elle occupe pourtant les physiciens depuis plus d'un siècle et demi.\n\nLongtemps, les manuels ont répondu : la pression. Sous la lame étroite d'un patin, la glace fondrait, et l'on glisserait sur un film d'eau. Le mécanisme existe, mais le calcul est cruel. Le poids d'un patineur n'abaisse le point de fusion que de quelques degrés au plus. Or on patine fort bien à moins quinze. Et que dire du passant en chaussures plates, qui n'exerce presque aucune pression et se retrouve par terre ?\n\nLe frottement fournit une meilleure piste : en glissant, on chauffe la surface. Mais il n'explique pas pourquoi l'on tombe parfois sans avoir bougé.\n\nReste une propriété plus étrange. À la surface de la glace, les molécules ont moins de voisines auxquelles s'accrocher. Elles forment une couche très mince, mobile, qui n'est ni tout à fait solide ni tout à fait liquide, même par grand froid.\n\nLa plupart des spécialistes pensent aujourd'hui que cette couche et le frottement agissent ensemble. Dans quelle proportion ? Sur ce point, les équipes sont loin d'être d'accord. Voilà de quoi se consoler, la prochaine fois que l'on tombera devant chez soi.",
       "question": "Que reproche-t-on à l'explication par la pression ?",
       "options": [
-        "Elle ne rend pas compte des chutes en chaussures plates.",
-        "Elle repose sur un phénomène qui n'existe pas.",
+        "Elle n'explique pas les chutes en chaussures plates.",
+        "Elle repose sur un phénomène qui n'a jamais été observé.",
         "Elle ne vaut que lorsqu'il fait très froid.",
         "Elle suppose que l'on soit déjà en mouvement."
       ],
@@ -530,7 +530,7 @@
       "id": "q36",
       "type": "read",
       "kind": "Official decision",
-      "text": "OFFICE DE LA CONSOMMATION : AVIS 204 (extrait)\n\nLes faits. Le 3 décembre, Mme L. a commandé en ligne une paire de patins à 189 $. Reçus le 9, ils se sont révélés trop étroits. Elle a demandé à les rendre le lendemain. Le marchand a refusé, au motif que les articles en solde étaient « vendus sans retour possible ».\n\nLa position du marchand. Il soutient que cette règle figure sur son site et que Mme L. aurait dû la lire. Il ajoute que les patins n'ont aucun défaut et qu'un tableau des tailles était à sa disposition.\n\nL'analyse. L'Office ne conteste ni l'état des patins ni l'exactitude du tableau. Il reconnaît aussi qu'un marchand peut refuser les retours sur des articles en solde. Encore faut-il que l'acheteur le sache au moment où il s'engage. Or, sur le site, la mention n'apparaissait qu'à la dernière page, après le paiement, ainsi que dans le courriel de confirmation.\n\nLes conclusions. L'Office recommande au marchand de reprendre les patins et de rembourser leur prix. Les frais de renvoi resteront à la charge de Mme L., puisqu'elle s'est trompée de taille. Il l'invite en outre à déplacer cette mention avant la page de paiement.",
+      "text": "OFFICE DE LA CONSOMMATION : AVIS 204 (extrait)\n\nLes faits. Le 3 décembre, Mme L. a commandé en ligne une paire de patins à 189 $. Reçus le 9, ils se sont révélés trop étroits. Elle a demandé à les rendre le lendemain. Le marchand a refusé, au motif que les articles en solde étaient « vendus sans retour possible ».\n\nLa position du marchand. Il soutient que cette règle figure sur son site et que Mme L. aurait dû la lire. Il ajoute que les patins n'ont aucun défaut et qu'un tableau des tailles était à sa disposition.\n\nL'analyse. L'Office ne conteste ni l'état des patins ni l'exactitude du tableau. Il reconnaît aussi qu'un marchand peut refuser les retours sur des articles en solde. Encore faut-il que l'acheteur le sache au moment où il s'engage. Or, sur le site, la mention n'apparaissait qu'à la dernière page, après le paiement, ainsi que dans le courriel de confirmation.\n\nLes conclusions. L'Office recommande au marchand de reprendre les patins et de rembourser leur prix. Les frais de renvoi resteront à la charge de Mme L., puisqu'elle s'est trompée de taille. L'Office invite en outre le marchand à déplacer cette mention avant la page de paiement.",
       "question": "Qu'est-ce que l'Office reproche au marchand ?",
       "options": [
         "D'avoir annoncé sa règle trop tard",
@@ -548,10 +548,10 @@
       "text": "Objet : projet d'entrepôt, route de la Rivière\n\nMesdames et Messieurs les conseillers,\n\nL'Association des commerçants a pris connaissance du projet d'entrepôt présenté par la société Colibri. Contrairement à ce qu'on a pu lire, nous n'en demandons pas l'abandon. Cent vingt emplois ne se refusent pas dans une ville qui en a perdu trois cents, et plusieurs de nos membres expédient eux-mêmes leurs produits par ce transporteur.\n\nNous avons examiné avec soin les questions du bruit et de la circulation. Les réponses de l'entreprise nous paraissent sérieuses, et l'interdiction des camions la nuit devrait rassurer les riverains.\n\nUn point nous arrête cependant. Pour convaincre Colibri de s'installer ici, la Ville propose de la dispenser d'impôts locaux pendant dix ans. Or nos boutiques, qui vendent les mêmes articles, les paient chaque année, y compris quand la neige vide les rues pendant trois semaines. On ne saurait demander à un libraire de financer la route qu'emprunteront les camions de son concurrent.\n\nNous souhaitons donc que le projet soit approuvé, et que cette faveur en soit retirée. Si elle devait être maintenue, qu'elle s'applique au moins à tous.\n\nVeuillez agréer, Mesdames et Messieurs les conseillers, nos salutations distinguées.\n\nFarida Mansouri, présidente",
       "question": "Que demande l'Association au conseil municipal ?",
       "options": [
-        "De traiter l'entreprise comme les autres commerces",
+        "De traiter Colibri comme les autres commerces",
         "De refuser la construction de l'entrepôt",
         "D'interdire aux camions de circuler la nuit",
-        "De verser une aide aux boutiques en hiver"
+        "De verser une aide aux boutiques pendant l'hiver"
       ],
       "answer": 0,
       "why": "The letter objects to ten years without local taxes, and wants «que cette faveur en soit retirée» or applied «à tous». It asks that the project «soit approuvé», and the night ban on trucks is already planned. Snow is mentioned to show that shops pay even in bad weeks."

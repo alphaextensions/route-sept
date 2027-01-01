@@ -424,7 +424,7 @@
       ],
       "question": "Quel a été le principal effet de ce changement ?",
       "options": [
-        "Les employés ne quittent plus l'entreprise.",
+        "Le garage garde mieux ses employés.",
         "Les clients sont devenus plus nombreux.",
         "Les mécaniciens gagnent mieux leur vie.",
         "Le garage a perdu de l'argent."
@@ -675,7 +675,7 @@
       ],
       "question": "Que fait la vendeuse ce matin ?",
       "options": [
-        "Elle fait comprendre au client qu'il devra payer.",
+        "Elle lui fait comprendre qu'il devra payer.",
         "Elle refuse de s'occuper de ce vélo.",
         "Elle propose de monter le vélo gratuitement.",
         "Elle essaie de vendre un autre vélo."
@@ -1038,7 +1038,7 @@
         "Il faut les garder pour les longues fermetures.",
         "Il faut les donner dès le premier jour.",
         "Il faut y renoncer complètement.",
-        "Il faut les réserver aux élèves équipés."
+        "Il faut les réserver aux élèves qui ont un ordinateur."
       ],
       "answer": 0,
       "why": "Her idea was «pour les tempêtes qui durent»: play outside for two days, then «Au troisième, on allume les écrans». To giving up, she answers «Pas tout à fait». Pupils without a computer would be lent one, so they are not left out."
