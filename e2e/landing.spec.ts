@@ -74,7 +74,23 @@ test("the header stays in view and leads to each section and the test", async ({
     await expect(page.locator(`#${id}`)).toBeInViewport();
     await expect(header).toBeInViewport();
   }
-  await expect(header.getByRole("link", { name: "Take the test" })).toHaveAttribute("href", "/practice/listening");
+  await expect(header.getByRole("link", { name: "Take the test" })).toHaveAttribute("href", "/start");
+});
+
+test("the page leads to the initial test, and says what it does and doesn't score", async ({ page }) => {
+  await page.goto("/");
+  const main = page.getByRole("main");
+  const start = main.getByRole("link", { name: "Take the initial test" });
+  await expect(start).toHaveCount(2);
+  for (const link of await start.all()) await expect(link).toHaveAttribute("href", "/start");
+  await expect(page.getByText("Free, four skills, about 25 minutes.")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Four skills, one place to start" })).toBeVisible();
+  await expect(main.getByRole("listitem").filter({ hasText: "Find where you stand" })).toContainText("tips, not a score, for writing and speaking");
+  await page.getByText("How exact is the initial test?").click();
+  await expect(page.getByText("Writing and speaking aren’t scored")).toBeVisible();
+  const footer = page.getByRole("navigation", { name: "Footer" });
+  await expect(footer.getByRole("link", { name: "Initial test" })).toHaveAttribute("href", "/start");
+  await expect(footer.getByRole("link", { name: "Listening test" })).toHaveAttribute("href", "/practice/listening");
 });
 
 test("the motion can be paused, and nothing moves for people who ask for less motion", async ({ page }) => {
@@ -111,7 +127,7 @@ test.describe("without JavaScript", () => {
   test("the page still reads and leads to the test", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("heading", { name: "Your road to NCLC 7" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Take the listening test" }).first()).toHaveAttribute("href", "/practice/listening");
+    await expect(page.getByRole("link", { name: "Take the initial test" }).first()).toHaveAttribute("href", "/start");
     await expect(page.locator("audio[controls]")).toBeVisible();
     await expect(page.getByText("NCLC 7 starts at 453 in reading.")).toBeVisible();
     await page.getByText("Is my result official?").click();

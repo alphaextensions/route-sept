@@ -121,6 +121,12 @@ test.each(names)("%s: 500 without details, logging only the code", async (name) 
   expect(logged.mock.calls).toEqual([["Attempt request failed:", "23505"]]);
 });
 
+test.each(["L", "R"])("start: the %s part of the four-skill test is accepted", async (paper) => {
+  const body = { id, paper, setKind: "level" };
+  expect((await routes.start.call(body)).status).toBe(200);
+  expect(service.startAttempt.mock.calls).toEqual([["user-1", body]]);
+});
+
 const manyAnswers = Array(40).fill(answer);
 test.each([
   ["start", "not JSON"],
@@ -128,6 +134,7 @@ test.each([
   ["start", { ...start, id: "not-a-uuid" }],
   ["start", { ...start, paper: "R" }],
   ["start", { ...start, setKind: "full" }],
+  ["start", { ...start, paper: "R", setKind: "full" }],
   ["answers", "not JSON"],
   ["answers", { answers: [answer] }],
   ["answers", { answers: [answer], currentIndex: -1 }],

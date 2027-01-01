@@ -18,12 +18,20 @@ function view(overrides: Partial<AttemptView> = {}): AttemptView {
     deadlineAt: new Date(DEADLINE).toISOString(),
     serverNow: new Date(START).toISOString(),
     currentIndex: 0,
-    questions: ids.map((id) => ({ id, audio: `/audio/${id}.mp3`, question: "?", options: ["a", "b", "c", "d"], heard: false, position: null, rev: 0 })),
+    questions: ids.map((id) => ({ id, audio: `/audio/${id}.mp3`, text: null, question: "?", options: ["a", "b", "c", "d"], heard: false, position: null, rev: 0 })),
     ...overrides,
   };
 }
 const withFirst = (first: Partial<AttemptView["questions"][number]>) =>
   view({ questions: view().questions.map((question, i) => (i ? question : { ...question, ...first })) });
+
+/** The reading part of the four-skill test. */
+const readingView = () =>
+  view({
+    paper: "R",
+    setKind: "level",
+    questions: ["r16", "r20", "r21"].map((id) => ({ id, audio: "", text: "Bonjour", question: "?", options: ["a", "b", "c", "d"], heard: false, position: null, rev: 0 })),
+  });
 
 const api = {
   save: vi.fn<AttemptApi["save"]>(),
@@ -164,6 +172,38 @@ test("no answer and no moving on before the recording has ended", async () => {
   expect(tryBoth()).toMatchObject({ index: 0, answers: { l1: null }, heard: { l1: "playing" } });
   session.recordingEnded();
   expect(tryBoth()).toMatchObject({ index: 1, answers: { l1: 1 }, heard: { l1: "played" } });
+});
+
+test("a reading question can be answered at once, and nothing is sent as heard", async () => {
+  const session = open(readingView());
+  session.answer(2);
+  await settle();
+  expect(api.save).toHaveBeenCalledWith("t1", [expect.objectContaining({ itemId: "r16", position: 2 })], 0);
+  session.next();
+  session.next(); // left blank
+  session.answer(1);
+  session.next();
+  await settle();
+  expect(session.getState()).toMatchObject({ answers: { r16: 2, r20: null, r21: 1 }, finishing: "done", finished: true });
+  expect(api.heard).not.toHaveBeenCalled();
+});
+
+test("reading only moves forward, like listening", async () => {
+  const [stale, other] = [open(readingView()), open(readingView())];
+  other.answer(2);
+  other.next();
+  other.next();
+  // The tab left behind on the first question joins the other one instead of taking it back.
+  stale.next();
+  expect(stale.getState()).toMatchObject({ index: 2, answers: { r16: 2 } });
+  await settle();
+  // Neither does a reload with a view from before all this.
+  stale.stop();
+  other.stop();
+  const again = open(readingView());
+  expect(again.getState().index).toBe(2);
+  again.answer(3);
+  expect(again.getState().answers).toEqual({ r16: 2, r20: null, r21: 3 });
 });
 
 test("finishing sends every unsent answer, then leaves nothing on the device", async () => {

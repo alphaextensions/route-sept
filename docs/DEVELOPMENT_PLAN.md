@@ -2,7 +2,7 @@
 
 28 December 2026 · Source: [developer brief](https://claude.ai/artifact/MVX7WaCPUcpyRJqxpVAYXc), [live prototype](https://claude.ai/artifact/4z4aA5YTAKkzGPtJCX9pkZ), `route-sept-starter.zip` · Repository: `alphaextensions/route-sept` (private, empty)
 
-Route Sept takes French learners from intermediate level to NCLC 7 on TCF Canada by their test date. This plan turns the prototype into a product with accounts, payments and AI feedback, in the brief's three gated releases. The order differs from the brief in one way, agreed on 28 December: the level test comes first and drives everything after it. A free quick check moves into release 1; the full check and a simple "Today" page move into release 2.
+Route Sept takes French learners from intermediate level to NCLC 7 on TCF Canada by their test date. This plan turns the prototype into a product with accounts, payments and AI feedback, in the brief's three gated releases. The order differs from the brief in one way, agreed on 28 December: the level test comes first and drives everything after it. The full check and a simple "Today" page move into release 2. The free quick check agreed that day for release 1 was replaced on 31 December by an initial test across four skills, with an adaptive version of it to follow.
 
 The first piece is specified task by task in [the thin-slice plan](superpowers/plans/2026-12-28-thin-slice.md); each later milestone gets its own detailed plan when it starts.
 
@@ -56,22 +56,22 @@ Work proceeds on these defaults, taken from the brief unless marked **new**.
 
 The audience stays B1 to NCLC 7. Someone below that gets an honest result and a waitlist, not a plan that can't work in time. A2 to B1 is the next course, then A1 and C1–C2; tagging by level and ability lets them fit without a rebuild.
 
-## Release 1: Practice site and quick check
+## Release 1: Practice site and initial test
 
 | Milestone | Builds | Done when |
 |---|---|---|
 | **1.0 Thin slice** | Project, automated checks, content check, scoring, database, sign-in, 12-question listening test, saved result | A result made on one device shows on a second, at a private address |
 | **1.1 Full test engine** | Reading; 39-question tests; practice by level; mistakes list; explanations; question grid; blank warning; keyboard keys; offline answer queue; question sets that rotate, so a repeat brings new questions; one running attempt per paper; bottom navigation bar | The prototype's listening and reading checks pass against the new site |
 | **1.2 Open access** | Anonymous users, moving attempts at sign-in, bot protection, rate limits, removal of stale anonymous users. Done early: passwords sent to Supabase's public API are never stored, so none can open an account | A visitor finishes a test, signs in and keeps it, with a new or existing email |
-| **1.3 Quick check** | `/start`: about 10 minutes of listening and reading that gets harder or easier with each answer; a level per skill, the biggest gap, waitlist or pre-sale offer; ability tags on content | Simulated learners at each level land within one level of the truth at least 9 times in 10, and real testers finish in about 10 minutes |
+| **1.3 Initial test** | `/start`: listening, reading, writing and speaking in about 25 minutes, the same questions for everyone; a rough level for listening and reading, automatic tips and no score for writing and speaking ([design](superpowers/specs/2026-12-30-four-skill-initial-test-design.md)). It replaces the quick check planned here before. **Still planned:** the adaptive version, which gets harder or easier with each answer; ability tags on content; waitlist or pre-sale offer | A learner finishes all four parts, starting on one device and ending on another. For the adaptive version: simulated learners at each level land within one level of the truth at least 9 times in 10 |
 | **1.4 Public pages** | `/`, `/score-converter`, `/exam-guide`, legal pages, compass, sitemap, disclaimer | Pages render without JavaScript; the converter matches the official table at every boundary |
 | **1.5 Progress and account** | `/progress`, `/account`, data export, account deletion, optional sharing of real exam results | Deleting an account leaves no rows |
 | **1.6 Content tools** | `/admin/content`, staff role, approval by item hash, audio generation script; finished attempts keep showing the content version they were taken with, needed before any content correction goes live | An edited item loses approval and can't go live |
 | **1.7 Launch check** | Error monitor, analytics, slow-network and device tests, accessibility scan, backup restore test | The brief's "done when" list passes |
 
-1.0 comes first and 1.1 follows. After that, 1.2, 1.4 and 1.6 can run side by side; 1.3 and 1.5 need 1.2.
+1.0 comes first and 1.1 follows. After that, 1.2, 1.4 and 1.6 can run side by side; 1.5 needs 1.2, and so does opening 1.3 to visitors who aren't signed in.
 
-**Gate 1:** 10 learners finish a full test and lose no work. Also track how many quick-check finishers join the waitlist or pre-sale, as the first sign that people will pay.
+**Gate 1:** 10 learners finish a full test and lose no work. Also track how many people who finish the initial test join the waitlist or pre-sale, as the first sign that people will pay.
 
 ## Release 2: The paid course
 
@@ -81,7 +81,7 @@ The audience stays B1 to NCLC 7. Someone below that gets an honest result and a 
 | **2.1 Writing** | Timed tasks, synced drafts, model answers, feedback, history, daily allowance | A failed call keeps the answer, returns the allowance and allows a retry |
 | **2.2 Speaking** | Consent, recording on iPhone and Android, signed upload, transcript the learner can correct, playback, feedback, scripted role-play with a Claude option | Recordings are deleted after 30 days and with the account |
 | **2.3 Payments** | `/pricing`, Stripe Checkout, signed notices, refunds, access dates | A repeated notice grants access once; a refund removes it |
-| **2.4 Full check** | About 35 more minutes of writing and speaking after the quick check, resumable | It gives all four levels and names the weakest skill |
+| **2.4 Full check** | AI marking for writing and speaking, with about 35 more minutes of both after the initial test, resumable | It gives all four levels and names the weakest skill |
 | **2.5 Today** | `/today`: a daily list of 10, 25 or 45 minutes chosen by simple rules from weakest skill, unlearned abilities and past mistakes; progress bars per skill | Two learners with different results get different days, and finishing a task changes the next one |
 | **2.6 Safety** | Per-person limits, monthly spending cap and alert, instruction-injection tests | Hitting the cap stops AI calls and leaves practice working |
 
@@ -108,9 +108,9 @@ These need people and lead time, so they, rather than code, may set the launch d
 
 | Work | Start | Blocks |
 |---|---|---|
-| Hire a TCF teacher; review the 78 existing questions | Now | Release 1 launch |
-| Write the list of abilities per skill with the teacher, and tag the content | After the first review | Quick check |
-| Write and review about 60 questions for the quick check (5 per level, for listening and reading), so it doesn't use up the full tests | During 1.1 | Quick check |
+| Hire a TCF teacher; review the 78 existing questions, and the initial test's model answer and word lists | Now | Release 1 launch |
+| Write the list of abilities per skill with the teacher, and tag the content | After the first review | Adaptive initial test |
+| Write and review about 60 questions for the adaptive initial test (5 per level, for listening and reading), so it doesn't use up the full tests | During 1.1 | Adaptive initial test |
 | Choose licensed voices; replace all 57 recordings | After the scripts are reviewed | Release 1 launch |
 | Buy the domain; search the trademark | Now | Release 1 launch |
 | Write and review about 222 more listening and reading questions (300 needed), 6 more writing prompts (15) and 2 more speaking tasks (20) | During release 1 | Release 3 |

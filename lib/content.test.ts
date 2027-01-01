@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { describe, expect, test } from "vitest";
-import { content, getItem } from "./content";
+import { content, getInterview, getItem, getOpinion, getWritingTask } from "./content";
 
 const counts = { A1: 4, A2: 6, B1: 9, B2: 10, C1: 6, C2: 4 };
 
@@ -34,4 +34,11 @@ describe("getItem", () => {
     expect(getItem("L", "nope")).toBeUndefined();
     expect(getItem("R", "l1")).toBeUndefined();
   });
+});
+
+test("the tasks of writing and speaking are found by id", () => {
+  expect(getWritingTask("A1")).toBe(content.writing[0].tasks[0]);
+  expect(getInterview("i3")).toMatchObject({ id: "i3", audio: "audio/i3.mp3" });
+  expect(getOpinion("t1")).toMatchObject({ id: "t1", audio: "audio/t1.mp3" });
+  expect([getWritingTask("A"), getInterview("t1"), getOpinion("i3")]).toEqual([undefined, undefined, undefined]);
 });

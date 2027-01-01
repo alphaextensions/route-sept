@@ -65,3 +65,15 @@ test("a failed recording gives its transcript", async () => {
   reply(200, {});
   await expect(attemptApi.heard("t1", "l1", false)).resolves.toBeUndefined();
 });
+
+test("a start sends the given paper and set kind, or else the short listening test", async () => {
+  const sent = () => JSON.parse(String(fetch.mock.lastCall![1]!.body));
+  const attempt = { status: "running", id: "t1", serverNow: "2026-03-01T10:00:00.000Z" };
+  reply(200, attempt);
+  await attemptApi.start("t1", { paper: "R", setKind: "level" });
+  expect(fetch.mock.lastCall![0]).toBe("/api/attempts");
+  expect(sent()).toEqual({ id: "t1", paper: "R", setKind: "level" });
+  reply(200, attempt);
+  await attemptApi.start("t1");
+  expect(sent()).toEqual({ id: "t1", paper: "L", setKind: "short" });
+});

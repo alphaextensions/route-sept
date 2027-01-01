@@ -16,7 +16,8 @@ export async function speedUpRecordings(page: Page): Promise<void> {
   });
 }
 
-export const heading = (page: Page, number: number) => page.getByRole("heading", { name: `Question ${number} of 12` });
+export const heading = (page: Page, number: number, total = 12) =>
+  page.getByRole("heading", { name: `Question ${number} of ${total}` });
 export const playButton = (page: Page) => page.getByRole("button", { name: "Play the recording" });
 export const options = (page: Page) => page.getByRole("radio");
 
@@ -52,22 +53,26 @@ export type Outcome = "right" | "wrong" | "blank";
 /** The displayed position to choose for this outcome, or null to leave the question blank. */
 export function positionFor({ id, options }: AttemptView["questions"][number], outcome: Outcome): number | null {
   if (outcome === "blank") return null;
-  const item = content.listening.find((candidate) => candidate.id === id)!;
+  const item = [...content.listening, ...content.reading].find((candidate) => candidate.id === id)!;
   const right = options.indexOf(item.options[item.answer]);
   return outcome === "right" ? right : (right + 1) % 4;
 }
 
-/** Takes a whole test through the API, for the learner signed in on this page. `shown`: the questions as dealt. */
+/**
+ * Takes a whole test through the API, for the learner signed in on this page: a short listening test, unless
+ * `test` says otherwise. `shown`: the questions as dealt.
+ */
 export async function finishByApi(
   page: Page,
   outcomes: Outcome[],
+  test: Pick<AttemptView, "id" | "paper" | "setKind"> = { id: randomUUID(), paper: "L", setKind: "short" },
 ): Promise<{ result: AttemptResult; shown: AttemptView["questions"] }> {
   const call = async (path: string, body: object) => {
     const response = await page.request.post(`/api/attempts${path}`, { data: body });
     if (!response.ok()) throw new Error(`Could not take the test: ${response.status()}`);
     return response.json();
   };
-  const attempt: AttemptView = await call("", { id: randomUUID(), paper: "L", setKind: "short" });
+  const attempt: AttemptView = await call("", test);
   const answers = attempt.questions.flatMap((question, i) => {
     const position = positionFor(question, outcomes[i]);
     return position === null ? [] : { itemId: question.id, position, answeredAt: attempt.serverNow, rev: 1 };

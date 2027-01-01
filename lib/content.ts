@@ -16,3 +16,15 @@ const papers = { L: byId(content.listening), R: byId(content.reading) };
 export function getItem(paper: Paper, id: string): Item | undefined {
   return papers[paper].get(id);
 }
+
+export function getWritingTask(id: string) {
+  return content.writing.flatMap(({ tasks }) => tasks).find((task) => task.id === id);
+}
+
+export function getInterview(id: string) {
+  return content.speaking.interview.find((question) => question.id === id);
+}
+
+export function getOpinion(id: string) {
+  return content.speaking.opinions.find((question) => question.id === id);
+}

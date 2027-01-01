@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useContext, useEffect, useState, useSyncExternalStore } from "react";
 import { CardPage } from "@/components/CardPage";
 import type { AttemptView } from "@/lib/attempts/types";
 import { ApiError, type AttemptApi } from "./api";
@@ -11,6 +11,7 @@ import { FinishScreen } from "./FinishScreen";
 import { LeaveDialog } from "./LeaveDialog";
 import type { KeyValue } from "./learner-storage";
 import { Notice, noticeText } from "./Notice";
+import { PlaceContext } from "./place";
 import { QuestionScreen } from "./QuestionScreen";
 import { createRecordings } from "./recordings";
 import { createServerClock, type ServerTime } from "./server-clock";
@@ -35,6 +36,7 @@ export function RunningTest({
   tabStorage: KeyValue;
 }) {
   const router = useRouter();
+  const place = useContext(PlaceContext);
   const [{ clock, session }] = useState(() => {
     const clock = createServerClock(time, async () => {
       try {
@@ -47,7 +49,7 @@ export function RunningTest({
     const session = createAttemptSession({ view, storage, api, now: clock.now });
     return { clock, session };
   });
-  const [recordings] = useState(() => createRecordings(view.questions.slice(session.getState().index)));
+  const [recordings] = useState(() => createRecordings(view.paper === "L" ? view.questions.slice(session.getState().index) : []));
   const state = useSyncExternalStore(session.subscribe, session.getState, session.getState);
   const [open, setOpen] = useState(() => justStarted || tabStorage.getItem(OPEN_KEY) === view.id);
   const [leaving, setLeaving] = useState(false);
@@ -58,7 +60,7 @@ export function RunningTest({
   const playing = state.heard[question.id] === "playing";
   const over = !!finishing || finished;
   const testing = open && !over;
-  const result = `/results/${view.id}${finishing === "time" ? "?time=up" : ""}`;
+  const result = place.after(view.id, finishing === "time");
 
   useEffect(() => {
     session.start();
@@ -125,7 +127,7 @@ export function RunningTest({
   if (!open) {
     return (
       <CardPage>
-        <h1>Your listening test is still running</h1>
+        <h1>{place.stillRunning}</h1>
         <div className="flex items-center justify-between gap-4">
           <p>
             Question {index + 1} of {view.questions.length}

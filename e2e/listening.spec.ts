@@ -193,7 +193,7 @@ test.describe("on a phone", () => {
     test.slow();
     await signIn(page, newEmail());
     await page.goto("/");
-    await page.getByRole("link", { name: "Take the listening test" }).first().press("Enter");
+    await page.getByRole("link", { name: "Listening test" }).press("Enter");
     await page.getByRole("button", { name: "Start the test" }).press("Enter");
     for (let number = 1; number <= 12; number++) {
       await expect(heading(page, number)).toBeFocused();
@@ -482,7 +482,7 @@ test.describe("on a phone", () => {
     await expect(page).toHaveURL("/");
     await page.unroute("**/finish");
     // Coming back finishes the test.
-    await page.getByRole("link", { name: "Take the listening test" }).first().click();
+    await page.getByRole("link", { name: "Listening test" }).click();
     await expect(page).toHaveURL(/\/results\//);
   });
 

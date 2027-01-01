@@ -1,12 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useContext, useEffect, useRef } from "react";
 import type { SessionState } from "./attempt-session";
 import { Notice } from "./Notice";
+import { PlaceContext } from "./place";
 
 /** Shown from the end of the test until the server has given the result. */
 export function FinishScreen({ state, result, onRetry }: { state: SessionState; result: string; onRetry: () => void }) {
+  const { done, ready } = useContext(PlaceContext);
   const title = useRef<HTMLHeadingElement>(null);
   useEffect(() => title.current!.focus(), []);
 
@@ -19,9 +21,9 @@ export function FinishScreen({ state, result, onRetry }: { state: SessionState; 
       {state.finished ? (
         // A plain link, for when the move there by itself stalls.
         <p>
-          Your result is ready.{" "}
+          {ready.text}{" "}
           <a href={result} className="link">
-            See your result
+            {ready.link}
           </a>
         </p>
       ) : state.notice === "unreachable" ? (
@@ -32,7 +34,7 @@ export function FinishScreen({ state, result, onRetry }: { state: SessionState; 
       ) : state.notice ? (
         <Notice notice={state.notice} />
       ) : (
-        <p>Working out your result…</p>
+        <p>{done}</p>
       )}
       {state.notice && (
         <div className="flex flex-wrap gap-3">

@@ -8,7 +8,11 @@ export function Disclaimer() {
         <p className="max-w-3xl">
           Independent. Not affiliated with France Éducation international or the Government of Canada. Not immigration advice.
         </p>
-        <nav aria-label="Footer" className="footer-links flex shrink-0 gap-6">
+        <nav aria-label="Footer" className="footer-links flex shrink-0 flex-wrap justify-center gap-x-6">
+          {/* On every page, and it needs a sign-in: not a request each time it comes into view. */}
+          <Link href="/start" prefetch={false} className="link">
+            Initial test
+          </Link>
           <Link href="/practice/listening" className="link">
             Listening test
           </Link>

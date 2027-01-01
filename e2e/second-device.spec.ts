@@ -188,7 +188,10 @@ test("/progress lists finished tests newest first, and is friendly when there ar
   await signIn(page, newEmail());
   await expect(page.getByText("You haven’t finished a test yet.")).toBeVisible();
   await expect(tests(page)).toHaveCount(0);
-  await expect(page.getByRole("link", { name: "Take the listening test" })).toHaveAttribute("href", "/practice/listening");
+  const offers = page.getByRole("main").getByRole("link");
+  await expect(offers).toHaveText(["Take the initial test", "Take the listening test"]);
+  await expect(offers.nth(0)).toHaveAttribute("href", "/start");
+  await expect(offers.nth(1)).toHaveAttribute("href", "/practice/listening");
   await expect(page.getByRole("button", { name: "Sign out" })).toBeVisible();
 
   const results: AttemptResult[] = [];
@@ -424,7 +427,7 @@ test("a test whose time ran out elsewhere can be scored on a second device, and 
   await expect(phone.getByRole("heading", { name: "1 of 12" })).toBeVisible();
   await context.close();
 
-  await page.getByRole("link", { name: "Take the listening test" }).first().click();
+  await page.getByRole("link", { name: "Listening test" }).click();
   await expect(page).toHaveURL(`/results/${id}`);
 });
 

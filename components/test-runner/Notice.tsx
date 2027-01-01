@@ -1,10 +1,13 @@
 import Link from "next/link";
+import { useContext } from "react";
 import type { Notice as Reason } from "./attempt-session";
+import { PlaceContext } from "./place";
 
 /** Signing in comes back to the test. */
 export function SignInAgain() {
+  const { home } = useContext(PlaceContext);
   return (
-    <Link href={`/sign-in?next=${encodeURIComponent("/practice/listening")}`} className="link">
+    <Link href={`/sign-in?next=${encodeURIComponent(home)}`} className="link">
       Sign in again
     </Link>
   );
@@ -24,6 +27,7 @@ export const noticeText = (notice: Reason | null) => (notice ? messages[notice] 
 
 /** Says why the server doesn't have the answers yet, and offers the way on when there is one. */
 export function Notice({ notice, children }: { notice: Reason | null; children?: string }) {
+  const { home } = useContext(PlaceContext);
   if (!notice) return null;
   return (
     <div className="note">
@@ -33,7 +37,7 @@ export function Notice({ notice, children }: { notice: Reason | null; children?:
           <SignInAgain />
           {/* A full load, which asks the server who is signed in. */}
           {notice === "other-account" && (
-            <a href="/practice/listening" className="link">
+            <a href={home} className="link">
               Continue with the account that is signed in
             </a>
           )}
@@ -41,7 +45,7 @@ export function Notice({ notice, children }: { notice: Reason | null; children?:
       )}
       {/* A full load, which finds no running test and offers to start one. */}
       {notice === "missing" && (
-        <a href="/practice/listening" className="link">
+        <a href={home} className="link">
           Start a new test
         </a>
       )}

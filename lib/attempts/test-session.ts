@@ -1,5 +1,14 @@
 import { spawn } from "node:child_process";
+import { randomUUID } from "node:crypto";
 import { createInterface } from "node:readline";
+import { createAdminClient } from "@/lib/supabase/admin";
+
+/** Signs up a learner and returns their id. For tests only, which must delete the learner again. */
+export async function newUser(): Promise<string> {
+  const { data, error } = await createAdminClient().auth.admin.createUser({ email: `service-${randomUUID()}@example.test` });
+  if (error) throw error;
+  return data.user.id;
+}
 
 /** A database session that stays open between commands, so a test can hold a lock. For tests only. */
 export async function openSession() {
