@@ -294,6 +294,6 @@ describe("the course outline", () => {
   test("fails when a mock exam comes twice or after no module", () => {
     const course = structuredClone(rawCourse);
     course.mocks = [course.mocks[0], { ...course.mocks[0], after: "m99" }];
-    expect(courseFile.safeParse(course).error?.issues.map(({ message }) => message)).toEqual(['Duplicate mock exam id "x01"', 'No module "m99"']);
+    expect(courseFile.safeParse(course).error?.issues.map(({ message }) => message)).toEqual([`Duplicate mock exam id "${rawCourse.mocks[0].id}"`, 'No module "m99"']);
   });
 });

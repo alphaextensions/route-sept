@@ -545,18 +545,43 @@
   ],
   "mocks": [
     {
-      "id": "x01",
+      "id": "x04",
       "title": "Mock exam 1",
+      "after": "m08"
+    },
+    {
+      "id": "x01",
+      "title": "Mock exam 2",
       "after": "m11"
     },
     {
+      "id": "x05",
+      "title": "Mock exam 3",
+      "after": "m14"
+    },
+    {
       "id": "x03",
-      "title": "Mock exam 2",
+      "title": "Mock exam 4",
       "after": "m16"
     },
     {
+      "id": "x06",
+      "title": "Mock exam 5",
+      "after": "m18"
+    },
+    {
       "id": "x02",
-      "title": "Mock exam 3",
+      "title": "Mock exam 6",
+      "after": "m12"
+    },
+    {
+      "id": "x07",
+      "title": "Mock exam 7",
+      "after": "m12"
+    },
+    {
+      "id": "x08",
+      "title": "Mock exam 8",
       "after": "m12"
     }
   ]

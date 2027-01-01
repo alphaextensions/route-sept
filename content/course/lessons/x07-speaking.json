@@ -58,18 +58,32 @@
       "ideas": [
         "Open: say hello, say how you heard about it, then ask how it works",
         "Points you could choose: dates, the artist, meals, the room, costs, keys and hours, transport, pets, free tickets",
-        "The page can't answer you: leave a pause after each question, imagine a reply, and react to it",
+        "The replies are short, and written in advance: react to each one, even an odd one, then ask for more",
         "Go further on one point: a problem, a change of plan, a rule. «Et si…» works well here",
         "Close: say what you decide, then thank the person",
         "About the model answer: the course wrote it, at about the level to aim for. It is not a marked candidate answer."
       ],
       "checklist": [
         "Task: I asked about at least six different points, which I had found myself.",
-        "Task: at least twice, I reacted to a reply I had imagined before I asked again, with words such as «ah, très bien» or «je vois».",
-        "Time: I left a short pause after each question, and I had enough questions for most of the time.",
+        "Task: at least twice, I reacted to the examiner's reply before I asked again, with words such as «ah, très bien» or «je vois».",
+        "Time: I had enough questions for most of the time, and I didn't wait long after each reply.",
         "Structure: I greeted the person and said why I was there. At the end I said what I had decided and thanked them.",
         "Register: I said «vous» all the way through, as with someone I don't know.",
         "Language: I asked in at least three ways, for example with «est-ce que», «à quelle heure» and «pourriez-vous»."
+      ],
+      "replies": [
+        "C'est assez simple, vous allez voir.",
+        "Ça dépend de l'artiste.",
+        "Le festival s'en occupe.",
+        "Surtout le soir.",
+        "Pas forcément.",
+        "Oui, si cela vous convient.",
+        "Seulement le matin.",
+        "Il y a une petite compensation.",
+        "Nous en parlons avec vous avant.",
+        "C'est déjà arrivé une fois.",
+        "Dans ce cas, vous m'appelez.",
+        "Nous vous donnerons une fiche."
       ],
       "modelAnswer": "Un échange possible. Les réponses de l'examinateur sont inventées.\n\nExaminateur : Bonjour ! Vous venez pour l'accueil des artistes ?\n\nCandidate : Bonjour ! Oui, j'ai vu votre affiche à la bibliothèque et l'idée me plaît beaucoup. Mais j'ai quelques questions avant de me décider. Quelles sont les dates exactes du festival ?\n\nExaminateur : Du 6 au 12 juillet.\n\nCandidate : Très bien, je serai en ville. Qui est-ce que je pourrais accueillir, par exemple ?\n\nExaminateur : Nous attendons une dizaine d'artistes, qui viennent surtout de Belgique et du Mexique.\n\nCandidate : Ah, c'est intéressant ! Est-ce qu'ils parlent tous français ?\n\nExaminateur : Pas tous, mais ils se débrouillent en anglais.\n\nCandidate : D'accord, pas de problème. J'ai une petite chambre avec un canapé-lit. Est-ce que ça suffit ?\n\nExaminateur : Oui, si l'artiste peut fermer la porte.\n\nCandidate : Il y a une porte, oui. Et pour les repas, qu'est-ce que je dois prévoir ?\n\nExaminateur : Seulement le petit déjeuner. Le festival offre les autres repas.\n\nCandidate : Je vois, c'est raisonnable. À quelle heure est-ce qu'ils rentrent le soir ? Je me lève tôt pour aller travailler.\n\nExaminateur : Vers vingt-trois heures. Nous conseillons de leur prêter une clé.\n\nCandidate : Ça me convient. J'ai aussi un chat. Et si l'artiste est allergique ?\n\nExaminateur : Nous le notons dans votre dossier et nous choisissons quelqu'un d'autre.\n\nCandidate : Parfait. Pourriez-vous me dire si je dois aller chercher la personne à l'aéroport ?\n\nExaminateur : Non, un bénévole la conduira chez vous.\n\nCandidate : Tant mieux, parce que je n'ai pas de voiture. Est-ce que les familles reçoivent quelque chose en échange ?\n\nExaminateur : Deux billets pour tous les spectacles.\n\nCandidate : Quelle bonne surprise ! Une dernière question : si je tombe malade juste avant, qui est-ce que je dois appeler ?\n\nExaminateur : Moi, à n'importe quelle heure. Voici ma carte.\n\nCandidate : Merci, vous m'avez rassurée. J'aimerais en parler avec ma fille ce soir, mais je pense que nous allons dire oui. Je vous téléphone demain matin. Merci beaucoup, et bonne journée !"
     },
@@ -96,29 +110,25 @@
         "Register: I disagreed politely, for example with «vous avez raison sur ce point, mais», and I sounded as if I was talking, not reading.",
         "Language: I used «il faudrait que» with the subjunctive, or the conditional, to suggest something."
       ],
-      "questions": [
+      "interruptions": [
         {
-          "text": "À votre avis, faudrait-il interdire les voitures au centre-ville ?",
-          "seconds": 49
+          "at": 50,
+          "text": "Je vous arrête. Avez-vous un exemple précis, dans une ville que vous connaissez ?"
         },
         {
-          "text": "Avez-vous un exemple précis, dans une ville que vous connaissez ?",
-          "seconds": 49
+          "at": 110,
+          "text": "Attendez. Les commerçants ont peur pour leurs ventes, et les habitants veulent du calme. Que leur répondez-vous ?"
         },
         {
-          "text": "Attendez. Les commerçants disent qu'ils vont perdre leurs clients. Qu'est-ce que vous leur répondez ?",
-          "seconds": 49
+          "at": 170,
+          "text": "Et les personnes qui ont du mal à marcher ? Votre position n'est-elle pas injuste pour elles ?"
         },
         {
-          "text": "Et les personnes qui ont du mal à marcher ? Votre idée n'est-elle pas injuste pour elles ?",
-          "seconds": 49
-        },
-        {
-          "text": "Admettons. Par quoi faudrait-il commencer, concrètement ?",
-          "seconds": 49
+          "at": 230,
+          "text": "Admettons. Si vous dirigiez cette ville, par quoi commenceriez-vous, concrètement ?"
         }
       ],
-      "modelAnswer": "Oui, j'y suis favorable, mais seulement dans les rues les plus fréquentées, et pas du jour au lendemain. D'une part, le centre-ville serait beaucoup plus agréable : moins de bruit, moins de pollution, et des enfants qui peuvent marcher sans danger. D'autre part, les voitures prennent énormément de place. Dans ma rue, par exemple, il y a deux rangées d'autos stationnées et un trottoir minuscule. Je trouve que c'est le contraire de ce qu'il faudrait.\n\nOui, je pense à Montréal. L'été, l'avenue du Mont-Royal est fermée aux voitures, et j'y vais souvent avec des amis. Il y a des terrasses, des bancs, de la musique. La première fois, j'ai été surpris, parce que j'entendais les gens parler ! L'hiver, c'est différent, bien sûr. Mais cet exemple montre qu'on n'est pas obligé de choisir entre tout et rien : on peut commencer par une saison.\n\nJe comprends leur inquiétude, et je ne la trouve pas ridicule. Cependant, une voiture qui passe, ce n'est pas un client. Quelqu'un qui marche regarde les vitrines, il s'arrête, il entre. Moi-même, j'achète plus de choses quand je me promène que quand je cherche une place. Par contre, il faudrait que les camions puissent livrer tôt le matin. Sinon, là, les commerçants auraient vraiment raison de se fâcher.\n\nCe serait injuste si on les oubliait, oui. Ma grand-mère marche avec une canne, alors je connais bien le problème. Pour ces personnes, il faudrait garder des exceptions : les taxis, le transport adapté, et quelques places réservées tout près. En plus, sans circulation, on pourrait élargir les trottoirs et installer des bancs. Je crois donc que ma grand-mère y gagnerait, à condition qu'on pense à elle dès le début.\n\nD'abord, par les transports en commun. Il faudrait qu'il y ait un autobus toutes les cinq minutes et un grand stationnement à l'entrée de la ville. Ensuite, on pourrait faire un essai le dimanche, pendant quelques mois, et demander leur avis aux habitants. Si les résultats sont bons, on continue. Pour conclure, je reste pour cette interdiction, mais il faut offrir une solution avant d'interdire."
+      "modelAnswer": "Oui, j'y suis favorable, mais seulement dans les rues les plus fréquentées, et pas du jour au lendemain. D'une part, le centre-ville serait beaucoup plus agréable : moins de bruit, moins de pollution, et des enfants qui peuvent marcher sans danger. D'autre part, les voitures prennent énormément de place. Dans ma rue, par exemple, il y a deux rangées d'autos stationnées et un trottoir minuscule. Je trouve que c'est le contraire de ce qu'il faudrait.\n\nOui, je pense à Montréal. L'été, l'avenue du Mont-Royal est fermée aux voitures, et j'y vais souvent avec des amis. Il y a des terrasses, des bancs, de la musique. La première fois, j'ai été surpris, parce que j'entendais les gens parler ! L'hiver, c'est différent, bien sûr. Mais cet exemple montre qu'on n'est pas obligé de choisir entre tout et rien : on peut commencer par une saison.\n\nJe comprends l'inquiétude des commerçants, et je ne la trouve pas ridicule. Cependant, une voiture qui passe, ce n'est pas un client. Quelqu'un qui marche regarde les vitrines, il s'arrête, il entre. Moi-même, j'achète plus de choses quand je me promène que quand je cherche une place. Par contre, il faudrait que les camions puissent livrer tôt le matin. Sinon, là, les commerçants auraient vraiment raison de se fâcher.\n\nCe serait injuste si on les oubliait, oui. Ma grand-mère marche avec une canne, alors je connais bien le problème. Pour ces personnes, il faudrait garder des exceptions : les taxis, le transport adapté, et quelques places réservées tout près. En plus, sans circulation, on pourrait élargir les trottoirs et installer des bancs. Je crois donc que ma grand-mère y gagnerait, à condition qu'on pense à elle dès le début.\n\nD'abord, par les transports en commun. Il faudrait qu'il y ait un autobus toutes les cinq minutes et un grand stationnement à l'entrée de la ville. Ensuite, on pourrait faire un essai le dimanche, pendant quelques mois, et demander leur avis aux habitants. Si les résultats sont bons, on continue. Pour conclure, je reste pour cette interdiction, mais il faut offrir une solution avant d'interdire."
     }
   ]
 }

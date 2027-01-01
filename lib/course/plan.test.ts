@@ -47,10 +47,10 @@ test("the learner's own minutes decide what is tight, whatever the number of les
   expect(plan({ testDate, dailyMinutes: null })).toEqual(plan({ testDate, dailyMinutes: 30 }));
 });
 
-test("with 45 minutes a day and 105 days, the whole course and its three mock exams fit", () => {
+test("with an hour a day and 105 days, the whole course and its eight mock exams fit", () => {
   const course = Array.from({ length: 79 }, (_, i) => ({ id: `l${i}`, minutes: 33 }));
-  expect(plan({ lessons: course, mockMinutes: 3 * 167, testDate: "2026-06-14", dailyMinutes: 45 })).toMatchObject({ pace: "on-track", daysLeft: 105 });
-  expect(plan({ lessons: course, mockMinutes: 3 * 167, testDate: "2026-06-14", dailyMinutes: 30 }).pace).toBe("tight");
+  expect(plan({ lessons: course, mockMinutes: 8 * 167, testDate: "2026-06-14", dailyMinutes: 60 })).toMatchObject({ pace: "on-track", daysLeft: 105 });
+  expect(plan({ lessons: course, mockMinutes: 8 * 167, testDate: "2026-06-14", dailyMinutes: 45 }).pace).toBe("tight");
 });
 
 test("ahead when half of the daily minutes are enough for the lessons and the review", () => {

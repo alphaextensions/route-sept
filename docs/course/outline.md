@@ -2,7 +2,7 @@
 
 # Route Sept: the road to NCLC 7
 
-18 modules and 72 lessons. Each module ends with a checkpoint of 12 questions on its lessons. Mock exams: 3.
+18 modules and 72 lessons. Each module ends with a checkpoint of 12 questions on its lessons. Mock exams: 8.
 
 ## 1. Start here
 
@@ -92,6 +92,15 @@ Tell an experience in an article, then compare two opinions and give your own.
 3. **Task 3: give your own position.** You can add your position with two reasons and an example.
 4. **Sixty minutes, three tasks.** You can split your time across the three tasks and still check each one.
 
+## Mock exam 1
+
+All four papers with the exam's times · Premium
+
+- **Listening.** 39 questions, 35 minutes
+- **Reading.** 39 questions, 60 minutes
+- **Writing.** 3 tasks, 60 minutes
+- **Speaking.** 3 tasks, 12 minutes
+
 ## 9. Listening 2: interviews and radio
 
 Listening · B2 · Premium
@@ -125,7 +134,7 @@ Take a position, defend it with reasons and examples, and answer the other side.
 3. **Topics you can expect.** You have ideas and vocabulary ready for work, environment, technology, school and city life.
 4. **Speak for four minutes.** You can keep speaking with structure for the whole task, without repeating yourself.
 
-## Mock exam 1
+## Mock exam 2
 
 All four papers with the exam's times · Premium
 
@@ -156,6 +165,15 @@ The forms that make B2 French exact: two actions at once, the future seen from t
 3. **Verbs and their prepositions.** You can choose « à », « de » or nothing after common verbs, and replace the complement with « y », « en » or a pronoun.
 4. **Agreement of the past participle.** You can agree a past participle with a direct object that comes before it, in writing and when you check your own text.
 
+## Mock exam 3
+
+All four papers with the exam's times · Premium
+
+- **Listening.** 39 questions, 35 minutes
+- **Reading.** 39 questions, 60 minutes
+- **Writing.** 3 tasks, 60 minutes
+- **Speaking.** 3 tasks, 12 minutes
+
 ## 14. Listening 3: long recordings
 
 Listening · B2 · Premium
@@ -178,7 +196,7 @@ Read the longest texts of the reading paper: literary extracts, science writing,
 3. **Administrative and official texts.** You can find the rule, the condition and the exception in an official text, and say what a person must do.
 4. **Essays and reports with figures.** You can follow an argument built on figures, and judge whether a conclusion follows from them.
 
-## Mock exam 2
+## Mock exam 4
 
 All four papers with the exam's times · Premium
 
@@ -209,6 +227,15 @@ Speak with someone, not to silence: answer questions, react to replies and handl
 3. **Task 3: hold your view when interrupted.** You can answer an examiner's question in the middle of your argument, and come back to your point.
 4. **A whole speaking paper.** You can do the three speaking tasks in order, in exam time, and judge your recording with a checklist.
 
+## Mock exam 5
+
+All four papers with the exam's times · Premium
+
+- **Listening.** 39 questions, 35 minutes
+- **Reading.** 39 questions, 60 minutes
+- **Writing.** 3 tasks, 60 minutes
+- **Speaking.** 3 tasks, 12 minutes
+
 ## 18. Exam ready
 
 The exam · B2 · Premium
@@ -220,7 +247,25 @@ Put it together under the clock, plan the last week, and know what happens on th
 3. **The last week and exam day.** You have a plan for the last seven days and know what to expect on the day.
 4. **After your result.** You can read your result against NCLC 7 and choose what to work on next.
 
-## Mock exam 3
+## Mock exam 6
+
+All four papers with the exam's times · Premium
+
+- **Listening.** 39 questions, 35 minutes
+- **Reading.** 39 questions, 60 minutes
+- **Writing.** 3 tasks, 60 minutes
+- **Speaking.** 3 tasks, 12 minutes
+
+## Mock exam 7
+
+All four papers with the exam's times · Premium
+
+- **Listening.** 39 questions, 35 minutes
+- **Reading.** 39 questions, 60 minutes
+- **Writing.** 3 tasks, 60 minutes
+- **Speaking.** 3 tasks, 12 minutes
+
+## Mock exam 8
 
 All four papers with the exam's times · Premium
 

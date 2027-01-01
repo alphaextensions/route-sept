@@ -58,18 +58,32 @@
       "ideas": [
         "Open: say hello, explain the situation with your niece, then ask how the camp works",
         "Points you could choose: dates, hours, price, sports, group size, staff, meals, rainy days, a child who can't swim, what to bring",
-        "The page can't answer you: leave a pause after each question, imagine a reply, and react to it",
+        "The replies are short, and written in advance: react to each one, even an odd one, then ask for more",
         "Go further on one point: what happens if you are late, if she is ill, or if she doesn't like it. «Et si…» works well here",
         "Close: say what you decide, then thank the person",
         "About the model answer: the course wrote it, at about the level to aim for. It is not a marked candidate answer."
       ],
       "checklist": [
         "Task: I asked about at least six different points, which I had found myself.",
-        "Task: at least twice, I reacted to a reply I had imagined before I asked again, with words such as «ah, très bien» or «c'est dommage».",
-        "Time: I left a short pause after each question, and I had enough questions for most of the time.",
+        "Task: at least twice, I reacted to the examiner's reply before I asked again, with words such as «ah, très bien» or «c'est dommage».",
+        "Time: I had enough questions for most of the time, and I didn't wait long after each reply.",
         "Structure: I greeted the person and explained my situation. At the end I said what I had decided and thanked them.",
         "Register: I said «vous» all the way through, as with someone I don't know.",
         "Language: I asked in at least three ways, for example with «est-ce que», «quel» and «j'aimerais savoir si»."
+      ],
+      "replies": [
+        "On s'inscrit à la semaine.",
+        "Ça dépend de l'âge.",
+        "C'est compris dans le prix.",
+        "Oui, sauf le vendredi.",
+        "Les places partent vite.",
+        "Ça change quand il pleut.",
+        "Un moniteur s'en occupe.",
+        "Pas tous les jours.",
+        "Ça coûte un peu plus cher.",
+        "Il faut l'accord des parents.",
+        "Seulement pour les débutants.",
+        "Dans ce cas, appelez-nous."
       ],
       "modelAnswer": "Un échange possible. Les réponses de l'examinateur sont inventées.\n\nExaminateur : Bonjour ! Qu'est-ce que je peux faire pour vous ?\n\nCandidat : Bonjour, madame. Ma nièce va passer le mois de juillet chez moi, mais je travaille toute la semaine. J'ai vu une affiche sur votre camp sportif. Pourriez-vous me dire comment il fonctionne ?\n\nExaminateur : Bien sûr. Les enfants viennent du lundi au vendredi, et on s'inscrit à la semaine.\n\nCandidat : Ah, très bien, c'est pratique. Quelles sont les heures, exactement ?\n\nExaminateur : De neuf heures à seize heures.\n\nCandidat : Aïe ! Je finis à dix-sept heures. Est-ce qu'elle pourrait rester un peu plus longtemps ?\n\nExaminateur : Oui, il y a un service de garde jusqu'à dix-huit heures, pour cinq dollars par jour.\n\nCandidat : Parfait, ça me rassure. Et combien coûte une semaine de camp ?\n\nExaminateur : Cent soixante dollars, avec le matériel.\n\nCandidat : D'accord. Est-ce que le repas de midi est compris ?\n\nExaminateur : Non, les enfants apportent leur repas.\n\nCandidat : Je vois. Quels sports est-ce qu'ils pratiquent ?\n\nExaminateur : Le soccer, le tennis, l'escalade et la natation.\n\nCandidat : Justement, ma nièce ne sait pas très bien nager. Est-ce que c'est un problème ?\n\nExaminateur : Pas du tout. Nous avons un petit groupe de débutants, avec deux moniteurs.\n\nCandidat : C'est une bonne nouvelle. J'aimerais aussi savoir combien il y a d'enfants dans chaque groupe.\n\nExaminateur : Dix au maximum.\n\nCandidat : Et s'il pleut toute la journée, qu'est-ce que vous faites ?\n\nExaminateur : Nous restons au gymnase et nous organisons des jeux.\n\nCandidat : Très bien. Une dernière chose : si elle n'aime pas le camp, est-ce que je peux annuler la deuxième semaine ?\n\nExaminateur : Oui, si vous nous prévenez avant le jeudi.\n\nCandidat : Dans ce cas, je vais l'inscrire pour deux semaines, et on verra ensuite. Quels documents est-ce que je dois apporter ?\n\nExaminateur : Sa carte d'assurance maladie et le numéro de téléphone de ses parents.\n\nCandidat : Je vais les demander à ma sœur ce soir et je reviens demain. Merci beaucoup pour toutes ces informations. Bonne fin de journée !"
     },
@@ -96,26 +110,22 @@
         "Register: I disagreed politely, for example with «c'est vrai, mais», and I sounded as if I was talking, not reading.",
         "Language: I used the subjunctive after «il faut que» or «je ne pense pas que», and I corrected myself when I heard a mistake."
       ],
-      "questions": [
+      "interruptions": [
         {
-          "text": "À votre avis, faudrait-il interdire les écrans aux enfants de moins de six ans ?",
-          "seconds": 49
+          "at": 50,
+          "text": "Excusez-moi. Pouvez-vous me donner un exemple que vous avez vu vous-même ?"
         },
         {
-          "text": "Pouvez-vous me donner un exemple que vous avez vu vous-même ?",
-          "seconds": 49
+          "at": 110,
+          "text": "Permettez-moi de vous interrompre. Un parent seul, le soir, doit préparer le repas. Que lui dites-vous ?"
         },
         {
-          "text": "Permettez-moi de vous interrompre. Un parent seul, le soir, doit préparer le repas. Que lui dites-vous ?",
-          "seconds": 49
+          "at": 170,
+          "text": "Certains parents disent que leurs enfants apprennent beaucoup devant un écran. Les croyez-vous ?"
         },
         {
-          "text": "Mais certains dessins animés apprennent des choses aux enfants. N'est-ce pas utile ?",
-          "seconds": 49
-        },
-        {
-          "text": "En conclusion, qui devrait agir en premier : les parents, l'école ou le gouvernement ?",
-          "seconds": 49
+          "at": 230,
+          "text": "Alors, qui devrait agir en premier : les parents, l'école ou le gouvernement ?"
         }
       ],
       "modelAnswer": "Interdire, non, je ne crois pas que ce soit la bonne solution. Par contre, je suis pour une limite très stricte. En premier lieu, une interdiction à la maison, personne ne peut la contrôler. On ne va pas envoyer la police dans les salons ! En plus, tous les écrans ne se ressemblent pas. Quand ma fille de quatre ans parle à ses grands-parents par vidéo, elle raconte sa journée, elle chante. Ce n'est pas la même chose que de rester seule pendant deux heures devant une tablette.\n\nOui, j'en ai un. Le mois dernier, j'étais dans la salle d'attente d'une clinique. Il y avait deux petits garçons. Le premier avait un téléphone, et quand sa mère l'a repris, il a crié pendant dix minutes. Le deuxième s'ennuyait, alors il a commencé à compter les chaises, puis il m'a demandé mon nom. Je ne dis pas que le premier soit mal élevé. Je dis qu'un enfant a besoin de s'ennuyer un peu pour apprendre à s'occuper.\n\nJe lui dis d'abord que je le comprends, parce que je connais ces soirées-là. Vingt minutes de dessin animé pendant qu'on prépare le repas, ce n'est pas un drame. Le problème, c'est quand l'écran reste allumé après, pendant le repas et jusqu'au lit. Je lui proposerais aussi une autre idée : donner une petite tâche à l'enfant. Ma fille lave les légumes. Il y a de l'eau partout, c'est vrai, mais on parle et elle est fière.\n\nC'est vrai, il y a de très bonnes émissions, et je ne veux pas les supprimer. Mais, à cet âge, je ne pense pas qu'un enfant apprenne beaucoup tout seul. Si on regarde avec lui, si on lui pose des questions, là, oui, c'est utile. Par exemple, après une émission sur les ours, nous sommes allés en voir un au musée, et elle m'a tout expliqué. Sans cette discussion, je crois qu'elle aurait tout oublié le lendemain.\n\nLes parents, sans aucun doute, parce que ce sont eux que l'enfant imite. Si je regarde mon téléphone à table, je ne peux pas demander à ma fille de faire autrement. Mais il faut que les parents soient aidés. Une infirmière pourrait leur en parler pendant les visites, et la ville pourrait proposer plus d'activités gratuites l'hiver. Pour résumer, je suis contre l'interdiction, mais pour des règles simples : jamais à table, jamais dans le lit, et jamais seul."

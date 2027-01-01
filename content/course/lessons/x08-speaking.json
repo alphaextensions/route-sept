@@ -58,18 +58,32 @@
       "ideas": [
         "Open: say hello, say who you are and what you are looking for",
         "Points you could choose: free places, hours, price, number of children, meals, naps, outings, illness, holidays, first days",
-        "The page can't answer you: leave a pause after each question, imagine a reply, and react to it",
+        "The replies are short, and written in advance: react to each one, even an odd one, then ask for more",
         "Go further on one point that matters to you: an allergy, a late evening, a child who cries",
         "Close: say what you will do next, then thank the person",
         "About the model answer: the course wrote it, at about the level to aim for. It is not a marked candidate answer."
       ],
       "checklist": [
         "Task: I asked about at least six different points, which I had found myself.",
-        "Task: at least twice, I reacted to a reply I had imagined, for example with «ça me rassure» or «c'est un peu cher pour nous».",
-        "Time: I left a short pause after each question, and I had enough questions for most of the time.",
+        "Task: at least twice, I reacted to the examiner's reply, for example with «ça me rassure» or «c'est un peu cher pour nous».",
+        "Time: I had enough questions for most of the time, and I didn't wait long after each reply.",
         "Structure: I greeted the person, explained my situation, and ended with a decision and thanks.",
         "Register: I said «vous» all the way through, and I asked about sensitive points politely.",
         "Language: I asked in at least three ways, for example with «est-ce que», «qu'est-ce que» and «pourriez-vous»."
+      ],
+      "replies": [
+        "Pour le moment, oui.",
+        "Ça dépend des jours.",
+        "Un peu plus tard le vendredi.",
+        "Tout est compris, sauf les couches.",
+        "Oui, je le fais moi-même.",
+        "Presque tous les jours.",
+        "Pas quand il fait très froid.",
+        "Ça dépend de l'âge des enfants.",
+        "On y va doucement, au début.",
+        "Il faut un papier du médecin.",
+        "Dans ce cas, je vous téléphone.",
+        "Je préfère en parler avec les parents."
       ],
       "modelAnswer": "Un échange possible. Les réponses de l'examinatrice sont inventées.\n\nCandidat : Bonjour, madame ! Je m'appelle Andrei et j'habite à deux rues d'ici. Je reprends le travail en mars et je cherche une garderie pour mon fils, Luca, qui a deux ans. Est-ce que vous avez encore des places ?\n\nExaminatrice : Oui, une place se libère au mois de février.\n\nCandidat : Ah, c'est une bonne nouvelle ! Combien d'enfants est-ce que vous gardez ?\n\nExaminatrice : Six au maximum, de un à quatre ans.\n\nCandidat : C'est un petit groupe, ça me plaît. À quelle heure est-ce que vous ouvrez le matin ?\n\nExaminatrice : À sept heures et demie, et je ferme à dix-sept heures trente.\n\nCandidat : Parfait pour le matin. Par contre, le jeudi, je finis à dix-sept heures. Si je suis en retard à cause de la neige, comment est-ce qu'on s'arrange ?\n\nExaminatrice : Vous m'appelez. Un quart d'heure, ce n'est pas un problème.\n\nCandidat : Merci, ça me rassure. Et quel est le prix par jour ?\n\nExaminatrice : Quarante dollars, repas compris.\n\nCandidat : D'accord. Justement, qu'est-ce que les enfants mangent à midi ? Mon fils est allergique aux œufs.\n\nExaminatrice : Je cuisine tout moi-même, et j'ai déjà un enfant allergique.\n\nCandidat : Très bien. Je vous donnerai la lettre de son médecin. Est-ce que vous sortez avec eux, même en hiver ?\n\nExaminatrice : Tous les jours, sauf quand il fait vraiment trop froid.\n\nCandidat : Tant mieux, parce que Luca a besoin de bouger. Et s'il a de la fièvre, qu'est-ce que vous faites ?\n\nExaminatrice : Je vous téléphone, et il faut venir le chercher.\n\nCandidat : Je comprends, c'est normal. J'ai une dernière inquiétude : il n'a jamais été gardé par quelqu'un d'autre. Comment se passent les premiers jours ?\n\nExaminatrice : Il vient d'abord une heure avec vous, puis une matinée tout seul.\n\nCandidat : C'est une excellente idée. Est-ce que ma femme pourrait visiter la garderie avec lui cette semaine ?\n\nExaminatrice : Bien sûr, mercredi après dix heures, par exemple.\n\nCandidat : Mercredi, c'est parfait. Nous prendrons notre décision ensemble après la visite, et je vous appellerai vendredi au plus tard. Merci beaucoup pour votre temps, madame, et bonne journée !"
     },
@@ -96,29 +110,25 @@
         "Register: I disagreed politely, for example with «vous avez raison, mais», and I sounded as if I was talking, not reading.",
         "Language: I used «si» with the imparfait and the conditional at least once, such as «si on offrait…, les gens viendraient»."
       ],
-      "questions": [
+      "interruptions": [
         {
-          "text": "À votre avis, faudrait-il encourager les familles à quitter les grandes villes ?",
-          "seconds": 49
+          "at": 50,
+          "text": "Excusez-moi. Connaissez-vous quelqu'un qui a fait ce choix ? Racontez-moi comment cela s'est passé."
         },
         {
-          "text": "Connaissez-vous quelqu'un qui a fait ce choix ? Racontez-moi comment cela s'est passé.",
-          "seconds": 49
+          "at": 110,
+          "text": "Permettez-moi d'insister. Une grande maison loin du travail, ou un petit appartement tout près : que vaut-il mieux ?"
         },
         {
-          "text": "Permettez-moi d'insister. Sans travail sur place, à quoi sert une belle maison ?",
-          "seconds": 49
+          "at": 170,
+          "text": "Et les gens qui habitent déjà là-bas ? Qu'est-ce que l'arrivée de ces familles change pour eux ?"
         },
         {
-          "text": "Et les gens qui habitent déjà là-bas ? Les loyers risquent d'augmenter pour eux, non ?",
-          "seconds": 49
-        },
-        {
-          "text": "Finalement, si on vous le proposait demain, est-ce que vous partiriez ?",
-          "seconds": 49
+          "at": 230,
+          "text": "Finalement, si on vous le proposait demain, est-ce que vous partiriez ?"
         }
       ],
-      "modelAnswer": "Oui, je pense qu'il faudrait les encourager, mais sans les pousser. D'abord, dans une grande ville, une famille dépense une énorme partie de son salaire pour se loger. Avec le même argent, elle aurait une chambre de plus et une cour dans une petite ville. En plus, on perd moins de temps dans les transports. Une heure de moins par jour dans l'autobus, c'est une heure de plus avec ses enfants. Par contre, il faut dire la vérité aux gens, même sur ce qui est difficile.\n\nOui, mon ancienne voisine, Fatou. Elle vivait à Montréal avec ses trois enfants, dans un appartement très sombre. Il y a deux ans, son mari a trouvé un poste à Rimouski, et ils sont partis. Le premier hiver a été dur, parce qu'elle ne connaissait personne et que sa famille lui manquait. Ensuite, elle s'est inscrite dans une chorale, et tout a changé. Aujourd'hui, ses enfants vont à l'école à pied, et elle me dit qu'elle dort enfin la nuit.\n\nVous avez raison, le travail passe avant la maison. Je ne conseillerais à personne de partir sans emploi. Mais il y a des petites villes qui cherchent des infirmières, des mécaniciens ou des éducatrices, et qui n'en trouvent pas. Le problème, c'est que les gens ne le savent pas. Si on organisait des visites avec les employeurs, les familles pourraient choisir tranquillement. Et puis, certaines personnes peuvent travailler à distance au moins une partie de la semaine.\n\nC'est un vrai risque, et on en parle trop peu. Si beaucoup de familles arrivent en même temps et qu'on ne construit rien, les loyers vont monter, et ce sont les jeunes du coin qui devront partir. Il faudrait donc construire d'abord, et inviter ensuite. D'un autre côté, quand une école risque de fermer, dix enfants de plus, ça change tout. Les habitants aussi peuvent y gagner, à condition qu'on leur demande leur avis.\n\nDemain, non, parce que ma fille termine son école secondaire cette année et que je ne veux pas la séparer de ses amies. Mais dans deux ans, pourquoi pas ? J'irais d'abord passer une semaine là-bas, en février plutôt qu'en juillet, pour voir la vraie vie. Pour conclure, je crois que c'est une bonne idée pour beaucoup de familles, à condition qu'elles aient un emploi et qu'elles choisissent elles-mêmes."
+      "modelAnswer": "Oui, je pense qu'il faudrait les encourager, mais sans les pousser. D'abord, dans une grande ville, une famille dépense une énorme partie de son salaire pour se loger. Avec le même argent, elle aurait une chambre de plus et une cour dans une petite ville. En plus, on perd moins de temps dans les transports. Une heure de moins par jour dans l'autobus, c'est une heure de plus avec ses enfants. Par contre, il faut dire la vérité aux gens, même sur ce qui est difficile.\n\nOui, mon ancienne voisine, Fatou. Elle vivait à Montréal avec ses trois enfants, dans un appartement très sombre. Il y a deux ans, son mari a trouvé un poste à Rimouski, et ils sont partis. Le premier hiver a été dur, parce qu'elle ne connaissait personne et que sa famille lui manquait. Ensuite, elle s'est inscrite dans une chorale, et tout a changé. Aujourd'hui, ses enfants vont à l'école à pied, et elle me dit qu'elle dort enfin la nuit.\n\nPour moi, le travail passe avant la maison. Je ne conseillerais à personne de partir sans emploi. Mais il y a des petites villes qui cherchent des infirmières, des mécaniciens ou des éducatrices, et qui n'en trouvent pas. Le problème, c'est que les gens ne le savent pas. Si on organisait des visites avec les employeurs, les familles pourraient choisir tranquillement. Et puis, certaines personnes peuvent travailler à distance au moins une partie de la semaine.\n\nIl y a un vrai risque, et on en parle trop peu. Si beaucoup de familles arrivent en même temps et qu'on ne construit rien, les loyers vont monter, et ce sont les jeunes du coin qui devront partir. Il faudrait donc construire d'abord, et inviter ensuite. D'un autre côté, quand une école risque de fermer, dix enfants de plus, ça change tout. Les habitants aussi peuvent y gagner, à condition qu'on leur demande leur avis.\n\nDemain, non, parce que ma fille termine son école secondaire cette année et que je ne veux pas la séparer de ses amies. Mais dans deux ans, pourquoi pas ? J'irais d'abord passer une semaine là-bas, en février plutôt qu'en juillet, pour voir la vraie vie. Pour conclure, je crois que c'est une bonne idée pour beaucoup de familles, à condition qu'elles aient un emploi et qu'elles choisissent elles-mêmes."
     }
   ]
 }

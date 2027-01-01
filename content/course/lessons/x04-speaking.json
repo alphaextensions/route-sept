@@ -58,18 +58,32 @@
       "ideas": [
         "Open: say hello, say who you are and where you are moving, then ask whether they can help",
         "Points you could choose: price, dates, length of the journey, packing, fragile things, insurance, payment, cancelling",
-        "The page can't answer you: leave a pause after each question, imagine a reply, and react to it",
+        "The replies are short, and written in advance: react to each one, even an odd one, then ask for more",
         "Go further on one point: what is not in the price, or what happens if the truck is late. «Qu'est-ce qui se passe si…» works well here",
         "Close: say what you will do next, then thank the person and say goodbye, as on the phone",
         "About the model answer: the course wrote it, at about the level to aim for. It is not a marked candidate answer."
       ],
       "checklist": [
         "Task: I asked about at least six different points, which I had found myself.",
-        "Task: at least twice, I reacted to a reply I had imagined before I asked again, with words such as «je vois» or «c'est un peu cher».",
-        "Time: I left a short pause after each question, and I had enough questions for most of the time.",
+        "Task: at least twice, I reacted to the examiner's reply before I asked again, with words such as «je vois» or «c'est un peu cher».",
+        "Time: I had enough questions for most of the time, and I didn't wait long after each reply.",
         "Structure: I explained my situation at the start. At the end I said what I would do next and thanked the person.",
         "Register: I said «vous» all the way through, and I greeted the person as on the phone.",
         "Language: I asked in at least three ways, for example with «est-ce que», «quel» and «j'aimerais savoir si»."
+      ],
+      "replies": [
+        "Oui, c'est possible.",
+        "Ça dépend du nombre de meubles.",
+        "Nous avons deux tarifs.",
+        "C'est compris, sauf pour les objets fragiles.",
+        "En été, c'est un peu plus long.",
+        "Il y a parfois des frais en plus.",
+        "Oui, mais il faut nous prévenir.",
+        "Pas le dimanche.",
+        "Ça dépend aussi de la météo.",
+        "Nous vous le confirmons par courriel.",
+        "C'est marqué dans le contrat.",
+        "En général, oui, sauf en cas d'imprévu."
       ],
       "modelAnswer": "Un échange possible. Les réponses de l'examinateur sont inventées.\n\nExaminateur : Déménagements Atlantique, bonjour !\n\nCandidat : Bonjour ! Je m'appelle Daniel Osei. Je vais déménager de Toronto à Halifax au mois de juin, et je cherche une entreprise. Est-ce que vous faites ce trajet ?\n\nExaminateur : Oui, nous avons un camion qui part toutes les semaines.\n\nCandidat : Très bien ! J'ai un appartement de deux chambres. Combien est-ce que ça coûterait, à peu près ?\n\nExaminateur : Entre quatre mille et cinq mille dollars.\n\nCandidat : Ah, c'est un peu plus cher que je ne pensais. Qu'est-ce qui est compris dans ce prix ?\n\nExaminateur : Le transport, l'essence et le travail de deux personnes.\n\nCandidat : Je vois. Et les boîtes, est-ce que vous les fournissez ?\n\nExaminateur : Oui, mais elles sont en supplément.\n\nCandidat : Dans ce cas, je vais en demander à mon épicerie. Combien de temps dure le voyage ?\n\nExaminateur : Entre cinq et huit jours.\n\nCandidat : Huit jours ? C'est long, parce que je commence à travailler tout de suite. Est-ce que je pourrais connaître la date exacte de l'arrivée ?\n\nExaminateur : Nous vous la donnons la veille du départ.\n\nCandidat : D'accord. Et si le camion arrive en retard, qu'est-ce qui se passe ?\n\nExaminateur : Nous vous remboursons cent dollars par jour de retard.\n\nCandidat : C'est rassurant. J'aimerais aussi savoir si vous transportez les objets fragiles. J'ai un vieux piano qui vient de ma grand-mère.\n\nExaminateur : Oui, mais il faut nous envoyer une photo et ses dimensions.\n\nCandidat : Pas de problème, je vous l'envoie ce soir. Est-ce qu'il y a une assurance, si quelque chose se casse ?\n\nExaminateur : Oui, elle couvre jusqu'à dix mille dollars.\n\nCandidat : Parfait. Une dernière chose : jusqu'à quand est-ce que je peux annuler sans payer ?\n\nExaminateur : Jusqu'à deux semaines avant le départ.\n\nCandidat : Très bien. Pourriez-vous m'envoyer un prix précis par courriel ? Je dois en parler avec ma femme, puis je vous rappellerai avant vendredi. Merci beaucoup pour toutes ces informations. Au revoir !"
     },
@@ -96,26 +110,22 @@
         "Register: I disagreed politely, for example with «vous avez raison, mais», and I sounded as if I was talking, not reading.",
         "Language: I used a phrase of opinion with the right verb form, such as «je pense que c'est» or «il faudrait que ce soit»."
       ],
-      "questions": [
+      "interruptions": [
         {
-          "text": "À votre avis, faudrait-il interdire aux magasins et aux restaurants de jeter la nourriture encore bonne à manger ?",
-          "seconds": 49
+          "at": 50,
+          "text": "Excusez-moi. Est-ce que vous avez déjà vu cela vous-même ? Racontez-moi."
         },
         {
-          "text": "Excusez-moi. Est-ce que vous avez déjà vu cela vous-même ? Racontez-moi.",
-          "seconds": 49
+          "at": 110,
+          "text": "Attendez. Si une personne tombe malade à cause d'un plat donné, qui est responsable, selon vous ?"
         },
         {
-          "text": "Attendez. Si une personne tombe malade à cause d'un plat donné, qui est responsable ?",
-          "seconds": 49
+          "at": 170,
+          "text": "Et le propriétaire d'un petit restaurant, qui n'a ni temps ni argent ? Que lui dites-vous ?"
         },
         {
-          "text": "Le propriétaire d'un petit restaurant vous dit qu'il n'a ni le temps ni l'argent pour cela. Que lui répondez-vous ?",
-          "seconds": 49
-        },
-        {
-          "text": "Mais on jette aussi beaucoup de nourriture à la maison. Pourquoi s'occuper d'abord des magasins ?",
-          "seconds": 49
+          "at": 230,
+          "text": "Mais on jette aussi beaucoup de nourriture à la maison. Est-ce vraiment aux magasins de commencer ?"
         }
       ],
       "modelAnswer": "Oui, je suis pour, au moins pour les grands magasins. D'abord, je trouve choquant de mettre du pain à la poubelle quand des gens du même quartier ont du mal à remplir leur réfrigérateur. En plus, pour produire cette nourriture, on a utilisé de l'eau, de l'essence et beaucoup de travail. La jeter, c'est jeter tout ça en même temps. Par contre, pour les petits restaurants, je serais plus souple. Il faudrait les aider avant de les punir.\n\nOui, et ça m'a marqué. Quand je suis arrivé au Canada, j'ai travaillé le soir dans une cafétéria, à Calgary. À neuf heures, on jetait tout ce qui restait : des salades, des sandwichs, parfois dix ou quinze. Un soir, j'ai demandé si je pouvais en emporter un. Mon patron m'a dit non, parce que c'était le règlement. Il n'était pas méchant, il avait l'air gêné. C'est pour ça que je pense qu'il faut changer la règle, et pas seulement les gens.\n\nC'est une bonne question, et je comprends cette peur. À mon avis, le magasin doit être responsable jusqu'au moment où il donne le produit. Ensuite, c'est l'association qui doit le garder au froid. Mais il faut rester raisonnable : on ne donnerait pas de poisson cru, par exemple. On commencerait par le pain, les fruits et les conserves. Avec des règles simples, je crois que le risque serait très petit.\n\nJe lui dirais qu'il a raison de s'inquiéter, parce que son métier est déjà difficile. Je ne voudrais pas qu'il paie une amende pour trois portions de riz. Pourtant, il existe des solutions qui ne coûtent presque rien. Il pourrait vendre ses derniers plats moins cher après vingt heures, ou les proposer à ses employés. Et si la ville envoyait un camion deux fois par semaine, il n'aurait même pas besoin de se déplacer. Finalement, il paierait peut-être moins pour ses poubelles.\n\nVous avez raison, on jette aussi beaucoup chez nous. Moi le premier, j'oublie souvent des légumes au fond du réfrigérateur. Mais on ne peut pas mettre un inspecteur dans chaque cuisine ! Un grand magasin, lui, jette de grosses quantités au même endroit, donc c'est plus facile à organiser. Et puis, il donnerait l'exemple à ses clients. Pour conclure, je reste favorable à cette interdiction, à condition qu'on commence par les plus grands et qu'on accompagne les petits."

@@ -67,7 +67,7 @@ A checkpoint has exactly 12 marked steps and nothing else. It samples all four l
 
 ## Mock exams
 
-A mock exam is a whole practice exam: four papers with the exam's numbers and times. `course.json` lists them, `x01`, `x02` and `x03`, each with its title and the module it stands `after`. Learners see them in the order of those places, and their titles count in that order: the number in an id says nothing about it, so `x03` can be "Mock exam 2". Don't change `course.json`. Each paper is one file:
+A mock exam is a whole practice exam: four papers with the exam's numbers and times. `course.json` lists the eight of them, `x01`, `x02`, `x03`, `x04`, `x05`, `x06`, `x07` and `x08`, each with its title and the module it stands `after`. Learners see them in the order of those places, and their titles count in that order: the number in an id says nothing about it, so `x04` can be "Mock exam 1". Don't change `course.json`. Each paper is one file:
 
 | File | Steps | Time on the page |
 |---|---|---|

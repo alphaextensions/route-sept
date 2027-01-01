@@ -121,7 +121,7 @@ test("texts that can't be saved are copied with the place they come from", () =>
   for (const { id, title } of outline.mocks) expect(lessonPlace(`${id}-reading`)).toBe(`${title}, reading`);
   const last = outline.modules.length;
   expect(["m02-l1", "m13-l4", "m12-check", "x01-writing", "other"].map(lessonPlace)).toEqual([
-    "Module 2, lesson 1", "Module 12, lesson 4", `Module ${last}, checkpoint`, "Mock exam 1, writing", "An earlier lesson",
+    "Module 2, lesson 1", "Module 12, lesson 4", `Module ${last}, checkpoint`, "Mock exam 2, writing", "An earlier lesson",
   ]);
   expect(copyOf([{ lesson: "m02-l1", text: "Un" }, { lesson: "m03-l2", text: "Deux" }])).toBe("Module 2, lesson 1\n\nUn\n\n\nModule 3, lesson 2\n\nDeux\n");
 });
