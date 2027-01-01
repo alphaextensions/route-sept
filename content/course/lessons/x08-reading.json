@@ -1,0 +1,590 @@
+{
+  "id": "x08-reading",
+  "steps": [
+    {
+      "id": "q1",
+      "type": "read",
+      "kind": "Sign",
+      "text": "PARC DES SAULES\n\nChiens en laisse de 9 h à 20 h.\nAvant 9 h, ils peuvent courir librement sur la grande pelouse.\n\nL'aire de jeux des enfants est toujours interdite aux chiens.",
+      "question": "À quelle heure un chien peut-il courir sans laisse ?",
+      "options": [
+        "À 8 h",
+        "À 10 h",
+        "À 15 h",
+        "À 19 h"
+      ],
+      "answer": 0,
+      "why": "Dogs can run freely «avant 9 h». The three other times all fall between 9:00 and 20:00, when a dog must be «en laisse»."
+    },
+    {
+      "id": "q2",
+      "type": "read",
+      "kind": "Text message",
+      "text": "Coucou Farid, je suis encore au bureau. Peux-tu passer à la pharmacie ? Il reste deux couches pour Nino, c'est tout ! J'ai acheté le lait ce midi, et ta mère apporte le souper. Merci, à ce soir. Camille",
+      "question": "Que doit acheter Farid ?",
+      "options": [
+        "Des couches",
+        "Du lait",
+        "Le souper",
+        "Un médicament"
+      ],
+      "answer": 0,
+      "why": "There are only «deux couches» left for the baby. Camille has bought the milk, and Farid's mother is bringing the meal. She names the pharmacy, but no medicine: it sells nappies too."
+    },
+    {
+      "id": "q3",
+      "type": "read",
+      "kind": "Notice",
+      "text": "ŒUFS FRAIS DE LA FERME\n\n5 $ la douzaine. Servez-vous dans le réfrigérateur et mettez l'argent dans la boîte bleue. Nous ne pouvons pas rendre la monnaie.\n\nRapportez-nous vos boîtes d'œufs vides !\n\nFamille Gagnon",
+      "question": "Comment paie-t-on les œufs ?",
+      "options": [
+        "On laisse l'argent dans une boîte.",
+        "On donne l'argent à Madame Gagnon.",
+        "On échange les œufs contre des boîtes vides.",
+        "On envoie l'argent par la poste."
+      ],
+      "answer": 0,
+      "why": "Customers serve themselves and «mettez l'argent dans la boîte bleue». Nobody is there to take the money or to give change. The empty egg boxes are welcome, but they don't pay for the eggs."
+    },
+    {
+      "id": "q4",
+      "type": "read",
+      "kind": "Sign",
+      "text": "CHANTIER DE L'ÉCOLE\n\nDanger : entrée interdite au public.\n\nLivraisons : par la rue Papin, de 7 h à 11 h.\nVisiteurs : présentez-vous d'abord au bureau, dans la roulotte blanche. Un employé vous accompagnera.",
+      "question": "Que doit faire un visiteur en arrivant ?",
+      "options": [
+        "Aller au bureau",
+        "Passer par la rue Papin",
+        "Attendre jusqu'à 11 h",
+        "Entrer seul sur le chantier"
+      ],
+      "answer": 0,
+      "why": "Visitors must go first «au bureau, dans la roulotte blanche». The street and the hours are for deliveries, and nobody walks round alone: «un employé vous accompagnera»."
+    },
+    {
+      "id": "q5",
+      "type": "read",
+      "kind": "Classified ad",
+      "text": "CHAT À ADOPTER, TROIS-RIVIÈRES\n\nMinou, 4 ans, cherche une nouvelle maison. Il est doux, propre, et il adore les enfants. Par contre, il ne supporte pas les autres chats. Nous partons vivre à l'étranger le 1er mai, sans lui.\n\nIl est vacciné, et nous donnons aussi son panier.\n\nNadège",
+      "question": "À qui ce chat convient-il ?",
+      "options": [
+        "À une famille avec deux enfants",
+        "À une personne qui a déjà un chat",
+        "À quelqu'un qui cherche un chaton",
+        "À quelqu'un qui sera prêt en juin"
+      ],
+      "answer": 0,
+      "why": "Minou «adore les enfants». He can't live with other cats, at four years old he is not a kitten, and the family leaves on the first of May, so June is too late."
+    },
+    {
+      "id": "q6",
+      "type": "read",
+      "kind": "Note",
+      "text": "Bonsoir Océane,\n\nLes enfants ont déjà soupé. Tom peut lire jusqu'à 20 h 30, mais Lili doit être au lit à 19 h 30. Elle a pris son bain ce matin. Pas de télévision, s'il te plaît : ils l'ont regardée tout l'après-midi.\n\nEn cas de problème, appelle mon mari, car je serai au cinéma.\n\nMerci !\nJulie",
+      "question": "Que doit faire Océane ?",
+      "options": [
+        "Coucher Lili à 19 h 30",
+        "Donner le bain à Lili",
+        "Préparer le repas des enfants",
+        "Téléphoner à Julie s'il y a un problème"
+      ],
+      "answer": 0,
+      "why": "Lili «doit être au lit à 19 h 30». She had her bath «ce matin» and the children «ont déjà soupé». If there is a problem, the person to call is Julie's husband."
+    },
+    {
+      "id": "q7",
+      "type": "read",
+      "kind": "Transport notice",
+      "text": "NAVETTE DES VILLAGES\n\nLa navette vient vous chercher chez vous, du lundi au vendredi. Pour réserver, téléphonez la veille avant 16 h. Le trajet coûte 3 $, à payer au conducteur. C'est gratuit pour les moins de 12 ans accompagnés d'un adulte.\n\nPour le lundi, appelez le vendredi : notre bureau est fermé la fin de semaine.",
+      "question": "Comment faire pour prendre la navette un mercredi ?",
+      "options": [
+        "Téléphoner le mardi",
+        "Téléphoner le mercredi matin",
+        "Acheter un billet au bureau",
+        "L'attendre à l'arrêt du village"
+      ],
+      "answer": 0,
+      "why": "You book «la veille avant 16 h», so a Wednesday trip is booked on Tuesday. You pay the driver, not the office, and the shuttle comes «chez vous»."
+    },
+    {
+      "id": "q8",
+      "type": "read",
+      "kind": "Email",
+      "text": "Objet : votre abonnement à L'Écho du matin\n\nBonjour,\n\nVous recevrez bientôt, chaque jour à 6 h, cinq nouvelles à lire en cinq minutes. Il reste une étape : cliquez sur le bouton « Oui, c'est moi » avant demain soir. Sans cela, nous effacerons votre adresse.\n\nVous préférez un seul courriel par semaine ? Vous pourrez changer plus tard. Le service est gratuit.\n\nL'équipe de L'Écho",
+      "question": "Que doit faire le lecteur avant demain soir ?",
+      "options": [
+        "Confirmer son inscription",
+        "Payer son abonnement",
+        "Choisir le nombre de courriels",
+        "Effacer son adresse"
+      ],
+      "answer": 0,
+      "why": "One step is left: «cliquez sur le bouton», which confirms that he did sign up. The service «est gratuit», the number of emails can be changed «plus tard», and it is L'Écho that would delete the address."
+    },
+    {
+      "id": "q9",
+      "type": "read",
+      "kind": "Email",
+      "text": "Objet : sortie de vendredi\n\nChers parents,\n\nVendredi, le groupe des grands ira à la ferme Desjardins. L'autobus est réservé et il partira à 9 h précises. Mettez des bottes aux enfants, car il y aura de la boue. Nous nous occupons du repas.\n\nIl nous manque encore deux adultes pour surveiller le groupe. Sans eux, nous devrons annuler la sortie. Répondez-moi d'ici mercredi si vous pouvez venir.\n\nMerci,\nRachida",
+      "question": "Qu'est-ce que la garderie cherche encore ?",
+      "options": [
+        "Des parents pour accompagner le groupe",
+        "Un autobus pour aller à la ferme",
+        "De la nourriture pour les enfants",
+        "Une autre date pour la sortie"
+      ],
+      "answer": 0,
+      "why": "The daycare needs «deux adultes pour surveiller le groupe». The bus «est réservé», the staff take care of the meal, and the trip would be cancelled, not moved to another day."
+    },
+    {
+      "id": "q10",
+      "type": "read",
+      "kind": "Email",
+      "text": "Bonjour à tous,\n\nMardi, à 10 h, nous ferons un exercice d'évacuation. Quand l'alarme sonnera, laissez vos affaires et descendez par l'escalier, jamais par l'ascenseur. Nous nous retrouverons dans le stationnement. Ne rentrez pas avant le signal de Marc.\n\nLa réunion de 10 h est donc déplacée à 10 h 30.\n\nHélène",
+      "question": "Que feront les employés mardi à 10 h ?",
+      "options": [
+        "Ils sortiront sans leurs affaires.",
+        "Ils descendront en ascenseur.",
+        "Ils attendront le signal de Marc pour sortir.",
+        "Ils iront à une réunion."
+      ],
+      "answer": 0,
+      "why": "When the alarm rings, they must do as Hélène says: «laissez vos affaires et descendez par l'escalier». The lift is forbidden, Marc's signal is for going back in, not for leaving, and the meeting comes later, at 10:30."
+    },
+    {
+      "id": "q11",
+      "type": "read",
+      "kind": "Email",
+      "text": "Objet : Biscuit\n\nBonjour Monsieur Ndiaye,\n\nVotre chien Biscuit sera opéré vendredi. La veille, il ne doit plus rien manger après 20 h, mais il peut boire de l'eau jusqu'au matin. Amenez-le à 8 h. Vous pourrez le reprendre vers 16 h.\n\nIl portera ensuite une collerette pendant dix jours. Nous vous la donnerons sur place.\n\nClinique vétérinaire du Canal",
+      "question": "Qu'est-ce que Biscuit peut faire jeudi à 21 h ?",
+      "options": [
+        "Boire de l'eau",
+        "Manger un peu",
+        "Dormir à la clinique",
+        "Enlever sa collerette"
+      ],
+      "answer": 0,
+      "why": "On the evening before, no food «après 20 h», but he can drink «jusqu'au matin». He comes to the clinic only on Friday at 8:00, and the collar is for the days after the operation."
+    },
+    {
+      "id": "q12",
+      "type": "read",
+      "kind": "Product label",
+      "text": "DÉTARTRANT PUISSANT\n\nPour éviers, robinets et douches.\n\nPorter des gants et ouvrir une fenêtre. Appliquer, attendre cinq minutes, puis rincer à l'eau froide.\n\nNe jamais mélanger avec de l'eau de Javel : le gaz produit est dangereux.\n\nEn cas de contact avec les yeux, rincer longtemps et consulter un médecin.",
+      "question": "Selon l'étiquette, qu'est-ce qu'il ne faut pas faire ?",
+      "options": [
+        "Mélanger ce produit avec un autre",
+        "Utiliser ce produit dans la douche",
+        "Attendre plusieurs minutes avant de rincer",
+        "Rincer ce produit à l'eau froide"
+      ],
+      "answer": 0,
+      "why": "«Ne jamais mélanger avec de l'eau de Javel»: the two together make a dangerous gas. Showers are on the list of uses, and waiting five minutes and then rinsing in cold water are the instructions."
+    },
+    {
+      "id": "q13",
+      "type": "read",
+      "kind": "Online post",
+      "text": "Groupe « Voisins de Limoilou »\n\nChien trouvé ce matin, rue des Érables : petit, brun, sans médaille. Il est très calme. Il est chez moi et il a mangé.\n\nC'est le vôtre ? Envoyez-moi un message privé, avec une photo de vous deux ensemble. Quatre personnes l'ont déjà réclamé, et il ne peut pas être à tout le monde !\n\nSans nouvelles samedi, je l'emmènerai au refuge.\n\nBastien",
+      "question": "Pourquoi Bastien demande-t-il une photo ?",
+      "options": [
+        "Pour trouver le vrai maître du chien",
+        "Pour montrer le chien aux voisins",
+        "Pour savoir si le chien est calme",
+        "Pour aider le refuge à placer le chien"
+      ],
+      "answer": 0,
+      "why": "Four people say that the dog is theirs, «et il ne peut pas être à tout le monde», so a photo «de vous deux ensemble» is the proof. He already knows that the dog is calm, and the shelter is only for the case where nobody comes."
+    },
+    {
+      "id": "q14",
+      "type": "read",
+      "kind": "Workplace procedure",
+      "text": "ACCIDENT AU TRAVAIL : QUE FAIRE ?\n\n1. Faites-vous soigner tout de suite, même si la blessure paraît légère.\n2. Prévenez votre responsable avant la fin de votre journée de travail.\n3. Remplissez le formulaire bleu dans les deux jours. Un collègue peut écrire à votre place.\n4. Remettez à l'accueil le papier du médecin, si vous en avez consulté un.\n\nVous avez évité un accident de justesse ? Remplissez plutôt le formulaire jaune. Il n'est pas nécessaire de donner votre nom, et vous nous aiderez à corriger les dangers.\n\nAucun employé ne peut être puni parce qu'il a déclaré une blessure. Par contre, après trente jours, l'assurance peut refuser votre dossier.",
+      "question": "Dans quel cas faut-il remplir le formulaire jaune ?",
+      "options": [
+        "Quand personne n'a été blessé",
+        "Quand la blessure est légère",
+        "Quand un collègue écrit pour vous",
+        "Quand les deux jours sont passés"
+      ],
+      "answer": 0,
+      "why": "The yellow form is for someone who has «évité un accident de justesse»: it nearly happened, but nobody was hurt. A light injury needs the blue form, and a colleague may fill in that one for you."
+    },
+    {
+      "id": "q15",
+      "type": "read",
+      "kind": "Personal account",
+      "text": "Je suis camionneur. Quatre nuits par semaine, je dors dans ma cabine, quelque part entre Winnipeg et Thunder Bay.\n\nQuand ma fille a eu cinq ans, elle m'a demandé pourquoi je ne lui lisais jamais d'histoires. J'ai acheté deux exemplaires du même livre. L'un est sous son oreiller, l'autre dans ma boîte à gants. À 19 h 30, je me gare, je l'appelle et nous tournons les pages en même temps.\n\nAu début, j'étais gêné de faire la voix du loup dans un stationnement. Maintenant, d'autres chauffeurs baissent leur vitre pour écouter. Hier, l'un d'eux m'a réclamé la fin.",
+      "question": "Comment cet homme lit-il des histoires à sa fille ?",
+      "options": [
+        "Au téléphone, chacun avec son livre",
+        "Dans la cabine, pendant leurs voyages",
+        "Par des enregistrements qu'il lui envoie",
+        "À la maison, entre deux voyages"
+      ],
+      "answer": 0,
+      "why": "He owns «deux exemplaires du même livre», one for each of them; in the evening he says «je l'appelle et nous tournons les pages en même temps». She is at home in bed, he is in his truck, and nothing is recorded."
+    },
+    {
+      "id": "q16",
+      "type": "read",
+      "kind": "News article",
+      "text": "Des terrains à un dollar\n\nIl y a deux ans, le village de Lac-aux-Loutres a mis en vente douze terrains à un dollar pour attirer des familles. L'annonce a fait le tour du pays, et plus de trois cents personnes ont téléphoné.\n\nAujourd'hui, deux maisons seulement sont construites. Les acheteurs sont toujours là, et l'école a de la place. Mais la région compte un seul entrepreneur, qui n'a pas une semaine de libre avant trois ans.\n\nLa mairesse, Odile Paquin, a donc changé de plan. Avec deux villages voisins, elle paiera la formation de quatre jeunes en charpenterie. « Nous avions les terrains, dit-elle. Il nous manquait les mains. »",
+      "question": "Qu'est-ce qui ralentit le projet ?",
+      "options": [
+        "Le manque de constructeurs",
+        "Le manque d'acheteurs",
+        "Le prix des maisons neuves",
+        "L'opposition des villages voisins"
+      ],
+      "answer": 0,
+      "why": "There is «un seul entrepreneur», busy for three years, and the mayor says «Il nous manquait les mains». The buyers «sont toujours là», and the neighbouring villages are her partners. The text says nothing about what a house costs."
+    },
+    {
+      "id": "q17",
+      "type": "read",
+      "kind": "Advice column",
+      "text": "Votre chien n'aime pas la rentrée\n\nAprès des vacances passées avec vous, votre chien supporte mal de rester seul. Il aboie, il gratte la porte, il détruit un coussin. Ce n'est pas une vengeance, rappelle la vétérinaire Louise Pham : il est inquiet.\n\nInutile, donc, de le gronder à votre retour. Il ne comprendra pas pourquoi, et il aura une raison de plus d'avoir peur. N'espérez pas non plus qu'un deuxième chien règle le problème.\n\nPendant la dernière semaine de congé, sortez cinq minutes, puis vingt, puis une heure, sans grands adieux. Laissez la radio allumée si cela vous rassure, vous. Pour lui, c'est l'habitude qui compte.",
+      "question": "Que recommande l'article ?",
+      "options": [
+        "D'habituer peu à peu le chien à l'absence",
+        "De gronder le chien dès votre retour",
+        "D'adopter un deuxième chien",
+        "De dire longuement au revoir au chien"
+      ],
+      "answer": 0,
+      "why": "The owner should go out for «cinq minutes, puis vingt, puis une heure»: «c'est l'habitude qui compte». Scolding is «inutile», a second dog won't solve the problem, and one should leave «sans grands adieux»."
+    },
+    {
+      "id": "q18",
+      "type": "read",
+      "kind": "App review",
+      "text": "Une semaine avec Triage\n\nTriage est une application d'information qui ne fait qu'une chose : chaque soir, elle envoie dix articles choisis par des journalistes, et puis plus rien. Impossible d'en demander un onzième.\n\nJ'ai d'abord trouvé cela frustrant. Au troisième soir, j'ai remarqué que je lisais les articles jusqu'au bout, ce qui ne m'était pas arrivé depuis longtemps. Le choix est sérieux, et la version gratuite suffit.\n\nMais tout vient de Paris ou de Montréal. Lundi, un incendie a bloqué la grande route de ma région, en Acadie, et je l'ai appris par mon facteur. Je garde Triage pour le reste du monde, et la radio locale pour le coin de la rue.",
+      "question": "Quel est le point faible de cette application, d'après ce texte ?",
+      "options": [
+        "Elle ignore les nouvelles des régions.",
+        "Elle propose trop peu d'articles.",
+        "Ses articles sont trop longs à lire.",
+        "Sa version gratuite est incomplète."
+      ],
+      "answer": 0,
+      "why": "«Tout vient de Paris ou de Montréal», and the writer heard about the local fire from the postman. Ten articles seemed few only «d'abord»: they are now read «jusqu'au bout». The free version «suffit»."
+    },
+    {
+      "id": "q19",
+      "type": "read",
+      "kind": "Letter of complaint",
+      "text": "Monsieur le directeur,\n\nMardi matin, le conducteur de l'autobus 14 m'a demandé de plier ma poussette. Mes jumeaux ont huit mois. Je ne peux pas tenir deux bébés, un sac et une poussette dans un autobus qui roule.\n\nJe n'en veux pas au conducteur : il appliquait votre règlement, et il avait l'air aussi gêné que moi. Mais ce règlement prévoit un espace pour les fauteuils roulants et rien pour nous.\n\nJe sais que ces passagers doivent passer en premier, et je descendrais sans discuter si l'un d'eux arrivait. Mais quand l'espace est vide, laissez-nous l'occuper. C'est tout ce que je demande.\n\nSarah Lemoine",
+      "question": "Que demande Sarah Lemoine ?",
+      "options": [
+        "D'utiliser l'espace réservé quand il est libre",
+        "De passer avant les fauteuils roulants",
+        "De recevoir les excuses du conducteur",
+        "D'obtenir un espace réservé aux poussettes"
+      ],
+      "answer": 0,
+      "why": "She asks for one thing: «quand l'espace est vide, laissez-nous l'occuper». Wheelchair users «doivent passer en premier», she doesn't blame the driver, and she asks to share the space that exists, not for a new one."
+    },
+    {
+      "id": "q20",
+      "type": "read",
+      "kind": "Article",
+      "text": "Dix minutes pour commencer\n\nDans un entrepôt de Mississauga, chaque journée commence par dix minutes d'étirements en groupe. Les employés s'en sont moqués pendant un mois.\n\nUn an après, les douleurs au dos ont diminué d'un quart. Grâce aux étirements ? En partie, répond le chef d'équipe, Kevin Osei. Mais c'est aussi le seul moment où il voit tout le monde. « Avant, je découvrais à midi que quelqu'un avait mal. Maintenant, je le vois à sa façon de lever les bras, et je lui donne un autre poste. »\n\nLa direction voulait remplacer la séance par une vidéo à suivre chez soi. Kevin a refusé.",
+      "question": "Pourquoi Kevin a-t-il sans doute refusé la vidéo ?",
+      "options": [
+        "Il ne pourrait plus observer son équipe.",
+        "Il pense que les étirements sont inutiles.",
+        "Les employés se moqueraient de lui.",
+        "Les employés perdraient dix minutes chez eux."
+      ],
+      "answer": 0,
+      "why": "For Kevin the session is «le seul moment où il voit tout le monde»: he notices who is in pain and changes that person's job. A video at home would end that. He says that the stretching helps, «en partie», and the mocking lasted only the first month."
+    },
+    {
+      "id": "q21",
+      "type": "read",
+      "kind": "Article",
+      "text": "Un chien dans la réunion\n\nDepuis un an, les employés d'une agence de Strasbourg peuvent venir avec leur chien le vendredi. La directrice craignait des allergies et des disputes.\n\nIl y a bien eu un tapis à remplacer, et une employée allergique travaille désormais à un autre étage, à sa demande. Rien de grave. La surprise est venue d'ailleurs : des gens qui ne s'étaient jamais parlé connaissent maintenant le nom de leurs chiens, puis leur propre nom. Un comptable et une graphiste ont même lancé un projet ensemble, après une promenade à midi.\n\n« J'avais payé deux séminaires pour obtenir ça », soupire la directrice.",
+      "question": "Quel effet inattendu les chiens ont-ils eu ?",
+      "options": [
+        "Ils ont rapproché des collègues.",
+        "Ils ont causé des disputes.",
+        "Ils ont fait partir une employée.",
+        "Ils ont coûté cher à l'agence."
+      ],
+      "answer": 0,
+      "why": "«La surprise est venue d'ailleurs»: people who had never spoken now talk, and two of them have started a project together. Arguments were only feared. The employee with an allergy changed floors, she didn't leave, and one rug is «rien de grave»."
+    },
+    {
+      "id": "q22",
+      "type": "read",
+      "kind": "Portrait",
+      "text": "Deux cents boîtes aux lettres\n\nChantal Arsenault distribue le courrier sur quatre-vingts kilomètres de routes, à l'Île-du-Prince-Édouard. Les lettres se font rares, les colis la retardent, et son auto a déjà beaucoup roulé.\n\nElle pourrait demander une tournée en ville, plus courte et mieux payée. Elle y a pensé, un hiver. « Puis j'ai vu que Monsieur Perry n'avait pas ramassé son courrier depuis deux jours. J'ai frappé. Il était tombé dans sa cuisine. »\n\nDepuis, elle regarde autant les maisons que les adresses : une boîte pleine, un rideau fermé, un chemin sans traces dans la neige. « On me paie pour livrer des enveloppes. Le reste, personne ne me l'a demandé. »",
+      "question": "Pourquoi Chantal garde-t-elle cette tournée ?",
+      "options": [
+        "Elle veille sur des gens isolés.",
+        "Elle gagne plus qu'en ville.",
+        "Elle a moins de colis à livrer.",
+        "Elle aime conduire longtemps."
+      ],
+      "answer": 0,
+      "why": "After she found Monsieur Perry on his kitchen floor, she began to look for signs of trouble: «une boîte pleine, un rideau fermé». A town round would be «plus courte et mieux payée», the parcels slow her down, and she never says that she likes the long drive."
+    },
+    {
+      "id": "q23",
+      "type": "read",
+      "kind": "Article",
+      "text": "Vrai ou faux ?\n\nAu printemps, la Ville de Castelnau a ouvert une page en ligne pour combattre les rumeurs. Chaque semaine, elle en citait une en grosses lettres, puis elle expliquait pourquoi elle était fausse.\n\nEn septembre, un sondage a surpris l'équipe. Beaucoup d'habitants se souvenaient très bien de la rumeur et avaient oublié la réponse. Certains l'avaient même découverte grâce à la mairie.\n\nLa page existe toujours, mais elle commence maintenant par les faits : « L'eau du robinet est contrôlée chaque jour. » La rumeur n'apparaît qu'à la fin, en une ligne, et seulement si elle circule déjà partout.",
+      "question": "Quel était le défaut de la première version de cette page ?",
+      "options": [
+        "Elle faisait connaître les rumeurs.",
+        "Elle donnait de fausses réponses.",
+        "Elle n'était lue par presque personne.",
+        "Elle répondait toujours trop tard."
+      ],
+      "answer": 0,
+      "why": "People remembered the rumour and not the answer, and some «l'avaient même découverte grâce à la mairie». So the page was spreading what it wanted to fight. It was read, and nothing in the text says that its answers were wrong or late."
+    },
+    {
+      "id": "q24",
+      "type": "read",
+      "kind": "Narrative extract",
+      "text": "Le jour où mon frère est parti étudier à Halifax, ma mère a préparé des sandwichs, vérifié l'huile de la voiture et donné des conseils sur la lessive. Mon père, lui, répétait qu'il était temps, et qu'on aurait enfin de la place.\n\nLe soir, j'ai trouvé mon père dans la chambre vide. Il tenait un tournevis. Il m'a dit que la poignée de la porte bougeait depuis des mois, et qu'il fallait bien que quelqu'un s'en occupe.\n\nLa poignée était parfaitement solide. Je suis allé chercher une lampe, et nous avons réparé ensemble, pendant une heure, une chose qui n'était pas cassée.",
+      "question": "Que montre la scène dans la chambre ?",
+      "options": [
+        "Le père est triste du départ de son fils.",
+        "Le père aime réparer les objets cassés.",
+        "Le père est content d'avoir enfin de la place.",
+        "Le père est fâché que son fils soit parti."
+      ],
+      "answer": 0,
+      "why": "The handle was «parfaitement solide», so the repair is an excuse. All day he repeated that there would be more space, but he spends the evening in his son's empty room. The narrator understands, and stays to mend «une chose qui n'était pas cassée»."
+    },
+    {
+      "id": "q25",
+      "type": "read",
+      "kind": "Article",
+      "text": "Inviter deux personnes, pas une\n\nPour attirer des vétérinaires, la petite ville agricole de Hautmont a tout essayé : une prime de 50 000 $, une maison prêtée, une clinique neuve. Les jeunes vétérinaires arrivaient, contents, et repartaient au bout de deux ans.\n\nRéal Dugas, du comité d'accueil, a fini par téléphoner à ceux qui étaient partis. Aucun ne s'est plaint de la clinique ni du salaire. « Mais leur conjoint n'avait pas trouvé de travail, ou ne connaissait personne. »\n\nDepuis, le comité reçoit toujours deux personnes. Il présente l'une à l'équipe de la clinique, et l'autre aux employeurs du coin, à la chorale, au club de ski. Les deux derniers vétérinaires sont encore là.",
+      "question": "Qu'est-ce qui faisait partir les vétérinaires ?",
+      "options": [
+        "Les difficultés de leur conjoint",
+        "Le salaire proposé par la ville",
+        "L'état de la clinique",
+        "Le nombre d'animaux à soigner"
+      ],
+      "answer": 0,
+      "why": "The partner «n'avait pas trouvé de travail, ou ne connaissait personne». Nobody complained «de la clinique ni du salaire», and the number of animals is never mentioned."
+    },
+    {
+      "id": "q26",
+      "type": "read",
+      "kind": "Article",
+      "text": "Six lits et une règle\n\nUne entreprise de transport de Laval a ouvert une salle de repos pour ses chauffeurs de nuit : six lits, aucune question posée. « Fatigué ? Arrêtez-vous ici », disait l'affiche. Pendant trois mois, la salle est restée vide.\n\nEn avril, la direction a remplacé l'invitation par une règle. Avant un trajet de plus de quatre heures, vingt minutes de repos sont maintenant obligatoires pour tous, même pour ceux qui se sentent en pleine forme. Depuis, les lits sont toujours occupés.\n\n« Avant, il fallait avouer qu'on n'en pouvait plus, résume Malik, chauffeur depuis vingt ans. Maintenant, je dis que c'est le règlement. »",
+      "question": "Qu'est-ce que la nouvelle règle a apporté aux chauffeurs ?",
+      "options": [
+        "Ils n'ont plus à admettre leur fatigue.",
+        "Ils font des trajets moins longs qu'avant.",
+        "Ils ont maintenant des lits plus confortables.",
+        "Ils reçoivent une prime pour se reposer."
+      ],
+      "answer": 0,
+      "why": "With the old poster, «il fallait avouer qu'on n'en pouvait plus». Now rest is compulsory «pour tous», and nobody looks weak: «je dis que c'est le règlement». The beds and the trips haven't changed, and no bonus is mentioned."
+    },
+    {
+      "id": "q27",
+      "type": "read",
+      "kind": "News report",
+      "text": "Une antenne, oui, mais où ?\n\nLe conseil municipal de Val-Serein a rejeté lundi, par quatre voix contre trois, le projet d'antenne de téléphonie présenté par l'entreprise Ondalia. Le village de 640 habitants reste donc, pour l'instant, sans réseau mobile sur la moitié de son territoire.\n\nLe vote a surpris. En mars, 71 % des habitants consultés se disaient favorables à une antenne, et les craintes liées à la santé, très présentes il y a cinq ans, n'ont presque pas été évoquées. Le maire lui-même, qui a voté contre, rappelle qu'il réclame ce service depuis son élection : en janvier, des randonneurs égarés ont marché deux heures avant de pouvoir appeler les secours.\n\nC'est l'emplacement qui a fait échouer le dossier. Ondalia avait retenu la colline de la chapelle, un terrain qui lui appartient déjà. Or, les relevés demandés par la mairie montrent que, de là, le signal n'atteindrait pas le hameau des Combes, où vivent la plupart des personnes âgées isolées. Un second site, plus au nord, desservirait toute la commune, mais il faudrait y construire une route de 900 mètres.\n\nL'entreprise a jusqu'au 30 juin pour déposer une nouvelle proposition. Elle « étudiera toutes les options », dit-elle, sans parler de la route.",
+      "question": "Pourquoi le conseil a-t-il rejeté le projet ?",
+      "options": [
+        "Une partie du village serait restée sans réseau.",
+        "Les habitants s'inquiètent toujours pour leur santé.",
+        "La construction de la route coûterait trop cher.",
+        "La majorité des habitants ne veut pas d'antenne."
+      ],
+      "answer": 0,
+      "why": "From the chosen hill, «le signal n'atteindrait pas le hameau des Combes», where many isolated older people live. Health fears «n'ont presque pas été évoquées», and 71% are in favour. The road belongs to the other site, which the company hasn't proposed."
+    },
+    {
+      "id": "q28",
+      "type": "read",
+      "kind": "Research summary",
+      "text": "Un chien fait-il vraiment marcher ?\n\nLes propriétaires de chiens marchent en moyenne 22 minutes de plus par jour que les autres adultes. Le chiffre, souvent repris dans les campagnes de santé, est exact. Mais que prouve-t-il ?\n\nNotre équipe a suivi pendant quatre ans 2 100 adultes de Bordeaux et de Québec. Aucun n'avait de chien au départ ; 310 en ont adopté un au cours de l'étude. Dans les mois qui ont précédé l'adoption, ces personnes marchaient déjà 13 minutes de plus que les autres. Après l'arrivée du chien, elles en ont ajouté 9 en moyenne.\n\nCe gain se maintient au bout de deux ans, même en hiver, ce qui est remarquable : peu de programmes d'exercice en font autant. En revanche, 40 des 310 adoptants ne marchaient pas davantage, le plus souvent parce qu'ils disposaient d'un jardin.\n\nNous ne déconseillons donc à personne d'adopter un chien pour bouger un peu plus. Nous demandons seulement que l'on cesse d'attribuer à l'animal des minutes que son maître faisait déjà sans lui.",
+      "question": "Que conclut cette étude sur l'effet du chien ?",
+      "options": [
+        "Il existe, mais on l'exagère.",
+        "Il disparaît au bout de deux ans.",
+        "Il est nul pour la plupart des gens.",
+        "Il est plus fort qu'on le croyait."
+      ],
+      "answer": 0,
+      "why": "Of the 22 minutes, 13 were there before the dog, «des minutes que son maître faisait déjà sans lui», and only 9 came with it. Those nine are real and last: «ce gain se maintient au bout de deux ans». Only 40 people out of 310 walked no more than before."
+    },
+    {
+      "id": "q29",
+      "type": "read",
+      "kind": "Inspection report",
+      "text": "RAPPORT D'INSPECTION (extrait)\nMenuiserie Bélisle et fils\n\nLors de notre visite du 12 février, les onze machines de l'atelier étaient munies de leur protecteur, et les registres d'entretien étaient à jour. Les employés portaient leurs lunettes et leurs gants. Sur tous ces points, l'établissement a corrigé les défauts signalés l'an dernier, et nous tenons à le souligner.\n\nNous avons toutefois demandé à quatre employés de nous montrer comment ils arrêteraient la grande scie en cas d'urgence. Deux ont hésité longuement. Un troisième nous a indiqué un bouton qui n'est plus branché depuis le remplacement de la machine, en octobre. Seul le plus ancien a su répondre aussitôt. Tous les quatre avaient pourtant signé la feuille de présence de la formation annuelle, donnée en septembre.\n\nNous n'exigeons donc aucun nouvel équipement. L'employeur devra retirer le bouton hors service, reprendre la formation avec la machine actuelle et faire exécuter la manœuvre par chaque employé, au lieu de la lui décrire. Une signature atteste une présence, non un apprentissage.\n\nUne seconde visite, sans préavis, aura lieu dans les trois mois.",
+      "question": "Quel problème ce rapport met-il en évidence ?",
+      "options": [
+        "Les employés maîtrisent mal l'arrêt d'urgence.",
+        "Les machines n'ont pas toutes un protecteur.",
+        "Les employés ont manqué la formation annuelle.",
+        "Les défauts de l'an dernier n'ont pas été corrigés."
+      ],
+      "answer": 0,
+      "why": "Of four employees, two hesitated, and one pointed to a button that «n'est plus branché». The guards are in place and last year's faults were put right. All four had signed for the training, but it came before the new machine, and «une signature atteste une présence, non un apprentissage»."
+    },
+    {
+      "id": "q30",
+      "type": "read",
+      "kind": "Narrative extract",
+      "text": "Gustave est arrivé chez nous en novembre. Ma fille a exigé une chaise pour lui, puis une assiette. C'était un ami discret, invisible, qui n'aimait ni les carottes ni le bruit. La pédiatre a souri : à quatre ans, c'est banal. Nous avons donc pris l'habitude de saluer Gustave le matin.\n\nIl avait ses opinions. Gustave trouvait l'hiver long. Gustave regrettait l'ancienne maison. Un soir, pendant que nous nous disputions à voix basse dans la cuisine, persuadés que personne n'entendait, Clara est entrée en pyjama.\n\n« Gustave ne peut pas dormir, a-t-elle annoncé. Il veut savoir si quelqu'un va partir. »\n\nMon mari s'est accroupi, non pas devant elle, mais devant la chaise vide. Il a expliqué à Gustave que les grandes personnes se fâchent parfois au sujet de l'argent, et que personne n'allait partir. Clara écoutait, très droite, comme une interprète.\n\n« Il dit que c'est d'accord », a-t-elle fini par répondre.\n\nAu printemps, l'assiette est restée dans le placard. J'ai demandé des nouvelles de Gustave. Clara a haussé les épaules.\n\n« Il n'a plus besoin de venir. »",
+      "question": "Que comprend le père ce soir-là ?",
+      "options": [
+        "Clara exprime sa propre peur à travers Gustave.",
+        "Clara a peur que Gustave quitte la maison.",
+        "Clara invente une excuse pour ne pas dormir.",
+        "Clara ne sait plus ce qui est réel."
+      ],
+      "answer": 0,
+      "why": "Clara has heard the quarrel and asks, through her friend, «si quelqu'un va partir». Her father answers the empty chair, but his words are for her: «personne n'allait partir». She is afraid of losing a parent, not Gustave, and once she feels safe he «n'a plus besoin de venir»."
+    },
+    {
+      "id": "q31",
+      "type": "read",
+      "kind": "Press release",
+      "text": "L'Association des radios rurales prend position\n\nLe ministère de la Sécurité publique veut diffuser ses avis d'urgence en priorité sur les réseaux sociaux. Nous comprenons ce choix. Ces réseaux sont rapides, et nos propres stations s'en servent tous les jours. Pendant les feux de juin dernier, ils ont permis de joindre des milliers de vacanciers.\n\nNous demandons cependant que la diffusion par radio demeure obligatoire, et non facultative, comme le prévoit le projet. Au cours de la troisième nuit de ces mêmes feux, les antennes de téléphonie de deux vallées ont brûlé. Pendant dix-neuf heures, les seules consignes sont arrivées par des postes à piles. Par ailleurs, une plateforme privée peut modifier du jour au lendemain l'ordre dans lequel ses messages s'affichent, et elle n'a de comptes à rendre à aucun sinistré.\n\nOn nous répondra que nous défendons nos emplois. Or, nos stations sont surtout tenues par des bénévoles, et cette obligation ne leur rapporte rien ; elle leur coûte même l'entretien d'une génératrice.\n\nAjoutez tous les canaux que vous voudrez. N'en retirez aucun.",
+      "question": "Quelle est la position de l'association ?",
+      "options": [
+        "Les réseaux sociaux doivent compléter la radio, non la remplacer.",
+        "Les avis d'urgence n'ont pas leur place sur les réseaux sociaux.",
+        "La radio devrait être le seul canal en cas d'urgence.",
+        "Les stations rurales devraient être payées pour ce service."
+      ],
+      "answer": 0,
+      "why": "The last lines sum it up: «Ajoutez tous les canaux que vous voudrez. N'en retirez aucun.» The association says that the networks helped in June, so it doesn't reject them. It wants radio to stay «obligatoire», and it mentions money only to show that it gains nothing."
+    },
+    {
+      "id": "q32",
+      "type": "read",
+      "kind": "Opinion piece",
+      "text": "Arrêtez de nous pleurer\n\nTrois ou quatre fois par an, un journaliste de la capitale vient photographier notre école fermée. Il prend toujours la même balançoire rouillée, de préférence sous un ciel gris. Une semaine plus tard, nous apprenons par le journal que nous vivons dans un village qui meurt.\n\nLes chiffres sont justes. Nous étions 900 en 1960, nous sommes 410. Mais 410 personnes ne sont pas les restes de 900 autres. Elles ont ouvert onze entreprises en dix ans. Elles jouent du théâtre, assez mal, devant une salle pleine. J'ai proposé à l'un de ces visiteurs de l'emmener à une répétition. Il avait un train à prendre.\n\nOn me dira que ces articles attirent l'attention sur nos difficultés. Peut-être. L'an dernier, une infirmière que nous attendions a renoncé au poste après en avoir lu un. Et chez nous, le jeune qui choisit de rester doit maintenant expliquer pourquoi, comme s'il avait manqué le dernier autobus.\n\nRevenez quand vous voudrez. Nous laverons la balançoire.",
+      "question": "Que reproche l'auteur à ces journalistes ?",
+      "options": [
+        "De réduire le village à son déclin",
+        "D'exagérer la baisse de la population",
+        "De ne venir que trop rarement",
+        "De taire la fermeture de l'école"
+      ],
+      "answer": 0,
+      "why": "They always photograph «la même balançoire rouillée» and write about «un village qui meurt», but when he offers to show one of them something alive, «il avait un train à prendre». «Les chiffres sont justes», so they exaggerate nothing, and the closed school is their favourite subject."
+    },
+    {
+      "id": "q33",
+      "type": "read",
+      "kind": "Research article",
+      "text": "Un mois sans fil d'actualité\n\nPendant quatre semaines, 1 200 volontaires de Belgique et du Québec ont cessé de s'informer sur les réseaux sociaux. La moitié devait consulter chaque jour un journal ou un bulletin de radio ; l'autre moitié était libre de ne rien lire du tout. Avant et après l'expérience, tous ont répondu à trente questions sur l'actualité, en indiquant à chaque fois s'ils étaient sûrs d'eux.\n\nL'effet que nous attendions ne s'est pas produit. Les lecteurs de journaux n'ont gagné qu'un point sur trente, ce qui peut relever du hasard, et les autres n'en ont perdu aucun.\n\nUn résultat que nous n'attendions pas est apparu, en revanche, dans les deux groupes. Au départ, les participants se disaient sûrs de réponses qui étaient souvent fausses. Un mois plus tard, l'écart entre leur assurance et leurs notes avait diminué de moitié.\n\nNous proposons une explication. Sur un réseau, le même titre passe dix fois devant nos yeux. On finit par le reconnaître, et l'on prend cette familiarité pour du savoir. Il reste à vérifier cette hypothèse : se savoir interrogé une seconde fois a pu, à soi seul, rendre les volontaires plus modestes.",
+      "question": "Qu'est-ce qui a changé chez les participants ?",
+      "options": [
+        "Ils évaluent mieux ce qu'ils savent.",
+        "Ils connaissent mieux l'actualité.",
+        "Ils sont plus sûrs de leurs réponses.",
+        "Ils ont oublié une partie de l'actualité."
+      ],
+      "answer": 0,
+      "why": "«L'écart entre leur assurance et leurs notes avait diminué de moitié»: they judge better what they know and what they don't. Their knowledge hardly moved, one point at most, and nobody lost any. They became less sure, not more."
+    },
+    {
+      "id": "q34",
+      "type": "read",
+      "kind": "Opinion piece",
+      "text": "Vingt-trois notifications\n\nL'école de mon fils communique par une application. La semaine dernière, j'ai compté vingt-trois messages : une sortie, un vaccin, une collecte de bouchons, un rappel de la collecte de bouchons. Pris un par un, ils sont tous raisonnables, et le jour où la tempête a fermé l'école, j'ai béni l'inventeur de la chose.\n\nJe ne réclame donc pas le retour du cahier de correspondance, qui dormait au fond du sac sous une banane. Mais j'observe un glissement. Jeudi, à 10 h 40, on nous a écrit qu'il fallait un déguisement pour 13 h. La mère de Sofiane, qui travaille à la chaîne et range son téléphone dans un casier, l'a appris à 16 h, devant son fils en larmes. Autrefois, on aurait dit que l'école s'y était prise bien tard. Cette fois, la secrétaire a répondu, désolée : « Le message a été envoyé, madame. »\n\nTout est dans cette phrase. Envoyer, c'est avoir fait son devoir. Ne pas avoir lu, c'est avoir manqué au sien. L'outil devait nous rapprocher de l'école. Il a surtout changé la personne qui s'excuse.",
+      "question": "Quel effet de l'application l'auteure critique-t-elle ?",
+      "options": [
+        "Elle rejette la faute sur les parents.",
+        "Elle multiplie les messages inutiles.",
+        "Elle empêche de rencontrer les enseignants.",
+        "Elle est moins pratique que l'ancien cahier."
+      ],
+      "answer": 0,
+      "why": "The school wrote too late, yet it is the mother who seems at fault, because «Le message a été envoyé, madame»: the tool «a surtout changé la personne qui s'excuse». One by one the messages «sont tous raisonnables», and the author doesn't want the old notebook back. Meetings with teachers are not mentioned."
+    },
+    {
+      "id": "q35",
+      "type": "read",
+      "kind": "Essay",
+      "text": "Le portrait de Lucien\n\nDans l'usine où travaillait mon père, un portrait domine encore l'entrée de l'atelier. C'est celui de Lucien Gaudet, qui, en 1987, a retenu à mains nues une presse tombée sur un camarade. Il a perdu deux doigts et sauvé un homme. Il y a eu une médaille, un discours, et un gâteau chaque année à la même date. Tout cela était mérité.\n\nEn rangeant les papiers du syndicat, j'ai trouvé trois lettres signées Denise Aucoin. Elles datent de 1985 et de 1986. Denise, qui s'occupait des commandes, signalait que la presse numéro quatre glissait et demandait que l'on y installe un arrêt automatique. Le prix figurait au bas de la page. On lui avait répondu, poliment, que le budget était clos.\n\nL'arrêt a été posé en 1988. Depuis, la presse numéro quatre n'a blessé personne. Cela fait donc près de quarante ans que Denise sauve des gens, et il n'existe aucune photo d'elle. Je ne sais d'ailleurs pas ce qu'on y verrait : une femme assise, devant une feuille, un jour où il ne se passe rien.\n\nJ'ai demandé que l'on accroche la première lettre à côté du portrait. On m'a répondu que les visiteurs ne comprendraient pas.",
+      "question": "Quelle idée l'auteur défend-il ?",
+      "options": [
+        "Ceux qui évitent les accidents méritent aussi d'être reconnus.",
+        "Le courage de Lucien a été beaucoup trop célébré.",
+        "Les employés de bureau ignorent les dangers de l'atelier.",
+        "L'usine devrait retirer le portrait de l'entrée."
+      ],
+      "answer": 0,
+      "why": "Denise's request made the press safe: «Denise sauve des gens, et il n'existe aucune photo d'elle». The author wants her letter «à côté du portrait», not in its place, and says of Lucien's honours «Tout cela était mérité». Denise worked with orders, and she saw the danger first."
+    },
+    {
+      "id": "q36",
+      "type": "read",
+      "kind": "Editorial",
+      "text": "Une laisse un peu chère\n\nLe conseil de Beaurivage veut faire passer de 30 à 90 $ le prix de la licence annuelle des chiens. Le but affiché : payer le nettoyage des parcs.\n\nLe besoin est réel, et quiconque a traversé la promenade du lac au mois d'avril en conviendra. Le montant lui-même n'a rien de scandaleux. Un chien coûte à son maître plus de mille dollars par an, et un tarif réduit est prévu pour les ménages modestes. Jusqu'ici, nous étions prêts à applaudir.\n\nPuis nous avons lu le budget. La hausse rapportera 210 000 $. Les crédits du nettoyage, eux, augmenteront de 25 000 $. Le reste ira au budget général, qui cherche justement de quoi réparer le toit de l'aréna. Le trésorier nous l'a confirmé sans détour, un peu étonné de la question.\n\nQue l'aréna ait besoin d'un toit, nous le savons tous. Mais une dépense de tous se paie avec l'argent de tous, et se défend à voix haute. On ne la glisse pas dans la poche des promeneurs de chiens en leur parlant de propreté.",
+      "question": "Que dénonce cet éditorial ?",
+      "options": [
+        "L'argent servira surtout à une autre dépense.",
+        "Le nouveau tarif ruinera les familles modestes.",
+        "Le nettoyage des parcs n'est pas nécessaire.",
+        "La réparation de l'aréna est une dépense inutile."
+      ],
+      "answer": 0,
+      "why": "The rise will bring in 210,000 dollars, but the cleaning budget grows by only 25,000, and «le reste ira au budget général». The paper accepts the need, «le besoin est réel», and the price, with «un tarif réduit» for modest households. It also agrees that the arena needs a roof; the false reason is what it attacks."
+    },
+    {
+      "id": "q37",
+      "type": "read",
+      "kind": "Essay",
+      "text": "Peut-on effacer un article ?\n\nNotre journal reçoit chaque semaine quatre ou cinq demandes du même genre : retirer de notre site un texte ancien où figure le nom de la personne qui nous écrit. Longtemps, j'ai répondu non sans réfléchir. On ne déchire pas une page d'histoire parce qu'elle déplaît.\n\nPuis un homme de Shawinigan m'a envoyé deux documents. Le premier était notre article de 2009, qui annonçait son arrestation pour fraude. Le second était le jugement qui l'acquittait, dix-huit mois plus tard. Nous n'en avions jamais parlé. Quand un employeur tape son nom, c'est le premier texte qui s'affiche.\n\nEn 1979, le même article aurait fini dans le sous-sol d'une bibliothèque. Il aurait fallu une date, une raison de chercher, un après-midi entier. Rien n'était effacé, et pourtant presque tout s'estompait. Nous n'avions pas à organiser l'oubli : la poussière s'en chargeait.\n\nJe ne supprime toujours pas nos articles. Mais j'ajoute désormais la suite de l'histoire, en haut de la page, et je demande aux moteurs de recherche de ne plus présenter certains d'entre eux. Ceux qui veulent savoir trouveront. Les autres n'auront plus la réponse avant d'avoir posé la question.",
+      "question": "À quoi sert la comparaison avec l'année 1979 ?",
+      "options": [
+        "À montrer que l'oubli se faisait alors tout seul",
+        "À prouver que les journaux étaient alors plus honnêtes",
+        "À regretter que les vieux articles aient été détruits",
+        "À défendre l'idée qu'il ne faut rien changer"
+      ],
+      "answer": 0,
+      "why": "In 1979 an old article lay in a basement, and nobody had to «organiser l'oubli : la poussière s'en chargeait». The comparison shows what the web has changed, and so why the editor now acts. Nothing was destroyed, «Rien n'était effacé», and honesty is not the subject."
+    },
+    {
+      "id": "q38",
+      "type": "read",
+      "kind": "Report",
+      "text": "TÉLÉTRAVAIL ET VILLAGES : CE QUE DISENT LES CHIFFRES\n\nEntre 2020 et 2024, 1 140 ménages de télétravailleurs se sont installés dans les quatorze municipalités de la région. Les élus y ont vu la fin d'un long déclin. Notre étude invite à plus de prudence.\n\nLes nouveaux venus ne vivent pas à part, contrairement à ce que l'on entend souvent. Ils achètent autant que les autres dans les commerces du coin, et ils sont plus nombreux, en proportion, à donner de leur temps aux associations. Les écoles ont gagné quelques élèves.\n\nPourtant, la population totale n'a augmenté que de 2 %, et le chiffre d'affaires des magasins est resté stable. L'explication se trouve dans les ventes de maisons. Les prix ont grimpé de 58 % en quatre ans, soit trois fois plus vite que les salaires versés sur place. Dans le même temps, 1 020 ménages, pour la plupart de jeunes locataires nés ici, ont quitté la région. Parmi ceux que nous avons joints, deux sur trois citent le logement comme première raison.\n\nIl serait injuste d'en faire le procès de ceux qui arrivent. Mais tant que l'on ne construira pas de logements abordables, on comptera comme un gain ce qui ressemble plutôt à un échange.",
+      "question": "Que révèle ce rapport sur l'arrivée des télétravailleurs ?",
+      "options": [
+        "Elle a indirectement poussé des habitants à partir.",
+        "Elle a fait nettement augmenter la population.",
+        "Elle a nui aux commerces et aux associations.",
+        "Elle a vidé les écoles de la région."
+      ],
+      "answer": 0,
+      "why": "House prices rose by 58%, and 1,020 households, mostly young local tenants, left: what looks like a gain is «plutôt à un échange». The population grew by only 2%. The newcomers shop locally and volunteer, and the schools «ont gagné quelques élèves»."
+    },
+    {
+      "id": "q39",
+      "type": "read",
+      "kind": "Essay",
+      "text": "Mille trois cents photos de mon chien\n\nJ'ai sur mon téléphone mille trois cents photos de mon chien et onze de ma mère. Le chiffre m'a fait honte, puis il m'a intrigué.\n\nCe n'est pas que le chien soit beau. Il a une oreille de travers et l'air, le plus souvent, d'attendre un autobus. Mais quand je lève l'appareil, il ne se passe rien. Il continue. Ma mère, elle, s'arrête. Elle dit « attends », touche ses cheveux, et installe sur son visage un sourire que je ne lui connais pas dans la vie. Nous faisons tous de même. À force d'être regardés, nous avons appris à fournir l'image avant qu'on nous la prenne.\n\nLe chien n'a aucun avis sur son profil gauche. On croit que nous photographions les bêtes parce qu'elles sont drôles ou attendrissantes. Je me demande si ce n'est pas plutôt par fatigue de tous ces visages prêts.\n\nEn août, j'ai pris ma mère de dos, dans le jardin, pendant qu'elle écossait des petits pois. Elle parlait toute seule. Quand je lui ai montré la photo, elle était furieuse : on ne voyait rien d'elle, disait-elle. C'est la seule des onze où je la reconnaisse.",
+      "question": "Que cherche l'auteur dans une photo ?",
+      "options": [
+        "Quelqu'un qui ne joue pas un rôle",
+        "Le côté comique des animaux",
+        "Un beau sourire à garder en souvenir",
+        "La preuve que sa mère l'aime encore"
+      ],
+      "answer": 0,
+      "why": "His mother's smile for the camera is one «que je ne lui connais pas dans la vie», while the dog «continue» as if nothing were happening. The only picture in which he recognises her shows her from behind, unaware. That animals are funny is what «on croit», and he puts another reason in its place."
+    }
+  ]
+}

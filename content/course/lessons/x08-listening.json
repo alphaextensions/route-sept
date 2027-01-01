@@ -1,0 +1,970 @@
+{
+  "id": "x08-listening",
+  "steps": [
+    {
+      "id": "q1",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Bonjour à tous. Ce matin, le parc à chiens est fermé à cause de la pluie. Il ouvrira à deux heures cet après-midi. Merci et bonne journée."
+        }
+      ],
+      "question": "Quand peut-on aller au parc à chiens ?",
+      "options": [
+        "Cet après-midi",
+        "Ce matin",
+        "Demain matin",
+        "La semaine prochaine"
+      ],
+      "answer": 0,
+      "why": "The park is closed «ce matin» because of the rain, and it opens «à deux heures cet après-midi». There is no need to wait until tomorrow or next week."
+    },
+    {
+      "id": "q2",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Maman, qui vient me chercher à l'école ce soir ?"
+        },
+        {
+          "voice": "F",
+          "text": "C'est papi. Moi, je travaille jusqu'à six heures, et papa est à Montréal. Ta sœur rentre avec une amie."
+        }
+      ],
+      "question": "Qui va chercher le garçon à l'école ?",
+      "options": [
+        "Son grand-père",
+        "Sa mère",
+        "Son père",
+        "Une amie de sa sœur"
+      ],
+      "answer": 0,
+      "why": "The mother answers «C'est papi», a child's word for a grandfather. She is working, the father is «à Montréal», and the friend is going home with the boy's sister."
+    },
+    {
+      "id": "q3",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Bonjour, madame. Pour entrer sur le chantier, il vous faut un casque. Prenez-en un sur la table. Vos chaussures, c'est bon, et vous pouvez garder votre manteau."
+        }
+      ],
+      "question": "Que doit faire la femme ?",
+      "options": [
+        "Mettre un casque",
+        "Changer de chaussures",
+        "Enlever son manteau",
+        "S'asseoir à la table"
+      ],
+      "answer": 0,
+      "why": "To go onto the building site, «il vous faut un casque». Her shoes are fine, «c'est bon», she may keep her coat, and the table is only where the helmets are."
+    },
+    {
+      "id": "q4",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Pardon, madame, où est la boulangerie ?"
+        },
+        {
+          "voice": "F",
+          "text": "Il n'y en a plus dans le village, monsieur. Mais l'épicerie vend du pain. Elle est à côté de la mairie, en face de l'école."
+        }
+      ],
+      "question": "Où l'homme peut-il acheter du pain ?",
+      "options": [
+        "À l'épicerie",
+        "À la boulangerie",
+        "À la mairie",
+        "À l'école"
+      ],
+      "answer": 0,
+      "why": "She says «l'épicerie vend du pain». The village has no bakery now, «il n'y en a plus», and the town hall and the school only help him to find the shop."
+    },
+    {
+      "id": "q5",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Bonjour, je voudrais de la nourriture pour mon chat."
+        },
+        {
+          "voice": "M",
+          "text": "Poulet ou poisson ?"
+        },
+        {
+          "voice": "F",
+          "text": "Le poisson, il n'y touche jamais. Un grand sac de poulet, s'il vous plaît."
+        },
+        {
+          "voice": "M",
+          "text": "Il me reste seulement des petits."
+        },
+        {
+          "voice": "F",
+          "text": "Alors, j'en prends deux."
+        }
+      ],
+      "question": "Qu'est-ce que la femme achète ?",
+      "options": [
+        "Deux petits sacs au poulet",
+        "Un grand sac au poulet",
+        "Deux petits sacs au poisson",
+        "Un grand sac au poisson"
+      ],
+      "answer": 0,
+      "why": "She wants chicken, because her cat never touches fish: «il n'y touche jamais». Only small bags are left, so she says «j'en prends deux»."
+    },
+    {
+      "id": "q6",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Ici Radio Vallée. Vous voyez de la glace ou un accident sur la route ? N'écrivez pas au volant. Arrêtez-vous dans un endroit sûr, puis appelez-nous. Nous avertirons les autres conducteurs."
+        }
+      ],
+      "question": "Que demande la radio aux conducteurs ?",
+      "options": [
+        "De téléphoner pour signaler un danger",
+        "D'écrire un message sans s'arrêter",
+        "D'éviter la route quand il y a de la glace",
+        "D'aider les personnes blessées"
+      ],
+      "answer": 0,
+      "why": "Drivers should stop and then call: «Arrêtez-vous dans un endroit sûr, puis appelez-nous». Writing while driving is what the radio asks them not to do, and it never tells them to stay at home or to help the injured."
+    },
+    {
+      "id": "q7",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Bonjour, monsieur Tremblay, c'est Sonia, de la garderie. Léo va bien, ne vous inquiétez pas. Mais il est tombé dans la boue et il n'a plus de pantalon propre. Pourriez-vous en apporter un avant la sieste ? Merci."
+        }
+      ],
+      "question": "Pourquoi Sonia téléphone-t-elle ?",
+      "options": [
+        "Léo a besoin d'un vêtement.",
+        "Léo est malade depuis ce matin.",
+        "Léo s'est fait mal à la jambe.",
+        "Léo refuse de dormir."
+      ],
+      "answer": 0,
+      "why": "Léo «n'a plus de pantalon propre», and she asks his father to bring one. He fell, but he is not ill or hurt: «Léo va bien». The nap is only the time by which she needs the trousers."
+    },
+    {
+      "id": "q8",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Ces bottes de sécurité vous vont bien ?"
+        },
+        {
+          "voice": "M",
+          "text": "La longueur est bonne, mais elles me serrent sur les côtés."
+        },
+        {
+          "voice": "F",
+          "text": "Je vous apporte la même pointure, en plus large. J'ai seulement du noir."
+        },
+        {
+          "voice": "M",
+          "text": "La couleur, ça m'est égal."
+        }
+      ],
+      "question": "Quel est le problème avec les bottes ?",
+      "options": [
+        "Elles sont trop étroites.",
+        "Elles sont trop courtes.",
+        "Elles sont trop lourdes.",
+        "Elles sont de la mauvaise couleur."
+      ],
+      "answer": 0,
+      "why": "The boots press on his feet, «elles me serrent sur les côtés», so she brings a wider pair, «en plus large». The length is right, and he doesn't mind about the colour: «ça m'est égal»."
+    },
+    {
+      "id": "q9",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Le bureau de poste de Valbois n'ouvre plus le samedi. En semaine, il ferme maintenant à midi. L'après-midi, pour prendre un colis, allez à la station-service. Elle est ouverte jusqu'à vingt heures."
+        }
+      ],
+      "question": "Où peut-on prendre un colis à quinze heures, en semaine ?",
+      "options": [
+        "À la station-service",
+        "Au bureau de poste",
+        "À la gare, près de la mairie",
+        "Chez le facteur"
+      ],
+      "answer": 0,
+      "why": "In the afternoon, «pour prendre un colis, allez à la station-service». The post office now closes «à midi», so three o'clock is too late. The petrol station is «la station-service», not a railway station."
+    },
+    {
+      "id": "q10",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Monsieur Roy, votre chien a encore aboyé hier."
+        },
+        {
+          "voice": "M",
+          "text": "Toute la nuit ?"
+        },
+        {
+          "voice": "F",
+          "text": "Non, la nuit, on dort bien. C'est quand vous partez travailler. Il pleure derrière la porte."
+        },
+        {
+          "voice": "M",
+          "text": "Je ne savais pas. Ma fille est en congé, elle passera le voir."
+        }
+      ],
+      "question": "Quand le chien fait-il du bruit ?",
+      "options": [
+        "Quand il est seul",
+        "Quand les voisins dorment",
+        "Quand son maître rentre",
+        "Quand une visite arrive"
+      ],
+      "answer": 0,
+      "why": "The dog barks «quand vous partez travailler»: it is alone behind the door. The nights are quiet, «la nuit, on dort bien», and the daughter's visit is the solution, not the cause."
+    },
+    {
+      "id": "q11",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Tu as mis ma photo d'anniversaire en ligne ?"
+        },
+        {
+          "voice": "M",
+          "text": "Oui, tu es très bien dessus !"
+        },
+        {
+          "voice": "F",
+          "text": "Ce n'est pas la question. On voit mes enfants, et je ne veux pas. Garde-la si tu veux, mais retire-la de ta page, s'il te plaît."
+        }
+      ],
+      "question": "Que veut la femme ?",
+      "options": [
+        "Que l'homme enlève la photo",
+        "Que l'homme lui donne la photo",
+        "Que l'homme prenne une autre photo",
+        "Que ses enfants voient la photo"
+      ],
+      "answer": 0,
+      "why": "She says «retire-la de ta page», because her children can be seen in the picture. He may keep it, «garde-la si tu veux», and she doesn't ask for a copy or for a better one."
+    },
+    {
+      "id": "q12",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Bonjour, je m'appelle Jade, j'ai dix-sept ans et je garde des enfants le soir et la fin de semaine. Le mercredi, j'ai mon entraînement de hockey. Je peux aider aux devoirs. Vous habitez loin ? Pas de problème, mon père me conduira."
+        }
+      ],
+      "question": "Quel soir Jade n'est-elle pas libre ?",
+      "options": [
+        "Le mercredi",
+        "Le vendredi",
+        "Le samedi",
+        "Le dimanche"
+      ],
+      "answer": 0,
+      "why": "She babysits «le soir et la fin de semaine», with one exception: «Le mercredi, j'ai mon entraînement de hockey»."
+    },
+    {
+      "id": "q13",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Tu viens à la formation de premiers soins jeudi ?"
+        },
+        {
+          "voice": "F",
+          "text": "Oui. Je l'ai déjà suivie l'an dernier, tu sais."
+        },
+        {
+          "voice": "M",
+          "text": "Alors, pourquoi y aller ? C'est obligatoire seulement tous les trois ans."
+        },
+        {
+          "voice": "F",
+          "text": "Parce que cette fois, c'est moi qui la donne !"
+        }
+      ],
+      "question": "Pourquoi la femme sera-t-elle à la formation ?",
+      "options": [
+        "Elle va l'animer.",
+        "Elle est obligée de la refaire.",
+        "Elle ne l'a jamais suivie.",
+        "Elle va y remplacer l'homme."
+      ],
+      "answer": 0,
+      "why": "She will teach the course: «c'est moi qui la donne». She took it «l'an dernier» and it is required only «tous les trois ans», so she isn't there to learn."
+    },
+    {
+      "id": "q14",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Léa Fortin, vous promenez les chiens des autres dans les rues de Québec. Le plus dur, c'est l'hiver ?"
+        },
+        {
+          "voice": "F",
+          "text": "On s'habille, et les chiens adorent la neige. En promener six à la fois, ça s'apprend. Non, ce qui me fatigue, ce sont les messages. Les maîtres sont au bureau, ils s'inquiètent, ils réclament une photo toutes les dix minutes. Maintenant, j'en envoie une seule, à la fin."
+        }
+      ],
+      "question": "Qu'est-ce que Léa trouve difficile ?",
+      "options": [
+        "Les demandes des propriétaires",
+        "Le froid de l'hiver",
+        "Le nombre de chiens à promener",
+        "Le caractère des animaux"
+      ],
+      "answer": 0,
+      "why": "What tires her is «les messages»: the owners «réclament une photo toutes les dix minutes». For the winter, «on s'habille», and walking six dogs at once is something one learns, «ça s'apprend»."
+    },
+    {
+      "id": "q15",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "À Val-Perdrix, la laverie allait fermer. Presque tous les habitants ont une machine chez eux, et le prix d'un lavage n'a pas baissé. Pourtant, depuis que la mairie a repris la salle, elle est toujours pleine. Le secret, selon Denis, qui s'en occupe, c'est la grande table près de la fenêtre. On apporte une couverture à laver, on joue aux cartes, et on repart avec du linge propre et des nouvelles de tout le monde."
+        }
+      ],
+      "question": "D'après Denis, qu'est-ce qui attire les gens à la laverie ?",
+      "options": [
+        "Le plaisir de se retrouver",
+        "Des prix plus bas qu'avant",
+        "Le manque de machines à la maison",
+        "La qualité du lavage"
+      ],
+      "answer": 0,
+      "why": "The secret is «la grande table près de la fenêtre», where people play cards and hear news «de tout le monde». The price «n'a pas baissé», and almost everyone has «une machine chez eux». Clean washing is the occasion, and nobody says that it is cleaner here."
+    },
+    {
+      "id": "q16",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Ta mère a encore donné des biscuits aux enfants avant le souper."
+        },
+        {
+          "voice": "F",
+          "text": "C'est leur grand-mère, elle a le droit !"
+        },
+        {
+          "voice": "M",
+          "text": "Les biscuits, passe encore. Mais elle leur dit de ne pas le répéter à papa. Je ne veux pas qu'ils apprennent à nous cacher des choses."
+        },
+        {
+          "voice": "F",
+          "text": "Là, tu as raison. Je lui en parlerai dimanche."
+        }
+      ],
+      "question": "Qu'est-ce qui dérange surtout le père ?",
+      "options": [
+        "Les enfants doivent garder un secret.",
+        "Les enfants mangent beaucoup trop de sucre.",
+        "La grand-mère vient trop souvent.",
+        "Les enfants refusent de souper."
+      ],
+      "answer": 0,
+      "why": "The biscuits he can accept, «passe encore». What he minds is that the grandmother tells the children «de ne pas le répéter à papa», so they learn «à nous cacher des choses»."
+    },
+    {
+      "id": "q17",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Un couvreur de Lévis donnait des gants de protection à ses ouvriers, mais presque personne ne les mettait. Il a cru que les hommes étaient trop pressés, ou trop sûrs d'eux. Puis il a passé une journée sur un toit avec eux. À midi, il avait compris : avec ces gants épais, impossible de tenir un clou. Les nouveaux gants sont plus minces. Ils coûtent le double, et tout le monde les porte."
+        }
+      ],
+      "question": "Pourquoi les ouvriers ne portaient-ils pas leurs gants ?",
+      "options": [
+        "Ils n'arrivaient pas à travailler avec.",
+        "Ils voulaient finir leur journée plus vite.",
+        "Ils pensaient ne courir aucun risque.",
+        "Ils devaient les acheter eux-mêmes."
+      ],
+      "answer": 0,
+      "why": "With those thick gloves it was «impossible de tenir un clou». Hurry and overconfidence are what the boss first believed, «il a cru que…», before he spent a day on the roof. He gave the gloves, so the workers didn't pay."
+    },
+    {
+      "id": "q18",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Un raton laveur visite votre balcon ? Il ne sert à rien de le chasser à coups de balai : il reviendra demain. Certains achètent des appareils à ultrasons. Gardez votre argent. Cherchez plutôt ce qui l'attire : une poubelle mal fermée, des graines pour les oiseaux, le bol du chat. Enlevez le repas, et le client ira manger ailleurs."
+        }
+      ],
+      "question": "Que conseille cet homme ?",
+      "options": [
+        "De ne laisser aucune nourriture dehors",
+        "D'installer un appareil à ultrasons",
+        "De faire peur à l'animal",
+        "D'attraper l'animal la nuit"
+      ],
+      "answer": 0,
+      "why": "His advice is «Enlevez le repas»: the bin, the seeds, the cat's bowl. Chasing the animal with a broom «ne sert à rien», and about the ultrasound devices he says «Gardez votre argent»."
+    },
+    {
+      "id": "q19",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Pourquoi imprimer encore votre journal, alors que tout est en ligne ?"
+        },
+        {
+          "voice": "F",
+          "text": "J'ai failli arrêter : le papier me coûte cher. Puis un lecteur m'a montré son réfrigérateur. Il y avait une photo de sa petite-fille, découpée dans notre page des sports. Mes lecteurs âgés ont presque tous une tablette, vous savez. Mais personne n'accroche un écran dans sa cuisine."
+        }
+      ],
+      "question": "Pourquoi cette femme continue-t-elle à imprimer son journal ?",
+      "options": [
+        "Les lecteurs peuvent en garder une page.",
+        "Le papier rapporte plus d'argent que le site.",
+        "Les lecteurs âgés n'ont pas d'écran.",
+        "Les photos sont plus belles sur papier."
+      ],
+      "answer": 0,
+      "why": "The cut-out photo on the fridge changed her mind, since «personne n'accroche un écran dans sa cuisine». Paper doesn't bring in more money, «le papier me coûte cher», and her older readers «ont presque tous une tablette»."
+    },
+    {
+      "id": "q20",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Alors, cette vie dans un village ? Tu ne t'ennuies pas ?"
+        },
+        {
+          "voice": "F",
+          "text": "M'ennuyer ? J'ai plus d'activités qu'à Toronto !"
+        },
+        {
+          "voice": "M",
+          "text": "Donc, aucun regret ?"
+        },
+        {
+          "voice": "F",
+          "text": "Si, un petit. L'autre jour, j'ai acheté du sirop pour la toux. Le soir même, trois personnes m'ont demandé si j'allais mieux. C'est gentil. Mais parfois, j'aimerais bien tousser en secret."
+        }
+      ],
+      "question": "Qu'est-ce qui gêne un peu la femme ?",
+      "options": [
+        "Tout le monde sait ce qu'elle fait.",
+        "Il n'y a rien à faire le soir.",
+        "Les gens sont plutôt froids avec elle.",
+        "Elle n'a pas de pharmacie près de chez elle."
+      ],
+      "answer": 0,
+      "why": "She bought cough syrup and «trois personnes» knew by the evening; she would like «tousser en secret». She is not bored, «J'ai plus d'activités qu'à Toronto», and people are kind: «C'est gentil»."
+    },
+    {
+      "id": "q21",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Quand ma fille est née, j'aidais beaucoup, et j'étais fier de moi. Puis ma femme est retournée travailler, et je suis resté seul avec la petite pendant quatre mois. Là, j'ai arrêté d'aider. C'est moi qui savais quand il manquait du lait, quand le vaccin était prévu. Aider, au fond, c'est attendre qu'on vous dise quoi faire."
+        }
+      ],
+      "question": "Qu'est-ce qui a changé pour cet homme ?",
+      "options": [
+        "Il a pris l'entière responsabilité de sa fille.",
+        "Il s'est moins occupé de sa fille.",
+        "Il a dû demander beaucoup d'aide à sa femme.",
+        "Il a repris son travail plus tôt."
+      ],
+      "answer": 0,
+      "why": "«J'ai arrêté d'aider» doesn't mean that he did less. He had to know everything himself, «C'est moi qui savais…», while helping means «attendre qu'on vous dise quoi faire». It was his wife who went back to work."
+    },
+    {
+      "id": "q22",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Julien, il faut garder vos bouchons d'oreilles à l'emballage aussi."
+        },
+        {
+          "voice": "M",
+          "text": "Près des machines, je les porte. Mais ici, je préfère les enlever."
+        },
+        {
+          "voice": "F",
+          "text": "Le bruit est presque aussi fort, pourtant."
+        },
+        {
+          "voice": "M",
+          "text": "Justement ! Si un chariot recule derrière moi, je veux l'entendre."
+        },
+        {
+          "voice": "F",
+          "text": "Vous avez raison d'y penser. Il existe des bouchons qui laissent passer les alarmes. Je vais en commander."
+        }
+      ],
+      "question": "Pourquoi Julien enlève-t-il ses bouchons ?",
+      "options": [
+        "Il craint de ne pas entendre un véhicule.",
+        "Il trouve cet endroit assez calme.",
+        "Il veut parler avec ses collègues.",
+        "Il a mal aux oreilles quand il les porte longtemps."
+      ],
+      "answer": 0,
+      "why": "He explains «Si un chariot recule derrière moi, je veux l'entendre». He agrees that the place is noisy: «Justement !». He doesn't speak of pain or of conversations."
+    },
+    {
+      "id": "q23",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Avec mes élèves, je commence toujours par la photo d'un requin dans une rue inondée. Tous cherchent le défaut : une ombre, une vague bizarre. Ils y passent dix minutes, et la moitié se trompe. Alors, je leur dis de fermer la photo et de chercher qui l'a publiée en premier, et quand. En trente secondes, ils retrouvent la même image, mais dans une autre ville, cinq ans plus tôt."
+        }
+      ],
+      "question": "Qu'est-ce que cette enseignante apprend à ses élèves ?",
+      "options": [
+        "À chercher l'origine d'une image",
+        "À repérer les défauts d'une image",
+        "À fabriquer de fausses images",
+        "À ne plus s'informer par l'image"
+      ],
+      "answer": 0,
+      "why": "She tells them to look for «qui l'a publiée en premier, et quand». Hunting for a fault is what the pupils do by themselves, and with that method «la moitié se trompe»."
+    },
+    {
+      "id": "q24",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Dans cette gare de Nantes, les pigeons ne craignaient plus rien, ni les filets, ni les pics sur les poutres. Depuis janvier, une dresseuse vient deux matins par semaine avec Ulysse, un faucon de six ans. Il ne tue aucun pigeon : il a mangé avant de venir. Il fait trois tours sous le toit, et la place est vide. Seul inconvénient : quand Ulysse est en vacances, les pigeons le savent dès le lendemain."
+        }
+      ],
+      "question": "Quel est le rôle du faucon dans cette gare ?",
+      "options": [
+        "Faire peur aux pigeons",
+        "Tuer les pigeons les plus faibles",
+        "Manger la nourriture des pigeons",
+        "Amuser les voyageurs qui attendent"
+      ],
+      "answer": 0,
+      "why": "Ulysse flies «trois tours sous le toit, et la place est vide»: the pigeons leave when they see him. He kills none, «il ne tue aucun pigeon», since he has been fed before he comes."
+    },
+    {
+      "id": "q25",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Neuf élèves de six à douze ans dans une seule classe : apprennent-ils aussi bien qu'ailleurs ?"
+        },
+        {
+          "voice": "F",
+          "text": "Aussi bien, oui, ni plus ni moins. Pour faire une équipe de soccer, c'est plus compliqué ! Mais l'autre jour, Élise, onze ans, expliquait les fractions à un petit. Au milieu de sa phrase, elle s'est arrêtée : « Ah, c'est donc pour ça ! » Elle venait de comprendre. Chez nous, ça arrive tous les jours."
+        }
+      ],
+      "question": "Selon l'enseignante, quel est l'intérêt de cette classe ?",
+      "options": [
+        "Les grands apprennent en aidant les petits.",
+        "Les élèves ont de meilleurs résultats qu'ailleurs.",
+        "Les élèves font plus de sport ensemble.",
+        "Chaque élève travaille seul, à son rythme."
+      ],
+      "answer": 0,
+      "why": "While she explained fractions to a younger child, Élise «venait de comprendre» them herself. The results are the same as elsewhere, «ni plus ni moins», and for a team sport it is «plus compliqué»."
+    },
+    {
+      "id": "q26",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "On me demande souvent quelles activités choisir pour les vacances des enfants. Ma réponse déçoit : laissez des journées vides. Votre fils viendra vous dire qu'il s'ennuie. C'est désagréable, surtout pour vous. Tenez bon vingt minutes. Le mien a fini par construire un ascenseur pour ses petites voitures. Aucun camp ne lui aurait proposé une chose pareille, et moi non plus."
+        }
+      ],
+      "question": "Que pense cette femme de l'ennui ?",
+      "options": [
+        "Il pousse les enfants à inventer.",
+        "Il montre que l'enfant est fatigué.",
+        "Il vaut mieux l'éviter par des activités.",
+        "Il inquiète surtout les enfants."
+      ],
+      "answer": 0,
+      "why": "After a while with nothing to do, her son built «un ascenseur pour ses petites voitures», something no camp would have suggested. She advises empty days, not more activities, and says that boredom is unpleasant «surtout pour vous», the parents."
+    },
+    {
+      "id": "q27",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Refuser un locataire à cause de son chat, c'est courant, et c'est indéfendable. Des gens abandonnent leur animal pour signer un bail."
+        },
+        {
+          "voice": "M",
+          "text": "J'ai dix logements, madame. L'an dernier, un chien a détruit un plancher. Quatre mille dollars."
+        },
+        {
+          "voice": "F",
+          "text": "Un enfant aussi peut abîmer un plancher. Vous n'interdisez pas les enfants."
+        },
+        {
+          "voice": "M",
+          "text": "Encore heureux ! Mais laissez-moi demander un dépôt, et j'accepte tous les chiens du quartier."
+        },
+        {
+          "voice": "F",
+          "text": "Un dépôt ? Ceux qui ont peu d'argent resteraient dehors."
+        },
+        {
+          "voice": "M",
+          "text": "Alors, que l'on crée un fonds commun, comme une assurance. Ce n'est pas l'animal qui me fait peur, c'est la facture."
+        },
+        {
+          "voice": "F",
+          "text": "Voilà enfin une phrase que je peux signer."
+        }
+      ],
+      "question": "Qu'est-ce qui fait vraiment hésiter le propriétaire ?",
+      "options": [
+        "Le coût des dégâts",
+        "Le bruit des animaux",
+        "La présence d'enfants",
+        "La pauvreté des locataires"
+      ],
+      "answer": 0,
+      "why": "He says it himself: «Ce n'est pas l'animal qui me fait peur, c'est la facture». A deposit or a shared fund would be enough for him. Children are the woman's comparison, and it is she who thinks of people with little money."
+    },
+    {
+      "id": "q28",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Dans deux usines du même groupe, on peut signaler ce qu'on appelle un presque-accident : une caisse qui tombe sans toucher personne, un pied qui glisse. La première usine en déclare quatre par an. La seconde, deux cents. La direction s'apprêtait à envoyer ses inspecteurs dans la seconde. Je lui ai demandé d'attendre. Nous avons compté les vrais blessés, et il y en avait trois fois plus dans la première. Là-bas, celui qui parlait d'une caisse tombée devait remplir six pages, puis s'expliquer devant son chef. On avait vite appris à regarder ailleurs. Deux cents signalements, ce ne sont pas deux cents fautes. Ce sont deux cents fois où quelqu'un a pensé que cela valait la peine de parler."
+        }
+      ],
+      "question": "Selon ce conférencier, que révèle un grand nombre de signalements ?",
+      "options": [
+        "La confiance des employés",
+        "Le mauvais état des machines",
+        "La négligence des chefs",
+        "La peur des inspecteurs"
+      ],
+      "answer": 0,
+      "why": "Each report is a time when someone «a pensé que cela valait la peine de parler». The factory with two hundred reports had far fewer injuries. In the other one, people had learned «à regarder ailleurs», because speaking brought six pages and an interview with the boss."
+    },
+    {
+      "id": "q29",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "La semaine dernière, un message annonçait la fermeture de notre maternité. Quarante mille partages en un jour. Tout était faux. Le lendemain matin, l'auteur s'est excusé, sincèrement je crois, et il a publié un démenti. Neuf cents partages. On en conclut que les gens aiment le mensonge. Je n'en suis pas sûre. Une maternité qui ferme, cela me met en colère, et la colère se partage. Une maternité qui reste ouverte, c'est un mardi comme les autres. Personne n'appelle sa sœur pour lui dire que rien n'a changé. Le faux n'a donc pas besoin d'être plus malin que le vrai. Il lui suffit d'être plus dérangeant."
+        }
+      ],
+      "question": "D'après cette chroniqueuse, pourquoi le démenti a-t-il peu circulé ?",
+      "options": [
+        "Il ne provoquait aucune émotion.",
+        "Son auteur ne semblait pas sincère.",
+        "Les gens préfèrent croire un mensonge.",
+        "Il a été publié beaucoup trop tard."
+      ],
+      "answer": 0,
+      "why": "Bad news makes people angry, «et la colère se partage», while a hospital ward that stays open is «un mardi comme les autres». She doubts that people love lies, «Je n'en suis pas sûre». The correction came «le lendemain matin», and she believes that the apology was sincere."
+    },
+    {
+      "id": "q30",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Message de la garderie municipale. Pour la rentrée de septembre, les places seront attribuées dans l'ordre suivant : d'abord, les enfants qui ont déjà un frère ou une sœur à la garderie ; ensuite, ceux qui habitent la ville ; enfin, les autres, selon la date de leur demande. Attention : les demandes de l'an dernier ne sont plus valables. Il faut en remplir une nouvelle avant le trente avril. Après cette date, aucune priorité ne s'appliquera, quelle que soit la situation de la famille. Les parents qui travaillent en ville sans y habiter font partie du troisième groupe. Les réponses partiront le quinze mai, uniquement par courriel. Il est inutile de téléphoner."
+        }
+      ],
+      "question": "Que doit faire une famille qui a déjà envoyé une demande l'an dernier ?",
+      "options": [
+        "La refaire avant la fin d'avril",
+        "Attendre la réponse du quinze mai",
+        "Prouver qu'un parent travaille en ville",
+        "Téléphoner pour confirmer sa demande"
+      ],
+      "answer": 0,
+      "why": "Last year's requests «ne sont plus valables», and a new one must be filled in «avant le trente avril». Waiting would leave the family with no request at all. Working in the city gives no advantage, and «il est inutile de téléphoner»."
+    },
+    {
+      "id": "q31",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Depuis deux ans, un autobus relie sept villages de la vallée à la ville. Il roule presque vide. Le billet ne coûte pourtant qu'un euro, et les habitants disent beaucoup de bien du service. La Région a d'abord ajouté des départs le matin, sans effet. Une étudiante a alors interrogé des gens qui faisaient le même trajet en voiture. Le dernier retour part à dix-sept heures quinze. Or, il suffit qu'une fois par semaine une réunion se prolonge, ou qu'un enfant ait un match, pour que l'on garde sa voiture. Et une fois qu'elle est payée, autant s'en servir tous les jours. La Région étudie maintenant un taxi du soir, réservé aux abonnés. Elle prévoit qu'il servira très peu. Cela ne veut pas dire qu'il sera inutile."
+        }
+      ],
+      "question": "Pourquoi les habitants ne prennent-ils pas cet autobus ?",
+      "options": [
+        "Ils rentrent parfois plus tard.",
+        "Ils trouvent que le billet coûte trop cher.",
+        "Ils manquent de départs le matin.",
+        "Ils ignorent que ce service existe."
+      ],
+      "answer": 0,
+      "why": "The last bus home leaves at a quarter past five, and one late meeting a week is enough «pour que l'on garde sa voiture». The ticket costs «qu'un euro», the extra morning buses changed nothing, and people speak well of the service, so they know about it."
+    },
+    {
+      "id": "q32",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Vous avez mis une clochette au cou de cent vingt chats. Les oiseaux de nos jardins sont sauvés ?"
+        },
+        {
+          "voice": "F",
+          "text": "Un peu. Ces chats en ont rapporté un tiers de moins à la maison."
+        },
+        {
+          "voice": "M",
+          "text": "C'est encourageant."
+        },
+        {
+          "voice": "F",
+          "text": "Attendez. Nous leur avons aussi fixé de petites caméras. Or, un chat ne rapporte qu'une proie sur quatre. Il mange les autres, ou il les laisse sous une haie. Depuis trente ans, tout le monde comptait ce que les propriétaires trouvaient devant leur porte."
+        },
+        {
+          "voice": "M",
+          "text": "La clochette ne sert donc à rien ?"
+        },
+        {
+          "voice": "F",
+          "text": "Je n'ai pas dit cela : la baisse se voit aussi sur les images. Ce que je ne peux plus vous dire, c'est combien d'oiseaux meurent dans nos villes. Je sais seulement que nous avions compté trop bas."
+        }
+      ],
+      "question": "Qu'est-ce que les caméras ont montré ?",
+      "options": [
+        "On avait compté trop peu de victimes.",
+        "La clochette n'a aucun effet sur les chats.",
+        "Les propriétaires cachaient les oiseaux trouvés.",
+        "Les chats rapportent toutes leurs proies."
+      ],
+      "answer": 0,
+      "why": "A cat brings home only «une proie sur quatre», so the old counts were «trop bas». The bell does help: «la baisse se voit aussi sur les images». The owners hid nothing; they counted what they found at the door."
+    },
+    {
+      "id": "q33",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Huit cent mille personnes écoutent vos résumés de l'actualité. Vous n'avez pourtant ni carte de presse, ni rédaction."
+        },
+        {
+          "voice": "F",
+          "text": "Et je donne mes sources sous chaque vidéo. Combien de vos collègues en font autant ?"
+        },
+        {
+          "voice": "M",
+          "text": "Pas assez, je vous l'accorde. Mais quand vous vous trompez, qui vous corrige ?"
+        },
+        {
+          "voice": "F",
+          "text": "Mille personnes, en dix minutes."
+        },
+        {
+          "voice": "M",
+          "text": "Mille personnes vous corrigent aussi quand vous avez raison. Chez nous, une collègue relit avant la publication. Après, le mal est fait."
+        },
+        {
+          "voice": "F",
+          "text": "Alors, venez relire mes textes. Je vous invite, et je vous paie."
+        },
+        {
+          "voice": "M",
+          "text": "Vous savez que je vais être tenté ?"
+        },
+        {
+          "voice": "F",
+          "text": "Je l'espère bien. Je n'ai jamais prétendu qu'il fallait travailler seule."
+        }
+      ],
+      "question": "Que reproche surtout le journaliste à cette vidéaste ?",
+      "options": [
+        "Personne ne relit ses textes à l'avance.",
+        "Elle ne dit jamais d'où viennent ses informations.",
+        "Elle refuse les critiques de son public.",
+        "Elle gagne trop d'argent avec ses vidéos."
+      ],
+      "answer": 0,
+      "why": "In his newsroom «une collègue relit avant la publication», and afterwards «le mal est fait». She gives her sources «sous chaque vidéo», and he admits that his own colleagues don't do it enough. Her public corrects her within minutes, so she does hear criticism."
+    },
+    {
+      "id": "q34",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Le rapport sur l'accident du silo de Valbrune a été remis hier. L'ouvrier, un homme de vingt-trois ans, est entré seul dans le silo, sans harnais. La consigne affichée sur la porte était claire : jamais seul, jamais sans être attaché. Il l'avait même signée. L'entreprise s'appuie sur cette signature pour affirmer qu'elle a fait son devoir. Les enquêteurs ne contestent pas le document. Ils notent toutefois que l'équipe de nuit se composait d'un seul homme, et que les harnais étaient rangés dans un bâtiment fermé à clé dès dix-huit heures. Le silo, lui, devait être débloqué avant le matin. Le jeune homme s'en est sorti. À la dernière page, le rapport recommande de revoir, dans toute l'entreprise, les règles que personne ne peut suivre."
+        }
+      ],
+      "question": "Que suggère ce rapport au sujet de la consigne ?",
+      "options": [
+        "Elle était impossible à respecter.",
+        "Elle n'était pas assez claire.",
+        "L'ouvrier ne l'avait jamais lue.",
+        "L'entreprise avait oublié de l'afficher."
+      ],
+      "answer": 0,
+      "why": "The rule said never alone and never without a harness, but the night team was «un seul homme» and the harnesses were «dans un bâtiment fermé à clé». The last page speaks of rules «que personne ne peut suivre». The rule was clear, on the door, and signed by the worker."
+    },
+    {
+      "id": "q35",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Les grands-parents gardent de plus en plus leurs petits-enfants. C'est une belle histoire de famille, non ?"
+        },
+        {
+          "voice": "F",
+          "text": "Souvent, oui. Huit sur dix nous disent qu'ils en sont heureux, et je les crois."
+        },
+        {
+          "voice": "M",
+          "text": "Mais ?"
+        },
+        {
+          "voice": "F",
+          "text": "Mais nous leur avons posé une seconde question : pourriez-vous refuser ? Là, long silence. Leur fille a repris le travail, et la garderie n'a pas de place. Une femme m'a confié qu'elle adorait ses mardis avec son petit-fils, et qu'elle avait annulé deux rendez-vous chez le cardiologue. Les deux dans la même phrase. Je ne demande pas qu'on plaigne ces gens. Je voudrais seulement que l'on cesse d'appeler tradition ce qui est d'abord une réponse à un manque."
+        }
+      ],
+      "question": "Que veut faire comprendre cette sociologue ?",
+      "options": [
+        "Ces grands-parents remplacent un service qui manque.",
+        "Ces grands-parents sont malheureux de garder les enfants.",
+        "Cette tradition familiale est en train de disparaître.",
+        "Les enfants sont mieux gardés dans leur famille."
+      ],
+      "answer": 0,
+      "why": "The daughter works and «la garderie n'a pas de place», so what looks like a tradition is «d'abord une réponse à un manque». She believes the eight in ten who say that they are happy. This kind of care is growing, «de plus en plus», not disappearing."
+    },
+    {
+      "id": "q36",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "J'avais quitté Lyon pour le silence. La première nuit, à la campagne, je n'ai pas fermé l'œil : un renard, la pluie sur la tôle, un tracteur à cinq heures. J'ai failli écrire au maire. Puis un voisin est venu m'apporter des pommes de terre. Il m'a demandé si j'allais rester plus longtemps que le précédent, celui qui voulait faire taire les grenouilles. J'ai ri, un peu tard. Ce que j'étais venu chercher, ce n'était pas la campagne. C'était l'image que j'en avais en ville, avec le son coupé. Aujourd'hui, c'est le matin où le tracteur ne passe pas que je me réveille. Je regarde par la fenêtre, et je me demande si Gérard est malade."
+        }
+      ],
+      "question": "Qu'est-ce que cet homme a compris ?",
+      "options": [
+        "Il avait une fausse idée de la campagne.",
+        "La campagne devient de plus en plus bruyante.",
+        "Ses voisins ne l'accepteraient jamais.",
+        "Il dormait mieux quand il vivait à Lyon."
+      ],
+      "answer": 0,
+      "why": "He had come for «l'image que j'en avais en ville, avec le son coupé», not for the real countryside. Now the tractor no longer disturbs him: its absence wakes him. The neighbour brought him potatoes, so he was not rejected."
+    },
+    {
+      "id": "q37",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Dans ma ville, on montre aux touristes la statue d'un chien. Pendant sept ans, il aurait attendu devant la gare son maître mort à la guerre. J'ai ouvert les archives. Le chien a bel et bien existé. Il venait chaque jour à la gare, mais vers onze heures, quand le cuisinier du buffet sortait les restes. L'histoire du maître n'apparaît que neuf ans plus tard, dans un journal qui cherchait des lecteurs. Quand j'ai publié cela, on m'a accusée d'avoir tué ce chien une deuxième fois. Je comprends cette colère. Mais un animal qui n'était à personne, et que toute une gare a nourri pendant sept ans… Je ne vois pas ce que la légende y ajoute."
+        }
+      ],
+      "question": "Que pense cette historienne de ce qu'elle a découvert ?",
+      "options": [
+        "La vérité vaut bien la légende.",
+        "Il aurait mieux valu ne rien publier.",
+        "Le chien n'a sans doute jamais existé.",
+        "La statue devrait être retirée de la gare."
+      ],
+      "answer": 0,
+      "why": "A stray that «toute une gare a nourri pendant sept ans» moves her, and she doesn't see «ce que la légende y ajoute». She understands people's anger but regrets nothing. The dog «a bel et bien existé», and she never asks for the statue to go."
+    },
+    {
+      "id": "q38",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Pendant neuf ans, vous avez raconté votre fille en ligne, chaque semaine. Cent mille lecteurs ! Pourquoi arrêter en plein succès ?"
+        },
+        {
+          "voice": "F",
+          "text": "Parce qu'elle a commencé à me lire."
+        },
+        {
+          "voice": "M",
+          "text": "Elle vous a demandé d'arrêter ?"
+        },
+        {
+          "voice": "F",
+          "text": "Non. Elle est tombée sur le texte où je racontais sa peur du noir. C'est le plus tendre que j'aie écrit, et des centaines de parents m'ont remerciée. Elle a ri, puis elle m'a dit : « Ce n'était pas tout à fait comme ça. » Je me suis alors entendue lui expliquer sa propre peur."
+        },
+        {
+          "voice": "M",
+          "text": "Vous pourriez lui faire relire vos textes."
+        },
+        {
+          "voice": "F",
+          "text": "On me l'a conseillé. Mais que répond une enfant de neuf ans, quand sa mère attend un oui ? Ses souvenirs commencent. Je ne veux pas qu'elle les trouve déjà rédigés."
+        }
+      ],
+      "question": "Pourquoi cette femme a-t-elle cessé d'écrire sur sa fille ?",
+      "options": [
+        "Pour lui laisser ses propres souvenirs",
+        "Parce que sa fille le lui a demandé",
+        "À cause des critiques de ses lecteurs",
+        "Pour protéger leur adresse et leur nom"
+      ],
+      "answer": 0,
+      "why": "Her daughter remembers things differently, and the mother doesn't want her to find her memories «déjà rédigés». The girl didn't ask her to stop, «Non», the readers thanked her, and nobody speaks of names or addresses."
+    },
+    {
+      "id": "q39",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Mon employeur a installé une salle pour les parents. Des coussins, des jeux et, dans un coin, un bureau d'adulte. Quand la garderie ferme, on amène son enfant et on continue à travailler. Tout le monde a applaudi, moi la première. En mars, mon fils a eu de la fièvre. Autrefois, je serais restée à la maison, et personne n'aurait rien dit. Cette fois, ma chef m'a écrit, très gentiment, que la salle était libre. Mon fils a dormi sur un coussin orange pendant que je corrigeais un budget. Je ne soupçonne aucun calcul : on voulait vraiment nous aider. Seulement, une porte fermée, on la contourne. Une main tendue, on n'ose plus la refuser."
+        }
+      ],
+      "question": "Que laisse entendre cette femme au sujet de la salle ?",
+      "options": [
+        "Il est devenu plus difficile de s'absenter.",
+        "L'employeur l'a créée pour son propre profit.",
+        "Les enfants n'y sont pas assez surveillés.",
+        "Elle a enfin réglé le problème des enfants malades."
+      ],
+      "answer": 0,
+      "why": "Before, she would have stayed at home, «et personne n'aurait rien dit». Now that the room exists, «on n'ose plus la refuser», and she worked while her son had a fever. She rules out a selfish motive, «Je ne soupçonne aucun calcul», and the scene shows a problem, not a solution."
+    }
+  ]
+}

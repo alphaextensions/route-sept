@@ -1,0 +1,56 @@
+{
+  "id": "x08-writing",
+  "steps": [
+    {
+      "id": "w1",
+      "type": "write",
+      "task": 1,
+      "prompt": "Vous partez dix jours en voyage et vous ne pouvez pas emmener votre animal (chien, chat, oiseau, etc.). Vous écrivez un message à votre amie Karima : vous lui demandez de le garder, vous lui décrivez votre animal et ses habitudes, et vous lui proposez un moment pour venir le rencontrer.\n\nÉcrivez un message de 60 à 120 mots.",
+      "minWords": 60,
+      "maxWords": 120,
+      "checklist": [
+        "Task: I asked Karima for the favour, described my animal and its habits, and suggested a time to meet it.",
+        "Limits: my message has 60 to 120 words, counted.",
+        "Structure: I said early in the message what I need and for which dates, and I ended with thanks and a sign-off.",
+        "Register: I wrote to a friend, with «tu» all the way through, and I asked politely, for example with «pourrais-tu» or «est-ce que tu pourrais».",
+        "Language: I used the right pronouns for my animal, such as «il mange» and «tu lui donnes», and I checked that each adjective agrees.",
+        "Model answer: I compared it with my text. The course wrote it, at about the level to aim for; it is not a marked candidate answer."
+      ],
+      "modelAnswer": "Bonjour Karima,\n\nJ'espère que tu vas bien ! Je pars voir mes parents en Tunisie du 3 au 13 mai et je cherche quelqu'un pour garder mon chat. Est-ce que tu pourrais l'accueillir chez toi ?\n\nIl s'appelle Pacha, il a six ans et il est très calme. Il mange deux fois par jour et il dort presque tout l'après-midi. Le soir, par contre, il aime qu'on joue un peu avec lui. Il a peur de l'aspirateur, mais il adore les enfants.\n\nSi tu es d'accord, viens prendre un café samedi vers 15 heures : tu pourras faire sa connaissance. Bien sûr, j'achèterai sa nourriture.\n\nMerci d'avance et à bientôt,\nNour"
+    },
+    {
+      "id": "w2",
+      "type": "write",
+      "task": 2,
+      "prompt": "Vous vous êtes occupé(e) d'un ou de plusieurs enfants pendant une journée ou une fin de semaine (vos enfants, ceux d'un ami, ceux de votre famille, etc.). Vous écrivez un article pour le site d'une association de familles : vous racontez cette expérience, vous dites ce que vous en avez pensé et vous donnez des conseils aux lecteurs.\n\nÉcrivez un article de 120 à 150 mots.",
+      "minWords": 120,
+      "maxWords": 150,
+      "checklist": [
+        "Task: I told what happened with the children, said what I thought of it, and gave readers at least one piece of advice.",
+        "Limits: my article has 120 to 150 words, counted.",
+        "Structure: I gave my article a title, said early who the children were and when it was, and kept one subject for each paragraph.",
+        "Connectors: I put the story in order with words such as «d'abord», «puis» or «le soir», and gave reasons with «parce que» or «car».",
+        "Register and language: I spoke to my readers with «vous», and used the passé composé for events and the imparfait for feelings and descriptions.",
+        "Model answer: I compared it with my text. The course wrote it, at about the level to aim for; it is not a marked candidate answer."
+      ],
+      "modelAnswer": "Deux jours avec trois petits\n\nLe mois dernier, ma sœur devait partir à Ottawa, et j'ai gardé ses trois enfants pendant une fin de semaine. Je n'ai pas d'enfants : j'étais fier, et un peu inquiet.\n\nJ'avais tout prévu : un musée, un film, une recette. Mais samedi matin, le plus jeune avait mal dormi et personne ne voulait mettre son manteau. Nous sommes donc restés à la maison. Ils ont construit une cabane avec des draps, puis nous avons mangé dessous. Le soir, j'étais épuisé, mais je n'avais pas ri comme ça depuis longtemps.\n\nJ'ai compris que les enfants n'ont pas besoin d'un programme. Ils veulent surtout qu'on joue avec eux.\n\nSi on vous confie des enfants, demandez aux parents leurs habitudes, surtout pour le coucher. Prévoyez une seule activité par jour, et gardez un peu d'énergie pour la vaisselle !"
+    },
+    {
+      "id": "w3",
+      "type": "write",
+      "task": 3,
+      "prompt": "Informer les jeunes sur les réseaux sociaux ?\n\nDocument 1\nEnseignante dans une école secondaire de Gatineau, Yasmine Haddad constate que ses élèves n'ouvrent jamais un journal. « Ils apprennent tout par de petites vidéos, le vrai comme le faux », s'inquiète-t-elle. Plutôt que de leur répéter que c'est mal, elle voudrait que les journalistes publient, eux aussi, sur ces plateformes : des vidéos courtes, drôles si possible, mais vérifiées. Une radio de la région l'a fait pendant les dernières élections, et toute sa classe en parlait le lendemain. « Si les gens sérieux laissent la place vide, conclut-elle, d'autres la prendront. »\n\nDocument 2\nAncien journaliste à Winnipeg, Étienne Morel souhaite lui aussi que les adolescents soient bien informés. Il a même tourné des vidéos pour eux. « Elles marchaient bien, puis la plateforme a changé ses réglages, et plus personne ne les a vues », raconte-t-il. Selon lui, on ne construit pas sa maison sur le terrain d'un autre. Mieux vaut donner aux jeunes l'habitude d'aller chercher l'information à sa source. Il propose que chaque école offre à ses élèves un abonnement gratuit à un journal, et que l'on en discute une heure par semaine en classe.\n\nFaut-il, selon vous, utiliser les réseaux sociaux pour informer les jeunes ?\n\nRédigez un texte de 120 à 180 mots, en deux parties.\nPremière partie : présentez les deux opinions avec vos propres mots (40 à 60 mots).\nDeuxième partie : donnez votre position sur le sujet (80 à 120 mots).",
+      "minWords": 120,
+      "maxWords": 180,
+      "checklist": [
+        "Task: in my first part I said what the two people agree on, then how their solutions differ, and nothing of what I think.",
+        "Limits: I counted each part, 40 to 60 words and then 80 to 120.",
+        "Structure: my second part has a clear position, two different reasons and an example of my own.",
+        "Connectors and register: I showed the shared aim and the difference with words such as «tous deux», «tandis que» or «en revanche», in a neutral, written style.",
+        "Language: I copied no sentence from the documents, and I checked the verbs after «vouloir que» and «il faut que», which take the subjunctive.",
+        "Model answer: I compared it with my text. The course wrote it, at about the level to aim for; it is not a marked candidate answer."
+      ],
+      "modelAnswer": "Yasmine Haddad et Étienne Morel veulent tous deux que les adolescents reçoivent une information fiable, mais ils ne choisissent pas le même chemin. L'enseignante souhaite que les médias aillent vers les jeunes, sur leurs applications préférées. L'ancien journaliste, en revanche, se méfie de ces entreprises et préfère apprendre aux élèves à lire la presse.\n\nÀ mon avis, il faut utiliser les réseaux sociaux, mais seulement comme une porte d'entrée. D'abord, les jeunes y passent beaucoup de temps, et il est difficile de les intéresser ailleurs. Mon neveu, par exemple, s'est intéressé au manque d'eau dans le monde grâce à une courte vidéo, puis il m'a posé des questions pendant tout le repas. Cependant, une minute ne suffit pas pour comprendre un sujet compliqué. Il faudrait donc que chaque vidéo renvoie à un article complet. De plus, l'école doit expliquer comment vérifier une information, car aucune application ne le fera à sa place. Ainsi, les deux solutions se complètent : la première attire l'attention, la seconde forme l'esprit critique."
+    }
+  ]
+}
