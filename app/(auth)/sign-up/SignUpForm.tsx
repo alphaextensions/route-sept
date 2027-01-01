@@ -7,6 +7,7 @@ import { FormError } from "@/components/FormError";
 import { useFormState } from "@/components/useFormState";
 import { EmailField } from "../EmailField";
 import { Sent } from "../Sent";
+import { WhyAccount } from "../WhyAccount";
 import type { SignInState } from "../sign-in/actions";
 import { signUp } from "./actions";
 
@@ -32,6 +33,7 @@ export function SignUpForm({ next }: { next: string }) {
     <>
       <h1>Create an account</h1>
       <p>Save your results and continue on any device. It’s free. Fill in both fields.</p>
+      <WhyAccount next={next} />
       <form {...form} className="flex flex-col gap-4">
         <input type="hidden" name="next" value={next} />
         <EmailField email={state.email} onChange={(event) => setEmail(event.target.value)} error={state.field === "email" ? state.error : undefined} />
@@ -40,6 +42,17 @@ export function SignUpForm({ next }: { next: string }) {
         <button type="submit" disabled={pending} className="btn mt-1">
           {pending ? "Sending…" : "Create my account"}
         </button>
+        <p className="text-sm">
+          By creating an account you agree to the{" "}
+          <Link href="/terms" className="link">
+            terms of use
+          </Link>
+          . The{" "}
+          <Link href="/privacy" className="link">
+            privacy policy
+          </Link>{" "}
+          says what we store about you.
+        </p>
       </form>
       <p className="border-t-2 border-line pt-4">
         Have an account already?{" "}
