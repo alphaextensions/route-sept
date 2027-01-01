@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
+import { SIGN_IN_BY_LINK } from "@/lib/sign-in-by-link";
 import { checkAccessibility } from "./helpers/accessibility";
-import { emailedLink, enterPassword, newEmail, newPassword, pressLink, requestLink, signIn, signUp } from "./helpers/sign-in";
+import { emailedLink, enterPassword, newEmail, newPassword, pressLink, requestLink, resetLink, signIn, signUp } from "./helpers/sign-in";
 
 const main = (page: Page) => page.getByRole("main");
 const button = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
@@ -126,7 +127,7 @@ test("changing the password on the account page asks for the current one and sig
   await expect(phone).toHaveURL("/progress");
 
   await page.goto("/account");
-  await expect(main(page)).toContainText("your password, or with a link that we email you");
+  await expect(main(page)).toContainText(SIGN_IN_BY_LINK ? "your password, or with a link that we email you" : "and your password.");
   await page.getByRole("link", { name: "Change your password" }).click();
   await expect(heading(page, "Change your password")).toBeVisible();
   await checkAccessibility(page, "changing the password");
@@ -179,7 +180,7 @@ test("sign-up, sign-in and the forgotten password answer the same with and witho
   for (const [path, press, password] of [
     ["/sign-in", "Sign in", "not-the-password-1"], ["/forgot-password", "Email me a link", undefined],
     // Each of these at once, which Supabase itself refuses for an account only.
-    ["/sign-in", "Email me a sign-in link instead", undefined], ["/forgot-password", "Email me a link", undefined], ["/sign-up", "Create my account", newPassword()],
+    ...(SIGN_IN_BY_LINK ? ([["/sign-in", "Email me a sign-in link instead", undefined]] as const) : []), ["/forgot-password", "Email me a link", undefined], ["/sign-up", "Create my account", newPassword()],
   ] as const) {
     const [one, other] = [await answer(path, press, known, password), await answer(path, press, unknown, password)];
     expect(one.text, path).toBe(other.text);
@@ -234,7 +235,7 @@ test("a learner who always used links signs up with a password, opens the link o
   await phone.context().close();
 });
 
-test("after ten wrong passwords here the right one is refused too, and a link still signs in", async ({ page }) => {
+test("after ten wrong passwords here the right one is refused too, and the page for a forgotten one is the way in", async ({ page }) => {
   test.slow();
   const [email, password] = [newEmail(), newPassword()];
   await join(page, email, password);
@@ -253,9 +254,13 @@ test("after ten wrong passwords here the right one is refused too, and a link st
   await page.getByLabel("Password").fill(password);
   await button(page, "Sign in").click();
   await expect(alert).toContainText("Too many wrong passwords.");
-  await button(page, "Email me a sign-in link instead").click();
-  await expect(heading(page, "Check your email")).toBeVisible();
-  await pressLink(page, await emailedLink(page, email));
+  await expect(alert).toContainText("Forgot your password?");
+  await betweenMails(page);
+  await main(page).getByRole("link", { name: "Forgot your password?" }).click();
+  await expect(heading(page, "Forgot your password?")).toBeVisible();
+  await pressLink(page, await resetLink(page, email));
+  await page.getByLabel("New password").fill(newPassword());
+  await button(page, "Save my password").click();
   await expect(page).toHaveURL("/today");
 });
 
@@ -346,12 +351,12 @@ test("a password in Japanese that is too long is called so while typing, at its 
   await expect(page.locator("#password-hint")).not.toContainText("too long");
 });
 
-test("a new password that is saved but can't sign in yet: the sign-in page says so and offers both ways", async ({ page }) => {
+test("a new password that is saved but can't sign in yet: the sign-in page says so and names the other way", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/sign-in?saved=1&next=%2Fprogress");
   await expect(heading(page, "Sign in")).toBeVisible();
   await expect(main(page).getByRole("alert")).toContainText("Your new password is saved");
-  await expect(button(page, "Email me a sign-in link instead")).toBeVisible();
+  await expect(main(page).getByRole("alert")).toContainText("press “Forgot your password?”");
   await checkAccessibility(page, "a saved password that can't sign in yet");
   await page.screenshot({ path: `${process.env.SHOT ?? test.info().outputPath()}/saved.png` });
 });
@@ -372,7 +377,6 @@ test.describe("on a phone", () => {
     await expect(main(page).getByRole("alert")).toContainText("one of the first passwords");
     await checkAccessibility(page, "sign-up with an error");
 
-    await requestLink(page, newEmail());
     const email = newEmail();
     await requestLink(page, email);
     await pressLink(page, await emailedLink(page, email));

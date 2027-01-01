@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SIGN_IN_BY_LINK } from "@/lib/sign-in-by-link";
 import { signOut } from "@/app/progress/actions";
 import { getSettings } from "@/lib/account/service";
 import { isStaff } from "@/lib/admin/staff";
@@ -68,8 +69,11 @@ export default async function AccountPage({ searchParams }: PageProps<"/account"
           Signing in
         </h2>
         <p className="max-w-full break-words">
-          You sign in with <strong>{user.email}</strong> and {password ? "your password, or with a link that we email you" : "a link that we email you. You have no password yet"}. You can be
-          signed in on several devices.
+          You sign in with <strong>{user.email}</strong> and{" "}
+          {SIGN_IN_BY_LINK
+            ? password ? "your password, or with a link that we email you." : "a link that we email you. You have no password yet."
+            : password ? "your password." : "a password. You have no password yet, so choose one before you sign out."}{" "}
+          You can be signed in on several devices.
         </p>
         {saved === "saved" && <PasswordSaved />}
         <Link href={PASSWORD_PATH} prefetch={false} className="btn btn-quiet max-sm:w-full">

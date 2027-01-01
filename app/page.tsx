@@ -46,7 +46,7 @@ const inside = [
   },
   {
     title: "Pick up your results anywhere",
-    text: "Take the test on your laptop and read your mistakes on your phone. You sign in with your email and a password, or with a link we email you.",
+    text: "Take the test on your laptop and read your mistakes on your phone. You sign in with your email and a password.",
     Demo: DevicesDemo,
   },
 ];

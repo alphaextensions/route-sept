@@ -7,6 +7,7 @@ import { env } from "@/lib/env";
 import { evenly } from "@/lib/evenly";
 import { logFault } from "@/lib/log";
 import { choosePath, PASSWORD_PATH } from "@/lib/password-path";
+import { SIGN_IN_BY_LINK } from "@/lib/sign-in-by-link";
 import { takeLink, type LinkKind } from "@/lib/sign-in-limit";
 
 export const NO_EMAIL = "Please enter your email address.";
@@ -16,7 +17,7 @@ const WAIT = "Please wait one minute before you ask for another link. If we sent
 const TOO_MANY = "Too many links were requested. Try again in one hour. A link we already sent may still work: check your inbox and spam folder.";
 
 /** The links that sign in are counted apart (lib/sign-in-limit.ts), so one of them may still be had. */
-const TOO_MANY_RESETS = `${TOO_MANY} You can also try a sign-in link instead.`;
+const TOO_MANY_RESETS = SIGN_IN_BY_LINK ? `${TOO_MANY} You can also try a sign-in link instead.` : TOO_MANY;
 
 /** No mail address is longer. Anyone can send a form, so what is longer isn't looked at. */
 const LONGEST = 254;

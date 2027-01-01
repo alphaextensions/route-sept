@@ -1,8 +1,8 @@
-import { execFileSync } from "node:child_process";
 import { expect, test, type Page } from "@playwright/test";
 import { checkAccessibility } from "./helpers/accessibility";
 import { markOfAccount, moveAccount } from "./helpers/database";
-import { emailedLink, enterPassword, newEmail, newPassword, openLink, requestLink, signIn, signUp, pressLink } from "./helpers/sign-in";
+import { SIGN_IN_BY_LINK } from "@/lib/sign-in-by-link";
+import { askSupabase, emailedLink, enterPassword, newEmail, newPassword, openLink, requestLink, resetLink, signIn, signUp, pressLink } from "./helpers/sign-in";
 
 const yourProgress = (page: Page) => page.getByRole("heading", { name: "Your progress" });
 
@@ -20,7 +20,7 @@ test("signs in by email link and lands on next", async ({ page }) => {
   expect((await confirmed).headers()["cache-control"]).toContain("no-store");
   // The first time, it asks for a password before anything else, and goes on without one too.
   await expect(page).toHaveURL(`/account/password?next=${encodeURIComponent("/progress?tab=2&from=email")}`);
-  await page.getByRole("link", { name: "Not now: I’ll sign in with emailed links" }).click();
+  await page.getByRole("link", { name: /^Not now/ }).click();
   await expect(page).toHaveURL("/progress?tab=2&from=email");
   await expect(yourProgress(page)).toBeVisible();
   await expect(page.getByText(email)).toBeVisible();
@@ -68,16 +68,64 @@ test('a used or expired link shows "This link did not work" and a "Send a new li
   await other.context().close();
 });
 
-test("a new link can be sent from the expired page, and keeps next", async ({ page }) => {
+test("a new link can be sent from the expired page, also before the address was ever confirmed, and keeps next", async ({ page }) => {
   const email = newEmail();
+  await signUp(page, email, newPassword());
+  await page.waitForTimeout(5_500);
   const from = "http://localhost:3100/auth/callback?next=%2Fprogress%3Ftab%3D2";
   await openLink(page, `/auth/callback?token_hash=nonsense&type=email&from=${encodeURIComponent(from)}`);
   await expect(page.getByRole("heading", { name: "This link did not work" })).toBeVisible();
-  await page.getByLabel("Email").fill(email);
-  await page.getByRole("button", { name: "Send a new link" }).click();
-  await expect(page.getByRole("heading", { name: "Check your email" })).toBeVisible();
-  await openLink(page, await emailedLink(page, email));
+  const link = SIGN_IN_BY_LINK ? null : await resetLink(page, email, "Send a new link");
+  test.skip(link === null, "with SIGN_IN_BY_LINK on, this page mails a sign-in link");
+  await pressLink(page, link!);
+  await expect(page.getByRole("heading", { name: "Choose a password" })).toBeVisible();
+  await page.getByLabel("Password").fill(newPassword());
+  await page.getByRole("button", { name: "Save my password" }).click();
   await expect(page).toHaveURL("/progress?tab=2");
+});
+
+test("the sign-in page offers no sign-in link, and its action refuses one that is asked for all the same", async ({ page }) => {
+  test.skip(SIGN_IN_BY_LINK, "SIGN_IN_BY_LINK is on");
+  const email = newEmail();
+  await page.goto("/sign-in");
+  await expect(page.getByRole("button", { name: /link/ })).toHaveCount(0);
+  await page.getByLabel("Email").fill(email);
+  // As the button did, put back by hand.
+  await page.locator("form").filter({ has: page.getByLabel("Password") }).evaluate((form) => form.insertAdjacentHTML("beforeend", '<button name="way" value="link" formnovalidate>Link</button>'));
+  await page.getByRole("button", { name: "Link", exact: true }).click();
+  await expect(page.getByRole("main").getByRole("alert")).toContainText("We don’t send sign-in links now.");
+  const { messages } = await (await page.request.get("http://127.0.0.1:54324/api/v1/search", { params: { query: `to:${email}` } })).json();
+  expect(messages).toEqual([]);
+});
+
+test("the sign-in page mails a link, which keeps next", async ({ page }) => {
+  test.skip(!SIGN_IN_BY_LINK, "the owner turned this off: SIGN_IN_BY_LINK in lib/sign-in-by-link.ts");
+  const email = newEmail();
+  await page.goto("/sign-in?next=%2Fprogress");
+  await page.getByLabel("Email").fill(email);
+  await page.getByRole("button", { name: "Email me a sign-in link" }).click();
+  await expect(page.getByRole("heading", { name: "Check your email" })).toBeFocused();
+  await openLink(page, await emailedLink(page, email));
+  await expect(page).toHaveURL("/progress");
+});
+
+test("a learner who always used links, and has no password, gets in with the page for a forgotten one", async ({ page }) => {
+  const [email, password] = [newEmail(), newPassword()];
+  await signIn(page, email);
+  await page.context().clearCookies();
+  await page.waitForTimeout(5_500);
+  await page.goto("/sign-in?next=%2Fprogress");
+  if (!SIGN_IN_BY_LINK) await expect(page.getByRole("main")).toContainText("No password yet? If you have an account, press “Forgot your password?” to choose one.");
+  await page.getByRole("link", { name: "Forgot your password?" }).click();
+  await expect(page.getByRole("heading", { name: "Forgot your password?" })).toBeVisible();
+  await pressLink(page, await resetLink(page, email));
+  await expect(page.getByRole("heading", { name: "Choose a password" })).toBeVisible();
+  await page.getByLabel("Password").fill(password);
+  await page.getByRole("button", { name: "Save my password" }).click();
+  await expect(page).toHaveURL("/progress");
+  await page.context().clearCookies();
+  await enterPassword(page, email, password);
+  await expect(page).toHaveURL("/progress");
 });
 
 /** The link that Supabase's standard email would hold for this mail. Supabase checks it, then sends the browser on. */
@@ -118,16 +166,10 @@ test("Supabase's standard link signs in too, the first time and later, in any br
 /** Signed out, the download leads to the sign-in page. */
 const download = async (who: Page) => (await who.request.get("/api/account/export", { maxRedirects: 0 })).status();
 
-/** Asks Supabase itself, as anyone can with the publishable key. */
-const supabase = (page: Page) => {
-  const key = /^PUBLISHABLE_KEY="(.*)"$/m.exec(execFileSync("npx", ["--no-install", "supabase", "status", "-o", "env"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }))![1];
-  return (path: string, data: object) => page.request.post(`http://127.0.0.1:54321/auth/v1/${path}`, { headers: { apikey: key }, data });
-};
-
 test("whoever registered the address first, without its mailbox, never gets in, and only sessions from emailed links are taken", async ({ page, browser }) => {
   test.slow();
   const email = newEmail();
-  const auth = supabase(page);
+  const auth = (path: string, data: object) => askSupabase(page, path, data);
   const password = newPassword();
   const session = await (await auth("signup", { email, password })).json();
   expect(session.access_token).toBeUndefined();
@@ -182,7 +224,7 @@ test("whoever moved their own account to an address is out once its owner signs 
   expect(await download(attacker)).toBe(303);
   expect(await download(page)).toBe(200);
   expect(markOfAccount(email)).not.toBe(mark);
-  await page.getByRole("link", { name: "Not now: I’ll sign in with emailed links" }).click();
+  await page.getByRole("link", { name: /^Not now/ }).click();
   await expect(page).toHaveURL("/progress");
   await attacker.context().close();
 });
@@ -208,7 +250,8 @@ test("a callback address with no token shows the expired page", async ({ page })
 
 test("next=https://evil.example is ignored and lands on /today", async ({ page }) => {
   const email = newEmail();
-  await signIn(page, email, "https://evil.example");
+  await signUp(page, email, newPassword(), "https://evil.example");
+  await pressLink(page, await emailedLink(page, email));
   await expect(page).toHaveURL("/today");
 });
 
@@ -229,7 +272,7 @@ test("a signed-out visit to /progress redirects to /sign-in", async ({ page }) =
 
 test("a next that is not an address still shows the form", async ({ page }) => {
   await page.goto("/sign-in?next=//");
-  await expect(page.getByRole("button", { name: "Email me a sign-in link" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Sign in", exact: true })).toBeVisible();
 });
 
 test("an address the server rejects is marked on the field", async ({ page }) => {
@@ -237,12 +280,14 @@ test("an address the server rejects is marked on the field", async ({ page }) =>
   await expect(page.getByLabel("Email")).not.toHaveAttribute("aria-invalid");
   // The browser accepts this; the server does not.
   await page.getByLabel("Email").fill("learner@localhost");
-  await page.getByRole("button", { name: "Email me a sign-in link" }).click();
+  await page.getByLabel("Password").fill(newPassword());
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
   await expect(page.getByLabel("Email")).toHaveAttribute("aria-invalid", "true");
   await expect(page.getByRole("main").getByRole("alert")).toHaveText("Please enter your email address.");
 });
 
 test("the first answer is the same for a new address and one with an account", async ({ page }) => {
+  test.skip(!SIGN_IN_BY_LINK, "about the button that SIGN_IN_BY_LINK turned off; passwords.spec.ts asks the same of every other form");
   const existing = newEmail();
   await signIn(page, existing);
   await page.context().clearCookies();
@@ -277,8 +322,8 @@ test("controls are at least 44 px high", async ({ page }) => {
 
   await page.goto("/sign-in");
   await tallEnough(page.getByLabel("Email"));
-  await tallEnough(page.getByRole("button", { name: "Email me a sign-in link" }));
-  await requestLink(page, newEmail());
+  await tallEnough(page.getByRole("button", { name: "Sign in", exact: true }));
+  await signUp(page, newEmail(), newPassword());
   await expect(page.getByRole("heading", { name: "Check your email" })).toBeFocused();
   await tallEnough(page.getByRole("link", { name: "Use a different email" }));
   const email = newEmail();

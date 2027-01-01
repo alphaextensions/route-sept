@@ -8,6 +8,7 @@ import { evenly } from "@/lib/evenly";
 import { logFault } from "@/lib/log";
 import { safeNext } from "@/lib/next-path";
 import { passwordIn } from "@/lib/password";
+import { SIGN_IN_BY_LINK } from "@/lib/sign-in-by-link";
 import { forgetSignUp } from "@/lib/sign-up-cookie";
 import { createClient } from "@/lib/supabase/server";
 
@@ -16,6 +17,8 @@ export type SignInState = { email: string; sent?: true; error?: string; field?: 
 
 export async function sendLink(_previous: SignInState, form: FormData): Promise<SignInState> {
   const { email, valid } = emailIn(form);
+  // The page has no button for it then, but a server action can be called without one.
+  if (!SIGN_IN_BY_LINK) return { email, error: "We don’t send sign-in links now. Press “Forgot your password?” to get a link to choose a password." };
   if (!valid) return { email, error: NO_EMAIL, field: "email" };
   const error = await mailLink(email, safeNext(String(form.get("next") ?? "")));
   if (error) return { email, error };
@@ -36,11 +39,11 @@ export async function signIn(previous: SignInState, form: FormData): Promise<Sig
     // At an even pace: Supabase answers sooner when there is no such account.
     const session = await evenly(() => checkPassword(email, password, from));
     if (session === "too many") {
-      return { email, error: "Too many wrong passwords. Press “Email me a sign-in link instead”, or try again in one hour." };
+      return { email, error: "Too many wrong passwords. Press “Forgot your password?” to choose a new one, or try again in one hour." };
     }
     if (session === "wrong") {
       // The same whether the address has an account, has no password, or was never confirmed.
-      return { email, error: "The email or password is not right. Check both. No password yet? Press “Email me a sign-in link instead”.", field: "password" };
+      return { email, error: "The email or password is not right. Check both. No password yet? Press “Forgot your password?” to choose one.", field: "password" };
     }
     const { error } = await (await createClient()).auth.setSession(session);
     if (error) throw error;

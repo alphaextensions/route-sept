@@ -31,6 +31,10 @@ const { takeLink, takePasswordTry, forgetPasswordTry } = limits;
 vi.mock("@/lib/sign-in-limit", () => limits);
 vi.mock("next/headers", () => ({ headers: async () => new Headers(), cookies: async () => jar }));
 
+/** The owner's switch. Most tests here have it on, to keep what it turns off alive. */
+const offer = vi.hoisted(() => ({ on: true }));
+vi.mock("@/lib/sign-in-by-link", () => ({ get SIGN_IN_BY_LINK() { return offer.on; } }));
+
 const email = "learner@example.test";
 const send = () => {
   const form = new FormData();
@@ -41,6 +45,7 @@ const send = () => {
 let logged: ReturnType<typeof vi.spyOn>;
 beforeEach(() => {
   later = [];
+  offer.on = true;
   for (const mock of [signInWithOtp, resetPasswordForEmail, setSession, signOut]) mock.mockReset().mockResolvedValue({ error: null });
   signInWithPassword.mockReset();
   takePasswordTry.mockReset().mockResolvedValue(7);
@@ -125,7 +130,7 @@ test("a wrong password, an address without an account and one that was never con
   signInWithPassword.mockResolvedValue(session({ password_for: passwordMark("other@example.test") }));
   answers.push(await withPassword());
   expect(signOut).toHaveBeenCalledOnce();
-  expect(answers[0]).toEqual({ email, error: expect.stringMatching(/not right.*sign-in link/), field: "password" });
+  expect(answers[0]).toEqual({ email, error: expect.stringMatching(/not right.*No password yet.*Forgot your password/), field: "password" });
   for (const answer of answers) expect(answer).toEqual(answers[0]);
   expect(vi.mocked(evenly)).toHaveBeenCalledTimes(3);
   expect(setSession).not.toHaveBeenCalled();
@@ -135,9 +140,21 @@ test("a wrong password, an address without an account and one that was never con
 test("after too many wrong passwords none is checked, and the link still works", async () => {
   takePasswordTry.mockResolvedValue(null);
   const answer = await withPassword();
-  expect(answer).toEqual({ email, error: expect.stringMatching(/Too many wrong passwords.*sign-in link instead/) });
+  expect(answer).toEqual({ email, error: expect.stringMatching(/Too many wrong passwords.*Forgot your password/) });
   expect(signInWithPassword).not.toHaveBeenCalled();
   await expect(withPassword({ way: "link", password: "" })).resolves.toEqual({ email, sent: true });
+});
+
+test("with sign-in links turned off none can be asked for, past the page either, while sign-up and a forgotten password still mail theirs", async () => {
+  offer.on = false;
+  const refusal = { email, error: expect.stringContaining("We don’t send sign-in links now. Press “Forgot your password?”") };
+  for (const ask of [send, () => withPassword({ way: "link", password: "" }), () => withPassword({ way: "link" })]) await expect(ask()).resolves.toEqual(refusal);
+  for (const call of [takeLink, signInWithOtp, signInWithPassword, jar.set]) expect(call).not.toHaveBeenCalled();
+  await expect(create()).resolves.toEqual({ email, sent: true });
+  expect(signInWithOtp).toHaveBeenCalledOnce();
+  await expect(forgot()).resolves.toEqual({ email, sent: true });
+  await later[0]();
+  expect(resetPasswordForEmail).toHaveBeenCalledOnce();
 });
 
 test("when Supabase can't check the password it doesn't count as wrong, and only the code is logged", async () => {

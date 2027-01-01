@@ -18,7 +18,7 @@ node scripts/with-local-env.ts npx next dev -p 3100
 
 Open http://localhost:3100. Use that port and that name: the emailed links point there. No `.env` file is needed, because `scripts/with-local-env.ts` asks the local Supabase for its keys.
 
-No mail leaves your computer. Links to confirm an address, to sign in and to choose a new password arrive at http://127.0.0.1:54324.
+No mail leaves your computer. Links to confirm an address and to choose a new password arrive at http://127.0.0.1:54324.
 
 `npm run db:stop` stops the database and keeps its data. `npm run db:reset` empties it and applies the migrations again.
 
@@ -156,13 +156,15 @@ Decide the site's address first (called `https://ADDRESS` here). Sign-in works a
    | Template | Subject | Body |
    |---|---|---|
    | Confirm signup | `Confirm your email for Route Sept` | `confirm.html` |
-   | Magic link | `Your Route Sept sign-in link` | `sign-in.html` |
+   | Magic link (when someone signs up again with an address that has an account) | `Your Route Sept sign-in link` | `sign-in.html` |
    | Reset password | `Choose your Route Sept password` | `new-password.html` |
 
    With Supabase's standard emails people get in too, but **each sign-in by link then takes the learner's password away, asks for a new one and ends their other sessions**: that link is used up before the site sees it, by mail scanners too, and what arrives doesn't prove that the mailbox is the learner's.
+
+   The sign-in page doesn't offer a sign-in link for now: `SIGN_IN_BY_LINK` in `lib/sign-in-by-link.ts` turns it back on. Learners without a password choose one with "Forgot your password?".
 5. **Site URL:** `https://ADDRESS`, with no slash at the end.
 6. **Redirect allow list:** `https://ADDRESS/**`. Without it, sign-in forgets which page the learner came from.
-7. **Email link settings** (for sign-in, confirmation and a new password alike): keep a link valid for one hour: the mails and the pages say so, and less would be unsafe: someone can use up another person's 10 links of the hour, and then the newest one in the inbox is the owner's way in. Set Supabase's wait between two mails to **30 seconds**. The site's own wait is 60 seconds and must stay the longer one: Supabase makes only an address with an account wait, so its refusal would tell who has one. To change the site's, set `LINK_WAIT_SECONDS` for the server.
+7. **Email link settings** (for confirmation and a new password alike): keep a link valid for one hour: the mails and the pages say so, and less would be unsafe: someone can use up another person's 10 links of the hour, and then the newest one in the inbox is the owner's way in. Set Supabase's wait between two mails to **30 seconds**. The site's own wait is 60 seconds and must stay the longer one: Supabase makes only an address with an account wait, so its refusal would tell who has one. To change the site's, set `LINK_WAIT_SECONDS` for the server.
 8. **Email sender:** connect your own SMTP service. Supabase's built-in one is only for trying things out. Turn off link tracking there, because the link holds a one-time token and must arrive unchanged.
 9. **Rate limits:** look at the limits for sent emails, sign-ups and sign-ins, token checks, and **token refreshes**. Requests reach Supabase from our server, so a limit per IP address can be shared by all learners. Signing up uses a token check and a password sign-in, or two token checks when the link is opened in another browser; a later sign-in uses one. So allow for a whole class that starts at once. **The limit on token refreshes matters most:** in Supabase it also covers every sign-in with a password, and each learner who is active uses one refresh an hour. Its default is 150 in five minutes, 30 of them at once, for all learners together. Raise it well above what a full class needs. When it is used up, nobody can sign in with a password, a new password is saved but asks the learner to sign in a minute later (the log says `Password saved, but it couldn’t sign in yet`), and sessions that run out aren’t renewed. The site passes on no cookie that is plainly made up, but someone who copies the form of a real one can still use refreshes up. Don't copy the local value of 1000. The site itself allows 10 links an hour for one address, 3 more for a forgotten password, and 30 for one visitor, so keep the hourly limit for sent emails well above 30, or one visitor could use it up for everyone. For passwords it allows 10 wrong ones an hour by one visitor for one address, 50 by one visitor, and 50 for one address from everywhere; after that the emailed link still works. The site's limits don't cover Supabase's own sign-in address, which anyone can call with the public key: there only Supabase's limits hold.
    **Watch the server log** for `Sign-in link not sent: over_email_send_rate_limit`. The pages don't show it, because that would tell who has an account, so learners wait for a mail that never comes when Supabase's own mail limit is used up.
@@ -178,7 +180,7 @@ Decide the site's address first (called `https://ADDRESS` here). Sign-in works a
    |---|---|---|
    | `NEXT_PUBLIC_SUPABASE_URL` | The Supabase project's URL | No, it reaches the browser |
    | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Its publishable key, `sb_publishable_…` | No, it reaches the browser |
-   | `SUPABASE_SERVICE_ROLE_KEY` | Its secret key, `sb_secret_…` | **Yes.** It skips every access rule. Mark it sensitive. After a new one, passwords go on working, but each learner's next sign-in **by link** signs out their other devices and asks for a new password once more |
+   | `SUPABASE_SERVICE_ROLE_KEY` | Its secret key, `sb_secret_…` | **Yes.** It skips every access rule. Mark it sensitive. After a new one, passwords go on working, but the next **emailed link** that a learner opens signs out their other devices and asks for a new password once more |
    | `SITE_URL` | `https://ADDRESS` of that environment, the same as Supabase's site URL | No |
 
    The two key variables have the names of Supabase's older `anon` and `service_role` keys. Don't use those: they are being retired in early 2027.
@@ -198,7 +200,7 @@ Use a real iPhone (Safari), a real Android phone (Chrome) and a laptop. Deployme
 2. While a recording plays, lock the phone. Try pause, play, back and skip on the lock screen. Pausing and carrying on is fine; the recording must never go back or start again.
 3. Unlock it. The clock must show the real time left, and the question must appear once the recording ends.
 4. Finish the test and note the result.
-5. On the laptop, open the site, choose "Your progress" and sign in with the same email. The test must be there, with the same result and the same answers.
+5. On the laptop, open the site, choose "Your progress" and sign in with the same email and password. The test must be there, with the same result and the same answers.
 6. Do steps 1 to 5 again on the Android phone.
 7. Sign in with another email and open the address of that result. It must say that the page can't be found.
 8. **The microphone, on the iPhone and on the Android phone.** Start the initial test at `/start` and go on to speaking:

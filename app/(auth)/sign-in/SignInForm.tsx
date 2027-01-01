@@ -4,7 +4,10 @@ import Link from "next/link";
 import { PasswordField } from "@/components/PasswordField";
 import { FormError } from "@/components/FormError";
 import { useFormState } from "@/components/useFormState";
+import { SIGN_IN_BY_LINK } from "@/lib/sign-in-by-link";
 import { EmailField } from "../EmailField";
+import { sendPasswordLink } from "../forgot-password/actions";
+import { ResetSent } from "../forgot-password/ResetSent";
 import { Sent } from "../Sent";
 import { sendLink, signIn, type SignInState } from "./actions";
 
@@ -17,13 +20,15 @@ const LOST = {
 
 /**
  * `broken`: a link didn't sign in, so this is about a new one. "old": it is used or too old. "fault": something went wrong on our side.
+ * Without sign-in links, the new one is for choosing a password, and signs in as well.
  * `lost`: what to say about the password then.
  * `saved`: a new password was saved, but it couldn't sign in yet.
  */
 export function SignInForm({ next, broken, lost, saved }: { next: string; broken?: "old" | "fault"; lost?: keyof typeof LOST; saved?: boolean }) {
-  const { state, pending, sending, form } = useFormState<SignInState>(broken ? sendLink : signIn, { email: "" });
+  const { state, pending, sending, form } = useFormState<SignInState>(!broken ? signIn : SIGN_IN_BY_LINK ? sendLink : sendPasswordLink, { email: "" });
   const query = `?next=${encodeURIComponent(next)}`;
 
+  if (state.sent && !SIGN_IN_BY_LINK) return <ResetSent next={next} again={`/sign-in${query}`} />;
   if (state.sent) {
     return (
       <Sent again={`/sign-in${query}`}>
@@ -42,7 +47,7 @@ export function SignInForm({ next, broken, lost, saved }: { next: string; broken
           {broken === "old"
             ? "It may be too old or already used. A link works once, for one hour."
             : "Something went wrong on our side, and your link can’t be used again."}{" "}
-          Enter your email and we’ll send a new one.
+          {SIGN_IN_BY_LINK ? "Enter your email and we’ll send a new one." : "Enter your email and we’ll send a new one. It lets you choose a password and signs you in."}
         </p>
         {broken === "fault" && lost && <p className="warning">{LOST[lost]}</p>}
         <form {...form} className="flex flex-col gap-3">
@@ -65,10 +70,10 @@ export function SignInForm({ next, broken, lost, saved }: { next: string; broken
       <h1>Sign in</h1>
       {saved && (
         <p role="alert" className="warning">
-          Your new password is saved, but we couldn’t sign you in just now. Wait one minute, then sign in with it, or get a link.
+          Your new password is saved, but we couldn’t sign you in just now. Wait one minute, then sign in with it. If that does not work, press “Forgot your password?”.
         </p>
       )}
-      <p>Fill in both fields, or only your email to get a link.</p>
+      <p>{SIGN_IN_BY_LINK ? "Fill in both fields, or only your email to get a link." : "No password yet? If you have an account, press “Forgot your password?” to choose one."}</p>
       <form {...form} className="flex flex-col gap-4">
         <input type="hidden" name="next" value={next} />
         {email}
@@ -82,10 +87,12 @@ export function SignInForm({ next, broken, lost, saved }: { next: string; broken
         <button type="submit" disabled={pending} className="btn">
           {sending === "" ? "Signing in…" : "Sign in"}
         </button>
-        {/* The password may stay empty for this one; the server looks at the address. */}
-        <button type="submit" name="way" value="link" formNoValidate disabled={pending} className="btn btn-quiet">
-          {sending === "link" ? "Sending…" : "Email me a sign-in link instead"}
-        </button>
+        {SIGN_IN_BY_LINK && (
+          /* The password may stay empty for this one; the server looks at the address. */
+          <button type="submit" name="way" value="link" formNoValidate disabled={pending} className="btn btn-quiet">
+            {sending === "link" ? "Sending…" : "Email me a sign-in link instead"}
+          </button>
+        )}
       </form>
       <p className="border-t-2 border-line pt-4">
         New here?{" "}

@@ -4,27 +4,15 @@ import Link from "next/link";
 import { FormError } from "@/components/FormError";
 import { useFormState } from "@/components/useFormState";
 import { EmailField } from "../EmailField";
-import { Sent } from "../Sent";
 import type { SignInState } from "../sign-in/actions";
 import { sendPasswordLink } from "./actions";
+import { ResetSent } from "./ResetSent";
 
 export function ForgotForm({ next }: { next: string }) {
   const { state, pending, form } = useFormState<SignInState>(sendPasswordLink, { email: "" });
   const query = `?next=${encodeURIComponent(next)}`;
 
-  if (state.sent) {
-    return (
-      <Sent again={`/forgot-password${query}`}>
-        <p>If there is an account for that address, a link to choose a new password is on its way. Open it within one hour. Your password stays as it is until then.</p>
-        <p>
-          No mail after a few minutes? Look in your spam folder. There may also be no account yet:{" "}
-          <Link href={`/sign-up${query}`} className="link">
-            create one
-          </Link>
-        </p>
-      </Sent>
-    );
-  }
+  if (state.sent) return <ResetSent next={next} again={`/forgot-password${query}`} />;
 
   return (
     <>

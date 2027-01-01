@@ -58,7 +58,7 @@ export async function choosePassword(_previous: PasswordState, form: FormData): 
     if ("fault" in result) throw Object.assign(new Error("not set"), { code: result.fault });
   } catch (error) {
     logFault("Password not changed:", error);
-    return { error: "Something went wrong. Load this page again. If you are signed out, try your new password, then your old one, or ask for a sign-in link." };
+    return { error: "Something went wrong. Load this page again. If you are signed out, try your new password, then your old one, or press “Forgot your password?” on the sign-in page." };
   }
   if (saved) redirect(savedPath(next ?? "/account"));
   redirect(next ?? "/account?password=saved#sign-in");

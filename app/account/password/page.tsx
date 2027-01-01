@@ -4,6 +4,7 @@ import { CardPage } from "@/components/CardPage";
 import { requireUser, verifiedUser } from "@/lib/auth";
 import { hasPassword, isFreshFromLink } from "@/lib/chosen-password";
 import { nextAfterPassword } from "@/lib/password-path";
+import { SIGN_IN_BY_LINK } from "@/lib/sign-in-by-link";
 import { createClient } from "@/lib/supabase/server";
 import { AskForLink, PasswordForm } from "./PasswordForm";
 
@@ -55,7 +56,7 @@ export default async function PasswordPage({ searchParams }: PageProps<"/account
       {(fresh || has) && <PasswordForm learner={id} email={email} next={next} askCurrent={!fresh} isFirst={!has} />}
       {!fresh && <AskForLink learner={id} next={next} has={has} />}
       <Link href={next ?? "/account"} prefetch={false} className="link">
-        {next === null ? "Back to your account" : has ? "Keep my password" : "Not now: I’ll sign in with emailed links"}
+        {next === null ? "Back to your account" : has ? "Keep my password" : SIGN_IN_BY_LINK ? "Not now: I’ll sign in with emailed links" : "Not now. Next time I’ll press “Forgot your password?”"}
       </Link>
     </CardPage>
   );
