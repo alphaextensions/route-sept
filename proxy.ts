@@ -8,7 +8,7 @@ import { env } from "@/lib/env";
 import { logFault } from "@/lib/log";
 import { PATH_HEADER } from "@/lib/next-path";
 import { sessionCookieOptions } from "@/lib/supabase/cookie-options";
-import { flagFor } from "@/lib/supabase/session-cookie";
+import { flagFor, madeUp } from "@/lib/supabase/session-cookie";
 
 type Renewed = { cookies: Parameters<NextResponse["cookies"]["set"]>[]; headers: [name: string, value: string][] };
 
@@ -21,6 +21,11 @@ const NOWHERE = "/not-here";
  */
 export async function proxy(request: NextRequest) {
   const renewed: Renewed = { cookies: [], headers: [] };
+  // Before anything asks for its renewal, here or on the page.
+  for (const name of madeUp(request.cookies.getAll(), env("NEXT_PUBLIC_SUPABASE_URL"))) {
+    request.cookies.delete(name);
+    renewed.cookies.push([name, "", { ...sessionCookieOptions, path: "/", maxAge: 0 }]);
+  }
   const supabase = createServerClient(
     env("NEXT_PUBLIC_SUPABASE_URL"),
     env("NEXT_PUBLIC_SUPABASE_ANON_KEY"),

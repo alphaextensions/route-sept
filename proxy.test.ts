@@ -23,8 +23,10 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-function visit(expiresAt?: number, path = "/progress?page=2") {
-  const session = { access_token: "a.b.c", refresh_token: "r", token_type: "bearer", expires_in: 3600, expires_at: expiresAt, user: { id: "u1" } };
+/** As Supabase makes them. */
+const token = () => `e30.${Buffer.from(JSON.stringify({ iss: "http://auth.test/auth/v1", sub: "6f0f1a52-4a52-4b0c-9c1e-0c6f5d1c2b3a", iat: now() - 3_700, exp: now() - 100 })).toString("base64url")}.c2ln`;
+function visit(expiresAt?: number, path = "/progress?page=2", access_token = token()) {
+  const session = { access_token, refresh_token: "abcdef123456", token_type: "bearer", expires_in: 3600, expires_at: expiresAt, user: { id: "u1" } };
   const cookie = `sb-auth-auth-token=base64-${Buffer.from(JSON.stringify(session)).toString("base64url")}`;
   return proxy(new NextRequest(`http://localhost:3100${path}`, { headers: expiresAt ? { cookie } : {} }));
 }
@@ -45,6 +47,15 @@ test("a session that has run out is renewed, for the page and for the browser", 
   expect(String(fetch.mock.calls[0][0])).toContain("/auth/v1/token?grant_type=refresh_token");
   expect(response.headers.get("set-cookie")).toContain("sb-auth-auth-token=");
   expect(response.headers.get("x-middleware-request-cookie")).toContain("sb-auth-auth-token=");
+});
+
+test("a made-up session costs the auth server nothing, and is taken away", async () => {
+  const response = await visit(1, "/", "a.b.c");
+  expect(response.status).toBe(200);
+  expect(fetch).not.toHaveBeenCalled();
+  // No page sees it, or that page would ask for the renewal.
+  expect(response.headers.get("x-middleware-request-cookie") ?? "").not.toContain("base64-");
+  expect(response.headers.getSetCookie()).toEqual([expect.stringMatching(/^sb-auth-auth-token=;.*Max-Age=0/)]);
 });
 
 test("the session is out of reach of scripts, and a flag that they can read says that there is one", async () => {
