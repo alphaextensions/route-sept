@@ -168,7 +168,7 @@ function Question({ step, number, answers, run, seed, api }: Parameters<typeof P
           <div className="grid gap-4 border-t-2 border-line py-4">
             {step.type === "listen" ? <Script lines={step.script} why={step.why} /> : <ReadingText text={step.text} why={step.why} />}
             <h3 id={id} lang={questionLang(step.question)} className="font-display text-xl font-extrabold">
-              {questionText(step.question)}
+              {questionText(step.question, true)}
             </h3>
             <OptionList
               name={id}

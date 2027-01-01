@@ -91,8 +91,8 @@ test("the reading paper: any order, kept over a reload, then the result by third
   // Its text, the right option marked as such, and why.
   const opened = main(page).getByRole("listitem").filter({ has: page.getByText("Question 2", { exact: true }) });
   const second = steps[1];
-  await expect(opened.locator("label").filter({ hasText: second.options[0] })).toContainText("Right answer");
-  await expect(opened.locator("label").filter({ hasText: second.options[1] })).toContainText("Your answer");
+  await expect(opened.getByRole("radiogroup").locator("> *").filter({ hasText: second.options[0] })).toContainText("Right answer");
+  await expect(opened.getByRole("radiogroup").locator("> *").filter({ hasText: second.options[1] })).toContainText("Your answer");
   for (const part of second.why.split(/[«»]/)) await expect(opened).toContainText(part.trim());
   await checkAccessibility(page, "the result of the reading paper");
 

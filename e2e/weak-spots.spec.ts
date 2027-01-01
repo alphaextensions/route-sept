@@ -72,7 +72,7 @@ test("from the result of a paper, with its range, to a drill of the questions th
   const result = page.getByRole("group", { name: "Not right" });
   await expect(result).toBeFocused();
   for (const part of first.why.split(/[«»]/)) await expect(result).toContainText(part.trim());
-  await expect(main(page).locator("label").filter({ hasText: first.options[0] })).toContainText("Right answer");
+  await expect(main(page).getByRole("radiogroup").locator("> *").filter({ hasText: first.options[0] })).toContainText("Right answer");
   await checkAccessibility(page, "an answer of a drill");
   await button(page, "Next question").press("Enter");
 

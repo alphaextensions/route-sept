@@ -159,7 +159,7 @@ function Reading(props: QuestionProps<Extract<DrillQuestion, { type: "read" }>>)
         <ReadingText text={question.text} why={why} />
       </div>
       <h3 id="question" lang={questionLang(question.question)} className="font-display text-xl font-extrabold">
-        {questionText(question.question)}
+        {questionText(question.question, why !== undefined)}
       </h3>
       <Answer {...props} open onAnswer={(answer) => { setWhy(answer.why); props.onAnswer(answer); }} />
     </>
