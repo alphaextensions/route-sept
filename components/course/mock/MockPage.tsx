@@ -19,7 +19,7 @@ export function MockPage({ mock, extra }: { mock: MockRow; extra: ExtraTime }) {
           take one paper at a time if you like, in any order.
         </p>
         <p>
-          Taken again, a paper has the same questions. The course has eight mock exams, so keep one for the last weeks before your exam.
+          Taken again, a paper has the same questions. The course has eight mock exams: the study plan counts three, and the others are extra practice. Keep one for the last weeks before your exam.
         </p>
         <p>
           In the exam room, the four parts come one after the other. Nothing is marked right or wrong before the end of a paper. {NO_LEVEL} After listening and reading you see a level as a range: an estimate, not an official result.

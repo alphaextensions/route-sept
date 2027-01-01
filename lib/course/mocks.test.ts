@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import type { Mock, Module } from "./content";
-import { byThird, mockRows, paperStanding, skillModules } from "./mocks";
+import { byThird, minutesOfMocks, mockRows, mockToOffer, paperStanding, plannedMocks, skillModules } from "./mocks";
 import type { Progress } from "./progress";
 
 const mock: Mock = {
@@ -51,4 +51,34 @@ test("each third points to a module of its skill, by the place in the course, an
   expect(byThird(steps, {}).map(({ next }) => next)).toEqual([null, null, null]);
   // And none of them says that most was right.
   expect(byThird(steps, right(10)).map(({ most }) => most)).toEqual([true, false, false]);
+});
+
+const afters = ["m08", "m11", "m14", "m16", "m18", "m12", "m12", "m12"];
+/** Eight mock exams in the order of the course; `finished` by their place from 1, and the listening of `begun` is done. */
+const eight = (finished: number[] = [], begun?: number) =>
+  afters.map((after, i) => {
+    const papers = mockRows([mock], new Map())[0].papers.map((paper, j) => ({ ...paper, done: finished.includes(i + 1) || (begun === i + 1 && j === 0) }));
+    return { id: `n${i + 1}`, title: `Mock exam ${i + 1}`, after, papers, done: papers.filter(({ done }) => done).length };
+  });
+const planned = (...of: Parameters<typeof eight>) => plannedMocks(eight(...of)).map(({ id }) => id);
+
+test("the plan counts three mock exams in all, whichever were taken, and the others are extra", () => {
+  expect(planned()).toEqual(["n1", "n2", "n3"]);
+  expect(planned([1])).toEqual(["n2", "n3"]);
+  expect(planned([1, 5])).toEqual(["n2"]);
+  expect(planned([1, 2, 3])).toEqual([]);
+  expect(planned([4, 5, 6, 7])).toEqual([]);
+  expect(minutesOfMocks(plannedMocks(eight()))).toBe(3 * 167);
+  expect(minutesOfMocks(plannedMocks(eight([1], 2)))).toBe(2 * 167 - 35);
+  // With fewer in the course, it counts those.
+  expect(plannedMocks(eight().slice(0, 1))).toHaveLength(1);
+});
+
+test("the day offers a mock exam of the plan after its module, or from a fortnight for each before the exam, and never an extra one", () => {
+  const offer = (finished: number[], passed: string[], daysLeft: number | null) => mockToOffer(plannedMocks(eight(finished)), new Set(passed), daysLeft)?.id ?? null;
+  expect([null, -1, 43, 105].map((days) => offer([], [], days))).toEqual([null, null, null, null]);
+  expect([0, 42].map((days) => offer([], [], days))).toEqual(["n1", "n1"]);
+  expect([14, 15].map((days) => offer([1, 2], [], days))).toEqual(["n3", null]);
+  expect(offer([], ["m11"], null)).toBe("n2");
+  for (const days of [null, 0, 10]) expect(offer([1, 2, 3], afters, days)).toBeNull();
 });

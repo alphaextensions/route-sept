@@ -78,7 +78,7 @@ A mock exam is a whole practice exam: four papers with the exam's numbers and ti
 
 A file is `{ "id": "x01-listening", "steps": [ … ] }` and nothing else: no `minutes`, no `phrases`, no `explain` or `tip` steps, and no `lesson` on a step. The steps have the same fields as in a lesson. Check with `node scripts/check-course.ts x01` (or `x01-listening` for one file, and `--lessons <folder>` for drafts).
 
-On the page, listening plays each recording once, then speaks and shows the question, and never goes back. In reading the learner may move between questions. Nothing is marked before the paper ends. Then the learner sees how many answers were right in each third, and every question with its `why`.
+On the page, listening plays each recording once, then speaks and shows the question, and never goes back. In reading the learner may move between questions. Nothing is marked before the paper ends. Then the learner sees how many answers were right in each third, and every question with its `why`. After listening and reading, a level shows too, always as a range such as "About NCLC 6 to 7" and as an estimate, not an official result: never one level, never points, and nothing for writing and speaking. `lib/exam/level-range.ts` weighs the thirds by the levels below, so keep to them.
 
 **Listening and reading.** Everything the learner hears or reads in the paper is French: `question` and all `options` too. Only `why` is in English, and `kind` names the document as in lessons.
 

@@ -4,7 +4,7 @@ import { withFrench } from "@/components/French";
 import type { courseOverview, LessonRow } from "@/lib/course/overview";
 import { neededToPass } from "@/lib/course/result";
 import { minutesText } from "@/lib/course/time";
-import type { MockRow } from "@/lib/course/mocks";
+import { MOCKS_IN_PLAN, type MockRow } from "@/lib/course/mocks";
 import { ModulePanel } from "./ModulePanel";
 
 const icon = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 3, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true } as const;
@@ -76,6 +76,7 @@ export function CourseMap({ overview, mocks, children }: { overview: ReturnType<
             The people, documents, studies and figures in the lessons are invented for practice. They are not real facts or rules, unless a lesson
             is about the exam itself.
           </p>
+          {mocks.length > MOCKS_IN_PLAN && <p className="mt-2 text-muted">The study plan counts three mock exams. The others are extra practice, for when you want more.</p>}
         </div>
         {children}
         <section aria-label="Where you are" className="panel grid gap-4 p-5 sm:p-7">

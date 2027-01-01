@@ -52,7 +52,7 @@ export type Plan = {
 /**
  * What to do today. `now` is today and `testDate` the exam, both as YYYY-MM-DD in the learner's calendar.
  * `lessons` holds written ones only, in order: the others would count as locked. `minutes`: what is left of each.
- * `mockMinutes`: the papers still to do of the mock exams that the learner can open.
+ * `mockMinutes`: the papers still to do of the mock exams in the plan (see mocks.ts), 0 when the learner can’t open them.
  */
 export function today({ lessons, done, open, dueCards, testDate, dailyMinutes, mockMinutes = 0, now }: {
   lessons: { id: string; minutes: number }[];

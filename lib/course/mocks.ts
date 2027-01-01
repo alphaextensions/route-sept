@@ -29,6 +29,21 @@ export const mockRows = (mocks: Mock[], progress: Map<string, Progress>): MockRo
     return { ...mock, papers, done: papers.filter(({ done }) => done).length };
   });
 
+/** So many whole mock exams are part of the plan. The course has more: those are extra practice, and no page asks for them. */
+export const MOCKS_IN_PLAN = 3;
+/** One a fortnight is still in time, so from then on the next one is offered wherever the learner is in the course. */
+const DAYS_PER_MOCK = 14;
+/** Those that the plan still asks for, in the order of the course. Any mock exam that is finished counts toward the three. */
+export function plannedMocks(mocks: MockRow[]): MockRow[] {
+  const left = mocks.filter(({ done, papers }) => done < papers.length);
+  return left.slice(0, Math.max(0, MOCKS_IN_PLAN - (mocks.length - left.length)));
+}
+/** What their papers still take. */
+export const minutesOfMocks = (mocks: MockRow[]) => mocks.flatMap(({ papers }) => papers).reduce((sum, { done, minutes }) => sum + (done ? 0 : minutes), 0);
+/** The one to offer today, of those in the plan: after a module that is done, or because the exam is near. `daysLeft` null: no exam to come. */
+export const mockToOffer = (planned: MockRow[], passed: Set<string>, daysLeft: number | null): MockRow | null =>
+  planned.find(({ after }) => passed.has(after)) ?? (daysLeft !== null && daysLeft >= 0 && daysLeft <= DAYS_PER_MOCK * planned.length ? (planned[0] ?? null) : null);
+
 /** "31 of 39 right", "3 of 3 tasks done", "35 minutes". */
 export function paperStanding({ skill, done, result, tasks, minutes }: PaperRow): string {
   if (result) return `Done: ${result.firstRight} of ${result.marked} right`;
