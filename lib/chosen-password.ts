@@ -1,6 +1,8 @@
 import "server-only";
 import { createHash } from "node:crypto";
 import { createClient as createPlainClient, type Session, type User } from "@supabase/supabase-js";
+import { call } from "@/lib/attempts/database";
+import type { ServerFault } from "@/lib/attempts/errors";
 import { env } from "@/lib/env";
 import { logFault } from "@/lib/log";
 import { forgetPasswordTry, takePasswordTry } from "@/lib/sign-in-limit";
@@ -8,8 +10,8 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import type { createClient } from "@/lib/supabase/server";
 
 /**
- * In the account's app metadata, which only the server's key can write: for which address a password was chosen here. The database
- * keeps no password without it (supabase/migrations/20261231200000_chosen_passwords.sql makes the same value). It needs no key:
+ * In the account's app metadata, which only the server's key can write: for which address its password was chosen here. The database
+ * writes it with the password, and keeps none without it (supabase/migrations/20261231200000_chosen_passwords.sql). It needs no key:
  * it is no secret, and a new server key must not take away everybody's password.
  */
 export const PASSWORD_FOR = "password_for";
@@ -61,18 +63,24 @@ export async function setPassword(client: Awaited<ReturnType<typeof createClient
   // Every account here is for an address.
   if (!user.email) return { fault: "no email" };
   const { admin } = createAdminClient().auth;
-  const mark = (value: string | null) => admin.updateUserById(user.id, { app_metadata: { [PASSWORD_FOR]: value } });
-  // First, and on its own, or the database drops the password.
-  const { error: unmarked } = await mark(passwordMark(user.email));
-  if (unmarked) return { fault: unmarked.code ?? unmarked.name };
+  // The database lets one password through after this, within a minute, and drops any other.
+  try {
+    await call("note_password", { p_user: user.id });
+  } catch (error) {
+    return { fault: (error as ServerFault).code };
+  }
   const { error: refused } = await admin.updateUserById(user.id, { password });
   if (refused) {
-    if (!hasPassword(user)) await mark(null);
+    await createAdminClient().from("password_notes").delete().eq("user_id", user.id);
     return refused.code === "weak_password" ? { weak: true } : { fault: refused.code ?? refused.name };
   }
   // The new password ended every session, this one too.
   const { data, error } = await client.auth.signInWithPassword({ email: user.email, password });
-  if (error) return { fault: error.code ?? error.name };
+  if (error) {
+    // Someone with a session of this account wrote a password of their own in between, and it took the place of this one: away with it.
+    if (error.code === "invalid_credentials") await admin.updateUserById(user.id, { app_metadata: { [PASSWORD_FOR]: null } });
+    return { fault: error.code ?? error.name };
+  }
   // Nothing should be left to end. Asked all the same: who changes a password may do it because of somebody else's session.
   const { error: left } = await admin.signOut(data.session.access_token, "others");
   return left ? { fault: left.code ?? left.name } : { done: data.session };

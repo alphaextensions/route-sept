@@ -52,9 +52,11 @@ export async function afterLink(client: Client, session: Session, verified: bool
   return fault === null ? { fault, ended: wasOpen(user), password: weak ? "weak" : "asked" } : { fault };
 }
 
-/** If this fails, the next sign-in by link does it all once more, which harms nobody. */
+/** Tried twice: without it the next sign-in by link does it all once more, and the learner has to choose a password again. */
 async function markAsSafe(user: User): Promise<void> {
-  const { error } = await createAdminClient().auth.admin.updateUserById(user.id, { app_metadata: { [SECURED]: markOf(user.email!) } });
+  const mark = () => createAdminClient().auth.admin.updateUserById(user.id, { app_metadata: { [SECURED]: markOf(user.email!) } });
+  let { error } = await mark();
+  if (error) ({ error } = await mark());
   if (error) console.error("The first sign-in could not be recorded:", error.code ?? error.name);
 }
 

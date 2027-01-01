@@ -39,6 +39,7 @@ async function fill(userId: string, mark: string): Promise<string> {
   await insert("lesson_work", { user_id, lesson_id: "m01-l3", step_id: "w1", body: `text ${mark}`, rev: 1, writer: randomUUID() });
   await insert("review_cards", { user_id, card_id: "c1", fr: `carte ${mark}`, en: "card", due: "2026-03-02" });
   await insert("access_requests", { user_id, note: `request ${mark}` });
+  await db.from("password_notes").upsert({ user_id }).throwOnError();
   await insert("problem_reports", { user_id, lesson_id: "m01-l1", step_id: "c1", note: `report ${mark}` });
   await insert("staff", { user_id });
   await insert("staff_used_forms", { user_id, request_id: randomUUID() });
@@ -93,8 +94,8 @@ test("the download has every kind of row of the learner, and nothing of another'
 
 test("a table added later can't be left out of the download unnoticed", async () => {
   // `staff` says who may use the staff pages. `staff_used_forms` holds the random names of forms that staff sent about a learner,
-  // to use each once: its user_id is that learner, but nothing in it is of any use to them.
-  const known = [...exportedTables, "staff", "staff_used_forms"].sort();
+  // to use each once: its user_id is that learner, but nothing in it is of any use to them. `password_notes` holds a moment for less than a minute, while they save a password.
+  const known = [...exportedTables, "password_notes", "staff", "staff_used_forms"].sort();
   expect((await learnerTables()).map(([table]) => table).sort()).toEqual(known);
 });
 

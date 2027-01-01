@@ -3,7 +3,7 @@
 import { randomUUID } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 import { afterAll, expect, test } from "vitest";
-import { checkPassword, hasPassword, isFreshFromLink, PASSWORD_FOR, passwordMark, setPassword } from "@/lib/chosen-password";
+import { checkPassword, hasPassword, isFreshFromLink, PASSWORD_FOR, setPassword } from "@/lib/chosen-password";
 import { env } from "@/lib/env";
 import { evenly } from "@/lib/evenly";
 import { afterLink } from "@/lib/first-sign-in";
@@ -65,25 +65,36 @@ test("a signed-in learner's session can't be used to add a password, past this s
   await expectRefused(email);
 });
 
-test("the database keeps a password only with the note that it was chosen here for this address, and drops it with the note", async () => {
-  const [email, other] = [newEmail(), newEmail()];
+test("the database takes one password for each note, within a minute, and drops every other write", async () => {
+  const email = newEmail();
   const { data, error } = await admin.auth.admin.createUser({ email, password, email_confirm: true });
   if (error) throw error;
   const { id } = data.user;
   made.push(id);
   const set = async (attributes: object) => void expect((await admin.auth.admin.updateUserById(id, attributes)).error).toBeNull();
-  const works = async () => (await visitor().auth.signInWithPassword({ email, password })).error === null;
+  const works = async (typed = password) => (await visitor().auth.signInWithPassword({ email, password: typed })).error === null;
+  const note = async () => void (await admin.rpc("note_password", { p_user: id }).throwOnError());
+  const second = `${password}-2`;
   expect(await works()).toBe(false);
   await set({ password });
   expect(await works()).toBe(false);
-  await set({ app_metadata: { [PASSWORD_FOR]: passwordMark(other) } });
+  await note();
+  await admin.from("password_notes").update({ at: new Date(Date.now() - 61_000).toISOString() }).eq("user_id", id).throwOnError();
   await set({ password });
   expect(await works()).toBe(false);
-  await set({ app_metadata: { [PASSWORD_FOR]: passwordMark(email.toUpperCase()) } });
+
+  await note();
   await set({ password });
   expect(await works()).toBe(true);
+  // It is used up, and the old one stays, also through other changes of the account.
+  await set({ password: second });
+  await set({ user_metadata: { a: 1 } });
+  expect([await works(), await works(second)]).toEqual([true, false]);
+  await note();
+  await set({ password: second });
+  expect([await works(), await works(second)]).toEqual([false, true]);
   await set({ app_metadata: { [PASSWORD_FOR]: null } });
-  expect(await works()).toBe(false);
+  expect(await works(second)).toBe(false);
 });
 
 /** What app/auth/confirm does with a link: spends it, and sees to the password. `chosen`: what was chosen at sign-up in this browser. */
@@ -151,6 +162,16 @@ test("later links leave the learner's password and other devices alone; a new pa
   expect(await check(email, "another-tram-orage-43")).toMatchObject({ user: { email } });
   // A session opened by password is no fresh link.
   expect(isFreshFromLink((await reset.auth.getSession()).data.session!.access_token)).toBe(false);
+});
+
+test("whoever holds the session of an account with a password can't replace that password past this site, or allow themselves to", async () => {
+  const email = newEmail();
+  const { client } = await spendLink(email, mine);
+  const { id } = (await client.auth.getUser()).data.user!;
+  expect((await client.rpc("note_password", { p_user: id })).error).not.toBeNull();
+  await client.auth.updateUser({ password });
+  await expectRefused(email);
+  expect(await check(email, mine)).toMatchObject({ user: { email } });
 });
 
 test("an account from before, safe and without a password, signs in by link as it did, and may choose one", async () => {

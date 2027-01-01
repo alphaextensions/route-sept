@@ -6,11 +6,12 @@ import { plainClient } from "@/lib/chosen-password";
 import { env } from "@/lib/env";
 import { evenly } from "@/lib/evenly";
 import { logFault } from "@/lib/log";
-import { choosePath } from "@/lib/password-path";
-import { countAsRefused, mayAskForLink } from "@/lib/sign-in-limit";
+import { choosePath, PASSWORD_PATH } from "@/lib/password-path";
+import { takeLink } from "@/lib/sign-in-limit";
 
 export const NO_EMAIL = "Please enter your email address.";
 const NOT_SENT = "We couldn’t send the link just now. Please try again in a moment.";
+const WAIT = "A link for this address was asked for a moment ago. Look for it in your inbox and your spam folder. If it isn’t there, wait a minute, then try again.";
 const TOO_MANY =
   "Many links have been asked for in the last hour, so we can’t send another one yet. The newest link in your inbox may still work: look in your spam folder too. Otherwise, please try again in an hour.";
 
@@ -28,9 +29,10 @@ function callback(next: string): string {
 }
 
 /** Supabase sees every request come from this server, so its limits can't tell visitors apart. Null when a link may be sent. */
-async function refusal(email: string, from: Headers, asked: Date): Promise<string | null> {
+async function refusal(email: string, from: Headers): Promise<string | null> {
   try {
-    return (await mayAskForLink(email, from, asked)) ? null : TOO_MANY;
+    const outcome = await takeLink(email, from);
+    return outcome === "ok" ? null : outcome === "wait" ? WAIT : TOO_MANY;
   } catch (error) {
     logFault("Sign-in link not sent:", error);
     return NOT_SENT;
@@ -38,43 +40,36 @@ async function refusal(email: string, from: Headers, asked: Date): Promise<strin
 }
 
 /** The code only: the message can name the address. */
-async function notSent(email: string, from: Headers, asked: Date, error: { code?: string; status?: number }): Promise<void> {
-  console.error("Sign-in link not sent:", error.code ?? error.status);
-  // It only counts toward the higher limit on refusals. If this fails, the learner has one link less for an hour.
-  await countAsRefused(email, from, asked).catch((fault) => logFault("Sign-in link still counted:", fault));
-}
+const notSent = (error: { code?: string; status?: number }) => console.error("Sign-in link not sent:", error.code ?? error.status);
 
 /**
  * Mails a link that signs in to this address and leads to `next`. An address without an account gets one. What went wrong, in words
  * for the learner, or null; neither the answer nor the time it takes tells whether there was an account.
  */
 export async function mailLink(email: string, next: string): Promise<string | null> {
-  const asked = new Date();
   const from = await headers();
   return evenly(async () => {
-    const refused = await refusal(email, from, asked);
+    const refused = await refusal(email, from);
     if (refused) return refused;
     // Not the cookie-based client: that one ties the link to this browser (PKCE), and a learner may well open the mail on another device.
     const { error } = await plainClient().auth.signInWithOtp({ email, options: { emailRedirectTo: callback(next) } });
     if (!error) return null;
-    await notSent(email, from, asked, error);
-    return error.status === 429 ? "Too many links have been requested. Please wait a few minutes, then try again." : NOT_SENT;
+    notSent(error);
+    // Supabase's own limits are not the same for an address with an account, so what they say stays in the log. Ours come first.
+    return error.status === 429 ? null : NOT_SENT;
   });
 }
 
 /**
  * Mails a link that leads to the page where a new password is chosen, and then to `next`. Only an address with an account gets one.
- * Supabase tells at once when there is none, and refuses quick repeats only when there is one. So it is asked after the answer has
- * gone out, and what it says goes to the log alone.
+ * Supabase tells at once when there is none. So it is asked after the answer has gone out, and what it says goes to the log alone.
  */
 export async function mailPasswordLink(email: string, next: string | null): Promise<string | null> {
-  const asked = new Date();
-  const from = await headers();
-  const refused = await refusal(email, from, asked);
+  const refused = await refusal(email, await headers());
   if (refused) return refused;
   after(async () => {
-    const { error } = await plainClient().auth.resetPasswordForEmail(email, { redirectTo: callback(next === null ? "/account/password" : choosePath(next)) });
-    if (error) await notSent(email, from, asked, error);
+    const { error } = await plainClient().auth.resetPasswordForEmail(email, { redirectTo: callback(next === null ? PASSWORD_PATH : choosePath(next)) });
+    if (error) notSent(error);
   });
   return null;
 }

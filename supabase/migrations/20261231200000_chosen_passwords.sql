@@ -1,14 +1,48 @@
 -- Passwords that the owner of the mailbox chose, and a limit on wrong ones.
 
--- Until now no password was ever kept (20261229000000). Now one is, but only when the server's key has first written down, in the
--- account's app metadata, that a password was chosen for this very address. The site does that after an emailed link was used, and
--- nobody else can write there. So a password that came in by Supabase's public sign-up, which anyone can call with another person's
--- address, still disappears at once: it opens nothing, also when a mail scanner opens the link and so confirms the address.
--- Taking the note away takes the password away too. The code that is live now never writes the note, so nothing changes for it.
+-- Until now no password was ever kept (20261229000000). Now one is, but only when the server's key has just said so, for one write:
+-- it calls note_password right before it sets a password, after an emailed link or the current password was proven. So a password
+-- that came in by Supabase's public sign-up, which anyone can call with another person's address, still disappears at once: it opens
+-- nothing, also when a mail scanner opens the link and so confirms the address. And whoever holds a learner's session can't use
+-- Supabase's public API to replace the password: the old one stays. The code that is live now never calls note_password, so nothing
+-- changes for it.
+create table public.password_notes (
+  user_id uuid primary key references auth.users on delete cascade,
+  at timestamptz not null default clock_timestamp()
+);
+alter table public.password_notes enable row level security; -- no policy: no browser role reads it
+revoke all on public.password_notes from public, anon, authenticated;
+grant all on public.password_notes to service_role;
+
+-- Lets the next password of this account through, within a minute.
+create function public.note_password(p_user uuid) returns void
+language sql set search_path = public, pg_temp as $$
+  insert into password_notes (user_id) values (p_user) on conflict (user_id) do update set at = clock_timestamp();
+$$;
+revoke all on function public.note_password(uuid) from public, anon, authenticated;
+grant execute on function public.note_password(uuid) to service_role;
+
+-- As its owner, because the auth server has no right to the notes. A note is used up by the write that it lets through, in the same
+-- transaction. What the account keeps then is for which address its password was chosen, in the app metadata, which only the server's
+-- key can write. Taking that away takes the password away too.
 create or replace function public.drop_password() returns trigger
-language plpgsql set search_path = '' as $$
+language plpgsql security definer set search_path = '' as $$
+declare
+  v_mark text := encode(sha256(convert_to('password:' || lower(new.email), 'UTF8')), 'hex');
 begin
-  if new.raw_app_meta_data ->> 'password_for' is distinct from encode(sha256(convert_to('password:' || lower(new.email), 'UTF8')), 'hex') then
+  if tg_op = 'INSERT' then
+    new.encrypted_password := '';
+    return new;
+  end if;
+  if new.encrypted_password is distinct from old.encrypted_password then
+    delete from public.password_notes where user_id = new.id and at > clock_timestamp() - interval '1 minute';
+    if found then
+      new.raw_app_meta_data := coalesce(new.raw_app_meta_data, '{}') || jsonb_build_object('password_for', v_mark);
+      return new;
+    end if;
+    new.encrypted_password := coalesce(old.encrypted_password, '');
+  end if;
+  if new.raw_app_meta_data ->> 'password_for' is distinct from v_mark then
     new.encrypted_password := '';
   end if;
   return new;

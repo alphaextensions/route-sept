@@ -10,9 +10,8 @@ grant select (user_id, note, created_at, handled_at) on public.access_requests t
 -- The site writes both through the server. From the browser there would be no limit on how much.
 revoke insert, update, delete on public.drafts, public.official_results from authenticated;
 
--- Sign-in links that were sent, and under keys of their own those that Supabase refused to send. The next one that is asked for
--- clears away those older than a day. Both keys are keyed hashes made by the server: of the email address, and of the
--- network address of whoever asked, which is null when it isn't known.
+-- Links that were asked for. The next one that is asked for clears away those older than a day. Both keys are keyed hashes made by
+-- the server: of the email address, and of the network address of whoever asked, which is null when it isn't known.
 create table public.sign_in_links (
   id bigint generated always as identity primary key,
   address text not null,
@@ -27,14 +26,15 @@ revoke all on public.sign_in_links from public, anon, authenticated;
 revoke all on sequence public.sign_in_links_id_seq from public, anon, authenticated;
 grant all on public.sign_in_links to service_role;
 
--- Counts a sign-in link that is about to be sent, unless p_address_limit went to this address in the hour before p_now, or
--- p_client_limit were asked for by this client. One after another, so that asking for many at once doesn't get past a limit.
--- Returns 'ok' or 'too many'. One that is refused isn't counted, so the limit ends an hour after the links that were sent.
+-- Counts a link that is about to be asked for, unless p_address_limit were in the hour before p_now for this address, or p_client_limit
+-- by this client ('too many'), or the last one for this address was less than p_wait seconds ago ('wait'). It knows nothing of accounts,
+-- so the answer doesn't tell whether there is one. One after another, so that asking for many at once doesn't get past a limit.
+-- One that is refused isn't counted, so the limit ends an hour after the links that were asked for.
 -- Someone who asks for another person's address can use up its links; the newest one in that inbox still works.
-create function public.take_sign_in_link(p_address text, p_client text, p_now timestamptz, p_address_limit int, p_client_limit int) returns text
+create function public.take_sign_in_link(p_address text, p_client text, p_now timestamptz, p_address_limit int, p_client_limit int, p_wait int) returns text
 language plpgsql set search_path = public, pg_temp as $$
 begin
-  if p_address is null or p_now is null or p_address_limit is null or p_client_limit is null then
+  if p_address is null or p_now is null or p_address_limit is null or p_client_limit is null or p_wait is null then
     raise exception 'bad value' using errcode = 'invalid_parameter_value';
   end if;
   -- Always the client first, so that two requests can't wait for each other.
@@ -45,11 +45,12 @@ begin
     or (select count(*) from sign_in_links where client = p_client and at > p_now - interval '1 hour') >= p_client_limit then
     return 'too many';
   end if;
+  if exists (select from sign_in_links where address = p_address and at > p_now - make_interval(secs => p_wait)) then return 'wait'; end if;
   insert into sign_in_links (address, client, at) values (p_address, p_client, p_now);
   return 'ok';
 end $$;
-revoke all on function public.take_sign_in_link(text, text, timestamptz, int, int) from public, anon, authenticated;
-grant execute on function public.take_sign_in_link(text, text, timestamptz, int, int) to service_role;
+revoke all on function public.take_sign_in_link(text, text, timestamptz, int, int, int) from public, anon, authenticated;
+grant execute on function public.take_sign_in_link(text, text, timestamptz, int, int, int) to service_role;
 
 -- The papers of the mock exams ("x01-reading") are kept as lessons are ("m01-l1"). As before, but for that: the staff's counts of
 -- lessons leave them out.
