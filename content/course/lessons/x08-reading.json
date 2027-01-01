@@ -409,9 +409,9 @@
     {
       "id": "q28",
       "type": "read",
-      "kind": "Research summary",
-      "text": "Un chien fait-il vraiment marcher ?\n\nLes propriétaires de chiens marchent en moyenne 22 minutes de plus par jour que les autres adultes. Le chiffre, souvent repris dans les campagnes de santé, est exact. Mais que prouve-t-il ?\n\nNotre équipe a suivi pendant quatre ans 2 100 adultes de Bordeaux et de Québec. Aucun n'avait de chien au départ ; 310 en ont adopté un au cours de l'étude. Dans les mois qui ont précédé l'adoption, ces personnes marchaient déjà 13 minutes de plus que les autres. Après l'arrivée du chien, elles en ont ajouté 9 en moyenne.\n\nCe gain se maintient au bout de deux ans, même en hiver, ce qui est remarquable : peu de programmes d'exercice en font autant. En revanche, 40 des 310 adoptants ne marchaient pas davantage, le plus souvent parce qu'ils disposaient d'un jardin.\n\nNous ne déconseillons donc à personne d'adopter un chien pour bouger un peu plus. Nous demandons seulement que l'on cesse d'attribuer à l'animal des minutes que son maître faisait déjà sans lui.",
-      "question": "Que conclut cette étude sur l'effet du chien ?",
+      "kind": "Article",
+      "text": "Un chien fait-il vraiment marcher ?\n\nAu club de marche de Saint-Aubert, c'était une certitude : pour bouger davantage, rien ne vaut un chien. Les membres qui en avaient un faisaient chaque jour deux mille pas de plus que les autres, et le président le répétait à qui voulait l'entendre.\n\nHuguette Brisson, la trésorière, aime vérifier les additions. Elle a ressorti les carnets où chacun note ses pas. Sept membres avaient adopté un chien depuis l'ouverture du club. Or, dans les mois qui précédaient l'adoption, ces sept-là faisaient déjà douze cents pas de plus que leurs camarades. Le chien n'en avait ajouté que huit cents.\n\nCes huit cents pas, elle ne les méprise pas. Ils sont toujours là deux hivers plus tard, ce qu'aucune bonne résolution n'avait jamais obtenu du groupe. Seul Marcel ne marche pas davantage : il a un grand jardin, et il se contente d'ouvrir la porte.\n\n« Que personne ne rende son chien, écrit-elle dans le bulletin du club. Je demande seulement que l'on cesse d'attribuer à l'animal des pas que son maître faisait déjà sans lui. »",
+      "question": "Que conclut Huguette Brisson sur l'effet du chien ?",
       "options": [
         "Il existe, mais on l'exagère.",
         "Il disparaît au bout de deux ans.",
@@ -419,7 +419,7 @@
         "Il est plus fort qu'on le croyait."
       ],
       "answer": 0,
-      "why": "Of the 22 minutes, 13 were there before the dog, «des minutes que son maître faisait déjà sans lui», and only 9 came with it. Those nine are real and last: «ce gain se maintient au bout de deux ans». Only 40 people out of 310 walked no more than before."
+      "why": "Of the two thousand extra steps, twelve hundred were there before the dog, «des pas que son maître faisait déjà sans lui», and only eight hundred came with it. Those are real and they last: «Ils sont toujours là deux hivers plus tard». Only Marcel, one of the seven, walks no more than before."
     },
     {
       "id": "q29",
