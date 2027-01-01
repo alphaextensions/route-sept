@@ -197,6 +197,28 @@ function Body({ step }: { step: Step }) {
               </ol>
             </>
           )}
+          {step.replies && (
+            <>
+              <h4 className="font-bold">The examiner’s replies</h4>
+              <ol lang="fr" className="grid list-decimal gap-1 pl-5">
+                {step.replies.map((reply) => (
+                  <li key={reply}>{unbroken(reply)}</li>
+                ))}
+              </ol>
+            </>
+          )}
+          {step.interruptions && (
+            <>
+              <h4 className="font-bold">The examiner cuts in</h4>
+              <ol className="grid list-decimal gap-1 pl-5">
+                {step.interruptions.map(({ text, at }) => (
+                  <li key={at}>
+                    <span lang="fr">{unbroken(text)}</span> <span className="text-muted">(at {at} seconds)</span>
+                  </li>
+                ))}
+              </ol>
+            </>
+          )}
           <h4 className="font-bold">Ideas</h4>
           <Texts items={step.ideas} />
           {step.checklist && (

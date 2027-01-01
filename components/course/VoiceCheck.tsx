@@ -16,9 +16,9 @@ const STEPS: [device: string, how: ReactNode][] = [
   ["Chromebook", "Open Settings and search for “text-to-speech”. Under its voices, choose French."],
 ];
 
-/** The steps of a lesson that the device reads aloud. In speaking tasks they are the examiner's questions. */
+/** The steps of a lesson that the device reads aloud. In speaking tasks it is what the examiner says. */
 export const usesVoice = (steps: Step[]) =>
-  steps.some((step) => step.type === "listen" || step.type === "dictation" || (step.type === "speak" && !!step.questions?.length));
+  steps.some((step) => step.type === "listen" || step.type === "dictation" || (step.type === "speak" && !!(step.questions ?? step.replies ?? step.interruptions)));
 
 /**
  * Before a paper or lesson that is read aloud: whether this device can, how to add a voice, and a way to try it.

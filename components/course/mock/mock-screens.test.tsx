@@ -134,6 +134,12 @@ test("the start of a speaking paper says that task 2 has no replies, unless it h
   };
   expect(start()).toContain("In task 2 you find the questions yourself, as in the exam, so nobody here can know what to reply");
   expect(start()).not.toContain("To practise with an examiner who replies");
+  const scripted = testPaper("x01-speaking").steps.map((step) => (step.id === "s2" ? { ...step, replies: ["Ça dépend."] } : step)) as ReturnType<typeof testPaper>["steps"];
+  const html = renderToStaticMarkup(
+    <PaperPlayer userId="u" seed="s" texts={{}} extra={null} modules={[]} withReplies={null} paper={{ id: "x01-speaking", mockId: "x01", skill: "speaking", title: "Mock exam 1", minutes: 12, steps: scripted }} saved={null} />,
+  );
+  expect(html).toContain("The examiner follows a script");
+  expect(html).not.toContain("nobody here can know");
   expect(start([{ text: "Oui ?", seconds: 20 }, { text: "Non ?", seconds: 20 }])).not.toContain("nobody here can know");
   expect(page("speaking")).toMatch(/To practise with an examiner who replies, do <a[^>]*href="\/learn\/m18-l2"[^>]*>module 17<\/a>/);
 });

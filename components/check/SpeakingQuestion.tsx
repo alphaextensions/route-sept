@@ -1,7 +1,9 @@
 import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from "react";
 import { unbroken } from "@/components/French";
 import { createInterview, interviewWords, NO_REPLIES, timeText, type ExaminerQuestion, type InterviewState } from "@/components/course/interview";
+import { ScriptedExaminer } from "@/components/course/ScriptedExaminer";
 import { speaker } from "@/components/course/speak-text";
+import { FOLLOWS_A_SCRIPT, scriptIntro, type ExaminerScript } from "@/lib/exam/examiner";
 import type { Speech } from "@/lib/exam/speech";
 import { canRecord, createRecorder, type Recorder, type Take } from "./recorder";
 import { SoundButton } from "./SoundButton";
@@ -39,6 +41,7 @@ export function SpeakingQuestion({
   heading: Heading = "h1",
   question,
   interview,
+  script,
   replies = false,
   maxSeconds,
   prepareSeconds,
@@ -59,6 +62,8 @@ export function SpeakingQuestion({
   question: { text: string; audio?: string };
   /** The examiner's questions, asked one after the other while the learner is recorded. Each has its own time, so `maxSeconds` isn't used. */
   interview?: ExaminerQuestion[];
+  /** An examiner on the one clock of the task, `maxSeconds`: asks, replies or cuts in while the learner is recorded. In place of `interview`. */
+  script?: ExaminerScript;
   /** The learner is the one who asks, so `interview` holds the examiner's replies. Without it nobody replies, and the page says so. */
   replies?: boolean;
   maxSeconds: number;
@@ -307,8 +312,9 @@ export function SpeakingQuestion({
           {words
             ? words.intro
             : `Speak for up to ${timeText(maxSeconds)}.`}
+          {script && ` ${scriptIntro(script)}`}
         </p>
-        {replies && !words && <p className="note mt-3">{NO_REPLIES}</p>}
+        {replies && !words && !script && <p className="note mt-3">{NO_REPLIES}</p>}
       </div>
       <div className="note flex flex-col items-start gap-4 py-5">
         <p lang="fr" className="text-2xl font-bold text-balance whitespace-pre-line">
@@ -333,6 +339,7 @@ export function SpeakingQuestion({
           </p>
         </div>
       )}
+      {speaking && script && <ScriptedExaminer script={script} seconds={maxSeconds} until={speakUntil} />}
       {!over && !speaking && ideas}
       {/* Always there, or a screen reader could miss the first message. Empty, it takes no room. */}
       <div role="status" className="empty:sr-only">
@@ -378,6 +385,7 @@ export function SpeakingQuestion({
             </button>
             {tryAgain}
           </div>}
+          {(script || interview) && <p>{FOLLOWS_A_SCRIPT}</p>}
           {afterwards?.(take?.speech ?? null)}
           <div className="step-main">
             <button

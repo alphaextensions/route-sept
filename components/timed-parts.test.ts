@@ -15,6 +15,7 @@ const TIMED: Record<string, string | null> = {
   "components/test-runner/RunningTest.tsx": null,
   // These show the time that the ones above give them.
   "components/check/SpeakingQuestion.tsx": null,
+  "components/course/ScriptedExaminer.tsx": null,
   "components/test-runner/Clock.tsx": null,
   // It counts up and never stops anyone.
   "components/course/StepClock.tsx": null,

@@ -58,18 +58,32 @@
       "ideas": [
         "Open: say hello, say why a choir interests you, then ask your first question",
         "Points you could choose: rehearsals, level, songs, price, concerts, clothes, missing a week, how to join",
-        "The page can't answer you: leave a pause after each question, imagine a reply, and react to it",
+        "The replies are short, and written in advance: react to each one, even an odd one, then ask for more",
         "Go further on what worries you: reading music, singing in public, the time it takes",
         "Close: say what you decide, then thank the person",
         "About the model answer: the course wrote it, at about the level to aim for. It is not a marked candidate answer."
       ],
       "checklist": [
         "Task: I asked about at least six different points, which I had found myself.",
-        "Task: at least twice, I reacted to a reply I had imagined before I asked again, with words such as «parfait» or «ça me rassure».",
-        "Time: I left a short pause after each question, and I had enough questions for most of the time.",
+        "Task: at least twice, I reacted to the examiner's reply before I asked again, with words such as «parfait» or «ça me rassure».",
+        "Time: I had enough questions for most of the time, and I didn't wait long after each reply.",
         "Structure: I greeted the person and said why I was there. At the end I said what I had decided and thanked them.",
         "Register: I said «vous» all the way through, in a friendly and polite tone.",
         "Language: I asked in at least three ways, for example with «est-ce que», «combien» and «pourriez-vous»."
+      ],
+      "replies": [
+        "Ça dépend de la saison.",
+        "Il y a deux groupes.",
+        "Oui, surtout au début.",
+        "Ce n'est pas obligatoire.",
+        "Ça dépend des chansons.",
+        "C'est gratuit la première fois.",
+        "Sauf pendant les vacances.",
+        "Un peu plus avant un concert.",
+        "Oui, si vous prévenez avant.",
+        "Il y a une petite exception.",
+        "Le chef de chœur décide.",
+        "Certains le font, d'autres non."
       ],
       "modelAnswer": "Un échange possible. Les réponses de l'examinateur sont inventées.\n\nExaminateur : Bonjour ! La chorale vous intéresse ?\n\nCandidate : Bonjour ! Oui, un peu. J'habite dans le quartier depuis six mois et j'aimerais rencontrer du monde. Pourriez-vous me dire quand vous répétez ?\n\nExaminateur : Tous les jeudis, de dix-neuf heures à vingt et une heures.\n\nCandidate : Le jeudi, c'est parfait, je termine le travail à dix-sept heures. Et où est-ce que ça se passe ?\n\nExaminateur : Au centre communautaire, juste à côté.\n\nCandidate : Ah, c'est pratique, je peux y aller à pied. Est-ce qu'il faut avoir un bon niveau ? Moi, je chante seulement dans ma cuisine !\n\nExaminateur : Non, la moitié du groupe débute.\n\nCandidate : Ça me rassure. Mais je ne sais pas lire la musique. Comment est-ce que vous apprenez les chansons ?\n\nExaminateur : Nous écoutons des enregistrements et nous répétons phrase par phrase.\n\nCandidate : D'accord. Et quelles sortes de chansons est-ce que vous chantez ?\n\nExaminateur : Surtout des chansons françaises, mais aussi un peu de jazz.\n\nCandidate : Ça tombe bien, j'adore le jazz ! Combien est-ce que ça coûte ?\n\nExaminateur : Quatre-vingts dollars par an.\n\nCandidate : C'est raisonnable. Est-ce qu'il y a autre chose à payer, une tenue pour les concerts, par exemple ?\n\nExaminateur : Non, on s'habille en noir, avec ses propres vêtements.\n\nCandidate : Très bien. Justement, vous donnez combien de concerts par an ?\n\nExaminateur : Deux : un en décembre et un en juin.\n\nCandidate : En décembre, je serai peut-être en voyage. Est-ce qu'on est obligé de participer aux deux ?\n\nExaminateur : Non, mais il faut nous prévenir assez tôt.\n\nCandidate : Je comprends, c'est normal. Et si je veux essayer avant de m'inscrire, c'est possible ?\n\nExaminateur : Bien sûr, la première répétition est gratuite.\n\nCandidate : Dans ce cas, je viendrai jeudi prochain. Merci beaucoup pour votre accueil, et à bientôt !"
     },
@@ -96,26 +110,22 @@
         "Register: I granted a point to the other side politely, for example with «c'est vrai, mais», and I sounded as if I was talking, not reading.",
         "Language: I heard myself use at least one conditional, such as «on pourrait» or «il faudrait»."
       ],
-      "questions": [
+      "interruptions": [
         {
-          "text": "À votre avis, faudrait-il fermer les zoos ?",
-          "seconds": 49
+          "at": 50,
+          "text": "Je vous interromps. Vous pensez à un animal ou à un zoo en particulier ?"
         },
         {
-          "text": "Je vous interromps. Pouvez-vous me donner un exemple, un animal ou un lieu que vous connaissez ?",
-          "seconds": 49
+          "at": 110,
+          "text": "Attendez. Une autre personne vient de me dire exactement le contraire. Comment allez-vous la convaincre ?"
         },
         {
-          "text": "Une autre personne vient de me dire exactement le contraire. Comment pourriez-vous la convaincre ?",
-          "seconds": 49
+          "at": 170,
+          "text": "Et les enfants ? Comment peuvent-ils découvrir les animaux sauvages, selon vous ?"
         },
         {
-          "text": "Pensez aux enfants. Comment peuvent-ils apprendre à connaître les animaux sauvages, selon vous ?",
-          "seconds": 49
-        },
-        {
-          "text": "Et un oiseau en cage, dans un appartement, est-ce vraiment différent d'un animal dans un zoo ?",
-          "seconds": 49
+          "at": 230,
+          "text": "Et un oiseau en cage, dans un salon : franchement, est-ce différent d'un animal dans un zoo ?"
         }
       ],
       "modelAnswer": "Non, je ne les fermerais pas, mais j'en changerais beaucoup. D'abord, un bon zoo peut protéger des animaux qui n'ont plus d'endroit où vivre. S'ils sont nés là, ils auraient du mal à trouver leur nourriture dehors. Ensuite, quand on voit un animal de près, on a envie de le défendre. Moi, j'ai grandi dans une grande ville, et sans le zoo, je n'aurais jamais vu de loup. Par contre, je suis contre les petites cages et contre les spectacles où des animaux font des tours.\n\nOui, je pense à un zoo que j'ai visité avec ma fille il y a deux ans. Il y avait un vieil ours qui marchait sans arrêt le long d'un mur. Ma fille m'a demandé s'il était malade, et je n'ai pas su quoi répondre. Elle a écrit une lettre à la direction. L'année suivante, on y est retournés : l'ours avait un grand terrain, avec des arbres et un bassin, et il dormait au soleil. Pour moi, ça montre qu'un zoo peut s'améliorer.\n\nJe lui dirais d'abord que je la comprends. C'est vrai, un animal sauvage est fait pour vivre libre, et aucun zoo ne remplace une forêt. Mais je lui poserais une question : si on ferme tout demain, où vont les animaux ? Ils ne peuvent pas tous retourner dans la nature. Je lui proposerais donc un compromis : on garde ceux qui sont déjà là, on leur donne plus de place, et on n'en capture plus dans la nature.\n\nIl y a plusieurs façons. Dans un bon film, on voit l'animal chez lui, et c'est très beau. On peut aussi emmener les enfants en forêt, tôt le matin, pour chercher des traces. Mais ce n'est pas facile pour tout le monde : il faut du temps et souvent une voiture. Au zoo, c'est plus simple, à condition que quelqu'un leur explique ce qu'ils voient. S'ils regardent chaque animal pendant dix secondes, ils n'apprennent rien.\n\nUn peu, oui, mais pas autant qu'on le croit. Un oiseau né dans une maison est habitué aux gens. Pourtant, s'il reste seul toute la journée dans une petite cage, je pense qu'il s'ennuie, lui aussi. Ma voisine, par exemple, laisse voler ses deux perruches dans le salon. Pour moi, la question est donc la même : est-ce que l'animal vit bien ? En conclusion, je garde ma position : je ne fermerais pas les zoos, mais je serais plus sévère avec ceux qui traitent mal leurs animaux."

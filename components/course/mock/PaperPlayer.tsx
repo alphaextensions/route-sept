@@ -247,7 +247,8 @@ export type PartProps = Pick<PaperProps, "paper" | "seed" | "texts"> & {
 function Start({ extra, withReplies, onBegin, ...props }: PartProps & Pick<PaperProps, "extra" | "withReplies"> & { onBegin: () => void }) {
   const { skill, minutes, steps } = props.paper;
   const time = Math.round(withExtra(minutes * 60, extra) / 60);
-  const alone = steps.some((step) => step.type === "speak" && step.task === 2 && !step.questions);
+  const alone = steps.some((step) => step.type === "speak" && step.task === 2 && !step.questions && !step.replies);
+  const replies = steps.some((step) => step.type === "speak" && step.replies);
   return (
     <>
       <h2 tabIndex={-1} className="text-2xl sm:text-3xl">
@@ -257,6 +258,7 @@ function Start({ extra, withReplies, onBegin, ...props }: PartProps & Pick<Paper
         {HOW[skill].map((line) => (
           <li key={line}>{line}</li>
         ))}
+        {replies && <li>The examiner follows a script. In task 2, press a button after each question to get a short reply. It can’t hear you, so a reply may not fit.</li>}
         {alone && (
           <li>
             In task 2 you find the questions yourself, as in the exam, so nobody here can know what to reply: pause after each one and imagine the answer.

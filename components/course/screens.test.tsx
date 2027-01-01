@@ -11,6 +11,7 @@ import { SampleQuestion } from "@/components/landing/SampleQuestion";
 import { lessonPlace, MOCKS, MODULES } from "./places";
 import { PhraseList } from "./PhraseList";
 import { Choice } from "./steps/Choice";
+import { speakingTime } from "./speaking-time";
 import { Speak } from "./steps/Speak";
 import { Match } from "./steps/Match";
 import { Upgrade } from "./Upgrade";
@@ -180,6 +181,23 @@ test("a speaking task 2 without replies says before it starts that the page can'
     <SpeakingQuestion exam replies title="Task 2 of 3" question={{ text: "Sujet" }} maxSeconds={210} prepareSeconds={120} microphone onMicrophone={() => {}} busy={false} next="Go on" onNext={() => {}} />,
   );
   expect(exam).toContain(line);
+});
+
+test("a task with a scripted examiner says how the examiner works, and every moment follows the extra time", () => {
+  const task = { id: "s3", type: "speak", task: 3, prompt: "Sujet", prepSeconds: 0, seconds: 270, ideas: ["Une idée"], modelAnswer: "Voilà." } as const;
+  const interruptions = [50, 110, 170].map((at) => ({ at, text: "Pourquoi ?" }));
+  const show = (more: object) =>
+    renderToStaticMarkup(<Speak step={{ ...task, ...more } as unknown as Extract<Step, { type: "speak" }>} extra={null} onNext={() => {}} onSkip={() => {}} />);
+  expect(show({ interruptions })).toContain("Speak for up to 4 minutes 30. The examiner cuts in 3 times");
+  for (const prepSeconds of [0, 120]) {
+    const html = show({ task: 2, prepSeconds, replies: ["Oui.", "Non."] });
+    expect(html).toContain("the examiner replies in a few words");
+    expect(html).not.toContain("This page can’t answer you");
+  }
+  expect(speakingTime({ seconds: 270, prepSeconds: 0, interruptions }, 50)).toMatchObject({
+    seconds: 405,
+    script: { kind: "interruptions", cues: [{ at: 75 }, { at: 165 }, { at: 255 }] },
+  });
 });
 
 test("a question in French is marked as French, and one in English is not", () => {
