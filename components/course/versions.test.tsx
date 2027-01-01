@@ -2,8 +2,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
 import { learnerStorage } from "@/components/test-runner/learner-storage";
 import { memoryStorage } from "@/components/test-runner/test-storage";
-import { stepOfVersion, versionId, versionIds } from "@/lib/course/versions";
-import { latestBefore, latestVersion, versionTexts } from "./text-versions";
+import { readVersionId, stepOfVersion, versionId, versionIds } from "@/lib/course/versions";
+import { laterVersions, latestBefore, latestVersion, versionTexts } from "./text-versions";
 import { VersionsCompared } from "./Versions";
 
 const text = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
@@ -16,6 +16,19 @@ test("a version is named after its step, and the step is found again", () => {
   expect(versionIds("w1").slice(0, 3)).toEqual(["w1", "w1-v2", "w1-v3"]);
   for (const id of versionIds("w1")) expect(stepOfVersion(id)).toBe("w1");
   expect(versionId("w2", 9)).toBe("w2-v9");
+  expect(versionIds("w1", 12).slice(0, 2)).toEqual(["w1", "w1-r12-v2"]);
+  expect(readVersionId("w1-r12-v3")).toEqual({ step: "w1", run: 12, version: 3 });
+});
+
+test("a version written after an earlier sitting is not one of this sitting's, and is still found to be emptied", () => {
+  const device = memoryStorage();
+  const storage = learnerStorage("a", () => device);
+  const at = (text: string) => ({ text, rev: 1, writer: null });
+  const place = { lesson: "x01-writing", step: "w1", texts: { w1: at("new"), "w1-v2": at("old rewrite"), "w1-r2-v3": at(""), "w2-v2": at("another task") } };
+  expect(latestVersion(versionTexts({ ...place, run: 2 }, storage))).toBe(1);
+  storage.setItem("work:x01-writing:w1-r2-v2", JSON.stringify({ text: "own", rev: 1, seen: { text: "", rev: 0 } }));
+  expect(versionTexts({ ...place, run: 2 }, storage).slice(0, 2)).toEqual(["new", "own"]);
+  expect(laterVersions(place, storage)).toEqual(["w1-r2-v2", "w1-v2"]);
 });
 
 test("the newer of this device's text and the server's counts, and an empty one is no version", () => {

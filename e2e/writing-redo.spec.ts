@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { checkAccessibility } from "./helpers/accessibility";
 import { button, openStep, premiumLearner } from "./helpers/course";
 import { textOf } from "./helpers/database";
-import { newEmail, signIn } from "./helpers/sign-in";
+import { newEmail, onSecondDevice, signIn } from "./helpers/sign-in";
 
 test.use({ viewport: { width: 390, height: 844 } });
 
@@ -93,4 +93,44 @@ test("in a mock exam: the task is written again without a clock, the paper's tex
   await checkAccessibility(page, "the start of a paper with two versions");
   await button(page, "Start the paper").click();
   await expect.poll(() => textOf(email, "x01-writing", "w1") + textOf(email, "x01-writing", "w1-v2")).toBe("");
+});
+
+test("a version written on another device after the last sitting never shows as one of a new sitting's text", async ({ page, browser }) => {
+  const email = await premiumLearner(page, "/learn/x01-writing");
+  const sit = async (text: string) => {
+    await button(page, "Start the paper").click();
+    await page.getByRole("textbox", { name: "Your text" }).fill(text);
+    await button(page, "Task 3").click();
+    await button(page, "Finish the paper").click();
+    await page.getByRole("dialog").getByRole("button", { name: "Finish" }).click();
+    await expect.poll(() => textOf(email, "x01-writing", "w1")).toBe(text);
+  };
+  await sit(FIRST);
+  await expect(page.getByText("Saving…")).toHaveCount(0);
+
+  const phone = await onSecondDevice(browser, page, "/learn/x01-writing");
+  await button(phone, "Write it again").click();
+  await phone.getByRole("textbox", { name: "Your text for task 1, version 2" }).fill(SECOND);
+  await button(phone, "I’m done with task 1").click();
+  await expect.poll(() => textOf(email, "x01-writing", "w1-v2")).toBe(SECOND);
+  await phone.context().close();
+
+  // This page was made before that, and isn't loaded again.
+  await button(page, "Take this paper again").click();
+  await sit("Salut Samir, donc je viens demain.");
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Task 1", exact: true })).toBeVisible();
+  await expect(page.getByRole("region", { name: /^Task 1 Tips/ })).toBeVisible();
+  await expect(page.getByText("Salut Samir, donc je viens demain.")).toBeVisible();
+  await expect(compared(page, 1, 2)).toHaveCount(0);
+
+  // Written again now, it is compared with the new text only.
+  await button(page, "Write it again").click();
+  await page.getByRole("textbox", { name: "Your text for task 1, version 2" }).fill("Salut Samir, donc je viens lundi.");
+  await button(page, "I’m done with task 1").click();
+  await expect.poll(() => textOf(email, "x01-writing", "w1-r2-v2")).toBe("Salut Samir, donc je viens lundi.");
+  await button(page, "Take this paper again").click();
+  await expect(page.getByText(/emptied when you start/)).toHaveCount(3);
+  await button(page, "Start the paper").click();
+  await expect.poll(() => ["w1", "w1-v2", "w1-r2-v2"].map((id) => textOf(email, "x01-writing", id)).join("")).toBe("");
 });

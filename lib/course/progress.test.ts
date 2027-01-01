@@ -281,9 +281,18 @@ test("a later version of a text is kept beside the first, up to nine, and only o
   expect(await getWork(a, LESSON, "w1")).toMatchObject({ body: "first" });
   expect(await getWorks(a, LESSON)).toMatchObject({ w1: { body: "first" }, "w1-v2": { body: "second" } });
   expect(await getWork(b, LESSON, "w1-v2")).toBeNull();
-  for (const step of ["w1-v1", "w1-v10", "w1-v2-v2", "c1-v2"]) {
+  for (const step of ["w1-v1", "w1-v10", "w1-v2-v2", "c1-v2", "w1-r1-v2", "w1-r2", "w1-r2-v2"]) {
     await expect(saveWork(a, LESSON, step, from(LAPTOP, "Salut", 1), NOW)).rejects.toThrow("INVALID");
   }
+});
+
+test("a version written after a later sitting has its own name, once that sitting has begun", async () => {
+  await save(11, {}, true);
+  await saveWork(a, LESSON, "w1-v2", from(LAPTOP, "after the first", 1), NOW);
+  await restartLesson(a, LESSON, 1, LATER);
+  await saveWork(a, LESSON, "w1-r2-v2", from(PHONE, "after the second", 1), LATER);
+  expect(await getWorks(a, LESSON)).toMatchObject({ "w1-v2": { body: "after the first" }, "w1-r2-v2": { body: "after the second" } });
+  await expect(saveWork(a, LESSON, "w1-r3-v2", from(PHONE, "too early", 1), LATER)).rejects.toThrow("INVALID");
 });
 
 const INVALID_PARAMETER = "22023";

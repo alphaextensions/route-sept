@@ -11,7 +11,6 @@ import { learnerStorage, readObject } from "@/components/test-runner/learner-sto
 import { PlaceContext } from "@/components/test-runner/place";
 import { isMarked, isTask } from "@/content/course/steps";
 import { minutesText } from "@/lib/course/time";
-import { versionId } from "@/lib/course/versions";
 import { isLongEnough } from "@/lib/exam/words";
 import { withExtra } from "@/lib/exam/extra-time";
 import { createCourseApi } from "../api";
@@ -21,7 +20,7 @@ import { SaveNotice } from "../SaveNotice";
 import { skillNames } from "../skills";
 import { speaker } from "../speak-text";
 import { MainAction } from "../steps/parts";
-import { forgetTicks, versionTexts } from "../text-versions";
+import { forgetTicks, laterVersions } from "../text-versions";
 import { createCourseOutbox, UnsentNotice } from "../UnsentWork";
 import { answersOf, createPaperRun, isResultOf } from "./paper-run";
 import { PaperResult } from "./PaperResult";
@@ -158,13 +157,11 @@ export function PaperPlayer({ userId, seed, paper, saved, texts, extra, modules,
 
   function begin() {
     if (skill === "writing") {
-      // A new sitting starts with empty pages, and without the versions that were written after the last one.
-      const old = steps.flatMap((step) => versionTexts({ lesson: id, step: step.id, texts }, storage).map((text, i) => ({ step: versionId(step.id, i + 1), first: i === 0, text })));
-      for (const { step, first, text } of old) {
+      // A new sitting starts with empty pages. Versions that another device wrote after an earlier sitting may be unknown here: their names keep them out of this one.
+      for (const step of steps.flatMap((step) => [step.id, ...laterVersions({ lesson: id, step: step.id, texts }, storage)])) {
         forgetTicks(storage, id, step);
         // The other text may have come after the page did.
         const other = troubles[step]?.other;
-        if (!first && !text && !other) continue;
         const draft = createDraft({ checkId: step, saved: other ? { ...other, writer: null } : (texts[step] ?? noText), storage, api: api.work, key: workKey(id, step) });
         draft.start();
         // The learner has just seen both and agreed to empty them.
@@ -176,7 +173,7 @@ export function PaperPlayer({ userId, seed, paper, saved, texts, extra, modules,
     sitting.begin(state.run, skill === "speaking" ? null : withExtra(paper.minutes * 60, extra), extra);
   }
 
-  const props = { paper, seed: `${seed} ${id}`, storage, texts, api, sitting, troubles, onText };
+  const props = { paper, seed: `${seed} ${id}`, storage, texts, api, sitting, troubles, onText, nth: state.run };
   // The start and the result say themselves what each text of this paper waits for.
   const elsewhere = phase === "paper" ? left.items : left.items.filter((item) => item.lesson !== id || item.step === null || isLost(item));
   const own = run && isResultOf(run, steps, state.answers) ? run : null;
@@ -257,6 +254,8 @@ export type PartProps = Pick<PaperProps, "paper" | "seed" | "texts"> & {
   /** A text or its way to the server has changed. */
   onText: (step: string, state: DraftState | null) => void;
   troubles: Troubles;
+  /** Which sitting of this paper it is, from 1. */
+  nth: number;
 };
 
 function Start({ extra, withReplies, onBegin, ...props }: PartProps & Pick<PaperProps, "extra" | "withReplies"> & { onBegin: () => void }) {

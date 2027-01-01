@@ -21,8 +21,8 @@ type WrittenProps = PartProps & { step: Extract<Step, { type: "write" }> };
 
 /** One task of a paper that has ended: its text stays as it was, and the learner can write it again as another version. */
 export function Written(props: WrittenProps) {
-  const { paper, step, texts, storage } = props;
-  const latest = useLatestVersion({ lesson: paper.id, step: step.id, texts }, storage);
+  const { paper, step, texts, storage, nth } = props;
+  const latest = useLatestVersion({ lesson: paper.id, step: step.id, texts, run: nth }, storage);
   /** Null until the learner does something here: an emptied box would otherwise bring back the version before. */
   const [shown, setShown] = useState<Shown | null>(null);
   const version = shown?.version ?? latest;
@@ -30,8 +30,9 @@ export function Written(props: WrittenProps) {
 }
 
 function Version({ step, version, opened, onShow, ...props }: WrittenProps & { version: number; opened: Shown | null; onShow: (shown: Shown) => void }) {
-  const { paper, texts, storage } = props;
-  const [draft, state] = useTaskText(step, props, version);
+  const { paper, texts, storage, nth } = props;
+  const name = versionId(step.id, version, nth);
+  const [draft, state] = useTaskText(step, props, name);
   const heading = useRef<HTMLHeadingElement>(null);
   const box = useRef<HTMLTextAreaElement>(null);
   const conflict = useRef<HTMLHeadingElement>(null);
@@ -43,9 +44,8 @@ function Version({ step, version, opened, onShow, ...props }: WrittenProps & { v
     if (moved) (writing ? box : heading).current!.focus();
   }, [moved, writing]);
 
-  const name = versionId(step.id, version);
   const text = state?.text ?? texts[name]?.text ?? "";
-  const all = versionTexts({ lesson: paper.id, step: step.id, texts }, state && storage);
+  const all = versionTexts({ lesson: paper.id, step: step.id, texts, run: nth }, state && storage);
   all[version - 1] = text;
   /** The one to compare with; 0 when there is none. */
   const earlier = latestBefore(all, version);
@@ -119,7 +119,7 @@ function Version({ step, version, opened, onShow, ...props }: WrittenProps & { v
               {version === 1 && !isLongEnough(text, step) && <p className="font-bold">Started, not done: the task asks for at least {step.minWords} words.</p>}
               {earlier > 0 ? (
                 <VersionsCompared texts={all} version={version} earlier={earlier} task={step} checklist={step.checklist} of={id}
-                  ticks={{ before: state ? readTicks(storage, paper.id, versionId(step.id, earlier)) : [], after: ticked }} />
+                  ticks={{ before: state ? readTicks(storage, paper.id, versionId(step.id, earlier, nth)) : [], after: ticked }} />
               ) : (
                 <Tips tips={tipsForWriting(text, step)} looked={checksMade(text, step)} of={id}>
                   {checksLimit(true)}
@@ -142,8 +142,9 @@ function Version({ step, version, opened, onShow, ...props }: WrittenProps & { v
 
 /** A version before the one on the page. It may still have to reach the server, or have been changed on another device. */
 function Kept({ step, version, box, ...props }: WrittenProps & { version: number; box: RefObject<HTMLElement | null> }) {
-  const [draft, state] = useTaskText(step, props, version);
+  const id = versionId(step.id, version, props.nth);
+  const [draft, state] = useTaskText(step, props, id);
   const conflict = useRef<HTMLHeadingElement>(null);
-  const text = state?.text ?? props.texts[versionId(step.id, version)]?.text ?? "";
+  const text = state?.text ?? props.texts[id]?.text ?? "";
   return <TextTrouble draft={draft} state={state} text={text} box={box} conflict={conflict} name={`text for task ${step.task}, version ${version},`} />;
 }

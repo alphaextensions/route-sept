@@ -6,11 +6,11 @@ import { useDraft } from "@/components/check/use-draft";
 import { unbroken } from "@/components/French";
 import { readObject } from "@/components/test-runner/learner-storage";
 import type { Step } from "@/content/course/steps";
-import { versionId, versionIds } from "@/lib/course/versions";
+import { readVersionId, stepOfVersion } from "@/lib/course/versions";
 import { workKey } from "../outbox";
 import { saveText } from "../save-text";
 import { MainAction } from "../steps/parts";
-import { useLatestVersion } from "../text-versions";
+import { useLaterVersions } from "../text-versions";
 import { TextTrouble } from "../TextTrouble";
 import type { PaperRun } from "./paper-run";
 import type { PartProps } from "./PaperPlayer";
@@ -19,37 +19,38 @@ import { noText } from "./words";
 type WriteStep = Extract<Step, { type: "write" }>;
 
 /** The learner's text of one task, kept on the device and sent as in a lesson. What keeps several tasks on the page from being sent is said at the first one only. */
-export function useTaskText(step: Step, { paper, texts, storage, api, troubles, onText }: PartProps, version = 1) {
-  const id = versionId(step.id, version);
+export function useTaskText(step: Step, { paper, texts, storage, api, troubles, onText }: PartProps, id = step.id) {
   const draft = useDraft(() => createDraft({ checkId: id, saved: texts[id] ?? noText, storage, api: api.work, key: workKey(paper.id, id) }));
   const [actions, state] = draft;
   const tell = useEffectEvent((state: DraftState | null) => onText(id, state));
   useEffect(() => tell(state), [state]);
   useEffect(() => () => tell(null), []);
-  const all = paper.steps.flatMap(({ id }) => versionIds(id));
-  const said = !!state?.notice && all.slice(0, all.indexOf(id)).some((id) => troubles[id]?.notice === state.notice);
+  const place = (id: string) => paper.steps.findIndex((step) => step.id === stepOfVersion(id));
+  const order = (other: string) => place(other) - place(id) || (other < id ? -1 : 1);
+  const said = !!state?.notice && Object.keys(troubles).some((other) => other !== id && order(other) < 0 && troubles[other]?.notice === state.notice);
   return [actions, said ? { ...state!, notice: null } : state] as const;
 }
 
-/** On the start page: what the learner wrote last time, every version as it is now, because a new sitting empties them. */
+/** On the start page: what the learner wrote before, every version as it is now, because a new sitting empties them. */
 export function OldTexts(props: PartProps & { step: WriteStep }) {
   const { paper, step, texts, storage } = props;
-  const latest = useLatestVersion({ lesson: paper.id, step: step.id, texts }, storage);
-  return Array.from({ length: latest }, (_, i) => <OldText key={i} {...props} version={i + 1} />);
+  const later = useLaterVersions({ lesson: paper.id, step: step.id, texts }, storage);
+  return [step.id, ...later].map((id) => <OldText key={id} {...props} id={id} />);
 }
 /** Nothing when there is no text. */
-function OldText({ step, version, ...props }: PartProps & { step: WriteStep; version: number }) {
-  const [draft, state] = useTaskText(step, props, version);
+function OldText({ step, id, ...props }: PartProps & { step: WriteStep; id: string }) {
+  const [draft, state] = useTaskText(step, props, id);
+  const { version } = readVersionId(id);
   const summary = useRef<HTMLElement>(null);
   const conflict = useRef<HTMLHeadingElement>(null);
-  const text = state?.text ?? props.texts[versionId(step.id, version)]?.text ?? "";
+  const text = state?.text ?? props.texts[id]?.text ?? "";
   const name = `text for task ${step.task}${version > 1 ? `, version ${version},` : ""}`;
   const shown = !!text.trim() || !!state?.other;
   if (!shown && !state?.notice) return null;
   return (
     <>
       {shown && <details className="note">
-        <summary ref={summary} id={`task-${versionId(step.id, version)}`} className="flex min-h-11 cursor-pointer items-center font-bold">
+        <summary ref={summary} id={`task-${id}`} className="flex min-h-11 cursor-pointer items-center font-bold">
           Your {name} is emptied when you start. Copy it first if you want to keep it.
         </summary>
         <p lang="fr" className="pt-2 wrap-anywhere whitespace-pre-wrap">
