@@ -1,0 +1,56 @@
+{
+  "id": "x04-writing",
+  "steps": [
+    {
+      "id": "w1",
+      "type": "write",
+      "task": 1,
+      "prompt": "Vous allez déménager à la fin du mois. Vous écrivez un message à vos amis : vous leur annoncez la nouvelle, vous leur décrivez votre futur logement et vous leur demandez de vous aider le jour du déménagement (date, heure, ce qu'il faut apporter).\n\nÉcrivez un message de 60 à 120 mots.",
+      "minWords": 60,
+      "maxWords": 120,
+      "checklist": [
+        "Task: I announced my move, described the new place, and asked for help with a date, a time and something to bring.",
+        "Limits: my message has 60 to 120 words, counted.",
+        "Structure: I opened with a greeting, put the practical information together, and signed off.",
+        "Register: I wrote to several friends, so I used «vous» or «tout le monde» in a friendly tone, and no formal closing.",
+        "Language: I used the future or «aller» with an infinitive for what will happen, and a polite question such as «pourriez-vous» to ask for help.",
+        "Model answer: I compared it with my text. The course wrote it, at about the level to aim for; it is not a marked candidate answer."
+      ],
+      "modelAnswer": "Bonjour tout le monde,\n\nJ'ai une grande nouvelle : je déménage le samedi 28 mars ! J'ai enfin trouvé un appartement près du métro. Il est au deuxième étage, avec une cuisine toute neuve et un petit balcon qui donne sur un parc. La chambre n'est pas très grande, mais il y a beaucoup de lumière.\n\nMaintenant, j'ai besoin de vous. Est-ce que vous pourriez m'aider ce jour-là, à partir de neuf heures ? Mon frère conduira le camion. Apportez des gants et, si vous en avez, quelques boîtes vides. Moi, je m'occupe du café et de la pizza !\n\nDites-moi avant mercredi si vous êtes libres. Merci d'avance, vous êtes formidables.\n\nÀ bientôt,\nOmar"
+    },
+    {
+      "id": "w2",
+      "type": "write",
+      "task": 2,
+      "prompt": "Vous avez participé à une activité dans une bibliothèque (club de lecture, atelier, conférence, rencontre avec un auteur, heure du conte avec des enfants, etc.). Vous écrivez un article pour le site de votre ville : vous racontez ce qui s'est passé, vous dites ce que cette activité vous a apporté et vous expliquez aux lecteurs pourquoi ils devraient pousser la porte d'une bibliothèque.\n\nÉcrivez un article de 120 à 150 mots.",
+      "minWords": 120,
+      "maxWords": 150,
+      "checklist": [
+        "Task: I told what happened at the library, said what I gained from it, and gave readers a reason to go.",
+        "Limits: my article has 120 to 150 words, counted.",
+        "Structure: I gave the article a title, and my story, my opinion and my advice each have their own place.",
+        "Connectors: I ordered the story with words such as «d'abord» and «puis», and gave a reason with «car», «parce que» or «grâce à».",
+        "Register and language: I spoke to the readers with «vous», and I used the imparfait for the scene and the passé composé for the events.",
+        "Model answer: I compared it with my text. The course wrote it, at about the level to aim for; it is not a marked candidate answer."
+      ],
+      "modelAnswer": "Ma première soirée au club de lecture\n\nJe croyais que les clubs de lecture étaient réservés aux professeurs. Pourtant, un mardi de janvier, j'ai suivi ma voisine à la bibliothèque du quartier.\n\nNous étions huit autour d'une table, avec du thé et des biscuits. D'abord, chacun a présenté le roman du mois en deux phrases. J'étais inquiète, car je n'avais pas aimé la fin. Quand je l'ai dit, un monsieur m'a répondu qu'il l'avait détestée aussi, et tout le monde a ri. Puis nous avons discuté pendant deux heures.\n\nCette soirée m'a apporté plus que je ne pensais. J'ai parlé français sans avoir peur de me tromper et j'ai rencontré des gens de tous les âges.\n\nAlors, n'attendez pas d'être un grand lecteur. Poussez la porte : c'est gratuit, il fait chaud et quelqu'un vous gardera sûrement une chaise !"
+    },
+    {
+      "id": "w3",
+      "type": "write",
+      "task": 3,
+      "prompt": "Choisir librement ses jours de télétravail ?\n\nDocument 1\nÀ la tête d'une petite équipe de graphistes à Moncton, Élodie Marchand ne demande plus à personne où il travaille. « L'un vient chaque matin, parce que ses enfants sont bruyants. Une autre habite à cinquante kilomètres et passe nous voir le jeudi, raconte-t-elle. Je regarde le résultat, pas la chaise. » Depuis que chacun décide de ses jours, elle trouve plus facilement de nouveaux employés, et presque plus personne ne part. Fixer un calendrier unique serait, d'après elle, une façon de dire aux gens qu'on les croit incapables de s'organiser.\n\nDocument 2\nTechnicien en informatique à Ottawa, Patrick Nguyen ne voudrait pas renoncer au travail à domicile : il y gagne deux heures par jour. Mais dans son entreprise, chacun choisit ses journées. « La semaine dernière, j'ai traversé la ville sous la pluie pour m'asseoir devant six bureaux vides, raconte-t-il. J'ai passé l'après-midi en réunion, sur mon écran. » Les plus jeunes, ajoute-t-il, n'osent pas poser leurs questions à distance et apprennent moins vite. Deux jours communs à toute l'équipe, connus d'avance, et le reste à la maison : voilà ce qui lui paraît juste.\n\nFaut-il, selon vous, laisser chaque employé choisir ses jours de télétravail ?\n\nRédigez un texte de 120 à 180 mots, en deux parties.\nPremière partie : présentez les deux opinions avec vos propres mots (40 à 60 mots).\nDeuxième partie : donnez votre position sur le sujet (80 à 120 mots).",
+      "minWords": 120,
+      "maxWords": 180,
+      "checklist": [
+        "Task: my first part says what the two people agree on, working from home, and where they differ: who chooses the days.",
+        "Limits: I counted each part, 40 to 60 words and then 80 to 120.",
+        "Structure: my second part has a clear position, two different reasons and an example of my own.",
+        "Connectors and register: I showed the difference with words such as «tandis que» or «en revanche», in a neutral, written style.",
+        "Language: I copied no sentence from the documents, and I checked my verbs after «il faut que», «à condition que» or «si».",
+        "Model answer: I compared it with my text. The course wrote it, at about the level to aim for; it is not a marked candidate answer."
+      ],
+      "modelAnswer": "Élodie Marchand et Patrick Nguyen sont tous deux favorables au télétravail, mais ils l'organisent différemment. La première fait confiance à ses employés, qui décident seuls de leur présence, et elle constate qu'ils restent plus longtemps. Le second préférerait que les collègues se retrouvent à des dates fixes, car une liberté totale isole les débutants.\n\nÀ mon avis, il faut laisser un vrai choix aux employés, mais avec une journée commune par semaine. D'une part, chacun a une vie différente. Ma sœur, par exemple, s'occupe de notre mère le lundi : un calendrier imposé l'obligerait à quitter son poste. D'autre part, une équipe a besoin de se voir. Dans mon ancien emploi, nous réglions en dix minutes, autour d'un café, des problèmes qui demandaient vingt courriels. Certains diront qu'une journée obligatoire est déjà une contrainte. C'est vrai, mais elle est légère si on la connaît à l'avance. Je pense donc que l'équipe elle-même devrait choisir ce jour, plutôt que la direction."
+    }
+  ]
+}

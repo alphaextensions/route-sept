@@ -1,0 +1,590 @@
+{
+  "id": "x04-reading",
+  "steps": [
+    {
+      "id": "q1",
+      "type": "read",
+      "kind": "Sign",
+      "text": "BIBLIOTHÈQUE MUNICIPALE\n\nRetour des livres : boîte bleue, devant l'entrée.\nRetour des films et des jeux : au comptoir seulement.\nVos vieux livres : nous ne les prenons pas.",
+      "question": "Où faut-il rendre un film ?",
+      "options": [
+        "Au comptoir",
+        "Dans la boîte bleue",
+        "Devant l'entrée",
+        "Dans la salle des jeux"
+      ],
+      "answer": 0,
+      "why": "Films and games go back «au comptoir seulement». The blue box, «devant l'entrée», is only for books."
+    },
+    {
+      "id": "q2",
+      "type": "read",
+      "kind": "Text message",
+      "text": "Salut Malik ! Le camion arrive à 9 h, mais viens à 8 h : on n'a pas encore fermé toutes les boîtes. Pas besoin de sandwichs, ma mère prépare le dîner. Par contre, prends tes gants, il va faire froid ! Léo",
+      "question": "Que doit apporter Malik ?",
+      "options": [
+        "Des gants",
+        "Des boîtes",
+        "Des sandwichs",
+        "Un camion"
+      ],
+      "answer": 0,
+      "why": "Léo writes «prends tes gants». His mother is making lunch, so there is «Pas besoin de sandwichs». The boxes are already at Léo's, and the truck arrives by itself at nine."
+    },
+    {
+      "id": "q3",
+      "type": "read",
+      "kind": "Bus stop notice",
+      "text": "LIGNE 8\n\nDu lundi au vendredi : un autobus toutes les 15 minutes\nLe samedi : un autobus toutes les 30 minutes\nLe dimanche : pas de service. Prenez la ligne 3, rue du Port.",
+      "question": "Que doit faire un voyageur le dimanche ?",
+      "options": [
+        "Prendre une autre ligne",
+        "Attendre trente minutes",
+        "Attendre quinze minutes",
+        "Aller à pied au port"
+      ],
+      "answer": 0,
+      "why": "On Sundays line 8 has «pas de service», and the notice says «Prenez la ligne 3». Waiting 30 minutes is for Saturdays. «Rue du Port» is the name of the street where line 3 stops."
+    },
+    {
+      "id": "q4",
+      "type": "read",
+      "kind": "Note on an office fridge",
+      "text": "Chers collègues,\n\nVendredi à 16 h, je nettoie le réfrigérateur ! Écrivez votre nom sur vos plats. Ce qui n'a pas de nom ira à la poubelle. Vous pouvez laisser les sauces et le café, ils sont à tout le monde.\n\nMerci !\nAnita",
+      "question": "Quels plats seront jetés vendredi ?",
+      "options": [
+        "Les plats sans nom",
+        "Les plats avec de la sauce",
+        "Les plats préparés par Anita",
+        "Tous les plats du réfrigérateur"
+      ],
+      "answer": 0,
+      "why": "Anita writes «Ce qui n'a pas de nom ira à la poubelle». Dishes with a name are safe, so not everything is thrown away. The sauces may stay, because «ils sont à tout le monde»."
+    },
+    {
+      "id": "q5",
+      "type": "read",
+      "kind": "Rental ad",
+      "text": "CHAMBRE À LOUER, WINNIPEG\n\nDans une maison calme, à deux minutes de l'autobus. Lit, bureau et armoire fournis. 650 $ par mois, Internet compris. Vous partagez la cuisine avec deux étudiantes. Animaux non acceptés. Libre le 1er mars.",
+      "question": "Qu'apprend-on sur cette chambre ?",
+      "options": [
+        "Elle est meublée.",
+        "Elle a sa propre cuisine.",
+        "On peut y avoir un chat.",
+        "Internet se paie à part."
+      ],
+      "answer": 0,
+      "why": "«Lit, bureau et armoire fournis» means that the furniture is there. You share the kitchen, animals are «non acceptés», and the Internet is «compris» in the price."
+    },
+    {
+      "id": "q6",
+      "type": "read",
+      "kind": "Work email",
+      "text": "Objet : demain, tempête\n\nBonjour à tous,\n\nDemain, à cause de la neige, le bureau sera fermé. Travaillez de chez vous. La réunion de 10 h aura bien lieu, mais en ligne : le lien est dans votre calendrier. Le repas d'équipe, lui, sera jeudi.\n\nSoyez prudents,\nÉlise",
+      "question": "Qu'est-ce qui est prévu demain à 10 h ?",
+      "options": [
+        "Une réunion par Internet",
+        "Une réunion au bureau",
+        "Un repas avec l'équipe",
+        "L'ouverture du bureau"
+      ],
+      "answer": 0,
+      "why": "The meeting «aura bien lieu, mais en ligne». The office «sera fermé» all day, and the team meal is on Thursday."
+    },
+    {
+      "id": "q7",
+      "type": "read",
+      "kind": "Recipe",
+      "text": "NE JETEZ PLUS VOTRE PAIN DUR !\n\nCoupez-le en petits morceaux. Ajoutez un peu d'huile et de sel, puis mettez-le au four pendant dix minutes. Laissez-le refroidir. Servez-le avec une soupe chaude, mais mettez-le dans le bol au dernier moment : après deux minutes, il est tout mou.",
+      "question": "Pourquoi faut-il attendre avant de mettre le pain dans la soupe ?",
+      "options": [
+        "Pour qu'il reste croquant",
+        "Pour qu'il soit moins salé",
+        "Pour qu'il finisse de cuire",
+        "Pour que la soupe refroidisse"
+      ],
+      "answer": 0,
+      "why": "You add the bread «au dernier moment» because after two minutes «il est tout mou». It is cooked in the oven before, and it is the bread that has to cool, not the soup."
+    },
+    {
+      "id": "q8",
+      "type": "read",
+      "kind": "Email from a library",
+      "text": "Objet : votre demande\n\nBonjour Monsieur Diop,\n\nNous n'avons pas le roman que vous cherchez. La bibliothèque de Sudbury en a un exemplaire et peut nous l'envoyer. C'est gratuit et cela prend environ une semaine. Êtes-vous d'accord ? Répondez à ce message, et nous nous occupons de tout.\n\nChantal Breton",
+      "question": "Que propose la bibliothèque à M. Diop ?",
+      "options": [
+        "De faire venir le livre pour lui",
+        "D'aller chercher le livre à Sudbury",
+        "D'acheter le livre à prix réduit",
+        "De choisir un autre roman"
+      ],
+      "answer": 0,
+      "why": "Sudbury «en a un exemplaire et peut nous l'envoyer», and the library will arrange everything. M. Diop doesn't travel or pay: «C'est gratuit»."
+    },
+    {
+      "id": "q9",
+      "type": "read",
+      "kind": "Classified ad",
+      "text": "À DONNER\n\nSamedi, je quitte ma maison pour un appartement de deux pièces. Je donne donc une grande table, six chaises et un miroir. Tout est en bon état, mais une chaise est à recoller. Le canapé est déjà parti. Venez avec une voiture : je n'ai pas de camion pour livrer.",
+      "question": "Pourquoi cette personne donne-t-elle ses meubles ?",
+      "options": [
+        "Elle aura moins de place.",
+        "Elle les trouve en mauvais état.",
+        "Elle en a acheté d'autres.",
+        "Elle ne peut pas les réparer."
+      ],
+      "answer": 0,
+      "why": "She is leaving «ma maison pour un appartement de deux pièces», and «donc» shows that this is the reason. The furniture is «en bon état»: only one chair needs glue."
+    },
+    {
+      "id": "q10",
+      "type": "read",
+      "kind": "Transit rules",
+      "text": "CARTE D'AUTOBUS PERDUE OU VOLÉE ?\n\n1. Appelez-nous vite : nous bloquons votre carte.\n2. Venez au guichet avec une pièce d'identité.\n3. Payez 6 $. Vous recevez une nouvelle carte, avec les jours qui vous restaient.\n\nAttention : si votre carte n'est pas à votre nom, nous ne pouvons rien faire.",
+      "question": "Votre carte est à votre nom et vous l'avez perdue. Que devez-vous payer ?",
+      "options": [
+        "Seulement six dollars",
+        "Un nouveau mois complet",
+        "Les jours qui restaient",
+        "Rien du tout"
+      ],
+      "answer": 0,
+      "why": "The new card costs «6 $» and comes «avec les jours qui vous restaient», so you don't pay for those days or for a whole month again. It is not free either."
+    },
+    {
+      "id": "q11",
+      "type": "read",
+      "kind": "Short news item",
+      "text": "UN CHAT PREND L'AUTOBUS\n\nTHUNDER BAY – Mardi, le conducteur de la ligne 4 a trouvé un chat assis au fond de son autobus, tout seul. Grâce au numéro écrit sur son collier, il a appelé sa propriétaire. Celle-ci n'était pas surprise. « Nous avons déménagé en janvier, explique-t-elle. C'est la troisième fois qu'il retourne à notre ancienne adresse. Il connaît la ligne mieux que moi ! »",
+      "question": "Pourquoi le chat était-il dans l'autobus ?",
+      "options": [
+        "Il allait vers son ancienne maison.",
+        "Il cherchait sa propriétaire.",
+        "Il avait suivi le conducteur.",
+        "Il voulait se protéger du froid."
+      ],
+      "answer": 0,
+      "why": "The family moved in January, and the cat often «retourne à notre ancienne adresse». His owner was not on the bus: the driver phoned her."
+    },
+    {
+      "id": "q12",
+      "type": "read",
+      "kind": "Flyer",
+      "text": "ATELIER : LA CUISINE DES RESTES\n\nSamedi 14 mars, à 10 h, à la bibliothèque de Lévis\n\nUne cuisinière vous montre comment utiliser tous vos légumes, même les vieux ! Gratuit, sur inscription avant jeudi. Nous fournissons les légumes et les couteaux. Apportez un plat vide avec un couvercle : vous repartirez avec votre soupe.",
+      "question": "Que faut-il apporter à l'atelier ?",
+      "options": [
+        "Un plat qui se ferme",
+        "Des légumes de la maison",
+        "Un bon couteau",
+        "Une soupe à partager"
+      ],
+      "answer": 0,
+      "why": "The flyer asks for «un plat vide avec un couvercle». The library gives «les légumes et les couteaux», and the soup is what you take home."
+    },
+    {
+      "id": "q13",
+      "type": "read",
+      "kind": "Email from a landlord",
+      "text": "Objet : votre loyer de mars\n\nBonjour Madame Pham,\n\nMerci, j'ai bien reçu votre loyer. Mais vous m'avez envoyé 1 150 $ au lieu de 1 050 $ ! Je peux vous rendre les 100 $ tout de suite ou les enlever du loyer d'avril. Que préférez-vous ?\n\nPar ailleurs, le plombier passera mardi matin pour le robinet.\n\nMarc Gendron",
+      "question": "Qu'est-ce que Mme Pham doit dire à son propriétaire ?",
+      "options": [
+        "Comment elle veut récupérer son argent",
+        "Quand elle va payer le loyer de mars",
+        "Si elle accepte une hausse de loyer",
+        "À quelle heure le plombier peut venir"
+      ],
+      "answer": 0,
+      "why": "She paid 100 $ too much, and he asks «Que préférez-vous ?»: to have it back now or to pay less in April. The March rent is «bien reçu», and the plumber's visit is already fixed."
+    },
+    {
+      "id": "q14",
+      "type": "read",
+      "kind": "Rules of a service",
+      "text": "L'AUTOBUS SUR DEMANDE : MODE D'EMPLOI\n\nDans les villages du secteur nord, l'autobus ne passe plus à heures fixes : il passe quand vous l'appelez.\n\nRéservez par téléphone ou en ligne, au plus tard à 17 h la veille. Le soir même, un message vous donne l'heure exacte du passage. Elle peut varier d'un quart d'heure par rapport à votre demande, selon les autres voyageurs.\n\nVous changez d'avis ? Annulez au moins une heure avant le départ. Une place réservée et restée vide prive quelqu'un d'autre de son trajet : si cela arrive deux fois, vous ne pourrez plus réserver pendant un mois.\n\nLe prix est le même qu'en ville.",
+      "question": "Dans quel cas ne peut-on plus réserver pendant un mois ?",
+      "options": [
+        "Quand on est absent deux fois sans annuler",
+        "Quand on annule deux heures avant le départ",
+        "Quand on réserve après 17 h la veille",
+        "Quand on a un quart d'heure de retard"
+      ],
+      "answer": 0,
+      "why": "The penalty is for «Une place réservée et restée vide», if «cela arrive deux fois». Cancelling two hours before respects the rule, «au moins une heure avant le départ». Quarter of an hour is how much the bus time may change."
+    },
+    {
+      "id": "q15",
+      "type": "read",
+      "kind": "Personal account",
+      "text": "En arrivant à Winnipeg, je n'avais ni compte en banque, ni bail, ni numéro de téléphone. J'avais froid. Je suis entré à la bibliothèque pour me réchauffer, et une employée m'a demandé si je voulais une carte. J'ai donné l'adresse de mon hôtel, un peu honteux. Elle l'a écrite sans rien dire, puis elle a prononcé mon nom, lentement, pour être sûre de ne pas l'abîmer.\n\nJe n'ai rien emprunté ce jour-là. Je suis resté assis une heure, la carte dans la main.\n\nDepuis, j'ai reçu un permis de conduire, un contrat de travail et un passeport. Mais c'est cette vieille carte que je montre à mes enfants quand ils me demandent comment tout a commencé.",
+      "question": "Pourquoi l'auteur est-il si attaché à cette carte ?",
+      "options": [
+        "Elle lui rappelle son premier accueil.",
+        "Elle lui a permis de louer un logement.",
+        "Elle lui a fait découvrir la lecture.",
+        "Elle lui a servi de pièce d'identité."
+      ],
+      "answer": 0,
+      "why": "The employee wrote down his hotel address «sans rien dire» and took care with his name: with this card, somebody welcomed him, and it is «comment tout a commencé». He borrowed nothing that day, and the official papers came later."
+    },
+    {
+      "id": "q16",
+      "type": "read",
+      "kind": "Work email",
+      "text": "Objet : nos bureaux à partir du 1er juin\n\nBonjour à tous,\n\nDepuis que chacun travaille deux jours à la maison, un bureau sur trois reste vide. À partir du 1er juin, vous n'aurez donc plus de place à votre nom : vous en réserverez une le matin, en arrivant ou par téléphone.\n\nJe sais que cette idée en inquiète plusieurs. Chacun gardera un casier pour ses affaires, et aucun poste n'est supprimé. Les jours de travail à la maison ne changent pas non plus. Quant à l'étage libéré, il deviendra une salle de repos, avec deux petites pièces fermées pour téléphoner.\n\nLe plan est affiché à la cuisine. J'attends vos remarques jusqu'au 15 mai.\n\nSonia Kaur",
+      "question": "Quel changement ce message annonce-t-il ?",
+      "options": [
+        "Personne n'aura plus de bureau fixe.",
+        "L'entreprise va réduire son personnel.",
+        "Tous devront revenir plus souvent.",
+        "L'entreprise va quitter l'immeuble."
+      ],
+      "answer": 0,
+      "why": "«vous n'aurez donc plus de place à votre nom» is the news: people book a desk each morning. The message calms the other fears: «aucun poste n'est supprimé» and the days at home «ne changent pas non plus». One floor is freed, but it becomes a rest room."
+    },
+    {
+      "id": "q17",
+      "type": "read",
+      "kind": "Article",
+      "text": "Les carottes à deux jambes\n\nDans son épicerie de Trois-Rivières, Julie Savard vendait à moitié prix des carottes tordues et des tomates pleines de bosses. L'affiche disait : « Légumes moches, petits prix ». Personne n'en voulait, et elle finissait par les jeter.\n\nUn matin, elle a changé l'affiche : « Récoltés hier, à douze kilomètres d'ici ». Elle a aussi remis le prix habituel. Le soir, le panier était vide, et il l'est presque tous les soirs depuis.\n\n« J'étais persuadée que les clients n'aimaient pas leur forme, raconte-t-elle. En fait, ils regardaient mon prix et ils se demandaient ce qui clochait. Un légume à moitié prix, on croit qu'il est à moitié bon. »",
+      "question": "Pourquoi ces légumes se vendaient-ils mal au début ?",
+      "options": [
+        "Le rabais faisait douter de leur qualité.",
+        "Leur forme étrange déplaisait aux clients.",
+        "Ils coûtaient trop cher pour leur taille.",
+        "Ils venaient de fermes trop éloignées."
+      ],
+      "answer": 0,
+      "why": "The clients saw the low price and «se demandaient ce qui clochait». Julie first blamed the shape, «J'étais persuadée que», but with the usual price the same vegetables sell every day. They come from «douze kilomètres d'ici»."
+    },
+    {
+      "id": "q18",
+      "type": "read",
+      "kind": "Letter to a newspaper",
+      "text": "Monsieur le rédacteur en chef,\n\nVotre article du 9 janvier félicite la Ville pour ses douze abris d'autobus chauffés. Je suis allé les voir. Ils sont superbes, et je n'ai rien à redire à leur prix.\n\nSeulement, ils se trouvent tous au centre-ville, où un autobus passe toutes les cinq minutes. On a à peine le temps d'enlever ses gants. Dans mon quartier, il passe deux fois par heure, et nous l'attendons debout dans la neige, sans même un toit.\n\nJe ne réclame pas de chauffage. Mais avant de réchauffer ceux qui n'attendent pas, ne pourrait-on pas abriter ceux qui attendent ?\n\nAndré Lemieux",
+      "question": "Que reproche l'auteur de la lettre à la Ville ?",
+      "options": [
+        "D'avoir mal choisi où placer les abris",
+        "D'avoir payé les abris trop cher",
+        "D'avoir oublié le centre-ville",
+        "D'avoir installé des abris trop petits"
+      ],
+      "answer": 0,
+      "why": "The heated shelters are «tous au centre-ville», where nobody waits long, while his district has no roof and a bus «deux fois par heure». He has «rien à redire à leur prix»."
+    },
+    {
+      "id": "q19",
+      "type": "read",
+      "kind": "App review",
+      "text": "À l'essai : « Mon frigo », l'application qui sauve les restes\n\nLe principe est séduisant : on photographie son ticket de caisse, et l'application retient ce que l'on a acheté. Deux jours avant qu'un aliment ne se perde, le téléphone sonne. Les alertes sont exactes, et les recettes proposées, franchement bonnes. J'ai même fini un chou.\n\nMais l'application ne sait pas ce que vous mangez. Il faut lui signaler chaque yaourt, chaque tranche de jambon. Sinon, elle vous supplie de sauver un fromage disparu depuis mardi. La première semaine, j'ai joué le jeu. La troisième, mes enfants vidaient le réfrigérateur plus vite que je ne tapais.\n\nGratuite, sans publicité. À réserver aux gens patients.",
+      "question": "Quel est le défaut de cette application, selon l'auteur ?",
+      "options": [
+        "Il faut tout lui signaler, tout le temps.",
+        "Ses alertes arrivent souvent trop tard.",
+        "Ses recettes ne plaisent pas aux enfants.",
+        "Elle affiche beaucoup trop de publicité."
+      ],
+      "answer": 0,
+      "why": "You have to report «chaque yaourt, chaque tranche de jambon», which is why it is for «gens patients». The alerts are «exactes», the recipes «franchement bonnes», and the app is «sans publicité»."
+    },
+    {
+      "id": "q20",
+      "type": "read",
+      "kind": "Interview",
+      "text": "« Un immeuble, ça s'écoute »\n\nAprès trente ans de service, le concierge Bernard Pelchat prend sa retraite. Une application le remplacera.\n\n– Êtes-vous inquiet pour les habitants ?\n– Pour les fuites d'eau, pas du tout. L'application préviendra le plombier à toute heure. Moi, on me dérangeait au souper !\n\n– Alors, que vont-ils perdre ?\n– Madame Roy, au quatrième, descend chercher son journal à huit heures. Un matin de mars, à neuf heures, il était encore là. J'ai sonné. Elle était tombée dans sa cuisine.\n\n– Elle aurait pu appeler.\n– Son téléphone était au salon. L'application attend qu'on lui signale un problème. Un journal qui reste par terre, pour elle, ce n'est pas un message.",
+      "question": "Selon ce concierge, que ne saura pas faire l'application ?",
+      "options": [
+        "Remarquer que quelqu'un a besoin d'aide",
+        "Répondre pendant les heures de repas",
+        "Appeler un plombier assez rapidement",
+        "Distribuer le journal aux habitants"
+      ],
+      "answer": 0,
+      "why": "He noticed a newspaper that was still there and found Madame Roy on the floor, while the app «attend qu'on lui signale un problème». For leaks it will do better than him: it will call the plumber «à toute heure», even at supper."
+    },
+    {
+      "id": "q21",
+      "type": "read",
+      "kind": "Article",
+      "text": "L'école a retrouvé ses élèves\n\nIl y a cinq ans, l'école d'Anse-au-Vent comptait neuf élèves et devait fermer. Elle en accueille vingt-six aujourd'hui. Leurs parents travaillent pour des entreprises de Montréal ou de Toronto, sans quitter leur cuisine ni la vue sur la mer.\n\nTout le monde ne s'en réjouit pas. Le prix des maisons a doublé, et Luc Arsenault, pêcheur comme son père, habite encore chez ses parents à trente-trois ans. « Ils sont très gentils, dit-il de ses nouveaux voisins. Mais ils ont acheté avant même que je puisse visiter. »\n\nLa mairesse vient d'acheter trois maisons, que le village louera à des gens qui travaillent sur place. « J'ai besoin des uns pour garder l'école, dit-elle, et des autres pour garder le village. »",
+      "question": "Quel problème l'arrivée de ces familles a-t-elle créé ?",
+      "options": [
+        "Les gens du village ont du mal à se loger.",
+        "L'école n'a plus assez de place pour tous.",
+        "Les pêcheurs perdent leur travail.",
+        "Les habitants et les nouveaux se disputent."
+      ],
+      "answer": 0,
+      "why": "House prices have «doublé», and Luc still lives with his parents because others «ont acheté avant même que je puisse visiter». The school is saved, not too full, and Luc finds his neighbours «très gentils»."
+    },
+    {
+      "id": "q22",
+      "type": "read",
+      "kind": "Research news",
+      "text": "Pourquoi dort-on mal la première nuit ?\n\nNouvel appartement, premier soir, et impossible de bien dormir. On accuse le matelas, les bruits de la rue ou la fatigue du déménagement. Une équipe de chercheurs a voulu vérifier. Elle a fait dormir trente-deux volontaires dans une chambre calme, sur un excellent lit, et elle a mesuré l'activité de leur cerveau.\n\nLa première nuit, une moitié du cerveau dormait moins profondément que l'autre et réagissait au plus petit son, comme un gardien qui surveille une maison inconnue. Dès la deuxième nuit, la différence avait presque disparu.\n\nConclusion des auteurs : rien ne sert de changer d'oreiller. Il suffit de laisser à son cerveau le temps de faire connaissance.",
+      "question": "Comment les chercheurs expliquent-ils cette mauvaise nuit ?",
+      "options": [
+        "Une partie du cerveau reste en alerte.",
+        "Le corps est trop fatigué pour dormir.",
+        "Le lit est différent de celui d'avant.",
+        "Les bruits d'un nouveau lieu sont plus forts."
+      ],
+      "answer": 0,
+      "why": "On the first night half of the brain slept less deeply, «comme un gardien qui surveille une maison inconnue». The mattress, the street noise and tiredness are what people usually blame, and the volunteers had a quiet room and «un excellent lit»."
+    },
+    {
+      "id": "q23",
+      "type": "read",
+      "kind": "Portrait",
+      "text": "Ce que les lecteurs oublient\n\nDepuis vingt ans, à la bibliothèque de Bathurst, Mireille Doucet ouvre les livres rendus et les secoue doucement. Il en tombe des billets d'autobus, des photos, une fois même une tranche de bacon. Elle expose ses trouvailles, sauf le bacon, dans une vitrine près de l'entrée.\n\nUn après-midi, une femme s'est arrêtée devant une liste d'épicerie : du beurre, des pommes, « des bonbons pour Sylvie ». Sylvie, c'était elle. Elle a reconnu l'écriture de sa mère, morte l'année précédente.\n\nMireille a aussitôt ouvert la vitrine. La femme a recopié la liste à la main, puis elle a remis le papier à sa place. « Chez moi, je la rangerais dans un tiroir, a-t-elle dit. Ici, on la lit. »",
+      "question": "Pourquoi la femme laisse-t-elle la liste dans la vitrine ?",
+      "options": [
+        "Pour que d'autres continuent à la lire",
+        "Parce que ce souvenir lui fait trop mal",
+        "Parce que la bibliothèque veut la garder",
+        "Parce qu'elle doute que ce soit la sienne"
+      ],
+      "answer": 0,
+      "why": "At home the list would end «dans un tiroir», while «Ici, on la lit»: in the case, her mother's words stay alive. Mireille «a aussitôt ouvert la vitrine», so nobody refused to give it back, and the woman recognised the handwriting."
+    },
+    {
+      "id": "q24",
+      "type": "read",
+      "kind": "Narrative extract",
+      "text": "Nous avions tout emballé, sauf la bouilloire. Mon père a fait du thé et l'a servi dans des pots de confiture, parce que les tasses étaient déjà dans le camion. Il n'y avait plus de chaises. Nous avons bu debout, dans la cuisine vide, où nos voix résonnaient.\n\nIl vantait le nouvel appartement : l'ascenseur, le métro tout près, plus de neige à pelleter. Il le vantait beaucoup. Puis il est allé vérifier que la fenêtre était bien fermée. C'était la troisième fois. Il est resté là, la main sur la poignée, à regarder le pommier.\n\n— Il faudra le protéger du gel, a-t-il dit.\n\nDepuis midi, la maison n'était plus à nous. Le pommier non plus.",
+      "question": "Que montre l'attitude du père ?",
+      "options": [
+        "Il a de la peine à quitter cette maison.",
+        "Il a hâte d'habiter près du métro.",
+        "Il craint que quelqu'un entre par la fenêtre.",
+        "Il regrette d'avoir vendu trop peu cher."
+      ],
+      "answer": 0,
+      "why": "He goes to the window for «la troisième fois», but what he looks at is the apple tree, and he still plans to protect it although it is no longer his. He praises the new flat «beaucoup», as if to convince himself, so the enthusiasm is not the whole truth."
+    },
+    {
+      "id": "q25",
+      "type": "read",
+      "kind": "Article",
+      "text": "Un café contre un réveil\n\nPour vider un peu ses trains de 7 h 30, la compagnie qui dessert Rive-Haute a eu une idée : offrir le café et un croissant à tous ceux qui monteraient avant 6 h 45.\n\nLa première semaine, on a fait la queue devant le chariot. La troisième, il ne restait que quelques étudiants et un employé de boulangerie, qui prenait ce train de toute façon. À 7 h 30, on voyageait toujours debout.\n\nUne enquête menée à bord a donné la réponse. Les voyageurs trouvaient l'offre généreuse, et le café, bon. « Mais la garderie ouvre à 7 h, a écrit une mère au dos du questionnaire. Offrez le café à ma fille, elle ne pourra pas ouvrir la porte. »",
+      "question": "Pourquoi cette offre n'a-t-elle pas donné le résultat espéré ?",
+      "options": [
+        "Beaucoup de gens ne sont pas libres plus tôt.",
+        "Les voyageurs n'ont pas apprécié le café.",
+        "Les trains du matin sont trop peu nombreux.",
+        "Les étudiants ont pris toutes les places."
+      ],
+      "answer": 0,
+      "why": "Many travellers would accept but can't: «la garderie ouvre à 7 h», so a parent cannot be on a train before 6:45. The coffee was «bon» and the offer «généreuse», so the gift was not the problem."
+    },
+    {
+      "id": "q26",
+      "type": "read",
+      "kind": "Article",
+      "text": "Dix-huit étages et un bac brun\n\nDans cette tour de Laval, à peine un logement sur huit triait ses restes de cuisine. Le bac brun se trouvait au deuxième sous-sol, derrière les vélos. Le comité des résidents a tout essayé : une brochure, une affiche, une soirée d'information avec des biscuits. On a mangé les biscuits.\n\nAu printemps, une fuite d'eau a obligé le concierge à monter le bac au rez-de-chaussée, à côté de l'ascenseur. En trois semaines, le nombre de participants a triplé. Quand le sous-sol a été sec, les habitants ont demandé que le bac reste en haut.\n\n« Nous voulions convaincre des gens qui étaient déjà d'accord, reconnaît la présidente du comité. Il leur manquait seulement un ascenseur moins long. »",
+      "question": "Quelle leçon la présidente tire-t-elle de cette histoire ?",
+      "options": [
+        "Il fallait surtout rendre le geste plus facile.",
+        "Il fallait mieux expliquer l'utilité du tri.",
+        "Il faut organiser des soirées plus agréables.",
+        "Il faut surveiller le bac pour qu'il soit utilisé."
+      ],
+      "answer": 0,
+      "why": "Residents «étaient déjà d'accord»; once the bin stood beside the lift, the number of participants «a triplé». The brochure, the poster and the evening had already explained the sorting, without success."
+    },
+    {
+      "id": "q27",
+      "type": "read",
+      "kind": "News report",
+      "text": "Tramway : Valmorin choisit le nord\n\nVALMORIN – Après deux ans d'études, le conseil municipal a retenu mercredi le tracé nord pour la future ligne de tramway, par sept voix contre quatre. Le tracé sud, que défendaient les commerçants, desservait pourtant davantage d'habitants et coûtait douze millions de moins.\n\nLe bruit et la perte de trois cents places de stationnement ont longtemps occupé les débats. Le rapport final y consacre quarante pages, pour conclure que ces inconvénients sont les mêmes d'un tracé à l'autre. La décision s'est jouée ailleurs. Au sud, la ligne devrait franchir la rivière sur un pont de 1931, incapable de porter le poids des rames. Le remplacer repousserait l'ouverture de six ans. Or, la province, qui finance la moitié du projet, retirera son aide si la ligne n'est pas en service dans quatre ans.\n\n« Nous n'avons pas choisi le meilleur tracé, a résumé la mairesse. Nous avons choisi celui qui existera. » Les opposants lui reprochent de n'avoir jamais demandé à la province de prolonger ce délai.",
+      "question": "Pourquoi le tracé nord a-t-il été choisi ?",
+      "options": [
+        "Il peut être terminé assez vite pour garder l'aide.",
+        "Il dessert un plus grand nombre d'habitants.",
+        "Il fait moins de bruit que le tracé sud.",
+        "Il coûte moins cher que le tracé sud."
+      ],
+      "answer": 0,
+      "why": "The southern route needs a new bridge, which would delay the opening «de six ans», and the province will withdraw its money if the line isn't running «dans quatre ans». It is the south that serves more people and costs less. For the noise, the drawbacks «sont les mêmes d'un tracé à l'autre»."
+    },
+    {
+      "id": "q28",
+      "type": "read",
+      "kind": "Official report",
+      "text": "RÉSEAU DES BIBLIOTHÈQUES : RAPPORT ANNUEL (extrait)\n\n4. Les livres numériques\n\n4.1 En trois ans, les emprunts de livres numériques ont doublé. Ils représentent 31 % des prêts, mais absorbent 48 % du budget d'achat.\n\n4.2 Cet écart ne tient pas au prix des titres, voisin de celui du papier. Un livre imprimé, une fois payé, appartient à la bibliothèque, qui le prête jusqu'à l'usure. Un titre numérique, lui, est concédé pour quarante prêts ou vingt-quatre mois. Passé cette limite, il faut payer de nouveau ou accepter qu'il disparaisse du catalogue.\n\n4.3 Pour financer ces renouvellements, qui concernent surtout les titres les plus demandés, le réseau a réduit de moitié ses achats de premiers romans et d'ouvrages d'auteurs de la région.\n\n4.4 Nous ne recommandons pas de limiter l'offre numérique, seul accès à la lecture pour une partie de nos abonnés. Nous proposons que toutes les bibliothèques de la province négocient ensemble des licences sans limite de durée, et que 15 % du budget soient réservés aux auteurs de la région.",
+      "question": "Selon ce rapport, qu'est-ce qui pèse le plus sur le budget d'achat ?",
+      "options": [
+        "Le renouvellement des titres numériques",
+        "Le prix élevé de chaque titre numérique",
+        "Le remplacement des livres imprimés usés",
+        "L'achat d'ouvrages d'auteurs de la région"
+      ],
+      "answer": 0,
+      "why": "Digital books «absorbent 48 % du budget d'achat», because a title is granted «pour quarante prêts ou vingt-quatre mois» and then «il faut payer de nouveau». The price of one title is not the cause: it is «voisin de celui du papier». Books by local authors are what the network has cut «de moitié» to pay for all this, and a printed book is used «jusqu'à l'usure» without a new payment."
+    },
+    {
+      "id": "q29",
+      "type": "read",
+      "kind": "Editorial",
+      "text": "Le dernier autobus\n\nDès septembre, l'autobus de 0 h 40 ne partira plus. La Ville a fait ses comptes : six passagers en moyenne, soit 31 $ par personne transportée. Personne, dans cette rédaction, ne conteste l'addition.\n\nC'est la soustraction qui nous inquiète. Qui sont ces six passagers ? Une serveuse, un gardien, des étudiants qui sortent du laboratoire. Ils ne sont pas arrivés en ville en parachute : ils ont pris l'autobus de 15 h ou de 17 h, celui que la Ville cite en exemple parce qu'il est plein. Privés de retour, ils ne feront pas l'aller. Ils achèteront une vieille voiture à plusieurs, ou chercheront du travail ailleurs.\n\nLa municipalité voisine en a fait l'expérience. Un an après avoir supprimé ses deux derniers départs, elle avait perdu quatre cents voyageurs par semaine, presque tous en plein jour.\n\nUn réseau n'est pas un chapelet de saucisses dont on retire la dernière sans toucher aux autres. Que l'on mette un véhicule plus petit à minuit quarante, soit. Mais qu'on le fasse partir.",
+      "question": "Quel effet de cette décision la Ville oublie-t-elle, selon le journal ?",
+      "options": [
+        "La perte de voyageurs à d'autres heures",
+        "La hausse du coût de chaque trajet",
+        "Le manque de places dans les petits autobus",
+        "Le mécontentement des villes voisines"
+      ],
+      "answer": 0,
+      "why": "«Privés de retour, ils ne feront pas l'aller»: people who can't get home will stop taking the full afternoon bus too. The neighbouring town lost passengers «presque tous en plein jour». The newspaper accepts the City's figures on cost and itself suggests a smaller vehicle."
+    },
+    {
+      "id": "q30",
+      "type": "read",
+      "kind": "Science article",
+      "text": "Travailler chez soi, un geste vert ?\n\nMoins de trajets, donc moins de pollution : le raisonnement paraît sans faille. Une équipe a pourtant voulu le vérifier en suivant, pendant deux ans, les déplacements et les factures d'énergie de 1 200 employés.\n\nPremière surprise, les jours passés à la maison ne sont pas des jours sans voiture. On conduit un enfant au sport, on fait une course que l'on aurait faite en rentrant du bureau. Près de la moitié du gain s'évapore ainsi. Le chauffage du logement en absorbe une autre part, puisque l'entreprise, pendant ce temps, continue de chauffer des étages à moitié vides.\n\nDans un seul groupe, la baisse a été nette : celui des entreprises qui avaient regroupé les jours de présence et rendu une partie de leurs locaux. On y consommait 30 % d'énergie en moins, sans que les employés aient modifié leurs habitudes.\n\n« On demande beaucoup aux gens, et assez peu aux immeubles », observe Hélène Tran, qui a dirigé l'étude. Elle précise que les résultats proviennent d'une région froide et qu'ils pourraient être différents ailleurs.",
+      "question": "À quelle condition le travail à domicile réduit-il nettement la pollution ?",
+      "options": [
+        "Si l'entreprise occupe moins de locaux",
+        "Si les employés chauffent moins leur logement",
+        "Si les employés renoncent à leur voiture",
+        "Si l'entreprise se trouve dans une région froide"
+      ],
+      "answer": 0,
+      "why": "The fall was clear in «un seul groupe», the companies that had «rendu une partie de leurs locaux». It happened «sans que les employés aient modifié leurs habitudes», so neither their heating nor their driving explains it. The cold region is a limit of the study, not a condition."
+    },
+    {
+      "id": "q31",
+      "type": "read",
+      "kind": "Humour column",
+      "text": "Petit dictionnaire à l'usage du locataire\n\nAprès quatre mois de recherche, je parle couramment la langue des annonces. Je vous offre mon lexique.\n\nChaleureux : vous toucherez les deux murs en écartant les bras. Lumineux : il n'y a pas de rideaux, et le lampadaire d'en face ne dort jamais. Plein de caractère : la porte de la salle de bains ferme si on lui parle doucement. Quartier animé : apportez des bouchons. Quartier en devenir : apportez une lampe de poche. Idéal pour personne créative : il faudra inventer une cuisine.\n\nHier, j'ai visité un « rare bijou au charme d'autrefois ». L'agent, très élégant, m'a montré le chauffage, qui datait en effet d'autrefois. Je lui ai demandé si l'eau qui coulait sous la fenêtre faisait partie du charme. Il a consulté sa fiche. « Vue sur l'eau », a-t-il répondu.\n\nJe ne me plains pas. À force de lire, j'ai fait des progrès. Pour obtenir ce logement, j'ai rempli un dossier où je me décris comme un « musicien discret ». Je joue de la trompette.",
+      "question": "De quoi l'auteur se moque-t-il surtout ?",
+      "options": [
+        "Du langage trompeur des annonces",
+        "Des exigences excessives des locataires",
+        "De l'élégance des agents immobiliers",
+        "Du mauvais goût des anciens propriétaires"
+      ],
+      "answer": 0,
+      "why": "Each entry translates a flattering word into the sad truth: «Chaleureux» means tiny, and «Vue sur l'eau» is a leak. At the end he uses the same trick himself, a «musicien discret» who plays the trumpet, which shows that the target is the wording. The agent's elegance is only a detail."
+    },
+    {
+      "id": "q32",
+      "type": "read",
+      "kind": "Debate article",
+      "text": "Faut-il supprimer la date sur les yaourts ?\n\nPour l'agronome Alain Mercier, la réponse est oui. « Un yaourt oublié dix jours n'a jamais envoyé personne à l'hôpital. Mais la date donne un ordre, et on obéit. Supprimons-la sur tous les produits qui vieillissent sans devenir dangereux, et les gens recommenceront à se servir de leur nez. »\n\nDjamila Ferrat dirige un laboratoire d'hygiène. Elle déplore autant que lui les tonnes de nourriture perdues, et elle mange ses yaourts en retard. « Seulement, je sais ce que je mange. Mon voisin, lui, traite de la même façon le fromage dur et la viande hachée. Le jour où il verra des produits sans date, il en déduira que les dates ne servaient à rien. »\n\nElle voudrait au contraire que l'on n'hésite plus entre deux formules que tout le monde confond. Un point vert pour dire « meilleur avant », un point rouge pour dire « danger après ». Le premier inviterait à goûter, le second à jeter.\n\n« Encore une étiquette ! soupire Alain Mercier. J'accepte le rouge. Le vert, c'est une façon polie de garder ce que je voudrais voir disparaître. »",
+      "question": "Quelle solution Djamila Ferrat défend-elle ?",
+      "options": [
+        "Distinguer clairement deux sortes de dates",
+        "Garder une date seulement sur la viande",
+        "Apprendre aux gens à sentir les aliments",
+        "Réunir les deux formules en une seule"
+      ],
+      "answer": 0,
+      "why": "She wants «Un point vert» and «un point rouge», so that nobody confuses quality with danger any more. Trusting one's nose is Alain Mercier's idea, and keeping only the red, dangerous kind is also what he would accept. Merging the two is the confusion she wants to end."
+    },
+    {
+      "id": "q33",
+      "type": "read",
+      "kind": "Essay extract",
+      "text": "Ce que rapporte une bibliothèque\n\nChaque dollar investi dans une bibliothèque en rapporterait cinq. Le chiffre figure désormais dans tous les discours : emplois trouvés grâce aux ordinateurs, enfants mieux préparés, commerces du quartier plus fréquentés. L'étude est sérieuse, je l'ai lue, et je ne doute pas de ses calculs. Elle a sauvé deux succursales l'an dernier ; je serais mal placée pour m'en plaindre.\n\nPourtant, chaque fois qu'un collègue la brandit, j'ai l'impression qu'il rend les clés. Car enfin, si demain une autre étude trouve trois dollars, puis un demi, que répondrons-nous ? Que nous nous étions trompés d'utilité ?\n\nOn ne demande pas à un banc public son rendement. Une bibliothèque est l'un des derniers lieux où l'on puisse rester assis tout un après-midi sans rien acheter ni se justifier. L'homme qui dort derrière les atlas ne rapporte rien, et il est chez lui au même titre que l'étudiante en médecine.\n\nSe défendre dans la langue du comptable, c'est gagner la discussion et perdre le sujet.",
+      "question": "Qu'est-ce qui gêne l'auteure quand on cite cette étude ?",
+      "options": [
+        "On accepte ainsi de juger la bibliothèque à ses gains.",
+        "On s'appuie sur des calculs qui manquent de sérieux.",
+        "On oublie les lecteurs qui viennent pour étudier.",
+        "On n'a pas réussi à empêcher des fermetures."
+      ],
+      "answer": 0,
+      "why": "To use the figure is to defend oneself «dans la langue du comptable»: if another study finds less, the library would lose its reason to exist. She calls the study «sérieuse» and admits that it «a sauvé deux succursales». The reader she defends most is the one who brings in nothing."
+    },
+    {
+      "id": "q34",
+      "type": "read",
+      "kind": "Research summary",
+      "text": "Changer d'école, est-ce perdre une année ?\n\nRésumé. Les élèves qui déménagent ont, en moyenne, des résultats inférieurs à ceux de leurs camarades. On en conclut souvent que le déménagement leur nuit. Pour le vérifier, nous avons examiné le parcours de 3 400 élèves du primaire, non seulement après leur changement d'adresse, mais aussi pendant les deux années qui l'avaient précédé.\n\nDans la plupart des cas, l'écart était déjà présent avant le départ, et il n'a pas augmenté ensuite. Il accompagne plus souvent une perte d'emploi, une séparation ou un loyer devenu trop lourd, bref, ce qui oblige une famille à partir.\n\nUne exception mérite l'attention. Les élèves arrivés en cours d'année, entre novembre et mars, ont pris un retard supplémentaire en lecture. Il avait disparu dix-huit mois plus tard dans les écoles qui leur avaient attribué un camarade pour les guider ; ailleurs, il persistait.\n\nNotre enquête ne porte que sur des déménagements à l'intérieur d'une même province. Elle ne permet pas de se prononcer sur les enfants qui changent aussi de langue d'enseignement.",
+      "question": "Que montrent les deux années qui précèdent le déménagement ?",
+      "options": [
+        "Les difficultés existaient déjà dans la plupart des cas.",
+        "Les élèves réussissaient mieux avant de partir.",
+        "Les élèves préparaient mal leur changement d'école.",
+        "Les familles avaient repoussé leur départ plusieurs fois."
+      ],
+      "answer": 0,
+      "why": "The gap in results «était déjà présent avant le départ, et il n'a pas augmenté ensuite», so the move is not its cause in general. Extra delay appears only for children who arrive during the school year, which is the exception, not the rule."
+    },
+    {
+      "id": "q35",
+      "type": "read",
+      "kind": "Narrative extract",
+      "text": "Monsieur Achard arrivait à neuf heures moins cinq, avec sa mallette et sa cravate, et il attendait que Nour ouvre les portes. Il s'installait près du radiateur, à la table du fond, sortait un dossier et un stylo. À midi, il mangeait un sandwich sur les marches. À cinq heures, il rangeait tout et consultait sa montre, comme un homme que l'on attend.\n\nNour avait fini par poser sur la table un petit carton : « Réservé ». Il l'avait remerciée d'un signe de tête, de collègue à collègue.\n\nUn jour de novembre, elle avait ramassé une feuille tombée du dossier. C'était un menu de pizzeria. Elle l'avait glissée sous le stylo sans rien dire.\n\nIl disparut pendant deux semaines. Quand il revint, il était dix heures passées. Il portait un chandail, et une femme lui tenait le bras.\n\n— Mon mari m'a beaucoup parlé de vous, dit-elle. Maintenant qu'il m'a tout raconté, il aimerait une carte de lecteur.\n\nNour prit un formulaire. À la ligne « profession », il hésita, puis sourit.\n\n— Laissez, dit-il. Aujourd'hui, je suis venu pour lire.",
+      "question": "Que comprend-on au sujet de M. Achard ?",
+      "options": [
+        "Il avait caché à sa femme qu'il n'avait plus de travail.",
+        "Il travaillait en secret pour la bibliothèque.",
+        "Il préparait à la bibliothèque l'ouverture d'un restaurant.",
+        "Il venait à la bibliothèque pour éviter sa femme."
+      ],
+      "answer": 0,
+      "why": "He keeps office hours with a tie and a case, but his file holds «un menu de pizzeria»: he is pretending to work. «Maintenant qu'il m'a tout raconté» shows that his wife did not know. Nobody employs him there: «de collègue à collègue» is only how his nod looks."
+    },
+    {
+      "id": "q36",
+      "type": "read",
+      "kind": "Official decision",
+      "text": "COMMISSION DES ACCIDENTS DU TRAVAIL\nDécision 2207 (extrait)\n\nLes faits. Mme T., comptable, travaille chez elle trois jours par semaine, selon une entente signée avec son employeur. Le 6 février, à 10 h 20, elle est tombée dans l'escalier en descendant se préparer un café, et s'est cassé le poignet.\n\nLa position de l'employeur. L'accident s'est produit dans une maison privée, dont il ne contrôle ni l'état ni l'usage. Il ajoute que Mme T. ne travaillait pas au moment de la chute.\n\nL'analyse. L'entente désigne le domicile comme lieu de travail ; l'employeur ne peut l'oublier quand survient un accident. Quant au café, une courte pause est admise au bureau, où nul ne songerait à contester une chute près de la machine. Elle ne change pas de nature parce que l'on a changé d'étage.\n\nLa Commission aurait décidé autrement si Mme T. était descendue étendre son linge ou ouvrir à un ami. Travailler chez soi ne transforme pas chaque geste de la journée en geste professionnel.\n\nLa décision. La demande de Mme T. est acceptée.",
+      "question": "Pour quelle raison la Commission donne-t-elle raison à Mme T. ?",
+      "options": [
+        "Sa pause faisait partie de sa journée de travail.",
+        "Tout accident à domicile concerne l'employeur.",
+        "L'employeur n'avait pas réparé l'escalier.",
+        "Elle était en train de travailler quand elle est tombée."
+      ],
+      "answer": 0,
+      "why": "A short break is «admise au bureau», and it «ne change pas de nature» at home, which the agreement names as the place of work. The Commission refuses to go further: «Travailler chez soi ne transforme pas chaque geste de la journée en geste professionnel». She was going for a coffee, not doing accounts, and nobody mentions a repair."
+    },
+    {
+      "id": "q37",
+      "type": "read",
+      "kind": "Formal letter",
+      "text": "Objet : fermeture des guichets dans quarante gares\n\nMonsieur le Président,\n\nVous nous avez demandé notre avis sur la fermeture des guichets, où ne se vendent plus que 9 % des billets. La Fédération des voyageurs ne conteste pas ce chiffre, et elle se félicite de la simplicité des nouvelles machines.\n\nNous nous étonnons en revanche que le dossier, long de soixante pages, réduise ces employés à ce qu'ils vendent. En une semaine, nos bénévoles ont observé leur travail dans douze gares. Ils ont vu installer une rampe pour un fauteuil roulant, rassurer un enfant descendu trop tôt, trouver un taxi après la dernière correspondance, appeler une ambulance. Aucun de ces gestes ne produit de billet. Aucun ne figure donc dans vos colonnes.\n\nNous ne demandons pas que les guichets soient conservés. Nous demandons qu'avant toute fermeture, la présence d'un employé soit garantie dans chaque gare, du premier au dernier train, avec ou sans vitre devant lui.\n\nVeuillez agréer, Monsieur le Président, nos salutations distinguées.\n\nPaul Kerr, président",
+      "question": "Selon la Fédération, qu'est-ce que le dossier oublie ?",
+      "options": [
+        "Les services que les employés rendent sans rien vendre",
+        "Les voyageurs qui ne savent pas utiliser les machines",
+        "Les billets qui se vendent encore aux guichets",
+        "Les bénévoles qui aident les voyageurs dans les gares"
+      ],
+      "answer": 0,
+      "why": "The file reduces the employees «à ce qu'ils vendent», while they help a wheelchair user or a lost child: «Aucun de ces gestes ne produit de billet». The 9 % of sales is in the file and accepted. The volunteers only «ont observé leur travail», and the machines are praised for their «simplicité»."
+    },
+    {
+      "id": "q38",
+      "type": "read",
+      "kind": "Opinion column",
+      "text": "Ma faute, ma très grande faute\n\nUne affiche, dans le métro, me montre une pomme à peine entamée, au fond d'une poubelle. « Et vous, qu'avez-vous jeté aujourd'hui ? » J'ai baissé les yeux. J'avais jeté un demi-céleri.\n\nJ'habite seule. À l'épicerie, le céleri se vend entier, les carottes par deux kilos, et le persil par bouquets de mariage. La deuxième boîte d'œufs est à moitié prix, si bien qu'il faut être riche ou distraite pour n'en prendre qu'une. J'ai demandé un jour si l'on pouvait couper un chou en deux. On m'a regardée comme si je voulais emprunter le couteau.\n\nJe ne cherche pas d'excuses. Ce céleri, je l'ai bel et bien oublié, et la soupe aurait pris vingt minutes. Mais je remarque que l'affiche est payée par les épiciers, et qu'elle ne pose sa question qu'à moi.\n\nQu'on me fasse la leçon, je l'ai méritée. J'aimerais seulement partager le banc des accusés avec ceux qui m'ont vendu le reste du céleri.",
+      "question": "Quelle est l'idée principale de cette chronique ?",
+      "options": [
+        "Les magasins ont aussi leur part de responsabilité.",
+        "Les affiches n'ont aucun effet sur les acheteurs.",
+        "Les gens qui vivent seuls ne gaspillent presque rien.",
+        "Les prix trop élevés poussent les gens à gaspiller."
+      ],
+      "answer": 0,
+      "why": "She wants to «partager le banc des accusés» with the shops, which sell everything in large amounts and pay for a poster that questions only her. She admits her own fault: «je l'ai bel et bien oublié». The poster did affect her («J'ai baissé les yeux»), and it is low prices, a second box «à moitié prix», that push people to buy too much."
+    },
+    {
+      "id": "q39",
+      "type": "read",
+      "kind": "Essay extract",
+      "text": "Trente-cinq minutes\n\nJ'ai détesté ce trajet pendant onze ans. Trente-cinq minutes d'autobus le matin, autant le soir, debout, le nez dans le manteau d'un inconnu. Quand on nous a permis de travailler chez nous, j'ai fait le calcul avec gourmandise : soixante-dix minutes par jour, près de trois cents heures par an. J'allais lire, courir, apprendre l'italien.\n\nJe ne parle pas italien. Ces heures, on me les a rendues, et je ne saurais dire qui les a prises. Le travail en a grignoté une partie, la vaisselle une autre ; le reste s'est perdu entre les deux, sans laisser d'adresse.\n\nJ'ai mis du temps à comprendre ce que contenait ce trajet, puisqu'il ne contenait rien. Je n'y étais plus la mère de personne, et pas encore la collègue de quelqu'un. Aucune de ces deux femmes ne pouvait y être jointe. On ne me demandait que d'attendre, et je croyais que c'était cela, l'ennui.\n\nHier, sans raison, j'ai pris l'autobus jusqu'au terminus. Puis je suis rentrée. Mon fils m'a demandé où j'étais allée. « Nulle part », ai-je répondu, et c'était la première fois depuis longtemps.",
+      "question": "Que représente maintenant ce trajet pour l'auteure ?",
+      "options": [
+        "Un moment où personne n'attendait rien d'elle",
+        "Un moment qu'elle aurait dû employer à apprendre",
+        "Un moment d'ennui dont elle est enfin débarrassée",
+        "Un moment où elle rencontrait des inconnus"
+      ],
+      "answer": 0,
+      "why": "On the bus she was «plus la mère de personne, et pas encore la collègue de quelqu'un»: a space between two roles, where she only had to wait. What she took for boredom, «je croyais que c'était cela, l'ennui», was in fact freedom, and this is why she takes the bus again «sans raison». Italian was a plan for the time she gained, not a regret about the journey."
+    }
+  ]
+}
