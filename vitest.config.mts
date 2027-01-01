@@ -18,6 +18,7 @@ const needsDatabase = [
   "lib/course/reports.test.ts",
   "lib/course/requests.test.ts",
   "lib/course/today.test.ts",
+  "lib/course/weak-spots-store.test.ts",
   "lib/emailed-link.test.ts",
   "lib/sign-in-limit.test.ts",
   "lib/supabase/passwords.test.ts",

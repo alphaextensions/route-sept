@@ -46,10 +46,12 @@ type Row = {
 };
 const COLUMNS = "run, step, answers, run_first_right, run_marked, first_right, marked, done_at";
 
+/** Without what the drills keep beside a mistake: see weak-spots-store.ts. */
+const plain = (answers: Answers): Answers => Object.fromEntries(Object.entries(answers).map(([id, { right, tries }]) => [id, { right, tries }]));
 const progressOf = ({ run, step, answers, run_first_right, run_marked, first_right, marked, done_at }: Row): Progress => ({
   run,
   step,
-  answers,
+  answers: plain(answers),
   runFirstRight: run_first_right,
   runMarked: run_marked,
   firstRight: first_right,

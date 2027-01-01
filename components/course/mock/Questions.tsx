@@ -1,12 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { OptionList } from "@/components/test-runner/OptionList";
 import type { Step } from "@/content/course/steps";
 import { shuffled } from "@/lib/course/answers";
 import { languagesOf } from "@/lib/course/language";
-import { questionLang, questionText, ReadingText, Script } from "../Script";
-import { useVoice } from "../SpeakButton";
-import { speaker } from "../speak-text";
+import { AskedQuestion, PlayOnce, usePlayOnce } from "../PlayOnce";
+import { questionLang, questionText, ReadingText } from "../Script";
 import { MainAction } from "../steps/parts";
 import type { PaperRun } from "./paper-run";
 import type { PartProps } from "./PaperPlayer";
@@ -48,75 +47,22 @@ export function ListeningQuestions(props: QuestionsProps) {
 
 /** One recording, played once. The question is asked after it, and there is no way back. */
 function Listening({ paper, seed, sitting, run, onEnd, step }: QuestionsProps & { step: Extract<Step, { type: "listen" }> }) {
-  const voice = useVoice();
-  // Played before a reload: it doesn't play again, so its question is there.
-  const [heard, setHeard] = useState(() => run.played.includes(step.id));
-  const [playing, setPlaying] = useState(false);
-  const [failed, setFailed] = useState(false);
-  const [reading, setReading] = useState(false);
+  const playing = usePlayOnce(step, {
+    // Played before a reload: it doesn't play again, so its question is there.
+    played: run.played.includes(step.id),
+    onPlay: () => sitting.play(step.id),
+    onGiveBack: () => sitting.giveBack(step.id),
+  });
+  const { open } = playing;
   const [finishing, setFinishing] = useState(false);
   const empty = paper.steps.filter(({ id }) => run.choices[id] === undefined).length;
-  const question = useRef<HTMLHeadingElement>(null);
   const last = run.position === paper.steps.length - 1;
-  const noVoice = voice === "no" && !heard;
-  const open = heard || noVoice || reading;
-
-  async function play() {
-    if (playing || heard) return;
-    setFailed(false);
-    setPlaying(true);
-    sitting.play(step.id);
-    const outcome = await speaker.speak(step.script);
-    setPlaying(false);
-    if (outcome === "failed") {
-      sitting.giveBack(step.id);
-      return setFailed(true);
-    }
-    // The learner has gone, or the time is up.
-    if (outcome === "stopped") return;
-    setHeard(true);
-    // The focus moves once the question has been asked, or a screen reader would read it at the same time.
-    if (questionLang(step.question) && (await speaker.speak([{ text: step.question }])) === "stopped") return;
-    question.current?.focus();
-  }
-  useEffect(() => {
-    if (reading) question.current?.focus();
-  }, [reading]);
 
   return (
     <>
       <Heading position={run.position} count={paper.steps.length} />
-      {noVoice || reading ? (
-        <div className="grid gap-3">
-          <p>{noVoice ? "This device has no French voice, so here is the text to read instead. The exam has no text." : "Here is the text, because the sound didn’t play. The exam has no text."}</p>
-          <Script lines={step.script} />
-        </div>
-      ) : (
-        <div className="grid gap-3">
-          <div>
-            <button type="button" onClick={() => void play()} aria-disabled={playing || heard} className="btn gap-2 aria-disabled:cursor-default aria-disabled:opacity-60 max-sm:w-full">
-              <svg viewBox="0 0 24 24" className="size-5 shrink-0" fill="currentColor" aria-hidden="true">
-                <path d="M8 5v14l11-7z" />
-              </svg>
-              Play the recording
-            </button>
-          </div>
-          <p className="text-muted">{heard ? "It was played, and doesn’t play again." : playing ? "It plays once. The question comes after it." : "It plays once, so read the four answers first."}</p>
-          <div role="status" className="empty:sr-only">
-            {failed && <p>The sound didn’t play. Check the volume and try again, or go on with the text.</p>}
-          </div>
-          {failed && (
-            <div>
-              <button type="button" onClick={() => setReading(true)} className="link cursor-pointer">
-                Show the text instead
-              </button>
-            </div>
-          )}
-        </div>
-      )}
-      <h3 ref={question} id="question" tabIndex={-1} lang={open ? questionLang(step.question) : undefined} className={`scroll-mt-6 font-display text-xl font-extrabold ${open ? "" : "text-muted"}`}>
-        {open ? questionText(step.question) : "Four possible answers. The question comes after the recording."}
-      </h3>
+      <PlayOnce {...playing} />
+      <AskedQuestion {...playing} />
       <Choices step={step} labelledBy="question" seed={seed} run={run} onChoose={(option) => sitting.choose(step.id, option)} />
       {open && (
         <>

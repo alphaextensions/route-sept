@@ -84,7 +84,9 @@ test("the reading paper: any order, kept over a reload, then the result by third
   await expect(page.getByRole("heading", { name: "2 of 39 right" })).toBeFocused();
   await expect(main(page)).toContainText("The easier third, questions 1 to 13: 1 of 13");
   await expect(main(page)).toContainText("The harder third, questions 27 to 39: 1 of 13");
-  await expectNoLevel(page);
+  // Three answers are too few for a range.
+  await expect(main(page)).toContainText("You answered 3 of 39 questions. That is too few to estimate a level");
+  expect(await main(page).innerText()).not.toMatch(/NCLC|\/ ?699|\d+ points/);
   await main(page).getByText("Question 2", { exact: true }).click();
   // Its text, the right option marked as such, and why.
   const opened = main(page).getByRole("listitem").filter({ has: page.getByText("Question 2", { exact: true }) });

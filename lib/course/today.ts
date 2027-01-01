@@ -15,6 +15,9 @@ import { today, type Plan } from "./plan";
 import { getProgress, type Progress } from "./progress";
 import type { Result } from "./result";
 import { daysBetween, dueBy, nearDays, type DueDay } from "./review";
+import { countsOf } from "./weak-spots";
+import { getMistakes } from "./weak-spots-store";
+import { siteDay } from "@/lib/site-time";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 /** As many as fit in the longest day: an hour of checkpoints. */
@@ -46,6 +49,8 @@ export type TodayData = Settings & {
   skipped: { id: string; title: string; count: number }[];
   /** The skill that the initial test found weakest, while its modules aren't all done. `next`: the plan goes to the first of them now. */
   focus: { skill: FocusSkill; modules: { number: number; title: string; locked: boolean }[]; next: boolean; /** Module 1 isn't done yet. */ later: boolean } | null;
+  /** Mistakes of the mock exams that can be practised today. */
+  weakSpots: number;
   /** When each phrase was answered, for those of the last days. */
   answered: string[];
   /** Modules with lessons to do that the learner may leave out of the plan, and whether they do. */
@@ -70,6 +75,7 @@ export async function loadToday(userId: string, now = new Date()): Promise<Today
     getProgress(userId), hasPremium(userId, now), getSettings(userId), dueDays(userId), latestCheck(userId, now),
     getLeftOut(userId), answeredSince(userId, new Date(now.getTime() - 2 * DAY_MS)),
   ]);
+  const weakSpots = premium ? countsOf(await getMistakes(userId), siteDay(now)).ready : 0;
   // The last module may be new since they were saved.
   const leftOut = mayLeaveOut(saved);
   const finishedCheck = latest?.finishedAt ? latest : latest && (await latestFinishedCheck(userId));
@@ -147,6 +153,7 @@ export async function loadToday(userId: string, now = new Date()): Promise<Today
     ...settings,
     userId,
     answered,
+    weakSpots,
     modulesLeft,
     serverDay: near[1],
     plans: Object.fromEntries(near.map((day) => [day, planFor(day)])),

@@ -3,6 +3,7 @@ import { expect, test, vi } from "vitest";
 import { testPaper } from "@/content/course/test-lesson";
 import { mockRows } from "@/lib/course/mocks";
 import type { Module } from "@/lib/course/content";
+import type { LevelRange } from "@/lib/exam/level-range-text";
 import type { Answers } from "@/lib/course/progress";
 import outline from "@/content/course/course.json";
 import { skillModules } from "@/lib/course/mocks";
@@ -15,14 +16,14 @@ const INVENTED = "are invented for practice and are not real facts or rules";
 const NO_LEVEL = "not an exam score or an NCLC level";
 const papers = { listening: 35, reading: 60, writing: 60, speaking: 12 } as const;
 type Skill = keyof typeof papers;
-function page(skill: Skill, answers: Answers | null = null, extra: 25 | null = null) {
+function page(skill: Skill, answers: Answers | null = null, extra: 25 | null = null, level: LevelRange | null = null) {
   const id = `x01-${skill}`;
   const marked = skill === "listening" || skill === "reading" ? 39 : 0;
   const right = Object.values(answers ?? {}).filter(({ right }) => right).length;
   const result = marked ? right : 0;
   return renderToStaticMarkup(
     <PaperPlayer
-      userId="u" seed="s" texts={{ w1: { text: "Salut Nora", rev: 1, writer: null } }} extra={extra} modules={skillModules(outline.modules as Module[], skill)} withReplies={{ number: 17, lesson: "m18-l2" }}
+      userId="u" seed="s" texts={{ w1: { text: "Salut Nora", rev: 1, writer: null } }} extra={extra} modules={skillModules(outline.modules as Module[], skill)} withReplies={{ number: 17, lesson: "m18-l2" }} level={level && { run: 1, range: level }}
       paper={{ id, mockId: "x01", skill, title: "Mock exam 1", minutes: papers[skill], steps: testPaper(id).steps }}
       saved={answers && { run: 1, step: 39, answers, runFirstRight: result, runMarked: marked, firstRight: result, marked, doneAt: "2026-03-01T00:00:00Z" }}
     />,
@@ -31,7 +32,7 @@ function page(skill: Skill, answers: Answers | null = null, extra: 25 | null = n
 /** A paper that ended without a word. */
 const Nothing = ({ skill }: { skill: Skill }) => (
   <PaperPlayer
-    userId="u" seed="s" texts={{}} extra={null} modules={[]} withReplies={null}
+    userId="u" seed="s" texts={{}} extra={null} modules={[]} withReplies={null} level={null}
     paper={{ id: `x01-${skill}`, mockId: "x01", skill, title: "Mock exam 1", minutes: papers[skill], steps: testPaper(`x01-${skill}`).steps }}
     saved={{ run: 1, step: 3, answers: {}, runFirstRight: 0, runMarked: 0, firstRight: 0, marked: 0, doneAt: "2026-03-01T00:00:00Z" }}
   />
@@ -42,7 +43,7 @@ test.each(skills)("the start of the %s paper says what is invented, that it give
   const html = page(skill);
   expect(html).toContain("Start the paper");
   expect(html).toContain(INVENTED);
-  expect(html).toContain(NO_LEVEL);
+  expect(html).toContain(skill === "listening" || skill === "reading" ? "a level as a range. It is an estimate, not an official result" : NO_LEVEL);
   expect(html).not.toContain("Voici le café");
   expect(html).not.toContain("Sujet 1");
 });
@@ -53,17 +54,28 @@ test("the learner's extra time is in the time that is announced", () => {
   expect(page("writing", null, 25)).toContain("1 hour 15 minutes");
 });
 
-test("a result counts what was right, by thirds, and never gives points or a level", () => {
+test("a result counts what was right, by thirds, and never gives points", () => {
   const html = page("reading", { q1: { right: true, tries: 1 }, q2: { right: true, tries: 1 }, q30: { right: false, tries: 1 } });
   expect(html).toContain("2 of 39 right");
   expect(html).toMatch(/The easier third, questions 1 to 13: <strong>2 of 13/);
   expect(html).toMatch(/The harder third, questions 27 to 39: <strong>0 of 13/);
   expect(html).toContain("36 questions had no answer");
-  expect(html).toMatch(/Why no level\?.*a level would be a guess.*What the thirds do tell you/);
+  expect(html).toContain("Your estimated level shows here once your answers are saved.");
+  expect(html).toContain('href="/practice/weak-spots"');
   expect(html.match(/<details/g)).toHaveLength(39);
   expect(html).toContain(INVENTED);
-  expect(html).toContain(NO_LEVEL);
-  expect(html.replace(NO_LEVEL, "")).not.toMatch(/NCLC|points|699/);
+  expect(html).not.toMatch(/NCLC|points|699/);
+});
+
+test("the level of a result is a range, said to be an estimate, with why", () => {
+  const answers = { q1: { right: true, tries: 1 } };
+  const html = page("reading", answers, null, { kind: "range", low: 6, high: 7 });
+  expect(html).toMatch(/About NCLC 6 to 7.*An estimate, not an official result\..*39 questions.*our own/);
+  expect(html).not.toMatch(/points|699/);
+  expect(html).not.toContain('href="/practice/weak-spots"');
+  const few = page("reading", answers, null, { kind: "too-few", answered: 1, questions: 39 });
+  expect(few).toContain("You answered 1 of 39 questions. That is too few to estimate a level");
+  expect(few).not.toContain("NCLC");
 });
 
 test("writing ends with the texts, their checks, the checklist and a model answer", () => {
@@ -93,7 +105,7 @@ test("the page of a mock exam lists its papers with how they went, and says the 
   expect(html).toContain(NO_LEVEL);
 });
 
-test("each third of a result says what to do next, and never points or a level", () => {
+test("each third of a result says what to do next, and never points", () => {
   const right = (from: number, to: number) => Object.fromEntries(Array.from({ length: to - from + 1 }, (_, i) => [`q${from + i}`, { right: true, tries: 1 }]));
   // The middle third went well, the others didn't.
   const html = page("listening", right(14, 25));
@@ -129,14 +141,14 @@ test("the start of a speaking paper says that task 2 has no replies, unless it h
   const start = (questions?: { text: string; seconds: number }[]) => {
     const steps = testPaper("x01-speaking").steps.map((step) => (step.id === "s2" ? { ...step, questions } : step)) as ReturnType<typeof testPaper>["steps"];
     return renderToStaticMarkup(
-      <PaperPlayer userId="u" seed="s" texts={{}} extra={null} modules={[]} withReplies={null} paper={{ id: "x01-speaking", mockId: "x01", skill: "speaking", title: "Mock exam 1", minutes: 12, steps }} saved={null} />,
+      <PaperPlayer userId="u" seed="s" texts={{}} extra={null} modules={[]} withReplies={null} level={null} paper={{ id: "x01-speaking", mockId: "x01", skill: "speaking", title: "Mock exam 1", minutes: 12, steps }} saved={null} />,
     );
   };
   expect(start()).toContain("In task 2 you find the questions yourself, as in the exam, so nobody here can know what to reply");
   expect(start()).not.toContain("To practise with an examiner who replies");
   const scripted = testPaper("x01-speaking").steps.map((step) => (step.id === "s2" ? { ...step, replies: ["Ça dépend."] } : step)) as ReturnType<typeof testPaper>["steps"];
   const html = renderToStaticMarkup(
-    <PaperPlayer userId="u" seed="s" texts={{}} extra={null} modules={[]} withReplies={null} paper={{ id: "x01-speaking", mockId: "x01", skill: "speaking", title: "Mock exam 1", minutes: 12, steps: scripted }} saved={null} />,
+    <PaperPlayer userId="u" seed="s" texts={{}} extra={null} modules={[]} withReplies={null} level={null} paper={{ id: "x01-speaking", mockId: "x01", skill: "speaking", title: "Mock exam 1", minutes: 12, steps: scripted }} saved={null} />,
   );
   expect(html).toContain("The examiner follows a script");
   expect(html).not.toContain("nobody here can know");

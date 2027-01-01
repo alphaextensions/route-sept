@@ -2,6 +2,7 @@ import type { PaperSkill } from "@/content/course/steps";
 import type { NextModule } from "@/lib/course/mocks";
 import type { Paper } from "@/lib/course/content";
 import type { ExtraTime } from "@/lib/exam/extra-time";
+import type { LevelRange } from "@/lib/exam/level-range-text";
 import type { Draft } from "@/lib/checks/types";
 import type { Progress } from "@/lib/course/progress";
 
@@ -20,6 +21,8 @@ export type PaperProps = {
   modules: NextModule[];
   /** Where the course has an examiner who replies in task 2: the module's place, and the lesson to open. */
   withReplies: { number: number; lesson: string } | null;
+  /** The level as a range, worked out by the server from the answers it has of that run. Null before the paper has ended, and in writing and speaking. */
+  level: { run: number; range: LevelRange } | null;
 };
 export const noText: Draft = { text: "", rev: 0, writer: null };
 
@@ -33,9 +36,8 @@ export const NO_VOICE: Partial<Record<PaperSkill, string>> = {
 };
 export const NO_LEVEL = "This is practice, not an exam score or an NCLC level: only the real exam gives one.";
 
-/** Beside a counted result, where a learner looks for a level. */
-export const WHY_NO_LEVEL =
-  "Why no level? The questions of the real exam are tried out on many people first, so their difficulty is known. The course wrote this paper and nobody has measured it, so a level would be a guess. What the thirds do tell you is how hard a text can get before you lose answers, and what to work on next.";
+/** The same for listening and reading, whose result has a range. */
+export const RANGE_COMES = "At the end you see a level as a range. It is an estimate, not an official result: only the real exam gives one.";
 
 /** Over every model answer of a mock exam. */
 export const MODEL = "This model was written by the course, at about the level to aim for. It isn’t a marked answer of a real candidate.";

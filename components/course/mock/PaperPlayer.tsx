@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useEffectEvent, useRef, useState, useSyncExternalStore } from "react";
 import { createDraft, type DraftState } from "@/components/check/draft";
 import type { KeptRecording } from "@/components/check/SpeakingQuestion";
@@ -27,14 +28,14 @@ import { PaperResult } from "./PaperResult";
 import { ListeningQuestions, ReadingQuestions } from "./Questions";
 import { SpeakingTasks } from "./SpeakingTasks";
 import { VoiceCheck } from "../VoiceCheck";
-import { HOW, INVENTED, NO_LEVEL, NO_VOICE, noText, type PaperProps } from "./words";
+import { HOW, INVENTED, NO_LEVEL, NO_VOICE, noText, RANGE_COMES, type PaperProps } from "./words";
 import { OldTexts, WritingTasks } from "./WritingTasks";
 
 /** How long a warning of the clock stays in sight. */
 const WARNING_MS = 15_000;
 
 /** One paper of a mock exam: its start, the paper itself against its clock, and what comes of it. */
-export function PaperPlayer({ userId, seed, paper, saved, texts, extra, modules, withReplies }: PaperProps) {
+export function PaperPlayer({ userId, seed, paper, saved, texts, extra, modules, withReplies, level }: PaperProps) {
   const { id, skill, steps, title, mockId } = paper;
   const [api] = useState(() => createCourseApi(userId, id));
   const [storage] = useState(() => learnerStorage(userId));
@@ -91,6 +92,14 @@ export function PaperPlayer({ userId, seed, paper, saved, texts, extra, modules,
     addEventListener("hashchange", followLink);
     return () => removeEventListener("hashchange", followLink);
   }, [state.started]);
+
+  // The server works the level out, so once it has the answers of a paper that ended here, the page is asked for again.
+  const router = useRouter();
+  const withRange = skill === "listening" || skill === "reading";
+  const needsLevel = withRange && state.started && state.done && !state.unsaved && level?.run !== state.run;
+  useEffect(() => {
+    if (needsLevel) router.refresh();
+  }, [needsLevel, router]);
 
   function forget() {
     Object.values(recordings).forEach(({ release }) => release());
@@ -206,6 +215,7 @@ export function PaperPlayer({ userId, seed, paper, saved, texts, extra, modules,
             <PaperResult
               {...props}
               modules={modules}
+              level={level?.run === state.run ? level.range : null}
               answers={state.answers}
               result={state.result}
               best={state.best}
@@ -284,7 +294,7 @@ function Start({ extra, withReplies, onBegin, ...props }: PartProps & Pick<Paper
       </ul>
       {NO_VOICE[skill] && <VoiceCheck always without={NO_VOICE[skill]} />}
       <p className="note">{INVENTED}</p>
-      <p>{NO_LEVEL}</p>
+      <p>{skill === "listening" || skill === "reading" ? RANGE_COMES : NO_LEVEL}</p>
       <ExtraTimeNote extra={extra} />
       {skill === "writing" && steps.map((step) => step.type === "write" && <OldTexts key={step.id} {...props} step={step} />)}
       <MainAction>
