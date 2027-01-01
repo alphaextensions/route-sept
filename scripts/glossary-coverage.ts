@@ -9,7 +9,7 @@ import { lookupOf, piecesOf } from "../lib/glossary.ts";
 const root = resolve(import.meta.dirname, "..");
 const lessons = "content/course/lessons";
 /** The share of each file's words that must have a meaning. */
-export const ENOUGH = 90;
+export const ENOUGH = 98;
 
 export const defaultFiles = () => [
   "content/tcf-canada.json",

@@ -28,8 +28,8 @@ test("the schema refuses a capital, a curly apostrophe, a repeated form and a re
   expect(fits({ maintenir: [] })).toBe(false);
 });
 
-// The later mock exams: run scripts/glossary-coverage.ts, add their words, then add them here.
-test.each(["content/tcf-canada.json", ...["x01", "x02", "x03"].flatMap((mock) => ["listening", "reading"].map((skill) => `content/course/lessons/${mock}-${skill}.json`))])(
+// A new mock exam: run scripts/glossary-coverage.ts, add its words (scripts/glossary/README.md), then add it here.
+test.each(["content/tcf-canada.json", ...["x01", "x02", "x03", "x04", "x05", "x06", "x07", "x08"].flatMap((mock) => ["listening", "reading"].map((skill) => `content/course/lessons/${mock}-${skill}.json`))])(
   "nearly every word of %s has a meaning",
   (file) => {
     const coverage = fileCoverage(file);
