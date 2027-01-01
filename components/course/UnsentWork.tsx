@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useEffectEvent, useState, useSyncExternalStore, type ReactNode } from "react";
 import { learnerStorage } from "@/components/test-runner/learner-storage";
 import { PlaceContext } from "@/components/test-runner/place";
+import { stepOfVersion } from "@/lib/course/versions";
 import { createCourseApi } from "./api";
 import { isBehind, type Shown } from "./behind";
 import { LostWork, WorkRemoved } from "./LostWork";
@@ -51,7 +52,7 @@ export function UnsentNotice({ outbox, items: all, hide, children }: { outbox: O
             <div key={`${lesson} ${step}`} className="note">
               <p>A text of yours was also changed on another device. Both are safe, and this one is not saved until you choose.</p>
               {/* A full load: the lesson asks the server for the other text. */}
-              <a href={`/learn/${lesson}#${step}`} className="link">
+              <a href={`/learn/${lesson}#${step && stepOfVersion(step)}`} className="link">
                 Choose which text to keep
               </a>
             </div>

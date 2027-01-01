@@ -55,6 +55,33 @@ function writingTipText(tip: WritingTip): string {
   }
 }
 
+/** What is not found any more, in words. Never that the text is right there now: the learner may only have left it out. */
+function goneTipText(tip: WritingTip): string {
+  const gone = (found: string[]) => `Not found any more: ${found.map((place) => `« ${place} »`).join(", ")}.`;
+  switch (tip.kind) {
+    case "length":
+      return tip.words < tip.min ? "The text is not too short any more." : "The text is not too long any more.";
+    case "paragraphs":
+      return "The text is not all in one block any more.";
+    case "linking":
+      return tip.simple ? "We now find more than simple linking words." : "We now find linking words.";
+    case "grammar":
+      return tip.rule === "address" ? "We don’t find « tu » and « vous » mixed any more." : `${grammarRules[tip.rule]} ${gone(tip.found)}`;
+    case "repeated":
+      return `« ${tip.word} » is not repeated as often any more.`;
+    case "elision":
+      return `${elisionRule} ${gone(tip.found)}`;
+    case "accents":
+      return `${accentRule} ${gone(tip.found)}`;
+    case "greeting":
+      return "We now find a greeting.";
+    case "sign-off":
+      return "We now find a sign-off.";
+  }
+}
+export const tipTexts = (tips: WritingTip[]): ReactNode[] => tips.map((tip) => withFrench(writingTipText(tip)));
+export const goneTipTexts = (tips: WritingTip[]): ReactNode[] => tips.map((tip) => withFrench(goneTipText(tip)));
+
 /** What the tips need to know about a writing task. */
 export type TaskLimits = { task: number; minWords: number; maxWords: number };
 
@@ -62,7 +89,7 @@ export type TaskLimits = { task: number; minWords: number; maxWords: number };
 export function tipsForWriting(text: string, task: TaskLimits): ReactNode[] {
   const { minWords, maxWords } = task;
   // In TCF Canada the first writing task is always a message to someone.
-  return writingTips(text, { minWords, maxWords, message: task.task === 1 }).map((tip) => withFrench(writingTipText(tip)));
+  return tipTexts(writingTips(text, { minWords, maxWords, message: task.task === 1 }));
 }
 
 const checkNames: Record<WritingTip["kind"], string> = {

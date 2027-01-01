@@ -275,6 +275,17 @@ test("a text belongs to a writing step", async () => {
   }
 });
 
+test("a later version of a text is kept beside the first, up to nine, and only of a writing step", async () => {
+  await saveText(from(LAPTOP, "first", 1));
+  await saveWork(a, LESSON, "w1-v2", from(LAPTOP, "second", 1), NOW);
+  expect(await getWork(a, LESSON, "w1")).toMatchObject({ body: "first" });
+  expect(await getWorks(a, LESSON)).toMatchObject({ w1: { body: "first" }, "w1-v2": { body: "second" } });
+  expect(await getWork(b, LESSON, "w1-v2")).toBeNull();
+  for (const step of ["w1-v1", "w1-v10", "w1-v2-v2", "c1-v2"]) {
+    await expect(saveWork(a, LESSON, step, from(LAPTOP, "Salut", 1), NOW)).rejects.toThrow("INVALID");
+  }
+});
+
 const INVALID_PARAMETER = "22023";
 test.each<[string, unknown]>([
   ["no right", { tries: 1 }],

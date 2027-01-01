@@ -1,10 +1,7 @@
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { SoundButton } from "@/components/check/SoundButton";
 import type { KeptRecording } from "@/components/check/SpeakingQuestion";
-import { checksMade, tipsForWriting, checksLimit } from "@/components/check/tip-text";
-import { Tips } from "@/components/check/Tips";
-import { wordsText } from "@/components/check/words-text";
 import { unbroken, withFrench } from "@/components/French";
 import { OptionList } from "@/components/test-runner/OptionList";
 import type { Notice } from "@/components/test-runner/attempt-session";
@@ -14,18 +11,16 @@ import { languagesOf } from "@/lib/course/language";
 import { byThird, type NextModule } from "@/lib/course/mocks";
 import type { Answers } from "@/lib/course/progress";
 import type { Result } from "@/lib/course/result";
-import { countWords, isLongEnough } from "@/lib/exam/words";
 import { Checklist } from "../Checklist";
 import { LessonText } from "../LessonText";
 import { ReportProblem } from "../ReportProblem";
 import { SaveNotice } from "../SaveNotice";
-import { TextTrouble } from "../TextTrouble";
 import { questionLang, questionText, ReadingText, Script } from "../Script";
 import { ModelAnswer } from "../steps/Write";
 import type { PaperRun } from "./paper-run";
 import type { PartProps } from "./PaperPlayer";
 import { EXCHANGE, INVENTED, MODEL, NO_LEVEL, WHY_NO_LEVEL } from "./words";
-import { useTaskText } from "./WritingTasks";
+import { Written } from "./Written";
 
 /** What comes of a paper. Never a score in exam points or a level. */
 export function PaperResult(props: PartProps & {
@@ -167,41 +162,6 @@ function Question({ step, number, answers, run, seed, api }: Parameters<typeof P
         )}
       </details>
     </li>
-  );
-}
-
-function Written({ step, ...props }: PartProps & { step: Extract<Step, { type: "write" }> }) {
-  const [draft, state] = useTaskText(step, props);
-  const heading = useRef<HTMLHeadingElement>(null);
-  const conflict = useRef<HTMLHeadingElement>(null);
-  const text = state?.text ?? props.texts[step.id]?.text ?? "";
-  const id = `task-${step.id}`;
-  return (
-    <section aria-labelledby={id} className="grid gap-4 border-t-2 border-line pt-6">
-      <h2 id={id} ref={heading} tabIndex={-1} className="text-2xl">
-        Task {step.task}
-      </h2>
-      <p lang="fr" className="text-lg whitespace-pre-line">
-        {unbroken(step.prompt)}
-      </p>
-      <TextTrouble draft={draft} state={state} text={text} box={heading} conflict={conflict} name={`text for task ${step.task}`} />
-      {text.trim() ? (
-        <>
-          <p lang="fr" className="note text-lg wrap-anywhere whitespace-pre-wrap">
-            {text}
-          </p>
-          <p className="text-muted">{wordsText(countWords(text))}. Not scored.</p>
-          {!isLongEnough(text, step) && <p className="font-bold">Started, not done: the task asks for at least {step.minWords} words.</p>}
-          <Tips tips={tipsForWriting(text, step)} looked={checksMade(text, step)} of={id}>
-            {checksLimit(true)}
-          </Tips>
-          <Checklist title={`Check your text for task ${step.task}`} items={step.checklist} />
-        </>
-      ) : (
-        <p className="note">There is no text for this task.</p>
-      )}
-      <ModelAnswer id={`model-${step.id}`} of={id} text={step.modelAnswer}>{`${MODEL} It shows one good way to do the task.`}</ModelAnswer>
-    </section>
   );
 }
 

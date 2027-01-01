@@ -5,6 +5,7 @@ import { AttemptError } from "@/lib/attempts/errors";
 import type { DraftInput } from "@/lib/checks/types";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { lessonOrThrow } from "./access";
+import { versionIds } from "./versions";
 
 // The admin client skips row level security, so every query and function call names the user.
 
@@ -140,7 +141,7 @@ export async function saveWork(
   now = new Date(),
 ): Promise<Work & { conflict: boolean }> {
   const { steps } = await lessonOrThrow(userId, lessonId, now);
-  if (!steps.some(({ id, type }) => id === stepId && type === "write")) throw new AttemptError("INVALID");
+  if (!steps.some(({ id, type }) => type === "write" && versionIds(id).includes(stepId))) throw new AttemptError("INVALID");
   return call("save_lesson_work", {
     p_user: userId,
     p_lesson: lessonId,

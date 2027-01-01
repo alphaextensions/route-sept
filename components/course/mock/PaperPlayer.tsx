@@ -10,6 +10,7 @@ import { learnerStorage, readObject } from "@/components/test-runner/learner-sto
 import { PlaceContext } from "@/components/test-runner/place";
 import { isMarked, isTask } from "@/content/course/steps";
 import { minutesText } from "@/lib/course/time";
+import { versionId } from "@/lib/course/versions";
 import { isLongEnough } from "@/lib/exam/words";
 import { withExtra } from "@/lib/exam/extra-time";
 import { createCourseApi } from "../api";
@@ -19,6 +20,7 @@ import { SaveNotice } from "../SaveNotice";
 import { skillNames } from "../skills";
 import { speaker } from "../speak-text";
 import { MainAction } from "../steps/parts";
+import { forgetTicks, versionTexts } from "../text-versions";
 import { createCourseOutbox, UnsentNotice } from "../UnsentWork";
 import { answersOf, createPaperRun, isResultOf } from "./paper-run";
 import { PaperResult } from "./PaperResult";
@@ -26,7 +28,7 @@ import { ListeningQuestions, ReadingQuestions } from "./Questions";
 import { SpeakingTasks } from "./SpeakingTasks";
 import { VoiceCheck } from "../VoiceCheck";
 import { HOW, INVENTED, NO_LEVEL, NO_VOICE, noText, type PaperProps } from "./words";
-import { OldText, WritingTasks } from "./WritingTasks";
+import { OldTexts, WritingTasks } from "./WritingTasks";
 
 /** How long a warning of the clock stays in sight. */
 const WARNING_MS = 15_000;
@@ -147,11 +149,14 @@ export function PaperPlayer({ userId, seed, paper, saved, texts, extra, modules,
 
   function begin() {
     if (skill === "writing") {
-      // A new sitting starts with empty pages.
-      for (const step of steps) {
+      // A new sitting starts with empty pages, and without the versions that were written after the last one.
+      const old = steps.flatMap((step) => versionTexts({ lesson: id, step: step.id, texts }, storage).map((text, i) => ({ step: versionId(step.id, i + 1), first: i === 0, text })));
+      for (const { step, first, text } of old) {
+        forgetTicks(storage, id, step);
         // The other text may have come after the page did.
-        const other = troubles[step.id]?.other;
-        const draft = createDraft({ checkId: step.id, saved: other ? { ...other, writer: null } : (texts[step.id] ?? noText), storage, api: api.work, key: workKey(id, step.id) });
+        const other = troubles[step]?.other;
+        if (!first && !text && !other) continue;
+        const draft = createDraft({ checkId: step, saved: other ? { ...other, writer: null } : (texts[step] ?? noText), storage, api: api.work, key: workKey(id, step) });
         draft.start();
         // The learner has just seen both and agreed to empty them.
         if (draft.getState().other) draft.choose("mine");
@@ -281,7 +286,7 @@ function Start({ extra, withReplies, onBegin, ...props }: PartProps & Pick<Paper
       <p className="note">{INVENTED}</p>
       <p>{NO_LEVEL}</p>
       <ExtraTimeNote extra={extra} />
-      {skill === "writing" && steps.map((step) => step.type === "write" && <OldText key={step.id} {...props} step={step} />)}
+      {skill === "writing" && steps.map((step) => step.type === "write" && <OldTexts key={step.id} {...props} step={step} />)}
       <MainAction>
         <button type="button" onClick={onBegin} className="btn max-sm:w-full sm:min-w-40">
           Start the paper
