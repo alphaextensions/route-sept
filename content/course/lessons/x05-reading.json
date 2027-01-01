@@ -1,0 +1,590 @@
+{
+  "id": "x05-reading",
+  "steps": [
+    {
+      "id": "q1",
+      "type": "read",
+      "kind": "Sign",
+      "text": "SALLE D'ATTENTE\n\nVous toussez ? Prenez un masque à l'entrée.\n\nDonnez votre nom à l'accueil, puis asseyez-vous. L'infirmière viendra vous chercher.\n\nMerci de couper le son de votre téléphone.",
+      "question": "Que doit faire un patient quand il arrive ?",
+      "options": [
+        "Donner son nom à l'accueil",
+        "Aller chercher l'infirmière",
+        "Éteindre son téléphone",
+        "Attendre debout à l'entrée"
+      ],
+      "answer": 0,
+      "why": "The sign says «Donnez votre nom à l'accueil, puis asseyez-vous», so nobody has to stand. It is the nurse who comes to the patient: «L'infirmière viendra vous chercher». For the phone, only the sound has to be off."
+    },
+    {
+      "id": "q2",
+      "type": "read",
+      "kind": "Text message",
+      "text": "Coucou Manon ! Le match de Léo est fini : ils ont gagné 3 à 2 ! Nous mangeons une pizza avec l'équipe, alors nous rentrerons vers 20 h. Peux-tu sortir le chien ? Il y a du poulet pour toi dans le réfrigérateur. Bisous, Éric",
+      "question": "Qu'est-ce qu'Éric demande à Manon ?",
+      "options": [
+        "De sortir le chien",
+        "De préparer le poulet",
+        "De venir manger une pizza",
+        "D'aller chercher Léo"
+      ],
+      "answer": 0,
+      "why": "Éric asks «Peux-tu sortir le chien ?». The pizza is for him, Léo and the team, and the chicken is ready «pour toi», for Manon's own meal. Léo will come home with Éric: «nous rentrerons vers 20 h»."
+    },
+    {
+      "id": "q3",
+      "type": "read",
+      "kind": "Product label",
+      "text": "CRÈME SOLAIRE POUR ENFANTS\n\nMettre la crème vingt minutes avant de sortir. En remettre toutes les deux heures et après chaque baignade. Éviter les yeux.\n\nGarder le tube à l'ombre. À utiliser dans l'année qui suit l'ouverture.",
+      "question": "À quel moment faut-il remettre de la crème ?",
+      "options": [
+        "Quand l'enfant sort de l'eau",
+        "Quand l'enfant rentre à la maison",
+        "Vingt minutes après la première fois",
+        "Une seule fois, au milieu de la journée"
+      ],
+      "answer": 0,
+      "why": "More cream is needed «toutes les deux heures et après chaque baignade», so each time the child comes out of the water. The twenty minutes are «avant de sortir», for the first time only."
+    },
+    {
+      "id": "q4",
+      "type": "read",
+      "kind": "Notice",
+      "text": "VOTRE BANQUE CHANGE SES HEURES\n\nÀ partir du 1er mars, l'agence sera fermée le lundi. Les autres jours, rien ne change : nous vous recevons de 10 h à 16 h.\n\nLe guichet automatique de l'entrée fonctionne jour et nuit. Le lundi, pour parler à un conseiller, téléphonez au numéro écrit au dos de votre carte.",
+      "question": "Que pourra faire un client sur place le lundi ?",
+      "options": [
+        "Retirer de l'argent au guichet automatique",
+        "Rencontrer un conseiller dans son bureau",
+        "Entrer dans l'agence à partir de 10 h",
+        "Faire remplacer sa carte à l'accueil"
+      ],
+      "answer": 0,
+      "why": "On Mondays the branch is closed, but the machine at the entrance works «jour et nuit». A customer can speak to an adviser that day only by telephone: «téléphonez au numéro écrit au dos de votre carte»."
+    },
+    {
+      "id": "q5",
+      "type": "read",
+      "kind": "Job ad",
+      "text": "LA PISCINE DE BATHURST CHERCHE DEUX SAUVETEURS\n\nDu 20 juin au 30 août, le soir et la fin de semaine.\n\nVous avez 16 ans ou plus et vous avez votre diplôme de sauvetage ? Écrivez-nous ! C'est votre premier emploi ? Aucun problème : la première semaine, un collègue travaillera avec vous. Cette semaine est payée.",
+      "question": "Que faut-il avoir pour obtenir cet emploi ?",
+      "options": [
+        "Un diplôme de sauvetage",
+        "Une première expérience",
+        "Ses matinées libres",
+        "Dix-huit ans ou plus"
+      ],
+      "answer": 0,
+      "why": "The ad asks for people with «votre diplôme de sauvetage» who are «16 ans ou plus». A first job is «aucun problème», and the work is «le soir et la fin de semaine», not in the morning."
+    },
+    {
+      "id": "q6",
+      "type": "read",
+      "kind": "Email",
+      "text": "Objet : votre réservation\n\nBonjour Monsieur Tran,\n\nVotre chambre est réservée du 3 au 5 juillet. L'accueil ferme à 21 h. Si vous arrivez plus tard, vous trouverez votre clé dans une petite boîte, à gauche de la porte. Le code est le 4182.\n\nLe stationnement est derrière l'auberge. Le déjeuner est servi dès 7 h.\n\nBon voyage,\nOdile Roussel",
+      "question": "Où Monsieur Tran trouvera-t-il sa clé s'il arrive à 22 h ?",
+      "options": [
+        "Dans une boîte près de la porte",
+        "À l'accueil, avec Odile Roussel",
+        "Dans sa chambre, sur la table",
+        "Derrière l'auberge, au stationnement"
+      ],
+      "answer": 0,
+      "why": "Reception closes at 21 h, and for late arrivals the key is «dans une petite boîte, à gauche de la porte». Only the car park is «derrière l'auberge»."
+    },
+    {
+      "id": "q7",
+      "type": "read",
+      "kind": "Note",
+      "text": "Bonsoir Sarah,\n\nMerci de garder les enfants ! Ils ont déjà soupé. Tom peut regarder un dessin animé, un seul, puis il se brosse les dents. Pour Alice, pas d'écran ce soir, parce qu'elle a un examen demain. Elle peut lire dans son lit jusqu'à 21 h.\n\nNous rentrerons vers 23 h.\n\nNadège",
+      "question": "Qu'est-ce qu'Alice a le droit de faire ce soir ?",
+      "options": [
+        "Lire un peu dans son lit",
+        "Regarder un dessin animé",
+        "Attendre le retour de ses parents",
+        "Souper devant la télévision"
+      ],
+      "answer": 0,
+      "why": "Nadège writes that Alice «peut lire dans son lit jusqu'à 21 h». The cartoon is for Tom; for Alice it is «pas d'écran ce soir». Her parents come home at about eleven, long after her bedtime, and the children «ont déjà soupé»."
+    },
+    {
+      "id": "q8",
+      "type": "read",
+      "kind": "Poster",
+      "text": "SAMEDI, LE SPORT EST GRATUIT !\n\nVenez essayer le judo, la natation, le tir à l'arc et l'escalade au centre Maisonneuve, de 9 h à 16 h.\n\nIl n'est pas nécessaire de s'inscrire. Apportez vos chaussures de sport ; nous prêtons le reste du matériel. Pour l'escalade, les enfants de moins de 12 ans viennent avec un parent.",
+      "question": "Pour quelle activité un enfant de dix ans a-t-il besoin d'un parent ?",
+      "options": [
+        "Pour l'escalade",
+        "Pour la natation",
+        "Pour le tir à l'arc",
+        "Pour toutes les activités"
+      ],
+      "answer": 0,
+      "why": "The condition is for climbing only: «Pour l'escalade, les enfants de moins de 12 ans viennent avec un parent». The poster sets no such rule for the other three sports."
+    },
+    {
+      "id": "q9",
+      "type": "read",
+      "kind": "Pay slip",
+      "text": "BULLETIN DE PAIE : LINA COSTA\n\nPoste : caissière\nHeures : 24, à 18 $\nHeures supplémentaires : 0\nSalaire : 432 $\nImpôts et cotisations : 61 $\nMontant versé : 371 $, sur votre compte, le 14 juin\n\nUniforme : offert par le magasin\n\nNote : votre journée de formation du 12 juin sera payée avec le prochain salaire.",
+      "question": "Qu'apprend-on dans ce document ?",
+      "options": [
+        "Une journée de travail sera payée plus tard.",
+        "Lina a fait des heures supplémentaires.",
+        "Le magasin paie Lina par chèque.",
+        "Le prix de l'uniforme a été retiré du salaire."
+      ],
+      "answer": 0,
+      "why": "The note says that the training day «sera payée avec le prochain salaire». There are no extra hours, the money goes «sur votre compte», and the uniform is «offert par le magasin»."
+    },
+    {
+      "id": "q10",
+      "type": "read",
+      "kind": "Campsite review",
+      "text": "Camping des Deux Lacs\n\nLes places sont grandes, l'eau est propre et nos enfants se sont fait des amis dès le premier soir. Par contre, les douches sont à dix minutes de marche, et il n'y en a que quatre pour tout le camping ! Nous reviendrons avec plaisir, mais nous demanderons une autre place.\n\nGeorges",
+      "question": "Qu'est-ce que Georges n'a pas aimé ?",
+      "options": [
+        "La distance jusqu'aux douches",
+        "La taille de sa place",
+        "La propreté du lac",
+        "Le bruit des autres enfants"
+      ],
+      "answer": 0,
+      "why": "His complaint begins with «Par contre»: the showers are «à dix minutes de marche». The places are «grandes», the water is «propre», and the other children became friends. He wants another place because of the walk, not the size."
+    },
+    {
+      "id": "q11",
+      "type": "read",
+      "kind": "Email",
+      "text": "Objet : votre candidature\n\nBonjour Madame Osei,\n\nMerci d'être venue nous rencontrer mercredi. Votre accueil et votre anglais nous ont beaucoup plu. Malheureusement, vous nous avez dit que vous n'étiez pas libre le samedi, et c'est notre plus grosse journée. Nous avons donc choisi une autre personne.\n\nUn poste du lundi au vendredi s'ouvrira en avril. Puis-je garder votre dossier ?\n\nCordialement,\nLuc Fortin",
+      "question": "Pourquoi Madame Osei n'a-t-elle pas obtenu ce poste ?",
+      "options": [
+        "Elle ne peut pas travailler le samedi.",
+        "Elle ne parle pas assez bien anglais.",
+        "Elle est libre seulement à partir d'avril.",
+        "Elle a répondu trop tard à l'annonce."
+      ],
+      "answer": 0,
+      "why": "She is «pas libre le samedi», and Saturday is «notre plus grosse journée». Her welcome and her English «nous ont beaucoup plu». April is when another job will open."
+    },
+    {
+      "id": "q12",
+      "type": "read",
+      "kind": "Short news item",
+      "text": "UNE SEMAINE SANS ÉCRAN\n\nGANDER – Les 90 élèves de l'école des Vents ont passé une semaine sans écran à la maison, et leurs parents avaient promis de faire comme eux. L'école prêtait des jeux de société. À la fin, 61 élèves avaient tenu leur promesse. « Ce sont les parents qui ont abandonné les premiers ! » raconte la directrice, qui ne s'y attendait pas.\n\nL'école recommencera en mai.",
+      "question": "Qu'est-ce qui a surpris la directrice ?",
+      "options": [
+        "Les parents ont arrêté avant les enfants.",
+        "Tous les élèves sont allés jusqu'au bout.",
+        "Les parents ont refusé de participer.",
+        "Personne n'a emprunté les jeux."
+      ],
+      "answer": 0,
+      "why": "«Ce sont les parents qui ont abandonné les premiers», and she «ne s'y attendait pas». They had agreed to take part. Of the 90 pupils, 61 went to the end, so not all of them."
+    },
+    {
+      "id": "q13",
+      "type": "read",
+      "kind": "Email",
+      "text": "Objet : mon dossier médical\n\nBonjour,\n\nJ'ai consulté mes résultats en ligne ce matin. Les analyses sont bonnes, et j'en suis très contente. Cependant, mon dossier indique que je suis allergique à la pénicilline. C'est ma fille qui a cette allergie : elle porte presque le même prénom que moi.\n\nJe préfère ne pas attendre mon rendez-vous de juin pour vous le dire. Pourriez-vous corriger mon dossier et me répondre par écrit ?\n\nMerci,\nSolène Picard",
+      "question": "Pourquoi Solène Picard écrit-elle à la clinique ?",
+      "options": [
+        "Pour signaler une erreur",
+        "Pour demander ses résultats",
+        "Pour avancer son rendez-vous",
+        "Pour annoncer une allergie"
+      ],
+      "answer": 0,
+      "why": "The file says that she is allergic to penicillin, but «c'est ma fille qui a cette allergie», and she asks «Pourriez-vous corriger mon dossier». She already has her results, and she keeps her appointment in June."
+    },
+    {
+      "id": "q14",
+      "type": "read",
+      "kind": "Programme information",
+      "text": "PASSEPORT SPORT : UNE AIDE POUR LES 6 À 17 ANS\n\nLa Ville rembourse la moitié des frais d'inscription à un club sportif, jusqu'à 200 $ par enfant et par année.\n\nPour obtenir cette aide :\n– l'enfant doit habiter la ville ;\n– le club doit figurer sur la liste publiée en ligne ;\n– la demande doit nous parvenir avant le 31 octobre, avec le reçu du club et une preuve d'adresse.\n\nLe passeport ne couvre ni le matériel ni les déplacements. Un enfant qui change de club pendant l'année ne peut pas recevoir une deuxième aide.\n\nVotre famille a un revenu modeste ? La Ville peut payer directement le club, pour que vous n'ayez rien à avancer. Parlez-en au personnel de votre centre communautaire.",
+      "question": "Quelle dépense ce programme peut-il couvrir ?",
+      "options": [
+        "Une partie de l'inscription à un club de la liste",
+        "Une nouvelle paire de patins pour l'hiver",
+        "Une seconde inscription au cours de l'année",
+        "Le transport de l'enfant vers les matchs"
+      ],
+      "answer": 0,
+      "why": "The City pays back «la moitié des frais d'inscription» if the club is on its list. It covers «ni le matériel ni les déplacements», and a child who changes clubs «ne peut pas recevoir une deuxième aide»."
+    },
+    {
+      "id": "q15",
+      "type": "read",
+      "kind": "Email",
+      "text": "Objet : frais sur mon compte étudiant\n\nBonjour,\n\nDepuis septembre, vous retirez 12 $ de mon compte chaque mois. Or, à l'ouverture, en 2023, on m'avait promis un compte gratuit « jusqu'à la fin des études ». Je termine ma formation en avril.\n\nVotre employé m'a expliqué au téléphone que la gratuité s'arrêtait à 25 ans. J'ai donc relu mon contrat, du début à la fin : il n'y est question d'aucun âge. Votre site parle, c'est vrai, d'une limite à 25 ans, mais pour les comptes ouverts depuis janvier dernier.\n\nJe vous prie de me rembourser les 36 $ déjà prélevés. Je suis client chez vous depuis l'enfance, et j'aimerais le rester.\n\nCordialement,\nMalik Traoré",
+      "question": "Quel est le principal argument de Malik ?",
+      "options": [
+        "Son contrat ne parle d'aucune limite d'âge.",
+        "Un employé lui a promis un remboursement.",
+        "Il n'a pas encore atteint l'âge de 25 ans.",
+        "Il est client de cette banque depuis longtemps."
+      ],
+      "answer": 0,
+      "why": "His argument is the contract: «il n'y est question d'aucun âge», and the limit on the site is only for newer accounts. On the phone the employee defended the fees and promised nothing. Being a customer since childhood is a polite remark, not the basis of the claim."
+    },
+    {
+      "id": "q16",
+      "type": "read",
+      "kind": "Personal account",
+      "text": "Mon premier emploi, c'était dans une cabane au bord de l'eau : je vendais des billets pour voir les baleines. Le deuxième jour, il y avait tellement de brouillard que les clients revenaient furieux. « On n'a rien vu ! »\n\nJ'ai demandé au patron ce que je devais leur dire. « Avant ou après ? » m'a-t-il répondu. J'ai compris. Le lendemain matin, quand le brouillard est revenu, j'ai dit à chacun : « Aujourd'hui, vous ne verrez rien. Revenez demain. » J'ai vendu quatre billets, et j'ai cru que j'allais perdre ma place.\n\nLe jour suivant, la file allait jusqu'à la route. Des gens demandaient « la jeune fille qui dit la vérité ».",
+      "question": "Qu'est-ce que cette expérience a appris à l'auteure ?",
+      "options": [
+        "L'honnêteté gagne la confiance des clients.",
+        "Un client fâché ne revient presque jamais.",
+        "Un bon vendeur ne parle pas du mauvais temps.",
+        "Il faut toujours obéir à son patron."
+      ],
+      "answer": 0,
+      "why": "She told people «Aujourd'hui, vous ne verrez rien», lost sales that day, and the next day the queue «allait jusqu'à la route», with people asking for «la jeune fille qui dit la vérité». Speaking about the bad weather is exactly what worked, and the boss gave her a question, not an order."
+    },
+    {
+      "id": "q17",
+      "type": "read",
+      "kind": "News article",
+      "text": "Des matinées à remplir\n\nÀ Thunder Bay, le gymnase du centre communautaire restait vide le matin. Le centre y a donc organisé des cours de gymnastique douce pour les aînés. Six personnes sont venues.\n\nLa directrice a d'abord cru que l'heure était mal choisie, puis que le mot « gymnastique » faisait peur. Elle a fini par téléphoner à une quarantaine d'aînés du quartier. Le cours leur plaisait, l'heure aussi. Mais dès 7 h, les employés de l'hôpital voisin occupent toutes les places de stationnement, et beaucoup d'aînés ne veulent pas marcher longtemps sur la glace.\n\nDepuis janvier, vingt places leur sont réservées jusqu'à midi. Il a fallu ouvrir trois groupes.",
+      "question": "Qu'est-ce qui empêchait les aînés de venir ?",
+      "options": [
+        "Ils ne trouvaient pas où stationner.",
+        "Ils trouvaient le cours trop matinal.",
+        "Ils avaient peur de faire de l'exercice.",
+        "Ils préféraient un cours à l'hôpital."
+      ],
+      "answer": 0,
+      "why": "Hospital employees «occupent toutes les places de stationnement», and the older people don't want to walk far on the ice. The time and the word «gymnastique» were the director's first ideas, but the calls showed that «le cours leur plaisait, l'heure aussi»."
+    },
+    {
+      "id": "q18",
+      "type": "read",
+      "kind": "Health article",
+      "text": "Peut-on courir avec un rhume ?\n\nLe nez coule, mais la journée est belle et les chaussures attendent près de la porte. Faut-il renoncer ? Pas forcément, répond la docteure Salma Idrissi, qui suit des sportifs amateurs à Calgary. Si l'on a seulement le nez bouché, une sortie courte et lente ne fait aucun mal. Avec de la fièvre ou une toux profonde, en revanche, on reste au lit.\n\n« Ces règles, mes patients les connaissent, et ils les respectent plutôt bien, dit-elle. Le problème vient après. Dès que la fièvre tombe, ils veulent rattraper la semaine perdue et courent leurs quinze kilomètres habituels. Je les revois trois jours plus tard, plus malades qu'au début. »",
+      "question": "Selon la médecin, quelle erreur ses patients font-ils le plus souvent ?",
+      "options": [
+        "Ils reprennent trop vite leur rythme normal.",
+        "Ils vont courir malgré une forte fièvre.",
+        "Ils sortent avec le nez bouché.",
+        "Ils se reposent plus que nécessaire."
+      ],
+      "answer": 0,
+      "why": "«Le problème vient après»: as soon as the fever goes, they run «leurs quinze kilomètres habituels». They respect the rule about fever «plutôt bien», and going out with a blocked nose, if the run is short and slow, «ne fait aucun mal»."
+    },
+    {
+      "id": "q19",
+      "type": "read",
+      "kind": "App review",
+      "text": "PetitPot, une première carte pour les enfants\n\nAvec PetitPot, mon fils et ma fille ont chacun une carte de paiement. Je décide du montant, et ils voient sur leur écran ce qui leur reste. L'inscription est rapide, et la compagnie ne demande que 3 $ par mois pour toute la famille.\n\nMa fille de douze ans, qui comptait sa monnaie sur son lit, économise maintenant pour un vélo et suit ses progrès avec sérieux. Elle m'a pourtant fait une remarque : « Je t'ai acheté un cadeau, et tu le savais avant que je sorte du magasin ! » C'est vrai, mon téléphone sonne à chaque dépense. J'ai cherché comment couper ces messages. C'est impossible.",
+      "question": "Quel défaut la fille de l'auteur a-t-elle fait remarquer ?",
+      "options": [
+        "Ses achats ne peuvent pas rester secrets.",
+        "Ses économies n'augmentent pas assez vite.",
+        "Sa carte est refusée dans certains magasins.",
+        "Son parent choisit le montant à sa place."
+      ],
+      "answer": 0,
+      "why": "She bought a present and her parent knew about it «avant que je sorte du magasin», because the phone «sonne à chaque dépense». She follows her savings happily, «avec sérieux», and the parent's control over the amount is described without any complaint from her."
+    },
+    {
+      "id": "q20",
+      "type": "read",
+      "kind": "Article",
+      "text": "Tempête garantie\n\nÀ Pointe-aux-Goélands, les hôtels fermaient d'octobre à mai. Ceux qui essayaient de rester ouverts coupaient leurs prix de moitié, et les chambres restaient vides.\n\nMaryse Doiron, elle, a bien observé ses rares clients d'hiver. Par gros temps, ils descendaient au salon, poussaient leur fauteuil devant la fenêtre et n'en bougeaient plus. Elle a donc remonté ses prix, mis des couvertures et du chocolat chaud près des vitres, et publié cette annonce : « Tempête garantie, ou la nuit suivante est gratuite. »\n\nL'hôtel est complet jusqu'en mars. Il n'y a plus qu'une chose qui inquiète Maryse, le matin, quand elle ouvre les rideaux : un grand ciel bleu.",
+      "question": "Comment Maryse a-t-elle attiré des clients en hiver ?",
+      "options": [
+        "En présentant le mauvais temps comme un spectacle",
+        "En offrant des chambres à moitié prix",
+        "En promettant des journées de soleil",
+        "En organisant des sorties au bord de la mer"
+      ],
+      "answer": 0,
+      "why": "She noticed that guests sat at the window «par gros temps», and she sells just that: «Tempête garantie». Cutting prices is what the other hotels did, without success, while she «a donc remonté ses prix». Blue sky is now her only worry."
+    },
+    {
+      "id": "q21",
+      "type": "read",
+      "kind": "Letter to the editor",
+      "text": "Madame la rédactrice en chef,\n\nSamedi, vous avez publié la photo de quatre parents assis au parc, penchés sur leur téléphone. Le titre : « Les absents ». J'étais la deuxième à partir de la gauche.\n\nQue vous m'ayez photographiée ne me dérange pas. Mais ce jour-là, j'attendais des nouvelles de ma mère, opérée le matin même. Mon voisin, lui, répondait à deux messages de travail ; c'est ce qui lui permet d'être au parc à seize heures, et non au bureau.\n\nOui, nous regardons trop nos écrans, moi la première. Mais votre journaliste était à trois mètres de nous. Il avait une question à nous poser, une seule. Il a préféré un titre.\n\nNathalie Brunet",
+      "question": "Que reproche Nathalie Brunet au journal ?",
+      "options": [
+        "D'avoir jugé les parents sans les interroger",
+        "De l'avoir photographiée sans son accord",
+        "D'exagérer le temps passé devant les écrans",
+        "De critiquer les parents qui travaillent tard"
+      ],
+      "answer": 0,
+      "why": "The journalist was three metres away and «avait une question à nous poser, une seule», but he preferred a headline that judged them. The photo itself «ne me dérange pas», and she agrees about the general problem: «Oui, nous regardons trop nos écrans»."
+    },
+    {
+      "id": "q22",
+      "type": "read",
+      "kind": "Portrait",
+      "text": "Assis, comme tout le monde\n\nLe samedi, dans un gymnase de Moncton, dix joueurs de basket se poursuivent en fauteuil roulant. Cinq d'entre eux se lèveront après le match. Les autres, non.\n\nAu début, Marc Thériault, qui a perdu l'usage de ses jambes à vingt ans, cherchait seulement des joueurs handicapés. Il n'en trouvait pas assez, et il a invité ses voisins. Il leur a prêté des fauteuils, et le classement de la ligue a fait le reste.\n\n« En semaine, on me parle de mon courage, dit-il. Prendre l'autobus, c'est du courage, paraît-il. Le samedi, on me crie que j'ai raté une passe facile. Vous n'imaginez pas comme ça fait du bien. »",
+      "question": "Pourquoi Marc apprécie-t-il qu'on lui reproche une passe ratée ?",
+      "options": [
+        "On le traite comme un simple joueur.",
+        "On reconnaît enfin son courage.",
+        "On l'aide à devenir un meilleur joueur.",
+        "On oublie que le match est sérieux."
+      ],
+      "answer": 0,
+      "why": "On weekdays people speak of his «courage» even for taking a bus; on Saturdays he is criticised like anyone else, and «ça fait du bien». Praise for his courage is what tires him, and he says nothing about improving his game."
+    },
+    {
+      "id": "q23",
+      "type": "read",
+      "kind": "Article",
+      "text": "Le dimanche, à voix basse\n\nChaque dimanche, à 8 h, la piscine d'un quartier de Laval éteint la musique et la moitié des lumières. Les sauveteurs rangent leur sifflet. Cette heure calme a été créée à la demande de parents dont les enfants, autistes, supportaient mal le bruit. La direction avait prévenu : sans public, l'essai s'arrêterait à Noël.\n\nCes familles sont bien là. Mais elles ne remplissent qu'un couloir sur quatre. Dans les autres, on trouve de jeunes parents fatigués, des aînés et un étudiant qui dit venir « entendre l'eau ».\n\nUne deuxième heure sera ajoutée en mars. « Nous pensions faire une exception, reconnaît la directrice. Nous avions découvert un besoin. »",
+      "question": "Que veut dire la directrice ?",
+      "options": [
+        "Beaucoup plus de gens que prévu cherchent le calme.",
+        "Les exceptions compliquent le travail de la piscine.",
+        "Les familles ont cessé de venir le dimanche.",
+        "Il faudrait supprimer la musique toute la semaine."
+      ],
+      "answer": 0,
+      "why": "The quiet hour was meant for a few families, «une exception», but three lanes out of four are filled by other people: the «besoin» is shared. The families still come, «Ces familles sont bien là», and the plan is one more quiet hour, not the end of music."
+    },
+    {
+      "id": "q24",
+      "type": "read",
+      "kind": "Article",
+      "text": "Trois jours pour dire non\n\nDans cette entreprise d'aménagement paysager de Kingston, un nouvel employé sur trois partait avant la fin du premier mois. Les entrevues étaient pourtant longues et les candidats, sincères.\n\nLa propriétaire, Joëlle Martin, propose maintenant trois journées d'essai payées. On porte des pierres, on mange sous la pluie, on rencontre l'équipe. Ensuite, chacun est libre. Un candidat sur cinq la remercie et s'en va.\n\nSes amis la plaignent. Elle, au contraire, s'en félicite : « Avant, ces gens-là disaient oui, parce qu'on dit toujours oui après une entrevue. Je leur achetais des bottes, je les formais, et ils partaient en juin, au pire moment. »",
+      "question": "Pourquoi Joëlle Martin se réjouit-elle de ces refus ?",
+      "options": [
+        "Ils lui évitent des départs plus coûteux.",
+        "Ils réduisent le nombre d'entrevues à mener.",
+        "Ils prouvent que le travail est trop dur.",
+        "Ils lui permettent de ne pas payer l'essai."
+      ],
+      "answer": 0,
+      "why": "The people who now leave after three days used to say yes, get boots and training, and leave «en juin, au pire moment»: an early refusal costs her less. The trial days are «payées», so the refusals save no wages there."
+    },
+    {
+      "id": "q25",
+      "type": "read",
+      "kind": "Narrative extract",
+      "text": "À quatre-vingt-un ans, ma grand-mère a voulu une tablette. J'étais contre : je m'imaginais déjà au téléphone, tous les soirs, à lui expliquer où appuyer.\n\nElle n'a jamais eu besoin de moi. Chaque jour, à dix-huit heures, je recevais la photo de son assiette. Des lentilles. Du poisson. Une tarte, le dimanche. Je répondais par un pouce levé, quelquefois deux.\n\nUn mardi, rien. Le mercredi non plus. Le jeudi, à dix-huit heures cinq, j'ai appelé, le cœur battant.\n\n— Ah ! a-t-elle dit d'une voix joyeuse. Donc, tu les regardais.\n\nPuis elle m'a demandé ce que j'avais mangé, moi, et nous avons parlé une heure.",
+      "question": "Pourquoi la grand-mère n'a-t-elle plus envoyé de photos ?",
+      "options": [
+        "Elle voulait que son petit-enfant l'appelle.",
+        "Elle ne savait plus utiliser sa tablette.",
+        "Elle était malade depuis le mardi.",
+        "Elle pensait que ses repas étaient ennuyeux."
+      ],
+      "answer": 0,
+      "why": "She answers «d'une voix joyeuse», «Donc, tu les regardais», and then they talk for an hour: her silence was a way to get more than «un pouce levé». Illness is what the narrator fears, «le cœur battant», and the tablet never gave her any trouble."
+    },
+    {
+      "id": "q26",
+      "type": "read",
+      "kind": "Article",
+      "text": "Trois semaines au bord du lac\n\nDepuis 2021, Rivière-aux-Loutres n'a plus de médecin. La municipalité prête donc une maison au bord du lac à tout médecin qui accepte d'y passer trois semaines et de recevoir des patients le matin.\n\nOnze sont venus depuis le printemps. Certains habitants s'en plaignent : il faut raconter son histoire à un inconnu chaque mois, et l'après-midi, le cabinet est fermé pendant que le docteur pêche.\n\nLa mairesse, Élise Garon, entend ces critiques. Mais elle a remarqué que deux des onze médecins lui avaient demandé comment était l'école. « On ne choisit pas un village en lisant une annonce, dit-elle. On le choisit un matin, en achetant son pain. »",
+      "question": "Qu'espère surtout la mairesse ?",
+      "options": [
+        "Que des médecins décident de rester",
+        "Que le cabinet ouvre aussi l'après-midi",
+        "Que le village accueille plus de vacanciers",
+        "Que les patients apprécient le changement"
+      ],
+      "answer": 0,
+      "why": "She notices the two doctors who asked «comment était l'école», a question for someone who might settle there with a family, and says that one chooses a village «un matin, en achetant son pain». The closed afternoons are the residents' complaint, not her main hope."
+    },
+    {
+      "id": "q27",
+      "type": "read",
+      "kind": "News report",
+      "text": "L'urgence de Clairval fermera la nuit\n\nCLAIRVAL – À compter du 4 novembre, l'urgence de l'hôpital fermera ses portes de 23 h à 7 h, pour une durée que la direction refuse de préciser. Les ambulances seront dirigées vers Port-Salin, à cinquante minutes de route.\n\nLa pénurie de médecins, si souvent invoquée ailleurs, n'est pas en cause : les cinq postes sont pourvus. En revanche, trois des sept techniciens de laboratoire ont pris leur retraite en moins d'un an. Or, sans analyses, les médecins de nuit « travailleraient à l'aveugle », selon la directrice, Carole Savoie.\n\nLe syndicat accuse la direction d'avoir ignoré un rapport qui, dès 2023, annonçait ces départs. Celle-ci ne nie pas l'existence du document ; elle ajoute que deux offres d'emploi successives n'ont attiré aucun candidat.\n\nL'urgence reçoit en moyenne quatre patients par nuit, et certains habitants voient dans ce chiffre le véritable motif de la décision. Le ministère de la Santé dément et assure qu'aucune fermeture définitive n'est à l'étude.",
+      "question": "Selon la direction, pourquoi l'urgence fermera-t-elle la nuit ?",
+      "options": [
+        "Le laboratoire manque de personnel.",
+        "Les médecins sont trop peu nombreux.",
+        "Les patients sont trop rares la nuit.",
+        "Le ministère veut réduire les dépenses."
+      ],
+      "answer": 0,
+      "why": "Three of the seven laboratory technicians have retired, and without tests the doctors «travailleraient à l'aveugle». The doctors' posts «sont pourvus». The four patients a night are what some residents believe to be «le véritable motif», not what the management says."
+    },
+    {
+      "id": "q28",
+      "type": "read",
+      "kind": "Audit report",
+      "text": "Vérification 7 : réservation des gymnases municipaux\n\n7.1 D'après le registre, les huit gymnases de la Ville sont réservés 94 % du temps en soirée. La Direction des sports s'appuie sur ce taux pour demander la construction de deux gymnases supplémentaires, au coût de 9 millions de dollars.\n\n7.2 Nous nous sommes présentés sans prévenir à 120 séances inscrites au registre. Dans 47 cas, la salle était vide.\n\n7.3 L'annulation est gratuite, mais elle n'est demandée que dans une minorité de cas. Surtout, le règlement accorde la priorité aux groupes qui avaient réservé l'année précédente. Un club a donc tout intérêt à garder une plage horaire dont il ne se sert plus, de crainte de ne jamais la retrouver.\n\n7.4 Pendant ce temps, 31 groupes figurent sur la liste d'attente, certains depuis deux ans.\n\nRecommandation. Avant toute décision de construire, la Ville devrait retirer sa plage horaire à tout groupe absent trois fois sans avis. La Direction des sports a accepté cette recommandation.",
+      "question": "Que met surtout en évidence ce rapport ?",
+      "options": [
+        "Beaucoup d'heures réservées restent inutilisées.",
+        "La Ville possède trop peu de gymnases.",
+        "Les groupes annulent trop souvent leurs séances.",
+        "La Direction des sports a falsifié le registre."
+      ],
+      "answer": 0,
+      "why": "In 47 of 120 visits, «la salle était vide», although the register shows 94 per cent. The lack of gyms is the Direction's argument, which the report questions. Groups cancel too seldom, not too often, and the register is not false: it counts bookings, not people present."
+    },
+    {
+      "id": "q29",
+      "type": "read",
+      "kind": "Editorial",
+      "text": "Trois dollars la nuit\n\nDès juin, chaque visiteur paiera trois dollars par nuit passée dans notre ville. Les hôteliers prédisent une catastrophe. Qu'ils se rassurent : personne n'a encore renoncé à la mer pour le prix d'un café.\n\nNotre réserve est ailleurs. Le règlement adopté lundi tient en deux pages. On y apprend qui paiera, quand, et quelle amende attend les étourdis. On n'y trouve pas une ligne sur ce que l'on fera de l'argent. Interrogé, le maire a parlé de « projets porteurs ». L'expression est jolie ; elle peut désigner une conduite d'eau comme un feu d'artifice.\n\nOr, les besoins sont connus. En juillet, neuf cents contribuables paient l'eau, les ordures et les toilettes publiques de douze mille personnes. Que les visiteurs y contribuent nous paraît juste, et nous avons défendu cette taxe avant le maire lui-même.\n\nIl reste deux mois au conseil pour ajouter au règlement la phrase qui manque. Sans elle, les habitants découvriront, dans deux ans, qu'on leur a offert une fontaine lumineuse.",
+      "question": "Que réclame l'auteur de cet éditorial ?",
+      "options": [
+        "Que l'usage de la taxe soit fixé par écrit",
+        "Que la taxe soit abandonnée avant juin",
+        "Que les hôteliers en soient dispensés",
+        "Que la somme demandée soit plus élevée"
+      ],
+      "answer": 0,
+      "why": "The «phrase qui manque» is about the use of the money: the by-law has «pas une ligne sur ce que l'on fera de l'argent». The author finds the tax itself «juste» and laughs at the hotel owners' fears. Nothing suggests that three dollars is too little; the fountain is an example of what could go wrong."
+    },
+    {
+      "id": "q30",
+      "type": "read",
+      "kind": "Science article",
+      "text": "Le téléviseur que personne ne regarde\n\nDans bien des foyers, le téléviseur reste allumé du matin au soir, comme une lampe. Le bébé joue sur le tapis et n'y jette pas un coup d'œil. Où est le mal ?\n\nL'équipe de la linguiste Ana Keller a enregistré, pendant une semaine, ce qui se disait dans quatre-vingts familles ayant un enfant de moins de deux ans. Téléviseur éteint, les adultes adressaient à l'enfant environ neuf cents mots par heure. Téléviseur allumé, ils en prononçaient un tiers de moins, même quand personne ne s'était assis devant. Les phrases étaient aussi plus courtes : on commente, on ordonne, on raconte moins. Une radio qui diffuse de la musique n'avait pas cet effet.\n\nPlusieurs journaux en ont conclu que la télévision « retarde le langage ». La chercheuse les a priés de corriger leur titre. Son équipe a compté des mots d'adultes ; elle n'a pas évalué les enfants. « Il est raisonnable de s'interroger sur la suite, dit-elle, mais ce sera l'objet d'une autre étude. »",
+      "question": "Qu'est-ce que cette étude a établi ?",
+      "options": [
+        "Les adultes parlent moins à l'enfant quand la télévision est allumée.",
+        "La télévision attire l'attention de l'enfant qui joue.",
+        "Les enfants de ces familles parlent plus tard que les autres.",
+        "La musique dérange autant que la télévision."
+      ],
+      "answer": 0,
+      "why": "With the television on, adults said «un tiers de moins» to the child, even when nobody was watching. Late speech is what the newspapers claimed, but the team «n'a pas évalué les enfants». Music on the radio «n'avait pas cet effet», and the baby «n'y jette pas un coup d'œil»."
+    },
+    {
+      "id": "q31",
+      "type": "read",
+      "kind": "Humour column",
+      "text": "Trois jours de silence\n\nJ'ai payé neuf cents dollars pour qu'on me prenne mon téléphone. Cela s'appelle un « séjour de déconnexion ».\n\nÀ l'arrivée, une hôtesse a enfermé l'appareil dans un coffret en bois, avec les gestes d'un prêtre. Le premier soir, on nous a appris à respirer. Je croyais avoir quelques notions. Le deuxième matin, faute de pouvoir photographier le lever du soleil, nous nous le sommes raconté les uns aux autres, alors que nous l'avions tous vu. Vers midi, j'ai remarqué une file derrière la cuisine : le plongeur louait son propre téléphone, dix dollars les cinq minutes. Cet homme ira loin.\n\nJe ne me moque pas : je suis rentré reposé, et j'ai dormi comme un enfant.\n\nMa voisine aussi revenait de quelques jours au bois. Son chalet n'a ni réseau, ni hôtesse, ni coffret. Elle avait lu, pêché, fendu des bûches. Je lui ai demandé si elle avait bien travaillé sa respiration. Elle a voulu savoir combien j'avais payé. J'ai répondu que le paysage était magnifique.",
+      "question": "De quoi l'auteur se moque-t-il surtout ?",
+      "options": [
+        "D'avoir payé cher une chose toute simple",
+        "De la vie trop rude de sa voisine",
+        "De l'inefficacité totale de ce séjour",
+        "De la malhonnêteté des employés"
+      ],
+      "answer": 0,
+      "why": "He avoids telling the price to a neighbour who had the same rest for nothing: her cabin has «ni réseau, ni hôtesse, ni coffret». The stay did work, «je suis rentré reposé». The dishwasher who rents out his phone amuses him, «Cet homme ira loin», but that is one joke, not the target."
+    },
+    {
+      "id": "q32",
+      "type": "read",
+      "kind": "Debate article",
+      "text": "Un seul sport, dès neuf ans ?\n\nÀ neuf ans, certains enfants passent déjà dix heures par semaine sur la glace, hiver comme été. Nous avons réuni deux personnes que tout oppose.\n\nBruno Lacasse, entraîneur, assume. « Un enfant doué qui touche à tout sera dépassé. À quatorze ans, il reste vingt places pour deux cents joueurs. Ce n'est pas moi qui ai inventé ce calcul. »\n\nLa docteure Farah Nadeau opère des genoux de douze ans. « Les jeunes qui pratiquent trois sports se blessent deux fois moins. Et ils ne sont pas moins nombreux à atteindre le haut niveau, au contraire. »\n\n« J'ai lu ces chiffres, répond l'entraîneur, et je ne les discute pas. Mais quelle famille osera ralentir, tant que les clubs choisissent leurs joueurs à dix ans ? »\n\nLa médecin hoche la tête. « Je peux signer toutes les ordonnances que je veux : en avril, il y a les sélections, et le plâtre s'enlève tout seul. Repoussons-les à treize ans, et je vois mes salles d'attente se vider. »\n\n« Et moi, je dormirais mieux », admet Bruno Lacasse.",
+      "question": "Que mettent finalement en cause les deux invités ?",
+      "options": [
+        "L'âge auquel les clubs choisissent les joueurs",
+        "Le nombre de sports pratiqués par les enfants",
+        "L'ambition des parents pour leurs enfants",
+        "Le manque de places pour les meilleurs joueurs"
+      ],
+      "answer": 0,
+      "why": "The coach says that no family will slow down «tant que les clubs choisissent leurs joueurs à dix ans»; the doctor wants to put the selections back «à treize ans», and he agrees: «moi, je dormirais mieux». On the number of sports they begin by disagreeing, and the coach sees parents as trapped rather than too ambitious. The twenty places are a fact that only he mentions."
+    },
+    {
+      "id": "q33",
+      "type": "read",
+      "kind": "Essay extract",
+      "text": "Le mot juste\n\nÀ l'hôpital où je suis suivie, un consultant a proposé de remplacer le mot « patient » par le mot « client ». L'ancien, disait-il, sent l'attente et la résignation ; le nouveau donne des droits. Ayant passé, la veille, cinq heures sur une chaise en plastique, j'étais prête à applaudir.\n\nPuis j'ai essayé le mot, comme on essaie un manteau. Un client compare, choisit, s'en va s'il est déçu. Je n'ai pas choisi ma maladie, et à trois heures du matin, dans l'ambulance, je n'ai comparé aucun prix. Surtout, à un client, on doit quelque chose parce qu'il paie. À un patient, on le doit même s'il n'a rien, même s'il est désagréable, même s'il ne dira jamais merci.\n\nQue l'on m'écoute, que l'on m'explique, que l'on me fasse moins attendre, je l'exige. Mais je ne vois pas pourquoi, pour l'obtenir, il me faudrait renoncer au seul mot de la maison qui ne parle pas d'argent.",
+      "question": "Pourquoi l'auteure tient-elle au mot « patient » ?",
+      "options": [
+        "Il suppose que l'on soigne sans condition.",
+        "Il invite les malades à savoir attendre.",
+        "Il donne plus de droits que le mot « client ».",
+        "Il est employé depuis très longtemps."
+      ],
+      "answer": 0,
+      "why": "To a patient, care is owed «même s'il n'a rien», while a client is owed something «parce qu'il paie». She refuses to wait meekly: «que l'on me fasse moins attendre, je l'exige». The consultant says that it is the other word that gives rights, and she never relies on the age of the word."
+    },
+    {
+      "id": "q34",
+      "type": "read",
+      "kind": "Research news",
+      "text": "Épargner sans y penser\n\nComment aider de jeunes employés à mettre de l'argent de côté ? L'économiste Paul Derain a suivi neuf cents d'entre eux pendant leur première année de travail.\n\nLe premier groupe recevait chaque semaine un message d'encouragement. L'effet a duré deux mois ; ensuite, plus personne ne lisait ces messages. Au deuxième, on offrait une prime sur les sommes épargnées. Elle a surtout profité à ceux qui épargnaient déjà, et qui ont déplacé leur argent d'un compte à l'autre. Pour le troisième, 5 % du salaire étaient versés d'office sur un compte d'épargne, avec la liberté de tout arrêter d'un clic. Un an plus tard, 88 % continuaient. « Nous n'avons pas changé les gens, résume le chercheur. Nous avons changé le formulaire. »\n\nLa méthode a pourtant son revers. Parmi les moins bien payés du troisième groupe, un sur trois finissait le mois à découvert et payait des frais : il épargnait d'une main et empruntait de l'autre. L'équipe recommande donc de ne pas appliquer ce versement au-dessous d'un certain salaire.",
+      "question": "Pour qui le versement automatique pose-t-il problème ?",
+      "options": [
+        "Pour les employés qui gagnent le moins",
+        "Pour les employés qui épargnaient déjà",
+        "Pour ceux qui ne lisent pas leurs messages",
+        "Pour ceux qui souhaitent arrêter l'épargne"
+      ],
+      "answer": 0,
+      "why": "Among «les moins bien payés» of the third group, one in three was overdrawn and paid fees. Those who already saved gained from the bonus, in the second group. The unread messages belong to the first group, and stopping takes «un clic»."
+    },
+    {
+      "id": "q35",
+      "type": "read",
+      "kind": "Narrative extract",
+      "text": "Il avait insisté pour le conduire. Son fils commençait à la banque, et ce n'était pas un matin à prendre l'autobus.\n\nPendant le trajet, il raconta encore une fois l'histoire de l'oncle Selim : l'oncle qui voulait ouvrir une boulangerie, qui avait mis son costume de mariage, qui avait attendu deux heures devant un bureau, son chapeau sur les genoux, et à qui un jeune homme pressé avait répondu sans lever les yeux. Sami la connaissait par cœur. Quand il était petit, elle le faisait rire, à cause du chapeau.\n\n— C'était où, déjà ? demanda-t-il.\n\n— Oh, une banque, dit son père.\n\nIl se gara en face, de l'autre côté de la rue, alors qu'il y avait une place devant l'entrée.\n\n— Tu ne viens pas voir ? Ils ont tout refait.\n\n— Je vois très bien d'ici.\n\nSami descendit. En se retournant pour lui faire signe, il vit que son père avait retiré son chapeau et qu'il le tenait à deux mains, sur ses genoux, sans quitter la porte des yeux.\n\nSami n'avait jamais rencontré cet oncle. Il se rendit compte qu'il n'en avait jamais vu une seule photo.",
+      "question": "Que comprend Sami à la fin du texte ?",
+      "options": [
+        "L'histoire de l'oncle est celle de son père.",
+        "Son père n'approuve pas son choix de métier.",
+        "L'oncle Selim travaille encore dans cette banque.",
+        "Son père a honte de son vieux chapeau."
+      ],
+      "answer": 0,
+      "why": "The father sits with his hat «sur ses genoux», just as the uncle did in the story, keeps away from the bank, and no one has «une seule photo» of this uncle: the man who was refused was the father himself. He isn't against the job, since he «avait insisté pour le conduire»."
+    },
+    {
+      "id": "q36",
+      "type": "read",
+      "kind": "Official decision",
+      "text": "BUREAU DES PLAINTES EN TOURISME : AVIS 52 (extrait)\n\nLes faits. Mme V. avait réservé, pour 1 800 $, une semaine de canot guidé dans le parc des Hautes-Eaux. Quatre jours avant le départ, à cause d'un feu de forêt, les autorités ont interdit toute navigation dans le parc. L'entreprise a proposé à la cliente de garder son chalet et de faire de la randonnée. Mme V. a refusé et demande un remboursement complet.\n\nLa position de l'entreprise. Le chalet, situé à l'extérieur du parc, n'a jamais été menacé et pouvait recevoir la cliente. Le contrat exclut en outre tout remboursement en cas de mauvais temps ou de fumée.\n\nL'avis. Le Bureau admet que l'entreprise n'est pas responsable du feu et que le chalet était disponible. Il ne partage pas pour autant ses conclusions. Mme V. n'avait pas acheté une semaine en forêt, mais une semaine de canot : le mot figure onze fois dans la brochure. Il ne s'agissait donc ni de mauvais temps ni de fumée, mais d'un service devenu impossible à fournir.\n\nLe Bureau recommande le remboursement des 1 800 $, moins 150 $ de frais de dossier.",
+      "question": "Sur quoi le Bureau fonde-t-il surtout son avis ?",
+      "options": [
+        "L'activité principale du séjour ne pouvait plus avoir lieu.",
+        "Le chalet se trouvait dans une zone dangereuse.",
+        "L'entreprise avait une part de responsabilité dans le feu.",
+        "Le contrat permettait d'annuler en cas de fumée."
+      ],
+      "answer": 0,
+      "why": "She had bought «une semaine de canot», and this had become «un service devenu impossible à fournir». The cabin «n'a jamais été menacé», the Bureau admits that the company «n'est pas responsable du feu», and the contract does the opposite: it «exclut en outre tout remboursement» in case of smoke."
+    },
+    {
+      "id": "q37",
+      "type": "read",
+      "kind": "Formal letter",
+      "text": "Objet : projet de loi sur la publicité destinée aux enfants\n\nMonsieur le Ministre,\n\nLe Collectif des pédiatres scolaires salue votre projet de loi, qui interdit la publicité pendant les émissions destinées aux moins de treize ans. Les amendes prévues nous paraissent dissuasives, et le calendrier, réaliste.\n\nNous craignons toutefois que le texte n'arrive avec dix ans de retard. Il définit la publicité comme « un message diffusé avant, pendant ou après une émission ». Or, les enfants que nous recevons regardent de moins en moins d'émissions. Ils suivent, sur leur tablette, un garçon de leur âge qui ouvre des boîtes de jouets en poussant des cris de joie. Le fabricant a fourni les jouets et payé la famille. À aucun moment le mot « publicité » n'est prononcé. Au sens de votre projet, il n'y a là aucun message : il n'y a qu'un enfant content.\n\nNous vous proposons donc de viser toute présentation d'un produit qui donne lieu à un paiement, quel qu'en soit le support. Nos membres se tiennent à la disposition de la commission pour lui montrer quelques-unes de ces vidéos.\n\nVeuillez agréer, Monsieur le Ministre, l'expression de notre haute considération.\n\nIrène Castel, présidente",
+      "question": "Quelle faiblesse le Collectif relève-t-il dans ce projet de loi ?",
+      "options": [
+        "Sa définition laisse passer les vidéos payées.",
+        "Ses amendes sont trop faibles pour être efficaces.",
+        "Son application est prévue dans dix ans seulement.",
+        "Il interdit aux enfants de tourner des vidéos."
+      ],
+      "answer": 0,
+      "why": "The bill speaks of a message «diffusé avant, pendant ou après une émission», so a paid video of a boy opening toys is not covered: «il n'y a là aucun message». The fines are «dissuasives». The «dix ans de retard» is a way of saying that the text is out of date; the timetable is «réaliste»."
+    },
+    {
+      "id": "q38",
+      "type": "read",
+      "kind": "Essay extract",
+      "text": "Seul au monde\n\nNous étions une quarantaine à faire la file devant la falaise. Un panneau demandait de ne pas dépasser deux minutes. Chacun s'avançait, tournait le dos aux autres, levait le bras, rectifiait le cadre pour éviter un coude ou un sac à dos, puis cédait la place. L'attente se passait bien. On se prêtait de la crème solaire ; un homme distribuait des biscuits.\n\nLe soir, à l'hôtel, j'ai cherché cet endroit sur mon téléphone. J'ai trouvé des centaines d'images, dont plusieurs du jour même. Personne sur aucune. « Enfin seul », disait une légende. Je l'ai reconnu, à l'angle du rocher : c'était l'homme aux biscuits.\n\nJe serais mal placé pour lui faire la leçon. Moi aussi, j'avais attendu qu'un blouson rouge sorte du champ. J'ai envoyé le résultat à ma mère, qui m'a répondu : « Comme tu as dû être tranquille ! » J'ai regardé l'image, et j'ai failli la croire. Je n'ai pas parlé des biscuits. C'était pourtant ce que la journée avait eu de meilleur.",
+      "question": "Que suggère l'auteur au sujet de ces photos ?",
+      "options": [
+        "Elles cachent ce que le moment avait de plus vrai.",
+        "Elles montrent combien chacun voyage seul.",
+        "Elles sont plus belles que le paysage réel.",
+        "Elles empêchent les visiteurs de se parler."
+      ],
+      "answer": 0,
+      "why": "The pictures show empty places, yet people were sharing sun cream and biscuits just outside the frame, and that was «ce que la journée avait eu de meilleur». Nobody was alone, so «Enfin seul» is untrue. The visitors did talk while they waited: «L'attente se passait bien»."
+    },
+    {
+      "id": "q39",
+      "type": "read",
+      "kind": "Research summary",
+      "text": "L'activité physique sur ordonnance : un essai dans vingt cliniques\n\nRésumé. Conseiller à un patient de bouger davantage a peu d'effet. En est-il autrement lorsque ce conseil prend la forme d'une ordonnance ? Dans vingt cliniques, 1 140 adultes souffrant d'hypertension ont été répartis au hasard. Les uns ont reçu un conseil oral ; les autres, une ordonnance précisant l'activité et sa durée, avec trois mois d'accès gratuit à un centre communautaire.\n\nÀ trois mois, le second groupe bougeait 70 minutes de plus par semaine que le premier, et sa tension avait davantage baissé. À un an, l'écart n'était plus que de 15 minutes, et la tension des deux groupes était comparable. Une exception mérite l'attention : les patients qui s'étaient joints à un groupe de marche du centre avaient conservé presque tout leur progrès.\n\nFaut-il donc prescrire le groupe plutôt que l'activité ? Les auteurs s'en gardent. Personne n'avait été placé dans ces groupes : y sont allés ceux qui le souhaitaient, et rien n'exclut qu'ils aient été, dès le départ, les plus motivés. Un nouvel essai, où le groupe sera attribué par tirage au sort, doit débuter au printemps.",
+      "question": "Pourquoi les auteurs restent-ils prudents au sujet des groupes de marche ?",
+      "options": [
+        "Les participants les avaient choisis eux-mêmes.",
+        "Leur effet avait disparu au bout d'un an.",
+        "Leurs membres souffraient moins d'hypertension.",
+        "Leur accès n'était gratuit que trois mois."
+      ],
+      "answer": 0,
+      "why": "«Y sont allés ceux qui le souhaitaient»: perhaps these people were already «les plus motivés», so the group may not be the cause. Their progress did last, unlike that of the others. The next trial will use «tirage au sort» to settle exactly this doubt. The three free months are true, but the authors draw no doubt from them."
+    }
+  ]
+}
