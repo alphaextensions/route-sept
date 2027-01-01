@@ -126,7 +126,7 @@
       "type": "read",
       "kind": "Email",
       "text": "Objet : sortie de vendredi\n\nChers parents,\n\nVendredi, le groupe des grands ira à la ferme Desjardins. L'autobus est réservé et il partira à 9 h précises. Mettez des bottes aux enfants, car il y aura de la boue. Nous nous occupons du repas.\n\nIl nous manque encore deux adultes pour surveiller le groupe. Sans eux, nous devrons annuler la sortie. Répondez-moi d'ici mercredi si vous pouvez venir.\n\nMerci,\nRachida",
-      "question": "Qu'est-ce que la garderie cherche encore ?",
+      "question": "Qu'est-ce que Rachida cherche encore ?",
       "options": [
         "Des parents pour accompagner le groupe",
         "Un autobus pour aller à la ferme",
@@ -134,7 +134,7 @@
         "Une autre date pour la sortie"
       ],
       "answer": 0,
-      "why": "The daycare needs «deux adultes pour surveiller le groupe». The bus «est réservé», the staff take care of the meal, and the trip would be cancelled, not moved to another day."
+      "why": "Rachida needs «deux adultes pour surveiller le groupe». The bus «est réservé», the staff take care of the meal, and the trip would be cancelled, not moved to another day."
     },
     {
       "id": "q10",
@@ -560,7 +560,7 @@
       "id": "q38",
       "type": "read",
       "kind": "Report",
-      "text": "TÉLÉTRAVAIL ET VILLAGES : CE QUE DISENT LES CHIFFRES\n\nEntre 2020 et 2024, 1 140 ménages de télétravailleurs se sont installés dans les quatorze municipalités de la région. Les élus y ont vu la fin d'un long déclin. Notre étude invite à plus de prudence.\n\nLes nouveaux venus ne vivent pas à part, contrairement à ce que l'on entend souvent. Ils achètent autant que les autres dans les commerces du coin, et ils sont plus nombreux, en proportion, à donner de leur temps aux associations. Les écoles ont gagné quelques élèves.\n\nPourtant, la population totale n'a augmenté que de 2 %, et le chiffre d'affaires des magasins est resté stable. L'explication se trouve dans les ventes de maisons. Les prix ont grimpé de 58 % en quatre ans, soit trois fois plus vite que les salaires versés sur place. Dans le même temps, 1 020 ménages, pour la plupart de jeunes locataires nés ici, ont quitté la région. Parmi ceux que nous avons joints, deux sur trois citent le logement comme première raison.\n\nIl serait injuste d'en faire le procès de ceux qui arrivent. Mais tant que l'on ne construira pas de logements abordables, on comptera comme un gain ce qui ressemble plutôt à un échange.",
+      "text": "TÉLÉTRAVAIL ET VILLAGES : CE QUE DISENT LES CHIFFRES\n\nEntre 2020 et 2024, 1 140 ménages de télétravailleurs se sont installés dans les quatorze municipalités de la région. Les élus y ont vu la fin d'un long déclin. Notre étude invite à plus de prudence.\n\nLes nouveaux venus ne vivent pas à part, contrairement à ce que l'on entend souvent. Ils achètent autant que les autres dans les commerces du coin, et ils sont plus nombreux, en proportion, à donner de leur temps aux associations. Les écoles ont gagné quelques élèves.\n\nPourtant, la population totale n'a augmenté que de 2 %, et le chiffre d'affaires des magasins est resté stable. L'explication se trouve dans les ventes de maisons. Les prix ont grimpé de 58 % en quatre ans, soit trois fois plus vite que les salaires versés sur place. Dans le même temps, 1 020 ménages, pour la plupart de jeunes locataires nés ici, ont quitté la région. Parmi ceux que nous avons joints, deux sur trois citent le logement comme première raison.\n\nIl serait injuste de faire le procès de ceux qui arrivent. Mais tant que l'on ne construira pas de logements abordables, on comptera comme un gain ce qui ressemble plutôt à un échange.",
       "question": "Que révèle ce rapport sur l'arrivée des télétravailleurs ?",
       "options": [
         "Elle a indirectement poussé des habitants à partir.",
