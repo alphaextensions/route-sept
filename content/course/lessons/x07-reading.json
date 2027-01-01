@@ -1,0 +1,590 @@
+{
+  "id": "x07-reading",
+  "steps": [
+    {
+      "id": "q1",
+      "type": "read",
+      "kind": "Sign",
+      "text": "STATIONNEMENT POUR VÉLOS\n\nAttachez votre vélo aux supports bleus. Les vélos attachés à la clôture ou aux arbres seront enlevés.\n\nPour reprendre un vélo enlevé, adressez-vous au gardien (10 $).",
+      "question": "Où a-t-on le droit d'attacher son vélo ?",
+      "options": [
+        "À un support bleu",
+        "À la clôture",
+        "À un arbre",
+        "Devant le bureau"
+      ],
+      "answer": 0,
+      "why": "The sign says «Attachez votre vélo aux supports bleus». Bikes on the fence or on a tree «seront enlevés». The guard is the person to see afterwards, to get a bike back."
+    },
+    {
+      "id": "q2",
+      "type": "read",
+      "kind": "Text message",
+      "text": "Salut Chloé ! C'est Hamid, du quatrième. Le livreur m'a laissé ton colis ce matin. Je pars travailler à 16 h, mais ma femme sera là toute la soirée. Viens quand tu veux, pas besoin de téléphoner avant. Bonne journée !",
+      "question": "Que doit faire Chloé pour avoir son colis ?",
+      "options": [
+        "Aller chez ses voisins",
+        "Téléphoner au livreur",
+        "Passer au bureau de poste",
+        "Attendre Hamid au travail"
+      ],
+      "answer": 0,
+      "why": "Hamid lives in the building, «du quatrième», has the parcel and writes «Viens quand tu veux». There is «pas besoin de téléphoner». If he is at work, his wife will be at home."
+    },
+    {
+      "id": "q3",
+      "type": "read",
+      "kind": "Product label",
+      "text": "COLLE À BOIS EXTRA-FORTE\n\n1. Nettoyez et séchez les deux morceaux.\n2. Mettez un peu de colle d'un seul côté.\n3. Serrez pendant trente minutes.\n4. Attendez vingt-quatre heures avant d'utiliser l'objet.\n\nNe convient pas au plastique.",
+      "question": "Vous venez de coller un pied de chaise. Quand pourrez-vous vous asseoir sur la chaise ?",
+      "options": [
+        "Le lendemain",
+        "Tout de suite",
+        "Trente minutes plus tard",
+        "Une semaine plus tard"
+      ],
+      "answer": 0,
+      "why": "The label says «Attendez vingt-quatre heures avant d'utiliser l'objet», so the next day. Thirty minutes is only the time to hold the pieces together: «Serrez»."
+    },
+    {
+      "id": "q4",
+      "type": "read",
+      "kind": "Notice",
+      "text": "SALLE DU PHARE : CE SOIR\n\nVous pouvez prendre des photos pendant les deux premières chansons, sans flash. Il est interdit de filmer le concert.\n\nLes sacs à dos restent au vestiaire. C'est gratuit.\n\nLe bar ferme à 22 h.",
+      "question": "Qu'est-ce que les spectateurs ont le droit de faire ?",
+      "options": [
+        "Photographier le début du concert",
+        "Filmer une seule chanson",
+        "Utiliser le flash de leur appareil",
+        "Garder leur sac à dos dans la salle"
+      ],
+      "answer": 0,
+      "why": "Photos are allowed «pendant les deux premières chansons», but «sans flash». Filming «est interdit», even for one song, and backpacks «restent au vestiaire»."
+    },
+    {
+      "id": "q5",
+      "type": "read",
+      "kind": "Classified ad",
+      "text": "ÉCHANGE DE CONVERSATION, SUDBURY\n\nJe parle espagnol et j'apprends le français. Vous parlez français et vous apprenez l'espagnol ? Voyons-nous une heure par semaine dans un café : trente minutes dans chaque langue.\n\nJe ne suis pas professeure et je ne demande pas d'argent.\n\nGabriela",
+      "question": "Que propose Gabriela ?",
+      "options": [
+        "De s'aider à apprendre une langue",
+        "De donner des cours d'espagnol payants",
+        "De payer un professeur de français",
+        "De travailler ensemble dans un café"
+      ],
+      "answer": 0,
+      "why": "Each person helps the other, «trente minutes dans chaque langue». She writes «je ne demande pas d'argent» and isn't a teacher. The café is only the place where they would meet."
+    },
+    {
+      "id": "q6",
+      "type": "read",
+      "kind": "Email",
+      "text": "Objet : balade de dimanche\n\nBonjour à tous,\n\nDépart à 9 h devant la fontaine. Nous roulerons vingt kilomètres, lentement, avec beaucoup d'arrêts. Le repas de midi à la ferme est compris dans le prix. Le casque est obligatoire et nous n'en prêtons pas. En cas de problème avec votre vélo, Luc aura ses outils.\n\nÀ dimanche,\nÉtienne",
+      "question": "Qu'est-ce qui est vrai au sujet de cette balade ?",
+      "options": [
+        "On n'a pas besoin d'apporter son repas.",
+        "On peut emprunter un casque.",
+        "On doit rouler assez vite.",
+        "On doit apporter ses outils."
+      ],
+      "answer": 0,
+      "why": "The meal at the farm «est compris dans le prix». For the helmet, «nous n'en prêtons pas». The group rides «lentement», and it is Luc who brings the tools."
+    },
+    {
+      "id": "q7",
+      "type": "read",
+      "kind": "Note",
+      "text": "Chers voisins,\n\nNotre chat Biscuit a disparu mardi. Il est gris, avec une patte blanche. Il a peur des gens et il peut griffer : n'essayez pas de l'attraper. Regardez dans votre garage et, si vous le voyez, appelez-nous. Nous viendrons tout de suite, même la nuit.\n\nMerci !\nLa famille Ouellet, au 14",
+      "question": "Que faut-il faire si on voit le chat ?",
+      "options": [
+        "Téléphoner à la famille",
+        "L'attraper doucement",
+        "L'enfermer dans le garage",
+        "Le ramener au numéro 14"
+      ],
+      "answer": 0,
+      "why": "The note asks «si vous le voyez, appelez-nous». It also says «n'essayez pas de l'attraper», so nobody should carry him home. The garage is a place to look, not to lock him in."
+    },
+    {
+      "id": "q8",
+      "type": "read",
+      "kind": "Notice",
+      "text": "AVIS AUX CYCLISTES\n\nDu 3 au 20 juin, la piste du bord de l'eau est fermée jour et nuit entre le marché et le port.\n\nSuivez les flèches orange jusqu'à la rue des Pins. Ne roulez pas sur le trottoir : l'amende est de 80 $.\n\nLa piste rouvrira le 21 juin, avec un nouvel éclairage.",
+      "question": "Que doivent faire les cyclistes pendant les travaux ?",
+      "options": [
+        "Passer par une autre rue",
+        "Rouler sur le trottoir",
+        "Prendre la piste la nuit",
+        "Payer pour utiliser la piste"
+      ],
+      "answer": 0,
+      "why": "The arrows lead «jusqu'à la rue des Pins», another street. The path is closed «jour et nuit», and riding on the pavement costs 80 dollars: that money is a fine, «l'amende», not a price for the path."
+    },
+    {
+      "id": "q9",
+      "type": "read",
+      "kind": "Form",
+      "text": "ATELIER DE RÉPARATION : FICHE\n\nObjet : cafetière, trois ans\nProblème : elle chauffe, mais l'eau ne passe plus\nSouhait du client : reprendre la cafetière si la réparation coûte moins de 20 $ ; sinon, la donner pour les pièces\n\nNote du bénévole : tuyau bouché, nettoyé. L'eau passe. Coût : 0 $.",
+      "question": "Que va faire le client ?",
+      "options": [
+        "Reprendre sa cafetière",
+        "Donner sa cafetière",
+        "Payer 20 $ à l'atelier",
+        "Acheter une nouvelle pièce"
+      ],
+      "answer": 0,
+      "why": "The client wants it back «si la réparation coûte moins de 20 $», and the cost is «0 $». It works again: «L'eau passe». He would have given it away only if the repair had cost more, and the pipe was cleaned, not replaced."
+    },
+    {
+      "id": "q10",
+      "type": "read",
+      "kind": "Customer review",
+      "text": "Tour guidé du Vieux-Québec à vélo\n\nSimon, notre guide, connaît mille histoires et il attend toujours les plus lents. Les vélos étaient presque neufs. Mais la publicité annonçait « une promenade facile pour tous ». Trois côtes énormes ! Ma mère, qui a 70 ans, a fini à pied. À faire, si vous avez de bonnes jambes.\n\nMarc-André",
+      "question": "Que reproche Marc-André à la publicité ?",
+      "options": [
+        "Elle cache la difficulté du parcours.",
+        "Elle ne dit pas l'âge des vélos.",
+        "Elle annonce un prix trop bas.",
+        "Elle promet un meilleur guide."
+      ],
+      "answer": 0,
+      "why": "The advertisement promised «une promenade facile pour tous», but there were «Trois côtes énormes». The guide and the bikes are what he liked, and he doesn't talk about the price."
+    },
+    {
+      "id": "q11",
+      "type": "read",
+      "kind": "Email",
+      "text": "Bonjour à tous,\n\nBeaucoup d'entre vous laissent des livres et des jouets dans l'entrée, « pour ceux qui en veulent ». C'est gentil, mais les pompiers l'interdisent : l'entrée doit rester libre. J'ai donc installé une étagère dans la salle de lavage. Déposez-y ce que vous voulez donner. À la fin du mois, je porterai ce qui reste à une association.\n\nMerci,\nGinette, votre concierge",
+      "question": "Que demande Ginette aux habitants de l'immeuble ?",
+      "options": [
+        "De laisser leurs dons ailleurs",
+        "De ne plus donner d'objets",
+        "De porter leurs dons à une association",
+        "De ranger la salle de lavage"
+      ],
+      "answer": 0,
+      "why": "The entrance must stay clear, so she put up a shelf «dans la salle de lavage» and writes «Déposez-y ce que vous voulez donner». She likes the idea of giving, «C'est gentil», and she will go to the charity herself: «je porterai ce qui reste»."
+    },
+    {
+      "id": "q12",
+      "type": "read",
+      "kind": "Short news item",
+      "text": "UN PIANO DEVANT LA BIBLIOTHÈQUE\n\nSHAWINIGAN – Un déménageur voulait le jeter. La bibliothécaire, Solange Paquin, a préféré l'installer sur le trottoir, sous un petit toit. Depuis, chacun peut jouer de ce vieux piano entre 9 h et 20 h.\n\nMardi, un livreur s'est arrêté pour jouer une valse. « Il avait encore son casque, raconte Solange. Dix personnes ont raté leur autobus, et aucune ne s'est plainte. »",
+      "question": "Pourquoi dix personnes ont-elles raté leur autobus ?",
+      "options": [
+        "Elles écoutaient la musique.",
+        "Le piano bloquait le trottoir.",
+        "Le livreur leur parlait.",
+        "La bibliothèque fermait plus tard."
+      ],
+      "answer": 0,
+      "why": "A delivery man was playing «une valse», and nobody complained about missing the bus: they had stayed to listen. The piano stands on the pavement, but the article doesn't say that it is in the way."
+    },
+    {
+      "id": "q13",
+      "type": "read",
+      "kind": "Email",
+      "text": "Objet : cours d'anglais du mardi\n\nBonjour Madame Singh,\n\nJe suis votre cours intermédiaire depuis trois semaines. L'ambiance est excellente et vos explications sont très claires. Mais j'ai déjà étudié l'anglais pendant cinq ans, et je comprends tout sans effort. Le groupe avancé se réunit le même soir, à la même heure. Est-ce qu'il y reste une place ? Je peux passer un test si c'est nécessaire.\n\nCordialement,\nBruno Keller",
+      "question": "Que souhaite Bruno ?",
+      "options": [
+        "Changer de niveau",
+        "Changer de jour de cours",
+        "Arrêter les cours d'anglais",
+        "Avoir plus d'explications"
+      ],
+      "answer": 0,
+      "why": "He finds the class too easy, «je comprends tout sans effort», and asks for a place in «Le groupe avancé». That group meets «le même soir», so the day doesn't change. The explanations are already «très claires»."
+    },
+    {
+      "id": "q14",
+      "type": "read",
+      "kind": "Programme information",
+      "text": "PETITS PROJETS, GRAND VOISINAGE\n\nVous voulez animer votre rue ? La Ville vous donne jusqu'à 800 $.\n\nVotre projet doit :\n– être préparé par au moins trois foyers de la même rue ;\n– être ouvert à tous et gratuit pour les participants ;\n– avoir lieu au moins six semaines après votre demande.\n\nL'argent peut servir à louer du matériel, à acheter de la nourriture ou à payer des musiciens. Il ne peut pas payer l'alcool ni le travail des organisateurs.\n\nNous versons la moitié de la somme avant l'activité et l'autre moitié quand nous recevons votre bilan : une page et quelques photos suffisent.",
+      "question": "Quel projet peut recevoir cette aide ?",
+      "options": [
+        "Un concert gratuit préparé par quatre familles d'une rue",
+        "Un grand repas gratuit préparé par une seule famille",
+        "Une soirée payante préparée par trois familles d'une rue",
+        "Un jeu pour enfants qui aura lieu dans deux semaines"
+      ],
+      "answer": 0,
+      "why": "Four families are more than «au moins trois foyers», the concert is free, and the money can «payer des musiciens». One family alone is not enough, an evening with an entrance fee isn't «gratuit pour les participants», and two weeks is less than «six semaines»."
+    },
+    {
+      "id": "q15",
+      "type": "read",
+      "kind": "Email",
+      "text": "Objet : notre covoiturage\n\nSalut Denis,\n\nJ'ai bien réfléchi. Tu conduis prudemment, ta musique est bonne et nos trajets ne me coûtent presque rien. Pourtant, je vais arrêter à la fin du mois.\n\nDepuis janvier, je dors mal, et mon médecin m'a conseillé de bouger avant le travail. La semaine dernière, pendant ton congé, j'y suis allée à vélo trois matins de suite. Résultat : le soir, je me suis endormie comme un enfant.\n\nJe ne veux pas te laisser payer l'essence tout seul. Ma collègue Aminata, qui habite près de chez toi, cherche justement une place. Je te la présente lundi ?\n\nKarine",
+      "question": "Pourquoi Karine arrête-t-elle le covoiturage ?",
+      "options": [
+        "Pour mieux dormir",
+        "Pour dépenser moins",
+        "Pour aider sa collègue",
+        "Pour arriver plus tôt"
+      ],
+      "answer": 0,
+      "why": "She sleeps badly, and after three mornings by bike «je me suis endormie comme un enfant». The shared trips «ne me coûtent presque rien», so money isn't the reason. Aminata is her solution for Denis, not the cause of her decision."
+    },
+    {
+      "id": "q16",
+      "type": "read",
+      "kind": "Personal account",
+      "text": "Quand je me suis inscrite au cours de turc, j'ai acheté trois grammaires. Au bout de six mois, je savais conjuguer cinquante verbes, mais au marché, devant un vrai vendeur, je restais muette.\n\nMon professeur m'a alors donné un devoir étrange : acheter un citron. Un seul, chaque samedi, chez le même marchand.\n\nLe premier samedi, j'ai dit un mot. Le quatrième, le marchand m'a demandé, intrigué, pourquoi je n'en prenais jamais deux. Au dixième, nous parlions de ses enfants.\n\nCet automne-là, je n'ai presque rien appris de nouveau. J'ai seulement commencé à me servir de ce que je savais.",
+      "question": "À quoi servait le devoir du professeur ?",
+      "options": [
+        "À la faire parler dans la vraie vie",
+        "À lui faire réviser ses verbes",
+        "À lui apprendre le nom des aliments",
+        "À lui faire connaître la cuisine turque"
+      ],
+      "answer": 0,
+      "why": "At the market she «restais muette» despite her fifty verbs. The lemon forced her to talk to someone each week, until «nous parlions de ses enfants». She learned almost nothing new: she began «à me servir de ce que je savais»."
+    },
+    {
+      "id": "q17",
+      "type": "read",
+      "kind": "News article",
+      "text": "Recyclage : trop, c'est trop\n\nAu centre de tri de la région, un camion sur cinq repart maintenant vers le dépotoir. La direction a d'abord soupçonné ses machines, puis la formation de ses nouveaux employés. Une visite des bacs, rue par rue, a donné la réponse.\n\nOn y trouve des jouets, des cintres, des tuyaux d'arrosage et même une guitare. Ces objets ne se recyclent pas, et ils bloquent les appareils. « Les gens ne sont pas paresseux, ils sont trop optimistes, explique Odile Renaud, la responsable. Ils se disent que nous trouverons bien une solution. »\n\nEn mars, chaque foyer recevra donc un aimant à coller sur le réfrigérateur : « En cas de doute, à la poubelle ! »",
+      "question": "D'après l'article, d'où vient le problème ?",
+      "options": [
+        "Les gens mettent n'importe quoi dans les bacs.",
+        "Les gens ne prennent pas la peine de trier.",
+        "Les machines du centre sont trop vieilles.",
+        "Les nouveaux employés sont mal formés."
+      ],
+      "answer": 0,
+      "why": "The bins hold toys, hangers and «même une guitare», which can't be recycled. The machines and the training were what the management «a d'abord soupçonné». People do sort, too hopefully: they «ne sont pas paresseux, ils sont trop optimistes»."
+    },
+    {
+      "id": "q18",
+      "type": "read",
+      "kind": "Education article",
+      "text": "Trop tard pour apprendre une langue ?\n\nOn répète que les enfants apprennent les langues sans effort et qu'après soixante ans, il vaut mieux choisir le jardinage.\n\nÀ Ottawa, la chercheuse Odette Lemieux a suivi pendant un an quatre-vingts débutants en italien. La moitié avait environ 25 ans, l'autre, environ 65. Les jeunes ont gardé l'avantage pour la prononciation. En vocabulaire, les deux groupes ont obtenu les mêmes résultats, mais les aînés avaient révisé plus souvent. Ils ont aussi été plus fidèles : neuf sur dix ont terminé l'année, contre six sur dix chez les jeunes.\n\n« L'âge change le chemin, conclut la chercheuse. Il ne ferme pas la porte. »",
+      "question": "Quel est le message principal de l'article ?",
+      "options": [
+        "On peut apprendre une langue à tout âge.",
+        "Les aînés apprennent plus vite que les jeunes.",
+        "La prononciation compte moins que le vocabulaire.",
+        "Il vaut mieux commencer pendant l'enfance."
+      ],
+      "answer": 0,
+      "why": "Age «change le chemin», but «Il ne ferme pas la porte»: the older group learned as many words. They were not faster, since they «avaient révisé plus souvent». That only children learn well is the common idea which the article corrects."
+    },
+    {
+      "id": "q19",
+      "type": "read",
+      "kind": "Product review",
+      "text": "Deux mois avec la sacoche Nomade\n\nCette sacoche se fixe au vélo en deux secondes. Elle a résisté à l'orage du 12 juin : mon ordinateur est arrivé au bureau parfaitement sec.\n\nLe fabricant promet aussi qu'elle devient un sac à dos. C'est là que les choses se gâtent. Les crochets de métal, si pratiques sur le vélo, s'enfoncent entre les épaules. Au bout de dix minutes de marche, je la portais à la main. Un coussin existe pour les couvrir, mais il coûte 35 $, et la sacoche en vaut déjà 140.\n\nSi vous allez d'un garage à un autre, achetez-la. Si vous marchez beaucoup, essayez-la d'abord.",
+      "question": "Quel défaut l'auteur trouve-t-il à cette sacoche ?",
+      "options": [
+        "Elle fait mal quand on la porte sur le dos.",
+        "Elle laisse passer l'eau quand il pleut.",
+        "Elle est longue à fixer sur le vélo.",
+        "Elle est trop petite pour un ordinateur."
+      ],
+      "answer": 0,
+      "why": "As a backpack, its metal hooks «s'enfoncent entre les épaules». In the storm the computer stayed «parfaitement sec», so it is waterproof and big enough. It attaches «en deux secondes»."
+    },
+    {
+      "id": "q20",
+      "type": "read",
+      "kind": "Article",
+      "text": "Un théâtre qui a changé de question\n\nIl y a deux ans, le Théâtre du Canal, à Gatineau, jouait devant des fauteuils vides. Il a baissé ses prix, puis il a invité des vedettes de la télévision. Le public est venu une fois, pour les vedettes, et n'est pas revenu.\n\nLa directrice, Inès Roche, a alors téléphoné à d'anciens abonnés. « Je leur demandais ce qu'ils voulaient voir. Ils me répondaient qu'ils n'avaient personne pour garder les petits. »\n\nDepuis janvier, pendant que les parents regardent la pièce, leurs enfants suivent un atelier de théâtre dans la salle voisine. Les billets ont retrouvé leur ancien prix. Il faut maintenant réserver trois semaines à l'avance.",
+      "question": "Comment le théâtre a-t-il retrouvé son public ?",
+      "options": [
+        "En s'occupant des enfants des spectateurs",
+        "En vendant ses billets moins cher",
+        "En invitant des acteurs célèbres",
+        "En jouant des pièces pour les enfants"
+      ],
+      "answer": 0,
+      "why": "Former subscribers «n'avaient personne pour garder les petits», so the children now have a workshop during the play. Lower prices and television stars came first and didn't work for long. The parents still see a play of their own; the children are «dans la salle voisine»."
+    },
+    {
+      "id": "q21",
+      "type": "read",
+      "kind": "Letter to the editor",
+      "text": "Monsieur le rédacteur en chef,\n\nDans votre dossier « La guerre des rues », vous opposez les cyclistes et les automobilistes. Or, je suis les deux. En semaine, je vais au travail à vélo ; le samedi, je conduis ma mère chez le médecin. Je vous assure que je ne change pas de caractère en changeant de siège.\n\nDes impolis, j'en croise partout. Mais au carrefour de la gare, que vous citez trois fois, ce n'est pas la politesse qui manque : c'est un feu pour les vélos. Nous le demandons depuis deux ans. Pendant que vous racontez une guerre, la mairie, elle, peut dormir tranquille.\n\nPatrice Vallée",
+      "question": "Que reproche Patrice Vallée au journal ?",
+      "options": [
+        "De faire oublier le vrai problème",
+        "De prendre le parti des cyclistes",
+        "De trop critiquer la mairie",
+        "De ne jamais parler de ce carrefour"
+      ],
+      "answer": 0,
+      "why": "At that crossroads what is missing is «un feu pour les vélos», but the paper tells the story of a war, and so the town hall «peut dormir tranquille». He finds the paper too gentle with the town hall, not too hard. The crossroads is mentioned «trois fois», and he doesn't say that the paper takes sides."
+    },
+    {
+      "id": "q22",
+      "type": "read",
+      "kind": "Portrait",
+      "text": "La dame aux boutons\n\nTous les jeudis, à Moncton, Jeannine Thériault s'installe avec ses aiguilles au centre communautaire. Elle a 81 ans et elle a cousu toute sa vie.\n\nOn lui tend un manteau sans bouton. Elle tend une aiguille. « Assoyez-vous, je vais vous montrer. » Certains repartent vexés : ils voulaient seulement un bouton. Mais la plupart s'assoient. En octobre, un étudiant est venu avec une chemise déchirée ; à Noël, il raccourcissait les rideaux de ses voisins.\n\n« Je pourrais le faire à leur place, et bien plus vite, reconnaît-elle. Mais ils reviendraient la semaine suivante, et je ne serai pas toujours là. »",
+      "question": "Que veut surtout Jeannine ?",
+      "options": [
+        "Transmettre ce qu'elle sait faire",
+        "Réparer le plus de vêtements possible",
+        "Se faire aider dans son travail",
+        "Rencontrer des gens de son âge"
+      ],
+      "answer": 0,
+      "why": "She hands people a needle and says «je vais vous montrer», because «je ne serai pas toujours là». Mending more clothes would mean doing it herself, «bien plus vite», and that is what she refuses. She teaches people so that they can manage alone, not to have help."
+    },
+    {
+      "id": "q23",
+      "type": "read",
+      "kind": "Article",
+      "text": "Le verre à deux dollars\n\nAu Festival des Deux Rives, les gobelets jetables ont disparu. On paie deux dollars pour un verre solide, et on retrouve son argent quand on le rend.\n\nLes organisateurs annoncent fièrement huit tonnes de déchets en moins. Les vendeurs de boissons, eux, craignaient de perdre du temps ; ils s'y sont faits.\n\nMathieu Landry, qui dirige l'équipe de nettoyage, parle d'autre chose. « Les enfants ramassent les verres oubliés pour garder les deux dollars. Ils ont transformé notre corvée en chasse au trésor ! Avant, on finissait à trois heures du matin. Maintenant, à minuit et demi, je suis dans mon lit. »",
+      "question": "Qu'est-ce qui plaît le plus à Mathieu Landry ?",
+      "options": [
+        "Son équipe termine beaucoup plus tôt.",
+        "Le festival produit moins de déchets.",
+        "Les vendeurs servent les clients plus vite.",
+        "Son équipe gagne un peu plus d'argent."
+      ],
+      "answer": 0,
+      "why": "He used to finish «à trois heures du matin», and now «à minuit et demi, je suis dans mon lit». The eight tonnes are true, but it is the organisers who are proud of them; Mathieu «parle d'autre chose». The two dollars go to the children."
+    },
+    {
+      "id": "q24",
+      "type": "read",
+      "kind": "Article",
+      "text": "Un café, s'il vous plaît\n\nÀ Saint-Boniface, au café de Samir Toumi, le jeudi, l'espresso coûte un dollar si on le commande en français, trois dollars autrement. Beaucoup d'anglophones répètent leur phrase dans la file.\n\nParmi eux, un homme a dit la même chose chaque jeudi pendant six mois : « Un café, s'il vous plaît. » Il payait, il souriait, il partait.\n\n« Un matin, il m'a demandé si j'avais bien dormi, raconte Samir. J'avais très mal dormi, alors je le lui ai dit, et il est resté vingt minutes. Mon employée m'a fait remarquer qu'il avait payé un dollar et bloqué la caisse. C'est exact. Je n'ai jamais fait une aussi bonne affaire. »",
+      "question": "Que veut dire Samir par « une aussi bonne affaire » ?",
+      "options": [
+        "Une vraie conversation vaut plus que l'argent.",
+        "Un café à un dollar attire plus de clients.",
+        "Cet homme dépense davantage depuis ce jour.",
+        "Son employée devrait servir plus rapidement."
+      ],
+      "answer": 0,
+      "why": "The man spent one dollar and blocked the till, so Samir gained no money. What he gained is that, after six months of one sentence, the man asked a real question and «est resté vingt minutes». Nothing says that the man now spends more; the employee's remark is correct, «C'est exact», but it misses the point."
+    },
+    {
+      "id": "q25",
+      "type": "read",
+      "kind": "Narrative extract",
+      "text": "Chaque soir, à sept heures, le voisin du dessus jouait du violon. Toujours le même morceau, toujours la même faute au même endroit. Ma mère levait les yeux au ciel, prenait le balai et donnait deux coups au plafond. Il jouait moins fort, mais il ne s'arrêtait pas.\n\nUn soir de novembre, sept heures sonnèrent et rien ne vint. Ma mère lava la vaisselle, puis la lava de nouveau. Elle regarda le plafond, la pendule, le plafond. À sept heures vingt, elle prit le balai, hésita, et frappa deux petits coups. Elle attendit. Puis elle mit ses chaussures et monta l'escalier en courant.",
+      "question": "Pourquoi la mère frappe-t-elle au plafond, ce soir-là ?",
+      "options": [
+        "Elle s'inquiète du silence du voisin.",
+        "Elle veut que le voisin joue moins fort.",
+        "Elle est fâchée d'avoir trop attendu.",
+        "Elle a encore entendu la même faute."
+      ],
+      "answer": 0,
+      "why": "That evening «rien ne vint»: there is no music to complain about. She watches the clock, knocks gently, waits for an answer, then goes up «en courant». Two knocks used to mean that he was too loud; now they ask whether he is all right. Someone angry would not hesitate, then run."
+    },
+    {
+      "id": "q26",
+      "type": "read",
+      "kind": "Business article",
+      "text": "Réparé à vie\n\nDepuis trois ans, une entreprise de Sherbrooke répare gratuitement, et sans limite de temps, tous les sacs qu'elle vend. Ses concurrents y ont vu un cadeau ruineux, ou une habile publicité.\n\nLes ventes n'ont que légèrement augmenté, admet la directrice, Maude Lacasse. Selon elle, tout s'est joué dans l'atelier. « Une fermeture éclair cassait souvent. Nous le savions depuis longtemps, mais c'était le client qui payait, et personne n'en parlait aux réunions. Le jour où la réparation nous a coûté de l'argent, nos ingénieurs ont trouvé une solution en deux mois. »\n\nLes sacs qui reviennent sont aujourd'hui trois fois moins nombreux.",
+      "question": "Selon Maude Lacasse, quel a été l'effet principal de cette garantie ?",
+      "options": [
+        "L'entreprise fabrique des sacs plus solides.",
+        "L'entreprise vend beaucoup plus de sacs.",
+        "Les clients prennent mieux soin de leurs sacs.",
+        "Les réparations coûtent de plus en plus cher."
+      ],
+      "answer": 0,
+      "why": "Once repairs cost the company money, its engineers «ont trouvé une solution en deux mois» for the zip that kept breaking, and far fewer bags come back. Sales «n'ont que légèrement augmenté». Fewer returns come from a better zip, not from more careful customers."
+    },
+    {
+      "id": "q27",
+      "type": "read",
+      "kind": "News report",
+      "text": "Rue Principale : les piétons auront leur été\n\nSAINT-CLÉMENT – Deux fois refusé, le projet de rue piétonne a été adopté lundi, par sept voix contre quatre. De la mi-mai à la fin septembre, les voitures ne circuleront plus entre l'église et le pont.\n\nSur le fond, rien n'a changé : le tracé et la durée sont ceux de l'an dernier, et les commerçants restent partagés. L'étude de circulation, dont les partisans du projet avaient fait leur principal argument, n'a pas davantage convaincu. Elle concluait à un détour de trois minutes ; ses adversaires ont surtout retenu qu'elle avait été menée en avril, hors de la saison touristique.\n\nCe sont les trois élus des secteurs agricoles qui ont fait basculer le vote. Ils s'étaient toujours opposés à un aménagement dont leurs électeurs, disaient-ils, paieraient le prix sans en voir la couleur. Le maire leur a garanti cette fois soixante places gratuites derrière l'aréna et une navette toutes les dix minutes, même le dimanche.\n\nL'entente ne vaut que pour une saison. En octobre, un sondage sera mené auprès de toute la population.",
+      "question": "Qu'est-ce qui explique que le projet ait été adopté cette fois ?",
+      "options": [
+        "Des engagements envers les habitants éloignés",
+        "Les conclusions de l'étude de circulation",
+        "Le soutien nouveau des commerçants",
+        "Une fermeture plus courte qu'avant"
+      ],
+      "answer": 0,
+      "why": "The three members from the farming areas «ont fait basculer le vote», after the mayor had promised free parking and a shuttle for the people they represent. The study «n'a pas davantage convaincu», the shopkeepers «restent partagés», and the length is the same as last year."
+    },
+    {
+      "id": "q28",
+      "type": "read",
+      "kind": "Official report",
+      "text": "COMITÉ DE SÉCURITÉ DES ÉVÉNEMENTS\nFestival des Lumières, soirée du 4 août (extrait)\n\n3.1 À la fin du spectacle, entre 22 h 40 et 23 h 05, la sortie sud a été complètement bloquée. Personne n'a été blessé, mais plusieurs parents ont soulevé leurs enfants au-dessus de la foule.\n\n3.2 Le public, environ 18 000 personnes, était légèrement moins nombreux que prévu. Le site comptait trois sorties, comme l'exige le règlement, et toutes étaient ouvertes.\n\n3.3 L'organisateur attribue l'incident au manque d'agents. Leur nombre dépassait pourtant de dix le minimum recommandé, et ceux de la sortie sud sont intervenus rapidement.\n\n3.4 Les sorties est et nord n'ont été utilisées que par 12 % des spectateurs. Or, les vingt-six panneaux du site portaient tous la même indication, « Métro », et la même flèche, vers le sud. La station est pourtant à égale distance des trois sorties.\n\n4. Le Comité ne recommande donc pas d'engager davantage de personnel. Il demande que le site soit divisé en trois zones et que les panneaux de chacune dirigent le public vers la sortie la plus proche.",
+      "question": "Selon le Comité, qu'est-ce qui a provoqué cet incident ?",
+      "options": [
+        "Tous les panneaux indiquaient la même sortie.",
+        "Les agents de sécurité étaient trop peu nombreux.",
+        "Le site ne comptait pas assez de sorties.",
+        "Le public était plus nombreux que prévu."
+      ],
+      "answer": 0,
+      "why": "All twenty-six signs had «la même flèche, vers le sud», so the east and north exits stood almost unused. The lack of guards is the organiser's explanation, and the report answers that their number «dépassait pourtant de dix le minimum recommandé». There were three exits, «comme l'exige le règlement», and the crowd was «légèrement moins nombreux que prévu»."
+    },
+    {
+      "id": "q29",
+      "type": "read",
+      "kind": "Editorial",
+      "text": "Un rabais qui ne répare rien\n\nÀ partir de janvier, le gouvernement remboursera la moitié du prix des réparations d'appareils ménagers. L'intention est excellente, et nous l'avions réclamée ici même.\n\nMais essayez donc de vous en servir. En octobre, le lave-vaisselle de notre rédaction est tombé en panne. Premier atelier : complet jusqu'à Noël. Deuxième : il avait fermé. Troisième : sept semaines d'attente. Nous aurions payé le double sans discuter ; il n'y avait personne à payer.\n\nCar ce qui manque n'est ni l'envie de réparer ni même l'argent. La moitié des réparateurs de la région ont plus de cinquante-cinq ans, et le seul programme qui en formait a été supprimé. Aider les clients dans ces conditions, c'est leur offrir un billet pour un train qui ne circule pas.\n\nQue l'on garde le rabais, soit. Mais que l'on rouvre d'abord cette formation et que l'on paie correctement les apprentis. Les factures à rembourser viendront ensuite.",
+      "question": "Pourquoi l'auteur raconte-t-il l'histoire du lave-vaisselle ?",
+      "options": [
+        "Pour montrer que les réparateurs manquent",
+        "Pour montrer que les réparations sont trop chères",
+        "Pour prouver que les appareils durent moins longtemps",
+        "Pour critiquer la qualité des ateliers de la région"
+      ],
+      "answer": 0,
+      "why": "The story leads to «il n'y avait personne à payer»: with one workshop full, one closed and one with a seven-week wait, a discount is no use. Price is the wrong lesson, since «Nous aurions payé le double sans discuter». The author doesn't criticise the quality of any repair, and doesn't ask why the machine broke down."
+    },
+    {
+      "id": "q30",
+      "type": "read",
+      "kind": "Science article",
+      "text": "Le casque, la perruque et le mètre ruban\n\nLes automobilistes frôlent-ils davantage les cyclistes casqués ? Pour le savoir, le psychologue Hugo Marchetti a parcouru trois cents kilomètres sur un vélo muni d'un capteur, la moitié du temps avec un casque, l'autre moitié sans. Les voitures qui le doublaient lui laissaient en moyenne huit centimètres de moins quand il le portait. Coiffé d'une perruque blonde, il en gagnait six.\n\nLa presse a aussitôt annoncé que le casque était dangereux. C'était aller vite en besogne. Une seconde équipe a repris les mesures : l'écart concernait surtout des voitures qui passaient à plus d'un mètre et demi. Parmi les dépassements vraiment serrés, il n'y avait plus aucune différence.\n\nLes mêmes chiffres recelaient en revanche un résultat que personne n'avait relevé. Sur une chaussée large, les voitures s'écartaient de quarante centimètres de plus que sur une chaussée étroite, que le cycliste fût casqué, tête nue ou blond. « On m'interroge toujours sur la perruque, soupire le chercheur, qui ne sort jamais sans son casque. Jamais sur la rue. »",
+      "question": "D'après ces mesures, de quoi dépend surtout la distance laissée par les voitures ?",
+      "options": [
+        "De la largeur de la chaussée",
+        "Du port du casque",
+        "De la coiffure du cycliste",
+        "De la vitesse du cycliste"
+      ],
+      "answer": 0,
+      "why": "On a wide road, cars left «quarante centimètres de plus», whatever the rider had on his head; the helmet changed eight and the wig six. The researcher regrets that people never ask him about the street. Speed isn't among the things he measured."
+    },
+    {
+      "id": "q31",
+      "type": "read",
+      "kind": "Humour column",
+      "text": "Le compost en toute simplicité\n\nIl y a un an, quelqu'un a proposé d'installer un bac à compost dans la cour de notre immeuble. C'était une idée simple. Nous avons donc formé un comité.\n\nÀ la première réunion, nous avons choisi un nom. À la deuxième, un logo : une pomme, puis, après deux heures d'échanges très riches, une pomme mordue. À la troisième, nous avons chargé un sous-comité d'étudier l'emplacement du bac. Son rapport, imprimé en couleurs et en quarante exemplaires, recommande d'éviter le gaspillage.\n\nEn avril, M. Pacheco, du rez-de-chaussée, qui n'assiste jamais aux réunions, a percé quelques trous dans une vieille poubelle et l'a posée derrière les lilas. Depuis, tout le monde y jette ses épluchures. Le comité a appris la nouvelle avec une vive préoccupation. Il a écrit à M. Pacheco pour lui rappeler que le projet suivait son cours.\n\nNous nous réunissons jeudi. Il reste à trancher la question de la pomme. On me dit que les lilas n'ont jamais été aussi beaux, mais cela ne relève pas de notre mandat.",
+      "question": "De quoi l'auteur se moque-t-il ?",
+      "options": [
+        "D'un groupe qui parle au lieu d'agir",
+        "D'un voisin qui ne respecte pas les règles",
+        "D'un projet écologique qui ne sert à rien",
+        "D'habitants qui refusent de composter"
+      ],
+      "answer": 0,
+      "why": "After a year the committee has a name, a logo and a colour report that «recommande d'éviter le gaspillage», but no bin. M. Pacheco solved the matter with an old dustbin: he is the sensible one, and the committee's «vive préoccupation» is the joke. The compost works, the lilacs are splendid, and «tout le monde» uses it."
+    },
+    {
+      "id": "q32",
+      "type": "read",
+      "kind": "Debate article",
+      "text": "Minuit, l'heure de trop ?\n\nLe festival Nuits d'août voudrait terminer ses concerts à minuit au lieu de 23 h. Deux voix.\n\n« On me prend pour une ennemie de la fête, soupire Colette Savard, qui habite à deux cents mètres de la scène. J'ai pourtant assisté à onze éditions sur douze. Ce n'est pas la musique qui m'empêche de dormir, c'est ce qui la suit : les camions que l'on charge jusqu'à trois heures, les barrières que l'on jette les unes sur les autres. Une heure de plus, et ce sera quatre heures. »\n\nReda Amrani, le directeur, défend son projet. « En août, il fait nuit vers 21 h. Nos jeux de lumière durent à peine le temps d'un concert. » Puis il baisse le ton. « Pour les camions, Mme Savard a raison, et j'ai mis du temps à l'entendre. Rien ne nous oblige à tout démonter la nuit, sinon le prix de la location. Une journée de plus, nous pouvons la payer. »\n\n« Qu'il l'écrive noir sur blanc, répond-elle, et je lui laisse son heure. »\n\nLe conseil municipal tranchera le 12.",
+      "question": "À quelle condition Colette Savard accepterait-elle les concerts jusqu'à minuit ?",
+      "options": [
+        "Si l'équipe démonte la scène le jour",
+        "Si l'on éloigne la scène des maisons",
+        "Si l'on baisse le volume de la musique",
+        "Si le festival dure un jour de moins"
+      ],
+      "answer": 0,
+      "why": "What keeps her awake is the loading «jusqu'à trois heures». The director offers to pay for an extra day so that nothing has to be taken down at night, and she answers «Qu'il l'écrive noir sur blanc». The volume is not her complaint: «Ce n'est pas la musique qui m'empêche de dormir». The extra day is for the equipment, and nobody speaks of moving the stage or shortening the festival."
+    },
+    {
+      "id": "q33",
+      "type": "read",
+      "kind": "Essay extract",
+      "text": "Chercher ses mots\n\nJ'ai appris le français à quarante ans, et l'on me plaint volontiers : quelle peine, de chercher ses mots ! Je n'ose pas avouer que j'y ai pris goût.\n\nDans ma langue maternelle, je suis ce qu'on appelle un beau parleur. Les phrases me viennent toutes faites, il me suffit d'ouvrir la bouche. J'ai promis ainsi, en trente ans, un nombre considérable de choses. En français, rien ne vient tout seul. Pour dire que je suis désolé, je dois choisir entre quatre formules, et pendant que je choisis, il m'arrive de me demander si je le suis.\n\nN'exagérons rien. Au guichet de la banque, cette lenteur ne m'enrichit pas : elle me coûte trois quarts d'heure. Et je ne prétends pas qu'on devienne plus intelligent dans une langue étrangère. On y va moins vite, voilà tout, et il se trouve que, dans mon cas, la vitesse était le problème.\n\nMa femme, à qui je n'ai jamais parlé que français, affirme que je tiens toujours parole. Elle y voit une qualité. J'y vois surtout une question de grammaire, mais je me garde de le lui dire.",
+      "question": "Selon l'auteur, qu'est-ce que le français lui a apporté ?",
+      "options": [
+        "Il l'oblige à réfléchir avant de parler.",
+        "Il le rend plus intelligent qu'avant.",
+        "Il l'aide à faire de belles promesses.",
+        "Il lui facilite la vie quotidienne."
+      ],
+      "answer": 0,
+      "why": "In French nothing comes «tout seul», and while he looks for a formula he wonders whether he really means it. «La vitesse était le problème»: slowness makes him careful, and his wife says «je tiens toujours parole». Easy promises belong to his first language. He denies becoming «plus intelligent», and at the bank the slowness only costs him time."
+    },
+    {
+      "id": "q34",
+      "type": "read",
+      "kind": "Science article",
+      "text": "Le bac bleu et la bonne conscience\n\nRecycler nous rend-il plus économes ? Une équipe de Kingston en doutait. Elle a demandé à 240 volontaires d'emballer des cadeaux, sans leur révéler le but de l'expérience. Chacun disposait d'un rouleau de papier gratuit et travaillait seul.\n\nDans la première salle, il n'y avait qu'une poubelle. Dans la deuxième, on avait ajouté un bac de recyclage. Résultat : les participants y ont employé un tiers de papier de plus, pour des paquets identiques. Dans la troisième, le bac était surmonté d'une affiche qui rappelait combien d'eau et d'énergie exige le recyclage. L'écart a presque disparu.\n\n« Le bac agit comme une permission, avance Nora Estrada, qui a dirigé l'étude. On ne se demande plus si l'on gaspille, puisque rien ne sera perdu. » Elle reconnaît que le papier ne coûtait rien et que, chez soi, devant un rouleau qu'on a payé, on hésiterait peut-être davantage.\n\nFaut-il supprimer les bacs ? Surtout pas, répond-elle : ce qui s'y trouve vaut mieux là qu'au dépotoir. Mais un bac plein n'est pas une victoire.",
+      "question": "Comment la chercheuse explique-t-elle le résultat de la deuxième salle ?",
+      "options": [
+        "Le bac fait oublier l'idée de gaspillage.",
+        "Le papier y était gratuit pour tous.",
+        "Les cadeaux y étaient plus gros.",
+        "Les participants s'y imitaient entre eux."
+      ],
+      "answer": 0,
+      "why": "For her, the blue bin «agit comme une permission»: people stop asking themselves «si l'on gaspille». Free paper can't explain the gap, because it was free in all three rooms; it is only a limit that she admits. The parcels were «identiques», and each person «travaillait seul», so nobody could copy the others."
+    },
+    {
+      "id": "q35",
+      "type": "read",
+      "kind": "Narrative extract",
+      "text": "L'annonce disait : « Vélo d'homme, excellent état, 150 $. » Madame Lorrain avait hésité sur « excellent ». Depuis trois ans, elle graissait la chaîne au printemps et regonflait les pneus en juin, sans que personne monte dessus.\n\nLe jeune homme arriva à l'heure. Il tourna autour du vélo, pinça un pneu, siffla.\n\n— Il n'a pas beaucoup roulé, dites donc.\n\n— Il a fait deux fois le tour de la Gaspésie, répondit-elle, plus sèchement qu'elle ne l'aurait voulu.\n\nIl compta cent quarante dollars, fouilla ses poches, rougit. Il pouvait revenir demain avec le reste. Elle ne regardait pas les billets.\n\n— Vous l'attacherez, au moins ? Avec un bon cadenas ?\n\n— Toujours, madame.\n\n— Et pas sous la pluie. La selle n'aime pas la pluie.\n\nIl promit. Elle alla chercher au fond du garage une pompe, une sacoche et un casque d'homme, à la courroie usée.\n\n— C'est compris dans le prix, dit-elle.\n\nElle le regarda descendre la rue. Au coin, avant de tourner, il leva le bras gauche, bien droit. Quelqu'un d'autre faisait toujours cela. Madame Lorrain resta un moment sur le trottoir, puis elle rentra effacer l'annonce.",
+      "question": "Qu'est-ce que ce vélo représente pour madame Lorrain ?",
+      "options": [
+        "Le souvenir d'une personne chère",
+        "Un moyen de gagner un peu d'argent",
+        "Un achat dont elle ne s'est jamais servie",
+        "Un cadeau prévu pour ce jeune homme"
+      ],
+      "answer": 0,
+      "why": "It is a man's bike that nobody has ridden for three years, but she still cares for it, defends its journeys and keeps the worn helmet. At the corner, the raised arm recalls «Quelqu'un d'autre». Money hardly matters: «Elle ne regardait pas les billets». The bike went twice round the Gaspé, so it was used, and she doesn't know the buyer, who answered an advertisement."
+    },
+    {
+      "id": "q36",
+      "type": "read",
+      "kind": "Official decision",
+      "text": "COMMISSION DU LOGEMENT : DÉCISION 457 (extrait)\n\nLes faits. Mme T. est locataire depuis 2019. Elle garde son vélo électrique dans son appartement et en recharge la batterie la nuit. En mars, le propriétaire a informé tous les locataires que ces vélos seraient interdits dans l'immeuble à compter du 1er juillet.\n\nLa position du propriétaire. Un incendie s'est déclaré dans un immeuble voisin à cause d'une batterie. Son assureur lui a demandé par écrit de prendre des mesures.\n\nL'analyse. Le danger est réel, et Mme T. ne le conteste pas. Le propriétaire peut en outre modifier le règlement de l'immeuble, à condition de prévenir les locataires trois mois à l'avance, ce qu'il a fait. Encore faut-il que la règle nouvelle n'aille pas au-delà de ce que la sécurité impose. Or, la lettre de l'assureur ne vise que la recharge des batteries à l'intérieur des logements. Elle ne dit rien des vélos eux-mêmes.\n\nLa décision. Mme T. peut garder son vélo chez elle. La batterie devra être rechargée dans le local ventilé du sous-sol, que le propriétaire équipera à ses frais avant le 1er septembre.",
+      "question": "Pourquoi la Commission n'accepte-t-elle pas la règle du propriétaire ?",
+      "options": [
+        "Elle est plus sévère que nécessaire.",
+        "Elle a été annoncée trop tard.",
+        "Elle répond à un danger imaginaire.",
+        "Elle ne concerne qu'une seule locataire."
+      ],
+      "answer": 0,
+      "why": "A new rule must not go «au-delà de ce que la sécurité impose», and the insurer worried only about charging batteries inside the flats. Banning the bikes themselves goes further. The notice was given in time, «ce qu'il a fait», the danger «est réel», and the letter in March went to «tous les locataires»."
+    },
+    {
+      "id": "q37",
+      "type": "read",
+      "kind": "Formal letter",
+      "text": "Objet : projet de plaque obligatoire pour les vélos\n\nMonsieur le Ministre,\n\nLa Fédération des cyclistes urbains a étudié votre projet avec attention. Nous en partageons l'objectif : quatre mille vélos ont été volés l'an dernier, et la plupart de ceux que la police retrouve ne sont jamais rendus, faute de pouvoir identifier leur propriétaire.\n\nLa plaque que vous proposez ne nous paraît pourtant pas le bon outil. Son prix, 45 $ par an, peut se discuter, et nous ne nous y arrêterons pas. Mais une plaque tient par deux vis. Un voleur équipé d'un tournevis s'en débarrassera en dix secondes, et la police se retrouvera devant le même vélo anonyme. Seuls les propriétaires honnêtes resteront identifiables.\n\nNous suggérons plutôt de graver un numéro dans le cadre, au moment de la vente, et de l'inscrire dans un registre que tous les corps policiers pourraient consulter. À Port-Lambert, où ce système fonctionne depuis quatre ans, un vélo retrouvé sur deux est rendu, contre un sur dix auparavant.\n\nNous serions heureux de vous présenter cet exemple en détail.\n\nVeuillez agréer, Monsieur le Ministre, l'expression de notre haute considération.\n\nAnouk Desrosiers, présidente",
+      "question": "Quelle est la principale objection de la Fédération à la plaque ?",
+      "options": [
+        "Il est trop facile de l'enlever.",
+        "Elle coûte trop cher aux cyclistes.",
+        "Elle empêche de consulter le registre.",
+        "Elle vise un problème sans importance."
+      ],
+      "answer": 0,
+      "why": "The plate «tient par deux vis», and a thief will get rid of it «en dix secondes». The price is mentioned only to be put aside: «nous ne nous y arrêterons pas». The Federation shares the aim of the project, since four thousand bikes were stolen, and the register is part of its own proposal."
+    },
+    {
+      "id": "q38",
+      "type": "read",
+      "kind": "Essay extract",
+      "text": "La Cordonnerie\n\nOn y sert un excellent café. Les murs sont en brique, les tables viennent d'un vieil atelier et, au-dessus du comptoir, on a gardé trois pieds de bois sur lesquels on réparait autrefois les chaussures. L'endroit s'appelle La Cordonnerie. Le cordonnier, lui, est parti en banlieue quand son loyer a doublé.\n\nJe serais mal placé pour donner des leçons. Il y a huit ans, j'ai choisi ce quartier pour ses boutiques minuscules, son odeur de pain et de colle, ses vieux messieurs qui jouaient aux cartes sur le trottoir. Nous avons été quelques centaines à faire le même choix, pour les mêmes raisons, et avec un peu plus d'argent que ceux qui vivaient là. Dans ses annonces, l'agence parlait de « caractère ». Elle ne mentait pas. Il nous a suffi de venir l'admirer pour qu'il s'en aille.\n\nPersonne n'a été méchant. Le propriétaire a suivi le marché, le café paie correctement ses employés et moi, j'ai repeint ma porte. Mais il m'arrive, devant ma tasse, de me sentir comme un visiteur dans un musée dont il aurait, sans le vouloir, chassé les habitants.\n\nMes chaussures prennent l'eau, d'ailleurs. Je ne sais plus à qui les porter.",
+      "question": "Que reconnaît l'auteur dans ce texte ?",
+      "options": [
+        "Il a aidé à faire disparaître ce qu'il aimait.",
+        "Il a été trompé par les annonces de l'agence.",
+        "Il préfère le quartier tel qu'il est aujourd'hui.",
+        "Il aurait dû payer le loyer du cordonnier."
+      ],
+      "answer": 0,
+      "why": "He came for the area's character with others who had «un peu plus d'argent», and «Il nous a suffi de venir l'admirer pour qu'il s'en aille». That is why he feels like a visitor who has «chassé les habitants», without meaning to. The agency «ne mentait pas». The good coffee doesn't make up for the cobbler, whom he now needs, and he speaks of no duty to pay anyone's rent."
+    },
+    {
+      "id": "q39",
+      "type": "read",
+      "kind": "Research summary",
+      "text": "Manger ensemble une fois par an : effets d'un repas de rue\n\nRésumé. Les villes encouragent volontiers les repas entre voisins, sans toujours savoir ce qu'ils produisent. Parmi soixante-quatre rues volontaires, trente-deux ont été tirées au sort et ont reçu 400 $ pour organiser un repas chaque été ; les autres ont servi de point de comparaison.\n\nAprès deux ans, les habitants des rues financées connaissaient en moyenne neuf voisins par leur nom, contre cinq ailleurs, et se prêtaient deux fois plus souvent un outil ou une échelle. Un résultat a surpris : ils étaient aussi plus nombreux à déclarer un désaccord avec un voisin (21 % contre 14 %). Dans le même temps, les plaintes adressées à la Ville pour le bruit ou le stationnement y avaient diminué d'un tiers.\n\nLes auteurs proposent de rapprocher ces deux chiffres. Pour se disputer avec quelqu'un, il faut d'abord savoir à quelle porte frapper ; à défaut, on téléphone à la mairie. Ils déconseillent par conséquent de mesurer la réussite de tels projets au nombre de conflits.\n\nL'étude ne portait que sur des rues où quelqu'un était prêt à organiser le repas. Rien ne permet d'étendre ses conclusions à celles où personne ne se propose.",
+      "question": "Comment les auteurs interprètent-ils la hausse des désaccords ?",
+      "options": [
+        "Les voisins s'adressent plus souvent les uns aux autres.",
+        "Les repas de rue créent des tensions durables.",
+        "Les voisins se font moins confiance qu'avant.",
+        "Les rues choisies étaient déjà plus agitées."
+      ],
+      "answer": 0,
+      "why": "More disagreements go with a third fewer complaints to the City: people now know «à quelle porte frapper» instead of calling the town hall. So the figure isn't a sign of failure, and the authors advise against using it that way. Trust looks stronger, since they lend each other tools twice as often. The streets were «tirées au sort», so they weren't more restless from the start."
+    }
+  ]
+}

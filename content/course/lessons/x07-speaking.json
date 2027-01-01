@@ -1,0 +1,124 @@
+{
+  "id": "x07-speaking",
+  "steps": [
+    {
+      "id": "s1",
+      "type": "speak",
+      "task": 1,
+      "prompt": "Je vais vous poser quelques questions sur vous, votre quartier et vos activités. Répondez à chaque question en quelques phrases.",
+      "prepSeconds": 0,
+      "seconds": 120,
+      "ideas": [
+        "Yourself: your name, your work or studies, and how long you have lived where you live now",
+        "Your neighbourhood: one thing you like and one that you would change",
+        "Languages: which ones you speak, with whom, and one moment when it was hard or funny",
+        "An outing: what you saw or heard, where, with whom, and what you thought of it",
+        "The next few months: one plan, and why it matters to you",
+        "About the model answer: the course wrote it, at about the level to aim for. It is not a marked candidate answer."
+      ],
+      "checklist": [
+        "Task: I answered each question that was asked, not a different one that I had prepared.",
+        "Time: I gave at least two sentences to each question, and I wasn't still speaking when the next one came.",
+        "Structure: I gave the answer first, then a detail, a reason or an example.",
+        "Connectors and register: I joined my sentences with words such as «mais», «parce que» or «donc», and I sounded as if I was talking, not reciting.",
+        "Language: I used the present to describe my neighbourhood, with «il y a» or «on peut».",
+        "Language: I used the passé composé for what I did on my outing, and the imparfait to say what it was like."
+      ],
+      "questions": [
+        {
+          "text": "Bonjour. Parlez-moi un peu de vous, s'il vous plaît.",
+          "seconds": 19
+        },
+        {
+          "text": "Comment est votre quartier, et qu'est-ce que vous aimeriez y améliorer ?",
+          "seconds": 19
+        },
+        {
+          "text": "Quelles langues parlez-vous, et dans quelles situations ?",
+          "seconds": 19
+        },
+        {
+          "text": "Racontez-moi votre dernière sortie : un concert, un film ou une fête, par exemple.",
+          "seconds": 19
+        },
+        {
+          "text": "Quels sont vos projets pour les prochains mois ?",
+          "seconds": 19
+        }
+      ],
+      "modelAnswer": "Bonjour. Je m'appelle Andrei, j'ai trente et un ans et je suis d'origine roumaine. Je travaille comme électricien et je vis à Winnipeg depuis trois ans, avec ma femme et notre chien.\n\nJ'habite à Saint-Boniface. C'est un quartier calme, avec une rivière, des parcs et une très bonne boulangerie. Par contre, il n'y a pas assez de pistes cyclables, donc je n'ose pas toujours prendre mon vélo.\n\nJe parle roumain à la maison et anglais au travail. Le français, je le pratique surtout avec mes voisins. Une fois, j'ai dit que j'étais « plein » après un repas, et tout le monde a ri !\n\nLe mois dernier, nous sommes allés à un petit concert de violon dans une église. Il faisait froid, mais la musique était magnifique. À la fin, les gens tapaient des mains et dansaient entre les chaises.\n\nAu printemps, je vais suivre une formation pour installer des panneaux solaires. C'est important pour moi, parce que j'aimerais ouvrir ma propre entreprise un jour. Et cet été, mes parents viendront nous voir pour la première fois."
+    },
+    {
+      "id": "s2",
+      "type": "speak",
+      "task": 2,
+      "prompt": "Un festival de marionnettes cherche des habitants qui pourraient loger un artiste chez eux pendant une semaine. Vous êtes intéressé(e), mais vous avez besoin d'en savoir plus. Je m'occupe de l'accueil des artistes. Vous venez me voir et vous me posez des questions pour obtenir les informations dont vous avez besoin.",
+      "prepSeconds": 120,
+      "seconds": 210,
+      "ideas": [
+        "Open: say hello, say how you heard about it, then ask how it works",
+        "Points you could choose: dates, the artist, meals, the room, costs, keys and hours, transport, pets, free tickets",
+        "The page can't answer you: leave a pause after each question, imagine a reply, and react to it",
+        "Go further on one point: a problem, a change of plan, a rule. «Et si…» works well here",
+        "Close: say what you decide, then thank the person",
+        "About the model answer: the course wrote it, at about the level to aim for. It is not a marked candidate answer."
+      ],
+      "checklist": [
+        "Task: I asked about at least six different points, which I had found myself.",
+        "Task: at least twice, I reacted to a reply I had imagined before I asked again, with words such as «ah, très bien» or «je vois».",
+        "Time: I left a short pause after each question, and I had enough questions for most of the time.",
+        "Structure: I greeted the person and said why I was there. At the end I said what I had decided and thanked them.",
+        "Register: I said «vous» all the way through, as with someone I don't know.",
+        "Language: I asked in at least three ways, for example with «est-ce que», «à quelle heure» and «pourriez-vous»."
+      ],
+      "modelAnswer": "Un échange possible. Les réponses de l'examinateur sont inventées.\n\nExaminateur : Bonjour ! Vous venez pour l'accueil des artistes ?\n\nCandidate : Bonjour ! Oui, j'ai vu votre affiche à la bibliothèque et l'idée me plaît beaucoup. Mais j'ai quelques questions avant de me décider. Quelles sont les dates exactes du festival ?\n\nExaminateur : Du 6 au 12 juillet.\n\nCandidate : Très bien, je serai en ville. Qui est-ce que je pourrais accueillir, par exemple ?\n\nExaminateur : Nous attendons une dizaine d'artistes, qui viennent surtout de Belgique et du Mexique.\n\nCandidate : Ah, c'est intéressant ! Est-ce qu'ils parlent tous français ?\n\nExaminateur : Pas tous, mais ils se débrouillent en anglais.\n\nCandidate : D'accord, pas de problème. J'ai une petite chambre avec un canapé-lit. Est-ce que ça suffit ?\n\nExaminateur : Oui, si l'artiste peut fermer la porte.\n\nCandidate : Il y a une porte, oui. Et pour les repas, qu'est-ce que je dois prévoir ?\n\nExaminateur : Seulement le petit déjeuner. Le festival offre les autres repas.\n\nCandidate : Je vois, c'est raisonnable. À quelle heure est-ce qu'ils rentrent le soir ? Je me lève tôt pour aller travailler.\n\nExaminateur : Vers vingt-trois heures. Nous conseillons de leur prêter une clé.\n\nCandidate : Ça me convient. J'ai aussi un chat. Et si l'artiste est allergique ?\n\nExaminateur : Nous le notons dans votre dossier et nous choisissons quelqu'un d'autre.\n\nCandidate : Parfait. Pourriez-vous me dire si je dois aller chercher la personne à l'aéroport ?\n\nExaminateur : Non, un bénévole la conduira chez vous.\n\nCandidate : Tant mieux, parce que je n'ai pas de voiture. Est-ce que les familles reçoivent quelque chose en échange ?\n\nExaminateur : Deux billets pour tous les spectacles.\n\nCandidate : Quelle bonne surprise ! Une dernière question : si je tombe malade juste avant, qui est-ce que je dois appeler ?\n\nExaminateur : Moi, à n'importe quelle heure. Voici ma carte.\n\nCandidate : Merci, vous m'avez rassurée. J'aimerais en parler avec ma fille ce soir, mais je pense que nous allons dire oui. Je vous téléphone demain matin. Merci beaucoup, et bonne journée !"
+    },
+    {
+      "id": "s3",
+      "type": "speak",
+      "task": 3,
+      "prompt": "À votre avis, faudrait-il interdire les voitures au centre-ville ? Donnez votre opinion et défendez-la. Je peux vous interrompre pour vous poser des questions.",
+      "prepSeconds": 0,
+      "seconds": 270,
+      "ideas": [
+        "Position: yes, no, or yes on some days or in some streets",
+        "Daily life: noise, air, safety, children, café terraces",
+        "Who loses: shops, deliveries, people who have trouble walking, people who live far away",
+        "An example: a city or a street that you know, with and without cars",
+        "The other side: what they would say, and what would have to come first, such as more buses or a car park outside the centre",
+        "About the model answer: the course wrote it, at about the level to aim for. It is not a marked candidate answer."
+      ],
+      "checklist": [
+        "Task: I gave my position in the first two sentences, and I still held it, or explained why it changed, at the end.",
+        "Task: I answered each interruption directly before I went on with my own ideas.",
+        "Structure: I gave two different reasons and one precise example, with a place, a person or a moment.",
+        "Connectors: I marked my reasons and a contrast, for example with «d'une part», «en plus», «cependant» or «par contre».",
+        "Register: I disagreed politely, for example with «vous avez raison sur ce point, mais», and I sounded as if I was talking, not reading.",
+        "Language: I used «il faudrait que» with the subjunctive, or the conditional, to suggest something."
+      ],
+      "questions": [
+        {
+          "text": "À votre avis, faudrait-il interdire les voitures au centre-ville ?",
+          "seconds": 49
+        },
+        {
+          "text": "Avez-vous un exemple précis, dans une ville que vous connaissez ?",
+          "seconds": 49
+        },
+        {
+          "text": "Attendez. Les commerçants disent qu'ils vont perdre leurs clients. Qu'est-ce que vous leur répondez ?",
+          "seconds": 49
+        },
+        {
+          "text": "Et les personnes qui ont du mal à marcher ? Votre idée n'est-elle pas injuste pour elles ?",
+          "seconds": 49
+        },
+        {
+          "text": "Admettons. Par quoi faudrait-il commencer, concrètement ?",
+          "seconds": 49
+        }
+      ],
+      "modelAnswer": "Oui, j'y suis favorable, mais seulement dans les rues les plus fréquentées, et pas du jour au lendemain. D'une part, le centre-ville serait beaucoup plus agréable : moins de bruit, moins de pollution, et des enfants qui peuvent marcher sans danger. D'autre part, les voitures prennent énormément de place. Dans ma rue, par exemple, il y a deux rangées d'autos stationnées et un trottoir minuscule. Je trouve que c'est le contraire de ce qu'il faudrait.\n\nOui, je pense à Montréal. L'été, l'avenue du Mont-Royal est fermée aux voitures, et j'y vais souvent avec des amis. Il y a des terrasses, des bancs, de la musique. La première fois, j'ai été surpris, parce que j'entendais les gens parler ! L'hiver, c'est différent, bien sûr. Mais cet exemple montre qu'on n'est pas obligé de choisir entre tout et rien : on peut commencer par une saison.\n\nJe comprends leur inquiétude, et je ne la trouve pas ridicule. Cependant, une voiture qui passe, ce n'est pas un client. Quelqu'un qui marche regarde les vitrines, il s'arrête, il entre. Moi-même, j'achète plus de choses quand je me promène que quand je cherche une place. Par contre, il faudrait que les camions puissent livrer tôt le matin. Sinon, là, les commerçants auraient vraiment raison de se fâcher.\n\nCe serait injuste si on les oubliait, oui. Ma grand-mère marche avec une canne, alors je connais bien le problème. Pour ces personnes, il faudrait garder des exceptions : les taxis, le transport adapté, et quelques places réservées tout près. En plus, sans circulation, on pourrait élargir les trottoirs et installer des bancs. Je crois donc que ma grand-mère y gagnerait, à condition qu'on pense à elle dès le début.\n\nD'abord, par les transports en commun. Il faudrait qu'il y ait un autobus toutes les cinq minutes et un grand stationnement à l'entrée de la ville. Ensuite, on pourrait faire un essai le dimanche, pendant quelques mois, et demander leur avis aux habitants. Si les résultats sont bons, on continue. Pour conclure, je reste pour cette interdiction, mais il faut offrir une solution avant d'interdire."
+    }
+  ]
+}
