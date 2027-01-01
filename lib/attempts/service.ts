@@ -23,7 +23,7 @@ const RESULTS_PER_PAGE = 20;
 
 /** Original option index per question id. */
 type Choices = Record<string, number>;
-type Row = {
+export type Row = {
   id: string;
   paper: Paper;
   set_kind: SetKind;
@@ -60,7 +60,7 @@ async function loadOrThrow(userId: string, id: string): Promise<Row> {
   return row;
 }
 
-function itemOf(row: Row, id: string) {
+export function itemOf(row: Row, id: string) {
   const item = getItem(row.paper, id);
   if (!item) throw new ServerFault("ITEM_NOT_IN_CONTENT");
   return item;
@@ -89,14 +89,14 @@ function textOf(row: Row, id: string): string | null {
 }
 
 /** The transcript, one line per turn, with the speaker named when there is more than one turn. */
-function scriptOf(row: Row, id: string): string {
+export function scriptOf(row: Row, id: string): string {
   const item = itemOf(row, id);
   if (!("script" in item)) return "";
   const speaker = { F: "Elle : ", M: "Lui : " };
   return item.script.map(({ voice, text }) => (item.script.length > 1 ? speaker[voice] : "") + text).join("\n");
 }
 
-function toView(row: Row, now: Date): AttemptView {
+export function toView(row: Row, now: Date): AttemptView {
   const choices = choicesOf(row);
   return {
     status: "running",
@@ -136,7 +136,7 @@ function toSummary(row: FinishedRow): Omit<AttemptResult, "review" | "extraTime"
   };
 }
 
-function toResult(row: Row): AttemptResult {
+export function toResult(row: Row): AttemptResult {
   const choices = choicesOf(row);
   const given = (Date.parse(row.deadline_at) - Date.parse(row.started_at)) / 1000;
   return {

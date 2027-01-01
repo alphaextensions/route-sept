@@ -320,7 +320,7 @@ function WayIn({ access }: { access: Access | null }) {
       </div>
       {!access && (
         <p>
-          You sign in with your email, and no card is needed. Or find your level first with{" "}
+          You sign in with your email, and no card is needed. Or start with{" "}
           <Link href="/start" prefetch={false} className="font-bold text-spruce underline underline-offset-4">
             the initial test
           </Link>{" "}
@@ -328,7 +328,7 @@ function WayIn({ access }: { access: Access | null }) {
           <Link href="/practice/listening" prefetch={false} className="font-bold text-spruce underline underline-offset-4">
             the listening test
           </Link>
-          , both free.
+          , both free. The listening test needs no account.
         </p>
       )}
     </div>

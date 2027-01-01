@@ -7,6 +7,15 @@ import { ATTEMPT_KEY, forgetAttempt, hasWork, holdsAttempt } from "./attempt-ses
 import { EntryScreen, useEntry } from "./entry";
 import type { KeyValue } from "./learner-storage";
 
+export const listeningIntro =
+  "Recordings from easy to hard. It is a short test in the style of TCF Canada, at the pace of the real exam.";
+export const listeningRules = [
+  "Each recording plays once. Then the question appears.",
+  "Use headphones if you can, and find a quiet place.",
+  "The clock starts when you press the button, and doesn’t stop if you leave.",
+  "Your result is an estimate, not an official score.",
+];
+
 /** The short listening test in exam mode, from the start button to the result page. */
 export function TestRunner({
   userId,
@@ -58,16 +67,11 @@ export function TestRunner({
     <EntryScreen
       entry={entry}
       title="Listening test"
-      intro="Recordings from easy to hard, with a Canadian and a French voice. It is a short test in the style of TCF Canada, at the pace of the real exam."
+      intro={listeningIntro}
       questions={questions}
       minutes={minutes}
       extra={extra}
-      rules={[
-        "Each recording plays once. Then the question appears.",
-        "Use headphones if you can, and find a quiet place.",
-        "The clock starts when you press the button, and doesn’t stop if you leave.",
-        "Your result is an estimate, not an official score.",
-      ]}
+      rules={listeningRules}
       marker="marker:text-listening"
       button="Start the test"
       onStart={start}

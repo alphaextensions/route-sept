@@ -31,7 +31,7 @@ const sampleOrder = [1, 3, 0, 2];
 const lastFar = forest({ seed: 61, from: -20, to: 1460, foot: 262, tall: 70, ground: (x) => 214 + Math.sin(x / 170) * 16 });
 const lastNear = forest({ seed: 72, from: -20, to: 1460, foot: 262, tall: 120, ground: (x) => 256 + Math.sin(x / 210 + 2) * 12, size: (x) => 0.35 + 0.65 * Math.min(1, Math.abs(x - 720) / 600) });
 
-const facts = ["Listening plays only once", "Canadian and French voices", "Listening and reading explained", "Free, no card needed"];
+const facts = ["Listening plays only once", "Lessons read aloud by your device", "Listening and reading explained", "Free, no card needed"];
 
 const inside = [
   {
@@ -55,7 +55,7 @@ const questions: [string, ReactNode][] = [
   ["Is my result official?", "No. It’s an estimate to help you prepare. Only the real exam gives an official score, and nobody can promise you one."],
   ["How exact is the initial test?", "It has six questions each for listening and reading, so it gives a rough level, not a verdict. Writing and speaking aren’t scored: you get simple automatic tips, such as the length of your text or how long you spoke. They don’t judge your French."],
   ["What does it cost?", `The initial test, the listening test and the first module of the course are free. Modules ${premiumModules} are premium: for now we give access on request, and nobody pays on this site today.`],
-  ["Why do I need to sign in?", "So your result is saved and you can open it on another device. An account is free: your email and a password. If you forget the password, we email you a link."],
+  ["Why do I need to sign in?", "The listening test needs no account, but its result is then not saved. For the initial test and the course you sign in, so your results are saved and you can open them on another device. An account is free: your email and a password. If you forget the password, we email you a link."],
   ["Which exam is this for?", "TCF Canada, the French exam whose four papers are converted into NCLC levels. We write our own practice questions; they aren’t taken from the exam."],
 ];
 
@@ -92,7 +92,8 @@ export default function Home() {
             <Link href="/progress" prefetch={false} className="font-bold underline underline-offset-4">Open your progress</Link>
           </p>
           <p className="for-visitor mt-4">
-            Free, four skills, about 25 minutes.<br />
+            Free, four skills, about 25 minutes. It needs a free account.<br />
+            No account? <Link href="/practice/listening" className="font-bold underline underline-offset-4">Take the listening test</Link><br />
             Taken it already? <Link href="/progress" className="font-bold underline underline-offset-4">Open your progress</Link>
           </p>
         </div>

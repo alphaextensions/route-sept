@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useEffectEvent, useState } from "react";
+import { useEffect, useEffectEvent, useState, type ReactNode } from "react";
 import { CardPage } from "@/components/CardPage";
 import { ExtraTimeNote } from "@/components/ExtraTimeNote";
 import type { AttemptView } from "@/lib/attempts/types";
 import type { ExtraTime } from "@/lib/exam/extra-time";
-import { ApiError, createAttemptApi } from "./api";
+import { ApiError, createAttemptApi, type AttemptApi } from "./api";
 import { hasWork, type Notice as Reason } from "./attempt-session";
 import { learnerStorage, type KeyValue } from "./learner-storage";
 import { Notice, noticeText, SignInAgain } from "./Notice";
@@ -13,13 +13,13 @@ import { createRetrier } from "./retrier";
 import { RunningTest } from "./RunningTest";
 import type { ServerTime } from "./server-clock";
 
-type Phase =
+export type Phase =
   /** Asking the server about the attempt. */
   | { name: "checking"; notice: Reason | null }
   | { name: "ready"; busy: boolean; notice: Reason | null }
   | { name: "running"; view: AttemptView; time: ServerTime; justStarted: boolean };
 
-const reasonOf = (error: unknown) => (error instanceof ApiError ? error.reason : "unreachable");
+export const reasonOf = (error: unknown) => (error instanceof ApiError ? error.reason : "unreachable");
 const checkMessages: Partial<Record<Reason, string>> = {
   unreachable: "We couldn’t reach your test. We’ll keep trying; any answers you gave are safe on this device.",
 };
@@ -128,8 +128,9 @@ export function EntryScreen({
   marker,
   button,
   onStart,
+  children,
 }: {
-  entry: ReturnType<typeof useEntry>;
+  entry: { api: AttemptApi; storage: KeyValue; tabStorage: KeyValue; phase: Phase };
   title: string;
   intro: string;
   questions: number;
@@ -141,6 +142,8 @@ export function EntryScreen({
   marker: string;
   button: string;
   onStart: () => void;
+  /** Below the button. */
+  children?: ReactNode;
 }) {
   if (phase.name === "running") {
     const { view, time, justStarted } = phase;
@@ -196,6 +199,7 @@ export function EntryScreen({
             {phase.busy ? "Starting…" : button}
           </button>
         )}
+        {children}
       </div>
     </main>
   );

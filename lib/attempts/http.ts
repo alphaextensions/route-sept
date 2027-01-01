@@ -44,8 +44,13 @@ export async function respond(request: Request, work: (userId: string) => Promis
   const madeFor = request.headers.get(LEARNER_HEADER);
   if (madeFor !== null && madeFor !== user.id) return send(403, { error: "OTHER_ACCOUNT" });
 
+  return answerOf(() => work(user.id));
+}
+
+/** Sends what `work` returns, or `{ error: code }`. By itself it asks nobody who they are. */
+export async function answerOf(work: () => Promise<unknown>): Promise<Response> {
   try {
-    return send(200, await work(user.id));
+    return send(200, await work());
   } catch (error) {
     if (error instanceof AttemptError) return send(statusOf[error.code], { error: error.code });
     logFault("Attempt request failed:", error);

@@ -40,9 +40,9 @@ const TIMEOUT_MS = 15_000;
 
 /**
  * Calls to our API for one learner: the server refuses them when another one is signed in by now.
- * An answer that isn't clearly from our server (a Wi-Fi login page) counts as no connection.
+ * Null is a visitor without an account. An answer that isn't clearly from our server (a Wi-Fi login page) counts as no connection.
  */
-export function createRequest(userId: string) {
+export function createRequest(userId: string | null) {
   return async function request(method: string, path: string, body?: unknown) {
     const sentAt = performance.now();
     let response: Response;
@@ -51,7 +51,7 @@ export function createRequest(userId: string) {
       response = await fetch(path, {
         method,
         body: body === undefined ? undefined : JSON.stringify(body),
-        headers: { [LEARNER_HEADER]: userId },
+        headers: userId === null ? {} : { [LEARNER_HEADER]: userId },
         signal: AbortSignal.timeout(TIMEOUT_MS),
         // Lets a save finish when the learner closes the page right after answering.
         keepalive: method === "PUT",
