@@ -110,6 +110,9 @@ export function PaperResult(props: PartProps & {
             {restarting ? "One moment…" : "Take this paper again"}
           </button>
         </div>
+        {steps.some(({ id, type }) => (type === "listen" || type === "read") && answers[id]?.right === false) && (
+          <p className="text-muted">If you take it again, your weak spots from this paper stay until you finish it. Then your new answers take their place.</p>
+        )}
         <div role="status" className="empty:sr-only">
           {restartNotice && <SaveNotice notice={restartNotice} work="Your result is" />}
         </div>

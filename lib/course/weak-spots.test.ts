@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { expect, test } from "vitest";
-import { countsOf, drillOf, groupNamed, groupsOf, KINDS, kindOf, markAfter, type Mistake } from "./weak-spots";
+import outline from "@/content/course/course.json";
+import { countsOf, drillOf, familyOf, groupNamed, groupsOf, kindOf, markAfter, type Mistake } from "./weak-spots";
 
 const [MONDAY, TUESDAY, WEDNESDAY] = ["2026-03-02", "2026-03-03", "2026-03-04"];
 const mistake = (changes: Partial<Mistake> = {}): Mistake => ({
@@ -66,6 +67,8 @@ test("the voices of a recording say its kind", () => {
 
 test.each([
   ["Sign", "practical"], ["Classified ad", "practical"], ["Registration form", "practical"], ["Price list", "practical"], ["Recipe", "practical"],
+  ["Flyer", "practical"], ["Poster", "practical"], ["Pay slip", "practical"], ["Workplace procedure", "practical"], ["Programme information", "practical"],
+  ["Online post", "messages"], ["Letter of complaint", "messages"], ["Press release", "official"], ["Inspection report", "official"],
   ["Text message", "messages"], ["Email from a bookshop", "messages"], ["Formal letter", "messages"], ["Note to neighbours", "messages"],
   ["Personal account", "stories"], ["Travel story", "stories"], ["Novel extract", "stories"],
   ["Letter to the editor", "opinions"], ["Letter to a newspaper", "opinions"], ["Opinion column", "opinions"], ["Essay extract", "opinions"],
@@ -73,13 +76,13 @@ test.each([
   ["News report", "articles"], ["Article", "articles"], ["Book review", "articles"], ["Something new", "articles"],
 ])("%s is with %s", (kind, id) => expect(kindOf({ type: "read", kind })).toBe(id));
 
-test("no kind of the first papers goes to the rest by accident", () => {
+test("every kind of document in the reading papers of all the mock exams has its group", () => {
   const folder = new URL("../../content/course/lessons/", import.meta.url);
-  const kinds = readdirSync(folder).filter((name) => /^x0[123]-reading\.json$/.test(name))
-    .flatMap((name) => (JSON.parse(readFileSync(new URL(name, folder), "utf8")) as { steps: { kind: string }[] }).steps.map(({ kind }) => kind));
-  expect(kinds.length).toBeGreaterThan(0);
-  expect(kinds.filter((kind) => kindOf({ type: "read", kind }) === "articles" && !/article|news|review|interview/i.test(kind))).toEqual([]);
-  expect(Object.keys(KINDS)).toHaveLength(8);
+  const papers = readdirSync(folder).filter((name) => /^x\d+-reading\.json$/.test(name));
+  expect(papers).toHaveLength(outline.mocks.length);
+  const kinds = papers.flatMap((name) => (JSON.parse(readFileSync(new URL(name, folder), "utf8")) as { steps: { kind: string }[] }).steps.map(({ kind }) => kind));
+  expect([...new Set(kinds)].filter((kind) => !familyOf(kind))).toEqual([]);
+  expect(familyOf("Something new")).toBeNull();
 });
 
 test("an address names a group, or nothing", () => {

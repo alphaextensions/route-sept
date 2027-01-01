@@ -96,6 +96,12 @@ test("from the result of a paper, with its range, to a drill of the questions th
   // The paper's own result is as it was.
   await page.goto(`/learn/${mock.id}-reading`);
   await expect(page.getByRole("heading", { name: "37 of 39 right" })).toBeVisible();
+  // Taking it again takes nothing off the list yet.
+  await expect(main(page)).toContainText("your weak spots from this paper stay until you finish it");
+  await button(page, "Take this paper again").click();
+  await expect(button(page, "Start the paper")).toBeVisible();
+  await page.goto(LIST);
+  await expect(main(page)).toContainText("You have 2 mistakes on your list");
 });
 
 test("a recording of a drill plays once, also after a reload, and the daily page leads to the drills", async ({ page }) => {
@@ -109,6 +115,15 @@ test("a recording of a drill plays once, also after a reload, and the daily page
   await button(page, "Start the drill").click();
   const play = button(page, "Play the recording");
   await expect(button(page, "Check")).toHaveCount(0);
+  // The answers are in sight, but none can be sent before the recording, not even with Enter.
+  const sent: string[] = [];
+  page.on("request", (request) => void (request.url().endsWith("/api/weak-spots") && sent.push(request.url())));
+  const option = page.getByRole("radio", { name: questions("listening")[0].options[1], exact: true });
+  await option.check();
+  await option.press("Enter");
+  await option.evaluate((input: HTMLInputElement) => input.form!.requestSubmit());
+  await page.waitForTimeout(500);
+  expect(sent).toEqual([]);
   await play.click();
   await expect(button(page, "Check")).toBeVisible();
   await expect(play).toHaveAttribute("aria-disabled", "true");

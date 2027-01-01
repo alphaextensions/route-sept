@@ -171,7 +171,7 @@ const messages: Partial<Record<FailureReason, string>> = {
   "signed-out": "You are signed out, so your answer isn’t checked yet.",
   "other-account": "Another account is signed in now, so your answer can’t be checked.",
   locked: "This practice isn’t open to you any more, because it is part of premium.",
-  missing: "This question isn’t on your list any more. You may have started its paper again. Go on to the next one.",
+  missing: "This question isn’t on your list any more. You may have taken its paper again. Go on to the next one.",
 };
 const FAILED = "Something went wrong on our side, so your answer isn’t checked yet. Press “Check” again in a moment.";
 
@@ -188,7 +188,8 @@ function Answer({ userId, question, last, open, onAnswer, onNext }: QuestionProp
   }, [answer]);
 
   async function check() {
-    if (sending || answer || chosen === null) return;
+    // Enter in the options sends the form too, also before the recording was played.
+    if (!open || sending || answer || chosen === null) return;
     setSending(true);
     setFailure(null);
     try {

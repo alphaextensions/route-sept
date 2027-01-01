@@ -43,18 +43,20 @@ export type KindId = keyof typeof KINDS;
 /** In this order: "Letter to the editor" is an opinion and no letter, and "Message from a building manager" is no notice. */
 const WORDS: [KindId, RegExp][] = [
   ["opinions", /opinion|editorial|essay|debate|column|letter to/i],
-  ["messages", /message|email|letter|postcard|\bnote\b/i],
+  ["messages", /message|email|letter|postcard|\b(note|post)\b/i],
   ["stories", /account|story|narrative|novel|portrait/i],
   ["articles", /news|article|interview|review/i],
-  ["official", /official|report|research|audit|decision/i],
-  ["practical", /sign|notice|label|form|\bad\b|list|rules|recipe|programme/i],
+  ["official", /official|report|research|decision|press release/i],
+  ["practical", /notice|label|rules|recipe|flyer|poster|procedure|\b(sign|form|ad|list|slip|information)\b/i],
 ];
 
 type Question = { type: string; kind?: string; script?: { voice?: string }[] };
+/** The group of a text by the name of its document, or null when no word of it is known. Add the word above then: a test reads every paper. */
+export const familyOf = (kind: string): KindId | null => WORDS.find(([, words]) => words.test(kind))?.[0] ?? null;
 /** A recording's file doesn't name its kind, but its voices do: one person, or several. */
 export function kindOf({ type, kind = "", script = [] }: Question): KindId {
   if (type === "listen") return new Set(script.map(({ voice }) => voice)).size > 1 ? "several" : "one";
-  return WORDS.find(([, words]) => words.test(kind))?.[0] ?? "articles";
+  return familyOf(kind) ?? "articles";
 }
 
 const isCleared = ({ mark }: Mistake) => (mark?.right ?? 0) >= TIMES_RIGHT;

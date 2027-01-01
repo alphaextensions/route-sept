@@ -15,6 +15,6 @@ export default async function WeakSpotsPage() {
   if (!(await hasPremium(user.id))) return <LockedDrills />;
   const [mistakes, progress] = await Promise.all([getMistakes(user.id), getProgress(user.id)]);
   const day = siteDay(new Date());
-  const practised = [...progress].some(([id, { runMarked }]) => /^x\d+-(listening|reading)$/.test(id) && runMarked !== null);
+  const practised = mistakes.length > 0 || [...progress].some(([id, { runMarked }]) => /^x\d+-(listening|reading)$/.test(id) && runMarked !== null);
   return <WeakSpots groups={groupsOf(mistakes, day)} counts={countsOf(mistakes, day)} practised={practised} />;
 }

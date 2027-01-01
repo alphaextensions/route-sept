@@ -5,6 +5,8 @@ import { AttemptError } from "@/lib/attempts/errors";
 import type { DraftInput } from "@/lib/checks/types";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { lessonOrThrow } from "./access";
+import { getPaper } from "./content";
+import { BEFORE, restartPaper } from "./weak-spots-store";
 import { readVersionId } from "./versions";
 
 // The admin client skips row level security, so every query and function call names the user.
@@ -46,8 +48,8 @@ type Row = {
 };
 const COLUMNS = "run, step, answers, run_first_right, run_marked, first_right, marked, done_at";
 
-/** Without what the drills keep beside a mistake: see weak-spots-store.ts. */
-const plain = (answers: Answers): Answers => Object.fromEntries(Object.entries(answers).map(([id, { right, tries }]) => [id, { right, tries }]));
+/** Without what the drills keep beside the answers: see weak-spots-store.ts. */
+const plain = (answers: Answers): Answers => Object.fromEntries(Object.entries(answers).flatMap(([id, { right, tries }]) => (id === BEFORE ? [] : [[id, { right, tries }]])));
 const progressOf = ({ run, step, answers, run_first_right, run_marked, first_right, marked, done_at }: Row): Progress => ({
   run,
   step,
@@ -119,7 +121,9 @@ export async function saveStep(
  * Asked for twice, also on two devices, it starts one new run. Returns the run that goes on now.
  */
 export async function restartLesson(userId: string, lessonId: string, run: number, now = new Date()): Promise<Progress> {
-  await lessonOrThrow(userId, lessonId, now);
+  const { steps } = await lessonOrThrow(userId, lessonId, now);
+  // Its mistakes stay to practise until the new sitting ends. The call below then finds the new run begun, and returns it.
+  if (getPaper(lessonId) && steps.some(isMarked)) await restartPaper(userId, lessonId, run, now);
   const row: Row | null = await call("restart_lesson", {
     p_user: userId,
     p_lesson: lessonId,

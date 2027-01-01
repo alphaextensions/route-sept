@@ -33,16 +33,17 @@ export const mockRows = (mocks: Mock[], progress: Map<string, Progress>): MockRo
 export const MOCKS_IN_PLAN = 3;
 /** One a fortnight is still in time, so from then on the next one is offered wherever the learner is in the course. */
 const DAYS_PER_MOCK = 14;
-/** Those that the plan still asks for, in the order of the course. Any mock exam that is finished counts toward the three. */
+/** Those that the plan still asks for: what was begun, then the others in the order of the course. Any mock exam that is finished counts toward the three. */
 export function plannedMocks(mocks: MockRow[]): MockRow[] {
   const left = mocks.filter(({ done, papers }) => done < papers.length);
-  return left.slice(0, Math.max(0, MOCKS_IN_PLAN - (mocks.length - left.length)));
+  const begun = left.filter(({ done }) => done > 0);
+  return [...begun, ...left.filter(({ done }) => done === 0)].slice(0, Math.max(0, MOCKS_IN_PLAN - (mocks.length - left.length)));
 }
 /** What their papers still take. */
 export const minutesOfMocks = (mocks: MockRow[]) => mocks.flatMap(({ papers }) => papers).reduce((sum, { done, minutes }) => sum + (done ? 0 : minutes), 0);
-/** The one to offer today, of those in the plan: after a module that is done, or because the exam is near. `daysLeft` null: no exam to come. */
+/** The one to offer today, of those in the plan: one that was begun, or after a module that is done, or because the exam is near. `daysLeft` null: no exam to come. */
 export const mockToOffer = (planned: MockRow[], passed: Set<string>, daysLeft: number | null): MockRow | null =>
-  planned.find(({ after }) => passed.has(after)) ?? (daysLeft !== null && daysLeft >= 0 && daysLeft <= DAYS_PER_MOCK * planned.length ? (planned[0] ?? null) : null);
+  planned.find(({ done }) => done > 0) ?? planned.find(({ after }) => passed.has(after)) ?? (daysLeft !== null && daysLeft >= 0 && daysLeft <= DAYS_PER_MOCK * planned.length ? (planned[0] ?? null) : null);
 
 /** "31 of 39 right", "3 of 3 tasks done", "35 minutes". */
 export function paperStanding({ skill, done, result, tasks, minutes }: PaperRow): string {

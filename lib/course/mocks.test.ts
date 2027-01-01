@@ -68,6 +68,10 @@ test("the plan counts three mock exams in all, whichever were taken, and the oth
   expect(planned([1, 5])).toEqual(["n2"]);
   expect(planned([1, 2, 3])).toEqual([]);
   expect(planned([4, 5, 6, 7])).toEqual([]);
+  // What was begun is finished first, wherever it stands in the course.
+  expect(planned([2], 4)).toEqual(["n4", "n1"]);
+  expect(planned([1, 2], 7)).toEqual(["n7"]);
+  expect(minutesOfMocks(plannedMocks(eight([2], 4)))).toBe(2 * 167 - 35);
   expect(minutesOfMocks(plannedMocks(eight()))).toBe(3 * 167);
   expect(minutesOfMocks(plannedMocks(eight([1], 2)))).toBe(2 * 167 - 35);
   // With fewer in the course, it counts those.
@@ -80,5 +84,7 @@ test("the day offers a mock exam of the plan after its module, or from a fortnig
   expect([0, 42].map((days) => offer([], [], days))).toEqual(["n1", "n1"]);
   expect([14, 15].map((days) => offer([1, 2], [], days))).toEqual(["n3", null]);
   expect(offer([], ["m11"], null)).toBe("n2");
+  // The other papers of one that was begun wait for no module and no date.
+  expect(mockToOffer(plannedMocks(eight([2], 4)), new Set(["m08"]), null)?.id).toBe("n4");
   for (const days of [null, 0, 10]) expect(offer([1, 2, 3], afters, days)).toBeNull();
 });

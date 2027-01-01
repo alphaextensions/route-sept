@@ -29,7 +29,7 @@ const LAST_DAYS = 14;
 export type PlanOfDay = Plan & {
   /** The next open lessons, the one to go on with first. */
   lessons: DayLesson[];
-  /** The first whole practice exam of the plan that is open and has papers left: after a module that is done, or because the exam is near. */
+  /** The first whole practice exam of the plan that is open and has papers left: one that was begun, or after a module that is done, or because the exam is near. */
   mock: { id: string; title: string; done: number; total: number } | null;
 };
 

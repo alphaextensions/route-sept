@@ -2,8 +2,10 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { givePremium, newUser } from "@/lib/attempts/test-session";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { shuffled } from "./answers";
 import { getPaper } from "./content";
 import { getLessonProgress, restartLesson, saveStep } from "./progress";
+import { learnerSeed } from "./seed";
 import { answerDrill, getMistakes, questionsOf } from "./weak-spots-store";
 
 vi.mock("./content", async (original) =>
@@ -88,11 +90,33 @@ test("only own mistakes are marked, and only with premium", async () => {
   await expect(send("q1")).rejects.toMatchObject({ code: "LOCKED" });
 });
 
-test("a paper taken again has the mistakes of its new sitting", async () => {
+test("while a paper is taken again its mistakes stay to practise, and the new sitting takes their place when it ends", async () => {
   await finish();
   await answer("q1", true, MONDAY);
-  await restartLesson(a, PAPER, 1, TUESDAY);
-  expect(await getMistakes(a)).toEqual([]);
-  await finish({ q1: wrong, q5: wrong }, 2, TUESDAY);
-  expect(await marks()).toEqual({ q1: null, q5: null });
+  const before = await getMistakes(a);
+  const again = { run: 2, step: 0, answers: {}, runFirstRight: null, runMarked: null, firstRight: 1, marked: 39 };
+  expect(await restartLesson(a, PAPER, 1, MONDAY)).toMatchObject(again);
+  // Asked for again, it starts no third run, and loses nothing.
+  expect(await restartLesson(a, PAPER, 1, MONDAY)).toMatchObject(again);
+  expect(await getMistakes(a)).toEqual(before);
+  expect(await answer("q1", true, TUESDAY)).toMatchObject({ cleared: true });
+  // A sitting that is given up for another one leaves them alone too, and so does one under way.
+  await restartLesson(a, PAPER, 2, TUESDAY);
+  await saveStep(a, PAPER, { run: 3, step: 3, answers: { q7: wrong }, done: false }, "2026-03-03", TUESDAY);
+  expect((await getLessonProgress(a, PAPER))!.answers).toEqual({ q7: wrong });
+  expect(await marks()).toEqual({ q1: { day: "2026-03-03", right: 2 }, q30: null });
+  const ended = await finish({ q1: wrong, q5: wrong }, 3, WEDNESDAY);
+  expect(ended).toMatchObject({ answers: { q1: wrong, q5: wrong, q7: wrong }, runMarked: 39 });
+  expect(await marks()).toEqual({ q1: null, q5: null, q7: null });
+  expect(await answer("q5", true, WEDNESDAY)).toMatchObject({ right: true });
+  expect(await marks()).toEqual({ q1: null, q5: { day: "2026-03-04", right: 1 }, q7: null });
+});
+
+test("the order of the options can't be worked out from what the browser knows", async () => {
+  await finish(Object.fromEntries(Array.from({ length: 39 }, (_, i) => [`q${i + 1}`, wrong])));
+  const questions = questionsOf(a, await getMistakes(a));
+  const known = questions.map(({ step }) => shuffled((getPaper(PAPER)!.steps.find(({ id }) => id === step) as { options: string[] }).options, `${learnerSeed(a)} drill ${PAPER} ${step}`));
+  expect(questions.map(({ options }) => options)).not.toEqual(known);
+  // And it is the same every time.
+  expect(questionsOf(a, await getMistakes(a))).toEqual(questions);
 });
