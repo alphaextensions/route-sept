@@ -1,6 +1,6 @@
 # Route Sept
 
-Preparation for TCF Canada, for learners of French working toward NCLC 7. Sign in by emailed link, take the initial test across four skills (about 25 minutes) or the 12-question listening test, and find the result on any device. Then follow the course: 18 modules and 72 lessons, three mock exams, a daily page and spaced review. Its first module is free; premium opens the rest, and staff give it on request, which learners send from `/pricing`. There are no payments yet. Every level it shows is an estimate. In the initial test, listening and reading get a rough level; writing and speaking get automatic tips and no score.
+Preparation for TCF Canada, for learners of French working toward NCLC 7. Sign up with an email and a password, take the initial test across four skills (about 25 minutes) or the 12-question listening test, and find the result on any device. Then follow the course: 18 modules and 72 lessons, three mock exams, a daily page and spaced review. Its first module is free; premium opens the rest, and staff give it on request, which learners send from `/pricing`. There are no payments yet. Every level it shows is an estimate. In the initial test, listening and reading get a rough level; writing and speaking get automatic tips and no score.
 
 Independent. Not affiliated with France Éducation international or the Government of Canada. Not immigration advice.
 
@@ -16,9 +16,9 @@ npm run db:start
 node scripts/with-local-env.ts npx next dev -p 3100
 ```
 
-Open http://localhost:3100. Use that port and that name: the sign-in links point there. No `.env` file is needed, because `scripts/with-local-env.ts` asks the local Supabase for its keys.
+Open http://localhost:3100. Use that port and that name: the emailed links point there. No `.env` file is needed, because `scripts/with-local-env.ts` asks the local Supabase for its keys.
 
-No mail leaves your computer. Sign-in links arrive at http://127.0.0.1:54324.
+No mail leaves your computer. Links to confirm an address, to sign in and to choose a new password arrive at http://127.0.0.1:54324.
 
 `npm run db:stop` stops the database and keeps its data. `npm run db:reset` empties it and applies the migrations again.
 
@@ -140,14 +140,30 @@ Decide the site's address first (called `https://ADDRESS` here). Sign-in works a
    Don't run `supabase config push`: it would send the local settings.
 
    The hosted project doesn't give the server access to new tables by itself, but the local one does. So every migration that adds a table or a function must `grant` what `service_role` needs, or it works here and fails online.
-3. **Email sign-in:** keep the email provider and new sign-ups on, and keep **"Confirm email" on** (it is by default). Check it before launch, and after any change to these settings. With it off, anyone who has the publishable key can register someone else's address with a password and is signed in to that account at once, without the mailbox. At the first sign-in by link with an address, the site gives the account a random password that nobody knows and ends every other session (`lib/first-sign-in.ts`); later sign-ins leave the learner's other devices signed in. It tells a learner whose account was open before. **Until your own email template is in use (step 4), this happens at every sign-in**, so a learner stays signed in on one device only: Supabase's standard link is used up before the site sees it, and what arrives doesn't prove that the mailbox is the learner's. An account keeps its address: the database refuses a change (`20261231190000_no_email_change.sql`), from the admin API and the dashboard too. That is the second line of defence, not the first: Supabase's own database address goes on taking an ended session's token until it runs out, an hour by default. The local Supabase has the setting off, only to suit the tests.
-4. **Email template** (can wait: Supabase's standard email signs people in too, but each sign-in then ends the learner's other sessions, and its link is used up as soon as anything opens it, mail scanners included): a first sign-in uses the "Confirm signup" template, later ones "Magic link". Give both the subject `Your Route Sept sign-in link` and, as the body, all of `supabase/templates/sign-in.html`.
+3. **Email and password sign-in** (Authentication → Sign In / Providers → Email). Check all of it before launch, and after any change to these settings:
+   - The **Email provider** and **new sign-ups** on. This one provider covers passwords and emailed links.
+   - **"Confirm email" on** (it is by default). With it off, anyone who has the publishable key can register someone else's address with a password and is signed in to that account at once, without the mailbox.
+   - **Minimum password length: 10**, as in `lib/password.ts`. No required kinds of characters: the site asks for length and refuses the commonest passwords, which helps more.
+   - **Leaked password protection on**, if the plan has it (Pro and above). The site then asks for another password and says why.
+   - **Secure password change on.** The site doesn't use it, but Supabase's own address for changing a password then asks an older session for a code.
+   - **Email OTP length: 10.** Each link carries a short code too, which this site never shows, and which someone could otherwise guess.
+
+   How an account is kept safe: a password that someone types at sign-up stays sealed in their own browser, and becomes the password only when the emailed link is used in that same browser. If it is used anywhere else, the account has no password, and whoever opened the link is asked to choose one. The database drops every password that didn't come this way (`20261231200000_chosen_passwords.sql`), also one that a stranger sent to Supabase's own sign-up. At the first sign-in by link every other session of the account ends (`lib/first-sign-in.ts`); later ones leave the learner's password and other devices alone. An account keeps its address: the database refuses a change (`20261231190000_no_email_change.sql`), from the admin API and the dashboard too. Supabase's own database address goes on taking an ended session's token until it runs out, an hour by default.
+4. **Email templates, all three, before anyone signs up** (Authentication → Emails). Each body is a whole file from `supabase/templates/`. Their links carry `token_hash`, which the site itself checks when the learner presses a button:
+
+   | Template | Subject | Body |
+   |---|---|---|
+   | Confirm signup | `Confirm your email for Route Sept` | `confirm.html` |
+   | Magic link | `Your Route Sept sign-in link` | `sign-in.html` |
+   | Reset password | `Choose a new password for Route Sept` | `new-password.html` |
+
+   With Supabase's standard emails people get in too, but **each sign-in by link then takes the learner's password away, asks for a new one and ends their other sessions**: that link is used up before the site sees it, by mail scanners too, and what arrives doesn't prove that the mailbox is the learner's.
 5. **Site URL:** `https://ADDRESS`, with no slash at the end.
 6. **Redirect allow list:** `https://ADDRESS/**`. Without it, sign-in forgets which page the learner came from.
-7. **Email link settings:** keep a link valid for an hour, no less: someone can use up another person's 10 links of the hour, and then the newest one in the inbox is the owner's way in. Choose how long someone must wait before asking for another. The wait is 5 seconds locally, only to suit the tests; use a longer one here, such as 60 seconds.
+7. **Email link settings** (for sign-in, confirmation and a new password alike): keep a link valid for an hour, no less: someone can use up another person's 10 links of the hour, and then the newest one in the inbox is the owner's way in. Choose how long someone must wait before asking for another. The wait is 5 seconds locally, only to suit the tests; use a longer one here, such as 60 seconds.
 8. **Email sender:** connect your own SMTP service. Supabase's built-in one is only for trying things out. Turn off link tracking there, because the link holds a one-time token and must arrive unchanged.
-9. **Rate limits:** look at the limits for sent emails, sign-ups and sign-ins, and token checks. Requests reach Supabase from our server, so a limit per IP address can be shared by all learners. A first sign-in uses two token checks, a later one one, so allow for a whole class that starts at once. Don't copy the local value of 1000. The site itself allows 10 links an hour for one address and 30 for one visitor (and 60 more that Supabase refused to send, counted by visitor only), so keep the hourly limit for sent emails well above 30, or one visitor could use it up for everyone. The site's limit doesn't cover Supabase's own sign-in address, which anyone can call with the public key.
-   **Leave CAPTCHA protection off.** The sign-in form doesn't send a CAPTCHA token yet, so turning it on in Supabase would refuse every sign-in until the form passes one.
+9. **Rate limits:** look at the limits for sent emails, sign-ups and sign-ins, and token checks. Requests reach Supabase from our server, so a limit per IP address can be shared by all learners. Signing up uses a token check and a password sign-in, or two token checks when the link is opened in another browser; a later sign-in uses one. So allow for a whole class that starts at once. Don't copy the local value of 1000. The site itself allows 10 links an hour for one address and 30 for one visitor (and 60 more that Supabase refused to send, counted by visitor only), so keep the hourly limit for sent emails well above 30, or one visitor could use it up for everyone. For passwords it allows 10 wrong ones an hour by one visitor for one address, 50 by one visitor, and 50 for one address from everywhere; after that the emailed link still works. The site's limits don't cover Supabase's own sign-in address, which anyone can call with the public key: there only Supabase's limits hold.
+   **Leave CAPTCHA protection off.** The forms don't send a CAPTCHA token yet, so turning it on in Supabase would refuse every sign-in until the form passes one.
 
 ### 2. Vercel
 
@@ -159,7 +175,7 @@ Decide the site's address first (called `https://ADDRESS` here). Sign-in works a
    |---|---|---|
    | `NEXT_PUBLIC_SUPABASE_URL` | The Supabase project's URL | No, it reaches the browser |
    | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Its publishable key, `sb_publishable_…` | No, it reaches the browser |
-   | `SUPABASE_SERVICE_ROLE_KEY` | Its secret key, `sb_secret_…` | **Yes.** It skips every access rule. Mark it sensitive. After a new one, each learner's next sign-in signs out their other devices once more |
+   | `SUPABASE_SERVICE_ROLE_KEY` | Its secret key, `sb_secret_…` | **Yes.** It skips every access rule. Mark it sensitive. After a new one, passwords go on working, but each learner's next sign-in **by link** signs out their other devices and asks for a new password once more |
    | `SITE_URL` | `https://ADDRESS` of that environment, the same as Supabase's site URL | No |
 
    The two key variables have the names of Supabase's older `anon` and `service_role` keys. Don't use those: they are being retired in early 2027.
@@ -175,7 +191,7 @@ Search engines are kept out by `app/robots.ts` and by `robots` in `app/layout.ts
 
 Use a real iPhone (Safari), a real Android phone (Chrome) and a laptop. Deployment protection asks for a Vercel sign-in on each one first.
 
-1. On the iPhone, sign in with the emailed link and start the listening test.
+1. On the iPhone, create an account. Let it save a password, and open the emailed link: if the mail app opens it in a browser of its own, the site must ask for a password again. Then sign out, sign in with the saved password, and start the listening test.
 2. While a recording plays, lock the phone. Try pause, play, back and skip on the lock screen. Pausing and carrying on is fine; the recording must never go back or start again.
 3. Unlock it. The clock must show the real time left, and the question must appear once the recording ends.
 4. Finish the test and note the result.
