@@ -2,7 +2,8 @@ import { AuthApiError } from "@supabase/supabase-js";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { passwordMark } from "@/lib/chosen-password";
 import { evenly } from "@/lib/evenly";
-import { openSignUp, sealSignUp } from "@/lib/sign-up-cookie";
+import { signUpIn } from "@/lib/password-path";
+import { openSignUp } from "@/lib/sign-up-cookie";
 import { sendPasswordLink } from "../forgot-password/actions";
 import { signUp } from "../sign-up/actions";
 import { sendLink, signIn } from "./actions";
@@ -25,8 +26,8 @@ vi.mock("next/navigation", () => ({ redirect: (path: string) => { throw new Erro
 // The pace is tested in lib/evenly.test.ts.
 vi.mock("@/lib/evenly", () => ({ evenly: vi.fn((work: () => unknown) => work()) }));
 
-const limits = vi.hoisted(() => ({ mayAskForLink: vi.fn(), countAsRefused: vi.fn(), takePasswordTry: vi.fn(), forgetPasswordTry: vi.fn() }));
-const { mayAskForLink, countAsRefused, takePasswordTry, forgetPasswordTry } = limits;
+const limits = vi.hoisted(() => ({ takeLink: vi.fn(), takePasswordTry: vi.fn(), forgetPasswordTry: vi.fn() }));
+const { takeLink, takePasswordTry, forgetPasswordTry } = limits;
 vi.mock("@/lib/sign-in-limit", () => limits);
 vi.mock("next/headers", () => ({ headers: async () => new Headers(), cookies: async () => jar }));
 
@@ -47,8 +48,7 @@ beforeEach(() => {
   jar.set.mockReset();
   vi.mocked(evenly).mockClear();
   vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "key");
-  mayAskForLink.mockReset().mockResolvedValue(true);
-  countAsRefused.mockReset().mockResolvedValue(undefined);
+  takeLink.mockReset().mockResolvedValue("ok");
   logged = vi.spyOn(console, "error").mockImplementation(() => {});
   vi.stubEnv("SITE_URL", "http://localhost:3100");
   vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "http://127.0.0.1:54321");
@@ -59,15 +59,18 @@ afterEach(() => {
   vi.unstubAllEnvs();
 });
 
-test("asking too often gets a plain message", async () => {
+test("what Supabase says about asking too often stays in the log: it says so only for an address with an account", async () => {
   signInWithOtp.mockResolvedValue({ error: new AuthApiError("wait", 429, "over_email_send_rate_limit") });
-  await expect(send()).resolves.toEqual({
-    email,
-    error: "Too many links have been requested. Please wait a few minutes, then try again.",
-  });
+  await expect(send()).resolves.toEqual({ email, sent: true });
   expect(logged.mock.calls).toEqual([["Sign-in link not sent:", "over_email_send_rate_limit"]]);
-  // It wasn't sent, so what was counted, by the same visitor at the same moment, counts as refused.
-  expect(countAsRefused.mock.calls).toEqual([mayAskForLink.mock.calls[0]]);
+});
+
+test("a second link within the wait is not sent, whatever it was for", async () => {
+  takeLink.mockResolvedValue("wait");
+  const answer = { email, error: expect.stringMatching(/asked for a moment ago.*wait a minute/) };
+  for (const ask of [send, create, forgot]) await expect(ask()).resolves.toEqual(answer);
+  expect(signInWithOtp).not.toHaveBeenCalled();
+  expect(later).toEqual([]);
 });
 
 test("another failure is logged by status, without the address", async () => {
@@ -77,22 +80,16 @@ test("another failure is logged by status, without the address", async () => {
 });
 
 test("past the limit nothing is sent, and the message says what to do", async () => {
-  mayAskForLink.mockResolvedValue(false);
+  takeLink.mockResolvedValue("too many");
   await expect(send()).resolves.toEqual({ email, error: expect.stringMatching(/newest link in your inbox.*try again in an hour/) });
   expect(signInWithOtp).not.toHaveBeenCalled();
 });
 
 test("when the limit can't be checked nothing is sent, and the fault is logged by its code only", async () => {
-  mayAskForLink.mockRejectedValue(Object.assign(new Error(email), { code: "57014" }));
+  takeLink.mockRejectedValue(Object.assign(new Error(email), { code: "57014" }));
   await expect(send()).resolves.toMatchObject({ error: expect.stringContaining("try again in a moment") });
   expect(signInWithOtp).not.toHaveBeenCalled();
   expect(logged.mock.calls).toEqual([["Sign-in link not sent:", "57014"]]);
-});
-
-test("a link that was sent stays counted", async () => {
-  signInWithOtp.mockResolvedValue({ error: null });
-  await expect(send()).resolves.toEqual({ email, sent: true });
-  expect(countAsRefused).not.toHaveBeenCalled();
 });
 
 const password = "violet-tram-orage-42";
@@ -158,10 +155,12 @@ test("an empty password and a bad address are told at their field, and never che
 
 test("signing up mails a link and leaves the password sealed in this browser; Supabase gets none", async () => {
   await expect(create()).resolves.toEqual({ email, sent: true });
-  expect(signInWithOtp.mock.calls).toEqual([[{ email, options: { emailRedirectTo: callbackTo("/progress") } }]]);
-  const [name, value, options] = jar.set.mock.calls[0];
+  const link = new URL(signInWithOtp.mock.calls[0][0].options.emailRedirectTo);
+  const { id } = signUpIn(link.searchParams.get("next")!)!;
+  expect(signInWithOtp.mock.calls).toEqual([[{ email, options: { emailRedirectTo: callbackTo(`/account/password?next=%2Fprogress&sign-up=${id}`) } }]]);
+  const [name, value, options] = jar.set.mock.calls.at(-1)!;
   expect([name, options.httpOnly, options.path]).toEqual(["sign-up", true, "/auth/confirm"]);
-  expect(openSignUp(value, email)).toBe(password);
+  expect(openSignUp(value, email, id)).toBe(password);
   expect(value).not.toContain("violet");
   expect(vi.mocked(evenly)).toHaveBeenCalledOnce();
 });
@@ -176,16 +175,17 @@ test("a password that is refused is never sent back, and no link is mailed", asy
   expect(jar.set).not.toHaveBeenCalled();
 });
 
-test("when the link wasn't sent, no password waits for it", async () => {
-  signInWithOtp.mockResolvedValue({ error: new AuthApiError("wait", 429, "over_email_send_rate_limit") });
-  await expect(create()).resolves.toMatchObject({ error: expect.stringContaining("Too many links") });
-  expect(jar.set).not.toHaveBeenCalled();
+const takenBack = [["sign-up", "", expect.objectContaining({ path: "/auth/confirm", maxAge: 0 })]];
+
+test("when the link wasn't sent, no password waits for it, nor one from an earlier try", async () => {
+  signInWithOtp.mockResolvedValue({ error: new AuthApiError("boom", 500, "unexpected_failure") });
+  await expect(create()).resolves.toMatchObject({ error: expect.stringContaining("try again in a moment") });
+  expect(jar.set.mock.calls).toEqual(takenBack);
 });
 
-test("asking for a plain link takes back a password that still waits in this browser", async () => {
-  expect(sealSignUp(email, password)).not.toBe("");
-  await send();
-  expect(jar.set.mock.calls).toEqual([["sign-up", "", expect.objectContaining({ path: "/auth/confirm", maxAge: 0 })]]);
+test.each([["a plain link", () => send()], ["a link for a forgotten password", () => forgot()]])("asking for %s takes back a password that still waits in this browser", async (_, ask) => {
+  await expect(ask()).resolves.toEqual({ email, sent: true });
+  expect(jar.set.mock.calls).toEqual(takenBack);
 });
 
 test("a forgotten password: the answer comes before Supabase is asked, so nothing tells whether there is an account", async () => {
@@ -195,12 +195,11 @@ test("a forgotten password: the answer comes before Supabase is asked, so nothin
   expect(later).toHaveLength(1);
   await later[0]();
   expect(resetPasswordForEmail.mock.calls).toEqual([[email, { redirectTo: callbackTo("/account/password?next=%2Fprogress") }]]);
-  expect(countAsRefused).toHaveBeenCalledOnce();
   expect(logged.mock.calls).toEqual([["Sign-in link not sent:", "over_email_send_rate_limit"]]);
 });
 
 test("links for a forgotten password share the limit of the others", async () => {
-  mayAskForLink.mockResolvedValue(false);
+  takeLink.mockResolvedValue("too many");
   await expect(forgot()).resolves.toEqual({ email, error: expect.stringContaining("in the last hour") });
   expect(later).toEqual([]);
   await expect(forgot({ email: "learner" })).resolves.toMatchObject({ field: "email" });

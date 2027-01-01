@@ -13,7 +13,8 @@ vi.mock("@/lib/supabase/server", () => ({ createClient: async () => ({ auth: { v
 const updateUserById = vi.fn();
 const endOthers = vi.fn();
 const generateLink = vi.fn();
-vi.mock("@/lib/supabase/admin", () => ({ createAdminClient: () => ({ auth: { admin: { updateUserById, signOut: endOthers, generateLink } } }) }));
+const rpc = vi.fn();
+vi.mock("@/lib/supabase/admin", () => ({ createAdminClient: () => ({ rpc, from: () => ({ delete: () => ({ eq: async () => ({ error: null }) }) }), auth: { admin: { updateUserById, signOut: endOthers, generateLink } } }) }));
 
 const jar = { get: vi.fn(), set: vi.fn() };
 vi.mock("next/headers", () => ({ cookies: async () => jar }));
@@ -50,6 +51,7 @@ beforeEach(() => {
   endOthers.mockReset().mockResolvedValue({ error: null });
   generateLink.mockReset().mockResolvedValue({ data: { properties: { hashed_token: "another" } }, error: null });
   signInWithPassword.mockReset().mockResolvedValue(session("new password", known, "password"));
+  rpc.mockReset().mockResolvedValue({ data: null, error: null });
   jar.get.mockReset();
   jar.set.mockReset();
   signOut.mockReset().mockResolvedValue({ error: null });
@@ -231,9 +233,15 @@ test.each([
 
 test("a sign-in that can't be recorded goes on, and the next one does it again", async () => {
   first();
-  updateUserById.mockResolvedValueOnce({ error: null }).mockResolvedValueOnce({ error: new AuthApiError("boom", 500, "unexpected_failure") });
+  const boom = { error: new AuthApiError("boom", 500, "unexpected_failure") };
+  updateUserById.mockResolvedValueOnce({ error: null }).mockResolvedValueOnce(boom).mockResolvedValueOnce(boom);
   expect(await location(post())).toBe(ask);
   expect(logged.mock.calls).toEqual([["The first sign-in could not be recorded:", "unexpected_failure"]]);
+  // A second try is enough.
+  logged.mockClear();
+  updateUserById.mockReset().mockResolvedValueOnce({ error: null }).mockResolvedValueOnce(boom).mockResolvedValue({ error: null });
+  await post();
+  expect(logged).not.toHaveBeenCalled();
 });
 
 test.each(["password", "anonymous"])("a session opened by %s, not by an emailed link, is refused and doesn't count as the first", async (method) => {
@@ -271,15 +279,20 @@ test("a link for a new password is checked as one, and leads to the page where i
 
 /** This browser signed up a moment ago, with this address. */
 const password = "violet-tram-orage-42";
-const signedUpHere = (email = "A@example.test") => jar.get.mockImplementation((name: string) => (name === "sign-up" ? { value: sealSignUp(email, password) } : undefined));
-const noted = ["u1", { app_metadata: { password_for: passwordMark("a@example.test") } }];
+const signUpLink = `${ask}&sign-up=one`;
+const byLink = { token_hash: "secret-token", from: `${site}/auth/callback?next=${encodeURIComponent(signUpLink)}` };
+const signUpWays = [["our link", byLink], ["Supabase's standard link", { ...standard, next: signUpLink }]] as const;
+const signedUpHere = (email = "A@example.test", id = "one") => jar.get.mockImplementation((name: string) => (name === "sign-up" ? { value: sealSignUp(email, id, password) } : undefined));
+const noted = [["note_password", { p_user: "u1" }]];
 
-test.each(ways)("in the browser that signed up, %s keeps the password chosen there, ends the other sessions, and asks for nothing", async (_, body) => {
+test.each(signUpWays)("in the browser that signed up, %s keeps the password chosen there, ends the other sessions, and asks for nothing", async (_, body) => {
   first();
   signedUpHere();
   expect(await location(post(sameOrigin, body))).toBe("/progress?tab=2");
-  // The note comes first, or the database drops the password. Supabase's own link still proves nothing, so it is not recorded.
-  expect(updateUserById.mock.calls).toEqual([noted, ["u1", { password }], ...(body ? [] : [recorded])]);
+  // The database lets it through only after this.
+  expect(rpc.mock.calls).toEqual(noted);
+  // Supabase's own link still proves nothing, so it is not recorded.
+  expect(updateUserById.mock.calls).toEqual([["u1", { password }], ...("access_token" in body ? [] : [recorded])]);
   expect(signInWithPassword.mock.calls).toEqual([[{ email: "a@example.test", password }]]);
   expect(endOthers.mock.calls).toEqual([[session("new password", {}, "password").data.session.access_token, "others"]]);
   // It is for one use.
@@ -290,14 +303,14 @@ test("the password chosen at sign-up also replaces the one of an account that wa
   const dates = { email_confirmed_at: "2026-12-01T12:00:00Z", last_sign_in_at: "2026-12-31T12:00:00Z" };
   verifyOtp.mockResolvedValue(session("link", { ...known, password_for: passwordMark("a@example.test") }, "otp", dates));
   signedUpHere();
-  expect(await location(post())).toBe("/auth/signed-out-elsewhere?next=%2Fprogress%3Ftab%3D2");
-  expect(updateUserById.mock.calls).toEqual([noted, ["u1", { password }]]);
+  expect(await location(post(sameOrigin, byLink))).toBe("/auth/signed-out-elsewhere?next=%2Fprogress%3Ftab%3D2");
+  expect(updateUserById.mock.calls).toEqual([["u1", { password }]]);
 });
 
 test("a password chosen for another address in this browser is not used", async () => {
   first();
   signedUpHere("attacker@example.test");
-  expect(await location(post())).toBe(ask);
+  expect(await location(post(sameOrigin, byLink))).toBe(signUpLink);
   expect(updateUserById.mock.calls).toEqual([random, recorded]);
   expect(jar.set).not.toHaveBeenCalled();
 });
@@ -306,27 +319,42 @@ test("a password that Supabase knows from a leak is not used: another one is ask
   const weak = { error: new AuthApiError("leaked", 422, "weak_password") };
   first();
   signedUpHere();
-  updateUserById.mockResolvedValueOnce({ error: null }).mockResolvedValueOnce(weak);
-  expect(await location(post())).toBe(`${ask}&weak=1`);
-  expect(updateUserById.mock.calls).toEqual([noted, ["u1", { password }], ["u1", { app_metadata: { password_for: null } }], random, recorded]);
+  updateUserById.mockResolvedValueOnce(weak);
+  expect(await location(post(sameOrigin, byLink))).toBe(`${signUpLink}&weak=1`);
+  expect(updateUserById.mock.calls).toEqual([["u1", { password }], random, recorded]);
   // One that was safe keeps the password it had.
-  updateUserById.mockClear().mockResolvedValueOnce({ error: null }).mockResolvedValueOnce(weak);
+  updateUserById.mockClear().mockResolvedValueOnce(weak);
   verifyOtp.mockResolvedValue(session("link", { ...known, password_for: passwordMark("a@example.test") }));
-  expect(await location(post())).toBe(`${ask}&weak=1`);
-  expect(updateUserById.mock.calls).toEqual([noted, ["u1", { password }]]);
+  expect(await location(post(sameOrigin, byLink))).toBe(`${signUpLink}&weak=1`);
+  expect(updateUserById.mock.calls).toEqual([["u1", { password }]]);
 });
 
 test.each([
-  ["the note can't be made", () => updateUserById.mockResolvedValue({ error: new AuthApiError("boom", 500, "unexpected_failure") })],
-  ["the password can't be set", () => updateUserById.mockResolvedValueOnce({ error: null }).mockResolvedValueOnce({ error: new AuthApiError("boom", 500, "unexpected_failure") })],
+  ["the database doesn't answer", () => rpc.mockResolvedValue({ data: null, error: { code: "57014" } })],
+  ["the password can't be set", () => updateUserById.mockResolvedValueOnce({ error: new AuthApiError("boom", 500, "unexpected_failure") })],
   ["the new password doesn't sign in", () => signInWithPassword.mockResolvedValue({ data: {}, error: new AuthApiError("boom", 500, "unexpected_failure") })],
   ["ending the others fails", () => endOthers.mockResolvedValue({ error: new AuthApiError("boom", 500, "unexpected_failure") })],
 ])("with a password from sign-up, nobody is signed in and nothing is recorded when %s", async (_, fail) => {
   first();
   signedUpHere();
   fail();
-  expect(await location(post())).toBe(expired);
+  expect(await location(post(sameOrigin, byLink))).toBe(`/sign-in?expired=1&next=${encodeURIComponent(signUpLink)}`);
   expect(signOut.mock.calls).toEqual([[{ scope: "local" }]]);
   expect(updateUserById).not.toHaveBeenCalledWith(...recorded);
   expect(JSON.stringify(logged.mock.calls)).not.toContain(password);
+});
+
+test.each([
+  ["a link for a forgotten password", { ...byLink, type: "recovery" }, signUpLink],
+  ["a plain link", { token_hash: "secret-token", from }, "/progress?tab=2"],
+  ["the link of another sign-up, as of a stranger whose cookie was put here", { ...byLink, from: byLink.from.replace("one", "two") }, signUpLink.replace("one", "two")],
+])("%s never uses the password that waits from a sign-up", async (_, body, to) => {
+  signedUpHere();
+  expect(await location(post(sameOrigin, body))).toBe(to);
+  for (const call of [rpc, updateUserById, endOthers, signInWithPassword]) expect(call).not.toHaveBeenCalled();
+});
+
+test("a learner with an account who signs up and opens the link elsewhere is asked for a password there", async () => {
+  expect(await location(post(sameOrigin, byLink))).toBe(signUpLink);
+  expect(updateUserById).not.toHaveBeenCalled();
 });

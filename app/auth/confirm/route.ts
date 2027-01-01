@@ -4,8 +4,8 @@ import { isFreshFromLink } from "@/lib/chosen-password";
 import { env } from "@/lib/env";
 import { afterLink } from "@/lib/first-sign-in";
 import { nextFromLink, safeNext } from "@/lib/next-path";
-import { choosePath } from "@/lib/password-path";
-import { openSignUp, SIGN_UP_COOKIE, signUpCookieOptions } from "@/lib/sign-up-cookie";
+import { choosePath, signUpIn } from "@/lib/password-path";
+import { forgetSignUp, openSignUp, SIGN_UP_COOKIE } from "@/lib/sign-up-cookie";
 import { createClient } from "@/lib/supabase/server";
 
 /** A redirect that nothing on the way may cache: it can carry the session cookie. */
@@ -23,18 +23,22 @@ function fromThisSite(headers: Headers): boolean {
 }
 
 /**
- * `verified`: this request has just spent an emailed link, and Supabase gave this session for it. Goes on to `next` with this session,
+ * `verified`: this request has just spent an emailed link, and Supabase gave this session for it. Goes on to where the `link` leads with this session,
  * by way of the page that asks for a password when the account has none that is surely the learner's. Signs the session out again
- * when it can't be made safe. The link is spent by then, so it takes a new one.
+ * when it can't be made safe. The link is spent by then, so it takes a new one. `isReset`: it is for a forgotten password, so none that
+ * waits from a sign-up is used.
  */
-async function goOn(supabase: Awaited<ReturnType<typeof createClient>>, session: Session | null, verified: boolean, next: string, expired: string): Promise<Response> {
+async function goOn(supabase: Awaited<ReturnType<typeof createClient>>, session: Session | null, verified: boolean, link: string, expired: string, isReset = false): Promise<Response> {
   const store = await cookies();
-  const chosen = openSignUp(store.get(SIGN_UP_COOKIE)?.value, session?.user.email ?? "");
+  const signUp = isReset ? null : signUpIn(link);
+  const chosen = signUp && openSignUp(store.get(SIGN_UP_COOKIE)?.value, session?.user.email ?? "", signUp.id);
   // It is for one use.
-  if (chosen !== null) store.set(SIGN_UP_COOKIE, "", { ...signUpCookieOptions, maxAge: 0 });
+  if (chosen !== null) forgetSignUp(store);
+  // With the password set, there is nothing left to do on the page that asks for one.
+  const next = signUp && chosen !== null ? signUp.next : link;
   const outcome = session ? await afterLink(supabase, session, verified, chosen) : { fault: "no session" };
   if (outcome.fault === null) {
-    if (outcome.password === "asked" || outcome.password === "weak") return sendTo(choosePath(next, { weak: outcome.password === "weak", ended: outcome.ended }));
+    if (outcome.password === "asked" || outcome.password === "weak") return sendTo(choosePath(link, { weak: outcome.password === "weak", ended: outcome.ended }));
     // The page that says so leads on to `next`.
     return sendTo(outcome.ended ? `/auth/signed-out-elsewhere?next=${encodeURIComponent(next)}` : next);
   }
@@ -86,7 +90,7 @@ export async function POST(request: Request) {
 
   const supabase = await createClient();
   const { data, error } = await supabase.auth.verifyOtp({ type, token_hash: tokenHash });
-  if (!error) return goOn(supabase, data.session, true, next, expired);
+  if (!error) return goOn(supabase, data.session, true, next, expired, type === "recovery");
   if (error.code === "otp_expired") return sendTo(expired);
 
   // Something else went wrong, so the link may still be good: offer the button again.

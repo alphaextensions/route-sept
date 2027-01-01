@@ -8,21 +8,18 @@ import { evenly } from "@/lib/evenly";
 import { logFault } from "@/lib/log";
 import { safeNext } from "@/lib/next-path";
 import { passwordIn } from "@/lib/password";
-import { SIGN_UP_COOKIE, signUpCookieOptions } from "@/lib/sign-up-cookie";
+import { forgetSignUp } from "@/lib/sign-up-cookie";
 import { createClient } from "@/lib/supabase/server";
 
 /** `field`: where the error belongs. Without one it is about the whole form. A password is never sent back. */
 export type SignInState = { email: string; sent?: true; error?: string; field?: "email" | "password" };
-
-/** Takes back a password that was chosen at sign-up in this browser and still waits for its link: this way in doesn't mean it. */
-const forgetSignUp = async () => void (await cookies()).set(SIGN_UP_COOKIE, "", { ...signUpCookieOptions, maxAge: 0 });
 
 export async function sendLink(_previous: SignInState, form: FormData): Promise<SignInState> {
   const { email, valid } = emailIn(form);
   if (!valid) return { email, error: NO_EMAIL, field: "email" };
   const error = await mailLink(email, safeNext(String(form.get("next") ?? "")));
   if (error) return { email, error };
-  await forgetSignUp();
+  forgetSignUp(await cookies());
   return { email, sent: true };
 }
 
@@ -51,6 +48,6 @@ export async function signIn(previous: SignInState, form: FormData): Promise<Sig
     logFault("Password not checked:", error);
     return { email, error: "We couldn’t sign you in just now. Please try again in a moment." };
   }
-  await forgetSignUp();
+  forgetSignUp(await cookies());
   redirect(safeNext(String(form.get("next") ?? "")));
 }

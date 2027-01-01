@@ -61,7 +61,7 @@ test("someone signs up with another person's address: their password never works
   // The victim opens the mail that they never asked for, or a scanner does.
   await pressLink(victim, await emailedLink(victim, email));
   await expect(heading(victim, "Choose a password")).toBeVisible();
-  await expect(main(victim)).toContainText("That was in another browser, where anyone could have typed your address");
+  await expect(main(victim)).toContainText("it counts only when our link is opened in the same browser within an hour");
   await enterPassword(attacker, email, theirs);
   await expect(main(attacker).getByRole("alert")).toContainText("don’t go together");
   expect(await isIn(attacker)).toBe(false);
@@ -162,7 +162,7 @@ test("a learner who always used links chooses a password from the account page",
 
 test("sign-up, sign-in and the forgotten password answer the same with and without an account", async ({ page }) => {
   test.slow();
-  const known = newEmail();
+  const [known, unknown] = [newEmail(), newEmail()];
   await join(page, known, newPassword());
   await page.context().clearCookies();
   await betweenMails(page);
@@ -177,14 +177,61 @@ test("sign-up, sign-in and the forgotten password answer the same with and witho
     return { text: await main(page).innerText(), took: Date.now() - start };
   };
   for (const [path, press, password] of [
-    ["/sign-in", "Sign in", "not-the-password-1"], ["/sign-up", "Create my account", newPassword()], ["/forgot-password", "Email me a link", undefined],
-    // Once more at once, which Supabase refuses for an account only.
-    ["/forgot-password", "Email me a link", undefined],
+    ["/sign-in", "Sign in", "not-the-password-1"], ["/forgot-password", "Email me a link", undefined],
+    // Each of these at once, which Supabase itself refuses for an account only.
+    ["/sign-in", "Email me a sign-in link instead", undefined], ["/forgot-password", "Email me a link", undefined], ["/sign-up", "Create my account", newPassword()],
   ] as const) {
-    const [one, other] = [await answer(path, press, known, password), await answer(path, press, newEmail(), password)];
+    const [one, other] = [await answer(path, press, known, password), await answer(path, press, unknown, password)];
     expect(one.text, path).toBe(other.text);
     expect(Math.abs(one.took - other.took), path).toBeLessThan(450);
   }
+});
+
+test("a link for a forgotten password asks for a new one, also after an unfinished sign-up in the same browser", async ({ page }) => {
+  test.slow();
+  const [email, first, typed, second] = [newEmail(), newPassword(), newPassword(), newPassword()];
+  await join(page, email, first);
+  await page.context().clearCookies();
+  await betweenMails(page);
+  await signUp(page, email, typed);
+  await betweenMails(page);
+  await page.goto("/forgot-password?next=%2Fprogress");
+  await page.getByLabel("Email").fill(email);
+  await button(page, "Email me a link").click();
+  await expect(heading(page, "Check your email")).toBeVisible();
+  let link = "";
+  await expect.poll(async () => (link = await emailedLink(page, email))).toContain("type=recovery");
+  await pressLink(page, link);
+  await expect(heading(page, "Choose a new password")).toBeVisible();
+  await expect(page.getByLabel("Current password")).toHaveCount(0);
+  await page.getByLabel("New password").fill(second);
+  await button(page, "Save my password").click();
+  await expect(page).toHaveURL("/progress");
+  await enterPassword(page, email, typed);
+  await expect(main(page).getByRole("alert")).toContainText("don’t go together");
+  // It is about what was sent, so it goes once that is changed.
+  await page.getByLabel("Password").fill(second);
+  await expect(main(page).getByRole("alert")).toHaveCount(0);
+  await button(page, "Sign in").click();
+  await expect(page).toHaveURL("/progress");
+});
+
+test("a learner who always used links signs up with a password, opens the link on the phone, and is asked for one there", async ({ page }) => {
+  test.slow();
+  const [email, password] = [newEmail(), newPassword()];
+  await signIn(page, email);
+  await betweenMails(page);
+  await signUp(page, email, newPassword(), "/progress");
+  const phone = await elsewhere(page);
+  await pressLink(phone, await emailedLink(phone, email));
+  await expect(heading(phone, "Choose a password")).toBeVisible();
+  await expect(main(phone)).toContainText("The password typed at sign-up isn’t used");
+  await phone.getByLabel("New password").fill(password);
+  await button(phone, "Save my password").click();
+  await expect(phone).toHaveURL("/progress");
+  await enterPassword(page, email, password);
+  await expect(page).toHaveURL("/progress");
+  await phone.context().close();
 });
 
 test("after ten wrong passwords here the right one is refused too, and a link still signs in", async ({ page }) => {

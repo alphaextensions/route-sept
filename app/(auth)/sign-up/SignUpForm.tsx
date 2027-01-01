@@ -21,7 +21,7 @@ export function SignUpForm({ next }: { next: string }) {
         <p>If that address can receive mail, a link is on its way. Open it within an hour to confirm the address and go on.</p>
         <p>
           <strong>Open it in this browser</strong> and your password is set. In another browser, or on another device, the link works too, but
-          we ask you to choose your password again there, because we can’t tell who chose the first one.
+          we ask you to choose your password again there, because we can’t tell who typed the first one.
         </p>
       </Sent>
     );

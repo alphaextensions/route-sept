@@ -24,6 +24,12 @@ test("more than Supabase can take is refused, not cut short", () => {
   expect(passwordProblem("é".repeat(5) + "ç-ùà 7 ".repeat(7), email)).toMatch(/too long/);
 });
 
+test("a huge text is refused before it is taken apart", () => {
+  const start = performance.now();
+  expect(passwordProblem("a b".repeat(1_000_000), email)).toMatch(/too long/);
+  expect(performance.now() - start).toBeLessThan(50);
+});
+
 test.each([
   "password123", "Password123!", "P@ssw0rd2026", "motdepasse1", "MotDePasse!!", "azertyuiop", "qwertyuiop", "qwerty123456", "azerty12345", "1234567890", "0123456789",
   "9876543210", "abcdefghij", "aaaaaaaaaaaa", "abcabcabcabc", "1212121212", "passwordpassword", "iloveyou2026", "jetaime1234", "routesept2027", "tcfcanada2027",

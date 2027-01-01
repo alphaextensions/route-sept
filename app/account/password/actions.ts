@@ -1,6 +1,6 @@
 "use server";
 
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { OTHER_ACCOUNT } from "@/lib/account/settings";
 import { requireUser, verifiedUser } from "@/lib/auth";
@@ -9,6 +9,7 @@ import { mailPasswordLink } from "@/lib/emailed-link";
 import { logFault } from "@/lib/log";
 import { passwordIn, passwordProblem } from "@/lib/password";
 import { nextAfterPassword } from "@/lib/password-path";
+import { forgetSignUp } from "@/lib/sign-up-cookie";
 import { createClient } from "@/lib/supabase/server";
 
 /** `field`: where the error belongs. Without one it is about the whole form. */
@@ -57,5 +58,7 @@ export async function mailMeALink(_previous: PasswordState, form: FormData): Pro
   const user = await requireUser();
   if (form.get("learner") !== user.id) return { error: OTHER_ACCOUNT };
   const error = await mailPasswordLink(user.email, nextAfterPassword(form.get("next") ?? undefined));
+  // A password from an unfinished sign-up is not what this link is for.
+  forgetSignUp(await cookies());
   return error ? { error } : { sent: true };
 }

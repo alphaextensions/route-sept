@@ -4,15 +4,15 @@ import { passwordMark } from "@/lib/chosen-password";
 import { choosePassword, mailMeALink } from "./actions";
 
 const mocks = vi.hoisted(() => ({
-  user: vi.fn(), getSession: vi.fn(), signInWithPassword: vi.fn(), updateUserById: vi.fn(), signOutOthers: vi.fn(), check: vi.fn(), mailPasswordLink: vi.fn(), take: vi.fn(), forget: vi.fn(),
+  user: vi.fn(), getSession: vi.fn(), signInWithPassword: vi.fn(), updateUserById: vi.fn(), signOutOthers: vi.fn(), check: vi.fn(), mailPasswordLink: vi.fn(), take: vi.fn(), forget: vi.fn(), rpc: vi.fn(), dropNote: vi.fn(), cookie: vi.fn(),
 }));
 vi.mock("@/lib/auth", () => ({ requireUser: mocks.user, verifiedUser: mocks.user }));
 vi.mock("@/lib/supabase/server", () => ({ createClient: async () => ({ auth: { getSession: mocks.getSession, signInWithPassword: mocks.signInWithPassword } }) }));
-vi.mock("@/lib/supabase/admin", () => ({ createAdminClient: () => ({ auth: { admin: { updateUserById: mocks.updateUserById, signOut: mocks.signOutOthers } } }) }));
+vi.mock("@/lib/supabase/admin", () => ({ createAdminClient: () => ({ rpc: mocks.rpc, from: () => ({ delete: () => ({ eq: mocks.dropNote }) }), auth: { admin: { updateUserById: mocks.updateUserById, signOut: mocks.signOutOthers } } }) }));
 vi.mock("@supabase/supabase-js", async (original) => ({ ...(await original<typeof import("@supabase/supabase-js")>()), createClient: () => ({ auth: { signInWithPassword: mocks.check } }) }));
 vi.mock("@/lib/sign-in-limit", () => ({ takePasswordTry: mocks.take, forgetPasswordTry: mocks.forget }));
 vi.mock("@/lib/emailed-link", () => ({ mailPasswordLink: mocks.mailPasswordLink }));
-vi.mock("next/headers", () => ({ headers: async () => new Headers() }));
+vi.mock("next/headers", () => ({ headers: async () => new Headers(), cookies: async () => ({ set: mocks.cookie }) }));
 vi.mock("next/navigation", () => ({ redirect: (path: string) => { throw new Error(`redirect ${path}`); } }));
 
 const [email, password, current] = ["a@example.test", "violet-tram-orage-42", "older-tram-orage-41"];
@@ -26,13 +26,14 @@ const choose = (fields: Record<string, string> = {}) => {
   for (const [name, value] of Object.entries({ learner: "u1", password, ...fields })) form.set(name, value);
   return choosePassword({}, form);
 };
-const saved = [["u1", { app_metadata: has }], ["u1", { password }]];
+const saved = [["u1", { password }]];
 
 let logged: ReturnType<typeof vi.spyOn>;
 beforeEach(() => {
   for (const mock of Object.values(mocks)) mock.mockReset();
   mocks.user.mockResolvedValue({ id: "u1", email, app_metadata: has });
   mocks.updateUserById.mockResolvedValue({ error: null });
+  mocks.rpc.mockResolvedValue({ data: null, error: null });
   mocks.signOutOthers.mockResolvedValue({ error: null });
   mocks.signInWithPassword.mockResolvedValue({ data: { session: { access_token: "new" } }, error: null });
   mocks.check.mockResolvedValue({ data: { user: { email, app_metadata: has }, session: {} }, error: null });
@@ -50,6 +51,7 @@ afterEach(() => {
 test("with the current password the new one is saved, and every other session ends", async () => {
   await expect(choose({ current })).rejects.toThrow("redirect /account?password=saved#sign-in");
   expect(mocks.check.mock.calls).toEqual([[{ email, password: current }]]);
+  expect(mocks.rpc.mock.calls).toEqual([["note_password", { p_user: "u1" }]]);
   expect(mocks.updateUserById.mock.calls).toEqual(saved);
   expect(mocks.signOutOthers.mock.calls).toEqual([["new", "others"]]);
   expect(mocks.forget).toHaveBeenCalledOnce();
@@ -88,9 +90,11 @@ test("a password that can't be used is refused before the current one is looked 
 });
 
 test("one that Supabase knows from a leak is refused; the old one stays", async () => {
-  mocks.updateUserById.mockResolvedValueOnce({ error: null }).mockResolvedValueOnce({ error: new AuthApiError("leaked", 422, "weak_password") });
+  mocks.updateUserById.mockResolvedValueOnce({ error: new AuthApiError("leaked", 422, "weak_password") });
   await expect(choose({ current })).resolves.toEqual({ error: expect.stringContaining("known from a leak"), field: "password" });
   expect(mocks.updateUserById.mock.calls).toEqual(saved);
+  // Nothing else may use the leave that was given for it.
+  expect(mocks.dropNote.mock.calls).toEqual([["user_id", "u1"]]);
 });
 
 test("another account in the meantime, or a fault, is told without the password in the log", async () => {
@@ -107,6 +111,14 @@ test("a learner asks for a link to their own address only", async () => {
   form.set("email", "other@example.test");
   await expect(mailMeALink({}, form)).resolves.toEqual({ sent: true });
   expect(mocks.mailPasswordLink.mock.calls).toEqual([[email, null]]);
+  // One that waits from an unfinished sign-up is not what this link is for.
+  expect(mocks.cookie.mock.calls).toEqual([["sign-up", "", expect.objectContaining({ maxAge: 0 })]]);
   form.set("learner", "u2");
   await expect(mailMeALink({}, form)).resolves.toMatchObject({ error: expect.stringContaining("Another account") });
+});
+
+test("when another password got in between, it is taken away again and nothing is called saved", async () => {
+  mocks.signInWithPassword.mockResolvedValue({ data: {}, error: new AuthApiError("no", 400, "invalid_credentials") });
+  await expect(choose({ current })).resolves.toMatchObject({ error: expect.stringContaining("went wrong") });
+  expect(mocks.updateUserById.mock.calls).toEqual([...saved, ["u1", { app_metadata: { password_for: null } }]]);
 });

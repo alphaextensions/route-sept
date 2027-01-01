@@ -32,8 +32,11 @@ export default async function PasswordPage({ searchParams }: PageProps<"/account
         {has || !fresh ? "" : "Next time you can sign in with it, without waiting for an email. "}
         It is for your account with <strong>{email}</strong>.
       </p>
-      {!has && fresh && query.weak === undefined && (
-        <p className="text-muted">Did you choose one when you signed up? That was in another browser, where anyone could have typed your address, so we don’t use it.</p>
+      {query["sign-up"] !== undefined && query.weak === undefined && (
+        <p className="text-muted">
+          The password typed at sign-up isn’t used: it counts only when our link is opened in the same browser within an hour, because anyone
+          can type your address. {has ? "You had an account already, and its password still works." : ""}
+        </p>
       )}
       {has && <p>A new password signs you out on your other devices.</p>}
       {(fresh || has) && <PasswordForm learner={id} email={email} next={next} askCurrent={!fresh} />}

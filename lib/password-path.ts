@@ -18,3 +18,15 @@ export function choosePath(next: string, { weak, ended }: { weak?: boolean; ende
 
 /** What `choosePath` put in its `next`; null when there is none, as from the account page. */
 export const nextAfterPassword = (next: unknown): string | null => (typeof next === "string" ? safeNext(next) : null);
+
+/**
+ * Where the link of a sign-up leads: to that page too, unless the password chosen at sign-up is set on the way. `id` names this one
+ * sign-up, so that no other link uses the password that waits for it.
+ */
+export const signUpPath = (next: string, id: string) => `${choosePath(next)}&sign-up=${id}`;
+/** What `signUpPath` was given, or null for any other address. */
+export function signUpIn(path: string): { next: string; id: string } | null {
+  const { pathname, searchParams } = new URL(path, "http://internal.invalid");
+  const id = searchParams.get("sign-up");
+  return pathname === PASSWORD_PATH && id ? { next: safeNext(searchParams.get("next")), id } : null;
+}

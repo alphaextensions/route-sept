@@ -48,8 +48,9 @@ function isAddress(password: string, email: string): boolean {
 
 /** Why this can't be the password of this account, in words for the learner; null when it can. */
 export function passwordProblem(password: string, email: string): string | null {
+  // First, so that a huge text isn't taken apart.
+  if (password.length > MAX_BYTES || new TextEncoder().encode(password).length > MAX_BYTES) return `This is too long: use at most ${MAX_BYTES} letters, or fewer if some have accents.`;
   if ([...new Intl.Segmenter().segment(password)].length < MIN_LENGTH) return TOO_SHORT;
-  if (new TextEncoder().encode(password).length > MAX_BYTES) return `This is too long: use at most ${MAX_BYTES} letters, or fewer if some have accents.`;
   if (isAddress(password, email)) return "Don’t use your email address as your password.";
   return isCommon(password) ? COMMON : null;
 }
