@@ -35,11 +35,10 @@ export function PasswordField({ id, label, error, newFor }: { id: string; label:
         />
         <button
           type="button"
-          aria-pressed={shown}
           onClick={() => setShown(!shown)}
-          className="min-h-12 cursor-pointer rounded-xl border-2 border-control px-4 font-bold text-spruce hover:bg-soft aria-pressed:bg-soft"
+          className="min-h-12 cursor-pointer rounded-xl border-2 border-control px-4 font-bold text-spruce hover:bg-soft"
         >
-          Show<span className="sr-only"> {label.toLowerCase()}</span>
+          {shown ? "Hide" : "Show"}<span className="sr-only"> {label.toLowerCase()}</span>
         </button>
       </div>
       {/* Read out when the words change, not at every key. */}

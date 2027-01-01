@@ -9,6 +9,7 @@ import { PASSWORD_PATH } from "@/lib/password-path";
 import { PremiumDay, RequestStatus } from "@/components/course/RequestStatus";
 import { getAccess } from "@/lib/course/requests";
 import { DeleteAccount } from "./DeleteAccount";
+import { PasswordSaved } from "./PasswordSaved";
 import { SettingsForm } from "./SettingsForm";
 
 export const metadata: Metadata = { title: "Your account · Route Sept" };
@@ -70,11 +71,7 @@ export default async function AccountPage({ searchParams }: PageProps<"/account"
           You sign in with <strong>{user.email}</strong> and {password ? "your password, or with a link that we email you" : "a link that we email you. You have no password yet"}. You can be
           signed in on several devices.
         </p>
-        {saved === "saved" && (
-          <p role="status" className="note">
-            Your password is saved. Your other devices are signed out: use the new password there.
-          </p>
-        )}
+        {saved === "saved" && <PasswordSaved />}
         <Link href={PASSWORD_PATH} prefetch={false} className="btn btn-quiet max-sm:w-full">
           {password ? "Change your password" : "Choose a password"}
         </Link>

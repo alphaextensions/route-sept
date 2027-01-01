@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useSyncExternalStore } from "react";
+import { ContinueForm } from "./ContinueForm";
 
 const never = () => () => {};
 
@@ -40,19 +41,11 @@ export function StandardLink({ next }: { next: string }) {
     <>
       <p>Press the button to finish signing in.</p>
       {/* The session must not stay behind in the browser's history. */}
-      <form
-        method="post"
-        action="/auth/confirm"
-        className="flex flex-col"
-        onSubmit={() => history.replaceState(null, "", location.pathname + location.search)}
-      >
+      <ContinueForm onSend={() => history.replaceState(null, "", location.pathname + location.search)}>
         <input type="hidden" name="access_token" value={accessToken} />
         <input type="hidden" name="refresh_token" value={refreshToken} />
         <input type="hidden" name="next" value={next} />
-        <button type="submit" className="btn">
-          Continue to Route Sept
-        </button>
-      </form>
+      </ContinueForm>
     </>
   );
 }

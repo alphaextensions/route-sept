@@ -38,7 +38,7 @@ test("signing up with a password, confirming the address, and signing in with it
   // Before the link is used, the password opens nothing.
   const early = await elsewhere(page);
   await enterPassword(early, email, password);
-  await expect(main(early).getByRole("alert")).toContainText("don’t go together");
+  await expect(main(early).getByRole("alert")).toContainText("is not right");
 
   await pressLink(page, await emailedLink(page, email));
   // The password stands, so nothing more is asked.
@@ -61,16 +61,16 @@ test("someone signs up with another person's address: their password never works
   // The victim opens the mail that they never asked for, or a scanner does.
   await pressLink(victim, await emailedLink(victim, email));
   await expect(heading(victim, "Choose a password")).toBeVisible();
-  await expect(main(victim)).toContainText("it counts only when our link is opened in the same browser within an hour");
+  await expect(main(victim)).toContainText("it works only if you open the newest link");
   await enterPassword(attacker, email, theirs);
-  await expect(main(attacker).getByRole("alert")).toContainText("don’t go together");
+  await expect(main(attacker).getByRole("alert")).toContainText("is not right");
   expect(await isIn(attacker)).toBe(false);
 
-  await victim.getByLabel("New password").fill(mine);
+  await victim.getByLabel("Password").fill(mine);
   await button(victim, "Save my password").click();
   await expect(victim).toHaveURL("/progress");
   await enterPassword(attacker, email, theirs);
-  await expect(main(attacker).getByRole("alert")).toContainText("don’t go together");
+  await expect(main(attacker).getByRole("alert")).toContainText("is not right");
   await attacker.context().clearCookies();
   await enterPassword(attacker, email, mine);
   await expect(attacker).toHaveURL("/progress");
@@ -112,7 +112,7 @@ test("a later link signs in and leaves the password alone; a forgotten one is re
   await expect(library).toHaveURL("/progress");
   expect([await isIn(page), await isIn(phone), await isIn(library)]).toEqual([false, false, true]);
   await enterPassword(page, email, first);
-  await expect(main(page).getByRole("alert")).toContainText("don’t go together");
+  await expect(main(page).getByRole("alert")).toContainText("is not right");
   await enterPassword(page, email, second);
   await expect(page).toHaveURL("/progress");
   for (const other of [phone, library]) await other.context().close();
@@ -133,7 +133,7 @@ test("changing the password on the account page asks for the current one and sig
   await page.getByLabel("Current password").fill("not-the-password-1");
   await page.getByLabel("New password").fill(second);
   await button(page, "Save my password").click();
-  await expect(main(page).getByRole("alert")).toHaveText("This is not your current password.");
+  await expect(main(page).getByRole("alert")).toContainText("That is not your current password.");
   await expect(page.getByLabel("Current password")).toBeFocused();
   // What was typed is still there.
   await expect(page.getByLabel("New password")).toHaveValue(second);
@@ -141,7 +141,7 @@ test("changing the password on the account page asks for the current one and sig
   await page.getByLabel("Current password").fill(first);
   await button(page, "Save my password").click();
   await expect(page).toHaveURL(/\/account\?password=saved/);
-  await expect(page.getByRole("status").filter({ hasText: "Your password is saved" })).toBeVisible();
+  await expect(page.getByText("Your password is saved.")).toBeFocused();
   expect([await isIn(page), await isIn(phone)]).toEqual([true, false]);
   await phone.context().close();
 });
@@ -151,9 +151,9 @@ test("a learner who always used links chooses a password from the account page",
   await signIn(page, email, "/account");
   await expect(main(page)).toContainText("You have no password yet");
   await page.getByRole("link", { name: "Choose a password" }).click();
-  await page.getByLabel("New password").fill(password);
+  await page.getByLabel("Password").fill(password);
   await button(page, "Save my password").click();
-  await expect(page.getByRole("status").filter({ hasText: "Your password is saved" })).toBeVisible();
+  await expect(page.getByText("Your password is saved.")).toBeFocused();
   const phone = await elsewhere(page);
   await enterPassword(phone, email, password);
   await expect(phone).toHaveURL("/progress");
@@ -208,7 +208,7 @@ test("a link for a forgotten password asks for a new one, also after an unfinish
   await button(page, "Save my password").click();
   await expect(page).toHaveURL("/progress");
   await enterPassword(page, email, typed);
-  await expect(main(page).getByRole("alert")).toContainText("don’t go together");
+  await expect(main(page).getByRole("alert")).toContainText("is not right");
   // It is about what was sent, so it goes once that is changed.
   await page.getByLabel("Password").fill(second);
   await expect(main(page).getByRole("alert")).toHaveCount(0);
@@ -225,8 +225,8 @@ test("a learner who always used links signs up with a password, opens the link o
   const phone = await elsewhere(page);
   await pressLink(phone, await emailedLink(phone, email));
   await expect(heading(phone, "Choose a password")).toBeVisible();
-  await expect(main(phone)).toContainText("The password typed at sign-up isn’t used");
-  await phone.getByLabel("New password").fill(password);
+  await expect(main(phone)).toContainText("We did not use the password you typed when you signed up");
+  await phone.getByLabel("Password").fill(password);
   await button(phone, "Save my password").click();
   await expect(phone).toHaveURL("/progress");
   await enterPassword(page, email, password);
@@ -248,15 +248,56 @@ test("after ten wrong passwords here the right one is refused too, and a link st
     await button(page, "Sign in").click();
     await (await answered).finished();
     await expect(button(page, "Sign in")).toBeEnabled();
-    await expect(alert).toContainText("don’t go together");
+    await expect(alert).toContainText("is not right");
   }
   await page.getByLabel("Password").fill(password);
   await button(page, "Sign in").click();
-  await expect(alert).toContainText("There were too many wrong passwords.");
+  await expect(alert).toContainText("Too many wrong passwords.");
   await button(page, "Email me a sign-in link instead").click();
   await expect(heading(page, "Check your email")).toBeVisible();
   await pressLink(page, await emailedLink(page, email));
   await expect(page).toHaveURL("/today");
+});
+
+test("the button of a link takes one press, however often it is pressed", async ({ page }) => {
+  const [email, password] = [newEmail(), newPassword()];
+  await signUp(page, email, password, "/progress");
+  await expect(page).toHaveTitle("Check your email · Route Sept");
+  let posts = 0;
+  await page.route("**/auth/confirm", async (route) => {
+    posts++;
+    await new Promise((done) => setTimeout(done, 800));
+    await route.continue();
+  });
+  await page.goto(await emailedLink(page, email));
+  await button(page, "Continue to Route Sept").dblclick();
+  await expect(page).toHaveURL("/progress");
+  expect(posts).toBe(1);
+});
+
+test("signing up again at once keeps the first password for its link, and says so", async ({ page }) => {
+  const [email, first] = [newEmail(), newPassword()];
+  await signUp(page, email, first, "/progress");
+  await page.goto("/sign-up?next=%2Fprogress");
+  await page.getByLabel("Email").fill(email);
+  await page.getByLabel("Password").fill(newPassword());
+  await button(page, "Create my account").click();
+  const alert = main(page).getByRole("alert");
+  await expect(alert).toContainText("that link sets the password you typed then");
+  await expect(alert).toBeFocused();
+  await pressLink(page, await emailedLink(page, email));
+  await expect(page).toHaveURL("/progress");
+  await page.context().clearCookies();
+  await enterPassword(page, email, first);
+  await expect(page).toHaveURL("/progress");
+});
+
+test("a fault of ours isn't called an old link", async ({ page }) => {
+  await page.goto("/sign-in?failed=1&next=%2Fprogress");
+  await expect(heading(page, "We couldn’t sign you in")).toBeVisible();
+  await expect(page).toHaveTitle("We couldn’t sign you in · Route Sept");
+  await expect(main(page)).toContainText("Something went wrong on our side");
+  await checkAccessibility(page, "a fault of ours");
 });
 
 test.describe("on a phone", () => {
@@ -299,7 +340,7 @@ test.describe("on a phone", () => {
     const show = page.getByRole("button", { name: "Show password" });
     await expect(show).toBeFocused();
     await page.keyboard.press("Space");
-    await expect(show).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByRole("button", { name: "Hide password" })).toBeFocused();
     await expect(field).toHaveAttribute("type", "text");
     await field.fill(email);
     await field.press("Enter");
@@ -332,7 +373,7 @@ test("without JavaScript too: signing up, and signing in with the password", asy
   await expect(page).toHaveURL("/progress");
   await page.context().clearCookies();
   await enterPassword(page, email, "not-the-password-1");
-  await expect(main(page).getByRole("alert")).toContainText("don’t go together");
+  await expect(main(page).getByRole("alert")).toContainText("is not right");
   // The password isn't sent back.
   expect(await page.content()).not.toContain("not-the-password-1");
   await enterPassword(page, email, password);

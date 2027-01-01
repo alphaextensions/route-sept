@@ -2,37 +2,43 @@
 
 import Link from "next/link";
 import { PasswordField } from "@/components/PasswordField";
+import { FormError } from "@/components/FormError";
 import { useFormState } from "@/components/useFormState";
-import { EmailField, FormError } from "../EmailField";
+import { EmailField } from "../EmailField";
 import { Sent } from "../Sent";
 import { sendLink, signIn, type SignInState } from "./actions";
 
-/** `expired`: a link didn't work any more, so this is about a new one. */
-export function SignInForm({ next, expired }: { next: string; expired: boolean }) {
-  const { state, pending, form } = useFormState<SignInState>(expired ? sendLink : signIn, { email: "" });
+/** `broken`: a link didn't sign in, so this is about a new one. "old": it is used or too old. "fault": something went wrong on our side. */
+export function SignInForm({ next, broken }: { next: string; broken?: "old" | "fault" }) {
+  const { state, pending, sending, form } = useFormState<SignInState>(broken ? sendLink : signIn, { email: "" });
   const query = `?next=${encodeURIComponent(next)}`;
 
   if (state.sent) {
     return (
       <Sent again={`/sign-in${query}`}>
-        <p>If that address can receive mail, a sign-in link is on its way. Open it on any device to carry on.</p>
+        <p>If that address can receive mail, a link is on its way. Open it within one hour, on any device. No mail? Look in your spam folder.</p>
       </Sent>
     );
   }
 
   const email = <EmailField email={state.email} autoComplete="username" error={state.field === "email" ? state.error : undefined} />;
   const error = <FormError text={state.field ? undefined : state.error} />;
-  if (expired) {
+  if (broken) {
     return (
       <>
-        <h1>This link has expired</h1>
-        <p>Each link works once, and only for a while. Enter your email and we’ll send another.</p>
+        <h1>{broken === "old" ? "This link did not work" : "We couldn’t sign you in"}</h1>
+        <p>
+          {broken === "old"
+            ? "It may be too old or already used. A link works once, for one hour."
+            : "Something went wrong on our side, and your link can’t be used again."}{" "}
+          Enter your email and we’ll send a new one.
+        </p>
         <form {...form} className="flex flex-col gap-3">
           <input type="hidden" name="next" value={next} />
           {email}
           {error}
           <button type="submit" disabled={pending} className="btn mt-1">
-            Send a new link
+            {pending ? "Sending…" : "Send a new link"}
           </button>
         </form>
         <Link href={`/sign-in${query}`} className="link">
@@ -45,6 +51,7 @@ export function SignInForm({ next, expired }: { next: string; expired: boolean }
   return (
     <>
       <h1>Sign in</h1>
+      <p>Fill in both fields, or only your email to get a link.</p>
       <form {...form} className="flex flex-col gap-4">
         <input type="hidden" name="next" value={next} />
         {email}
@@ -56,11 +63,11 @@ export function SignInForm({ next, expired }: { next: string; expired: boolean }
         </div>
         {error}
         <button type="submit" disabled={pending} className="btn">
-          Sign in
+          {sending === "" ? "Signing in…" : "Sign in"}
         </button>
         {/* The password may stay empty for this one; the server looks at the address. */}
         <button type="submit" name="way" value="link" formNoValidate disabled={pending} className="btn btn-quiet">
-          Email me a sign-in link instead
+          {sending === "link" ? "Sending…" : "Email me a sign-in link instead"}
         </button>
       </form>
       <p className="border-t-2 border-line pt-4">

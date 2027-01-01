@@ -53,7 +53,7 @@ test("a link opened in a different browser signs in there, even without JavaScri
   await other.context().close();
 });
 
-test('a used or expired link shows "This link has expired" and a "Send a new link" button', async ({ page, browser }) => {
+test('a used or expired link shows "This link did not work" and a "Send a new link" button', async ({ page, browser }) => {
   const email = newEmail();
   await requestLink(page, email);
   const link = await emailedLink(page, email);
@@ -62,8 +62,8 @@ test('a used or expired link shows "This link has expired" and a "Send a new lin
 
   const other = await (await browser.newContext()).newPage();
   await openLink(other, link);
-  await expect(other.getByRole("heading", { name: "This link has expired" })).toBeVisible();
-  await expect(other).toHaveTitle("This link has expired · Route Sept");
+  await expect(other.getByRole("heading", { name: "This link did not work" })).toBeVisible();
+  await expect(other).toHaveTitle("This link did not work · Route Sept");
   await expect(other.getByRole("button", { name: "Send a new link" })).toBeVisible();
   await other.context().close();
 });
@@ -72,7 +72,7 @@ test("a new link can be sent from the expired page, and keeps next", async ({ pa
   const email = newEmail();
   const from = "http://localhost:3100/auth/callback?next=%2Fprogress%3Ftab%3D2";
   await openLink(page, `/auth/callback?token_hash=nonsense&type=email&from=${encodeURIComponent(from)}`);
-  await expect(page.getByRole("heading", { name: "This link has expired" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "This link did not work" })).toBeVisible();
   await page.getByLabel("Email").fill(email);
   await page.getByRole("button", { name: "Send a new link" }).click();
   await expect(page.getByRole("heading", { name: "Check your email" })).toBeVisible();
@@ -109,7 +109,7 @@ test("Supabase's standard link signs in too, the first time and later, in any br
     expect(other.url()).not.toContain("access_token");
 
     await other.goto(link);
-    await expect(other.getByRole("heading", { name: "This link has expired" })).toBeVisible();
+    await expect(other.getByRole("heading", { name: "This link did not work" })).toBeVisible();
     await expect(other).toHaveURL("/sign-in?expired=1&next=%2Fprogress%3Ftab%3D2");
     await context.close();
   }
@@ -137,7 +137,7 @@ test("whoever registered the address first, without its mailbox, never gets in, 
   expect((await auth("token?grant_type=password", { email, password })).status()).toBe(400);
   const stranger = await (await browser.newContext()).newPage();
   await enterPassword(stranger, email, password);
-  await expect(stranger.getByText("This email and password don’t go together.")).toBeVisible();
+  await expect(stranger.getByText("The email or password is not right.")).toBeVisible();
   expect(await download(stranger)).toBe(303);
 
   // A session that a password opened is real, but doesn't show that its holder has the mailbox.
@@ -177,7 +177,7 @@ test("whoever moved their own account to an address is out once its owner signs 
   await pressLink(page, await emailedLink(page, email));
   // The owner is told, and goes on to where they were going.
   await expect(page.getByRole("heading", { name: "Choose a password" })).toBeVisible();
-  await expect(page.getByRole("main")).toContainText("this time we signed it out on every other device");
+  await expect(page.getByRole("main")).toContainText("we signed you out on your other devices");
   await checkAccessibility(page, "signed out elsewhere");
   expect(await download(attacker)).toBe(303);
   expect(await download(page)).toBe(200);
@@ -203,7 +203,7 @@ test("signing in on another device later leaves this one signed in", async ({ pa
 
 test("a callback address with no token shows the expired page", async ({ page }) => {
   await page.goto("/auth/callback");
-  await expect(page.getByRole("heading", { name: "This link has expired" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "This link did not work" })).toBeVisible();
 });
 
 test("next=https://evil.example is ignored and lands on /today", async ({ page }) => {

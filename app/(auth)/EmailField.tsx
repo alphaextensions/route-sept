@@ -10,7 +10,10 @@ export function EmailField({ email, error, autoComplete = "email", onChange }: {
         id="email"
         name="email"
         type="email"
+        inputMode="email"
         autoComplete={autoComplete}
+        autoCapitalize="none"
+        spellCheck={false}
         required
         defaultValue={email}
         onChange={onChange}
@@ -26,11 +29,3 @@ export function EmailField({ email, error, autoComplete = "email", onChange }: {
     </div>
   );
 }
-
-/** An error about the whole form. */
-export const FormError = ({ text }: { text?: string }) =>
-  text ? (
-    <p role="alert" className="warning">
-      {text}
-    </p>
-  ) : null;

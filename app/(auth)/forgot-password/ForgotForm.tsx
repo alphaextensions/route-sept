@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { FormError } from "@/components/FormError";
 import { useFormState } from "@/components/useFormState";
-import { EmailField, FormError } from "../EmailField";
+import { EmailField } from "../EmailField";
 import { Sent } from "../Sent";
 import type { SignInState } from "../sign-in/actions";
 import { sendPasswordLink } from "./actions";
@@ -14,7 +15,7 @@ export function ForgotForm({ next }: { next: string }) {
   if (state.sent) {
     return (
       <Sent again={`/forgot-password${query}`}>
-        <p>If there is an account for that address, a link to choose a new password is on its way. Your password stays as it is until then.</p>
+        <p>If there is an account for that address, a link to choose a new password is on its way. Open it within one hour. Your password stays as it is until then.</p>
         <p>
           No mail after a few minutes? Look in your spam folder. There may also be no account yet:{" "}
           <Link href={`/sign-up${query}`} className="link">
@@ -34,7 +35,7 @@ export function ForgotForm({ next }: { next: string }) {
         <EmailField email={state.email} autoComplete="username" error={state.field === "email" ? state.error : undefined} />
         <FormError text={state.field ? undefined : state.error} />
         <button type="submit" disabled={pending} className="btn mt-1">
-          Email me a link
+          {pending ? "Sending…" : "Email me a link"}
         </button>
       </form>
       <Link href={`/sign-in${query}`} className="link">
