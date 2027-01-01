@@ -7,17 +7,21 @@ import { env } from "@/lib/env";
 import { evenly } from "@/lib/evenly";
 import { logFault } from "@/lib/log";
 import { choosePath, PASSWORD_PATH } from "@/lib/password-path";
-import { takeLink } from "@/lib/sign-in-limit";
+import { takeLink, type LinkKind } from "@/lib/sign-in-limit";
 
 export const NO_EMAIL = "Please enter your email address.";
 const NOT_SENT = "We couldn’t send the link just now. Please try again in a moment.";
-const WAIT = "A link for this address was asked for a moment ago. Look for it in your inbox and your spam folder. If it isn’t there, wait a minute, then try again.";
-const TOO_MANY =
-  "Many links have been asked for in the last hour, so we can’t send another one yet. The newest link in your inbox may still work: look in your spam folder too. Otherwise, please try again in an hour.";
+/** Also when nothing was sent: the page must not tell whether there is an account. */
+export const WAIT = "Please wait one minute before you ask for another link. If we sent one, it is in your inbox or spam folder.";
+const TOO_MANY = "Too many links were requested. Try again in one hour. A link we already sent may still work: check your inbox and spam folder.";
 
+/** No mail address is longer. Anyone can send a form, so what is longer isn't looked at. */
+const LONGEST = 254;
 /** The address in a form, and whether it can be one. */
 export function emailIn(form: FormData): { email: string; valid: boolean } {
-  const email = String(form.get("email") ?? "").trim();
+  const typed = String(form.get("email") ?? "");
+  if (typed.length > LONGEST) return { email: "", valid: false };
+  const email = typed.trim();
   return { email, valid: z.email().safeParse(email).success };
 }
 
@@ -29,9 +33,9 @@ function callback(next: string): string {
 }
 
 /** Supabase sees every request come from this server, so its limits can't tell visitors apart. Null when a link may be sent. */
-async function refusal(email: string, from: Headers): Promise<string | null> {
+async function refusal(email: string, kind: LinkKind, from: Headers): Promise<string | null> {
   try {
-    const outcome = await takeLink(email, from);
+    const outcome = await takeLink(email, kind, from);
     return outcome === "ok" ? null : outcome === "wait" ? WAIT : TOO_MANY;
   } catch (error) {
     logFault("Sign-in link not sent:", error);
@@ -49,7 +53,7 @@ const notSent = (error: { code?: string; status?: number }) => console.error("Si
 export async function mailLink(email: string, next: string): Promise<string | null> {
   const from = await headers();
   return evenly(async () => {
-    const refused = await refusal(email, from);
+    const refused = await refusal(email, "sign-in", from);
     if (refused) return refused;
     // Not the cookie-based client: that one ties the link to this browser (PKCE), and a learner may well open the mail on another device.
     const { error } = await plainClient().auth.signInWithOtp({ email, options: { emailRedirectTo: callback(next) } });
@@ -65,7 +69,7 @@ export async function mailLink(email: string, next: string): Promise<string | nu
  * Supabase tells at once when there is none. So it is asked after the answer has gone out, and what it says goes to the log alone.
  */
 export async function mailPasswordLink(email: string, next: string | null): Promise<string | null> {
-  const refused = await refusal(email, await headers());
+  const refused = await refusal(email, "password", await headers());
   if (refused) return refused;
   after(async () => {
     const { error } = await plainClient().auth.resetPasswordForEmail(email, { redirectTo: callback(next === null ? PASSWORD_PATH : choosePath(next)) });

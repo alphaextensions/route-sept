@@ -8,7 +8,7 @@ const mocks = vi.hoisted(() => ({
 }));
 vi.mock("@/lib/auth", () => ({ requireUser: mocks.user, verifiedUser: mocks.user }));
 vi.mock("@/lib/supabase/server", () => ({ createClient: async () => ({ auth: { getSession: mocks.getSession, signInWithPassword: mocks.signInWithPassword } }) }));
-vi.mock("@/lib/supabase/admin", () => ({ createAdminClient: () => ({ rpc: mocks.rpc, from: () => ({ delete: () => ({ eq: mocks.dropNote }) }), auth: { admin: { updateUserById: mocks.updateUserById, signOut: mocks.signOutOthers } } }) }));
+vi.mock("@/lib/supabase/admin", () => ({ createAdminClient: () => ({ rpc: mocks.rpc, from: () => ({ delete: () => ({ eq: (...of: unknown[]) => ({ select: () => mocks.dropNote(...of) }) }) }), auth: { admin: { updateUserById: mocks.updateUserById, signOut: mocks.signOutOthers } } }) }));
 vi.mock("@supabase/supabase-js", async (original) => ({ ...(await original<typeof import("@supabase/supabase-js")>()), createClient: () => ({ auth: { signInWithPassword: mocks.check } }) }));
 vi.mock("@/lib/sign-in-limit", () => ({ takePasswordTry: mocks.take, forgetPasswordTry: mocks.forget }));
 vi.mock("@/lib/emailed-link", () => ({ mailPasswordLink: mocks.mailPasswordLink }));
@@ -33,6 +33,7 @@ beforeEach(() => {
   for (const mock of Object.values(mocks)) mock.mockReset();
   mocks.user.mockResolvedValue({ id: "u1", email, app_metadata: has });
   mocks.updateUserById.mockResolvedValue({ error: null });
+  mocks.dropNote.mockResolvedValue({ data: [{ user_id: "u1" }], error: null });
   mocks.rpc.mockResolvedValue({ data: null, error: null });
   mocks.signOutOthers.mockResolvedValue({ error: null });
   mocks.signInWithPassword.mockResolvedValue({ data: { session: { access_token: "new" } }, error: null });
@@ -61,10 +62,10 @@ test("a wrong current password, or none, changes nothing, and wrong ones are cou
   await expect(choose()).resolves.toMatchObject({ field: "current" });
   expect(mocks.take).not.toHaveBeenCalled();
   mocks.check.mockResolvedValue({ data: {}, error: new AuthApiError("no", 400, "invalid_credentials") });
-  await expect(choose({ current: "nope" })).resolves.toEqual({ error: "This is not your current password.", field: "current" });
+  await expect(choose({ current: "nope" })).resolves.toEqual({ error: expect.stringContaining("That is not your current password."), field: "current" });
   expect(mocks.forget).not.toHaveBeenCalled();
   mocks.take.mockResolvedValue(null);
-  await expect(choose({ current })).resolves.toMatchObject({ error: expect.stringContaining("too many wrong passwords") });
+  await expect(choose({ current })).resolves.toMatchObject({ error: expect.stringContaining("Too many wrong passwords") });
   expect(mocks.updateUserById).not.toHaveBeenCalled();
 });
 
@@ -91,7 +92,7 @@ test("a password that can't be used is refused before the current one is looked 
 
 test("one that Supabase knows from a leak is refused; the old one stays", async () => {
   mocks.updateUserById.mockResolvedValueOnce({ error: new AuthApiError("leaked", 422, "weak_password") });
-  await expect(choose({ current })).resolves.toEqual({ error: expect.stringContaining("known from a leak"), field: "password" });
+  await expect(choose({ current })).resolves.toEqual({ error: expect.stringContaining("stolen from another website"), field: "password" });
   expect(mocks.updateUserById.mock.calls).toEqual(saved);
   // Nothing else may use the leave that was given for it.
   expect(mocks.dropNote.mock.calls).toEqual([["user_id", "u1"]]);
@@ -117,8 +118,22 @@ test("a learner asks for a link to their own address only", async () => {
   await expect(mailMeALink({}, form)).resolves.toMatchObject({ error: expect.stringContaining("Another account") });
 });
 
-test("when another password got in between, it is taken away again and nothing is called saved", async () => {
-  mocks.signInWithPassword.mockResolvedValue({ data: {}, error: new AuthApiError("no", 400, "invalid_credentials") });
+/** Ends every session of the account, and with the note gone the database keeps no password. */
+const emptied = ["u1", { password: expect.stringMatching(/^[\w-]{43}-aA1$/), app_metadata: { password_for: null } }];
+
+test.each([["invalid_credentials", 400], ["over_request_rate_limit", 429], ["unexpected_failure", 500]])("when the new password doesn't sign in (%s), somebody else's may have got in between: it goes, with every session", async (code, status) => {
+  mocks.signInWithPassword.mockResolvedValue({ data: {}, error: new AuthApiError("no", status, code) });
   await expect(choose({ current })).resolves.toMatchObject({ error: expect.stringContaining("went wrong") });
-  expect(mocks.updateUserById.mock.calls).toEqual([...saved, ["u1", { app_metadata: { password_for: null } }]]);
+  expect(mocks.updateUserById.mock.calls).toEqual([...saved, emptied]);
+  // And once more when that fails.
+  mocks.updateUserById.mockClear().mockResolvedValueOnce({ error: null }).mockResolvedValueOnce({ error: new AuthApiError("no", 500, "x") });
+  await choose({ current });
+  expect(mocks.updateUserById.mock.calls).toEqual([...saved, emptied, emptied]);
+});
+
+test("when the write is refused but its note is used up, somebody else used it: their password goes too", async () => {
+  mocks.updateUserById.mockResolvedValueOnce({ error: new AuthApiError("leaked", 422, "weak_password") });
+  mocks.dropNote.mockResolvedValue({ data: [], error: null });
+  await expect(choose({ current })).resolves.toMatchObject({ error: expect.stringContaining("went wrong") });
+  expect(mocks.updateUserById.mock.calls).toEqual([...saved, emptied]);
 });

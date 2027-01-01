@@ -12,6 +12,10 @@ import { createClient } from "@/lib/supabase/server";
 const sendTo = (path: string) =>
   new Response(null, { status: 303, headers: { Location: path, "Cache-Control": "private, no-store" } });
 
+/** The page that mails a new link, which says why: this one is too old or used, or something went wrong on our side. */
+const expired = (next: string) => `/sign-in?expired=1&next=${encodeURIComponent(next)}`;
+const failed = (next: string) => `/sign-in?failed=1&next=${encodeURIComponent(next)}`;
+
 /**
  * Whether our own page sent this, so that another site can't sign a visitor in to an account
  * of its choosing. A browser that names no origin must say "same-origin" in Sec-Fetch-Site.
@@ -28,7 +32,7 @@ function fromThisSite(headers: Headers): boolean {
  * when it can't be made safe. The link is spent by then, so it takes a new one. `isReset`: it is for a forgotten password, so none that
  * waits from a sign-up is used.
  */
-async function goOn(supabase: Awaited<ReturnType<typeof createClient>>, session: Session | null, verified: boolean, link: string, expired: string, isReset = false): Promise<Response> {
+async function goOn(supabase: Awaited<ReturnType<typeof createClient>>, session: Session | null, verified: boolean, link: string, isReset = false): Promise<Response> {
   const store = await cookies();
   const signUp = isReset ? null : signUpIn(link);
   const chosen = signUp && openSignUp(store.get(SIGN_UP_COOKIE)?.value, session?.user.email ?? "", signUp.id);
@@ -44,7 +48,7 @@ async function goOn(supabase: Awaited<ReturnType<typeof createClient>>, session:
   }
   console.error("A first sign-in could not be made safe:", outcome.fault);
   await supabase.auth.signOut({ scope: "local" });
-  return sendTo(expired);
+  return sendTo(failed(link));
 }
 
 /**
@@ -52,21 +56,22 @@ async function goOn(supabase: Awaited<ReturnType<typeof createClient>>, session:
  * so this may as well be an old session that somebody kept: the account is never marked as safe here (lib/first-sign-in.ts).
  */
 async function keepSession(access_token: string, refresh_token: string, next: string): Promise<Response> {
+  // Longer than any that Supabase makes.
+  if (access_token.length > 20_000 || refresh_token.length > 1_000) return sendTo(expired(next));
   const supabase = await createClient();
-  const expired = `/sign-in?expired=1&next=${encodeURIComponent(next)}`;
   const { data, error } = await supabase.auth.setSession({ access_token, refresh_token });
   if (error) {
     console.error("Session from a sign-in link refused:", error.code ?? error.status ?? error.name);
-    return sendTo(expired);
+    return sendTo(error.status && error.status < 500 && error.status !== 429 ? expired(next) : failed(next));
   }
   // Supabase opened it a moment ago, if it is what it should be. Whoever registered an address with a password has a real session
   // too, but not the mailbox; and an old one, kept or stolen, must not become as good as a new link.
   if (data.session && !isFreshFromLink(data.session.access_token)) {
     console.error("Session refused: it did not just come from an email link");
     await supabase.auth.signOut({ scope: "local" });
-    return sendTo(expired);
+    return sendTo(expired(next));
   }
-  return goOn(supabase, data.session, false, next, expired);
+  return goOn(supabase, data.session, false, next);
 }
 
 /** Spends the one-time token from the emailed link, when the learner presses the button. */
@@ -85,13 +90,12 @@ export async function POST(request: Request) {
   const type = form.get("type") === "recovery" ? "recovery" : "email";
   const from = String(form.get("from") ?? "");
   const next = nextFromLink(from);
-  const expired = `/sign-in?expired=1&next=${encodeURIComponent(next)}`;
-  if (!tokenHash) return sendTo(expired);
+  if (!tokenHash || tokenHash.length > 500) return sendTo(expired(next));
 
   const supabase = await createClient();
   const { data, error } = await supabase.auth.verifyOtp({ type, token_hash: tokenHash });
-  if (!error) return goOn(supabase, data.session, true, next, expired, type === "recovery");
-  if (error.code === "otp_expired") return sendTo(expired);
+  if (!error) return goOn(supabase, data.session, true, next, type === "recovery");
+  if (error.code === "otp_expired") return sendTo(expired(next));
 
   // Something else went wrong, so the link may still be good: offer the button again.
   console.error("Sign-in link could not be checked:", error.code ?? error.status);

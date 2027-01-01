@@ -43,7 +43,7 @@ subject = "Your Route Sept sign-in link"
 content_path = "./supabase/templates/sign-in.html"
 
 [auth.email.template.recovery]
-subject = "Choose a new password for Route Sept"
+subject = "Choose your Route Sept password"
 content_path = "./supabase/templates/new-password.html"
 
 # Raised so that the browser tests, which all come from one machine, aren't limited.

@@ -1,7 +1,7 @@
 import "server-only";
-import { createHmac, randomBytes } from "node:crypto";
+import { createHmac } from "node:crypto";
 import { isAuthSessionMissingError, type Session, type User } from "@supabase/supabase-js";
-import { PASSWORD_FOR, setPassword } from "@/lib/chosen-password";
+import { noPassword, setPassword } from "@/lib/chosen-password";
 import { env } from "@/lib/env";
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { createClient } from "@/lib/supabase/server";
@@ -64,10 +64,7 @@ async function secure(client: Client, { access_token, user }: Session, verified:
   // Every sign-in here is by email.
   if (!user.email) return "no email";
   const { admin } = createAdminClient().auth;
-  const { error: kept } = await admin.updateUserById(user.id, {
-    password: `${randomBytes(32).toString("base64url")}-aA1`,
-    app_metadata: { [PASSWORD_FOR]: null },
-  });
+  const { error: kept } = await admin.updateUserById(user.id, noPassword());
   if (kept) return kept.code ?? kept.name;
 
   // Asked with the server's key: `auth.signOut` passes over a refusal (401, 403, 404), which ends nothing.

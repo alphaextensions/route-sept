@@ -1,5 +1,5 @@
 import "server-only";
-import { createHash } from "node:crypto";
+import { createHash, randomBytes } from "node:crypto";
 import { createClient as createPlainClient, type Session, type User } from "@supabase/supabase-js";
 import { call } from "@/lib/attempts/database";
 import type { ServerFault } from "@/lib/attempts/errors";
@@ -57,7 +57,7 @@ export async function checkPassword(email: string, password: string, headers: He
 /**
  * Gives the signed-in account this password, ends every session it has, and opens a new one here. Ask for it only after the
  * mailbox or the current password was proven. "weak": Supabase knows the password from a leak, and nothing has changed.
- * `fault`: what went wrong; the sessions may have ended by then.
+ * `fault`: what went wrong; then the account may be left without a password and without sessions, never with somebody else's.
  */
 export async function setPassword(client: Awaited<ReturnType<typeof createClient>>, user: User, password: string): Promise<{ done: Session } | { weak: true } | { fault: string }> {
   // Every account here is for an address.
@@ -71,17 +71,32 @@ export async function setPassword(client: Awaited<ReturnType<typeof createClient
   }
   const { error: refused } = await admin.updateUserById(user.id, { password });
   if (refused) {
-    await createAdminClient().from("password_notes").delete().eq("user_id", user.id);
-    return refused.code === "weak_password" ? { weak: true } : { fault: refused.code ?? refused.name };
+    // What is left of the leave is taken back. If it is used up, the password that used it may be somebody else's.
+    const { data: left } = await createAdminClient().from("password_notes").delete().eq("user_id", user.id).select();
+    if (left?.length) return refused.code === "weak_password" ? { weak: true } : { fault: refused.code ?? refused.name };
+    await dropPassword(user.id);
+    return { fault: refused.code ?? refused.name };
   }
   // The new password ended every session, this one too.
   const { data, error } = await client.auth.signInWithPassword({ email: user.email, password });
   if (error) {
-    // Someone with a session of this account wrote a password of their own in between, and it took the place of this one: away with it.
-    if (error.code === "invalid_credentials") await admin.updateUserById(user.id, { app_metadata: { [PASSWORD_FOR]: null } });
+    // Someone with a session of this account may have written a password of their own in between, in place of this one, and be in with it.
+    await dropPassword(user.id);
     return { fault: error.code ?? error.name };
   }
   // Nothing should be left to end. Asked all the same: who changes a password may do it because of somebody else's session.
   const { error: left } = await admin.signOut(data.session.access_token, "others");
   return left ? { fault: left.code ?? left.name } : { done: data.session };
+}
+
+/**
+ * Takes the account's password away and ends every session. The random one is for the sessions, which Supabase ends with any new
+ * password; the database keeps none once the mark is gone.
+ */
+export const noPassword = () => ({ password: `${randomBytes(32).toString("base64url")}-aA1`, app_metadata: { [PASSWORD_FOR]: null } });
+async function dropPassword(id: string): Promise<void> {
+  const drop = () => createAdminClient().auth.admin.updateUserById(id, noPassword());
+  let { error } = await drop();
+  if (error) ({ error } = await drop());
+  if (error) console.error("A password that may be somebody else’s is still there:", error.code ?? error.name);
 }

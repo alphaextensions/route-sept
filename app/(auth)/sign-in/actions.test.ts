@@ -67,7 +67,7 @@ test("what Supabase says about asking too often stays in the log: it says so onl
 
 test("a second link within the wait is not sent, whatever it was for", async () => {
   takeLink.mockResolvedValue("wait");
-  const answer = { email, error: expect.stringMatching(/asked for a moment ago.*wait a minute/) };
+  const answer = { email, error: expect.stringMatching(/wait one minute before you ask for another link/) };
   for (const ask of [send, create, forgot]) await expect(ask()).resolves.toEqual(answer);
   expect(signInWithOtp).not.toHaveBeenCalled();
   expect(later).toEqual([]);
@@ -81,7 +81,7 @@ test("another failure is logged by status, without the address", async () => {
 
 test("past the limit nothing is sent, and the message says what to do", async () => {
   takeLink.mockResolvedValue("too many");
-  await expect(send()).resolves.toEqual({ email, error: expect.stringMatching(/newest link in your inbox.*try again in an hour/) });
+  await expect(send()).resolves.toEqual({ email, error: expect.stringMatching(/Try again in one hour.*may still work/) });
   expect(signInWithOtp).not.toHaveBeenCalled();
 });
 
@@ -125,7 +125,7 @@ test("a wrong password, an address without an account and one that was never con
   signInWithPassword.mockResolvedValue(session({ password_for: passwordMark("other@example.test") }));
   answers.push(await withPassword());
   expect(signOut).toHaveBeenCalledOnce();
-  expect(answers[0]).toEqual({ email, error: expect.stringMatching(/don’t go together.*sign-in link/), field: "password" });
+  expect(answers[0]).toEqual({ email, error: expect.stringMatching(/not right.*sign-in link/), field: "password" });
   for (const answer of answers) expect(answer).toEqual(answers[0]);
   expect(vi.mocked(evenly)).toHaveBeenCalledTimes(3);
   expect(setSession).not.toHaveBeenCalled();
@@ -135,7 +135,7 @@ test("a wrong password, an address without an account and one that was never con
 test("after too many wrong passwords none is checked, and the link still works", async () => {
   takePasswordTry.mockResolvedValue(null);
   const answer = await withPassword();
-  expect(answer).toEqual({ email, error: expect.stringMatching(/too many wrong passwords.*sign-in link instead/) });
+  expect(answer).toEqual({ email, error: expect.stringMatching(/Too many wrong passwords.*sign-in link instead/) });
   expect(signInWithPassword).not.toHaveBeenCalled();
   await expect(withPassword({ way: "link", password: "" })).resolves.toEqual({ email, sent: true });
 });
@@ -165,6 +165,20 @@ test("signing up mails a link and leaves the password sealed in this browser; Su
   expect(vi.mocked(evenly)).toHaveBeenCalledOnce();
 });
 
+test("an address longer than any real one is refused by every form before anything else, and not sent back whole", async () => {
+  const long = `${"1".repeat(250)}@example.test`;
+  const start = performance.now();
+  for (const ask of [withPassword, create, forgot]) {
+    for (const email of [long, `${"1".repeat(400_000)}a@example.test`, `${" ".repeat(400_000)}a@example.test`]) {
+      const answer = await ask({ email });
+      expect(answer).toMatchObject({ field: "email" });
+      expect(answer.email.length).toBeLessThanOrEqual(254);
+    }
+  }
+  expect(performance.now() - start).toBeLessThan(500);
+  for (const call of [takeLink, takePasswordTry]) expect(call).not.toHaveBeenCalled();
+});
+
 test("a password that is refused is never sent back, and no link is mailed", async () => {
   for (const bad of ["short", "password123", email]) {
     const answer = await create({ password: bad });
@@ -177,10 +191,22 @@ test("a password that is refused is never sent back, and no link is mailed", asy
 
 const takenBack = [["sign-up", "", expect.objectContaining({ path: "/auth/confirm", maxAge: 0 })]];
 
-test("when the link wasn't sent, no password waits for it, nor one from an earlier try", async () => {
+test("when no new link goes out, the password of the first sign-up still waits for its own link, and the page says so", async () => {
+  takeLink.mockResolvedValue("wait");
+  await expect(create()).resolves.toEqual({ email, error: expect.stringMatching(/wait one minute.*that link sets the password you typed then/) });
+  takeLink.mockResolvedValue("too many");
+  await create();
+  takeLink.mockResolvedValue("ok");
   signInWithOtp.mockResolvedValue({ error: new AuthApiError("boom", 500, "unexpected_failure") });
   await expect(create()).resolves.toMatchObject({ error: expect.stringContaining("try again in a moment") });
-  expect(jar.set.mock.calls).toEqual(takenBack);
+  expect(jar.set).not.toHaveBeenCalled();
+});
+
+test("links for a forgotten password are counted apart from those that sign in", async () => {
+  await forgot();
+  await create();
+  await send();
+  expect(takeLink.mock.calls.map(([, kind]) => kind)).toEqual(["password", "sign-in", "sign-in"]);
 });
 
 test.each([["a plain link", () => send()], ["a link for a forgotten password", () => forgot()]])("asking for %s takes back a password that still waits in this browser", async (_, ask) => {
@@ -200,7 +226,7 @@ test("a forgotten password: the answer comes before Supabase is asked, so nothin
 
 test("links for a forgotten password share the limit of the others", async () => {
   takeLink.mockResolvedValue("too many");
-  await expect(forgot()).resolves.toEqual({ email, error: expect.stringContaining("in the last hour") });
+  await expect(forgot()).resolves.toEqual({ email, error: expect.stringContaining("Too many links were requested") });
   expect(later).toEqual([]);
   await expect(forgot({ email: "learner" })).resolves.toMatchObject({ field: "email" });
 });

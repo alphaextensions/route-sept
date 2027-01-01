@@ -36,11 +36,11 @@ export async function signIn(previous: SignInState, form: FormData): Promise<Sig
     // At an even pace: Supabase answers sooner when there is no such account.
     const session = await evenly(() => checkPassword(email, password, from));
     if (session === "too many") {
-      return { email, error: "There were too many wrong passwords. Try again in an hour, or press “Email me a sign-in link instead”: that still works." };
+      return { email, error: "Too many wrong passwords. Press “Email me a sign-in link instead”, or try again in one hour." };
     }
     if (session === "wrong") {
       // The same whether the address has an account, has no password, or was never confirmed.
-      return { email, error: "This email and password don’t go together. Check both. If you have no password yet, use a sign-in link instead.", field: "password" };
+      return { email, error: "The email or password is not right. Check both. No password yet? Press “Email me a sign-in link instead”.", field: "password" };
     }
     const { error } = await (await createClient()).auth.setSession(session);
     if (error) throw error;

@@ -6,6 +6,13 @@ import { createAdminClient } from "@/lib/supabase/admin";
 
 /** In an hour. A learner who can't find the mail asks a few times; a class at one school shares an address of the network. */
 export const LINKS_PER_ADDRESS = 10;
+/**
+ * Links for a forgotten password, counted apart: an address without an account gets no mail from these, so they must not use up the
+ * links that always mail one. Few, because each also makes the next link of any kind wait a minute.
+ */
+export const PASSWORD_LINKS_PER_ADDRESS = 3;
+/** "sign-in": also confirms a new address. */
+export type LinkKind = "sign-in" | "password";
 export const LINKS_PER_CLIENT = 30;
 /**
  * Between two links to one address, whatever they are for. Longer than the wait that Supabase keeps itself, which only an address with
@@ -40,12 +47,13 @@ export function clientOf(headers: Headers): string | null {
  * Counts a link that is about to be sent. "too many" when enough were asked for with this address or by this visitor, "wait" when one was
  * for this address a moment ago. It is counted also when nothing is sent in the end: only an address with an account gets to that point.
  */
-export async function takeLink(email: string, headers: Headers, now = new Date()): Promise<"ok" | "too many" | "wait"> {
+export async function takeLink(email: string, kind: LinkKind, headers: Headers, now = new Date()): Promise<"ok" | "too many" | "wait"> {
   return call("take_sign_in_link", {
     p_address: addressKey(email),
     p_client: clientKey(headers),
     p_now: now.toISOString(),
-    p_address_limit: LINKS_PER_ADDRESS,
+    p_kind: kind,
+    p_address_limit: kind === "password" ? PASSWORD_LINKS_PER_ADDRESS : LINKS_PER_ADDRESS,
     p_client_limit: LINKS_PER_CLIENT,
     p_wait: waitSeconds(),
   });

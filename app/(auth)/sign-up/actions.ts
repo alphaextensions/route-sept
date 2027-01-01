@@ -2,11 +2,11 @@
 
 import { randomUUID } from "node:crypto";
 import { cookies } from "next/headers";
-import { emailIn, mailLink, NO_EMAIL } from "@/lib/emailed-link";
+import { emailIn, mailLink, NO_EMAIL, WAIT } from "@/lib/emailed-link";
 import { safeNext } from "@/lib/next-path";
 import { passwordIn, passwordProblem } from "@/lib/password";
 import { signUpPath } from "@/lib/password-path";
-import { forgetSignUp, sealSignUp, SIGN_UP_COOKIE, signUpCookieOptions } from "@/lib/sign-up-cookie";
+import { sealSignUp, SIGN_UP_COOKIE, signUpCookieOptions } from "@/lib/sign-up-cookie";
 import type { SignInState } from "../sign-in/actions";
 
 /**
@@ -19,12 +19,10 @@ export async function signUp(_previous: SignInState, form: FormData): Promise<Si
   const password = passwordIn(form, "password");
   const problem = passwordProblem(password, email);
   if (problem) return { email, error: problem, field: "password" };
-  const store = await cookies();
-  // One that waits from an earlier try is not what was typed now.
-  forgetSignUp(store);
   const id = randomUUID();
   const error = await mailLink(email, signUpPath(safeNext(String(form.get("next") ?? "")), id));
-  if (error) return { email, error };
-  store.set(SIGN_UP_COOKIE, sealSignUp(email, id, password), signUpCookieOptions);
+  // A password that waits from an earlier sign-up stays: it belongs to that one's link alone.
+  if (error) return { email, error: error === WAIT ? `${WAIT} If you signed up here a moment ago, that link sets the password you typed then.` : error };
+  (await cookies()).set(SIGN_UP_COOKIE, sealSignUp(email, id, password), signUpCookieOptions);
   return { email, sent: true };
 }

@@ -25,6 +25,7 @@ grant execute on function public.note_password(uuid) to service_role;
 -- As its owner, because the auth server has no right to the notes. A note is used up by the write that it lets through, in the same
 -- transaction. What the account keeps then is for which address its password was chosen, in the app metadata, which only the server's
 -- key can write. Taking that away takes the password away too.
+-- It can't tell a new password from an old one that the auth server stores in another form (encrypted, or with another key): see README.md.
 create or replace function public.drop_password() returns trigger
 language plpgsql security definer set search_path = '' as $$
 declare
@@ -32,9 +33,7 @@ declare
 begin
   if tg_op = 'INSERT' then
     new.encrypted_password := '';
-    return new;
-  end if;
-  if new.encrypted_password is distinct from old.encrypted_password then
+  elsif coalesce(new.encrypted_password, '') <> '' and new.encrypted_password is distinct from old.encrypted_password then
     delete from public.password_notes where user_id = new.id and at > clock_timestamp() - interval '1 minute';
     if found then
       new.raw_app_meta_data := coalesce(new.raw_app_meta_data, '{}') || jsonb_build_object('password_for', v_mark);
@@ -45,8 +44,14 @@ begin
   if new.raw_app_meta_data ->> 'password_for' is distinct from v_mark then
     new.encrypted_password := '';
   end if;
+  -- No password, no mark: the site would ask for a current one that doesn't exist.
+  if coalesce(new.encrypted_password, '') = '' then new.raw_app_meta_data := new.raw_app_meta_data - 'password_for'; end if;
   return new;
 end $$;
+
+-- Before, only for a password that isn't empty.
+drop trigger no_passwords on auth.users;
+create trigger no_passwords before insert or update on auth.users for each row execute function public.drop_password();
 
 -- Passwords that were tried. One that was right is taken out again, so these are the wrong ones, and those being checked right now.
 -- The next try clears away those older than a day. The keys are those of sign_in_links: keyed hashes, no email, no network address.

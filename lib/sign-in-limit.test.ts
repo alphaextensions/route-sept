@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import { afterAll, expect, test, vi } from "vitest";
 import { createAdminClient } from "@/lib/supabase/admin";
 import {
-  clientOf, forgetPasswordTry, LINKS_PER_ADDRESS, LINKS_PER_CLIENT, takeLink, takePasswordTry, TRIES_PER_ADDRESS,
+  clientOf, forgetPasswordTry, LINKS_PER_ADDRESS, LINKS_PER_CLIENT, PASSWORD_LINKS_PER_ADDRESS, takeLink, takePasswordTry, TRIES_PER_ADDRESS,
   TRIES_PER_CLIENT, TRIES_PER_PAIR,
 } from "./sign-in-limit";
 
@@ -27,25 +27,40 @@ let last = 0;
 const from = (address = `2001:db8:${(++last).toString(16)}:${Math.floor(Math.random() * 65_535).toString(16)}::1`) => new Headers({ "x-forwarded-for": address });
 const allowed = (outcomes: boolean[]) => outcomes.filter(Boolean).length;
 
-const mayAskForLink = async (...asked: Parameters<typeof takeLink>) => (await takeLink(...asked)) === "ok";
+const mayAskForLink = async (email: string, visitor: Headers, at: Date) => (await takeLink(email, "sign-in", visitor, at)) === "ok";
 
 test("one address gets so many links in an hour, whoever asks and however it is written; then again", async () => {
   const email = someone();
-  const ask = (at: Date) => takeLink(Math.random() < 0.5 ? email : email.toUpperCase(), from(), at);
+  const ask = (at: Date) => takeLink(Math.random() < 0.5 ? email : email.toUpperCase(), "sign-in", from(), at);
   for (let i = 0; i < LINKS_PER_ADDRESS; i++) expect(await ask(later(i))).toBe("ok");
   expect(await ask(later(59))).toBe("too many");
   expect(await ask(later(61))).toBe("ok");
-  expect(await takeLink(someone(), from(), NOW)).toBe("ok");
+  expect(await takeLink(someone(), "sign-in", from(), NOW)).toBe("ok");
 });
 
 test("after a link to an address the next one waits, whoever asks, also many at once; one that waits isn't counted", async () => {
   vi.stubEnv("LINK_WAIT_SECONDS", "");
   const email = someone();
-  const outcomes = await Promise.all(Array.from({ length: LINKS_PER_ADDRESS + 5 }, () => takeLink(email, from(), NOW)));
+  const outcomes = await Promise.all(Array.from({ length: LINKS_PER_ADDRESS + 5 }, () => takeLink(email, "sign-in", from(), NOW)));
   expect(outcomes.toSorted()).toEqual(["ok", ...Array(LINKS_PER_ADDRESS + 4).fill("wait")]);
-  expect(await takeLink(email, from(), later(59 / 60))).toBe("wait");
-  expect(await takeLink(email, from(), later(61 / 60))).toBe("ok");
+  expect(await takeLink(email, "sign-in", from(), later(59 / 60))).toBe("wait");
+  expect(await takeLink(email, "sign-in", from(), later(61 / 60))).toBe("ok");
   vi.unstubAllEnvs();
+});
+
+test("links for a forgotten password, which may mail nothing, don't use up those that sign in; the wait is the same for both", async () => {
+  const email = someone();
+  for (let i = 0; i < PASSWORD_LINKS_PER_ADDRESS; i++) expect(await takeLink(email, "password", from(), later(i))).toBe("ok");
+  expect(await takeLink(email, "password", from(), later(PASSWORD_LINKS_PER_ADDRESS))).toBe("too many");
+  // A stranger who goes on asking keeps nobody out for longer than this.
+  expect(PASSWORD_LINKS_PER_ADDRESS).toBeLessThanOrEqual(3);
+  expect(await takeLink(email, "sign-in", from(), later(PASSWORD_LINKS_PER_ADDRESS - 1 + 1 / 60))).toBe("wait");
+  for (let i = 0; i < LINKS_PER_ADDRESS; i++) expect(await takeLink(email, "sign-in", from(), later(PASSWORD_LINKS_PER_ADDRESS + i))).toBe("ok");
+  expect(await takeLink(email, "sign-in", from(), later(30))).toBe("too many");
+  // Nor the other way round.
+  const other = someone();
+  for (let i = 0; i < LINKS_PER_ADDRESS; i++) await takeLink(other, "sign-in", from(), later(i));
+  expect(await takeLink(other, "password", from(), later(30))).toBe("ok");
 });
 
 test("one visitor asks for so many links in an hour, for whatever addresses, also many at once", async () => {

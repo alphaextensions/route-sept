@@ -1,8 +1,9 @@
 // Runs against the local Supabase: npm run test:db
 // Supabase's public API takes passwords from anyone, for any address. Only one that was chosen on this site may ever work.
+import { execFileSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
-import { afterAll, expect, test } from "vitest";
+import { afterAll, expect, test, vi } from "vitest";
 import { checkPassword, hasPassword, isFreshFromLink, PASSWORD_FOR, setPassword } from "@/lib/chosen-password";
 import { env } from "@/lib/env";
 import { evenly } from "@/lib/evenly";
@@ -172,6 +173,34 @@ test("whoever holds the session of an account with a password can't replace that
   await client.auth.updateUser({ password });
   await expectRefused(email);
   expect(await check(email, mine)).toMatchObject({ user: { email } });
+});
+
+test("someone who gets a password in between the note and the write keeps neither it nor a session", async () => {
+  const email = newEmail();
+  const { client: stranger } = await spendLink(email, mine);
+  const { client } = await spendLink(email, null);
+  const user = (await client.auth.getUser()).data.user!;
+  const late = visitor();
+  // Their write lands first, and right after ours, which is dropped, they sign in with it.
+  const signIn = client.auth.signInWithPassword.bind(client.auth);
+  vi.spyOn(client.auth, "signInWithPassword").mockImplementationOnce(async (typed) => {
+    await createAdminClient().rpc("note_password", { p_user: user.id }).throwOnError();
+    await admin.auth.admin.updateUserById(user.id, { password });
+    expect((await late.auth.signInWithPassword({ email, password })).error).toBeNull();
+    return signIn(typed);
+  });
+  expect(await setPassword(client as never, user, "another-tram-orage-43")).toEqual({ fault: "invalid_credentials" });
+  await expectRefused(email);
+  expect([await isIn(late), await isIn(stranger), (await late.auth.refreshSession()).error === null]).toEqual([false, false, false]);
+});
+
+test("without a password the account has no mark that says it has one", async () => {
+  const email = newEmail();
+  const { client } = await spendLink(email, mine);
+  const { id } = (await client.auth.getUser()).data.user!;
+  execFileSync("docker", ["exec", "-i", "supabase_db_route-sept", "psql", "-X", "-q", "-U", "postgres", "-v", `id=${id}`], { input: "update auth.users set encrypted_password = null where id = :'id';" });
+  const { user } = (await admin.auth.admin.getUserById(id)).data;
+  expect(hasPassword(user!)).toBe(false);
 });
 
 test("an account from before, safe and without a password, signs in by link as it did, and may choose one", async () => {

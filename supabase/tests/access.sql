@@ -105,7 +105,7 @@ do $$ declare t text; c text; begin
   assert chk.fails($q$insert into official_results (taken_on,listening,reading,writing,speaking) values ('2026-01-15',458,453,10,10)$q$) and chk.fails('delete from official_results'), 'cannot write official results past the server';
   assert chk.fails($q$update profiles set extra_time = 50$q$), 'more time is saved by the server alone';
   assert chk.fails($q$update profiles set left_out = '{m02}'$q$), 'what is left out is saved by the server alone';
-  assert chk.fails($q$select take_sign_in_link('a','c',now(),5,5,5)$q$), 'the owner cannot call take_sign_in_link';
+  assert chk.fails($q$select take_sign_in_link('a','c','sign-in',now(),5,5,5)$q$), 'the owner cannot call take_sign_in_link';
   assert chk.fails($q$select take_password_try('a','c',now(),5,5,5)$q$), 'the owner cannot call take_password_try';
   assert chk.fails($q$select note_password('00000000-0000-0000-0000-00000000000b')$q$), 'the owner cannot call note_password';
   assert chk.fails($q$select request_access('00000000-0000-0000-0000-00000000000b',null,null,now(),0)$q$), 'the owner cannot call request_access';
@@ -180,7 +180,7 @@ do $$ declare t text; begin
   assert chk.fails($q$select staff_answer_request('00000000-0000-0000-0000-00000000000b','00000000-0000-0000-0000-00000000000b',false,null,'',gen_random_uuid(),now())$q$), 'a signed-out visitor cannot call staff_answer_request';
   assert chk.fails($q$select staff_resolve_report('00000000-0000-0000-0000-00000000000b',1,'',gen_random_uuid(),now())$q$), 'a signed-out visitor cannot call staff_resolve_report';
   assert chk.fails($q$select staff_remove_note('00000000-0000-0000-0000-00000000000b',1,now())$q$), 'a signed-out visitor cannot call staff_remove_note';
-  assert chk.fails($q$select take_sign_in_link('a','c',now(),5,5,5)$q$), 'a signed-out visitor cannot call take_sign_in_link';
+  assert chk.fails($q$select take_sign_in_link('a','c','sign-in',now(),5,5,5)$q$), 'a signed-out visitor cannot call take_sign_in_link';
   assert chk.fails($q$select take_password_try('a','c',now(),5,5,5)$q$), 'a signed-out visitor cannot call take_password_try';
   assert chk.fails($q$select note_password('00000000-0000-0000-0000-00000000000b')$q$), 'a signed-out visitor cannot call note_password';
   assert chk.fails($q$select request_access('00000000-0000-0000-0000-00000000000b',null,null,now(),0)$q$), 'a signed-out visitor cannot call request_access';

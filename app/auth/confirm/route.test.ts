@@ -14,7 +14,7 @@ const updateUserById = vi.fn();
 const endOthers = vi.fn();
 const generateLink = vi.fn();
 const rpc = vi.fn();
-vi.mock("@/lib/supabase/admin", () => ({ createAdminClient: () => ({ rpc, from: () => ({ delete: () => ({ eq: async () => ({ error: null }) }) }), auth: { admin: { updateUserById, signOut: endOthers, generateLink } } }) }));
+vi.mock("@/lib/supabase/admin", () => ({ createAdminClient: () => ({ rpc, from: () => ({ delete: () => ({ eq: () => ({ select: async () => ({ data: [{}], error: null }) }) }) }), auth: { admin: { updateUserById, signOut: endOthers, generateLink } } }) }));
 
 const jar = { get: vi.fn(), set: vi.fn() };
 vi.mock("next/headers", () => ({ cookies: async () => jar }));
@@ -150,6 +150,8 @@ const first = () => {
 const recorded = ["u1", { app_metadata: known }];
 const random = ["u1", { password: expect.stringMatching(/^[\w-]{43}-aA1$/), app_metadata: { password_for: null } }];
 const expired = "/sign-in?expired=1&next=%2Fprogress%3Ftab%3D2";
+/** Our own fault, which the page must not call an old link. */
+const failed = "/sign-in?failed=1&next=%2Fprogress%3Ftab%3D2";
 
 test.each(ways)("the first sign-in by %s leaves no old password, ends the other sessions and asks for a password; only our link is recorded", async (_, body) => {
   const last = body ? [] : [recorded];
@@ -225,7 +227,7 @@ test.each([
 ])("nobody is signed in, and nothing is recorded, when %s", async (_, fail, code) => {
   first();
   fail();
-  expect(await location(post())).toBe(expired);
+  expect(await location(post())).toBe(failed);
   expect(signOut.mock.calls).toEqual([[{ scope: "local" }]]);
   expect(updateUserById).not.toHaveBeenCalledWith(...recorded);
   expect(logged.mock.calls).toEqual([["A first sign-in could not be made safe:", code]]);
@@ -338,7 +340,7 @@ test.each([
   first();
   signedUpHere();
   fail();
-  expect(await location(post(sameOrigin, byLink))).toBe(`/sign-in?expired=1&next=${encodeURIComponent(signUpLink)}`);
+  expect(await location(post(sameOrigin, byLink))).toBe(`/sign-in?failed=1&next=${encodeURIComponent(signUpLink)}`);
   expect(signOut.mock.calls).toEqual([[{ scope: "local" }]]);
   expect(updateUserById).not.toHaveBeenCalledWith(...recorded);
   expect(JSON.stringify(logged.mock.calls)).not.toContain(password);
@@ -357,4 +359,17 @@ test.each([
 test("a learner with an account who signs up and opens the link elsewhere is asked for a password there", async () => {
   expect(await location(post(sameOrigin, byLink))).toBe(signUpLink);
   expect(updateUserById).not.toHaveBeenCalled();
+});
+
+test("when Supabase can't check the session of its own link, that isn't called an old link either", async () => {
+  setSession.mockResolvedValue({ error: new AuthApiError("boom", 500, "unexpected_failure") });
+  expect(await location(post(sameOrigin, standard))).toBe(failed);
+});
+
+test("values longer than any real ones are never looked at", async () => {
+  expect(await location(post(sameOrigin, { token_hash: "a".repeat(501), from }))).toBe(expired);
+  expect(await location(post(sameOrigin, { ...standard, access_token: "a".repeat(20_001) }))).toBe(expired);
+  expect(await location(post(sameOrigin, { token_hash: "a", from: `${from}${"a".repeat(10_000)}` }))).toBe("/today");
+  expect(verifyOtp).toHaveBeenCalledOnce();
+  expect(setSession).not.toHaveBeenCalled();
 });

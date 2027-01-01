@@ -38,20 +38,20 @@ export async function choosePassword(_previous: PasswordState, form: FormData): 
       const current = passwordIn(form, "current");
       if (!current) return { error: "Please enter your current password.", field: "current" };
       const checked = await checkPassword(email, current, await headers());
-      if (checked === "too many") return { error: "There were too many wrong passwords. Try again in an hour, or ask for a link below." };
-      if (checked === "wrong") return { error: "This is not your current password.", field: "current" };
+      if (checked === "too many") return { error: "Too many wrong passwords. Ask for a link below, or try again in one hour." };
+      if (checked === "wrong") return { error: "That is not your current password. Try again, or ask for a link below.", field: "current" };
     }
     const result = await setPassword(supabase, user, password);
     if ("weak" in result) return { error: LEAKED, field: "password" };
     if ("fault" in result) throw Object.assign(new Error("not set"), { code: result.fault });
   } catch (error) {
     logFault("Password not changed:", error);
-    return { error: "Something went wrong on our side. Load the page again. If you are signed out, sign in with the new password, or with a link." };
+    return { error: "Something went wrong. Load this page again. If you are signed out, try your new password, then your old one, or ask for a sign-in link." };
   }
   redirect(nextAfterPassword(form.get("next") ?? undefined) ?? "/account?password=saved#sign-in");
 }
 
-const LEAKED = "This password is known from a leak on another site, so people try it. Choose another one.";
+const LEAKED = "This password was stolen from another website, so it is not safe. Choose a different one.";
 
 /** Mails a link to the learner's own address, which opens this page again without asking for the current password. */
 export async function mailMeALink(_previous: PasswordState, form: FormData): Promise<PasswordState> {

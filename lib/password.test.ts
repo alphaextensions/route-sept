@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { MIN_LENGTH, passwordProblem, strengthOf } from "./password";
+import { MIN_LENGTH, passwordIn, passwordProblem, strengthOf } from "./password";
 
 const email = "marie.tremblay@example.test";
 
@@ -22,6 +22,19 @@ test("more than Supabase can take is refused, not cut short", () => {
   expect(passwordProblem("az7-".repeat(18), email)).not.toMatch(/too long/);
   expect(passwordProblem(`${"abcdefgh-7 ijk".repeat(5)}xyz`, email)).toMatch(/too long/);
   expect(passwordProblem("é".repeat(5) + "ç-ùà 7 ".repeat(7), email)).toMatch(/too long/);
+});
+
+test("a huge address beside the password takes no time", () => {
+  const start = performance.now();
+  for (const own of [`${"1".repeat(20_000)}a@example.test`, `a@${"1".repeat(20_000)}.test`]) expect(passwordProblem("correct horse battery", own)).toBeNull();
+  expect(performance.now() - start).toBeLessThan(100);
+});
+
+test("a form's password is cut off far above what is accepted, so a huge one is still too long, and nothing works on all of it", () => {
+  const form = new FormData();
+  form.set("password", "é".normalize("NFD").repeat(500_000));
+  expect(passwordIn(form, "password").length).toBeLessThanOrEqual(1_000);
+  expect(passwordProblem(passwordIn(form, "password"), email)).toMatch(/too long/);
 });
 
 test("a huge text is refused before it is taken apart", () => {
@@ -48,7 +61,7 @@ test("a short name in the address doesn't forbid a long password that holds it",
 });
 
 test("the hint says only what it knows: the length, and whether the password is a common one", () => {
-  expect(strengthOf("", email)).toEqual({ level: "none", text: "At least 10 characters. Three or four words that have nothing to do with each other work well." });
+  expect(strengthOf("", email)).toEqual({ level: "none", text: "Use at least 10 characters. Do not use your email address, a common password or a pattern like 1234567890. Tip: three or four unrelated words." });
   expect(strengthOf("abc", email)).toEqual({ level: "short", text: "Too short: use at least 10 characters." });
   expect(strengthOf("password123", email)).toEqual({ level: "refused", text: "This is one of the first passwords that people try. Choose another one." });
   expect(strengthOf("vtramoqz7k", email)).toEqual({ level: "enough", text: "Long enough. A longer one is harder to guess." });

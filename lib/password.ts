@@ -39,17 +39,23 @@ function isCommon(password: string): boolean {
   return [core, masked].some((text) => isWord(text) || (text.length >= 5 && rows.some((row) => row.includes(text) || backwards(row).includes(text))));
 }
 
-const letters = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+/** The letters and digits of a text, without the digits it ends in. In one pass: an address can be as long as somebody likes. */
+function core(text: string): string {
+  const kept = text.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+  let end = kept.length;
+  while (end > 0 && kept[end - 1] >= "0" && kept[end - 1] <= "9") end--;
+  return kept.slice(0, end);
+}
 
 function isAddress(password: string, email: string): boolean {
-  const typed = letters(password).replace(/\d+$/, "");
-  return typed !== "" && [email, email.split("@")[0]].some((own) => own !== "" && typed === letters(own).replace(/\d+$/, ""));
+  const typed = core(password);
+  return typed !== "" && [email, email.split("@")[0]].some((own) => typed === core(own));
 }
 
 /** Why this can't be the password of this account, in words for the learner; null when it can. */
 export function passwordProblem(password: string, email: string): string | null {
   // First, so that a huge text isn't taken apart.
-  if (password.length > MAX_BYTES || new TextEncoder().encode(password).length > MAX_BYTES) return `This is too long: use at most ${MAX_BYTES} letters, or fewer if some have accents.`;
+  if (password.length > MAX_BYTES || new TextEncoder().encode(password).length > MAX_BYTES) return `This password is too long. Use ${MAX_BYTES} characters or fewer (fewer if you use accents).`;
   if ([...new Intl.Segmenter().segment(password)].length < MIN_LENGTH) return TOO_SHORT;
   if (isAddress(password, email)) return "Don’t use your email address as your password.";
   return isCommon(password) ? COMMON : null;
@@ -59,14 +65,16 @@ export type Strength = { level: "none" | "short" | "refused" | "enough" | "long"
 
 /** What the page says while someone types. It knows the length and the commonest passwords, so it promises no more than that. */
 export function strengthOf(password: string, email: string): Strength {
-  if (!password) return { level: "none", text: `At least ${MIN_LENGTH} characters. Three or four words that have nothing to do with each other work well.` };
+  if (!password) return { level: "none", text: `Use at least ${MIN_LENGTH} characters. Do not use your email address, a common password or a pattern like 1234567890. Tip: three or four unrelated words.` };
   const problem = passwordProblem(password, email);
   if (problem === TOO_SHORT) return { level: "short", text: `Too short: use at least ${MIN_LENGTH} characters.` };
   if (problem) return { level: "refused", text: problem };
   return password.length < LONG
     ? { level: "enough", text: "Long enough. A longer one is harder to guess." }
-    : { level: "long", text: "A good length. Use it only here: we can’t see whether it is known from another site." };
+    : { level: "long", text: "A good length. Do not use this password on any other website." };
 }
 
+/** Far above MAX_BYTES, so what is cut off here is too long all the same: it is refused, never used in a shorter form. */
+const CUT = 1_000;
 /** The password in a form, the same however this device writes its accents. Spaces at the ends belong to it. */
-export const passwordIn = (form: FormData, field: string) => String(form.get(field) ?? "").normalize("NFC");
+export const passwordIn = (form: FormData, field: string) => String(form.get(field) ?? "").slice(0, CUT).normalize("NFC");

@@ -46,5 +46,5 @@ test("a dozen requests in a row are answered the same with and without an accoun
     return all;
   });
   expect(answers[0]).toBeNull();
-  for (const answer of answers.slice(1)) expect(answer).toMatch(/asked for a moment ago/);
+  for (const answer of answers.slice(1)) expect(answer).toMatch(/wait one minute/);
 });

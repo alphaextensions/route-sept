@@ -16,6 +16,7 @@ create table public.sign_in_links (
   id bigint generated always as identity primary key,
   address text not null,
   client text,
+  kind text not null check (kind in ('sign-in', 'password')),
   at timestamptz not null
 );
 create index sign_in_links_address on public.sign_in_links (address, at);
@@ -26,31 +27,32 @@ revoke all on public.sign_in_links from public, anon, authenticated;
 revoke all on sequence public.sign_in_links_id_seq from public, anon, authenticated;
 grant all on public.sign_in_links to service_role;
 
--- Counts a link that is about to be asked for, unless p_address_limit were in the hour before p_now for this address, or p_client_limit
+-- Counts a link that is about to be asked for, unless p_address_limit of this kind were in the hour before p_now for this address, or p_client_limit
 -- by this client ('too many'), or the last one for this address was less than p_wait seconds ago ('wait'). It knows nothing of accounts,
--- so the answer doesn't tell whether there is one. One after another, so that asking for many at once doesn't get past a limit.
+-- so the answer doesn't tell whether there is one. 'password' is for a forgotten one: it mails nothing where there is no account, so it
+-- has a limit of its own. One after another, so that asking for many at once doesn't get past a limit.
 -- One that is refused isn't counted, so the limit ends an hour after the links that were asked for.
 -- Someone who asks for another person's address can use up its links; the newest one in that inbox still works.
-create function public.take_sign_in_link(p_address text, p_client text, p_now timestamptz, p_address_limit int, p_client_limit int, p_wait int) returns text
+create function public.take_sign_in_link(p_address text, p_client text, p_kind text, p_now timestamptz, p_address_limit int, p_client_limit int, p_wait int) returns text
 language plpgsql set search_path = public, pg_temp as $$
 begin
-  if p_address is null or p_now is null or p_address_limit is null or p_client_limit is null or p_wait is null then
+  if p_address is null or p_kind is null or p_now is null or p_address_limit is null or p_client_limit is null or p_wait is null then
     raise exception 'bad value' using errcode = 'invalid_parameter_value';
   end if;
   -- Always the client first, so that two requests can't wait for each other.
   if p_client is not null then perform pg_advisory_xact_lock(hashtextextended('sign_in_client:' || p_client, 0)); end if;
   perform pg_advisory_xact_lock(hashtextextended('sign_in_address:' || p_address, 0));
   delete from sign_in_links where at < p_now - interval '1 day';
-  if (select count(*) from sign_in_links where address = p_address and at > p_now - interval '1 hour') >= p_address_limit
+  if (select count(*) from sign_in_links where address = p_address and kind = p_kind and at > p_now - interval '1 hour') >= p_address_limit
     or (select count(*) from sign_in_links where client = p_client and at > p_now - interval '1 hour') >= p_client_limit then
     return 'too many';
   end if;
   if exists (select from sign_in_links where address = p_address and at > p_now - make_interval(secs => p_wait)) then return 'wait'; end if;
-  insert into sign_in_links (address, client, at) values (p_address, p_client, p_now);
+  insert into sign_in_links (address, client, kind, at) values (p_address, p_client, p_kind, p_now);
   return 'ok';
 end $$;
-revoke all on function public.take_sign_in_link(text, text, timestamptz, int, int, int) from public, anon, authenticated;
-grant execute on function public.take_sign_in_link(text, text, timestamptz, int, int, int) to service_role;
+revoke all on function public.take_sign_in_link(text, text, text, timestamptz, int, int, int) from public, anon, authenticated;
+grant execute on function public.take_sign_in_link(text, text, text, timestamptz, int, int, int) to service_role;
 
 -- The papers of the mock exams ("x01-reading") are kept as lessons are ("m01-l1"). As before, but for that: the staff's counts of
 -- lessons leave them out.

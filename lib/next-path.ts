@@ -2,6 +2,8 @@
 export const PATH_HEADER = "x-pathname";
 
 const DEFAULT_PATH = "/today";
+/** More than any page of this site needs. */
+const LONGEST = 2_000;
 const BASE = "http://internal.invalid";
 
 /**
@@ -9,6 +11,7 @@ const BASE = "http://internal.invalid";
  * link can't send a learner elsewhere; anything else becomes /today.
  */
 export function safeNext(value: string | null | undefined): string {
+  if (value && value.length > LONGEST) return DEFAULT_PATH;
   // Control characters, spaces and backslashes: browsers drop or rewrite these.
   if (!value?.startsWith("/") || value.startsWith("//") || /[\u0000-\u0020\u007f\\]/.test(value)) return DEFAULT_PATH;
   // The same, or a slash, percent-encoded in the path (%25 would hide a second layer).
@@ -22,5 +25,5 @@ export function safeNext(value: string | null | undefined): string {
 
 /** `next` out of the address a sign-in link was asked for, which the mail carries as `from`. */
 export function nextFromLink(from: string): string {
-  return safeNext(URL.parse(from)?.searchParams.get("next"));
+  return from.length > 3 * LONGEST ? DEFAULT_PATH : safeNext(URL.parse(from)?.searchParams.get("next"));
 }
