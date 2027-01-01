@@ -174,3 +174,14 @@ test("the host's own addresses are left alone, and those that only look like the
   for (const url of ["/_vercel/insights/script.js", "/_vercel/speed-insights/vitals", "/_next/static/a.js", "/audio/a.mp3"]) expect(runs(url), url).toBe(false);
   for (const url of ["/", "/admin", "/admin/audit", "/_vercelx", "/nope/_vercel/a"]) expect(runs(url), url).toBe(true);
 });
+
+test("when the auth server hangs, the page still comes, and the session stays", async () => {
+  vi.useFakeTimers({ toFake: ["setTimeout"] });
+  fetch.mockImplementation((_: string, init: RequestInit) => new Promise((_, reject) => init.signal?.addEventListener("abort", () => reject(init.signal!.reason))));
+  const response = visit(1, "/");
+  await vi.advanceTimersByTimeAsync(6_000);
+  vi.useRealTimers();
+  expect((await response).status).toBe(200);
+  expect((await response).headers.getSetCookie()).toEqual([expect.stringMatching(/^signed-in=1/)]);
+  expect((await response).headers.get("x-middleware-request-cookie")).toContain("base64-");
+}, 8_000);

@@ -7,6 +7,7 @@ import { contentPolicy, NONCE_HEADER } from "@/lib/content-policy";
 import { env } from "@/lib/env";
 import { logFault } from "@/lib/log";
 import { PATH_HEADER } from "@/lib/next-path";
+import { authFetch } from "@/lib/supabase/auth-fetch";
 import { sessionCookieOptions } from "@/lib/supabase/cookie-options";
 import { flagFor, madeUp } from "@/lib/supabase/session-cookie";
 
@@ -26,14 +27,17 @@ export async function proxy(request: NextRequest) {
     request.cookies.delete(name);
     renewed.cookies.push([name, "", { ...sessionCookieOptions, path: "/", maxAge: 0 }]);
   }
+  const auth = authFetch();
   const supabase = createServerClient(
     env("NEXT_PUBLIC_SUPABASE_URL"),
     env("NEXT_PUBLIC_SUPABASE_ANON_KEY"),
     {
+      global: { fetch: auth.fetch },
       cookieOptions: sessionCookieOptions,
       cookies: {
         getAll: () => request.cookies.getAll(),
-        setAll: (list, cacheHeaders) => {
+        setAll: (all, cacheHeaders) => {
+          const list = auth.keep(all);
           list.forEach(({ name, value }) => request.cookies.set(name, value));
           renewed.cookies.push(...list.map(({ name, value, options }): [string, string, typeof options] => [name, value, options]));
           renewed.headers.push(...Object.entries(cacheHeaders));
