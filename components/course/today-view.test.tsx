@@ -10,7 +10,7 @@ const plan: TodayData["plans"][string] = { next: null, reviews: 0, pace: "none",
 /** The page as the server sends it: without JavaScript it shows the server's day. */
 function page(changes: Partial<TodayData>, planned: Partial<TodayData["plans"][string]> = {}) {
   const data: TodayData = {
-    userId: "u", answered: [], modulesLeft: [], testDate: null, dailyMinutes: null, extraTime: null, serverDay: DAY, plans: { [DAY]: { ...plan, ...planned } }, dueDays: [],
+    userId: "u", answered: [], weakSpots: 0, modulesLeft: [], testDate: null, dailyMinutes: null, extraTime: null, serverDay: DAY, plans: { [DAY]: { ...plan, ...planned } }, dueDays: [],
     finished: [{ title: "The last one", minutes: 25, doneAt: "2026-03-01T12:00:00Z" }], test: null, testFirst: false, skipped: [], focus: null, shown: {}, ...changes,
   };
   return renderToStaticMarkup(<TodayView data={data}>{null}</TodayView>).replaceAll(/<[^>]+>/g, " ").replaceAll(/\s+/g, " ");
@@ -89,4 +89,9 @@ test("one locked lesson and one phrase are not said in the plural", () => {
   expect(text).toContain("One more lesson is part of premium. The next phrase comes back tomorrow.");
   expect(text).not.toContain("You have finished the course");
   expect(page({}, { lockedLeft: 5 })).toContain("The other 5 lessons are part of premium.");
+});
+
+test("mistakes of the mock exams that can be practised today have a place in the day, and none has no place", () => {
+  expect(page({ weakSpots: 7 })).toMatch(/Practise your weak spots 7 mistakes to practise/);
+  expect(page({})).not.toContain("weak spots");
 });

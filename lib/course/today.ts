@@ -9,26 +9,27 @@ import { course, getLesson } from "./content";
 import type { DayLesson } from "./day";
 import { focusSkill, modulesFor, type FocusSkill } from "./focus";
 import { lastModule, mayLeaveOut } from "./left-out";
-import { mockRows } from "./mocks";
+import { minutesOfMocks, mockRows, mockToOffer, plannedMocks } from "./mocks";
 import { courseOverview, focusLater, focusModule, type LessonRow, type LessonStanding } from "./overview";
 import { today, type Plan } from "./plan";
 import { getProgress, type Progress } from "./progress";
 import type { Result } from "./result";
 import { daysBetween, dueBy, nearDays, type DueDay } from "./review";
+import { countsOf } from "./weak-spots";
+import { getMistakes } from "./weak-spots-store";
+import { siteDay } from "@/lib/site-time";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 /** As many as fit in the longest day: an hour of checkpoints. */
 const LESSONS = 4;
 /** In the last days before the exam, the plan goes to the last module, which prepares the exam itself. */
 const LAST_DAYS = 14;
-/** One whole practice exam a fortnight is still in time, so from then on the next one is offered wherever the learner is in the course. */
-const DAYS_PER_MOCK = 14;
 
 /** What depends on the learner's own day: how long until the exam is, and so what comes first. */
 export type PlanOfDay = Plan & {
   /** The next open lessons, the one to go on with first. */
   lessons: DayLesson[];
-  /** The first whole practice exam that is open and has papers left: after a module that is done, or because the exam is near. */
+  /** The first whole practice exam of the plan that is open and has papers left: one that was begun, or after a module that is done, or because the exam is near. */
   mock: { id: string; title: string; done: number; total: number } | null;
 };
 
@@ -46,6 +47,8 @@ export type TodayData = Settings & {
   skipped: { id: string; title: string; count: number }[];
   /** The skill that the initial test found weakest, while its modules aren't all done. `next`: the plan goes to the first of them now. */
   focus: { skill: FocusSkill; modules: { number: number; title: string; locked: boolean }[]; next: boolean; /** Module 1 isn't done yet. */ later: boolean } | null;
+  /** Mistakes of the mock exams that can be practised today. */
+  weakSpots: number;
   /** When each phrase was answered, for those of the last days. */
   answered: string[];
   /** Modules with lessons to do that the learner may leave out of the plan, and whether they do. */
@@ -70,6 +73,7 @@ export async function loadToday(userId: string, now = new Date()): Promise<Today
     getProgress(userId), hasPremium(userId, now), getSettings(userId), dueDays(userId), latestCheck(userId, now),
     getLeftOut(userId), answeredSince(userId, new Date(now.getTime() - 2 * DAY_MS)),
   ]);
+  const weakSpots = premium ? countsOf(await getMistakes(userId), siteDay(now)).ready : 0;
   // The last module may be new since they were saved.
   const leftOut = mayLeaveOut(saved);
   const finishedCheck = latest?.finishedAt ? latest : latest && (await latestFinishedCheck(userId));
@@ -120,12 +124,12 @@ export async function loadToday(userId: string, now = new Date()): Promise<Today
     return [{ title: kind === "checkpoint" ? `Checkpoint: ${moduleTitle}` : title, minutes: minutes!, doneAt, ...(state === "failed" && { failed: result! }) }];
   });
   const passed = new Set(modules.filter(({ done, lessons, locked }) => !locked && lessons.length > 0 && done === lessons.length).map(({ id }) => id));
-  const mocksLeft = premium ? mockRows(course.mocks, progress).filter(({ done, papers }) => done < papers.length) : [];
+  const mocksLeft = premium ? plannedMocks(mockRows(course.mocks, progress)) : [];
   const mockOn = (day: string) => {
-    const mock = mocksLeft.find(({ after }) => passed.has(after)) ?? (within(day, DAYS_PER_MOCK * mocksLeft.length) ? mocksLeft[0] : undefined);
+    const mock = mockToOffer(mocksLeft, passed, settings.testDate === null ? null : daysBetween(day, settings.testDate));
     return mock ? { id: mock.id, title: mock.title, done: mock.done, total: mock.papers.length } : null;
   };
-  const mockMinutes = mocksLeft.flatMap(({ papers }) => papers).reduce((sum, { done, minutes }) => sum + (done ? 0 : minutes), 0);
+  const mockMinutes = minutesOfMocks(mocksLeft);
   const taught = skill ? modulesFor(modules, skill) : [];
 
   const planFor = (day: string): PlanOfDay => ({
@@ -147,6 +151,7 @@ export async function loadToday(userId: string, now = new Date()): Promise<Today
     ...settings,
     userId,
     answered,
+    weakSpots,
     modulesLeft,
     serverDay: near[1],
     plans: Object.fromEntries(near.map((day) => [day, planFor(day)])),

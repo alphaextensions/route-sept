@@ -145,6 +145,33 @@ describe("a speaking step", () => {
   });
 });
 
+describe("the script of an examiner", () => {
+  const replies = ["Oui.", "Non.", "Ça dépend.", "Pas toujours.", "C'est possible.", "Il y a une limite."];
+  const at = (...seconds: number[]) => seconds.map((at) => ({ at, text: "Pourquoi ?" }));
+  const speak = (change: object) => {
+    const { lesson, index } = withStep("speak", { questions: undefined, seconds: 270, ...change });
+    return issues(lesson).map((issue) => issue.replace(`steps.${index}.`, ""));
+  };
+
+  test("may reply in task 2, and cut in during task 3", () => {
+    expect(speak({ task: 2, replies })).toEqual([]);
+    expect(speak({ task: 3, interruptions: at(50, 110, 170, 230) })).toEqual([]);
+  });
+
+  test.each([
+    ["replies: Only task 2 has replies", { task: 3, replies }],
+    ["interruptions: Only task 3 has interruptions", { task: 1, interruptions: at(50, 110, 170) }],
+    ["questions: A task with replies or interruptions has no questions", { task: 2, replies, questions: [{ text: "Oui ?", seconds: 20 }, { text: "Non ?", seconds: 20 }] }],
+    ["replies: Two replies are the same", { task: 2, replies: [...replies, "Oui."] }],
+    ["replies.0: has more than 8 words", { task: 2, replies: ["un deux trois quatre cinq six sept huit neuf", ...replies] }],
+    ["interruptions.1.at: leaves 20 seconds to answer, less than 30", { task: 3, interruptions: at(50, 110, 130) }],
+    ["interruptions.0.at: leaves -60 seconds to answer, less than 30", { task: 3, interruptions: at(110, 50, 170) }],
+    ["interruptions.2.at: leaves 20 seconds to answer, less than 30", { task: 3, interruptions: at(50, 110, 250) }],
+  ])("fails: %s", (message, change) => {
+    expect(speak(change)).toEqual([message]);
+  });
+});
+
 describe("the length of recordings and texts", () => {
   const words = (count: number) => "mot ".repeat(count) + "!";
   test.each([["B1", 60, 120], ["B2", 200, 300]] as const)("%s: up to %i words to hear and %i to read", (level, listen, read) => {
@@ -267,6 +294,6 @@ describe("the course outline", () => {
   test("fails when a mock exam comes twice or after no module", () => {
     const course = structuredClone(rawCourse);
     course.mocks = [course.mocks[0], { ...course.mocks[0], after: "m99" }];
-    expect(courseFile.safeParse(course).error?.issues.map(({ message }) => message)).toEqual(['Duplicate mock exam id "x01"', 'No module "m99"']);
+    expect(courseFile.safeParse(course).error?.issues.map(({ message }) => message)).toEqual([`Duplicate mock exam id "${rawCourse.mocks[0].id}"`, 'No module "m99"']);
   });
 });

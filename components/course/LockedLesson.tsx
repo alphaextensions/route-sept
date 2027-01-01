@@ -4,7 +4,7 @@ import { withFrench } from "@/components/French";
 import type { LessonInfo, Module } from "@/lib/course/content";
 
 /** In place of a lesson that needs premium. It says only what the course page says too. */
-export function LockedLesson({ module, lesson }: { module: Pick<Module, "title">; lesson: Pick<LessonInfo, "title" | "goal"> & { kind: LessonInfo["kind"] | "mock exam" } }) {
+export function LockedLesson({ module, lesson }: { module: Pick<Module, "title">; lesson: Pick<LessonInfo, "title" | "goal"> & { kind: LessonInfo["kind"] | "mock exam" | "practice" } }) {
   return (
     <CardPage>
       <p className="font-bold text-muted">{withFrench(module.title)}</p>

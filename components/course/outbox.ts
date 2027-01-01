@@ -4,6 +4,7 @@ import { ApiError } from "@/components/test-runner/api";
 import type { Notice } from "@/components/test-runner/attempt-session";
 import { readObject, type LearnerStorage } from "@/components/test-runner/learner-storage";
 import { createRetrier } from "@/components/test-runner/retrier";
+import { stepOfVersion } from "@/lib/course/versions";
 import type { SessionApi } from "./lesson-session";
 
 export const lessonKey = (lesson: string) => `lesson:${lesson}`;
@@ -73,7 +74,7 @@ export function createOutbox({ storage, api, review, onSent }: {
    */
   const tried = new Map<string, string | null>();
 
-  const isOpen = (lesson: string, step: string | null) => open?.lesson === lesson && (step === null || open.step === step);
+  const isOpen = (lesson: string, step: string | null) => open?.lesson === lesson && (step === null || open.step === stepOfVersion(step));
   const texts = () =>
     storage.keys().flatMap((key) => {
       const [kind, lesson, step] = key.split(":");

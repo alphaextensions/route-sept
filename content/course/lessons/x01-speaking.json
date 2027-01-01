@@ -58,18 +58,32 @@
       "ideas": [
         "Open: say hello, say what you want to do at home, then ask how the place works",
         "Points you could choose: price, tools, length of a loan, late or broken tools, advice, opening hours, how to join",
-        "The page can't answer you: leave a pause after each question, imagine a reply, and react to it",
+        "The replies are short, and written in advance: react to each one, even an odd one, then ask for more",
         "Go further on one point: an extra cost, an exception, a limit. «Et si…» works well here",
         "Close: say what you decide, then thank the person",
         "About the model answer: the course wrote it, at about the level to aim for. It is not a marked candidate answer."
       ],
       "checklist": [
         "Task: I asked about at least six different points, which I had found myself.",
-        "Task: at least twice, I reacted to a reply I had imagined before I asked again, with words such as «d'accord» or «dans ce cas».",
-        "Time: I left a short pause after each question, and I had enough questions for most of the time.",
+        "Task: at least twice, I reacted to the examiner's reply before I asked again, with words such as «d'accord» or «dans ce cas».",
+        "Time: I had enough questions for most of the time, and I didn't wait long after each reply.",
         "Structure: I greeted the person and said why I was there. At the end I said what I had decided and thanked them.",
         "Register: I said «vous» all the way through, as with someone I don't know.",
         "Language: I asked in at least three ways, for example with «est-ce que», «combien» and «pourriez-vous»."
+      ],
+      "replies": [
+        "Il faut d'abord s'inscrire.",
+        "Ça dépend de l'outil.",
+        "Il y a deux possibilités.",
+        "Oui, mais il y a une limite.",
+        "C'est plus simple pour les membres.",
+        "Pour les gros outils, non.",
+        "Seulement sur réservation.",
+        "Il y a un petit supplément.",
+        "Ça change en hiver.",
+        "On peut s'arranger.",
+        "Oui, la première fois.",
+        "C'est expliqué sur notre site."
       ],
       "modelAnswer": "Un échange possible. Les réponses de l'examinateur sont inventées.\n\nExaminateur : Bonjour, bienvenue ! Je peux vous aider ?\n\nCandidate : Bonjour ! Je viens d'emménager dans un vieil appartement et j'ai quelques travaux à faire. Une voisine m'a parlé de votre bibliothèque d'outils. Pourriez-vous m'expliquer comment ça fonctionne ?\n\nExaminateur : Vous réservez un outil en ligne et vous venez le chercher ici.\n\nCandidate : D'accord, c'est simple. Et combien est-ce que ça coûte ?\n\nExaminateur : C'est quarante dollars par an. Ensuite, tous les prêts sont gratuits.\n\nCandidate : Ah, c'est moins cher que d'acheter une perceuse ! Quels outils est-ce que vous avez ? Par exemple, est-ce que vous prêtez des échelles ?\n\nExaminateur : Oui, et nous avons aussi du matériel pour la peinture.\n\nCandidate : Parfait, parce que je voudrais repeindre mon salon. Combien de temps est-ce qu'on peut garder un outil ?\n\nExaminateur : Sept jours, et vous pouvez prolonger une fois.\n\nCandidate : Très bien. Et si je rends un outil en retard, qu'est-ce qui se passe ?\n\nExaminateur : Vous payez deux dollars par jour.\n\nCandidate : Je comprends. J'ai une autre question, parce que je ne suis pas très adroite : si je casse un outil, est-ce que je dois le remplacer ?\n\nExaminateur : Non, pas si c'est un accident. Nous essayons d'abord de le réparer.\n\nCandidate : Ça me rassure ! Est-ce que quelqu'un pourrait me montrer comment utiliser une perceuse ?\n\nExaminateur : Oui, nous donnons un petit cours gratuit le samedi matin.\n\nCandidate : C'est une très bonne idée. À quelle heure est-ce qu'il commence ?\n\nExaminateur : À dix heures.\n\nCandidate : Dans ce cas, je peux venir. Une dernière question : quels papiers est-ce qu'il faut apporter pour s'inscrire ?\n\nExaminateur : Une pièce d'identité et une preuve d'adresse.\n\nCandidate : J'ai mon permis de conduire, mais je n'ai pas de facture avec moi. Je vais donc revenir samedi pour m'inscrire et suivre le cours. Merci beaucoup pour votre aide, et bonne journée !"
     },
@@ -96,26 +110,22 @@
         "Register: I disagreed politely, for example with «je comprends, mais», and I sounded as if I was talking, not reading.",
         "Language: I used the conditional to suggest something, such as «on pourrait», and I corrected myself when I heard a mistake."
       ],
-      "questions": [
+      "interruptions": [
         {
-          "text": "À votre avis, faudrait-il éteindre les lumières des rues au milieu de la nuit ?",
-          "seconds": 49
+          "at": 50,
+          "text": "Je vous arrête. Sur quoi vous appuyez-vous ? Donnez-moi un exemple précis."
         },
         {
-          "text": "Pouvez-vous me donner un exemple, dans votre ville ou dans un endroit que vous connaissez ?",
-          "seconds": 49
+          "at": 110,
+          "text": "Vos voisins pensent exactement le contraire. Que leur répondez-vous ?"
         },
         {
-          "text": "Je vous arrête. Vos voisins pensent exactement le contraire. Que leur répondez-vous ?",
-          "seconds": 49
+          "at": 170,
+          "text": "Et les gens qui travaillent la nuit ? Qu'est-ce que votre solution change pour eux ?"
         },
         {
-          "text": "Pensez aux gens qui travaillent la nuit. Qu'est-ce que votre solution change pour eux ?",
-          "seconds": 49
-        },
-        {
-          "text": "Pour finir, qui devrait prendre cette décision : la mairie ou les habitants ?",
-          "seconds": 49
+          "at": 230,
+          "text": "Alors, qui devrait prendre cette décision : la mairie ou les habitants ?"
         }
       ],
       "modelAnswer": "Oui, je suis plutôt pour, par exemple entre une heure et cinq heures du matin. D'abord, à cette heure-là, il n'y a presque personne dehors. On éclaire donc des rues vides, et ce sont les habitants qui paient. Avec cet argent, la ville pourrait réparer les trottoirs. Ensuite, avec toutes ces lumières, on ne voit plus le ciel. Mon fils a découvert les étoiles pendant nos vacances à la campagne, et je trouve ça dommage.\n\nOui, bien sûr. Ma cousine habite dans un village près de Rimouski. Depuis deux ans, on y éteint les lumières à minuit, sauf dans la rue principale. Au début, elle n'était pas contente, parce qu'elle avait peur de promener son chien le soir. Ensuite, elle a acheté une petite lampe et elle s'est habituée. L'année dernière, on a demandé leur avis aux habitants, et la plupart ont voulu continuer.\n\nJe comprends leur inquiétude. Ils me diraient sans doute que le noir fait peur et qu'on peut tomber, surtout l'hiver, quand il y a de la glace. C'est vrai, mais on n'est pas obligé de tout éteindre. On pourrait garder une lumière sur deux, ou installer des lampes qui s'allument quand quelqu'un passe. Je leur proposerais de faire un essai pendant trois mois, puis d'en parler tous ensemble.\n\nC'est un point important. Moi-même, j'ai travaillé la nuit dans une boulangerie, et je rentrais à pied vers quatre heures. Pour ces personnes, il faudrait que les arrêts d'autobus et les grandes rues restent éclairés. Par contre, dans les petites rues où personne ne passe, je ne vois pas l'intérêt. On pourrait aussi demander aux entreprises à quelle heure leurs employés sortent. Comme ça, la ville choisirait mieux les rues à éteindre.\n\nLes deux, à mon avis, mais pas au même moment. Les habitants connaissent leur quartier : ils savent où il y a un escalier dangereux, par exemple. Il faut donc les écouter d'abord. Ensuite, c'est à la mairie de décider, parce que c'est elle qui est responsable. Pour conclure, je reste favorable à cette idée, à condition qu'on avance rue par rue et qu'on écoute les gens."

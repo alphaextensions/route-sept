@@ -11,6 +11,7 @@ import type { Draft } from "@/lib/checks/types";
 import type { Progress } from "@/lib/course/progress";
 import type { ExtraTime } from "@/lib/exam/extra-time";
 import { minutesText } from "@/lib/course/time";
+import { versionIds } from "@/lib/course/versions";
 import { createCourseApi, type CourseApi } from "./api";
 import { createLessonSession, type LessonSession, type LessonState } from "./lesson-session";
 import { LessonEnd } from "./LessonEnd";
@@ -98,7 +99,7 @@ export function LessonPlayer({
       const at = steps.findIndex((step) => `#${step.id}` === location.hash);
       if (at < 0) return;
       history.replaceState(history.state, "", location.pathname);
-      if (at <= session.getState().step || isUnsent(storage, workKey(id, steps[at].id))) session.goTo(at);
+      if (at <= session.getState().step || versionIds(steps[at].id).some((version) => isUnsent(storage, workKey(id, version)))) session.goTo(at);
     };
     session.start();
     followLink();
@@ -303,9 +304,8 @@ function StepScreen({
     case "read":
       return <Read step={step} {...marked} />;
     case "write":
-      return <Write step={step} lessonId={lessonId} saved={texts[step.id] ?? noText} storage={storage} api={work} backTo={backTo} onDraft={onDraft} onNext={leave} onSkip={() => leave(false)} />;
+      return <Write step={step} lessonId={lessonId} texts={texts} storage={storage} api={work} backTo={backTo} onDraft={onDraft} onNext={leave} onSkip={() => leave(false)} />;
     case "speak":
       return <Speak step={step} extra={extra} onNext={() => leave(true)} onSkip={() => leave(false)} />;
   }
 }
-const noText: Draft = { text: "", rev: 0, writer: null };

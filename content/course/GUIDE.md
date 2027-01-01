@@ -67,7 +67,7 @@ A checkpoint has exactly 12 marked steps and nothing else. It samples all four l
 
 ## Mock exams
 
-A mock exam is a whole practice exam: four papers with the exam's numbers and times. `course.json` lists them, `x01`, `x02` and `x03`, each with its title and the module it stands `after`. Learners see them in the order of those places, and their titles count in that order: the number in an id says nothing about it, so `x03` can be "Mock exam 2". Don't change `course.json`. Each paper is one file:
+A mock exam is a whole practice exam: four papers with the exam's numbers and times. `course.json` lists the eight of them, `x01`, `x02`, `x03`, `x04`, `x05`, `x06`, `x07` and `x08`, each with its title and the module it stands `after`. Learners see them in the order of those places, and their titles count in that order: the number in an id says nothing about it, so `x04` can be "Mock exam 1". Don't change `course.json`. Each paper is one file:
 
 | File | Steps | Time on the page |
 |---|---|---|
@@ -78,7 +78,7 @@ A mock exam is a whole practice exam: four papers with the exam's numbers and ti
 
 A file is `{ "id": "x01-listening", "steps": [ … ] }` and nothing else: no `minutes`, no `phrases`, no `explain` or `tip` steps, and no `lesson` on a step. The steps have the same fields as in a lesson. Check with `node scripts/check-course.ts x01` (or `x01-listening` for one file, and `--lessons <folder>` for drafts).
 
-On the page, listening plays each recording once, then speaks and shows the question, and never goes back. In reading the learner may move between questions. Nothing is marked before the paper ends. Then the learner sees how many answers were right in each third, and every question with its `why`.
+On the page, listening plays each recording once, then speaks and shows the question, and never goes back. In reading the learner may move between questions. Nothing is marked before the paper ends. Then the learner sees how many answers were right in each third, and every question with its `why`. After listening and reading, a level shows too, always as a range such as "About NCLC 6 to 7" and as an estimate, not an official result: never one level, never points, and nothing for writing and speaking. `lib/exam/level-range.ts` weighs the thirds by the levels below, so keep to them.
 
 **Listening and reading.** Everything the learner hears or reads in the paper is French: `question` and all `options` too. Only `why` is in English, and `kind` names the document as in lessons.
 
@@ -92,6 +92,6 @@ On the page, listening plays each recording once, then speaks and shows the ques
 
 **Speaking.** Every task has a `checklist`, `ideas` and a `modelAnswer`.
 
-- `s1`: task 1, `prepSeconds` 0, `seconds` 120, with `questions`: 5 or 6 of the examiner's. Their seconds plus 5 for asking each one come to at most 120, for example 6 questions of 15 seconds.
-- `s2`: task 2, `prepSeconds` 120, `seconds` 210. The `prompt` gives the situation only, and who the examiner plays: no list of what to ask, because finding the questions is the task. No `questions` either: the page says before the task that it can't answer, and that the learner imagines each reply.
-- `s3`: task 3, `prepSeconds` 0, `seconds` 270. `questions` is optional: 5 of at most 49 seconds, the first asking for the learner's view, the others interrupting with an objection or a request for an example. The sum of at most 270 holds.
+- `s1`: task 1, `prepSeconds` 0, `seconds` 120, with `questions`: 5 or 6 of the examiner's. Their seconds plus 5 for asking each one come to at most 120, for example 6 questions of 15 seconds. The page spreads them over the one clock of 120 seconds.
+- `s2`: task 2, `prepSeconds` 120, `seconds` 210. The `prompt` gives the situation only, and who the examiner plays: no list of what to ask, because finding the questions is the task. No `questions`. Give `replies`: 6 to 16 of the examiner's short answers in French, at most 8 words each, all different; 12 is a good number. Each time the learner presses «I've asked my question», the page says the next one. It can't hear the question, so write replies that fit almost any, and that make the learner ask again: «Ça dépend de l'outil.», «Il y a deux possibilités.», not «Quarante dollars.» Without `replies`, the page says that it can't answer and that the learner imagines each reply.
+- `s3`: task 3, `prepSeconds` 0, `seconds` 270. Give `interruptions`: 3 to 5 items `{ "at": 50, "text": "Je vous arrête. Que répondez-vous à ceux qui pensent le contraire ?" }`, the second of the clock at which the examiner cuts in, and the question. Good seconds are 50, 110, 170 and 230: each needs at least 30 seconds after it. The learner may hold either view, so each question must challenge both. `modelAnswer` opens with the view, then answers them in order, one paragraph each. They replace `questions`, which older papers may still have: a step can't have both.

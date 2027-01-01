@@ -1,0 +1,134 @@
+{
+  "id": "x06-speaking",
+  "steps": [
+    {
+      "id": "s1",
+      "type": "speak",
+      "task": 1,
+      "prompt": "Je vais vous poser quelques questions sur vous, votre quotidien et vos goûts. Répondez à chaque question en quelques phrases.",
+      "prepSeconds": 0,
+      "seconds": 120,
+      "ideas": [
+        "Yourself: your name, where you live, and since when",
+        "School: one teacher or one subject you remember, and why",
+        "Your favourite season: what you do then, and how you feel",
+        "Help: who you helped, what you did, and how it ended",
+        "Something to learn: what, where or with whom, and what you would do with it",
+        "About the model answer: the course wrote it, at about the level to aim for. It is not a marked candidate answer."
+      ],
+      "checklist": [
+        "Task: I answered each question that was asked, not a different one that I had prepared.",
+        "Time: I gave at least two sentences to each question, and I wasn't still speaking when the next one came.",
+        "Structure: I gave the answer first, then a detail, a reason or an example.",
+        "Connectors and register: I joined my sentences with words such as «parce que», «mais» or «surtout», and I didn't sound as if I was reciting.",
+        "Language: I used the imparfait to describe my school years, and the passé composé to tell how I helped someone.",
+        "Language: I used at least one conditional, such as «j'aimerais» or «je pourrais», for what I would like to learn."
+      ],
+      "questions": [
+        {
+          "text": "Bonjour. Pour commencer, pouvez-vous me dire qui vous êtes et où vous habitez ?",
+          "seconds": 19
+        },
+        {
+          "text": "Quel souvenir gardez-vous de vos années d'école ?",
+          "seconds": 19
+        },
+        {
+          "text": "Quelle saison préférez-vous, et que faites-vous pendant cette saison ?",
+          "seconds": 19
+        },
+        {
+          "text": "Racontez-moi la dernière fois que vous avez aidé quelqu'un.",
+          "seconds": 19
+        },
+        {
+          "text": "Et qu'est-ce que vous aimeriez apprendre à faire, si vous aviez plus de temps ?",
+          "seconds": 19
+        }
+      ],
+      "modelAnswer": "Bonjour. Je m'appelle Farid, j'ai trente-huit ans et je viens d'Algérie. J'habite à Ottawa depuis trois ans, dans un petit appartement près du canal. Je travaille comme électricien.\n\nJe me souviens surtout de mon professeur de géographie. Il était sévère, mais il racontait ses voyages et toute la classe l'écoutait. C'est un peu grâce à lui que j'ai eu envie de partir.\n\nJe préfère l'hiver, et ça surprend mes amis ! J'adore le silence quand il vient de neiger. La fin de semaine, je patine avec mes enfants, et après, on mange une soupe bien chaude.\n\nC'était mardi dernier. La voiture de ma voisine était bloquée dans la neige, et elle devait aller travailler. J'ai pris ma pelle, un autre voisin a poussé, et elle est partie à l'heure. Le soir, elle nous a apporté un gâteau.\n\nJ'aimerais apprendre à jouer de la guitare. Mon frère en joue très bien, mais moi, je ne connais que deux chansons. Je pourrais suivre un cours du soir et, un jour, jouer avec lui."
+    },
+    {
+      "id": "s2",
+      "type": "speak",
+      "task": 2,
+      "prompt": "Une amie vous a parlé d'une épicerie coopérative de votre quartier : les clients en sont aussi les propriétaires, et ils y travaillent quelques heures par mois. J'en suis membre et je suis à l'accueil aujourd'hui. Vous venez me voir et vous me posez des questions pour obtenir les informations dont vous avez besoin.",
+      "prepSeconds": 120,
+      "seconds": 210,
+      "ideas": [
+        "Open: say hello, say who told you about the shop, then ask how it works",
+        "Points you could choose: cost, hours of work, kinds of task, prices, products, opening hours, trying it first, leaving",
+        "The replies are short, and written in advance: react to each one, even an odd one, then ask for more",
+        "Go further on one point that worries you: a month when you are ill, away or very busy. «Et si…» works well here",
+        "Close: say what you decide, then thank the person",
+        "About the model answer: the course wrote it, at about the level to aim for. It is not a marked candidate answer."
+      ],
+      "checklist": [
+        "Task: I asked about at least six different points, which I had found myself.",
+        "Task: at least twice, I reacted to the examiner's reply before I asked again, with words such as «ah bon» or «dans ce cas».",
+        "Time: I had enough questions for most of the time, and I didn't wait long after each reply.",
+        "Structure: I greeted the person and said why I was there. At the end I said what I had decided and thanked them.",
+        "Register: I said «vous» all the way through, in a friendly and polite tone.",
+        "Language: I asked in at least three ways, for example with «est-ce que», «quel» and «pourriez-vous»."
+      ],
+      "replies": [
+        "Il faut d'abord devenir membre.",
+        "Moins que vous ne le pensez.",
+        "Vous avez le choix.",
+        "Ça dépend des mois.",
+        "Oui, avec un membre d'expérience.",
+        "Pas pour tous les produits.",
+        "Surtout le matin.",
+        "Il y a quelques exceptions.",
+        "Le premier mois, non.",
+        "Il faut trouver un remplaçant.",
+        "On en discute en réunion.",
+        "Oui, mais prévenez-nous à l'avance."
+      ],
+      "modelAnswer": "Un échange possible. Les réponses de l'examinateur sont inventées.\n\nExaminateur : Bonjour ! Est-ce que je peux vous renseigner ?\n\nCandidat : Bonjour, madame. Mon amie Julie fait ses courses ici et elle en est très contente. Pourriez-vous m'expliquer comment fonctionne votre épicerie ?\n\nExaminateur : C'est simple : chaque membre achète une part, puis travaille trois heures par mois.\n\nCandidat : Ah bon, trois heures seulement ! Et combien coûte une part ?\n\nExaminateur : Cent dollars. On vous les rend si vous partez.\n\nCandidat : D'accord, c'est rassurant. Quel genre de travail est-ce qu'on fait ?\n\nExaminateur : On remplit les rayons, on tient la caisse ou on fait le ménage.\n\nCandidat : Je n'ai jamais utilisé de caisse. Est-ce que quelqu'un me montrerait comment faire ?\n\nExaminateur : Bien sûr, vous travaillez toujours avec un membre d'expérience.\n\nCandidat : Parfait. Est-ce que je pourrais choisir mes heures ? Je travaille souvent le soir.\n\nExaminateur : Oui, vous les choisissez sur un calendrier, un mois à l'avance.\n\nCandidat : Très bien. Et si je suis malade ce jour-là, qu'est-ce qui se passe ?\n\nExaminateur : Vous appelez, et vous faites vos heures le mois suivant.\n\nCandidat : Je comprends. Parlons un peu des produits : d'où viennent vos légumes en hiver ?\n\nExaminateur : Surtout de la région : des carottes, des choux, des pommes de terre. Le reste est importé.\n\nCandidat : Et les prix ? Est-ce que c'est vraiment moins cher qu'au supermarché ?\n\nExaminateur : En moyenne, quinze pour cent de moins.\n\nCandidat : C'est intéressant, surtout avec trois enfants ! Justement, est-ce que ma femme pourrait faire les courses avec ma carte ?\n\nExaminateur : Oui, une carte suffit pour toute la famille.\n\nCandidat : Une dernière question : est-il possible d'essayer avant de s'inscrire ?\n\nExaminateur : Oui, vous pouvez acheter ici pendant un mois sans être membre.\n\nCandidat : Dans ce cas, je vais commencer par ce mois d'essai, dès aujourd'hui. Si tout va bien, je reviendrai m'inscrire avec ma femme. Merci beaucoup pour vos explications, madame, et bonne journée !"
+    },
+    {
+      "id": "s3",
+      "type": "speak",
+      "task": 3,
+      "prompt": "À votre avis, toutes les entreprises devraient-elles passer à la semaine de quatre jours ? Donnez votre opinion et défendez-la. Je peux vous interrompre pour vous poser des questions.",
+      "prepSeconds": 0,
+      "seconds": 270,
+      "ideas": [
+        "Position: yes, no, or yes for some jobs or under one condition, such as the same pay",
+        "The worker: rest, children, appointments, but also longer days",
+        "The company: hiring, absences, customers who call on Friday",
+        "An example: someone you know, a job you have had, or a company you have read about",
+        "The other side: hospitals, schools, small shops. Grant them a point, then suggest something, such as a trial or days off in turn",
+        "About the model answer: the course wrote it, at about the level to aim for. It is not a marked candidate answer."
+      ],
+      "checklist": [
+        "Task: I gave my position in the first two sentences, and I still held it, or explained why it changed, at the end.",
+        "Task: I answered each interruption directly before I went on with my own ideas.",
+        "Structure: I gave two different reasons and one precise example that says who, what happened and with what result.",
+        "Connectors: I marked my reasons and a contrast, for example with «d'abord», «en plus», «par contre» or «même si».",
+        "Register: I granted a point to the other side politely, for example with «c'est vrai, mais», and I sounded as if I was talking, not reading.",
+        "Language: I used at least one conditional, such as «on pourrait» or «il faudrait», and I corrected myself when I heard a mistake."
+      ],
+      "interruptions": [
+        {
+          "at": 50,
+          "text": "Je vous interromps. Connaissez-vous quelqu'un, ou une entreprise, pour qui cela a changé quelque chose ?"
+        },
+        {
+          "at": 110,
+          "text": "Attendez. Un petit commerçant dit que c'est impossible, mais ses employés en rêvent. Que leur répondez-vous ?"
+        },
+        {
+          "at": 170,
+          "text": "Et si l'on garde le même nombre d'heures, avec des journées de dix heures, est-ce encore un progrès ?"
+        },
+        {
+          "at": 230,
+          "text": "Alors, est-ce que c'est à la loi de décider, ou à chaque entreprise ?"
+        }
+      ],
+      "modelAnswer": "Toutes, non, mais beaucoup plus qu'aujourd'hui, oui. D'abord, les gens reposés travaillent mieux. Le vendredi après-midi, dans mon ancien bureau, on regardait surtout l'heure. Ensuite, un jour libre en semaine, ça change la vie : on peut aller chez le dentiste ou à la banque sans demander la permission. Par contre, je ne crois pas qu'une seule formule convienne à tous les métiers. Il faut commencer là où c'est possible.\n\nOui, ma sœur. Elle est graphiste à Québec, et son entreprise est passée à quatre jours l'année dernière. Au début, elle était stressée, parce qu'elle avait autant de travail et moins de temps. Alors, son équipe a supprimé la moitié des réunions. Maintenant, le vendredi, elle s'occupe de notre père, qui est âgé. Elle m'a dit qu'elle ne changerait d'emploi pour rien au monde.\n\nJe comprends le commerçant. S'il a deux employés, il ne peut pas fermer un jour de plus. C'est vrai, mais la semaine de quatre jours ne veut pas dire que le magasin ferme : les employés peuvent prendre leur congé à tour de rôle. Et puis, il pourrait faire un essai pendant les mois tranquilles, en janvier par exemple. Si ça coûte trop cher, il arrête, et au moins, il saura pourquoi.\n\nPour certaines personnes, oui, parce qu'elles gagnent une journée et font moins de trajets. Mais dix heures, c'est long, surtout dans un travail physique. Quand j'étais serveur, après huit heures debout, je faisais des erreurs. Et les parents ne verraient presque plus leurs enfants du lundi au jeudi. Pour moi, le vrai progrès, c'est de travailler un peu moins, pas de tout faire en quatre jours. Sinon, il faut au moins que l'employé ait le choix.\n\nÀ chaque entreprise, je pense, mais avec ses employés. La loi pourrait les encourager, en aidant celles qui veulent essayer. Par contre, si elle oblige tout le monde en même temps, les hôpitaux et les petits commerces auront de gros problèmes, même si l'idée est bonne. En conclusion, je suis pour la semaine de quatre jours, à condition qu'on avance doucement et que personne ne perde de salaire."
+    }
+  ]
+}

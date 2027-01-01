@@ -86,13 +86,25 @@ const step = z.discriminatedUnion("type", [
    * A speaking task. Recorded on the device only. Not scored: time, ideas and a sample answer.
    * `questions`: the examiner's, in French, asked aloud one after the other, each followed by its seconds to answer.
    * `checklist`: English lines that the learner ticks while listening to their own recording.
+   * `replies`: in task 2, the examiner's short answers, one each time the learner says that they have asked a question.
+   * `interruptions`: in task 3, the questions with which the examiner cuts in, and the second of the clock (`at`) for each.
    */
   z.object({
     id: stepId, type: z.literal("speak"), task, prompt: text, prepSeconds: z.number().int().min(0).max(120),
     seconds: z.number().int().min(20).max(270), ideas: z.array(text).min(2).max(6), modelAnswer: text,
     checklist: z.array(text).min(3).max(6).optional(),
     questions: z.array(z.object({ text, seconds: z.number().int().min(10).max(60) }).strict()).min(2).max(8).optional(),
-  }).strict().superRefine(({ seconds, questions }, ctx) => {
+    replies: z.array(text.refine((reply) => countWords(reply) <= 8, "has more than 8 words")).min(6).max(16).refine(allDifferent, "Two replies are the same").optional(),
+    interruptions: z.array(z.object({ text, at: z.number().int().min(20) }).strict()).min(3).max(5).optional(),
+  }).strict().superRefine(({ task, seconds, questions, replies, interruptions }, ctx) => {
+    const issue = (path: PropertyKey[], message: string) => ctx.addIssue({ code: "custom", path, message });
+    if (replies && task !== 2) issue(["replies"], "Only task 2 has replies");
+    if (interruptions && task !== 3) issue(["interruptions"], "Only task 3 has interruptions");
+    if (questions && (replies || interruptions)) issue(["questions"], "A task with replies or interruptions has no questions");
+    interruptions?.forEach(({ at }, i) => {
+      const next = interruptions[i + 1]?.at ?? seconds;
+      if (next - at < 30) issue(["interruptions", i, "at"], `leaves ${next - at} seconds to answer, less than 30`);
+    });
     const needed = questions?.reduce((sum, question) => sum + question.seconds, 0) ?? 0;
     if (seconds < needed) ctx.addIssue({ code: "custom", path: ["seconds"], message: `is ${seconds}, but the questions take ${needed}` });
   }),

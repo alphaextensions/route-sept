@@ -137,6 +137,17 @@ test("what the open page sends itself is left to it, but still counts as unsent"
   expect(outbox.getState().unsent).toBe(false);
 });
 
+test("the versions of the open step's text are left to the page too", async () => {
+  await writeOffline("Bonjour encore", "m01-l3", "w1-v2");
+  down = null;
+  const { outbox } = open({ lesson: "m01-l3", step: "w1" });
+  await settle(5_000);
+  expect(outbox.getState()).toEqual({ unsent: true, items: [] });
+  outbox.look({ lesson: "m01-l3", step: "c2" });
+  await settle();
+  expect(texts["m01-l3 w1-v2"].text).toBe("Bonjour encore");
+});
+
 test("a text that another device has changed too waits for the learner's choice", async () => {
   await writeOffline("From the laptop");
   down = null;

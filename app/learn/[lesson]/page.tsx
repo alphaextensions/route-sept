@@ -12,6 +12,7 @@ import { course, getLesson, getPaper, lessonOrder, withReplies, type Lesson, typ
 import { mockRows, skillModules } from "@/lib/course/mocks";
 import { getLessonProgress, getProgress, getWorks } from "@/lib/course/progress";
 import { learnerSeed } from "@/lib/course/seed";
+import { levelRange } from "@/lib/exam/level-range";
 
 /** What the outline says about a lesson. It holds nothing of the lesson itself, so anyone may see it. */
 function outlineOf(id: string) {
@@ -91,6 +92,7 @@ async function MockExam({ userId, mock, paper }: { userId: string; mock: Mock; p
       extra={extraTime}
       modules={skillModules(course.modules, skill)}
       withReplies={withReplies}
+      level={saved && saved.runMarked !== null && (skill === "listening" || skill === "reading") ? { run: saved.run, range: levelRange(skill, steps.map(({ id }) => saved.answers[id]?.right ?? null)) } : null}
     />
   );
 }

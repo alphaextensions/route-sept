@@ -1,0 +1,56 @@
+{
+  "id": "x07-writing",
+  "steps": [
+    {
+      "id": "w1",
+      "type": "write",
+      "task": 1,
+      "prompt": "Près de chez vous, un atelier aide les gens à réparer eux-mêmes leurs objets. Vous y êtes allé(e) pour la première fois. Vous écrivez un message à votre amie Yasmine : vous lui décrivez cet atelier, vous lui racontez ce que vous avez réparé et vous l'invitez à venir avec vous la prochaine fois.\n\nÉcrivez un message de 60 à 120 mots.",
+      "minWords": 60,
+      "maxWords": 120,
+      "checklist": [
+        "Task: I described the workshop, told Yasmine what I repaired, and invited her to come next time.",
+        "Limits: my message has 60 to 120 words, counted.",
+        "Structure: I opened with a greeting, gave each subject its own paragraph, and signed off.",
+        "Register: I wrote to a friend, with «tu» all the way through and no formal closing.",
+        "Language: I used the present to describe the place and the passé composé for what I did there, and joined ideas with words such as «parce que», «donc» or «où».",
+        "Model answer: I compared it with my text. The course wrote it, at about the level to aim for; it is not a marked candidate answer."
+      ],
+      "modelAnswer": "Salut Yasmine,\n\nSamedi, j'ai découvert un endroit que tu vas adorer : un atelier de réparation, juste derrière le marché. C'est une grande salle un peu en désordre, où des bénévoles prêtent des outils et donnent des conseils. L'entrée est gratuite et l'ambiance est très sympathique.\n\nJ'ai apporté ma vieille radio, parce qu'elle ne s'allumait plus. Un monsieur m'a montré comment l'ouvrir, et j'ai changé un fil moi-même ! J'étais tellement fière que je l'ai écoutée toute la soirée.\n\nJ'y retourne samedi prochain, à dix heures. Est-ce que tu veux venir avec moi ? Tu pourrais apporter ta lampe cassée. Ensuite, on ira prendre un café.\n\nJe t'embrasse,\nClaire"
+    },
+    {
+      "id": "w2",
+      "type": "write",
+      "task": 2,
+      "prompt": "Le site « Apprendre à tout âge » publie des témoignages d'adultes qui ont appris une langue étrangère. Vous écrivez un article pour ce site : vous racontez comment vous avez appris une langue, vous dites ce qui a été difficile et ce qui vous a plu, et vous donnez des conseils à ceux qui voudraient commencer.\n\nÉcrivez un article de 120 à 150 mots.",
+      "minWords": 120,
+      "maxWords": 150,
+      "checklist": [
+        "Task: I told how I learned a language, said what was hard and what I liked, and gave at least one piece of advice.",
+        "Limits: my article has 120 to 150 words, counted.",
+        "Structure: I gave the article a title, and each paragraph has one job: the story, my opinion, the advice.",
+        "Connectors: I put the story in order with words such as «au début» and «puis», and marked a contrast with «pourtant» or «par contre».",
+        "Register and language: I spoke to my readers with «vous», and I used the imparfait for habits and the passé composé for single events.",
+        "Model answer: I compared it with my text. The course wrote it, at about the level to aim for; it is not a marked candidate answer."
+      ],
+      "modelAnswer": "Ma première blague en français\n\nJ'ai commencé le français à trente-huit ans, quand je suis arrivé à Moncton. Au début, je suivais un cours deux soirs par semaine, après le travail. J'étais souvent fatigué et j'oubliais les mots aussi vite que je les apprenais.\n\nLe plus difficile, c'était le téléphone : sans voir la personne, je ne comprenais presque rien. Puis mon voisin Gérard m'a invité à regarder le hockey chez lui. Tous les samedis, nous parlions du match, et il me corrigeait gentiment. Un soir, j'ai raconté une blague et tout le monde a ri. Pourtant, j'avais fait au moins trois fautes !\n\nSi vous hésitez à commencer, trouvez d'abord une activité que vous aimez et faites-la dans la nouvelle langue. Surtout, n'attendez pas de parler parfaitement : vos erreurs amuseront vos amis, et elles vous apprendront beaucoup."
+    },
+    {
+      "id": "w3",
+      "type": "write",
+      "task": 3,
+      "prompt": "Réparer ou acheter du neuf ?\n\nDocument 1\nBénévole dans un atelier de Rimouski, Martine Gagné répare chaque semaine des grille-pain, des lampes et des aspirateurs. « Neuf fois sur dix, il suffit d'une pièce à trois dollars », affirme-t-elle. Jeter un appareil pour si peu lui paraît absurde, car il a fallu du métal, de l'eau et de l'énergie pour le fabriquer, puis le transporter sur des milliers de kilomètres. Réparer fait aussi vivre des artisans du quartier et redonne confiance aux gens. Avant de courir au magasin, conclut-elle, chacun devrait se demander si l'objet est vraiment fini.\n\nDocument 2\nOlivier Chan, père de trois enfants à Brampton, a longtemps fait réparer ses appareils. Il a changé d'avis. « J'ai payé deux fois pour ma vieille laveuse, et elle est tombée en panne un mois plus tard », raconte-t-il. Selon lui, un appareil neuf offre une garantie, tombe rarement en panne et consomme beaucoup moins d'électricité. Il rappelle aussi que le temps a un prix : attendre une pièce pendant trois semaines, avec une famille, c'est impossible. Pour lui, mieux vaut acheter du neuf et confier l'ancien appareil au recyclage.\n\nSelon vous, vaut-il mieux réparer ses appareils ou en acheter de nouveaux ?\n\nRédigez un texte de 120 à 180 mots, en deux parties.\nPremière partie : présentez les deux opinions avec vos propres mots (40 à 60 mots).\nDeuxième partie : donnez votre position sur le sujet (80 à 120 mots).",
+      "minWords": 120,
+      "maxWords": 180,
+      "checklist": [
+        "Task: my first part gives both opinions, one reason for each, and nothing of what I think.",
+        "Limits: I counted each part, 40 to 60 words and then 80 to 120.",
+        "Structure: my second part has a clear position, two different reasons and an example of my own.",
+        "Connectors and register: I set the two people against each other with words such as «tandis que» or «en revanche», and linked my own reasons, in a neutral, written style.",
+        "Language: I copied no sentence from the documents, and I checked each pronoun, such as «le», «la» or «en», against the word that it replaces.",
+        "Model answer: I compared it with my text. The course wrote it, at about the level to aim for; it is not a marked candidate answer."
+      ],
+      "modelAnswer": "Ces deux documents s'intéressent aux appareils en panne. Martine Gagné, bénévole, défend la réparation : elle coûte souvent peu, limite le gaspillage et soutient l'économie locale. Olivier Chan, en revanche, préfère remplacer ses machines, parce que les modèles récents sont plus fiables et qu'une famille ne peut pas attendre longtemps.\n\nÀ mon avis, il faut d'abord essayer de réparer, même si ce n'est pas toujours possible. Premièrement, beaucoup de pannes sont simples. L'hiver dernier, par exemple, mon séchoir à cheveux s'est arrêté : j'ai regardé une vidéo, j'ai nettoyé le filtre et il fonctionne encore. Deuxièmement, le recyclage n'est pas une solution miracle, car on ne récupère qu'une partie des matériaux. Je comprends toutefois qu'un parent ne veuille pas vivre trois semaines sans laveuse. Dans ce cas, acheter du neuf me semble raisonnable, surtout si l'ancien appareil consomme trop. Mais pour les petits objets, je pense que nous jetons trop vite, souvent par habitude."
+    }
+  ]
+}

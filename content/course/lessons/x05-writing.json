@@ -1,0 +1,56 @@
+{
+  "id": "x05-writing",
+  "steps": [
+    {
+      "id": "w1",
+      "type": "write",
+      "task": 1,
+      "prompt": "Vous vous êtes inscrit(e) à une activité sportive au centre communautaire de votre quartier. Vous écrivez un message à votre amie Inès : vous lui décrivez cette activité et le groupe, vous lui expliquez pourquoi vous l'avez choisie et vous lui proposez de venir essayer avec vous.\n\nÉcrivez un message de 60 à 120 mots.",
+      "minWords": 60,
+      "maxWords": 120,
+      "checklist": [
+        "Task: I described the activity and the group, gave my reason for choosing it, and invited my friend to try it.",
+        "Limits: my message has 60 to 120 words, counted.",
+        "Structure: I opened with a greeting, moved from the description to the invitation, and signed off.",
+        "Register: I wrote to a friend, with «tu» all the way through and no formal closing.",
+        "Language: I used the present to describe the activity, the past to explain my choice, and a polite form such as «tu pourrais» or «est-ce que tu aimerais» for the invitation.",
+        "Model answer: I compared it with my text. The course wrote it, at about the level to aim for; it is not a marked candidate answer."
+      ],
+      "modelAnswer": "Bonjour Inès,\n\nJ'espère que tu vas bien. Devine quoi : je fais du badminton ! Je me suis inscrit au centre communautaire le mois dernier. On joue tous les jeudis soir, de sept heures à huit heures et demie. Nous sommes douze, de vingt à soixante-dix ans, et l'ambiance est très sympathique. Personne ne se moque de moi quand je rate la balle !\n\nJ'ai choisi ce sport parce que je restais assis toute la journée et que je dormais mal. Depuis que je joue, je suis beaucoup plus calme.\n\nEst-ce que tu aimerais venir avec moi jeudi prochain ? La première séance est gratuite et on te prête une raquette. Apporte seulement des chaussures de sport.\n\nRéponds-moi vite !\nMateo"
+    },
+    {
+      "id": "w2",
+      "type": "write",
+      "task": 2,
+      "prompt": "Vous avez économisé de l'argent pour réaliser un projet (un voyage, un achat, une formation, un déménagement, etc.). Vous écrivez un article pour le site d'une association qui aide les nouveaux arrivants : vous racontez comment vous avez fait, vous dites ce que cette expérience vous a apporté et vous donnez des conseils aux lecteurs.\n\nÉcrivez un article de 120 à 150 mots.",
+      "minWords": 120,
+      "maxWords": 150,
+      "checklist": [
+        "Task: I told how I saved the money, said what the experience brought me, and gave readers at least one piece of advice.",
+        "Limits: my article has 120 to 150 words, counted.",
+        "Structure: I gave my article a title, said early what the project was, and kept the story, my opinion and the advice apart.",
+        "Connectors: I put the steps in order with words such as «d'abord» and «puis», and showed a result with «grâce à» or «c'est pourquoi».",
+        "Register and language: I spoke to my readers with «vous», and I checked the choice between the passé composé for events and the imparfait for habits.",
+        "Model answer: I compared it with my text. The course wrote it, at about the level to aim for; it is not a marked candidate answer."
+      ],
+      "modelAnswer": "Un billet d'avion, un café à la fois\n\nQuand je suis arrivée à Moncton, je rêvais d'inviter ma mère pour l'été. Le billet coûtait mille quatre cents dollars, et je gagnais juste assez pour vivre.\n\nD'abord, j'ai noté toutes mes dépenses pendant un mois. J'ai découvert que les cafés et les repas achetés au travail me coûtaient plus de cent dollars ! J'ai donc commencé à cuisiner le dimanche. Puis j'ai demandé à ma banque de mettre trente dollars de côté à chaque paie. En onze mois, j'avais la somme. En juillet, ma mère est descendue de l'avion, et j'ai pleuré de joie.\n\nCette expérience m'a donné confiance : je sais maintenant que je peux réaliser un projet, même avec un petit salaire.\n\nMon conseil ? Choisissez un objectif précis et commencez par une petite somme. Surtout, parlez-en à vos amis : ils vous encourageront."
+    },
+    {
+      "id": "w3",
+      "type": "write",
+      "task": 3,
+      "prompt": "Limiter le nombre de touristes ?\n\nDocument 1\nSylvain Cormier est guide dans un archipel du golfe du Saint-Laurent. « En août, nous sommes douze mille sur une île faite pour deux mille », soupire-t-il. L'eau manque, les dunes s'abîment et les jeunes du village ne trouvent plus à se loger. Il souhaite que l'on fixe un nombre maximal de visiteurs par jour, avec une réservation obligatoire. « On le fait déjà dans certains musées, et personne ne crie au scandale. » Il gagnerait peut-être un peu moins, reconnaît-il, mais il préfère perdre quelques clients plutôt que de voir disparaître ce qu'ils viennent admirer.\n\nDocument 2\nPropriétaire d'une auberge en Gaspésie, Mireille Arsenault s'oppose à toute limite. « Chez nous, l'été paie l'hiver », rappelle-t-elle. Sans les vacanciers, l'épicerie fermerait ses portes et les dernières familles partiraient. Elle trouve aussi la mesure injuste : ceux qui réservent des mois à l'avance sont souvent les plus riches, tandis qu'une famille ouvrière décide à la dernière minute, selon ses congés. La nature appartient à tout le monde, insiste-t-elle. Au lieu de fermer la porte, que l'on construise des sentiers, des toilettes et des logements. Une région qui refuse du monde, à son avis, prépare son propre déclin.\n\nFaut-il, selon vous, limiter le nombre de touristes dans les endroits très fréquentés ?\n\nRédigez un texte de 120 à 180 mots, en deux parties.\nPremière partie : présentez les deux opinions avec vos propres mots (40 à 60 mots).\nDeuxième partie : donnez votre position sur le sujet (80 à 120 mots).",
+      "minWords": 120,
+      "maxWords": 180,
+      "checklist": [
+        "Task: my first part gives both opinions, one reason for each, and nothing of what I think.",
+        "Limits: I counted each part, 40 to 60 words and then 80 to 120.",
+        "Structure: my second part opens with a clear position, then gives two different reasons and an example of my own.",
+        "Connectors and register: I set the two people against each other with words such as «tandis que» or «en revanche», and kept a neutral, written style.",
+        "Language: I copied no sentence from the documents, I checked that each adjective agrees with its noun, and I used the subjunctive after «bien que» or «pour que».",
+        "Model answer: I compared it with my text. The course wrote it, at about the level to aim for; it is not a marked candidate answer."
+      ],
+      "modelAnswer": "Ces documents portent sur la limitation du tourisme. Pour Sylvain Cormier, guide sur une île, il faut plafonner les arrivées afin de protéger la nature et les habitants. Mireille Arsenault, qui dirige une auberge, pense au contraire qu'une telle règle ruinerait sa région et défavoriserait les vacanciers modestes.\n\nÀ mon avis, cette limite est nécessaire dans les lieux les plus fragiles. Tout d'abord, un paysage détruit n'attire plus personne : protéger une plage, c'est aussi protéger les emplois de demain. Ensuite, la visite devient plus agréable. L'été dernier, j'ai fait une randonnée dans un parc où il fallait réserver. Nous étions peu nombreux et nous avons même vu un orignal ! Je comprends l'inquiétude des commerçants, bien que les deux objectifs me semblent compatibles. Il suffirait, par exemple, de garder des places de dernière minute pour que chacun ait sa chance, et de mieux faire connaître les régions que les touristes oublient."
+    }
+  ]
+}

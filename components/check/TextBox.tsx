@@ -11,6 +11,8 @@ export function TextBox({
   readOnly,
   minWords,
   maxWords,
+  id = "text",
+  label = "Your text",
   children,
 }: {
   ref: Ref<HTMLTextAreaElement>;
@@ -19,33 +21,36 @@ export function TextBox({
   readOnly: boolean;
   minWords: number;
   maxWords: number;
+  /** Both tell several boxes on one page apart. */
+  id?: string;
+  label?: string;
   children?: ReactNode;
 }) {
   return (
     <div className="flex flex-col gap-3">
       <div className="flex min-h-11 flex-wrap items-center justify-between gap-x-4 gap-y-2">
-        <label htmlFor="text" className="text-lg font-bold">
-          Your text
+        <label htmlFor={id} className="text-lg font-bold">
+          {label}
         </label>
         {children}
       </div>
       <textarea
         ref={ref}
-        id="text"
+        id={id}
         lang="fr"
         rows={12}
         value={text}
         onChange={({ target }) => onChange(target.value)}
         readOnly={readOnly}
         maxLength={WRITING_MAX_LENGTH}
-        aria-describedby="length"
+        aria-describedby={`${id}-length`}
         // The exam has no spelling help either.
         spellCheck={false}
         autoCorrect="off"
         autoComplete="off"
         className="field w-full resize-y py-3 text-lg leading-relaxed"
       />
-      <p id="length" className="flex flex-wrap justify-between gap-x-4">
+      <p id={`${id}-length`} className="flex flex-wrap justify-between gap-x-4">
         <span data-testid="words" className="font-bold tabular-nums">
           {wordsText(countWords(text))}
         </span>{" "}

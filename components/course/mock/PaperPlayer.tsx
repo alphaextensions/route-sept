@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useEffectEvent, useRef, useState, useSyncExternalStore } from "react";
 import { createDraft, type DraftState } from "@/components/check/draft";
 import type { KeptRecording } from "@/components/check/SpeakingQuestion";
@@ -19,20 +20,21 @@ import { SaveNotice } from "../SaveNotice";
 import { skillNames } from "../skills";
 import { speaker } from "../speak-text";
 import { MainAction } from "../steps/parts";
+import { forgetTicks, laterVersions } from "../text-versions";
 import { createCourseOutbox, UnsentNotice } from "../UnsentWork";
 import { answersOf, createPaperRun, isResultOf } from "./paper-run";
 import { PaperResult } from "./PaperResult";
 import { ListeningQuestions, ReadingQuestions } from "./Questions";
 import { SpeakingTasks } from "./SpeakingTasks";
 import { VoiceCheck } from "../VoiceCheck";
-import { HOW, INVENTED, NO_LEVEL, NO_VOICE, noText, type PaperProps } from "./words";
-import { OldText, WritingTasks } from "./WritingTasks";
+import { HOW, INVENTED, NO_LEVEL, NO_VOICE, noText, RANGE_COMES, type PaperProps } from "./words";
+import { OldTexts, WritingTasks } from "./WritingTasks";
 
 /** How long a warning of the clock stays in sight. */
 const WARNING_MS = 15_000;
 
 /** One paper of a mock exam: its start, the paper itself against its clock, and what comes of it. */
-export function PaperPlayer({ userId, seed, paper, saved, texts, extra, modules, withReplies }: PaperProps) {
+export function PaperPlayer({ userId, seed, paper, saved, texts, extra, modules, withReplies, level }: PaperProps) {
   const { id, skill, steps, title, mockId } = paper;
   const [api] = useState(() => createCourseApi(userId, id));
   const [storage] = useState(() => learnerStorage(userId));
@@ -89,6 +91,14 @@ export function PaperPlayer({ userId, seed, paper, saved, texts, extra, modules,
     addEventListener("hashchange", followLink);
     return () => removeEventListener("hashchange", followLink);
   }, [state.started]);
+
+  // The server works the level out, so once it has the answers of a paper that ended here, the page is asked for again.
+  const router = useRouter();
+  const withRange = skill === "listening" || skill === "reading";
+  const needsLevel = withRange && state.started && state.done && !state.unsaved && level?.run !== state.run;
+  useEffect(() => {
+    if (needsLevel) router.refresh();
+  }, [needsLevel, router]);
 
   function forget() {
     Object.values(recordings).forEach(({ release }) => release());
@@ -147,11 +157,12 @@ export function PaperPlayer({ userId, seed, paper, saved, texts, extra, modules,
 
   function begin() {
     if (skill === "writing") {
-      // A new sitting starts with empty pages.
-      for (const step of steps) {
+      // A new sitting starts with empty pages. Versions that another device wrote after an earlier sitting may be unknown here: their names keep them out of this one.
+      for (const step of steps.flatMap((step) => [step.id, ...laterVersions({ lesson: id, step: step.id, texts }, storage)])) {
+        forgetTicks(storage, id, step);
         // The other text may have come after the page did.
-        const other = troubles[step.id]?.other;
-        const draft = createDraft({ checkId: step.id, saved: other ? { ...other, writer: null } : (texts[step.id] ?? noText), storage, api: api.work, key: workKey(id, step.id) });
+        const other = troubles[step]?.other;
+        const draft = createDraft({ checkId: step, saved: other ? { ...other, writer: null } : (texts[step] ?? noText), storage, api: api.work, key: workKey(id, step) });
         draft.start();
         // The learner has just seen both and agreed to empty them.
         if (draft.getState().other) draft.choose("mine");
@@ -162,7 +173,7 @@ export function PaperPlayer({ userId, seed, paper, saved, texts, extra, modules,
     sitting.begin(state.run, skill === "speaking" ? null : withExtra(paper.minutes * 60, extra), extra);
   }
 
-  const props = { paper, seed: `${seed} ${id}`, storage, texts, api, sitting, troubles, onText };
+  const props = { paper, seed: `${seed} ${id}`, storage, texts, api, sitting, troubles, onText, nth: state.run };
   // The start and the result say themselves what each text of this paper waits for.
   const elsewhere = phase === "paper" ? left.items : left.items.filter((item) => item.lesson !== id || item.step === null || isLost(item));
   const own = run && isResultOf(run, steps, state.answers) ? run : null;
@@ -201,6 +212,7 @@ export function PaperPlayer({ userId, seed, paper, saved, texts, extra, modules,
             <PaperResult
               {...props}
               modules={modules}
+              level={level?.run === state.run ? level.range : null}
               answers={state.answers}
               result={state.result}
               best={state.best}
@@ -242,12 +254,15 @@ export type PartProps = Pick<PaperProps, "paper" | "seed" | "texts"> & {
   /** A text or its way to the server has changed. */
   onText: (step: string, state: DraftState | null) => void;
   troubles: Troubles;
+  /** Which sitting of this paper it is, from 1. */
+  nth: number;
 };
 
 function Start({ extra, withReplies, onBegin, ...props }: PartProps & Pick<PaperProps, "extra" | "withReplies"> & { onBegin: () => void }) {
   const { skill, minutes, steps } = props.paper;
   const time = Math.round(withExtra(minutes * 60, extra) / 60);
-  const alone = steps.some((step) => step.type === "speak" && step.task === 2 && !step.questions);
+  const alone = steps.some((step) => step.type === "speak" && step.task === 2 && !step.questions && !step.replies);
+  const replies = steps.some((step) => step.type === "speak" && step.replies);
   return (
     <>
       <h2 tabIndex={-1} className="text-2xl sm:text-3xl">
@@ -257,6 +272,7 @@ function Start({ extra, withReplies, onBegin, ...props }: PartProps & Pick<Paper
         {HOW[skill].map((line) => (
           <li key={line}>{line}</li>
         ))}
+        {replies && <li>The examiner follows a script. In task 2, press a button after each question to get a short reply. It can’t hear you, so a reply may not fit.</li>}
         {alone && (
           <li>
             In task 2 you find the questions yourself, as in the exam, so nobody here can know what to reply: pause after each one and imagine the answer.
@@ -277,9 +293,9 @@ function Start({ extra, withReplies, onBegin, ...props }: PartProps & Pick<Paper
       </ul>
       {NO_VOICE[skill] && <VoiceCheck always without={NO_VOICE[skill]} />}
       <p className="note">{INVENTED}</p>
-      <p>{NO_LEVEL}</p>
+      <p>{skill === "listening" || skill === "reading" ? RANGE_COMES : NO_LEVEL}</p>
       <ExtraTimeNote extra={extra} />
-      {skill === "writing" && steps.map((step) => step.type === "write" && <OldText key={step.id} {...props} step={step} />)}
+      {skill === "writing" && steps.map((step) => step.type === "write" && <OldTexts key={step.id} {...props} step={step} />)}
       <MainAction>
         <button type="button" onClick={onBegin} className="btn max-sm:w-full sm:min-w-40">
           Start the paper

@@ -86,7 +86,7 @@ export function Listen({ step, seed, answered, onAnswer, onNext }: MarkedProps<E
         lang={open && french ? "fr" : undefined}
         className={`scroll-mt-6 font-display text-xl font-extrabold ${open ? "" : "text-muted"}`}
       >
-        {!open ? "Four possible answers. The question comes after the recording." : questionText(step.question)}
+        {!open ? "Four possible answers. The question comes after the recording." : questionText(step.question, checked)}
       </h3>
       <Options
         id="question"

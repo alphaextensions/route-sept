@@ -128,9 +128,9 @@ export const firstPlaces = (found: string[], most: number) => {
   return tidy.filter((place, i) => tidy.findIndex((other) => other.toLowerCase() === place.toLowerCase()) === i).slice(0, most);
 };
 
-/** `text` with straight apostrophes and composed accents. `message`: it is written to someone. */
-export function grammarSlips(text: string, message: boolean): GrammarSlips[] {
-  const all = rules.map(([rule, find]) => ({ rule, found: firstPlaces(find(text), MOST) }));
+/** `text` with straight apostrophes and composed accents. `message`: it is written to someone. `most`: how many places of one kind to give. */
+export function grammarSlips(text: string, message: boolean, most = MOST): GrammarSlips[] {
+  const all = rules.map(([rule, find]) => ({ rule, found: firstPlaces(find(text), most) }));
   if (message) all.push({ rule: "address", found: addresses(text) });
   return all.filter(({ found }) => found.length > 0);
 }

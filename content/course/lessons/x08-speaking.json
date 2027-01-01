@@ -1,0 +1,134 @@
+{
+  "id": "x08-speaking",
+  "steps": [
+    {
+      "id": "s1",
+      "type": "speak",
+      "task": 1,
+      "prompt": "Je vais vous poser quelques questions sur vous, votre famille et vos habitudes. Répondez à chacune en quelques phrases.",
+      "prepSeconds": 0,
+      "seconds": 120,
+      "ideas": [
+        "Yourself: your name, where you come from, who you live with",
+        "Your childhood: the place, what it looked like, one thing you used to do there",
+        "Family: who helps whom, and with what",
+        "The news: radio, paper, phone, when in the day, and why that way",
+        "Animals: one you have, had or would like, or why you don't want one",
+        "About the model answer: the course wrote it, at about the level to aim for. It is not a marked candidate answer."
+      ],
+      "checklist": [
+        "Task: I answered each question that was asked, and I spoke about myself, not in general.",
+        "Time: I gave at least two sentences to each question, and I had finished when the next one came.",
+        "Structure: my first sentence answered the question, and the next ones added a detail, a reason or an example.",
+        "Connectors and register: I joined my sentences with words such as «parce que», «donc» or «par contre», and I sounded polite and natural.",
+        "Language: I used the imparfait to describe the place where I grew up, such as «il y avait» or «on jouait».",
+        "Language: I used «aimerais» or «voudrais» to speak of something that I wish for."
+      ],
+      "questions": [
+        {
+          "text": "Bonjour. Pouvez-vous me dire qui vous êtes et avec qui vous vivez ?",
+          "seconds": 19
+        },
+        {
+          "text": "Comment était l'endroit où vous avez grandi ?",
+          "seconds": 19
+        },
+        {
+          "text": "Dans votre famille, comment est-ce que vous vous aidez les uns les autres ?",
+          "seconds": 19
+        },
+        {
+          "text": "Comment est-ce que vous suivez l'actualité, et pourquoi de cette façon ?",
+          "seconds": 19
+        },
+        {
+          "text": "Est-ce que vous avez un animal, ou est-ce que vous aimeriez en avoir un ?",
+          "seconds": 19
+        }
+      ],
+      "modelAnswer": "Bonjour. Je m'appelle Mourad, j'ai trente-huit ans et je viens d'Algérie. Je vis à Moncton avec ma femme et nos deux filles, qui ont cinq et huit ans.\n\nJ'ai grandi dans un petit village de montagne. Il y avait une seule rue et une fontaine. L'été, avec mes cousins, on jouait dehors jusqu'à la nuit. C'était simple, mais on était très libres.\n\nOn partage beaucoup. Ma femme travaille le soir, alors c'est moi qui prépare le souper et qui fais les devoirs avec les filles. Et ma belle-mère les garde quand il y a une tempête.\n\nLe matin, j'écoute la radio en voiture, parce que c'est rapide et que ça m'aide à améliorer mon français. Par contre, je regarde peu les réseaux sociaux : on ne sait pas toujours qui parle.\n\nNon, pas encore. Mes filles réclament un chien tous les jours ! J'aimerais bien en adopter un, mais notre appartement est trop petit. Si on trouve une maison avec une cour, on ira au refuge."
+    },
+    {
+      "id": "s2",
+      "type": "speak",
+      "task": 2,
+      "prompt": "Vous allez bientôt reprendre le travail et vous cherchez une garderie pour votre fils de deux ans. Je m'occupe d'une petite garderie dans votre quartier, chez moi. Vous venez me voir et vous me posez des questions pour obtenir les informations dont vous avez besoin.",
+      "prepSeconds": 120,
+      "seconds": 210,
+      "ideas": [
+        "Open: say hello, say who you are and what you are looking for",
+        "Points you could choose: free places, hours, price, number of children, meals, naps, outings, illness, holidays, first days",
+        "The replies are short, and written in advance: react to each one, even an odd one, then ask for more",
+        "Go further on one point that matters to you: an allergy, a late evening, a child who cries",
+        "Close: say what you will do next, then thank the person",
+        "About the model answer: the course wrote it, at about the level to aim for. It is not a marked candidate answer."
+      ],
+      "checklist": [
+        "Task: I asked about at least six different points, which I had found myself.",
+        "Task: at least twice, I reacted to the examiner's reply, for example with «ça me rassure» or «c'est un peu cher pour nous».",
+        "Time: I had enough questions for most of the time, and I didn't wait long after each reply.",
+        "Structure: I greeted the person, explained my situation, and ended with a decision and thanks.",
+        "Register: I said «vous» all the way through, and I asked about sensitive points politely.",
+        "Language: I asked in at least three ways, for example with «est-ce que», «qu'est-ce que» and «pourriez-vous»."
+      ],
+      "replies": [
+        "Pour le moment, oui.",
+        "Ça dépend des jours.",
+        "Un peu plus tard le vendredi.",
+        "Tout est compris, sauf les couches.",
+        "Oui, je le fais moi-même.",
+        "Presque tous les jours.",
+        "Pas quand il fait très froid.",
+        "Ça dépend de l'âge des enfants.",
+        "On y va doucement, au début.",
+        "Il faut un papier du médecin.",
+        "Dans ce cas, je vous téléphone.",
+        "Je préfère en parler avec les parents."
+      ],
+      "modelAnswer": "Un échange possible. Les réponses de l'examinatrice sont inventées.\n\nCandidat : Bonjour, madame ! Je m'appelle Andrei et j'habite à deux rues d'ici. Je reprends le travail en mars et je cherche une garderie pour mon fils, Luca, qui a deux ans. Est-ce que vous avez encore des places ?\n\nExaminatrice : Oui, une place se libère au mois de février.\n\nCandidat : Ah, c'est une bonne nouvelle ! Combien d'enfants est-ce que vous gardez ?\n\nExaminatrice : Six au maximum, de un à quatre ans.\n\nCandidat : C'est un petit groupe, ça me plaît. À quelle heure est-ce que vous ouvrez le matin ?\n\nExaminatrice : À sept heures et demie, et je ferme à dix-sept heures trente.\n\nCandidat : Parfait pour le matin. Par contre, le jeudi, je finis à dix-sept heures. Si je suis en retard à cause de la neige, comment est-ce qu'on s'arrange ?\n\nExaminatrice : Vous m'appelez. Un quart d'heure, ce n'est pas un problème.\n\nCandidat : Merci, ça me rassure. Et quel est le prix par jour ?\n\nExaminatrice : Quarante dollars, repas compris.\n\nCandidat : D'accord. Justement, qu'est-ce que les enfants mangent à midi ? Mon fils est allergique aux œufs.\n\nExaminatrice : Je cuisine tout moi-même, et j'ai déjà un enfant allergique.\n\nCandidat : Très bien. Je vous donnerai la lettre de son médecin. Est-ce que vous sortez avec eux, même en hiver ?\n\nExaminatrice : Tous les jours, sauf quand il fait vraiment trop froid.\n\nCandidat : Tant mieux, parce que Luca a besoin de bouger. Et s'il a de la fièvre, qu'est-ce que vous faites ?\n\nExaminatrice : Je vous téléphone, et il faut venir le chercher.\n\nCandidat : Je comprends, c'est normal. J'ai une dernière inquiétude : il n'a jamais été gardé par quelqu'un d'autre. Comment se passent les premiers jours ?\n\nExaminatrice : Il vient d'abord une heure avec vous, puis une matinée tout seul.\n\nCandidat : C'est une excellente idée. Est-ce que ma femme pourrait visiter la garderie avec lui cette semaine ?\n\nExaminatrice : Bien sûr, mercredi après dix heures, par exemple.\n\nCandidat : Mercredi, c'est parfait. Nous prendrons notre décision ensemble après la visite, et je vous appellerai vendredi au plus tard. Merci beaucoup pour votre temps, madame, et bonne journée !"
+    },
+    {
+      "id": "s3",
+      "type": "speak",
+      "task": 3,
+      "prompt": "À votre avis, faudrait-il encourager les familles à quitter les grandes villes pour s'installer dans de petites villes ? Donnez votre opinion et défendez-la. Je peux vous interrompre pour vous poser des questions.",
+      "prepSeconds": 0,
+      "seconds": 270,
+      "ideas": [
+        "Position: yes, no, or yes on some conditions, such as work or a hospital nearby",
+        "Daily life: rent, space, travel time, daycare places",
+        "What people lose: jobs, choice of schools, friends, a community from their own country",
+        "An example: a family, a town or a move that you know",
+        "The other side: who is already living there, and what changes for them",
+        "About the model answer: the course wrote it, at about the level to aim for. It is not a marked candidate answer."
+      ],
+      "checklist": [
+        "Task: I gave my position in the first two sentences, and I came back to it at the end.",
+        "Task: I answered each interruption directly before I went on with my own ideas.",
+        "Structure: I gave two different reasons and one precise example, with a place, a person or a moment.",
+        "Connectors: I marked my reasons and a contrast, for example with «d'abord», «en plus», «par contre» or «même si».",
+        "Register: I disagreed politely, for example with «vous avez raison, mais», and I sounded as if I was talking, not reading.",
+        "Language: I used «si» with the imparfait and the conditional at least once, such as «si on offrait…, les gens viendraient»."
+      ],
+      "interruptions": [
+        {
+          "at": 50,
+          "text": "Excusez-moi. Connaissez-vous quelqu'un qui a fait ce choix ? Racontez-moi comment cela s'est passé."
+        },
+        {
+          "at": 110,
+          "text": "Permettez-moi d'insister. Une grande maison loin du travail, ou un petit appartement tout près : que vaut-il mieux ?"
+        },
+        {
+          "at": 170,
+          "text": "Et les gens qui habitent déjà là-bas ? Qu'est-ce que l'arrivée de ces familles change pour eux ?"
+        },
+        {
+          "at": 230,
+          "text": "Finalement, si on vous le proposait demain, est-ce que vous partiriez ?"
+        }
+      ],
+      "modelAnswer": "Oui, je pense qu'il faudrait les encourager, mais sans les pousser. D'abord, dans une grande ville, une famille dépense une énorme partie de son salaire pour se loger. Avec le même argent, elle aurait une chambre de plus et une cour dans une petite ville. En plus, on perd moins de temps dans les transports. Une heure de moins par jour dans l'autobus, c'est une heure de plus avec ses enfants. Par contre, il faut dire la vérité aux gens, même sur ce qui est difficile.\n\nOui, mon ancienne voisine, Fatou. Elle vivait à Montréal avec ses trois enfants, dans un appartement très sombre. Il y a deux ans, son mari a trouvé un poste à Rimouski, et ils sont partis. Le premier hiver a été dur, parce qu'elle ne connaissait personne et que sa famille lui manquait. Ensuite, elle s'est inscrite dans une chorale, et tout a changé. Aujourd'hui, ses enfants vont à l'école à pied, et elle me dit qu'elle dort enfin la nuit.\n\nPour moi, le travail passe avant la maison. Je ne conseillerais à personne de partir sans emploi. Mais il y a des petites villes qui cherchent des infirmières, des mécaniciens ou des éducatrices, et qui n'en trouvent pas. Le problème, c'est que les gens ne le savent pas. Si on organisait des visites avec les employeurs, les familles pourraient choisir tranquillement. Et puis, certaines personnes peuvent travailler à distance au moins une partie de la semaine.\n\nIl y a un vrai risque, et on en parle trop peu. Si beaucoup de familles arrivent en même temps et qu'on ne construit rien, les loyers vont monter, et ce sont les jeunes du coin qui devront partir. Il faudrait donc construire d'abord, et inviter ensuite. D'un autre côté, quand une école risque de fermer, dix enfants de plus, ça change tout. Les habitants aussi peuvent y gagner, à condition qu'on leur demande leur avis.\n\nDemain, non, parce que ma fille termine son école secondaire cette année et que je ne veux pas la séparer de ses amies. Mais dans deux ans, pourquoi pas ? J'irais d'abord passer une semaine là-bas, en février plutôt qu'en juillet, pour voir la vraie vie. Pour conclure, je crois que c'est une bonne idée pour beaucoup de familles, à condition qu'elles aient un emploi et qu'elles choisissent elles-mêmes."
+    }
+  ]
+}

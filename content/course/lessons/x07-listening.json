@@ -1,0 +1,934 @@
+{
+  "id": "x07-listening",
+  "steps": [
+    {
+      "id": "q1",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Bonsoir et bienvenue au festival de la chanson. À cause de la pluie, le concert aura lieu dans le gymnase de l'école, et non sur la place. Il commence à huit heures, comme prévu."
+        }
+      ],
+      "question": "Qu'est-ce qui change pour le concert ?",
+      "options": [
+        "Le lieu",
+        "L'heure",
+        "Le jour",
+        "Le prix"
+      ],
+      "answer": 0,
+      "why": "The concert moves to the school gym: «dans le gymnase de l'école, et non sur la place». The time stays the same, «à huit heures, comme prévu», it is still this evening, and no price is mentioned."
+    },
+    {
+      "id": "q2",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Bonjour, madame. Je suis votre nouveau voisin. Est-ce que je peux vous emprunter une échelle ? Je voudrais accrocher mes rideaux."
+        },
+        {
+          "voice": "F",
+          "text": "Bien sûr ! Mais elle est lourde. Mon fils vous la montera après le souper."
+        }
+      ],
+      "question": "Que va faire le fils de la femme ?",
+      "options": [
+        "Apporter l'échelle au voisin",
+        "Accrocher les rideaux du voisin",
+        "Inviter le voisin à souper",
+        "Acheter une nouvelle échelle"
+      ],
+      "answer": 0,
+      "why": "The woman says of the ladder «Mon fils vous la montera»: he will carry it up. The neighbour hangs the curtains himself, and supper only says when, «après le souper»."
+    },
+    {
+      "id": "q3",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Salut, Léa, c'est Malik. Je suis déjà devant le théâtre, mais j'ai laissé nos billets sur la table de la cuisine. Tu peux les prendre avant de partir ? Je t'attends à l'entrée."
+        }
+      ],
+      "question": "Que doit faire Léa avant de partir ?",
+      "options": [
+        "Prendre les billets",
+        "Acheter des billets",
+        "Ranger la cuisine",
+        "Téléphoner au théâtre"
+      ],
+      "answer": 0,
+      "why": "Malik left the tickets at home and asks «Tu peux les prendre avant de partir ?». They already have them, so there is nothing to buy. The kitchen is only where the tickets are."
+    },
+    {
+      "id": "q4",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Mon vélo fait un bruit bizarre quand je freine."
+        },
+        {
+          "voice": "M",
+          "text": "Voyons... Les freins sont bons, les pneus aussi. Ah, c'est la roue arrière : elle est tordue. Je peux la réparer pour jeudi."
+        },
+        {
+          "voice": "F",
+          "text": "Parfait, à jeudi !"
+        }
+      ],
+      "question": "Quel est le problème du vélo ?",
+      "options": [
+        "Une roue est abîmée.",
+        "Les freins sont usés.",
+        "Un pneu est à plat.",
+        "Il manque une pièce."
+      ],
+      "answer": 0,
+      "why": "The repairer says of the back wheel «elle est tordue», so it is damaged. He has checked the rest: «Les freins sont bons, les pneus aussi». He doesn't say that a part is missing."
+    },
+    {
+      "id": "q5",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Avis aux habitants de la rue Laurier. À cause du congé de lundi, le recyclage sera ramassé mercredi, et non mardi. Pour les ordures, rien ne change : c'est toujours le vendredi. Sortez vos bacs avant sept heures."
+        }
+      ],
+      "question": "Quel jour le recyclage sera-t-il ramassé cette semaine ?",
+      "options": [
+        "Mercredi",
+        "Mardi",
+        "Vendredi",
+        "Lundi"
+      ],
+      "answer": 0,
+      "why": "The recycling goes out «mercredi, et non mardi». Friday is for the rubbish, «les ordures», and Monday is the holiday that causes the change."
+    },
+    {
+      "id": "q6",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Tu apprends l'espagnol ? Tu pars en voyage ?"
+        },
+        {
+          "voice": "F",
+          "text": "Non, c'est pour parler avec ma belle-mère. Elle vient vivre chez nous en mars."
+        },
+        {
+          "voice": "M",
+          "text": "Et pour ton travail, c'est utile ?"
+        },
+        {
+          "voice": "F",
+          "text": "Au bureau, tout se passe en français."
+        }
+      ],
+      "question": "Pourquoi la femme apprend-elle l'espagnol ?",
+      "options": [
+        "Pour parler avec une parente",
+        "Pour préparer un voyage",
+        "Pour changer de travail",
+        "Pour aller vivre à l'étranger"
+      ],
+      "answer": 0,
+      "why": "She says «c'est pour parler avec ma belle-mère», her mother-in-law. To the question about a trip she answers «Non», and at the office «tout se passe en français». It is the mother-in-law who is moving."
+    },
+    {
+      "id": "q7",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Bienvenue au service de vélos en libre-service. Choisissez un vélo et entrez votre code. Le casque est conseillé, mais pas obligatoire. À la fin du trajet, remettez le vélo dans une station. Sinon, vous paierez dix dollars de plus."
+        }
+      ],
+      "question": "Dans quel cas faut-il payer dix dollars de plus ?",
+      "options": [
+        "Si on laisse le vélo hors d'une station",
+        "Si on roule sans porter de casque",
+        "Si on se trompe de code au départ",
+        "Si on garde le vélo plus d'une heure"
+      ],
+      "answer": 0,
+      "why": "«Remettez le vélo dans une station. Sinon, vous paierez dix dollars»: «sinon» means if you don't. The helmet is «conseillé, mais pas obligatoire», and nothing is said about a wrong code or a time limit."
+    },
+    {
+      "id": "q8",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Excusez-moi, pourriez-vous baisser la musique ? Mon bébé essaie de dormir."
+        },
+        {
+          "voice": "M",
+          "text": "Oh, pardon ! Ce n'est pas de la musique, c'est la télévision. Personne ne la regarde, en plus. Je l'éteins tout de suite."
+        }
+      ],
+      "question": "Que va faire l'homme ?",
+      "options": [
+        "Éteindre la télévision",
+        "Baisser la musique",
+        "Regarder la télévision",
+        "S'occuper du bébé"
+      ],
+      "answer": 0,
+      "why": "He says «c'est la télévision» and «Je l'éteins tout de suite». The woman asks him to turn down the music, but there isn't any. Nobody is watching, so he doesn't go back to the television."
+    },
+    {
+      "id": "q9",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Ce dimanche, tous les musées de la ville sont gratuits. Attention, il faut quand même réserver une place sur Internet : il n'y aura pas de billets à l'entrée. Venez en autobus, le stationnement est payant."
+        }
+      ],
+      "question": "Que faut-il faire pour visiter un musée dimanche ?",
+      "options": [
+        "Réserver en ligne",
+        "Prendre un billet à l'entrée",
+        "Payer sa place en ligne",
+        "Arriver en autobus"
+      ],
+      "answer": 0,
+      "why": "The advice is «réserver une place sur Internet». There are no tickets «à l'entrée», and the place costs nothing because the museums are «gratuits». The bus is a suggestion, because only the parking costs money."
+    },
+    {
+      "id": "q10",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Bonjour, monsieur Tremblay, ici Sonia, de l'atelier de réparation. Votre grille-pain fonctionne de nouveau, et c'est gratuit. Mais pour essayer votre lampe, il nous faut une ampoule. Pouvez-vous en apporter une samedi ?"
+        }
+      ],
+      "question": "Qu'est-ce que monsieur Tremblay doit apporter samedi ?",
+      "options": [
+        "Une ampoule",
+        "Une lampe",
+        "Un grille-pain",
+        "De l'argent"
+      ],
+      "answer": 0,
+      "why": "Sonia says «il nous faut une ampoule. Pouvez-vous en apporter une». The workshop already has the lamp and the toaster, and the repair «est gratuit»."
+    },
+    {
+      "id": "q11",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Tu ne viens plus au bureau à vélo ?"
+        },
+        {
+          "voice": "M",
+          "text": "Pas cette semaine. Je prends le métro, et je déteste ça."
+        },
+        {
+          "voice": "F",
+          "text": "Tu as eu un accident ?"
+        },
+        {
+          "voice": "M",
+          "text": "Mais non ! Je l'ai prêté à ma fille pour son stage. Elle me le rend vendredi."
+        }
+      ],
+      "question": "Pourquoi l'homme ne vient-il pas à vélo cette semaine ?",
+      "options": [
+        "Sa fille se sert du vélo.",
+        "Il s'est blessé à vélo.",
+        "On lui a volé son vélo.",
+        "Il préfère le métro."
+      ],
+      "answer": 0,
+      "why": "He explains «Je l'ai prêté à ma fille». To the question about an accident he answers «Mais non !», and of the metro he says «je déteste ça». The bike comes back on Friday, so it wasn't stolen."
+    },
+    {
+      "id": "q12",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Vous apprenez le français ? Chaque mercredi soir, venez discuter avec des bénévoles au café de la gare. Pas de grammaire, pas d'inscription, pas d'examen. Une seule règle : votre téléphone et votre dictionnaire restent dans votre sac !"
+        }
+      ],
+      "question": "Quelle règle faut-il respecter pendant ces soirées ?",
+      "options": [
+        "Ne pas utiliser son téléphone",
+        "S'inscrire avant le mercredi",
+        "Apporter un dictionnaire",
+        "Parler sans faire de fautes"
+      ],
+      "answer": 0,
+      "why": "The one rule is that «votre téléphone et votre dictionnaire restent dans votre sac». The dictionary is as unwelcome as the telephone, and there is «pas d'inscription». Nobody asks for French without mistakes."
+    },
+    {
+      "id": "q13",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Madame Pham, votre arbre fait de l'ombre sur mes tomates."
+        },
+        {
+          "voice": "F",
+          "text": "Vous voulez que je le coupe ?"
+        },
+        {
+          "voice": "M",
+          "text": "Surtout pas, il est magnifique ! Mais votre jardin est au soleil. Je pourrais les planter chez vous ?"
+        },
+        {
+          "voice": "F",
+          "text": "Pourquoi pas ? On partagera la récolte."
+        }
+      ],
+      "question": "Que propose l'homme à sa voisine ?",
+      "options": [
+        "De cultiver ses tomates chez elle",
+        "De couper l'arbre de son jardin",
+        "De lui vendre ses tomates",
+        "De planter un arbre ensemble"
+      ],
+      "answer": 0,
+      "why": "He asks about his tomatoes «Je pourrais les planter chez vous ?», because her garden gets the sun. When she offers to cut the tree he says «Surtout pas». They will share the tomatoes, not sell them."
+    },
+    {
+      "id": "q14",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Sarah Collin, au festival, vous interprétez les concerts en langue des signes. Vous traduisez donc les paroles ?"
+        },
+        {
+          "voice": "F",
+          "text": "Les paroles, oui, mais ce n'est que la moitié du travail. Un solo de batterie, un silence, une voix qui se casse : tout cela doit passer par mon visage et par mon corps. Si je ne donne que les mots, les spectateurs lisent un texte. Moi, je veux qu'ils soient au concert."
+        }
+      ],
+      "question": "Selon Sarah, que doit-elle transmettre en plus des paroles ?",
+      "options": [
+        "Les émotions de la musique",
+        "L'histoire de chaque chanson",
+        "Les pas de danse des artistes",
+        "Les réactions des spectateurs"
+      ],
+      "answer": 0,
+      "why": "The words are «la moitié du travail». The rest is «un solo de batterie, un silence, une voix qui se casse», what the music makes people feel. Her body is her tool, but she doesn't copy the artists' dancing."
+    },
+    {
+      "id": "q15",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Dans notre immeuble, les bacs de recyclage restaient presque vides. On a collé des affiches, puis distribué un guide : aucun effet. Un jour, la concierge a remarqué que les bacs étaient au fond du stationnement, et les poubelles, juste à côté de la porte. Elle les a échangés, sans rien dire à personne. En un mois, nous avons recyclé deux fois plus."
+        }
+      ],
+      "question": "Qu'est-ce qui a fait changer les habitudes des habitants ?",
+      "options": [
+        "Le nouvel emplacement des bacs",
+        "Les affiches collées dans l'immeuble",
+        "Le guide distribué aux habitants",
+        "Les remarques de la concierge"
+      ],
+      "answer": 0,
+      "why": "The caretaker swapped the bins and the recycling containers, «Elle les a échangés», and the amount doubled. The posters and the guide had «aucun effet», and she changed things «sans rien dire à personne»."
+    },
+    {
+      "id": "q16",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Six mille dollars, ce vélo avec une caisse pour les enfants ? C'est le prix d'une voiture d'occasion !"
+        },
+        {
+          "voice": "M",
+          "text": "Oui, mais sans essence ni stationnement. Et les petits l'adorent."
+        },
+        {
+          "voice": "F",
+          "text": "En juin, peut-être. En janvier, ils vont geler là-dedans."
+        },
+        {
+          "voice": "M",
+          "text": "Alors, louons-en un pour un mois, en janvier justement. S'ils ont froid, on n'en parle plus."
+        },
+        {
+          "voice": "F",
+          "text": "Ça, c'est une bonne idée. Je m'en occupe demain."
+        }
+      ],
+      "question": "Que décide le couple ?",
+      "options": [
+        "D'essayer ce vélo pendant l'hiver",
+        "D'acheter ce vélo au mois de juin",
+        "De choisir une voiture d'occasion",
+        "De renoncer à ce genre de vélo"
+      ],
+      "answer": 0,
+      "why": "He suggests «louons-en un pour un mois, en janvier», and she answers «c'est une bonne idée». Renting comes before any purchase. The second-hand car is only her comparison for the price, and they will drop the idea only if the children are cold."
+    },
+    {
+      "id": "q17",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "J'ai appris le français à quarante-cinq ans, avec les livres de mon fils. Des histoires de lapins ! On me dit que c'est une bonne méthode, parce que les phrases sont courtes. Honnêtement, les lapins parlent peu de factures et de rendez-vous. Non, ce qui a tout changé, c'est que mon fils me corrigeait. Il était si fier d'être le professeur que je n'avais plus honte de me tromper."
+        }
+      ],
+      "question": "Qu'est-ce qui a surtout aidé cette femme à progresser ?",
+      "options": [
+        "Les corrections de son fils",
+        "Les phrases courtes des livres",
+        "Les conseils de ses collègues",
+        "La lecture de ses factures"
+      ],
+      "answer": 0,
+      "why": "She says «ce qui a tout changé, c'est que mon fils me corrigeait». Short sentences are what other people praise, and she doesn't agree: «les lapins parlent peu de factures». «On me dit que c'est une bonne méthode» is an opinion about the books, not advice that helped her."
+    },
+    {
+      "id": "q18",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "On m'apporte chaque jour des aspirateurs « morts ». Huit fois sur dix, le moteur va très bien : c'est le filtre qui est plein de poussière depuis des années. Je gagne ma vie avec ces oublis, alors je ne devrais pas vous le dire. Mais avant de venir me voir, sortez le filtre, lavez-le et laissez-le sécher une journée. Et si l'appareil refuse toujours de démarrer, alors, oui, je vous attends."
+        }
+      ],
+      "question": "Que conseille cet homme ?",
+      "options": [
+        "De commencer par nettoyer le filtre",
+        "De faire vérifier le moteur chaque année",
+        "D'apporter l'appareil dès qu'il s'arrête",
+        "D'acheter un appareil plus solide"
+      ],
+      "answer": 0,
+      "why": "His advice is «sortez le filtre, lavez-le» before coming to see him. The motor «va très bien» in most cases. People should bring him the machine only «si l'appareil refuse toujours de démarrer»."
+    },
+    {
+      "id": "q19",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "La voisine du dessous m'a encore laissé un mot. Il paraît que je marche trop fort."
+        },
+        {
+          "voice": "F",
+          "text": "Tu es allé la voir ?"
+        },
+        {
+          "voice": "M",
+          "text": "Non, je lui ai répondu par une lettre, en douze points."
+        },
+        {
+          "voice": "F",
+          "text": "En douze points ! Mais elle habite à trois mètres ! Descends, offre-lui des biscuits et discutez."
+        },
+        {
+          "voice": "M",
+          "text": "Alors, c'est elle qui a raison ?"
+        },
+        {
+          "voice": "F",
+          "text": "Je n'en sais rien. Mais vos papiers n'arrangent pas les choses."
+        }
+      ],
+      "question": "Selon la femme, quelle est l'erreur de l'homme ?",
+      "options": [
+        "Il écrit au lieu d'aller parler.",
+        "Il n'a pas répondu à sa voisine.",
+        "Il marche trop fort chez lui.",
+        "Il invite sa voisine trop souvent."
+      ],
+      "answer": 0,
+      "why": "She tells him «Descends» and «discutez», and says «vos papiers n'arrangent pas les choses». He did answer, in twelve points. That he walks too heavily is the neighbour's complaint; on that the woman says «Je n'en sais rien»."
+    },
+    {
+      "id": "q20",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Dans ce village de Charlevoix, le festival du conte se tient dans les cuisines. Au début, c'était faute d'argent : louer une salle coûtait trop cher. Huit familles ont donc ouvert leur porte. Cette année, une entreprise a offert une grande tente, gratuitement. Le comité a remercié, puis refusé. Dans une cuisine, explique Yvon, le plus vieux des conteurs, je vois les yeux de chacun. Sous une tente, je parlerais à un micro."
+        }
+      ],
+      "question": "Pourquoi le comité a-t-il refusé la tente ?",
+      "options": [
+        "Pour garder les conteurs près du public",
+        "Pour éviter une dépense trop importante",
+        "Pour protéger les voisins du bruit",
+        "Pour remercier les familles du village"
+      ],
+      "answer": 0,
+      "why": "Yvon says that in a kitchen «je vois les yeux de chacun», while in a tent he would speak «à un micro». Money explains only the beginning: this tent was offered «gratuitement». The families help, but they are not the reason given."
+    },
+    {
+      "id": "q21",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Vous avez un mot sur le bout de la langue. Il ne vient pas, et vous insistez cinq minutes. Mauvaise idée ! Pendant que vous cherchez, votre cerveau s'exerce à ne pas trouver. La prochaine fois, vous bloquerez au même endroit. Regardez plutôt la réponse tout de suite, et dites le mot à voix haute, deux ou trois fois. Ce n'est pas de la paresse : il faut retenir le mot, pas l'attente."
+        }
+      ],
+      "question": "Selon cet homme, pourquoi ne faut-il pas chercher un mot trop longtemps ?",
+      "options": [
+        "On risque de l'oublier encore.",
+        "On ennuie la personne qui écoute.",
+        "On finit par dire un autre mot.",
+        "On devient peu à peu paresseux."
+      ],
+      "answer": 0,
+      "why": "While you search, your brain «s'exerce à ne pas trouver», and «La prochaine fois, vous bloquerez au même endroit». Laziness is what people may think of looking up the answer, and he rejects it: «Ce n'est pas de la paresse»."
+    },
+    {
+      "id": "q22",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Fatou Ndiaye, grâce à vous, votre rue est fermée aux voitures le dimanche. Les commerçants devaient être furieux !"
+        },
+        {
+          "voice": "F",
+          "text": "Inquiets, oui. Finalement, ils vendent plus qu'avant. Les personnes âgées pensaient aux ambulances, et nous laissons toujours un passage libre. Non, la surprise est venue des enfants. Les premiers dimanches, ils restaient sur le trottoir. Ils avaient toute la rue pour eux, et ils n'y croyaient pas."
+        }
+      ],
+      "question": "Qu'est-ce qui a surpris Fatou ?",
+      "options": [
+        "Les enfants n'osaient pas aller dans la rue.",
+        "Les commerçants perdaient des clients.",
+        "Les ambulances ne pouvaient plus passer.",
+        "Les personnes âgées restaient chez elles."
+      ],
+      "answer": 0,
+      "why": "«La surprise est venue des enfants»: they stayed «sur le trottoir» although the whole street was theirs. The shopkeepers «vendent plus qu'avant», and a way is always left free for ambulances."
+    },
+    {
+      "id": "q23",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "À Trois-Rivières, ce centre reçoit vingt tonnes de vêtements par mois. Les bénévoles ne manquent pas, les clients non plus. Ce qui inquiète Denis Hamel, le directeur, c'est ce qu'il trouve dans les sacs. Autrefois, un manteau donné pouvait servir encore dix ans. Aujourd'hui, les chandails arrivent presque neufs, mais ils ne résistent pas à un deuxième lavage. On nous donne plus que jamais, dit-il, et je n'ai jamais eu si peu à vendre."
+        }
+      ],
+      "question": "Quel problème le directeur signale-t-il ?",
+      "options": [
+        "La mauvaise qualité des vêtements",
+        "Le manque de bénévoles pour trier",
+        "La diminution du nombre de dons",
+        "Le petit nombre de clients"
+      ],
+      "answer": 0,
+      "why": "The sweaters «ne résistent pas à un deuxième lavage», so there is little he can sell. Gifts are not falling: «On nous donne plus que jamais». Volunteers and customers «ne manquent pas» either."
+    },
+    {
+      "id": "q24",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Votre piste cyclable va supprimer quarante places devant ma librairie. Or, mes clients viennent en voiture !"
+        },
+        {
+          "voice": "F",
+          "text": "Nous les avons comptés : sept sur dix arrivent à pied."
+        },
+        {
+          "voice": "M",
+          "text": "Un mardi, peut-être. Le samedi, ils viennent de loin."
+        },
+        {
+          "voice": "F",
+          "text": "Il reste un stationnement derrière l'église. Et puis, l'hiver, avec ces murs de neige, on ne voit pas les piétons traverser. C'est dangereux."
+        },
+        {
+          "voice": "M",
+          "text": "Ça, je l'ai écrit à la mairie bien avant vous ! Qu'on enlève d'abord la neige, et on parlera de peinture ensuite."
+        }
+      ],
+      "question": "Sur quoi l'homme et la femme sont-ils d'accord ?",
+      "options": [
+        "La rue est dangereuse l'hiver.",
+        "Les clients viennent surtout à pied.",
+        "La piste attirera des clients.",
+        "Le stationnement de l'église suffit."
+      ],
+      "answer": 0,
+      "why": "About the danger of the snow he answers «Ça, je l'ai écrit à la mairie bien avant vous !». They disagree about how customers travel. Only she mentions the church car park, and nobody says that the path will bring customers."
+    },
+    {
+      "id": "q25",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Au musée d'Edmundston, un vieux métier à tisser dormait derrière une vitre. Personne ne s'arrêtait. La directrice a fait écrire un panneau plus complet, puis elle a installé un écran. Rien à faire. Un soir, elle a oublié de refermer la vitrine. Le lendemain, un grand-père était assis au métier et montrait à ses petits-enfants comment passer le fil. Vingt personnes le regardaient. Aujourd'hui, la vitre est à la cave."
+        }
+      ],
+      "question": "Qu'est-ce que la directrice a compris ?",
+      "options": [
+        "Les gens aiment voir un objet servir.",
+        "Les gens veulent plus d'explications.",
+        "Les objets anciens sont trop fragiles.",
+        "Les enfants préfèrent les écrans."
+      ],
+      "answer": 0,
+      "why": "Nobody stopped until a grandfather sat at the loom and «montrait à ses petits-enfants comment passer le fil»; then «Vingt personnes le regardaient». A fuller sign and a screen had changed nothing. She took the glass away, so protecting the loom was not her lesson."
+    },
+    {
+      "id": "q26",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Je me suis inscrit à l'application de mon quartier pour connaître mes voisins. Le deuxième jour, j'y ai lu qu'un homme étrange marchait dans la rue des Lilas. Il allait lentement, il regardait les maisons. Fallait-il appeler la police ? Il y avait même une photo. C'était moi. Je faisais ma promenade, sur ordre du médecin. J'ai supprimé l'application. Depuis, je salue tous ceux que je croise, et je connais déjà six prénoms."
+        }
+      ],
+      "question": "Que reproche surtout cet homme à l'application ?",
+      "options": [
+        "Elle rend les voisins méfiants.",
+        "Elle appelle trop vite la police.",
+        "Elle publie des photos floues.",
+        "Elle compte trop peu d'habitants."
+      ],
+      "answer": 0,
+      "why": "His harmless walk became the story of «un homme étrange», with a photo and talk of the police: the application taught people to fear a neighbour. The police were never called, it was only a question, and he has nothing to say about the quality of the photo."
+    },
+    {
+      "id": "q27",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Trente kilomètres à l'heure dans toute la ville : à cette vitesse, un piéton heurté s'en sort presque toujours. À cinquante, c'est une autre histoire."
+        },
+        {
+          "voice": "M",
+          "text": "Je conduis un autobus, madame, et votre principe, je le signerais des deux mains. Mais vous plantez un panneau au bord d'un boulevard à quatre voies, droit comme une piste d'atterrissage, et vous croyez que les gens vont ralentir ?"
+        },
+        {
+          "voice": "F",
+          "text": "La police est là pour ça."
+        },
+        {
+          "voice": "M",
+          "text": "Un soir sur vingt, oui. Rétrécissez la chaussée, plantez des arbres, et le pied se lèvera tout seul. Sinon, vous aurez surtout fabriqué des contraventions."
+        }
+      ],
+      "question": "Que reproche l'homme à ce projet ?",
+      "options": [
+        "Il change les panneaux, mais pas les rues.",
+        "Il protège mal les piétons renversés.",
+        "Il ralentira trop les autobus de la ville.",
+        "Il donne trop de pouvoir à la police."
+      ],
+      "answer": 0,
+      "why": "He approves of the principle, «je le signerais des deux mains», but a sign on a wide, straight boulevard won't slow anyone. His answer is to change the street itself: «Rétrécissez la chaussée, plantez des arbres». He doesn't complain for his bus, and he thinks that the police are too seldom there, «Un soir sur vingt»."
+    },
+    {
+      "id": "q28",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Un adulte qui apprend une langue, on le croit souvent moins intelligent qu'il n'est. Il dit « la chose pour ouvrir la bouteille », et on lui répond plus fort, comme s'il était sourd. J'ai vu des avocates et des ingénieurs devenir timides comme des écoliers. Le vocabulaire, ils l'auront un jour. Ce qui leur manque, c'est l'ironie, la nuance, l'art de ne pas être d'accord sans fâcher, bref, tout ce qui faisait d'eux quelqu'un. Alors, dès la première semaine, avant les verbes, je leur apprends à plaisanter. On me dit que c'est une récréation. C'est peut-être la seule leçon sérieuse de l'année."
+        }
+      ],
+      "question": "Pourquoi cette enseignante apprend-elle d'abord à ses élèves à plaisanter ?",
+      "options": [
+        "Pour que les élèves redeviennent eux-mêmes",
+        "Pour que les élèves se reposent un peu",
+        "Parce que les élèves manquent de vocabulaire",
+        "Parce que les adultes apprennent comme des enfants"
+      ],
+      "answer": 0,
+      "why": "Irony and nuance are «tout ce qui faisait d'eux quelqu'un», so joking gives her students their personality back. Others see «une récréation», a break, and she disagrees. Vocabulary can wait: «ils l'auront un jour». «Comme des écoliers» describes their shyness, not the way they learn."
+    },
+    {
+      "id": "q29",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "La piste cyclable du pont Garneau, attendue samedi, n'ouvrira qu'en septembre. Les travaux sont pourtant terminés, et les essais de sécurité ont été concluants. Mais un couple de faucons s'est installé sous la structure, et la loi interdit tout passage à moins de cinquante mètres d'un nid occupé. Les petits devraient s'envoler à la fin du mois d'août. D'ici là, les cyclistes continueront de prendre le traversier, gratuit depuis le début du chantier. L'entrepreneur, à qui l'on avait promis une prime s'il finissait à temps, la touchera malgré tout."
+        }
+      ],
+      "question": "Pourquoi la piste n'ouvre-t-elle pas samedi ?",
+      "options": [
+        "Des oiseaux nichent sous le pont.",
+        "Les essais de sécurité ont échoué.",
+        "L'entrepreneur a pris du retard.",
+        "Le traversier gêne les travaux."
+      ],
+      "answer": 0,
+      "why": "A pair of falcons has settled there, and the law forbids anyone to pass near «un nid occupé». The safety tests «ont été concluants», which means they succeeded, and the builder finished on time, since he gets his bonus. The ferry simply replaces the path until September."
+    },
+    {
+      "id": "q30",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Vous réparez des violons anciens. L'idéal, c'est que la réparation ne se voie pas ?"
+        },
+        {
+          "voice": "F",
+          "text": "Qu'elle ne s'entende pas, oui. Mais moi, je laisse toujours une petite marque à l'intérieur, avec la date."
+        },
+        {
+          "voice": "M",
+          "text": "C'est votre signature, en quelque sorte ?"
+        },
+        {
+          "voice": "F",
+          "text": "Oh, je m'en passerais bien. Mais la femme qui m'a formée était si habile qu'on ne sait plus, dans ses violons, ce qui a trois siècles et ce qui a trente ans. Un historien a consacré tout un chapitre à un vernis qu'elle avait posé elle-même, un mardi après-midi. Elle en riait beaucoup. Moi, un peu moins."
+        }
+      ],
+      "question": "Pourquoi cette femme laisse-t-elle une marque dans les violons ?",
+      "options": [
+        "Pour qu'on distingue le neuf de l'ancien",
+        "Pour que son travail soit mieux connu",
+        "Pour que l'instrument sonne mieux",
+        "Pour imiter celle qui l'a formée"
+      ],
+      "answer": 0,
+      "why": "In her teacher's violins nobody knows «ce qui a trois siècles et ce qui a trente ans», and a historian was misled by it. The mark with its date prevents this. She doesn't want fame, «je m'en passerais bien», and she does the opposite of the woman who trained her."
+    },
+    {
+      "id": "q31",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Avis aux exposants du vide-grenier de la rue du Port. Installez-vous entre six heures et huit heures ; ensuite, plus aucune voiture n'entrera. La vente de nourriture est réservée aux écoles du quartier. Attention, rien ne doit rester sur le trottoir à la fin de la journée. Vous pouvez déposer vos invendus au camion de l'association, garé devant la caserne jusqu'à dix-sept heures. Il accepte les livres, les jouets et la vaisselle, mais ni les matelas ni les appareils électriques, que vous devrez remporter."
+        }
+      ],
+      "question": "Que doit faire un exposant avec un vieux ventilateur qu'il n'a pas vendu ?",
+      "options": [
+        "Le reprendre chez lui",
+        "Le déposer au camion",
+        "Le laisser sur le trottoir",
+        "Le donner à une école"
+      ],
+      "answer": 0,
+      "why": "A fan is one of the «appareils électriques», which the truck refuses and which «vous devrez remporter». The truck takes books, toys and dishes. Nothing may stay «sur le trottoir», and the schools are mentioned only for the sale of food."
+    },
+    {
+      "id": "q32",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Dans une cafétéria, une affiche disait : « Ne jetez plus vos gobelets. » Dans une autre : « Ici, la plupart des gens apportent leur tasse. » La seconde a eu deux fois plus d'effet, car nous aimons faire comme tout le monde. Beaucoup d'universités l'ont donc copiée. Or, dans l'une d'elles, le nombre de gobelets a augmenté. Nous sommes allés voir. L'affiche était bien placée, bien lisible, et tous la lisaient. Juste en dessous, une poubelle débordait de gobelets. Entre la phrase et la poubelle, les gens ont cru la poubelle."
+        }
+      ],
+      "question": "Pourquoi l'affiche a-t-elle échoué dans cette université ?",
+      "options": [
+        "Ce que les gens voyaient la contredisait.",
+        "Elle était placée au mauvais endroit.",
+        "Les gens refusaient de suivre les autres.",
+        "Son message ressemblait à un ordre."
+      ],
+      "answer": 0,
+      "why": "The poster said that most people bring a cup, but the bin below «débordait de gobelets», and «les gens ont cru la poubelle». It was «bien placée» and everyone read it. People did follow the others, those whose cups they could see. The poster that gave an order was the first one, in another cafeteria."
+    },
+    {
+      "id": "q33",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Notre festival doit rester gratuit. On y croise des gens qui n'ont jamais acheté un billet de leur vie."
+        },
+        {
+          "voice": "M",
+          "text": "J'y tiens autant que vous. Mais nous perdons deux cent mille dollars par an, et la Ville ne paiera pas éternellement."
+        },
+        {
+          "voice": "F",
+          "text": "Nous trouverons des entreprises."
+        },
+        {
+          "voice": "M",
+          "text": "Une bière sur la grande scène, une voiture sur la petite ? Je préfère demander cinq dollars aux adultes, pour la dernière soirée seulement."
+        },
+        {
+          "voice": "F",
+          "text": "Cinq dollars cette année, vingt dans trois ans. Ceux dont je vous parle ne reviendront pas."
+        },
+        {
+          "voice": "M",
+          "text": "Et si votre commanditaire se retire, plus personne ne reviendra."
+        }
+      ],
+      "question": "Sur quoi ces deux personnes sont-elles en désaccord ?",
+      "options": [
+        "Sur la façon de trouver l'argent",
+        "Sur l'intérêt d'attirer un large public",
+        "Sur l'importance des pertes actuelles",
+        "Sur la durée idéale du festival"
+      ],
+      "answer": 0,
+      "why": "She counts on companies, «Nous trouverons des entreprises», and he would rather charge adults for one evening. He shares her aim, «J'y tiens autant que vous». She doesn't dispute the losses, and nobody suggests a longer or shorter festival."
+    },
+    {
+      "id": "q34",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "L'an dernier, la ville de Val-Marin a offert quatre cents dollars à chaque personne qui achetait un vélo électrique. Douze cents primes ont été versées, et le budget a été épuisé en quatre mois. La mairesse parle d'un succès. Une équipe de l'université a interrogé les acheteurs. Ils se disent ravis et roulent en moyenne trente kilomètres par semaine. Huit sur dix se déplaçaient déjà à vélo ou en autobus. Quant aux voitures qui entrent au centre-ville le matin, on en compte à peu près autant qu'avant. La prime sera doublée au printemps."
+        }
+      ],
+      "question": "Que laisse entendre ce reportage ?",
+      "options": [
+        "La prime a convaincu peu d'automobilistes.",
+        "La prime a attiré trop peu d'acheteurs.",
+        "Les acheteurs se servent peu de leur vélo.",
+        "La Ville compte supprimer cette prime."
+      ],
+      "answer": 0,
+      "why": "Eight buyers out of ten «se déplaçaient déjà à vélo ou en autobus», and the number of cars is «à peu près» the same, so few drivers changed their ways. The report never says so directly. The money was used up «en quatre mois», the buyers ride every week, and the bonus will be «doublée», not ended."
+    },
+    {
+      "id": "q35",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Bientôt, la loi obligera les fabricants à vendre des pièces de rechange pendant dix ans. Pour votre association de réparateurs, c'est la victoire ?"
+        },
+        {
+          "voice": "F",
+          "text": "C'est une porte qui s'ouvre. Reste à savoir si l'on pourra entrer."
+        },
+        {
+          "voice": "M",
+          "text": "Que voulez-vous dire ?"
+        },
+        {
+          "voice": "F",
+          "text": "Les pièces existeront, je n'en doute pas. Mais le texte ne dit rien de leur prix. Si l'écran de votre téléphone vaut les trois quarts d'un appareil neuf, que ferez-vous ? Le fabricant aura respecté la loi à la lettre, et il vous vendra un téléphone. Le ministre m'assure que la concurrence réglera cela. Avec un seul vendeur, je demande à voir."
+        }
+      ],
+      "question": "Que craint cette femme ?",
+      "options": [
+        "Que les pièces soient vendues trop cher",
+        "Que les fabricants désobéissent à la loi",
+        "Que les pièces manquent avant dix ans",
+        "Que la concurrence devienne trop forte"
+      ],
+      "answer": 0,
+      "why": "The law «ne dit rien de leur prix», and a part that costs «les trois quarts d'un appareil neuf» sends people back to buying new. She expects makers to respect the law «à la lettre» and doesn't doubt that the parts will exist. Competition is the minister's answer; she fears there won't be any, «Avec un seul vendeur»."
+    },
+    {
+      "id": "q36",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "La Ville a enlevé le banc devant la pharmacie, parce que des jeunes s'y retrouvaient le soir. Beaucoup s'en plaignaient, moi le premier. Le calme est revenu, je ne dis pas le contraire. Puis j'ai cessé de croiser madame Ouellet, qui allait chaque matin chercher son journal. Le banc était à mi-chemin. Le monsieur à la canne a disparu aussi, et la dame au petit chien. Ils n'ont pas protesté, ils n'ont écrit à personne. Ils sont restés chez eux. Moi qui passais devant ce banc tous les jours, je n'y avais vu que des jeunes."
+        }
+      ],
+      "question": "Que se reproche cet homme ?",
+      "options": [
+        "De ne pas avoir vu à qui le banc servait",
+        "D'avoir supporté les jeunes trop longtemps",
+        "De ne plus rendre visite à ses voisins",
+        "D'avoir protesté contre la fin du banc"
+      ],
+      "answer": 0,
+      "why": "Older neighbours needed the bench to rest «à mi-chemin», and he had noticed «que des jeunes» there. He was one of those who complained about the bench, not one who defended it. He admits that it is calmer now, but that isn't his point, and he only used to pass these people in the street."
+    },
+    {
+      "id": "q37",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Notre festival de jazz est né dans une grange, avec douze bénévoles. Nous faisions tout, assez mal, et nous riions beaucoup. Puis l'argent est arrivé, et nous avons engagé des professionnels. Le son est devenu superbe, et chacun l'a reconnu. L'année suivante, j'ai rappelé nos bénévoles pour surveiller le stationnement. Il en est venu trois. On a parlé de l'âge, de la fatigue. J'ai téléphoné aux autres : ils étaient en pleine forme. Roger, qui avait construit notre première scène de ses mains, m'a répondu gentiment qu'il y avait des machines pour ça. Nous leur avions pourtant envoyé une très belle lettre de remerciement."
+        }
+      ],
+      "question": "Selon cette femme, pourquoi les bénévoles ne sont-ils pas revenus ?",
+      "options": [
+        "Leur rôle n'avait plus de valeur.",
+        "Ils étaient trop vieux et fatigués.",
+        "On avait oublié de les remercier.",
+        "Ils trouvaient les concerts moins bons."
+      ],
+      "answer": 0,
+      "why": "The people who had built the festival were now asked «pour surveiller le stationnement», and Roger says that «il y avait des machines pour ça». Age was the easy explanation, but «ils étaient en pleine forme». They did get «une très belle lettre de remerciement», and everyone agreed that the sound was better."
+    },
+    {
+      "id": "q38",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Avec cette application, je parle à un client portugais en temps réel. Pourquoi passer trois ans à apprendre sa langue ?"
+        },
+        {
+          "voice": "F",
+          "text": "Pour commander des pièces, je n'ai rien à redire. Mais hier, à la fin de la réunion, que vous a-t-il répondu ?"
+        },
+        {
+          "voice": "M",
+          "text": "« On verra. » Il réfléchit, donc."
+        },
+        {
+          "voice": "F",
+          "text": "Il a bien dit « on verra », mot pour mot. Seulement, il rangeait déjà ses papiers, et il avait cessé de vous tutoyer."
+        },
+        {
+          "voice": "M",
+          "text": "Et alors ?"
+        },
+        {
+          "voice": "F",
+          "text": "Alors, moi, j'ai entendu un non. Il a signé ce matin avec nos concurrents."
+        }
+      ],
+      "question": "Que veut démontrer la femme ?",
+      "options": [
+        "Traduire les mots ne suffit pas toujours.",
+        "L'application traduit mal certains mots.",
+        "Apprendre une langue demande trop de temps.",
+        "Les clients n'aiment pas ces applications."
+      ],
+      "answer": 0,
+      "why": "The translation was right «mot pour mot», but the man's tone and gestures said no: «moi, j'ai entendu un non». So the application made no mistake with the words; it missed the rest. The three years of study are the man's objection, and the client never complains about the tool."
+    },
+    {
+      "id": "q39",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Mon père réparait tout. Je croyais que c'était pour économiser, et il le disait lui-même. Mais le jour où il a eu de l'argent, il a continué. Je l'ai vu passer un dimanche entier sur une théière qui valait trois dollars. Je lui ai fait remarquer que c'était absurde. Il m'a demandé si je me rappelais qui l'avait cassée. C'était moi, à sept ans, et j'avais pleuré toute la soirée. Aujourd'hui, je jette beaucoup, et je trie parfaitement mes déchets. Seulement, quand mon fils casse un jouet et qu'il me regarde, je n'ose plus aller tout droit à la poubelle."
+        }
+      ],
+      "question": "Selon cet homme, pourquoi son père réparait-il les objets ?",
+      "options": [
+        "Pour montrer qu'une erreur se rattrape",
+        "Pour dépenser le moins d'argent possible",
+        "Pour produire moins de déchets",
+        "Pour s'occuper pendant ses dimanches"
+      ],
+      "answer": 0,
+      "why": "The father answers the sum about money with a memory: the boy had broken the teapot and «pleuré toute la soirée». Mending it told the child that what is broken can be put right, and that is why the man now hesitates in front of his own son. Saving was the reason the father gave, but when he had money «il a continué». Waste is the son's concern, not the father's."
+    }
+  ]
+}

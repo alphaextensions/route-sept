@@ -1,10 +1,7 @@
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { SoundButton } from "@/components/check/SoundButton";
 import type { KeptRecording } from "@/components/check/SpeakingQuestion";
-import { checksMade, tipsForWriting, checksLimit } from "@/components/check/tip-text";
-import { Tips } from "@/components/check/Tips";
-import { wordsText } from "@/components/check/words-text";
 import { unbroken, withFrench } from "@/components/French";
 import { OptionList } from "@/components/test-runner/OptionList";
 import type { Notice } from "@/components/test-runner/attempt-session";
@@ -14,26 +11,27 @@ import { languagesOf } from "@/lib/course/language";
 import { byThird, type NextModule } from "@/lib/course/mocks";
 import type { Answers } from "@/lib/course/progress";
 import type { Result } from "@/lib/course/result";
-import { countWords, isLongEnough } from "@/lib/exam/words";
+import { ESTIMATE, rangeText, WHY_RANGE, type LevelRange } from "@/lib/exam/level-range-text";
 import { Checklist } from "../Checklist";
 import { LessonText } from "../LessonText";
 import { ReportProblem } from "../ReportProblem";
 import { SaveNotice } from "../SaveNotice";
-import { TextTrouble } from "../TextTrouble";
 import { questionLang, questionText, ReadingText, Script } from "../Script";
 import { ModelAnswer } from "../steps/Write";
 import type { PaperRun } from "./paper-run";
 import type { PartProps } from "./PaperPlayer";
-import { EXCHANGE, INVENTED, MODEL, NO_LEVEL, WHY_NO_LEVEL } from "./words";
-import { useTaskText } from "./WritingTasks";
+import { EXCHANGE, INVENTED, MODEL, NO_LEVEL } from "./words";
+import { Written } from "./Written";
 
-/** What comes of a paper. Never a score in exam points or a level. */
+/** What comes of a paper. Never a score in exam points, and a level only as a range, in listening and reading. */
 export function PaperResult(props: PartProps & {
   answers: Answers;
   /** Of this sitting, and of the best one. */
   result: Result;
   best: Result | null;
   modules: NextModule[];
+  /** Of this sitting, in listening and reading. Null until the server has the answers. */
+  level: LevelRange | null;
   /** What this device knows of the sitting. Null when it was on another one. */
   run: PaperRun | null;
   /** A sitting ended here too, after the one that counts. */
@@ -43,7 +41,7 @@ export function PaperResult(props: PartProps & {
   restartNotice: Notice | null;
   onRestart: () => void;
 }) {
-  const { paper, answers, result, best, modules, run, elsewhere, recordings, restarting, restartNotice, onRestart } = props;
+  const { paper, answers, result, best, modules, level, run, elsewhere, recordings, restarting, restartNotice, onRestart } = props;
   const { steps, skill } = paper;
   const marked = result.marked > 0;
   const empty = steps.filter(({ id }) => !answers[id]).length;
@@ -59,6 +57,7 @@ export function PaperResult(props: PartProps & {
         {run?.extra && <p>You had {run.extra}% extra time.</p>}
         {marked && (
           <>
+            <Level range={level} />
             <ul className="grid gap-3 text-lg">
               {byThird(steps, answers, modules).map(({ name, first, last, right, total, most, next }) => (
                 <li key={name}>
@@ -85,6 +84,15 @@ export function PaperResult(props: PartProps & {
               ))}
             </ul>
             {empty > 0 && <p>{empty === 1 ? "1 question had" : `${empty} questions had`} no answer. In the exam, a wrong answer costs nothing, so always choose one.</p>}
+            {steps.some(({ id }) => answers[id]?.right === false) && (
+              <p>
+                To work on the questions you got wrong,{" "}
+                <Link href="/practice/weak-spots" prefetch={false} className="font-bold text-spruce underline underline-offset-4">
+                  practise your weak spots
+                </Link>
+                .
+              </p>
+            )}
             {best && best.firstRight > result.firstRight && (
               <p>
                 Your best so far: {best.firstRight} of {best.marked}.
@@ -92,8 +100,7 @@ export function PaperResult(props: PartProps & {
             )}
           </>
         )}
-        <p>{NO_LEVEL}</p>
-        {marked && <p>{WHY_NO_LEVEL}</p>}
+        {!marked && <p>{NO_LEVEL}</p>}
         <p className="text-muted">{INVENTED}</p>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
           <Link href={`/learn/${paper.mockId}`} prefetch={false} className="btn max-sm:w-full">
@@ -103,6 +110,9 @@ export function PaperResult(props: PartProps & {
             {restarting ? "One moment…" : "Take this paper again"}
           </button>
         </div>
+        {steps.some(({ id, type }) => (type === "listen" || type === "read") && answers[id]?.right === false) && (
+          <p className="text-muted">If you take it again, your weak spots from this paper stay until you finish it. Then your new answers take their place.</p>
+        )}
         <div role="status" className="empty:sr-only">
           {restartNotice && <SaveNotice notice={restartNotice} work="Your result is" />}
         </div>
@@ -130,6 +140,19 @@ export function PaperResult(props: PartProps & {
   );
 }
 
+/** Always a range, and always said to be an estimate. */
+function Level({ range }: { range: LevelRange | null }) {
+  if (!range) return <p className="note">Your estimated level shows here once your answers are saved.</p>;
+  if (range.kind === "too-few") return <p className="note">{rangeText(range)}</p>;
+  return (
+    <div className="note grid gap-1">
+      <p className="text-xl font-bold">{rangeText(range)}</p>
+      <p>{ESTIMATE}</p>
+      <p className="text-muted">{WHY_RANGE}</p>
+    </div>
+  );
+}
+
 /** Opened only when asked: 39 long texts at once would be hard to find a way through. */
 function Question({ step, number, answers, run, seed, api }: Parameters<typeof PaperResult>[0] & { step: Extract<Step, { type: "listen" | "read" }>; number: number }) {
   const [open, setOpen] = useState(false);
@@ -148,7 +171,7 @@ function Question({ step, number, answers, run, seed, api }: Parameters<typeof P
           <div className="grid gap-4 border-t-2 border-line py-4">
             {step.type === "listen" ? <Script lines={step.script} why={step.why} /> : <ReadingText text={step.text} why={step.why} />}
             <h3 id={id} lang={questionLang(step.question)} className="font-display text-xl font-extrabold">
-              {questionText(step.question)}
+              {questionText(step.question, true)}
             </h3>
             <OptionList
               name={id}
@@ -167,41 +190,6 @@ function Question({ step, number, answers, run, seed, api }: Parameters<typeof P
         )}
       </details>
     </li>
-  );
-}
-
-function Written({ step, ...props }: PartProps & { step: Extract<Step, { type: "write" }> }) {
-  const [draft, state] = useTaskText(step, props);
-  const heading = useRef<HTMLHeadingElement>(null);
-  const conflict = useRef<HTMLHeadingElement>(null);
-  const text = state?.text ?? props.texts[step.id]?.text ?? "";
-  const id = `task-${step.id}`;
-  return (
-    <section aria-labelledby={id} className="grid gap-4 border-t-2 border-line pt-6">
-      <h2 id={id} ref={heading} tabIndex={-1} className="text-2xl">
-        Task {step.task}
-      </h2>
-      <p lang="fr" className="text-lg whitespace-pre-line">
-        {unbroken(step.prompt)}
-      </p>
-      <TextTrouble draft={draft} state={state} text={text} box={heading} conflict={conflict} name={`text for task ${step.task}`} />
-      {text.trim() ? (
-        <>
-          <p lang="fr" className="note text-lg wrap-anywhere whitespace-pre-wrap">
-            {text}
-          </p>
-          <p className="text-muted">{wordsText(countWords(text))}. Not scored.</p>
-          {!isLongEnough(text, step) && <p className="font-bold">Started, not done: the task asks for at least {step.minWords} words.</p>}
-          <Tips tips={tipsForWriting(text, step)} looked={checksMade(text, step)} of={id}>
-            {checksLimit(true)}
-          </Tips>
-          <Checklist title={`Check your text for task ${step.task}`} items={step.checklist} />
-        </>
-      ) : (
-        <p className="note">There is no text for this task.</p>
-      )}
-      <ModelAnswer id={`model-${step.id}`} of={id} text={step.modelAnswer}>{`${MODEL} It shows one good way to do the task.`}</ModelAnswer>
-    </section>
   );
 }
 

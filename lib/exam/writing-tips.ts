@@ -108,10 +108,10 @@ function bareOf(text: string): string {
 const MOST_SLIPS = 4;
 
 /** « je habite », « parce que il », « si il ». */
-const elisions = (text: string) => firstPlaces([...text.matchAll(missedElision)].map(([wrote]) => wrote), MOST_SLIPS);
+const elisions = (text: string, most: number) => firstPlaces([...text.matchAll(missedElision)].map(([wrote]) => wrote), most);
 /** Common words that lost their accents, and « a » for « à » before a time. */
-const lostAccents = (text: string) =>
-  firstPlaces([...[...text.matchAll(wordPattern)].map(([word]) => word).filter((word) => accented.has(word.toLowerCase())), ...[...text.matchAll(missedAt)].map(([wrote]) => wrote)], MOST_SLIPS);
+const lostAccents = (text: string, most: number) =>
+  firstPlaces([...[...text.matchAll(wordPattern)].map(([word]) => word).filter((word) => accented.has(word.toLowerCase())), ...[...text.matchAll(missedAt)].map(([wrote]) => wrote)], most);
 
 /** Without accents, capitals or punctuation, and padded, so that a phrase matches whole words only. */
 function plain(text: string): string {
@@ -124,7 +124,7 @@ function hasAny(text: string, phrases: string[]): boolean {
   return phrases.some((phrase) => haystack.includes(plain(phrase)));
 }
 
-function repeatedWords(text: string) {
+function repeatedWords(text: string, most: number) {
   const counts = new Map<string, number>();
   for (const [found] of text.toLowerCase().matchAll(wordPattern)) {
     if (/\p{N}/u.test(found) || smallWords.has(found)) continue;
@@ -133,16 +133,18 @@ function repeatedWords(text: string) {
   return [...counts]
     .filter(([, times]) => times >= 5)
     .sort(([, a], [, b]) => b - a)
-    .slice(0, 3);
+    .slice(0, most);
 }
 
 /** Shorter texts, and tasks that ask for no more, are often right in one paragraph. */
 const PARAGRAPHS_FROM = 80;
 export const needsParagraphs = (words: number, maxWords: number) => Math.min(words, maxWords) >= PARAGRAPHS_FROM;
 
+/** `all`: every place and word, not only the first ones. To compare two texts: one that is only crowded out of a short list isn't gone. */
 export function writingTips(
   text: string,
   task: { minWords: number; maxWords: number; message: boolean },
+  all = false,
 ): WritingTip[] {
   // Phones type curly apostrophes and some keyboards send accents as separate characters.
   const clean = text.normalize("NFC").replaceAll("’", "'").trim();
@@ -155,11 +157,11 @@ export function writingTips(
 
   if (needsParagraphs(words, task.maxWords) && !clean.includes("\n")) tips.push({ kind: "paragraphs" });
   if (!hasAny(clean, linkingWords)) tips.push({ kind: "linking", simple: simpleLinkingWord.test(clean) });
-  for (const [kind, found] of [["elision", elisions(clean)], ["accents", lostAccents(clean)]] as const) {
+  for (const [kind, found] of [["elision", elisions(clean, all ? Infinity : MOST_SLIPS)], ["accents", lostAccents(clean, all ? Infinity : MOST_SLIPS)]] as const) {
     if (found.length) tips.push({ kind, found });
   }
-  for (const slips of grammarSlips(clean, task.message)) tips.push({ kind: "grammar", ...slips });
-  for (const [word, times] of repeatedWords(clean)) tips.push({ kind: "repeated", word, times });
+  for (const slips of grammarSlips(clean, task.message, all ? Infinity : undefined)) tips.push({ kind: "grammar", ...slips });
+  for (const [word, times] of repeatedWords(clean, all ? Infinity : 3)) tips.push({ kind: "repeated", word, times });
   if (task.message) {
     const [firstLine] = clean.split("\n");
     if (!greetings.some((greeting) => plain(firstLine).startsWith(plain(greeting)))) tips.push({ kind: "greeting" });

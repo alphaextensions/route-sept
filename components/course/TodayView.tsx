@@ -13,6 +13,7 @@ import { REVIEW_SESSION } from "@/lib/course/limits";
 import { minutesText } from "@/lib/course/time";
 import { neededToPass } from "@/lib/course/result";
 import type { TodayData } from "@/lib/course/today";
+import { mistakesText } from "@/lib/course/weak-spots";
 import { formatDay } from "@/lib/format-date";
 import { LeaveOut } from "./LeaveOut";
 import { dayOf, useLocalDay } from "./use-local-day";
@@ -208,6 +209,18 @@ function DayPlan({ data, day }: { data: TodayData; day: string }) {
             <p className="mt-1 text-muted">Four papers against the clock, one at a time if you like. For a day when you have an hour in one piece.</p>
           </div>
           <Rows rows={[{ href: `/learn/${plan.mock.id}`, title: plan.mock.title, time: `${plan.mock.done} of ${plan.mock.total} papers done` }]} />
+        </section>
+      )}
+
+      {data.weakSpots > 0 && (
+        <section aria-labelledby="weak-spots" className="grid gap-3">
+          <div>
+            <h2 id="weak-spots" className="text-2xl">
+              Your weak spots
+            </h2>
+            <p className="mt-1 text-muted">Short drills made from the questions you got wrong in your mock exams. Up to 10 at a time, without a clock.</p>
+          </div>
+          <Rows rows={[{ href: "/practice/weak-spots", title: "Practise your weak spots", time: `${mistakesText(data.weakSpots)} to practise` }]} />
         </section>
       )}
 

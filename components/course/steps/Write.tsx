@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState, type RefObject } from "react";
 import { createDraft } from "@/components/check/draft";
 import { TextBox } from "@/components/check/TextBox";
 import { checksMade, tipsForWriting, checksLimit } from "@/components/check/tip-text";
@@ -9,6 +9,7 @@ import { unbroken } from "@/components/French";
 import type { LearnerStorage } from "@/components/test-runner/learner-storage";
 import type { Step } from "@/content/course/steps";
 import type { Draft } from "@/lib/checks/types";
+import { versionId } from "@/lib/course/versions";
 import { countWords, isLongEnough } from "@/lib/exam/words";
 import type { CourseApi } from "../api";
 import { Checklist } from "../Checklist";
@@ -16,26 +17,18 @@ import { workKey } from "../outbox";
 import { StepClock } from "../StepClock";
 import { saveText } from "../save-text";
 import { stepNames } from "../step-names";
+import { latestBefore, readTicks, useLatestVersion, useTicks, versionTexts, type Shown } from "../text-versions";
 import { TextTrouble } from "../TextTrouble";
+import { LastText, TICKS_KEPT, VersionsCompared, WriteAgain } from "../Versions";
 import { Continue, StepTitle, type StepProps } from "./parts";
 
 const forms = { 1: "A message", 2: "An article", 3: "Two opinions, then yours" };
 
-/** A writing task: the learner writes, then sees tips, a checklist and a model answer. Not scored. */
-export function Write({
-  step,
-  lessonId,
-  saved,
-  storage,
-  api,
-  onDraft,
-  backTo,
-  onNext,
-  onSkip,
-}: Omit<StepProps<Extract<Step, { type: "write" }>>, "onNext"> & {
+type WriteStep = Extract<Step, { type: "write" }>;
+type WriteProps = Omit<StepProps<WriteStep>, "onNext"> & {
   lessonId: string;
-  /** The text that the server had when it made the page. */
-  saved: Draft;
+  /** The texts that the server had when it made the page, by step and version. */
+  texts: Record<string, Draft>;
   storage: LearnerStorage;
   api: CourseApi["work"];
   /** The text or its way to the server has changed. `stuck`: it doesn't get there for now. */
@@ -45,34 +38,64 @@ export function Write({
   /** `enough`: the text is as long as the task asks for at least, so the task counts as done. */
   onNext: (enough: boolean) => void;
   onSkip: () => void;
+};
+const noText: Draft = { text: "", rev: 0, writer: null };
+
+/** A writing task: the learner writes, then sees tips, a checklist and a model answer, and can write it again to compare. Not scored. */
+export function Write(props: WriteProps) {
+  const { step, lessonId, texts, storage } = props;
+  const latest = useLatestVersion({ lesson: lessonId, step: step.id, texts }, storage);
+  /** Null until the learner does something here: an emptied box would otherwise bring back the version before. */
+  const [shown, setShown] = useState<Shown | null>(null);
+  const version = shown?.version ?? latest;
+  return <Version key={version} {...props} version={version} opened={shown} onShow={setShown} />;
+}
+
+/** One version of the text. `opened`: how the learner came to it on this page; null when it is where the page opened. */
+function Version({ step, lessonId, texts, storage, api, onDraft, backTo, onNext, onSkip, version, opened, onShow }: WriteProps & {
+  version: number;
+  opened: Shown | null;
+  onShow: (shown: Shown) => void;
 }) {
-  const [draft, state] = useDraft(() => createDraft({ checkId: step.id, saved, storage, api, key: workKey(lessonId, step.id) }));
-  const [done, setDone] = useState(false);
+  const id = versionId(step.id, version);
+  const [draft, state] = useDraft(() => createDraft({ checkId: id, saved: texts[id] ?? noText, storage, api, key: workKey(lessonId, id) }));
+  const [done, setDone] = useState(opened ? !opened.writing : false);
   const [empty, setEmpty] = useState(false);
   const box = useRef<HTMLTextAreaElement>(null);
   const conflict = useRef<HTMLHeadingElement>(null);
   const result = useRef<HTMLHeadingElement>(null);
-  const [wasDone, setWasDone] = useState(false);
+  /** The page has moved on since it opened, so the focus moves too. */
+  const [moved, setMoved] = useState(!!opened);
   useEffect(() => {
     if (done) result.current!.focus();
-    else if (wasDone) box.current!.focus();
-  }, [done, wasDone]);
+    else if (moved) box.current!.focus();
+  }, [done, moved]);
 
-  const text = state?.text ?? saved.text;
+  const text = state?.text ?? texts[id]?.text ?? "";
   const { notice = null, other = null, unsent = false } = state ?? {};
-  const enough = isLongEnough(text, step);
-  const stuck = !!notice || !!other;
+  const all = versionTexts({ lesson: lessonId, step: step.id, texts }, state && storage);
+  all[version - 1] = text;
+  /** The one to compare with; 0 when there is none. */
+  const earlier = latestBefore(all, version);
+  const enough = all.some((text) => isLongEnough(text, step));
+  const [ticked, onTick] = useTicks(storage, lessonId, id, !!state);
+  const [keptStuck, setKeptStuck] = useState<Record<string, boolean>>({});
+  const stuck = !!notice || !!other || Object.values(keptStuck).some(Boolean);
   const tell = useEffectEvent(onDraft);
   useEffect(() => tell(stuck), [state, stuck]);
   useEffect(() => () => tell(false), []);
 
+  function change(text: string) {
+    onShow({ version, writing: true });
+    draft.change(text);
+  }
   function finish() {
     if (other) return conflict.current?.focus();
     setEmpty(!text.trim());
     if (!text.trim()) return box.current!.focus();
     draft.leave(); // sends it now, without waiting for a pause
     setDone(true);
-    setWasDone(true);
+    setMoved(true);
   }
 
   return (
@@ -85,7 +108,7 @@ export function Write({
       {done ? (
         <section aria-labelledby="your-text" className="grid gap-3">
           <h3 id="your-text" ref={result} tabIndex={-1} className="font-display text-xl font-extrabold">
-            Your text
+            Your text{version > 1 && `, version ${version}`}
           </h3>
           <p lang="fr" className="note text-lg wrap-anywhere whitespace-pre-wrap">
             {text}
@@ -98,20 +121,37 @@ export function Write({
           </div>
         </section>
       ) : (
-        <TextBox ref={box} text={text} onChange={draft.change} readOnly={!state} minWords={step.minWords} maxWords={step.maxWords}>
-          {/* Before the device has been read, there may be a text that isn't saved. */}
-          <p className="text-muted">{state && saveText(unsent, stuck)}</p>
-        </TextBox>
+        <>
+          {earlier > 0 && (
+            <LastText version={earlier} text={all[earlier - 1]} task={step} onCopy={state && !text.trim() ? () => { change(all[earlier - 1]); box.current!.focus(); } : null} />
+          )}
+          <TextBox ref={box} text={text} onChange={change} readOnly={!state} minWords={step.minWords} maxWords={step.maxWords} label={version > 1 ? `Your text, version ${version}` : undefined}>
+            {/* Before the device has been read, there may be a text that isn't saved. */}
+            <p className="text-muted">{state && saveText(unsent, stuck)}</p>
+          </TextBox>
+        </>
       )}
-      <TextTrouble draft={draft} state={state} text={text} box={box} conflict={conflict}>
-        {empty && !text.trim() && <p>There is no text yet. Write a few sentences first{backTo ? "" : ", or skip this task for now"}.</p>}
+      <TextTrouble draft={draft} state={state} text={text} box={done ? result : box} conflict={conflict}>
+        {empty && !text.trim() && <p>There is no text yet. Write a few sentences first{backTo || version > 1 ? "" : ", or skip this task for now"}.</p>}
       </TextTrouble>
+      {Array.from({ length: version - 1 }, (_, i) => versionId(step.id, i + 1)).map((id, i) => (
+        <Kept key={id} id={id} version={i + 1} saved={texts[id] ?? noText} quiet={!!notice} storage={storage} api={api} lessonId={lessonId} box={done ? result : box}
+          onStuck={(is) => setKeptStuck((all) => (!!all[id] === is ? all : { ...all, [id]: is }))} />
+      ))}
       {done ? (
         <>
-          <Tips tips={tipsForWriting(text, step)} looked={checksMade(text, step)}>
-            {checksLimit(true)}
-          </Tips>
-          <Checklist title="Check your text" items={step.checklist} />
+          {earlier > 0 ? (
+            <VersionsCompared texts={all} version={version} earlier={earlier} task={step} checklist={step.checklist}
+              ticks={{ before: state ? readTicks(storage, lessonId, versionId(step.id, earlier)) : [], after: ticked }} />
+          ) : (
+            <Tips tips={tipsForWriting(text, step)} looked={checksMade(text, step)}>
+              {checksLimit(true)}
+            </Tips>
+          )}
+          <Checklist title="Check your text" items={step.checklist} ticked={ticked} onTick={onTick}>
+            {TICKS_KEPT}
+          </Checklist>
+          <WriteAgain version={version} onClick={() => (other ? conflict.current?.focus() : onShow({ version: version + 1, writing: true }))} />
           <ModelAnswer text={step.modelAnswer}>One good way to do this task, to compare with yours.</ModelAnswer>
           {!enough && <p className="note">Started, not done yet: the task asks for at least {step.minWords} words. It waits for you at the end of the lesson and on Today.</p>}
           <Continue onNext={() => onNext(enough)}>{backTo ? `Go back to step ${backTo}` : "Continue"}</Continue>
@@ -122,15 +162,39 @@ export function Write({
           <button type="button" onClick={finish} disabled={!state} className="btn max-sm:w-full">
             I’m done writing
           </button>
-          {!backTo && (
-            <button type="button" onClick={onSkip} className="link cursor-pointer">
-              Skip this task for now
+          {earlier > 0 && !text.trim() ? (
+            <button type="button" onClick={() => onShow({ version: earlier, writing: false })} className="link cursor-pointer">
+              Go back to version {earlier}
             </button>
+          ) : (
+            !backTo && version === 1 && (
+              <button type="button" onClick={onSkip} className="link cursor-pointer">
+                Skip this task for now
+              </button>
+            )
           )}
         </div>
       )}
     </>
   );
+}
+
+/** A version before the one on the page. It may still have to reach the server, or have been changed on another device. */
+function Kept({ id, version, saved, quiet, storage, api, lessonId, box, onStuck }: Pick<WriteProps, "storage" | "api" | "lessonId"> & {
+  id: string;
+  version: number;
+  saved: Draft;
+  /** The page says already why texts aren't saved. */
+  quiet: boolean;
+  /** Gets the focus after a choice. */
+  box: RefObject<HTMLElement | null>;
+  onStuck: (stuck: boolean) => void;
+}) {
+  const [draft, state] = useDraft(() => createDraft({ checkId: id, saved, storage, api, key: workKey(lessonId, id) }));
+  const conflict = useRef<HTMLHeadingElement>(null);
+  const tell = useEffectEvent(onStuck);
+  useEffect(() => tell(!!state?.notice || !!state?.other), [state]);
+  return <TextTrouble draft={draft} state={state && quiet ? { ...state, notice: null } : state} text={state?.text ?? saved.text} box={box} conflict={conflict} name={`text, version ${version},`} />;
 }
 
 export const ModelAnswer = ({ text, id = "model", of, children }: { text: string; id?: string; /** The id of a heading that says which task this is, when a page has several. */ of?: string; children: string }) => (
