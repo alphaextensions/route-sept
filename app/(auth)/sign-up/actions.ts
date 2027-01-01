@@ -2,7 +2,7 @@
 
 import { randomUUID } from "node:crypto";
 import { cookies } from "next/headers";
-import { emailIn, mailLink, NO_EMAIL, WAIT } from "@/lib/emailed-link";
+import { emailIn, mailLink, NO_EMAIL } from "@/lib/emailed-link";
 import { safeNext } from "@/lib/next-path";
 import { passwordIn, passwordProblem } from "@/lib/password";
 import { signUpPath } from "@/lib/password-path";
@@ -22,7 +22,7 @@ export async function signUp(_previous: SignInState, form: FormData): Promise<Si
   const id = randomUUID();
   const error = await mailLink(email, signUpPath(safeNext(String(form.get("next") ?? "")), id));
   // A password that waits from an earlier sign-up stays: it belongs to that one's link alone.
-  if (error) return { email, error: error === WAIT ? `${WAIT} If you signed up here a moment ago, that link sets the password you typed then.` : error };
+  if (error) return { email, error: `${error} If you signed up here in the last hour, that link sets the password you typed then.` };
   (await cookies()).set(SIGN_UP_COOKIE, sealSignUp(email, id, password), signUpCookieOptions);
   return { email, sent: true };
 }

@@ -195,7 +195,7 @@ test("when no new link goes out, the password of the first sign-up still waits f
   takeLink.mockResolvedValue("wait");
   await expect(create()).resolves.toEqual({ email, error: expect.stringMatching(/wait one minute.*that link sets the password you typed then/) });
   takeLink.mockResolvedValue("too many");
-  await create();
+  await expect(create()).resolves.toEqual({ email, error: expect.stringMatching(/Too many links.*that link sets the password you typed then/) });
   takeLink.mockResolvedValue("ok");
   signInWithOtp.mockResolvedValue({ error: new AuthApiError("boom", 500, "unexpected_failure") });
   await expect(create()).resolves.toMatchObject({ error: expect.stringContaining("try again in a moment") });
@@ -226,7 +226,9 @@ test("a forgotten password: the answer comes before Supabase is asked, so nothin
 
 test("links for a forgotten password share the limit of the others", async () => {
   takeLink.mockResolvedValue("too many");
-  await expect(forgot()).resolves.toEqual({ email, error: expect.stringContaining("Too many links were requested") });
+  await expect(forgot()).resolves.toEqual({ email, error: expect.stringMatching(/Too many links were requested.*try a sign-in link instead/) });
   expect(later).toEqual([]);
+  // No new link goes out, so a password that waits for an earlier one still waits.
+  expect(jar.set).not.toHaveBeenCalled();
   await expect(forgot({ email: "learner" })).resolves.toMatchObject({ field: "email" });
 });

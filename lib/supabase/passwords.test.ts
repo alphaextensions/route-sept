@@ -189,7 +189,7 @@ test("someone who gets a password in between the note and the write keeps neithe
     expect((await late.auth.signInWithPassword({ email, password })).error).toBeNull();
     return signIn(typed);
   });
-  expect(await setPassword(client as never, user, "another-tram-orage-43")).toEqual({ fault: "invalid_credentials" });
+  expect(await setPassword(client as never, user, "another-tram-orage-43")).toEqual({ fault: "invalid_credentials", gone: true });
   await expectRefused(email);
   expect([await isIn(late), await isIn(stranger), (await late.auth.refreshSession()).error === null]).toEqual([false, false, false]);
 });

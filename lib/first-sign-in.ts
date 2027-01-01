@@ -30,10 +30,12 @@ const wasOpen = ({ email_confirmed_at, last_sign_in_at }: User) =>
  * that was brought here proves nothing about the address, so it is made safe again each time, until such a link is used.
  *
  * `fault`: what went wrong; then nobody may stay signed in here. `ended`: other devices may have been signed out, so say so.
+ * `saved`: the chosen password is there, but it couldn't open a session now, so nobody is signed in here either. The account isn't
+ * marked as safe then, as nothing has shown yet that the password is the chosen one.
  * `password`: what has come of it. "asked": there is none now, so ask for one. "weak": the chosen one is known from a leak, so ask
  * for another. "as it was": nothing was done.
  */
-export type Outcome = { fault: string } | { fault: null; ended: boolean; password: "chosen" | "asked" | "weak" | "as it was" };
+export type Outcome = { fault: string } | { saved: string } | { fault: null; ended: boolean; password: "chosen" | "asked" | "weak" | "as it was" };
 
 export async function afterLink(client: Client, session: Session, verified: boolean, chosen: string | null): Promise<Outcome> {
   const { user } = session;
@@ -41,6 +43,7 @@ export async function afterLink(client: Client, session: Session, verified: bool
   if (chosen !== null) {
     const result = await setPassword(client, user, chosen);
     if ("fault" in result) return { fault: result.fault };
+    if ("saved" in result) return result;
     if ("done" in result) {
       if (verified && !isSecured(user)) await markAsSafe(user);
       return { fault: null, ended: wasOpen(user), password: "chosen" };

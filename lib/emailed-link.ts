@@ -12,8 +12,11 @@ import { takeLink, type LinkKind } from "@/lib/sign-in-limit";
 export const NO_EMAIL = "Please enter your email address.";
 const NOT_SENT = "We couldn’t send the link just now. Please try again in a moment.";
 /** Also when nothing was sent: the page must not tell whether there is an account. */
-export const WAIT = "Please wait one minute before you ask for another link. If we sent one, it is in your inbox or spam folder.";
+const WAIT = "Please wait one minute before you ask for another link. If we sent one, it is in your inbox or spam folder.";
 const TOO_MANY = "Too many links were requested. Try again in one hour. A link we already sent may still work: check your inbox and spam folder.";
+
+/** The links that sign in are counted apart (lib/sign-in-limit.ts), so one of them may still be had. */
+const TOO_MANY_RESETS = `${TOO_MANY} You can also try a sign-in link instead.`;
 
 /** No mail address is longer. Anyone can send a form, so what is longer isn't looked at. */
 const LONGEST = 254;
@@ -36,7 +39,7 @@ function callback(next: string): string {
 async function refusal(email: string, kind: LinkKind, from: Headers): Promise<string | null> {
   try {
     const outcome = await takeLink(email, kind, from);
-    return outcome === "ok" ? null : outcome === "wait" ? WAIT : TOO_MANY;
+    return outcome === "ok" ? null : outcome === "wait" ? WAIT : kind === "password" ? TOO_MANY_RESETS : TOO_MANY;
   } catch (error) {
     logFault("Sign-in link not sent:", error);
     return NOT_SENT;

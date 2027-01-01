@@ -275,6 +275,23 @@ test("the button of a link takes one press, however often it is pressed", async 
   expect(posts).toBe(1);
 });
 
+test("when a press of that button comes to nothing, it can be pressed again, with Supabase's standard link too", async ({ page }) => {
+  await page.clock.install();
+  const posts: string[] = [];
+  await page.route("**/auth/confirm", async (route) => {
+    posts.push(new URLSearchParams(route.request().postData()!).get("access_token")!);
+    // The page stays, as when someone stops it.
+    await route.abort("aborted");
+  });
+  await page.goto("/auth/callback?next=%2Fprogress#access_token=one&refresh_token=two");
+  await button(page, "Continue to Route Sept").click();
+  await expect(button(page, "One moment…")).toHaveAttribute("aria-disabled", "true");
+  await page.clock.fastForward(21_000);
+  await button(page, "Continue to Route Sept").click();
+  await expect(button(page, "One moment…")).toBeVisible();
+  expect(posts).toEqual(["one", "one"]);
+});
+
 test("signing up again at once keeps the first password for its link, and says so", async ({ page }) => {
   const [email, first] = [newEmail(), newPassword()];
   await signUp(page, email, first, "/progress");
@@ -298,6 +315,16 @@ test("a fault of ours isn't called an old link", async ({ page }) => {
   await expect(page).toHaveTitle("We couldn’t sign you in · Route Sept");
   await expect(main(page)).toContainText("Something went wrong on our side");
   await checkAccessibility(page, "a fault of ours");
+});
+
+test("a new password that is saved but can't sign in yet: the sign-in page says so and offers both ways", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/sign-in?saved=1&next=%2Fprogress");
+  await expect(heading(page, "Sign in")).toBeVisible();
+  await expect(main(page).getByRole("alert")).toContainText("Your new password is saved");
+  await expect(button(page, "Email me a sign-in link instead")).toBeVisible();
+  await checkAccessibility(page, "a saved password that can't sign in yet");
+  await page.screenshot({ path: `${process.env.SHOT ?? test.info().outputPath()}/saved.png` });
 });
 
 test.describe("on a phone", () => {

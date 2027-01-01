@@ -4,7 +4,7 @@ import { isFreshFromLink } from "@/lib/chosen-password";
 import { env } from "@/lib/env";
 import { afterLink } from "@/lib/first-sign-in";
 import { nextFromLink, safeNext } from "@/lib/next-path";
-import { choosePath, signUpIn } from "@/lib/password-path";
+import { choosePath, savedPath, signUpIn } from "@/lib/password-path";
 import { forgetSignUp, openSignUp, SIGN_UP_COOKIE } from "@/lib/sign-up-cookie";
 import { createClient } from "@/lib/supabase/server";
 
@@ -41,13 +41,17 @@ async function goOn(supabase: Awaited<ReturnType<typeof createClient>>, session:
   // With the password set, there is nothing left to do on the page that asks for one.
   const next = signUp && chosen !== null ? signUp.next : link;
   const outcome = session ? await afterLink(supabase, session, verified, chosen) : { fault: "no session" };
-  if (outcome.fault === null) {
+  if ("fault" in outcome && outcome.fault === null) {
     if (outcome.password === "asked" || outcome.password === "weak") return sendTo(choosePath(link, { weak: outcome.password === "weak", ended: outcome.ended }));
     // The page that says so leads on to `next`.
     return sendTo(outcome.ended ? `/auth/signed-out-elsewhere?next=${encodeURIComponent(next)}` : next);
   }
-  console.error("A first sign-in could not be made safe:", outcome.fault);
   await supabase.auth.signOut({ scope: "local" });
+  if ("saved" in outcome) {
+    console.error("Password saved, but it couldn’t sign in yet:", outcome.saved);
+    return sendTo(savedPath(next));
+  }
+  console.error("A first sign-in could not be made safe:", outcome.fault);
   return sendTo(failed(link));
 }
 

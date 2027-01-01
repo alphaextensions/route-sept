@@ -55,7 +55,7 @@ function isAddress(password: string, email: string): boolean {
 /** Why this can't be the password of this account, in words for the learner; null when it can. */
 export function passwordProblem(password: string, email: string): string | null {
   // First, so that a huge text isn't taken apart.
-  if (password.length > MAX_BYTES || new TextEncoder().encode(password).length > MAX_BYTES) return `This password is too long. Use ${MAX_BYTES} characters or fewer (fewer if you use accents).`;
+  if (password.length > MAX_BYTES || new TextEncoder().encode(password).length > MAX_BYTES) return `This password is too long. Use ${MAX_BYTES} characters or fewer. Accents, emoji and letters of other alphabets count as more than one.`;
   if ([...new Intl.Segmenter().segment(password)].length < MIN_LENGTH) return TOO_SHORT;
   if (isAddress(password, email)) return "Don’t use your email address as your password.";
   return isCommon(password) ? COMMON : null;
@@ -65,7 +65,7 @@ export type Strength = { level: "none" | "short" | "refused" | "enough" | "long"
 
 /** What the page says while someone types. It knows the length and the commonest passwords, so it promises no more than that. */
 export function strengthOf(password: string, email: string): Strength {
-  if (!password) return { level: "none", text: `Use at least ${MIN_LENGTH} characters. Do not use your email address, a common password or a pattern like 1234567890. Tip: three or four unrelated words.` };
+  if (!password) return { level: "none", text: `Use at least ${MIN_LENGTH} characters, and up to about 70. Do not use your email address, a common password or a pattern like 1234567890. Tip: three or four unrelated words.` };
   const problem = passwordProblem(password, email);
   if (problem === TOO_SHORT) return { level: "short", text: `Too short: use at least ${MIN_LENGTH} characters.` };
   if (problem) return { level: "refused", text: problem };

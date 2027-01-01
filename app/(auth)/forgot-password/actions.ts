@@ -11,7 +11,8 @@ export async function sendPasswordLink(_previous: SignInState, form: FormData): 
   const { email, valid } = emailIn(form);
   if (!valid) return { email, error: NO_EMAIL, field: "email" };
   const error = await mailPasswordLink(email, safeNext(String(form.get("next") ?? "")));
+  if (error) return { email, error };
   // A password from an unfinished sign-up is not what this link is for.
   forgetSignUp(await cookies());
-  return error ? { email, error } : { email, sent: true };
+  return { email, sent: true };
 }

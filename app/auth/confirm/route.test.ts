@@ -334,7 +334,7 @@ test("a password that Supabase knows from a leak is not used: another one is ask
 test.each([
   ["the database doesn't answer", () => rpc.mockResolvedValue({ data: null, error: { code: "57014" } })],
   ["the password can't be set", () => updateUserById.mockResolvedValueOnce({ error: new AuthApiError("boom", 500, "unexpected_failure") })],
-  ["the new password doesn't sign in", () => signInWithPassword.mockResolvedValue({ data: {}, error: new AuthApiError("boom", 500, "unexpected_failure") })],
+  ["the new password doesn't sign in", () => signInWithPassword.mockResolvedValue({ data: {}, error: new AuthApiError("boom", 400, "invalid_credentials") })],
   ["ending the others fails", () => endOthers.mockResolvedValue({ error: new AuthApiError("boom", 500, "unexpected_failure") })],
 ])("with a password from sign-up, nobody is signed in and nothing is recorded when %s", async (_, fail) => {
   first();
@@ -372,4 +372,17 @@ test("values longer than any real ones are never looked at", async () => {
   expect(await location(post(sameOrigin, { token_hash: "a", from: `${from}${"a".repeat(10_000)}` }))).toBe("/today");
   expect(verifyOtp).toHaveBeenCalledOnce();
   expect(setSession).not.toHaveBeenCalled();
+});
+
+test.each([new AuthApiError("no", 429, "over_request_rate_limit"), new AuthRetryableFetchError("fetch failed", 0)])("a password from sign-up that is saved but can't sign in yet ($name) stays, and the page says so", async (error) => {
+  vi.useFakeTimers({ toFake: ["setTimeout"] });
+  first();
+  signedUpHere();
+  signInWithPassword.mockResolvedValue({ data: {}, error });
+  const sent = location(post(sameOrigin, byLink));
+  await vi.runAllTimersAsync();
+  vi.useRealTimers();
+  expect(await sent).toBe("/sign-in?saved=1&next=%2Fprogress%3Ftab%3D2");
+  expect(updateUserById.mock.calls).toEqual([["u1", { password }]]);
+  expect(signOut.mock.calls).toEqual([[{ scope: "local" }]]);
 });

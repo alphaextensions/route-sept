@@ -54,12 +54,17 @@ export async function checkPassword(email: string, password: string, headers: He
   return "wrong";
 }
 
+/** What Supabase calls a wrong password, and one that is known from a leak. */
+const [WRONG, WEAK] = ["invalid_credentials", "weak_password"];
+/** Supabase's limit on sign-ins lets one more through every two seconds or so. */
+const AGAIN_AFTER_MS = [500, 1_500, 2_500];
 /**
  * Gives the signed-in account this password, ends every session it has, and opens a new one here. Ask for it only after the
  * mailbox or the current password was proven. "weak": Supabase knows the password from a leak, and nothing has changed.
- * `fault`: what went wrong; then the account may be left without a password and without sessions, never with somebody else's.
+ * `saved`: the new password is there, but for this reason it couldn't open a session now, so nobody is signed in here.
+ * `fault`: what went wrong. `gone`: the account has been left without a password and without sessions, because somebody else's was in the way.
  */
-export async function setPassword(client: Awaited<ReturnType<typeof createClient>>, user: User, password: string): Promise<{ done: Session } | { weak: true } | { fault: string }> {
+export async function setPassword(client: Awaited<ReturnType<typeof createClient>>, user: User, password: string): Promise<{ done: Session } | { weak: true } | { saved: string } | { fault: string; gone?: true }> {
   // Every account here is for an address.
   if (!user.email) return { fault: "no email" };
   const { admin } = createAdminClient().auth;
@@ -71,19 +76,30 @@ export async function setPassword(client: Awaited<ReturnType<typeof createClient
   }
   const { error: refused } = await admin.updateUserById(user.id, { password });
   if (refused) {
-    // What is left of the leave is taken back. If it is used up, the password that used it may be somebody else's.
+    // What is left of the leave is taken back. If it is used up, then by this write, whose answer was lost, or by somebody else's.
     const { data: left } = await createAdminClient().from("password_notes").delete().eq("user_id", user.id).select();
-    if (left?.length) return refused.code === "weak_password" ? { weak: true } : { fault: refused.code ?? refused.name };
-    await dropPassword(user.id);
-    return { fault: refused.code ?? refused.name };
+    if (left?.length) return refused.code === WEAK ? { weak: true } : { fault: refused.code ?? refused.name };
+    // Surely not by this one. Otherwise signing in tells.
+    if (refused.code === WEAK) {
+      await dropPassword(user.id);
+      return { fault: WEAK, gone: true };
+    }
   }
   // The new password ended every session, this one too.
-  const { data, error } = await client.auth.signInWithPassword({ email: user.email, password });
-  if (error) {
-    // Someone with a session of this account may have written a password of their own in between, in place of this one, and be in with it.
-    await dropPassword(user.id);
-    return { fault: error.code ?? error.name };
+  const signIn = () => client.auth.signInWithPassword({ email: user.email!, password });
+  let { data, error } = await signIn();
+  for (const wait of AGAIN_AFTER_MS) {
+    if (!error || error.code === WRONG) break;
+    await new Promise((done) => setTimeout(done, wait));
+    ({ data, error } = await signIn());
   }
+  if (error?.code === WRONG) {
+    // Someone with a session of this account wrote a password of their own in between, in place of this one, and may be in with it.
+    await dropPassword(user.id);
+    return { fault: WRONG, gone: true };
+  }
+  // No answer, or a limit that all learners share. That says nothing against the password, so nothing is taken away.
+  if (error || !data.session) return refused ? { fault: refused.code ?? refused.name } : { saved: error?.code ?? error?.name ?? "no session" };
   // Nothing should be left to end. Asked all the same: who changes a password may do it because of somebody else's session.
   const { error: left } = await admin.signOut(data.session.access_token, "others");
   return left ? { fault: left.code ?? left.name } : { done: data.session };

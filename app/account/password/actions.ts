@@ -8,7 +8,7 @@ import { checkPassword, hasPassword, isFreshFromLink, setPassword } from "@/lib/
 import { mailPasswordLink } from "@/lib/emailed-link";
 import { logFault } from "@/lib/log";
 import { passwordIn, passwordProblem } from "@/lib/password";
-import { nextAfterPassword } from "@/lib/password-path";
+import { nextAfterPassword, savedPath } from "@/lib/password-path";
 import { forgetSignUp } from "@/lib/sign-up-cookie";
 import { createClient } from "@/lib/supabase/server";
 
@@ -30,6 +30,8 @@ export async function choosePassword(_previous: PasswordState, form: FormData): 
   const problem = passwordProblem(password, email);
   if (problem) return { error: problem, field: "password" };
 
+  const next = nextAfterPassword(form.get("next") ?? undefined);
+  let saved = false;
   try {
     const supabase = await createClient();
     const { data } = await supabase.auth.getSession();
@@ -43,22 +45,35 @@ export async function choosePassword(_previous: PasswordState, form: FormData): 
     }
     const result = await setPassword(supabase, user, password);
     if ("weak" in result) return { error: LEAKED, field: "password" };
+    if ("fault" in result && result.gone) {
+      console.error("A password was taken away: somebody else’s was in its place:", result.fault);
+      return { error: GONE };
+    }
+    if ("saved" in result) {
+      console.error("Password saved, but it couldn’t sign in yet:", result.saved);
+      saved = true;
+      // That session has ended already. Without its cookie no page takes this browser for signed in.
+      await supabase.auth.signOut({ scope: "local" });
+    }
     if ("fault" in result) throw Object.assign(new Error("not set"), { code: result.fault });
   } catch (error) {
     logFault("Password not changed:", error);
     return { error: "Something went wrong. Load this page again. If you are signed out, try your new password, then your old one, or ask for a sign-in link." };
   }
-  redirect(nextAfterPassword(form.get("next") ?? undefined) ?? "/account?password=saved#sign-in");
+  if (saved) redirect(savedPath(next ?? "/account"));
+  redirect(next ?? "/account?password=saved#sign-in");
 }
 
 const LEAKED = "This password was stolen from another website, so it is not safe. Choose a different one.";
+const GONE = "We could not save your password, and you may have none now. Go to the sign-in page, ask for a link, and choose a password again.";
 
 /** Mails a link to the learner's own address, which opens this page again without asking for the current password. */
 export async function mailMeALink(_previous: PasswordState, form: FormData): Promise<PasswordState> {
   const user = await requireUser();
   if (form.get("learner") !== user.id) return { error: OTHER_ACCOUNT };
   const error = await mailPasswordLink(user.email, nextAfterPassword(form.get("next") ?? undefined));
+  if (error) return { error };
   // A password from an unfinished sign-up is not what this link is for.
   forgetSignUp(await cookies());
-  return error ? { error } : { sent: true };
+  return { sent: true };
 }

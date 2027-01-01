@@ -19,6 +19,9 @@ export function choosePath(next: string, { weak, ended }: { weak?: boolean; ende
 /** What `choosePath` put in its `next`; null when there is none, as from the account page. */
 export const nextAfterPassword = (next: unknown): string | null => (typeof next === "string" ? safeNext(next) : null);
 
+/** The sign-in page, which says that the new password is saved but couldn't sign in yet. */
+export const savedPath = (next: string) => `/sign-in?saved=1&next=${encodeURIComponent(next)}`;
+
 /**
  * Where the link of a sign-up leads: to that page too, unless the password chosen at sign-up is set on the way. `id` names this one
  * sign-up, so that no other link uses the password that waits for it.

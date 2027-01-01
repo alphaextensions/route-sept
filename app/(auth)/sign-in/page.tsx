@@ -15,7 +15,7 @@ export default async function SignInPage({ searchParams }: PageProps<"/sign-in">
   const query = await searchParams;
   return (
     <CardPage>
-      <SignInForm next={safeNext(typeof query.next === "string" ? query.next : null)} broken={whatBroke(query)} />
+      <SignInForm next={safeNext(typeof query.next === "string" ? query.next : null)} broken={whatBroke(query)} saved={query.saved !== undefined} />
     </CardPage>
   );
 }

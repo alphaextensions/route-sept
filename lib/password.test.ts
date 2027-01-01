@@ -61,7 +61,7 @@ test("a short name in the address doesn't forbid a long password that holds it",
 });
 
 test("the hint says only what it knows: the length, and whether the password is a common one", () => {
-  expect(strengthOf("", email)).toEqual({ level: "none", text: "Use at least 10 characters. Do not use your email address, a common password or a pattern like 1234567890. Tip: three or four unrelated words." });
+  expect(strengthOf("", email)).toEqual({ level: "none", text: "Use at least 10 characters, and up to about 70. Do not use your email address, a common password or a pattern like 1234567890. Tip: three or four unrelated words." });
   expect(strengthOf("abc", email)).toEqual({ level: "short", text: "Too short: use at least 10 characters." });
   expect(strengthOf("password123", email)).toEqual({ level: "refused", text: "This is one of the first passwords that people try. Choose another one." });
   expect(strengthOf("vtramoqz7k", email)).toEqual({ level: "enough", text: "Long enough. A longer one is harder to guess." });

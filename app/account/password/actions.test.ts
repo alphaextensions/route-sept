@@ -1,13 +1,13 @@
-import { AuthApiError } from "@supabase/supabase-js";
+import { AuthApiError, AuthRetryableFetchError } from "@supabase/supabase-js";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { passwordMark } from "@/lib/chosen-password";
 import { choosePassword, mailMeALink } from "./actions";
 
 const mocks = vi.hoisted(() => ({
-  user: vi.fn(), getSession: vi.fn(), signInWithPassword: vi.fn(), updateUserById: vi.fn(), signOutOthers: vi.fn(), check: vi.fn(), mailPasswordLink: vi.fn(), take: vi.fn(), forget: vi.fn(), rpc: vi.fn(), dropNote: vi.fn(), cookie: vi.fn(),
+  user: vi.fn(), getSession: vi.fn(), signInWithPassword: vi.fn(), signOut: vi.fn(), updateUserById: vi.fn(), signOutOthers: vi.fn(), check: vi.fn(), mailPasswordLink: vi.fn(), take: vi.fn(), forget: vi.fn(), rpc: vi.fn(), dropNote: vi.fn(), cookie: vi.fn(),
 }));
 vi.mock("@/lib/auth", () => ({ requireUser: mocks.user, verifiedUser: mocks.user }));
-vi.mock("@/lib/supabase/server", () => ({ createClient: async () => ({ auth: { getSession: mocks.getSession, signInWithPassword: mocks.signInWithPassword } }) }));
+vi.mock("@/lib/supabase/server", () => ({ createClient: async () => ({ auth: { getSession: mocks.getSession, signInWithPassword: mocks.signInWithPassword, signOut: mocks.signOut } }) }));
 vi.mock("@/lib/supabase/admin", () => ({ createAdminClient: () => ({ rpc: mocks.rpc, from: () => ({ delete: () => ({ eq: (...of: unknown[]) => ({ select: () => mocks.dropNote(...of) }) }) }), auth: { admin: { updateUserById: mocks.updateUserById, signOut: mocks.signOutOthers } } }) }));
 vi.mock("@supabase/supabase-js", async (original) => ({ ...(await original<typeof import("@supabase/supabase-js")>()), createClient: () => ({ auth: { signInWithPassword: mocks.check } }) }));
 vi.mock("@/lib/sign-in-limit", () => ({ takePasswordTry: mocks.take, forgetPasswordTry: mocks.forget }));
@@ -114,6 +114,11 @@ test("a learner asks for a link to their own address only", async () => {
   expect(mocks.mailPasswordLink.mock.calls).toEqual([[email, null]]);
   // One that waits from an unfinished sign-up is not what this link is for.
   expect(mocks.cookie.mock.calls).toEqual([["sign-up", "", expect.objectContaining({ maxAge: 0 })]]);
+  // Without a new link, the earlier one is still the way on.
+  mocks.cookie.mockClear();
+  mocks.mailPasswordLink.mockResolvedValue("Please wait");
+  await expect(mailMeALink({}, form)).resolves.toEqual({ error: "Please wait" });
+  expect(mocks.cookie).not.toHaveBeenCalled();
   form.set("learner", "u2");
   await expect(mailMeALink({}, form)).resolves.toMatchObject({ error: expect.stringContaining("Another account") });
 });
@@ -121,9 +126,21 @@ test("a learner asks for a link to their own address only", async () => {
 /** Ends every session of the account, and with the note gone the database keeps no password. */
 const emptied = ["u1", { password: expect.stringMatching(/^[\w-]{43}-aA1$/), app_metadata: { password_for: null } }];
 
-test.each([["invalid_credentials", 400], ["over_request_rate_limit", 429], ["unexpected_failure", 500]])("when the new password doesn't sign in (%s), somebody else's may have got in between: it goes, with every session", async (code, status) => {
-  mocks.signInWithPassword.mockResolvedValue({ data: {}, error: new AuthApiError("no", status, code) });
-  await expect(choose({ current })).resolves.toMatchObject({ error: expect.stringContaining("went wrong") });
+/** What `choose` comes to, without waiting for the pauses between its tries. */
+const inNoTime = async (fields: Record<string, string>) => {
+  vi.useFakeTimers({ toFake: ["setTimeout"] });
+  const answer = choose(fields).catch((error: Error) => error.message);
+  await vi.runAllTimersAsync();
+  vi.useRealTimers();
+  return answer;
+};
+const refused = new AuthApiError("no", 400, "invalid_credentials");
+const unknown = [["a limit", new AuthApiError("no", 429, "over_request_rate_limit")], ["a network fault", new AuthRetryableFetchError("fetch failed", 0)], ["a fault of Supabase", new AuthApiError("no", 500, "unexpected_failure")]] as const;
+
+test("when Supabase says that the new password is wrong, somebody else's got in between: it goes at once, with every session", async () => {
+  mocks.signInWithPassword.mockResolvedValue({ data: {}, error: refused });
+  await expect(choose({ current })).resolves.toEqual({ error: expect.stringMatching(/you may have none now.*ask for a link/) });
+  expect(mocks.signInWithPassword).toHaveBeenCalledOnce();
   expect(mocks.updateUserById.mock.calls).toEqual([...saved, emptied]);
   // And once more when that fails.
   mocks.updateUserById.mockClear().mockResolvedValueOnce({ error: null }).mockResolvedValueOnce({ error: new AuthApiError("no", 500, "x") });
@@ -131,9 +148,46 @@ test.each([["invalid_credentials", 400], ["over_request_rate_limit", 429], ["une
   expect(mocks.updateUserById.mock.calls).toEqual([...saved, emptied, emptied]);
 });
 
+test.each(unknown)("when %s keeps the new password from signing in, it stays, nothing else ends, and the page says so", async (_, error) => {
+  mocks.signInWithPassword.mockResolvedValue({ data: {}, error });
+  await expect(inNoTime({ current, next: "/progress" })).resolves.toBe("redirect /sign-in?saved=1&next=%2Fprogress");
+  await expect(inNoTime({ current })).resolves.toBe("redirect /sign-in?saved=1&next=%2Faccount");
+  expect(mocks.signInWithPassword).toHaveBeenCalledTimes(8);
+  expect(mocks.updateUserById.mock.calls).toEqual([...saved, ...saved]);
+  expect(mocks.signOutOthers).not.toHaveBeenCalled();
+  // Its own session ended with the write, so only its cookie is left to go.
+  expect(mocks.signOut.mock.calls).toEqual([[{ scope: "local" }], [{ scope: "local" }]]);
+});
+
+test.each(unknown)("after %s the sign-in is tried again, and goes on as ever; a wrong password is still believed", async (_, error) => {
+  mocks.signInWithPassword.mockResolvedValueOnce({ data: {}, error });
+  await expect(inNoTime({ current })).resolves.toBe("redirect /account?password=saved#sign-in");
+  expect(mocks.updateUserById.mock.calls).toEqual(saved);
+  mocks.signInWithPassword.mockResolvedValueOnce({ data: {}, error }).mockResolvedValueOnce({ data: {}, error: refused });
+  await inNoTime({ current });
+  expect(mocks.updateUserById.mock.calls).toEqual([...saved, ...saved, emptied]);
+});
+
+test("when the answer to the write is lost, signing in tells whether it was ours", async () => {
+  const lost = { error: new AuthRetryableFetchError("fetch failed", 0) };
+  mocks.dropNote.mockResolvedValue({ data: [], error: null });
+  mocks.updateUserById.mockResolvedValueOnce(lost);
+  await expect(inNoTime({ current })).resolves.toBe("redirect /account?password=saved#sign-in");
+  expect(mocks.updateUserById.mock.calls).toEqual(saved);
+  // Nobody can tell: nothing is taken away, and nothing is promised.
+  mocks.updateUserById.mockResolvedValueOnce(lost);
+  mocks.signInWithPassword.mockResolvedValue({ data: {}, error: unknown[1][1] });
+  await expect(inNoTime({ current })).resolves.toMatchObject({ error: expect.stringContaining("went wrong") });
+  expect(mocks.updateUserById.mock.calls).toEqual([...saved, ...saved]);
+  mocks.updateUserById.mockResolvedValueOnce(lost);
+  mocks.signInWithPassword.mockResolvedValue({ data: {}, error: refused });
+  await inNoTime({ current });
+  expect(mocks.updateUserById.mock.calls).toEqual([...saved, ...saved, ...saved, emptied]);
+});
+
 test("when the write is refused but its note is used up, somebody else used it: their password goes too", async () => {
   mocks.updateUserById.mockResolvedValueOnce({ error: new AuthApiError("leaked", 422, "weak_password") });
   mocks.dropNote.mockResolvedValue({ data: [], error: null });
-  await expect(choose({ current })).resolves.toMatchObject({ error: expect.stringContaining("went wrong") });
+  await expect(choose({ current })).resolves.toMatchObject({ error: expect.stringContaining("you may have none now") });
   expect(mocks.updateUserById.mock.calls).toEqual([...saved, emptied]);
 });

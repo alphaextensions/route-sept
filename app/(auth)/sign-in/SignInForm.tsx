@@ -8,8 +8,11 @@ import { EmailField } from "../EmailField";
 import { Sent } from "../Sent";
 import { sendLink, signIn, type SignInState } from "./actions";
 
-/** `broken`: a link didn't sign in, so this is about a new one. "old": it is used or too old. "fault": something went wrong on our side. */
-export function SignInForm({ next, broken }: { next: string; broken?: "old" | "fault" }) {
+/**
+ * `broken`: a link didn't sign in, so this is about a new one. "old": it is used or too old. "fault": something went wrong on our side.
+ * `saved`: a new password was saved, but it couldn't sign in yet.
+ */
+export function SignInForm({ next, broken, saved }: { next: string; broken?: "old" | "fault"; saved?: boolean }) {
   const { state, pending, sending, form } = useFormState<SignInState>(broken ? sendLink : signIn, { email: "" });
   const query = `?next=${encodeURIComponent(next)}`;
 
@@ -51,6 +54,11 @@ export function SignInForm({ next, broken }: { next: string; broken?: "old" | "f
   return (
     <>
       <h1>Sign in</h1>
+      {saved && (
+        <p role="alert" className="warning">
+          Your new password is saved, but we couldn’t sign you in just now. Wait one minute, then sign in with it, or get a link.
+        </p>
+      )}
       <p>Fill in both fields, or only your email to get a link.</p>
       <form {...form} className="flex flex-col gap-4">
         <input type="hidden" name="next" value={next} />
