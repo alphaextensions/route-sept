@@ -70,7 +70,7 @@ do $$ declare t text; c text; begin
   assert (select count(*) from drafts) = 1 and (select count(*) from usage_daily) = 1 and (select count(*) from official_results) = 1, 'owner sees own drafts, usage and official results';
   assert (select array_agg(id) from checks) = '{30000000-0000-0000-0000-000000000001}', 'owner sees exactly their own initial test';
   assert (select count(*) from lesson_progress) = 1 and (select count(*) from lesson_work) = 1 and (select count(*) from review_cards) = 1 and (select count(*) from access_requests) = 1, 'owner sees own course rows';
-  foreach t in array array['staff','admin_audit','problem_reports','staff_used_forms','sign_in_links'] loop
+  foreach t in array array['staff','admin_audit','problem_reports','staff_used_forms','sign_in_links','password_tries'] loop
     assert chk.fails(format('select from %I', t)), 'even staff cannot read in the browser: ' || t;
   end loop;
   foreach t in array array['lesson_progress','lesson_work','review_cards','access_requests','staff','admin_audit','problem_reports','staff_used_forms'] loop
@@ -106,6 +106,7 @@ do $$ declare t text; c text; begin
   assert chk.fails($q$update profiles set extra_time = 50$q$), 'more time is saved by the server alone';
   assert chk.fails($q$update profiles set left_out = '{m02}'$q$), 'what is left out is saved by the server alone';
   assert chk.fails($q$select take_sign_in_link('a','c',now(),5,5)$q$), 'the owner cannot call take_sign_in_link';
+  assert chk.fails($q$select take_password_try('a','c',now(),5,5,5)$q$), 'the owner cannot call take_password_try';
   assert chk.fails($q$select request_access('00000000-0000-0000-0000-00000000000b',null,null,now(),0)$q$), 'the owner cannot call request_access';
   assert chk.fails($q$select set_staff_by_script('00000000-0000-0000-0000-00000000000b',true)$q$), 'even staff cannot call set_staff_by_script in the browser';
   assert chk.fails($q$insert into checks (user_id) values ('00000000-0000-0000-0000-00000000000b')$q$), 'cannot insert an initial test';
@@ -179,6 +180,7 @@ do $$ declare t text; begin
   assert chk.fails($q$select staff_resolve_report('00000000-0000-0000-0000-00000000000b',1,'',gen_random_uuid(),now())$q$), 'a signed-out visitor cannot call staff_resolve_report';
   assert chk.fails($q$select staff_remove_note('00000000-0000-0000-0000-00000000000b',1,now())$q$), 'a signed-out visitor cannot call staff_remove_note';
   assert chk.fails($q$select take_sign_in_link('a','c',now(),5,5)$q$), 'a signed-out visitor cannot call take_sign_in_link';
+  assert chk.fails($q$select take_password_try('a','c',now(),5,5,5)$q$), 'a signed-out visitor cannot call take_password_try';
   assert chk.fails($q$select request_access('00000000-0000-0000-0000-00000000000b',null,null,now(),0)$q$), 'a signed-out visitor cannot call request_access';
   assert chk.fails($q$select set_staff_by_script('00000000-0000-0000-0000-00000000000b',true)$q$), 'a signed-out visitor cannot call set_staff_by_script';
 end $$;

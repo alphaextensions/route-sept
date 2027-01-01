@@ -2,13 +2,18 @@
 import { randomUUID } from "node:crypto";
 import { afterAll, expect, test } from "vitest";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { clientOf, countAsRefused, LINKS_PER_ADDRESS, LINKS_PER_CLIENT, mayAskForLink, REFUSALS_PER_CLIENT } from "./sign-in-limit";
+import {
+  clientOf, countAsRefused, forgetPasswordTry, LINKS_PER_ADDRESS, LINKS_PER_CLIENT, mayAskForLink, REFUSALS_PER_CLIENT, takePasswordTry, TRIES_PER_ADDRESS,
+  TRIES_PER_CLIENT, TRIES_PER_PAIR,
+} from "./sign-in-limit";
 
 const db = createAdminClient();
 // Far from the times of real links, so that the clean-up of old ones takes none of those away.
 const NOW = new Date("2001-03-10T12:00:00Z");
 const later = (minutes: number) => new Date(NOW.getTime() + minutes * 60_000);
-afterAll(async () => void (await db.from("sign_in_links").delete().lt("at", "2002-01-01").throwOnError()));
+afterAll(async () => {
+  for (const table of ["sign_in_links", "password_tries"]) await db.from(table).delete().lt("at", "2002-01-01").throwOnError();
+});
 
 const someone = () => `${randomUUID()}@example.test`;
 let last = 0;
@@ -83,4 +88,46 @@ test("however often one address is asked for and refused, its owner still gets a
   }
   expect(await mayAskForLink(email, stranger, later(2))).toBe(false);
   expect(await mayAskForLink(email, from(), later(2))).toBe(true);
+});
+
+test("a visitor gets so many wrong passwords in an hour for one address, also many at once; the owner elsewhere goes on", async () => {
+  const [email, stranger] = [someone(), from()];
+  const tries = await Promise.all(Array.from({ length: TRIES_PER_PAIR + 5 }, () => takePasswordTry(email.toUpperCase(), stranger, NOW)));
+  expect(tries.filter((id) => id !== null)).toHaveLength(TRIES_PER_PAIR);
+  expect(await takePasswordTry(email, stranger, later(59))).toBeNull();
+  expect(await takePasswordTry(email, from(), later(1))).not.toBeNull();
+  expect(await takePasswordTry(someone(), stranger, later(1))).not.toBeNull();
+  // And a link, whatever was tried.
+  expect(await mayAskForLink(email, from(), later(1))).toBe(true);
+  expect(await takePasswordTry(email, stranger, later(61))).not.toBeNull();
+});
+
+test("a visitor whose network isn't known has the same limit for one address", async () => {
+  const email = someone();
+  for (let i = 0; i < TRIES_PER_PAIR; i++) expect(await takePasswordTry(email, new Headers(), NOW)).not.toBeNull();
+  expect(await takePasswordTry(email, new Headers(), NOW)).toBeNull();
+});
+
+test("one visitor gets so many wrong passwords in an hour for whatever addresses", async () => {
+  const visitor = from();
+  for (let i = 0; i < TRIES_PER_CLIENT; i++) expect(await takePasswordTry(someone(), visitor, NOW)).not.toBeNull();
+  expect(await takePasswordTry(someone(), visitor, later(59))).toBeNull();
+  expect(await takePasswordTry(someone(), visitor, later(61))).not.toBeNull();
+});
+
+test("many networks together get so many for one address, and then its owner still gets a link", async () => {
+  const email = someone();
+  for (let i = 0; i < TRIES_PER_ADDRESS; i++) expect(await takePasswordTry(email, from(), NOW)).not.toBeNull();
+  expect(await takePasswordTry(email, from(), later(1))).toBeNull();
+  expect(await mayAskForLink(email, from(), later(1))).toBe(true);
+  expect(await takePasswordTry(email, from(), later(61))).not.toBeNull();
+});
+
+test("a right password doesn't count, and neither address is stored", async () => {
+  const [email, visitor] = [someone(), from("203.0.113.78")];
+  for (let i = 0; i < TRIES_PER_PAIR + 3; i++) await forgetPasswordTry((await takePasswordTry(email, visitor, NOW))!);
+  const id = (await takePasswordTry(email, visitor, NOW))!;
+  const { data } = await db.from("password_tries").select().eq("id", id).single().throwOnError();
+  expect(JSON.stringify(data)).not.toMatch(/example|203\.0/);
+  for (const value of [data.address, data.client]) expect(value).toMatch(/^[0-9a-f]{64}$/);
 });

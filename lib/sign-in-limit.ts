@@ -64,3 +64,30 @@ export async function countAsRefused(email: string, headers: Headers, asked: Dat
     .eq("address", address).eq("at", asked.toISOString());
   if (error) throw databaseFault(error);
 }
+
+/**
+ * Wrong passwords in an hour: by one visitor for one address, by one visitor for any, and by everyone together for one address.
+ * The last keeps someone with many networks from guessing on, and is high, so that a stranger's few tries never stop the owner's
+ * password from working. When it is reached, the owner still gets in with an emailed link, which has limits of its own.
+ */
+export const TRIES_PER_PAIR = 10;
+export const TRIES_PER_CLIENT = 50;
+export const TRIES_PER_ADDRESS = 50;
+
+/** Counts a password that is about to be checked, as if it were wrong. Its number, or null when there were too many. */
+export async function takePasswordTry(email: string, headers: Headers, now = new Date()): Promise<number | null> {
+  return call("take_password_try", {
+    p_address: addressKey(email),
+    p_client: clientKey(headers),
+    p_now: now.toISOString(),
+    p_pair_limit: TRIES_PER_PAIR,
+    p_client_limit: TRIES_PER_CLIENT,
+    p_address_limit: TRIES_PER_ADDRESS,
+  });
+}
+
+/** It was right, or couldn't be checked, so it doesn't count. */
+export async function forgetPasswordTry(id: number): Promise<void> {
+  const { error } = await createAdminClient().from("password_tries").delete().eq("id", id);
+  if (error) throw databaseFault(error);
+}
