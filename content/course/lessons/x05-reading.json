@@ -146,7 +146,7 @@
         "La distance jusqu'aux douches",
         "La taille de sa place",
         "La propreté du lac",
-        "Le bruit des autres enfants"
+        "Le bruit que faisaient les autres enfants"
       ],
       "answer": 0,
       "why": "His complaint begins with «Par contre»: the showers are «à dix minutes de marche». The places are «grandes», the water is «propre», and the other children became friends. He wants another place because of the walk, not the size."
@@ -155,7 +155,7 @@
       "id": "q11",
       "type": "read",
       "kind": "Email",
-      "text": "Objet : votre candidature\n\nBonjour Madame Osei,\n\nMerci d'être venue nous rencontrer mercredi. Votre accueil et votre anglais nous ont beaucoup plu. Malheureusement, vous nous avez dit que vous n'étiez pas libre le samedi, et c'est notre plus grosse journée. Nous avons donc choisi une autre personne.\n\nUn poste du lundi au vendredi s'ouvrira en avril. Puis-je garder votre dossier ?\n\nCordialement,\nLuc Fortin",
+      "text": "Objet : votre candidature\n\nBonjour Madame Osei,\n\nMerci d'être venue nous rencontrer mercredi. Votre sourire et votre anglais nous ont beaucoup plu. Malheureusement, vous nous avez dit que vous n'étiez pas libre le samedi, et c'est notre plus grosse journée. Nous avons donc choisi une autre personne.\n\nUn poste du lundi au vendredi s'ouvrira en avril. Puis-je garder votre dossier ?\n\nCordialement,\nLuc Fortin",
       "question": "Pourquoi Madame Osei n'a-t-elle pas obtenu ce poste ?",
       "options": [
         "Elle ne peut pas travailler le samedi.",
@@ -164,13 +164,13 @@
         "Elle a répondu trop tard à l'annonce."
       ],
       "answer": 0,
-      "why": "She is «pas libre le samedi», and Saturday is «notre plus grosse journée». Her welcome and her English «nous ont beaucoup plu». April is when another job will open."
+      "why": "She is «pas libre le samedi», and Saturday is «notre plus grosse journée». Her smile and her English «nous ont beaucoup plu». April is when another job will open."
     },
     {
       "id": "q12",
       "type": "read",
       "kind": "Short news item",
-      "text": "UNE SEMAINE SANS ÉCRAN\n\nGANDER – Les 90 élèves de l'école des Vents ont passé une semaine sans écran à la maison, et leurs parents avaient promis de faire comme eux. L'école prêtait des jeux de société. À la fin, 61 élèves avaient tenu leur promesse. « Ce sont les parents qui ont abandonné les premiers ! » raconte la directrice, qui ne s'y attendait pas.\n\nL'école recommencera en mai.",
+      "text": "UNE SEMAINE SANS ÉCRAN\n\nGANDER – Les 90 élèves de l'école des Vents avaient promis de passer une semaine sans écran à la maison, et leurs parents, de faire comme eux. L'école prêtait des jeux de société. À la fin, 61 élèves avaient tenu leur promesse. « Ce sont les parents qui ont abandonné les premiers ! » raconte la directrice, qui ne s'y attendait pas.\n\nL'école recommencera en mai.",
       "question": "Qu'est-ce qui a surpris la directrice ?",
       "options": [
         "Les parents ont arrêté avant les enfants.",
@@ -203,7 +203,7 @@
       "text": "PASSEPORT SPORT : UNE AIDE POUR LES 6 À 17 ANS\n\nLa Ville rembourse la moitié des frais d'inscription à un club sportif, jusqu'à 200 $ par enfant et par année.\n\nPour obtenir cette aide :\n– l'enfant doit habiter la ville ;\n– le club doit figurer sur la liste publiée en ligne ;\n– la demande doit nous parvenir avant le 31 octobre, avec le reçu du club et une preuve d'adresse.\n\nLe passeport ne couvre ni le matériel ni les déplacements. Un enfant qui change de club pendant l'année ne peut pas recevoir une deuxième aide.\n\nVotre famille a un revenu modeste ? La Ville peut payer directement le club, pour que vous n'ayez rien à avancer. Parlez-en au personnel de votre centre communautaire.",
       "question": "Quelle dépense ce programme peut-il couvrir ?",
       "options": [
-        "Une partie de l'inscription à un club de la liste",
+        "La moitié de l'inscription à un club",
         "Une nouvelle paire de patins pour l'hiver",
         "Une seconde inscription au cours de l'année",
         "Le transport de l'enfant vers les matchs"
@@ -293,7 +293,7 @@
       "text": "Tempête garantie\n\nÀ Pointe-aux-Goélands, les hôtels fermaient d'octobre à mai. Ceux qui essayaient de rester ouverts coupaient leurs prix de moitié, et les chambres restaient vides.\n\nMaryse Doiron, elle, a bien observé ses rares clients d'hiver. Par gros temps, ils descendaient au salon, poussaient leur fauteuil devant la fenêtre et n'en bougeaient plus. Elle a donc remonté ses prix, mis des couvertures et du chocolat chaud près des vitres, et publié cette annonce : « Tempête garantie, ou la nuit suivante est gratuite. »\n\nL'hôtel est complet jusqu'en mars. Il n'y a plus qu'une chose qui inquiète Maryse, le matin, quand elle ouvre les rideaux : un grand ciel bleu.",
       "question": "Comment Maryse a-t-elle attiré des clients en hiver ?",
       "options": [
-        "En présentant le mauvais temps comme un spectacle",
+        "En vendant la tempête comme un spectacle",
         "En offrant des chambres à moitié prix",
         "En promettant des journées de soleil",
         "En organisant des sorties au bord de la mer"
@@ -443,7 +443,7 @@
       "text": "Le téléviseur que personne ne regarde\n\nDans bien des foyers, le téléviseur reste allumé du matin au soir, comme une lampe. Le bébé joue sur le tapis et n'y jette pas un coup d'œil. Où est le mal ?\n\nL'équipe de la linguiste Ana Keller a enregistré, pendant une semaine, ce qui se disait dans quatre-vingts familles ayant un enfant de moins de deux ans. Téléviseur éteint, les adultes adressaient à l'enfant environ neuf cents mots par heure. Téléviseur allumé, ils en prononçaient un tiers de moins, même quand personne ne s'était assis devant. Les phrases étaient aussi plus courtes : on commente, on ordonne, on raconte moins. Une radio qui diffuse de la musique n'avait pas cet effet.\n\nPlusieurs journaux en ont conclu que la télévision « retarde le langage ». La chercheuse les a priés de corriger leur titre. Son équipe a compté des mots d'adultes ; elle n'a pas évalué les enfants. « Il est raisonnable de s'interroger sur la suite, dit-elle, mais ce sera l'objet d'une autre étude. »",
       "question": "Qu'est-ce que cette étude a établi ?",
       "options": [
-        "Les adultes parlent moins à l'enfant quand la télévision est allumée.",
+        "Les adultes parlent moins quand la télévision est allumée.",
         "La télévision attire l'attention de l'enfant qui joue.",
         "Les enfants de ces familles parlent plus tard que les autres.",
         "La musique dérange autant que la télévision."
@@ -563,7 +563,7 @@
       "text": "Seul au monde\n\nNous étions une quarantaine à faire la file devant la falaise. Un panneau demandait de ne pas dépasser deux minutes. Chacun s'avançait, tournait le dos aux autres, levait le bras, rectifiait le cadre pour éviter un coude ou un sac à dos, puis cédait la place. L'attente se passait bien. On se prêtait de la crème solaire ; un homme distribuait des biscuits.\n\nLe soir, à l'hôtel, j'ai cherché cet endroit sur mon téléphone. J'ai trouvé des centaines d'images, dont plusieurs du jour même. Personne sur aucune. « Enfin seul », disait une légende. Je l'ai reconnu, à l'angle du rocher : c'était l'homme aux biscuits.\n\nJe serais mal placé pour lui faire la leçon. Moi aussi, j'avais attendu qu'un blouson rouge sorte du champ. J'ai envoyé le résultat à ma mère, qui m'a répondu : « Comme tu as dû être tranquille ! » J'ai regardé l'image, et j'ai failli la croire. Je n'ai pas parlé des biscuits. C'était pourtant ce que la journée avait eu de meilleur.",
       "question": "Que suggère l'auteur au sujet de ces photos ?",
       "options": [
-        "Elles cachent ce que le moment avait de plus vrai.",
+        "Elles cachent le meilleur de la journée.",
         "Elles montrent combien chacun voyage seul.",
         "Elles sont plus belles que le paysage réel.",
         "Elles empêchent les visiteurs de se parler."
@@ -575,7 +575,7 @@
       "id": "q39",
       "type": "read",
       "kind": "Research summary",
-      "text": "L'activité physique sur ordonnance : un essai dans vingt cliniques\n\nRésumé. Conseiller à un patient de bouger davantage a peu d'effet. En est-il autrement lorsque ce conseil prend la forme d'une ordonnance ? Dans vingt cliniques, 1 140 adultes souffrant d'hypertension ont été répartis au hasard. Les uns ont reçu un conseil oral ; les autres, une ordonnance précisant l'activité et sa durée, avec trois mois d'accès gratuit à un centre communautaire.\n\nÀ trois mois, le second groupe bougeait 70 minutes de plus par semaine que le premier, et sa tension avait davantage baissé. À un an, l'écart n'était plus que de 15 minutes, et la tension des deux groupes était comparable. Une exception mérite l'attention : les patients qui s'étaient joints à un groupe de marche du centre avaient conservé presque tout leur progrès.\n\nFaut-il donc prescrire le groupe plutôt que l'activité ? Les auteurs s'en gardent. Personne n'avait été placé dans ces groupes : y sont allés ceux qui le souhaitaient, et rien n'exclut qu'ils aient été, dès le départ, les plus motivés. Un nouvel essai, où le groupe sera attribué par tirage au sort, doit débuter au printemps.",
+      "text": "L'activité physique sur ordonnance : un essai dans vingt cliniques\n\nRésumé. Conseiller à un patient de bouger davantage a peu d'effet. En est-il autrement lorsque ce conseil prend la forme d'une ordonnance ? Dans vingt cliniques, 1 140 adultes souffrant d'hypertension ont été répartis au hasard. Les uns ont reçu un conseil oral ; les autres, une ordonnance précisant l'activité et sa durée, avec trois mois d'accès gratuit à un centre communautaire.\n\nÀ trois mois, le second groupe bougeait 70 minutes de plus par semaine que le premier, et sa tension avait davantage baissé. À un an, l'écart n'était plus que de 15 minutes, et la tension des deux groupes était comparable. Un cas fait exception : les patients qui s'étaient joints à un groupe de marche du centre avaient conservé presque tout leur progrès.\n\nFaut-il donc prescrire le groupe plutôt que l'activité ? Les auteurs s'en gardent. Personne n'avait été placé dans ces groupes : y sont allés ceux qui le souhaitaient, et rien n'exclut qu'ils aient été, dès le départ, les plus motivés. Un nouvel essai, où le groupe sera attribué par tirage au sort, doit débuter au printemps.",
       "question": "Pourquoi les auteurs restent-ils prudents au sujet des groupes de marche ?",
       "options": [
         "Les participants les avaient choisis eux-mêmes.",
