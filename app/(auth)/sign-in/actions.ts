@@ -1,53 +1,56 @@
 "use server";
 
-import { createClient } from "@supabase/supabase-js";
-import { headers } from "next/headers";
-import { z } from "zod";
-import { env } from "@/lib/env";
+import { cookies, headers } from "next/headers";
+import { redirect } from "next/navigation";
+import { checkPassword } from "@/lib/chosen-password";
+import { emailIn, mailLink, NO_EMAIL } from "@/lib/emailed-link";
+import { evenly } from "@/lib/evenly";
 import { logFault } from "@/lib/log";
 import { safeNext } from "@/lib/next-path";
-import { countAsRefused, mayAskForLink } from "@/lib/sign-in-limit";
+import { passwordIn } from "@/lib/password";
+import { SIGN_UP_COOKIE, signUpCookieOptions } from "@/lib/sign-up-cookie";
+import { createClient } from "@/lib/supabase/server";
 
-export type SignInState = { email: string; sent?: true; error?: string; invalid?: true };
+/** `field`: where the error belongs. Without one it is about the whole form. A password is never sent back. */
+export type SignInState = { email: string; sent?: true; error?: string; field?: "email" | "password" };
+
+/** Takes back a password that was chosen at sign-up in this browser and still waits for its link: this way in doesn't mean it. */
+const forgetSignUp = async () => void (await cookies()).set(SIGN_UP_COOKIE, "", { ...signUpCookieOptions, maxAge: 0 });
 
 export async function sendLink(_previous: SignInState, form: FormData): Promise<SignInState> {
-  const email = String(form.get("email") ?? "").trim();
-  if (!z.email().safeParse(email).success) return { email, error: "Please enter your email address.", invalid: true };
+  const { email, valid } = emailIn(form);
+  if (!valid) return { email, error: NO_EMAIL, field: "email" };
+  const error = await mailLink(email, safeNext(String(form.get("next") ?? "")));
+  if (error) return { email, error };
+  await forgetSignUp();
+  return { email, sent: true };
+}
 
-  // Supabase sees every request come from this server, so its limits can't tell visitors apart.
-  const asked = new Date();
+/** With the button "Email me a sign-in link instead" it mails a link, otherwise it checks the password. */
+export async function signIn(previous: SignInState, form: FormData): Promise<SignInState> {
+  if (form.get("way") === "link") return sendLink(previous, form);
+  const { email, valid } = emailIn(form);
+  if (!valid) return { email, error: NO_EMAIL, field: "email" };
+  const password = passwordIn(form, "password");
+  if (!password) return { email, error: "Please enter your password.", field: "password" };
+
   const from = await headers();
   try {
-    if (!(await mayAskForLink(email, from, asked))) {
-      return {
-        email,
-        error: "Many links have been asked for in the last hour, so we can’t send another one yet. The newest link in your inbox may still work: look in your spam folder too. Otherwise, please try again in an hour.",
-      };
+    // At an even pace: Supabase answers sooner when there is no such account.
+    const session = await evenly(() => checkPassword(email, password, from));
+    if (session === "too many") {
+      return { email, error: "There were too many wrong passwords. Try again in an hour, or press “Email me a sign-in link instead”: that still works." };
     }
+    if (session === "wrong") {
+      // The same whether the address has an account, has no password, or was never confirmed.
+      return { email, error: "This email and password don’t go together. Check both. If you have no password yet, use a sign-in link instead.", field: "password" };
+    }
+    const { error } = await (await createClient()).auth.setSession(session);
+    if (error) throw error;
   } catch (error) {
-    logFault("Sign-in link not sent:", error);
-    return { email, error: "We couldn’t send the link just now. Please try again in a moment." };
+    logFault("Password not checked:", error);
+    return { email, error: "We couldn’t sign you in just now. Please try again in a moment." };
   }
-
-  // Not the cookie-based client: that one ties the link to this browser (PKCE), and a
-  // learner may well open the mail on another device.
-  const supabase = createClient(env("NEXT_PUBLIC_SUPABASE_URL"), env("NEXT_PUBLIC_SUPABASE_ANON_KEY"), {
-    auth: { persistSession: false, autoRefreshToken: false },
-  });
-  // The mail template takes its address from Supabase's site URL and only reads `next` from this one.
-  const callback = new URL("/auth/callback", env("SITE_URL"));
-  callback.searchParams.set("next", safeNext(String(form.get("next") ?? "")));
-  const { error } = await supabase.auth.signInWithOtp({ email, options: { emailRedirectTo: callback.href } });
-
-  if (error) {
-    // The code only: the message can name the address.
-    console.error("Sign-in link not sent:", error.code ?? error.status);
-    // Nothing was sent, so it only counts toward the higher limit on refusals. If this fails, the learner has one link less for an hour.
-    await countAsRefused(email, from, asked).catch((fault) => logFault("Sign-in link still counted:", fault));
-  }
-  if (error?.status === 429) {
-    return { email, error: "Too many links have been requested. Please wait a few minutes, then try again." };
-  }
-  if (error) return { email, error: "We couldn’t send the link just now. Please try again in a moment." };
-  return { email, sent: true };
+  await forgetSignUp();
+  redirect(safeNext(String(form.get("next") ?? "")));
 }

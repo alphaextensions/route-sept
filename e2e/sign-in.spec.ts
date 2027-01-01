@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import { expect, test, type Page } from "@playwright/test";
 import { checkAccessibility } from "./helpers/accessibility";
 import { markOfAccount, moveAccount } from "./helpers/database";
-import { emailedLink, newEmail, openLink, requestLink, signIn } from "./helpers/sign-in";
+import { emailedLink, enterPassword, newEmail, newPassword, openLink, requestLink, signIn, signUp, pressLink } from "./helpers/sign-in";
 
 const yourProgress = (page: Page) => page.getByRole("heading", { name: "Your progress" });
 
@@ -18,6 +18,9 @@ test("signs in by email link and lands on next", async ({ page }) => {
   await page.getByRole("button", { name: "Continue to Route Sept" }).click();
   // It carries the session cookie, so nothing on the way may keep a copy.
   expect((await confirmed).headers()["cache-control"]).toContain("no-store");
+  // The first time, it asks for a password before anything else, and goes on without one too.
+  await expect(page).toHaveURL(`/account/password?next=${encodeURIComponent("/progress?tab=2&from=email")}`);
+  await page.getByRole("link", { name: "Not now: I’ll sign in with emailed links" }).click();
   await expect(page).toHaveURL("/progress?tab=2&from=email");
   await expect(yourProgress(page)).toBeVisible();
   await expect(page.getByText(email)).toBeVisible();
@@ -78,10 +81,10 @@ test("a new link can be sent from the expired page, and keeps next", async ({ pa
 });
 
 /** The link that Supabase's standard email would hold for this mail. Supabase checks it, then sends the browser on. */
-async function standardLink(page: Page, email: string): Promise<string> {
+async function standardLink(page: Page, email: string, first: boolean): Promise<string> {
   const ours = new URL(await emailedLink(page, email)).searchParams;
   const link = new URL("http://127.0.0.1:54321/auth/v1/verify");
-  link.search = new URLSearchParams({ token: ours.get("token_hash")!, type: "magiclink", redirect_to: ours.get("from")! }).toString();
+  link.search = new URLSearchParams({ token: ours.get("token_hash")!, type: first ? "signup" : "magiclink", redirect_to: ours.get("from")! }).toString();
   return link.href;
 }
 
@@ -92,12 +95,11 @@ test("Supabase's standard link signs in too, the first time and later, in any br
     // Mails to one address must be a few seconds apart.
     if (time) await page.waitForTimeout(5_500);
     await requestLink(page, email, "/progress?tab=2");
-    const link = await standardLink(page, email);
+    const link = await standardLink(page, email, time === 0);
     const context = await browser.newContext();
     const other = await context.newPage();
     await openLink(other, link);
-    // This link never marks the account as safe, so each later one ends the other sessions, and says so.
-    if (time) await other.getByRole("link", { name: "Continue" }).click();
+    // This link never marks the account as safe, so each later one ends the other sessions and asks for a password again.
     await expect(other).toHaveURL("/progress?tab=2");
     await expect(other.getByText(email)).toBeVisible();
     await other.reload();
@@ -116,34 +118,40 @@ test("Supabase's standard link signs in too, the first time and later, in any br
 /** Signed out, the download leads to the sign-in page. */
 const download = async (who: Page) => (await who.request.get("/api/account/export", { maxRedirects: 0 })).status();
 
-test("whoever registered the address first, without its mailbox, is out once the owner signs in", async ({ page, browser }) => {
-  const email = newEmail();
-  // The local Supabase has "Confirm email" off, as the hosted one must not.
+/** Asks Supabase itself, as anyone can with the publishable key. */
+const supabase = (page: Page) => {
   const key = /^PUBLISHABLE_KEY="(.*)"$/m.exec(execFileSync("npx", ["--no-install", "supabase", "status", "-o", "env"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }))![1];
-  const auth = (path: string, data: object) => page.request.post(`http://127.0.0.1:54321/auth/v1/${path}`, { headers: { apikey: key }, data });
-  const password = `A-${crypto.randomUUID()}`;
+  return (path: string, data: object) => page.request.post(`http://127.0.0.1:54321/auth/v1/${path}`, { headers: { apikey: key }, data });
+};
+
+test("whoever registered the address first, without its mailbox, never gets in, and only sessions from emailed links are taken", async ({ page, browser }) => {
+  test.slow();
+  const email = newEmail();
+  const auth = supabase(page);
+  const password = newPassword();
+  const session = await (await auth("signup", { email, password })).json();
+  expect(session.access_token).toBeUndefined();
+  await page.waitForTimeout(5_500);
+  await signIn(page, email);
+  expect(await download(page)).toBe(200);
+  expect((await auth("token?grant_type=password", { email, password })).status()).toBe(400);
   const stranger = await (await browser.newContext()).newPage();
-  // Our own sign-in takes only sessions from emailed links...
-  const other = await (await auth("signup", { email: newEmail(), password })).json();
+  await enterPassword(stranger, email, password);
+  await expect(stranger.getByText("This email and password don’t go together.")).toBeVisible();
+  expect(await download(stranger)).toBe(303);
+
+  // A session that a password opened is real, but doesn't show that its holder has the mailbox.
+  const other = newEmail();
+  await signUp(stranger, other, password);
+  await pressLink(stranger, await emailedLink(stranger, other));
+  await expect(stranger).toHaveURL("/today");
+  const theirs = await (await auth("token?grant_type=password", { email: other, password })).json();
+  await stranger.context().clearCookies();
   const refused = await stranger.request.post("/auth/confirm", {
-    headers: { origin: "http://localhost:3100" }, form: { access_token: other.access_token, refresh_token: other.refresh_token, next: "/today" },
+    headers: { origin: "http://localhost:3100" }, form: { access_token: theirs.access_token, refresh_token: theirs.refresh_token, next: "/today" },
   });
   expect(refused.url()).toContain("/sign-in?expired=1");
   expect(await download(stranger)).toBe(303);
-  // ...so they put theirs in the cookie by hand.
-  const session = await (await auth("signup", { email, password })).json();
-  await stranger.context().addCookies([
-    { name: "sb-127-auth-token", value: `base64-${Buffer.from(JSON.stringify(session)).toString("base64url")}`, domain: "localhost", path: "/", httpOnly: true, secure: true },
-  ]);
-  expect(await download(stranger)).toBe(200);
-
-  await signIn(page, email);
-  expect(await download(page)).toBe(200);
-  expect(await download(stranger)).toBe(303);
-  // Nor is there a way back with what they kept, or with their password.
-  expect((await auth("token?grant_type=refresh_token", { refresh_token: session.refresh_token })).status()).toBe(400);
-  expect((await auth("token?grant_type=password", { email, password })).status()).toBe(400);
-  expect(await download(page)).toBe(200);
   await stranger.context().close();
 });
 
@@ -166,15 +174,15 @@ test("whoever moved their own account to an address is out once its owner signs 
 
   await page.waitForTimeout(5_500);
   await requestLink(page, email, "/progress");
-  await openLink(page, await emailedLink(page, email));
+  await pressLink(page, await emailedLink(page, email));
   // The owner is told, and goes on to where they were going.
-  await expect(page.getByRole("heading", { name: "You are signed in" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Choose a password" })).toBeVisible();
   await expect(page.getByRole("main")).toContainText("this time we signed it out on every other device");
   await checkAccessibility(page, "signed out elsewhere");
   expect(await download(attacker)).toBe(303);
   expect(await download(page)).toBe(200);
   expect(markOfAccount(email)).not.toBe(mark);
-  await page.getByRole("link", { name: "Continue" }).click();
+  await page.getByRole("link", { name: "Not now: I’ll sign in with emailed links" }).click();
   await expect(page).toHaveURL("/progress");
   await attacker.context().close();
 });
@@ -277,7 +285,7 @@ test("controls are at least 44 px high", async ({ page }) => {
   await requestLink(page, email, "/progress");
   await page.goto(await emailedLink(page, email));
   await tallEnough(page.getByRole("button", { name: "Continue to Route Sept" }));
-  await page.getByRole("button", { name: "Continue to Route Sept" }).click();
+  await openLink(page, await emailedLink(page, email));
   await tallEnough(page.getByRole("button", { name: "Sign out" }));
 });
 

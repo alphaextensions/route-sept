@@ -1,60 +1,74 @@
 "use client";
 
-import { useActionState } from "react";
-import { sendLink, type SignInState } from "./actions";
+import Link from "next/link";
+import { PasswordField } from "@/components/PasswordField";
+import { useFormState } from "@/components/useFormState";
+import { EmailField, FormError } from "../EmailField";
+import { Sent } from "../Sent";
+import { sendLink, signIn, type SignInState } from "./actions";
 
-const focus = (element: HTMLElement | null) => element?.focus();
-
+/** `expired`: a link didn't work any more, so this is about a new one. */
 export function SignInForm({ next, expired }: { next: string; expired: boolean }) {
-  const [state, action, pending] = useActionState<SignInState, FormData>(sendLink, { email: "" });
+  const { state, pending, form } = useFormState<SignInState>(expired ? sendLink : signIn, { email: "" });
+  const query = `?next=${encodeURIComponent(next)}`;
 
   if (state.sent) {
     return (
-      <>
-        {/* Focused, so that a screen reader says what happened. */}
-        <h1 ref={focus} tabIndex={-1}>
-          Check your email
-        </h1>
+      <Sent again={`/sign-in${query}`}>
         <p>If that address can receive mail, a sign-in link is on its way. Open it on any device to carry on.</p>
-        {/* A full reload, which clears this form. */}
-        <a className="link" href={`/sign-in?next=${encodeURIComponent(next)}`}>
-          Use a different email
-        </a>
+      </Sent>
+    );
+  }
+
+  const email = <EmailField email={state.email} autoComplete="username" error={state.field === "email" ? state.error : undefined} />;
+  const error = <FormError text={state.field ? undefined : state.error} />;
+  if (expired) {
+    return (
+      <>
+        <h1>This link has expired</h1>
+        <p>Each link works once, and only for a while. Enter your email and we’ll send another.</p>
+        <form {...form} className="flex flex-col gap-3">
+          <input type="hidden" name="next" value={next} />
+          {email}
+          {error}
+          <button type="submit" disabled={pending} className="btn mt-1">
+            Send a new link
+          </button>
+        </form>
+        <Link href={`/sign-in${query}`} className="link">
+          Sign in with your password
+        </Link>
       </>
     );
   }
 
   return (
     <>
-      <h1>{expired ? "This link has expired" : "Sign in"}</h1>
-      <p>
-        {expired
-          ? "Each link works once, and only for a while. Enter your email and we’ll send another."
-          : "Enter your email and we’ll send you a link. No password needed."}
-      </p>
-      <form action={action} className="flex flex-col gap-3">
+      <h1>Sign in</h1>
+      <form {...form} className="flex flex-col gap-4">
         <input type="hidden" name="next" value={next} />
-        <label htmlFor="email" className="font-bold">Email</label>
-        <input
-          id="email"
-          name="email"
-          type="email"
-          autoComplete="email"
-          required
-          defaultValue={state.email}
-          aria-invalid={state.invalid}
-          aria-describedby={state.error ? "email-error" : undefined}
-          className="field"
-        />
-        {state.error && (
-          <p id="email-error" role="alert" className="warning">
-            {state.error}
-          </p>
-        )}
-        <button type="submit" disabled={pending} className="btn mt-1">
-          {expired ? "Send a new link" : "Email me a sign-in link"}
+        {email}
+        <div className="flex flex-col">
+          <PasswordField id="password" label="Password" error={state.field === "password" ? state.error : undefined} />
+          <Link href={`/forgot-password${query}`} className="link self-start">
+            Forgot your password?
+          </Link>
+        </div>
+        {error}
+        <button type="submit" disabled={pending} className="btn">
+          Sign in
+        </button>
+        {/* The password may stay empty for this one; the server looks at the address. */}
+        <button type="submit" name="way" value="link" formNoValidate disabled={pending} className="btn btn-quiet">
+          Email me a sign-in link instead
         </button>
       </form>
+      <p className="border-t-2 border-line pt-4">
+        New here?{" "}
+        <Link href={`/sign-up${query}`} className="link">
+          Create an account
+        </Link>
+      </p>
     </>
   );
 }

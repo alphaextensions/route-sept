@@ -3,7 +3,9 @@ import Link from "next/link";
 import { signOut } from "@/app/progress/actions";
 import { getSettings } from "@/lib/account/service";
 import { isStaff } from "@/lib/admin/staff";
-import { requireUser } from "@/lib/auth";
+import { requireUser, verifiedUser } from "@/lib/auth";
+import { hasPassword } from "@/lib/chosen-password";
+import { PASSWORD_PATH } from "@/lib/password-path";
 import { PremiumDay, RequestStatus } from "@/components/course/RequestStatus";
 import { getAccess } from "@/lib/course/requests";
 import { DeleteAccount } from "./DeleteAccount";
@@ -14,7 +16,8 @@ export const metadata: Metadata = { title: "Your account · Route Sept" };
 export default async function AccountPage({ searchParams }: PageProps<"/account">) {
   const user = await requireUser();
   const [{ testDate, dailyMinutes, extraTime }, access, staff] = await Promise.all([getSettings(user.id), getAccess(user.id), isStaff(user.id)]);
-  const { download } = await searchParams;
+  const { download, password: saved } = await searchParams;
+  const password = hasPassword((await verifiedUser())!);
   const section = "grid justify-items-start gap-4 border-t-2 border-line pt-6";
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-10 px-5 py-10">
@@ -64,9 +67,17 @@ export default async function AccountPage({ searchParams }: PageProps<"/account"
           Signing in
         </h2>
         <p className="max-w-full break-words">
-          You sign in with <strong>{user.email}</strong>. We send a link to it each time, so there is no password. You can be
+          You sign in with <strong>{user.email}</strong> and {password ? "your password, or with a link that we email you" : "a link that we email you. You have no password yet"}. You can be
           signed in on several devices.
         </p>
+        {saved === "saved" && (
+          <p role="status" className="note">
+            Your password is saved. Your other devices are signed out: use the new password there.
+          </p>
+        )}
+        <Link href={PASSWORD_PATH} prefetch={false} className="btn btn-quiet max-sm:w-full">
+          {password ? "Change your password" : "Choose a password"}
+        </Link>
         <form action={signOut} className="max-sm:w-full">
           <button type="submit" className="btn btn-quiet max-sm:w-full">
             Sign out on this device

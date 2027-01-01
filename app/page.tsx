@@ -46,7 +46,7 @@ const inside = [
   },
   {
     title: "Pick up your results anywhere",
-    text: "Take the test on your laptop and read your mistakes on your phone. You sign in with an email link, so there’s no password.",
+    text: "Take the test on your laptop and read your mistakes on your phone. You sign in with your email and a password, or with a link we email you.",
     Demo: DevicesDemo,
   },
 ];
@@ -55,7 +55,7 @@ const questions: [string, ReactNode][] = [
   ["Is my result official?", "No. It’s an estimate to help you prepare. Only the real exam gives an official score, and nobody can promise you one."],
   ["How exact is the initial test?", "It has six questions each for listening and reading, so it gives a rough level, not a verdict. Writing and speaking aren’t scored: you get simple automatic tips, such as the length of your text or how long you spoke. They don’t judge your French."],
   ["What does it cost?", `The initial test, the listening test and the first module of the course are free. Modules ${premiumModules} are premium: for now we give access on request, and nobody pays on this site today.`],
-  ["Why do I need to sign in?", "So your result is saved and you can open it on another device. We email you a link, so there’s no password to remember."],
+  ["Why do I need to sign in?", "So your result is saved and you can open it on another device. An account is free: your email and a password. If you forget the password, we email you a link."],
   ["Which exam is this for?", "TCF Canada, the French exam whose four papers are converted into NCLC levels. We write our own practice questions; they aren’t taken from the exam."],
 ];
 

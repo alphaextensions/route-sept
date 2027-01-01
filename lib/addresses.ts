@@ -4,6 +4,6 @@
  * Next.js marks such an answer with a header, so if only the staff pages were sent there, that header would give them away.
  */
 export const KNOWN = new Set([
-  "", "_next", "account", "api", "auth", "learn", "practice", "pricing", "progress", "results", "review", "robots", "sign-in", "start", "today",
+  "", "_next", "account", "api", "auth", "forgot-password", "learn", "practice", "pricing", "progress", "results", "review", "robots", "sign-in", "sign-up", "start", "today",
 ]);
 export const STAFF = "admin";

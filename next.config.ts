@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // In development, Next.js would print what each form sends, passwords too.
+  logging: { serverFunctions: false },
   headers: async () => [
     {
       source: "/:path*",

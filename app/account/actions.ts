@@ -4,7 +4,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { examDateError } from "@/lib/account/exam-date";
 import { deleteAccount, getSettings, saveSettings } from "@/lib/account/service";
-import { DAILY_MINUTES, DELETE_WORD, DELETED_COOKIE, DELETED_PATH } from "@/lib/account/settings";
+import { DAILY_MINUTES, DELETE_WORD, DELETED_COOKIE, DELETED_PATH, OTHER_ACCOUNT } from "@/lib/account/settings";
 import { forgetSearch, maySearch } from "@/lib/admin/search";
 import { requireUser } from "@/lib/auth";
 import { nearDays } from "@/lib/course/review";
@@ -16,8 +16,6 @@ import { createClient } from "@/lib/supabase/server";
 /** What the form holds, and what came of it. */
 export type SettingsState = { testDate: string; dailyMinutes: string; extraTime: string; saved?: true; dateError?: string; error?: string };
 export type DeleteState = { wordError?: string; error?: string };
-
-const OTHER_ACCOUNT = "Another account is signed in now. Load the page again, then try once more.";
 
 export async function saveMySettings(_previous: SettingsState, form: FormData): Promise<SettingsState> {
   const user = await requireUser();

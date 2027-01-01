@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Continue · Route Sept" };
 export default async function CallbackPage({ searchParams }: PageProps<"/auth/callback">) {
   const { token_hash: tokenHash, type, from, next, retry } = await searchParams;
   const link = typeof from === "string" ? from : "";
-  if (typeof tokenHash !== "string" || !tokenHash || type !== "email") {
+  if (typeof tokenHash !== "string" || !tokenHash || (type !== "email" && type !== "recovery")) {
     return (
       <CardPage>
         <h1>Almost there</h1>
@@ -25,13 +25,14 @@ export default async function CallbackPage({ searchParams }: PageProps<"/auth/ca
     <CardPage>
       <h1>Almost there</h1>
       {retry === undefined ? (
-        <p>Press the button to finish signing in.</p>
+        <p>{type === "recovery" ? "Press the button to choose a new password." : "Press the button to finish signing in."}</p>
       ) : (
         <p role="alert" className="warning">We couldn’t sign you in just now. Please try again in a moment.</p>
       )}
       {/* A plain form, so that it works without JavaScript. */}
       <form method="post" action="/auth/confirm" className="flex flex-col">
         <input type="hidden" name="token_hash" value={tokenHash} />
+        <input type="hidden" name="type" value={type} />
         <input type="hidden" name="from" value={link} />
         <button type="submit" className="btn">
           Continue to Route Sept

@@ -274,7 +274,7 @@ export default async function PricingPage() {
             ) : (
               <div className="panel grid justify-items-start gap-4 p-6 sm:p-8">
                 <h3 className="font-display text-2xl font-extrabold">Sign in to send a request</h3>
-                <p>We email you a link, so there is no password. It also makes your free account, and it brings you back to this form.</p>
+                <p>No account yet? You can create a free one on the next page. Then you come back to this form.</p>
                 <Link href={SIGN_IN_TO_ASK} prefetch={false} className="btn max-sm:w-full">
                   Sign in and ask
                 </Link>

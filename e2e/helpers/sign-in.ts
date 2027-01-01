@@ -42,10 +42,38 @@ export async function emailedLink(page: Page, email: string): Promise<string> {
 }
 
 /** Opens an emailed link and presses the button that signs in. */
-export async function openLink(page: Page, link: string): Promise<void> {
+export async function pressLink(page: Page, link: string): Promise<void> {
   await page.goto(link);
   await page.getByRole("button", { name: "Continue to Route Sept" }).click();
+  await page.waitForURL((url) => !url.pathname.startsWith("/auth/c"));
 }
+
+/** The same, and when the site asks for a password, as it does the first time, goes on without one. */
+export async function openLink(page: Page, link: string): Promise<void> {
+  await pressLink(page, link);
+  if (!new URL(page.url()).pathname.startsWith("/account/password")) return;
+  await page.getByRole("link", { name: "Not now: I’ll sign in with emailed links" }).click();
+  await page.waitForURL((url) => url.pathname !== "/account/password");
+}
+
+/** What the sign-up page is sent, with a password that the site accepts. */
+export async function signUp(page: Page, email: string, password: string, next = "/today"): Promise<void> {
+  await page.goto(`/sign-up?next=${encodeURIComponent(next)}`);
+  await page.getByLabel("Email").fill(email);
+  await page.getByLabel("Password").fill(password);
+  await page.getByRole("button", { name: "Create my account" }).click();
+  await expect(page.getByRole("heading", { name: "Check your email" })).toBeVisible();
+}
+
+/** Sends the sign-in page's form with a password, and waits for nothing. */
+export async function enterPassword(page: Page, email: string, password: string): Promise<void> {
+  await page.goto("/sign-in?next=%2Fprogress");
+  await page.getByLabel("Email").fill(email);
+  await page.getByLabel("Password").fill(password);
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+}
+
+export const newPassword = () => `violet-${crypto.randomUUID()}`;
 
 export async function signIn(page: Page, email: string, next?: string): Promise<void> {
   await requestLink(page, email, next);

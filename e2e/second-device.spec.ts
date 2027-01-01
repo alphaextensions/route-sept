@@ -449,7 +449,7 @@ test("a test more than a day past its time is scored when /progress is opened", 
 });
 
 test("no other site can show a page in a frame, and types are never guessed", async ({ page }) => {
-  for (const path of ["/", "/sign-in", "/auth/callback?token_hash=x&type=email", "/nowhere", "/api/attempts/x"]) {
+  for (const path of ["/", "/sign-in", "/sign-up", "/forgot-password", "/auth/callback?token_hash=x&type=email", "/nowhere", "/api/attempts/x"]) {
     const headers = (await page.request.get(path)).headers();
     expect(headers["content-security-policy"], path).toMatch(/script-src 'self' 'nonce-[\w+/=]+' 'strict-dynamic';.*frame-ancestors 'none'/);
     expect(headers["x-content-type-options"], path).toBe("nosniff");

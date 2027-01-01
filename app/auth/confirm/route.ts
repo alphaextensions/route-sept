@@ -1,7 +1,11 @@
 import type { Session } from "@supabase/supabase-js";
+import { cookies } from "next/headers";
+import { isFreshFromLink } from "@/lib/chosen-password";
 import { env } from "@/lib/env";
-import { fromEmail, secureFirstSignIn } from "@/lib/first-sign-in";
+import { afterLink } from "@/lib/first-sign-in";
 import { nextFromLink, safeNext } from "@/lib/next-path";
+import { choosePath } from "@/lib/password-path";
+import { openSignUp, SIGN_UP_COOKIE, signUpCookieOptions } from "@/lib/sign-up-cookie";
 import { createClient } from "@/lib/supabase/server";
 
 /** A redirect that nothing on the way may cache: it can carry the session cookie. */
@@ -18,11 +22,22 @@ function fromThisSite(headers: Headers): boolean {
   return origin === URL.parse(env("SITE_URL"))?.origin;
 }
 
-/** `verified`: this request has just spent an emailed link, and Supabase gave this session for it. Goes on to `next` with this session, or signs it out again when it can't be made safe. The link is spent by then, so it takes a new one. */
+/**
+ * `verified`: this request has just spent an emailed link, and Supabase gave this session for it. Goes on to `next` with this session,
+ * by way of the page that asks for a password when the account has none that is surely the learner's. Signs the session out again
+ * when it can't be made safe. The link is spent by then, so it takes a new one.
+ */
 async function goOn(supabase: Awaited<ReturnType<typeof createClient>>, session: Session | null, verified: boolean, next: string, expired: string): Promise<Response> {
-  const outcome = session ? await secureFirstSignIn(supabase, session, verified) : { fault: "no session" };
-  // The page that says so leads on to `next`.
-  if (outcome.fault === null) return sendTo(outcome.ended ? `/auth/signed-out-elsewhere?next=${encodeURIComponent(next)}` : next);
+  const store = await cookies();
+  const chosen = openSignUp(store.get(SIGN_UP_COOKIE)?.value, session?.user.email ?? "");
+  // It is for one use.
+  if (chosen !== null) store.set(SIGN_UP_COOKIE, "", { ...signUpCookieOptions, maxAge: 0 });
+  const outcome = session ? await afterLink(supabase, session, verified, chosen) : { fault: "no session" };
+  if (outcome.fault === null) {
+    if (outcome.password === "asked" || outcome.password === "weak") return sendTo(choosePath(next, { weak: outcome.password === "weak", ended: outcome.ended }));
+    // The page that says so leads on to `next`.
+    return sendTo(outcome.ended ? `/auth/signed-out-elsewhere?next=${encodeURIComponent(next)}` : next);
+  }
   console.error("A first sign-in could not be made safe:", outcome.fault);
   await supabase.auth.signOut({ scope: "local" });
   return sendTo(expired);
@@ -40,9 +55,10 @@ async function keepSession(access_token: string, refresh_token: string, next: st
     console.error("Session from a sign-in link refused:", error.code ?? error.status ?? error.name);
     return sendTo(expired);
   }
-  // Whoever registered an address with a password has a real session too, but not the mailbox.
-  if (data.session && !fromEmail(data.session.access_token)) {
-    console.error("Session refused: it did not come from an email link");
+  // Supabase opened it a moment ago, if it is what it should be. Whoever registered an address with a password has a real session
+  // too, but not the mailbox; and an old one, kept or stolen, must not become as good as a new link.
+  if (data.session && !isFreshFromLink(data.session.access_token)) {
+    console.error("Session refused: it did not just come from an email link");
     await supabase.auth.signOut({ scope: "local" });
     return sendTo(expired);
   }
@@ -62,17 +78,18 @@ export async function POST(request: Request) {
   if (accessToken) return keepSession(accessToken, String(form.get("refresh_token") ?? ""), safeNext(String(form.get("next") ?? "")));
 
   const tokenHash = String(form.get("token_hash") ?? "");
+  const type = form.get("type") === "recovery" ? "recovery" : "email";
   const from = String(form.get("from") ?? "");
   const next = nextFromLink(from);
   const expired = `/sign-in?expired=1&next=${encodeURIComponent(next)}`;
   if (!tokenHash) return sendTo(expired);
 
   const supabase = await createClient();
-  const { data, error } = await supabase.auth.verifyOtp({ type: "email", token_hash: tokenHash });
+  const { data, error } = await supabase.auth.verifyOtp({ type, token_hash: tokenHash });
   if (!error) return goOn(supabase, data.session, true, next, expired);
   if (error.code === "otp_expired") return sendTo(expired);
 
   // Something else went wrong, so the link may still be good: offer the button again.
   console.error("Sign-in link could not be checked:", error.code ?? error.status);
-  return sendTo(`/auth/callback?${new URLSearchParams({ token_hash: tokenHash, type: "email", from, retry: "1" })}`);
+  return sendTo(`/auth/callback?${new URLSearchParams({ token_hash: tokenHash, type, from, retry: "1" })}`);
 }
