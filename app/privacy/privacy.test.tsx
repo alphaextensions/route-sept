@@ -12,8 +12,8 @@ import { metadata as privacy } from "./page";
 import { COOKIES, PrivacyPolicy } from "./PrivacyPolicy";
 
 // Made up, for these tests only.
-const filled: Operator = { name: "Example Operator", email: "privacy@example.test", province: "Example Province" };
-const missing: Operator = { name: "[name]", email: "[email]", province: "[province]" };
+const filled: Operator = { name: "Example Operator", email: "privacy@example.test", province: "Example Province", reviewed: true };
+const missing: Operator = { name: "[name]", email: "[email]", province: "[province]", reviewed: true };
 const DRAFT = "Draft: not yet reviewed";
 const textOf = (html: string) => html.replace(/<[^>]+>/g, "").replaceAll("&#x27;", "'");
 const pages = [
@@ -21,13 +21,15 @@ const pages = [
   ["terms", TermsOfUse],
 ] as const;
 
-test.each(pages)("%s: the draft notice shows while any fact is missing, and goes when all are there", (_, Page) => {
+test.each(pages)("%s: the draft notice shows while any fact is missing or nobody has reviewed the text, and goes after both", (_, Page) => {
   const html = (facts: Operator) => renderToStaticMarkup(<Page operator={facts} />);
   expect(html(missing)).toContain(DRAFT);
   for (const fact of ["name", "email", "province"] as const) {
     expect(html({ ...filled, [fact]: missing[fact] }), fact).toContain(DRAFT);
     expect(html({ ...filled, [fact]: " " }), fact).toContain(DRAFT);
   }
+  expect(html({ ...filled, reviewed: false })).toContain(DRAFT);
+  expect(html({ ...filled, reviewed: false })).not.toContain("square brackets");
   expect(html(filled)).not.toContain(DRAFT);
   expect(html(filled)).not.toContain("[");
   expect(html(filled)).toContain(filled.name);
@@ -36,7 +38,7 @@ test.each(pages)("%s: the draft notice shows while any fact is missing, and goes
 });
 
 test("a fact in square brackets is never taken for a real one", () => {
-  for (const value of Object.values(operator)) expect(value.startsWith("["), value).toBe(value.endsWith("]"));
+  for (const value of [operator.name, operator.email, operator.province]) expect(value.startsWith("["), value).toBe(value.endsWith("]"));
   expect(isDraft(filled)).toBe(false);
 });
 

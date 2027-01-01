@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { formatDay } from "@/lib/format-date";
-import { isDraft, isFilled, type Operator } from "@/lib/operator";
+import { isDraft, isFilled, isMissing, type Operator } from "@/lib/operator";
 
 /** The day of the last change to what the two pages say. */
 const UPDATED = "2027-01-01";
@@ -14,7 +14,7 @@ export function LegalPage({ title, intro, sections, operator }: { title: string;
       <div className="grid gap-5">
         {isDraft(operator) && (
           <p role="note" className="warning">
-            <strong>Draft: not yet reviewed.</strong> Details about who runs this site are still missing. They stand in square brackets.
+            <strong>Draft: not yet reviewed.</strong>{isMissing(operator) && " Details about who runs this site are still missing. They stand in square brackets."}
           </p>
         )}
         <h1 className="text-4xl sm:text-5xl">{title}</h1>
