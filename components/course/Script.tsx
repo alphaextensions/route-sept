@@ -1,11 +1,11 @@
 import { unbroken, withFrench } from "@/components/French";
-import { FrenchWords, WordsHint } from "@/components/FrenchWords";
+import { FrenchWords, LookUpWords } from "@/components/FrenchWords";
 import { languagesOf } from "@/lib/course/language";
 import type { Line } from "./speak-text";
 
 /**
- * The text of a recording. `why`: the explanation, once the answer is given: the words that it quotes are marked, and every
- * word can be tapped for its meaning. Never before that.
+ * The text of a recording. `why`: the explanation, once the answer is given: the words that it quotes are marked, and their
+ * meanings can be looked up. Never before that.
  */
 export function Script({ lines, why }: { lines: Line[]; why?: string }) {
   const twoVoices = new Set(lines.map((line) => line.voice)).size > 1;
@@ -20,7 +20,7 @@ export function Script({ lines, why }: { lines: Line[]; why?: string }) {
         </p>
       ))}
       {why?.includes("«") && <Marked />}
-      {why && <WordsHint />}
+      {why && <LookUpWords />}
     </div>
   );
 }
@@ -33,7 +33,7 @@ export function ReadingText({ text, why }: { text: string; why?: string }) {
         {why ? <FrenchWords text={text} why={why} /> : unbroken(text)}
       </p>
       {why?.includes("«") && <Marked />}
-      {why && <WordsHint />}
+      {why && <LookUpWords />}
     </div>
   );
 }

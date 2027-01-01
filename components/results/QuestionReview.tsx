@@ -1,5 +1,5 @@
 import { unbroken, withFrench } from "@/components/French";
-import { FrenchWords, WordsHint } from "@/components/FrenchWords";
+import { FrenchWords, LookUpWords } from "@/components/FrenchWords";
 import type { AttemptResult } from "@/lib/attempts/types";
 import { Replay } from "./Replay";
 
@@ -50,7 +50,7 @@ export function QuestionReview({ number, item }: { number: number; item: Reviewe
                 }`}
               >
                 <span className="font-display font-bold text-muted">{LETTERS[position]}</span>
-                <span lang="fr"><FrenchWords text={option} /></span>
+                <FrenchWords text={option} />
                 {(right || chosen) && (
                   <span className="col-start-2 flex flex-wrap gap-x-4 text-sm font-bold">
                     {right && <span className="text-spruce"><span aria-hidden="true">✓ </span>Right answer</span>}
@@ -68,15 +68,15 @@ export function QuestionReview({ number, item }: { number: number; item: Reviewe
         <div className="note grid gap-3">
           <h3 className="font-bold">{item.text === null ? "Listen again" : "Read it again"}</h3>
           {item.text === null && <Replay src={item.audio} number={number} />}
-          <p lang="fr" className="whitespace-pre-line">
+          <p className="whitespace-pre-line">
             <FrenchWords text={item.text ?? item.script} why={item.why} />
           </p>
           {/* Again, because the one above opens and closes this question when it is tapped. */}
           <p>
-            The question: <span lang="fr"><FrenchWords text={item.question} /></span>
+            The question: <FrenchWords text={item.question} />
           </p>
           {item.why.includes("«") && <p className="text-sm text-muted">The marked words are the ones quoted in “Why”.</p>}
-          <WordsHint />
+          <LookUpWords />
         </div>
       </div>
     </details>

@@ -44,7 +44,7 @@ export function OptionList({
             name={name}
             checked={chosen === position}
             disabled={checked}
-            aria-labelledby={checked ? `${name}-option-${position} ${name}-mark-${position}` : undefined}
+            aria-labelledby={checked ? `${name}-option-${position}${right === position || chosen === position ? ` ${name}-mark-${position}` : ""}` : undefined}
             // A screen reader says the name of a control in the control's own language.
             lang={languages?.[position] === "en" ? undefined : "fr"}
             onChange={() => onChoose(position as NonNullable<AnswerInput["position"]>)}
