@@ -341,7 +341,7 @@
         "Pour que d'autres continuent à la lire",
         "Parce que ce souvenir lui fait trop mal",
         "Parce que la bibliothèque veut la garder",
-        "Parce qu'elle doute que ce soit la sienne"
+        "Parce qu'elle doute que sa mère l'ait écrite"
       ],
       "answer": 0,
       "why": "At home the list would end «dans un tiroir», while «Ici, on la lit»: in the case, her mother's words stay alive. Mireille «a aussitôt ouvert la vitrine», so nobody refused to give it back, and the woman recognised the handwriting."
@@ -398,8 +398,8 @@
       "text": "Tramway : Valmorin choisit le nord\n\nVALMORIN – Après deux ans d'études, le conseil municipal a retenu mercredi le tracé nord pour la future ligne de tramway, par sept voix contre quatre. Le tracé sud, que défendaient les commerçants, desservait pourtant davantage d'habitants et coûtait douze millions de moins.\n\nLe bruit et la perte de trois cents places de stationnement ont longtemps occupé les débats. Le rapport final y consacre quarante pages, pour conclure que ces inconvénients sont les mêmes d'un tracé à l'autre. La décision s'est jouée ailleurs. Au sud, la ligne devrait franchir la rivière sur un pont de 1931, incapable de porter le poids des rames. Le remplacer repousserait l'ouverture de six ans. Or, la province, qui finance la moitié du projet, retirera son aide si la ligne n'est pas en service dans quatre ans.\n\n« Nous n'avons pas choisi le meilleur tracé, a résumé la mairesse. Nous avons choisi celui qui existera. » Les opposants lui reprochent de n'avoir jamais demandé à la province de prolonger ce délai.",
       "question": "Pourquoi le tracé nord a-t-il été choisi ?",
       "options": [
-        "Il peut être terminé assez vite pour garder l'aide.",
-        "Il dessert un plus grand nombre d'habitants.",
+        "Il peut être fini assez vite pour garder l'aide.",
+        "Il dessert davantage d'habitants que le tracé sud.",
         "Il fait moins de bruit que le tracé sud.",
         "Il coûte moins cher que le tracé sud."
       ],
@@ -411,7 +411,7 @@
       "type": "read",
       "kind": "Official report",
       "text": "RÉSEAU DES BIBLIOTHÈQUES : RAPPORT ANNUEL (extrait)\n\n4. Les livres numériques\n\n4.1 En trois ans, les emprunts de livres numériques ont doublé. Ils représentent 31 % des prêts, mais absorbent 48 % du budget d'achat.\n\n4.2 Cet écart ne tient pas au prix des titres, voisin de celui du papier. Un livre imprimé, une fois payé, appartient à la bibliothèque, qui le prête jusqu'à l'usure. Un titre numérique, lui, est concédé pour quarante prêts ou vingt-quatre mois. Passé cette limite, il faut payer de nouveau ou accepter qu'il disparaisse du catalogue.\n\n4.3 Pour financer ces renouvellements, qui concernent surtout les titres les plus demandés, le réseau a réduit de moitié ses achats de premiers romans et d'ouvrages d'auteurs de la région.\n\n4.4 Nous ne recommandons pas de limiter l'offre numérique, seul accès à la lecture pour une partie de nos abonnés. Nous proposons que toutes les bibliothèques de la province négocient ensemble des licences sans limite de durée, et que 15 % du budget soient réservés aux auteurs de la région.",
-      "question": "Selon ce rapport, qu'est-ce qui pèse le plus sur le budget d'achat ?",
+      "question": "Selon ce rapport, qu'est-ce qui déséquilibre le budget d'achat ?",
       "options": [
         "Le renouvellement des titres numériques",
         "Le prix élevé de chaque titre numérique",
@@ -488,7 +488,7 @@
       "text": "Ce que rapporte une bibliothèque\n\nChaque dollar investi dans une bibliothèque en rapporterait cinq. Le chiffre figure désormais dans tous les discours : emplois trouvés grâce aux ordinateurs, enfants mieux préparés, commerces du quartier plus fréquentés. L'étude est sérieuse, je l'ai lue, et je ne doute pas de ses calculs. Elle a sauvé deux succursales l'an dernier ; je serais mal placée pour m'en plaindre.\n\nPourtant, chaque fois qu'un collègue la brandit, j'ai l'impression qu'il rend les clés. Car enfin, si demain une autre étude trouve trois dollars, puis un demi, que répondrons-nous ? Que nous nous étions trompés d'utilité ?\n\nOn ne demande pas à un banc public son rendement. Une bibliothèque est l'un des derniers lieux où l'on puisse rester assis tout un après-midi sans rien acheter ni se justifier. L'homme qui dort derrière les atlas ne rapporte rien, et il est chez lui au même titre que l'étudiante en médecine.\n\nSe défendre dans la langue du comptable, c'est gagner la discussion et perdre le sujet.",
       "question": "Qu'est-ce qui gêne l'auteure quand on cite cette étude ?",
       "options": [
-        "On accepte ainsi de juger la bibliothèque à ses gains.",
+        "On accepte ainsi de juger la bibliothèque sur ses gains.",
         "On s'appuie sur des calculs qui manquent de sérieux.",
         "On oublie les lecteurs qui viennent pour étudier.",
         "On n'a pas réussi à empêcher des fermetures."
@@ -531,7 +531,7 @@
       "type": "read",
       "kind": "Official decision",
       "text": "COMMISSION DES ACCIDENTS DU TRAVAIL\nDécision 2207 (extrait)\n\nLes faits. Mme T., comptable, travaille chez elle trois jours par semaine, selon une entente signée avec son employeur. Le 6 février, à 10 h 20, elle est tombée dans l'escalier en descendant se préparer un café, et s'est cassé le poignet.\n\nLa position de l'employeur. L'accident s'est produit dans une maison privée, dont il ne contrôle ni l'état ni l'usage. Il ajoute que Mme T. ne travaillait pas au moment de la chute.\n\nL'analyse. L'entente désigne le domicile comme lieu de travail ; l'employeur ne peut l'oublier quand survient un accident. Quant au café, une courte pause est admise au bureau, où nul ne songerait à contester une chute près de la machine. Elle ne change pas de nature parce que l'on a changé d'étage.\n\nLa Commission aurait décidé autrement si Mme T. était descendue étendre son linge ou ouvrir à un ami. Travailler chez soi ne transforme pas chaque geste de la journée en geste professionnel.\n\nLa décision. La demande de Mme T. est acceptée.",
-      "question": "Pour quelle raison la Commission donne-t-elle raison à Mme T. ?",
+      "question": "Pourquoi la Commission donne-t-elle raison à Mme T. ?",
       "options": [
         "Sa pause faisait partie de sa journée de travail.",
         "Tout accident à domicile concerne l'employeur.",
@@ -545,7 +545,7 @@
       "id": "q37",
       "type": "read",
       "kind": "Formal letter",
-      "text": "Objet : fermeture des guichets dans quarante gares\n\nMonsieur le Président,\n\nVous nous avez demandé notre avis sur la fermeture des guichets, où ne se vendent plus que 9 % des billets. La Fédération des voyageurs ne conteste pas ce chiffre, et elle se félicite de la simplicité des nouvelles machines.\n\nNous nous étonnons en revanche que le dossier, long de soixante pages, réduise ces employés à ce qu'ils vendent. En une semaine, nos bénévoles ont observé leur travail dans douze gares. Ils ont vu installer une rampe pour un fauteuil roulant, rassurer un enfant descendu trop tôt, trouver un taxi après la dernière correspondance, appeler une ambulance. Aucun de ces gestes ne produit de billet. Aucun ne figure donc dans vos colonnes.\n\nNous ne demandons pas que les guichets soient conservés. Nous demandons qu'avant toute fermeture, la présence d'un employé soit garantie dans chaque gare, du premier au dernier train, avec ou sans vitre devant lui.\n\nVeuillez agréer, Monsieur le Président, nos salutations distinguées.\n\nPaul Kerr, président",
+      "text": "Objet : fermeture des guichets dans quarante gares\n\nMonsieur le Président,\n\nVous nous avez demandé notre avis sur la fermeture des guichets, où ne se vendent plus que 9 % des billets. La Fédération des voyageurs ne conteste pas ce chiffre, et elle se félicite de la simplicité des nouvelles machines.\n\nNous nous étonnons en revanche que le dossier, long de soixante pages, réduise les employés à ce qu'ils vendent. En une semaine, nos bénévoles ont observé leur travail dans douze gares. Ils ont vu installer une rampe pour un fauteuil roulant, rassurer un enfant descendu trop tôt, trouver un taxi après la dernière correspondance, appeler une ambulance. Aucun de ces gestes ne produit de billet. Aucun ne figure donc dans vos colonnes.\n\nNous ne demandons pas que les guichets soient conservés. Nous demandons qu'avant toute fermeture, la présence d'un employé soit garantie dans chaque gare, du premier au dernier train, avec ou sans vitre devant lui.\n\nVeuillez agréer, Monsieur le Président, nos salutations distinguées.\n\nPaul Kerr, président",
       "question": "Selon la Fédération, qu'est-ce que le dossier oublie ?",
       "options": [
         "Les services que les employés rendent sans rien vendre",
