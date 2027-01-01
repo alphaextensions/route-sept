@@ -44,8 +44,13 @@ export async function respond(request: Request, work: (userId: string) => Promis
   const madeFor = request.headers.get(LEARNER_HEADER);
   if (madeFor !== null && madeFor !== user.id) return send(403, { error: "OTHER_ACCOUNT" });
 
+  return answerOf(() => work(user.id));
+}
+
+/** Sends what `work` returns, or `{ error: code }`. By itself it asks nobody who they are. */
+export async function answerOf(work: () => Promise<unknown>): Promise<Response> {
   try {
-    return send(200, await work(user.id));
+    return send(200, await work());
   } catch (error) {
     if (error instanceof AttemptError) return send(statusOf[error.code], { error: error.code });
     logFault("Attempt request failed:", error);
@@ -56,10 +61,25 @@ export async function respond(request: Request, work: (userId: string) => Promis
 /** Far above the longest text or answers that a page sends. */
 const MAX_BODY_BYTES = 256_000;
 
+/** The body as text, or an error as soon as it is larger than we take: not every sender says the size first, or says it truly. */
+async function textOf({ headers, body }: Request): Promise<string> {
+  if (Number(headers.get("content-length")) > MAX_BODY_BYTES) throw new AttemptError("INVALID");
+  const decoder = new TextDecoder();
+  let [text, size] = ["", 0];
+  const reader = body?.getReader();
+  for (let piece; (piece = (await reader?.read())?.value); ) {
+    size += piece.byteLength;
+    if (size > MAX_BODY_BYTES) {
+      await reader!.cancel();
+      throw new AttemptError("INVALID");
+    }
+    text += decoder.decode(piece, { stream: true });
+  }
+  return text + decoder.decode();
+}
+
 export async function readBody<T>(request: Request, schema: z.ZodType<T>): Promise<T> {
-  // Browsers always say it. Without it, what the host lets through is the limit.
-  if (Number(request.headers.get("content-length")) > MAX_BODY_BYTES) throw new AttemptError("INVALID");
-  const parsed = schema.safeParse(await request.json().catch(() => undefined));
+  const parsed = schema.safeParse(await textOf(request).then(JSON.parse).catch(() => undefined));
   if (!parsed.success) throw new AttemptError("INVALID");
   return parsed.data;
 }

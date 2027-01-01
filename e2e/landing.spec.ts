@@ -22,10 +22,10 @@ test("a visitor plays and answers the sample question without an account", async
   await page.getByRole("button", { name: "Pause the recording" }).click();
   await expect(page.getByRole("button", { name: "Play the recording" })).toBeVisible();
 
-  await page.getByRole("button", { name: "Il est en forme." }).click();
+  await page.getByRole("button", { name: "Il se maintient en forme." }).click();
   await expect(page.getByText("Not this time.")).toBeVisible();
   await expect(page.getByRole("button", { name: SOLUTION })).toContainText("Right answer");
-  await expect(page.getByRole("button", { name: "Il est en forme." })).toContainText("Your answer");
+  await expect(page.getByRole("button", { name: "Il se maintient en forme." })).toContainText("Your answer");
   await expect(page.getByText("What he says")).toBeVisible();
 
   await page.getByRole("button", { name: "Answer again" }).click();
@@ -83,7 +83,10 @@ test("the page leads to the initial test, and says what it does and doesn't scor
   const start = main.getByRole("link", { name: "Take the initial test" });
   await expect(start).toHaveCount(2);
   for (const link of await start.all()) await expect(link).toHaveAttribute("href", "/start");
-  await expect(page.getByText("Free, four skills, about 25 minutes.")).toBeVisible();
+  await expect(page.getByText("Free, four skills, about 25 minutes. It needs a free account.")).toBeVisible();
+  await expect(main.getByRole("link", { name: "Take the listening test" })).toHaveAttribute("href", "/practice/listening");
+  // The lessons use the device's own voice, so no accent is promised.
+  await expect(main).not.toContainText("Canadian and French voices");
   await expect(page.getByRole("heading", { name: "Four skills, one place to start" })).toBeVisible();
   await expect(main.getByRole("listitem").filter({ hasText: "Find where you stand" })).toContainText("tips, not a score, for writing and speaking");
   await page.getByText("How exact is the initial test?").click();

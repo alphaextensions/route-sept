@@ -8,7 +8,7 @@ import { PlaceContext } from "./place";
 
 /** Shown from the end of the test until the server has given the result. */
 export function FinishScreen({ state, result, onRetry }: { state: SessionState; result: string; onRetry: () => void }) {
-  const { done, ready } = useContext(PlaceContext);
+  const { done, ready, visitor } = useContext(PlaceContext);
   const title = useRef<HTMLHeadingElement>(null);
   useEffect(() => title.current!.focus(), []);
 
@@ -18,7 +18,7 @@ export function FinishScreen({ state, result, onRetry }: { state: SessionState; 
         {state.finishing === "time" ? "Time is up" : "That was the last question"}
       </h1>
       {state.finishing === "time" && <p>Unanswered questions count as wrong, as in the exam.</p>}
-      {state.finished ? (
+      {state.finished && !visitor ? (
         // A plain link, for when the move there by itself stalls.
         <p>
           {ready.text}{" "}
@@ -28,8 +28,9 @@ export function FinishScreen({ state, result, onRetry }: { state: SessionState; 
         </p>
       ) : state.notice === "unreachable" ? (
         <Notice notice="unreachable">
-          Your answers are safe on this device. The test will finish when the connection returns. Keep this page open, or
-          come back to it within a day.
+          {visitor
+            ? "Your answers are only on this page. The test will finish when the connection returns. Keep this page open."
+            : "Your answers are safe on this device. The test will finish when the connection returns. Keep this page open, or come back to it within a day."}
         </Notice>
       ) : state.notice ? (
         <Notice notice={state.notice} />

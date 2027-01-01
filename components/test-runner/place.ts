@@ -14,14 +14,17 @@ export type Place = {
   ready: { text: string; link: string };
   /** The address to go to once the test is closed. */
   after: (id: string, timeUp: boolean) => string;
+  /** For a visitor without an account: nothing outlives the page, and the result is shown on it instead of at `after`. */
+  visitor?: { onFinished: (timeUp: boolean) => void };
 };
 
 /** The short listening test, unless a page says otherwise. */
-export const PlaceContext = createContext<Place>({
+export const shortTest: Place = {
   home: "/practice/listening",
   stillRunning: "Your listening test is still running",
   lastButton: "See my result",
   done: "Working out your result…",
   ready: { text: "Your result is ready.", link: "See your result" },
   after: (id, timeUp) => `/results/${id}${timeUp ? "?time=up" : ""}`,
-});
+};
+export const PlaceContext = createContext(shortTest);

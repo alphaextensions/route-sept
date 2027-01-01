@@ -53,6 +53,16 @@ export function learnerStorage(userId: string, device: () => Device = () => loca
 
 export type LearnerStorage = ReturnType<typeof learnerStorage>;
 
+/** Whether any learner has used this browser: what they did stays on it after the session has ended. */
+export function usedByLearner(device: () => Device = () => localStorage): boolean {
+  try {
+    const stored = device();
+    return Array.from({ length: stored.length }, (_, i) => stored.key(i)!).some((name) => name.startsWith("route-sept:"));
+  } catch {
+    return false;
+  }
+}
+
 /** A stored object, or an empty one when there is none that can be read. */
 export function readObject(storage: KeyValue, key: string): object {
   try {

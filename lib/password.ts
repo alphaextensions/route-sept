@@ -66,7 +66,7 @@ export type Strength = { level: "none" | "short" | "refused" | "enough" | "long"
 
 /** What the page says while someone types. It knows the length and the commonest passwords, so it promises no more than that. */
 export function strengthOf(password: string, email: string): Strength {
-  if (!password) return { level: "none", text: `Use at least ${MIN_LENGTH} characters and at most ${MAX_BYTES}. Accents, emoji and other alphabets count for more: in Japanese the most is ${MAX_BYTES / 3}. Do not use your email address, a common password or a pattern like 1234567890. Tip: three or four unrelated words.` };
+  if (!password) return { level: "none", text: `At least ${MIN_LENGTH} characters.` };
   const problem = passwordProblem(password, email);
   if (problem === TOO_SHORT) return { level: "short", text: `Too short: use at least ${MIN_LENGTH} characters.` };
   if (problem) return { level: "refused", text: problem };

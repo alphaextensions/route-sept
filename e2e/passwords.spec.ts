@@ -340,7 +340,12 @@ test("the pages say plainly when a password was not set or was removed", async (
 test("a password in Japanese that is too long is called so while typing, at its field, and one that fits isn't", async ({ page }) => {
   await page.goto("/sign-up");
   const field = page.getByLabel("Password");
-  await expect(page.locator("#password-hint")).toContainText("in Japanese the most is 24");
+  await expect(page.locator("#password-hint")).toHaveText("At least 10 characters.");
+  await expect(page.getByText("By creating an account you agree to the terms of use. The privacy policy says what we store about you.")).toBeVisible();
+  await expect(page.getByRole("main").getByRole("link", { name: "terms of use" })).toHaveAttribute("href", "/terms");
+  await expect(page.getByRole("main").getByRole("link", { name: "privacy policy" })).toHaveAttribute("href", "/privacy");
+  await field.fill("password123");
+  await expect(field).toHaveAccessibleDescription("This is one of the first passwords that people try. Choose another one.");
   await field.fill("電車青朝雨花".repeat(4));
   await expect(page.locator("#password-hint")).toHaveText(/good length/i);
   await field.press("End");

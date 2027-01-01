@@ -41,3 +41,34 @@ test("a body that says it is far too large isn't read", async () => {
   await expect(readBody(large, z.object({ a: z.number() }))).rejects.toMatchObject({ code: "INVALID" });
   expect(large.bodyUsed).toBe(false);
 });
+
+test("a body that comes in pieces without saying its size is read no further than the most we take", async () => {
+  const inPieces = (pieces: number, text: string) => {
+    let sent = 0;
+    const cancel = vi.fn();
+    const body = new ReadableStream({
+      pull(controller) {
+        if (sent++ < pieces) controller.enqueue(new TextEncoder().encode(text));
+        else controller.close();
+      },
+      cancel,
+    });
+    const request = new Request("http://localhost:3100/api", { method: "POST", body, duplex: "half" } as RequestInit);
+    expect(request.headers.get("content-length")).toBeNull();
+    return { request, cancel, sent: () => sent };
+  };
+  const text = z.array(z.string());
+  const large = inPieces(100, " ".repeat(10_000));
+  await expect(readBody(large.request, text)).rejects.toMatchObject({ code: "INVALID" });
+  expect(large.sent()).toBeLessThan(30);
+  expect(large.cancel).toHaveBeenCalled();
+  // Cut in the middle of a letter, a small one is still whole.
+  const bytes = new TextEncoder().encode('["été"]');
+  const body = new ReadableStream({
+    start(controller) {
+      for (const byte of bytes) controller.enqueue(Uint8Array.of(byte));
+      controller.close();
+    },
+  });
+  await expect(readBody(new Request("http://localhost:3100/api", { method: "POST", body, duplex: "half" } as RequestInit), text)).resolves.toEqual(["été"]);
+});

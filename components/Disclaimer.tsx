@@ -4,7 +4,7 @@ import Link from "next/link";
 export function Disclaimer() {
   return (
     <footer className="site-footer border-t border-line px-5 py-7 text-sm text-muted">
-      <div className="mx-auto flex max-w-6xl flex-col items-center gap-x-10 gap-y-2 text-center md:flex-row md:justify-between md:text-left">
+      <div className="mx-auto flex max-w-6xl flex-col items-center gap-x-10 gap-y-2 text-center lg:flex-row lg:justify-between lg:text-left">
         <p className="max-w-3xl">
           Independent. Not affiliated with France Éducation international or the Government of Canada. Not immigration advice.
         </p>
@@ -21,6 +21,12 @@ export function Disclaimer() {
           </Link>
           <Link href="/#scores" className="link">
             Score compass
+          </Link>
+          <Link href="/privacy" prefetch={false} className="link">
+            Privacy
+          </Link>
+          <Link href="/terms" prefetch={false} className="link">
+            Terms
           </Link>
         </nav>
       </div>

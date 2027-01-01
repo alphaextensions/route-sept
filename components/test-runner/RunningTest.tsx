@@ -60,7 +60,9 @@ export function RunningTest({
   const playing = state.heard[question.id] === "playing";
   const over = !!finishing || finished;
   const testing = open && !over;
-  const result = place.after(view.id, finishing === "time");
+  const { visitor } = place;
+  const timeUp = finishing === "time";
+  const result = place.after(view.id, timeUp);
 
   useEffect(() => {
     session.start();
@@ -80,8 +82,9 @@ export function RunningTest({
   useEffect(() => {
     if (!finished) return;
     tabStorage.removeItem(OPEN_KEY);
-    router.replace(result);
-  }, [finished, result, router, tabStorage]);
+    if (visitor) visitor.onFinished(timeUp);
+    else router.replace(result);
+  }, [finished, result, router, tabStorage, timeUp, visitor]);
   useEffect(() => {
     if (testing) tabStorage.setItem(OPEN_KEY, view.id);
   }, [testing, tabStorage, view.id]);
@@ -98,13 +101,13 @@ export function RunningTest({
     addEventListener("popstate", onBack);
     return () => removeEventListener("popstate", onBack);
   }, [testing]);
-  // Closing or reloading the page loses nothing, except the rest of a recording.
+  // Closing or reloading the page loses nothing, except the rest of a recording. A visitor loses the test.
   useEffect(() => {
-    if (!playing) return;
+    if (!playing && !(visitor && !over)) return;
     const ask = (event: BeforeUnloadEvent) => event.preventDefault();
     addEventListener("beforeunload", ask);
     return () => removeEventListener("beforeunload", ask);
-  }, [playing]);
+  }, [over, playing, visitor]);
 
   function leave() {
     session.recordingEnded();
@@ -134,7 +137,7 @@ export function RunningTest({
           </p>
           {countdown}
         </div>
-        <p className="text-muted">The clock doesn’t stop while you are away. Your answers so far are kept.</p>
+        <p className="text-muted">The clock doesn’t stop while you are away. Your answers so far are kept{visitor && " as long as this page stays open"}.</p>
         <Notice notice={notice} />
         <button
           type="button"

@@ -6,6 +6,7 @@ import { FormError } from "@/components/FormError";
 import { useFormState } from "@/components/useFormState";
 import { SIGN_IN_BY_LINK } from "@/lib/sign-in-by-link";
 import { EmailField } from "../EmailField";
+import { WhyAccount } from "../WhyAccount";
 import { sendPasswordLink } from "../forgot-password/actions";
 import { ResetSent } from "../forgot-password/ResetSent";
 import { Sent } from "../Sent";
@@ -73,7 +74,8 @@ export function SignInForm({ next, broken, lost, saved }: { next: string; broken
           Your new password is saved, but we couldn’t sign you in just now. Wait one minute, then sign in with it. If that does not work, press “Forgot your password?”.
         </p>
       )}
-      <p>{SIGN_IN_BY_LINK ? "Fill in both fields, or only your email to get a link." : "No password yet? If you have an account, press “Forgot your password?” to choose one."}</p>
+      <WhyAccount next={next} />
+      {SIGN_IN_BY_LINK && <p>Fill in both fields, or only your email to get a link.</p>}
       <form {...form} className="flex flex-col gap-4">
         <input type="hidden" name="next" value={next} />
         {email}

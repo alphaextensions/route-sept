@@ -50,9 +50,17 @@ test("the page lists four parts in order, with their times, and one button", asy
   await expect(wayOn(page)).toHaveText(["Carry on with listening"]);
 });
 
-test("a visitor who isn't signed in signs in first and comes back", async ({ page }) => {
+test("a visitor who isn't signed in signs in first and comes back, and is told why", async ({ page }) => {
+  const why = page.getByText("The initial test needs a free account, because it saves your answers and texts between its four parts.");
   await page.goto("/start");
   await expect(page).toHaveURL("/sign-in?next=%2Fstart");
+  await expect(why).toBeVisible();
+  await page.getByRole("link", { name: "Create an account" }).click();
+  await expect(page.getByRole("heading", { name: "Create an account" })).toBeVisible();
+  await expect(why).toBeVisible();
+  await page.goto("/sign-in?next=%2Fprogress");
+  await expect(page.getByRole("heading", { name: "Sign in" })).toBeVisible();
+  await expect(why).toHaveCount(0);
 });
 
 test("a later part's address goes back to /start, and a finished listening or reading part's goes to its result", async ({ page }) => {

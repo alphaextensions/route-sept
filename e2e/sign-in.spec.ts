@@ -115,7 +115,7 @@ test("a learner who always used links, and has no password, gets in with the pag
   await page.context().clearCookies();
   await page.waitForTimeout(5_500);
   await page.goto("/sign-in?next=%2Fprogress");
-  if (!SIGN_IN_BY_LINK) await expect(page.getByRole("main")).toContainText("No password yet? If you have an account, press “Forgot your password?” to choose one.");
+  if (!SIGN_IN_BY_LINK) await expect(page.getByRole("main")).not.toContainText("No password yet?");
   await page.getByRole("link", { name: "Forgot your password?" }).click();
   await expect(page.getByRole("heading", { name: "Forgot your password?" })).toBeVisible();
   await pressLink(page, await resetLink(page, email));
