@@ -1,0 +1,398 @@
+{
+  "id": "m06-l4",
+  "minutes": 30,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "Gain time in French",
+      "body": [
+        "Everyone stops to think, in every language. What sounds difficult is a long silence. What sounds natural is a short French phrase while you think.",
+        "Before an answer: «Alors», «Eh bien», «C'est une bonne question», «Laissez-moi réfléchir un instant». In the middle of a sentence, when you look for a word: «comment dire». To make an idea clearer: «c'est-à-dire». To correct yourself: «je veux dire». To cut a long story short: «bref».",
+        "Use one phrase, then say something. Three in a row sound empty. Choose three that you like, and practise them until they come before «euh»."
+      ],
+      "examples": [
+        {
+          "fr": "Alors… laissez-moi réfléchir un instant.",
+          "en": "Well… let me think for a moment.",
+          "note": "Before you answer"
+        },
+        {
+          "fr": "C'était une journée, comment dire, un peu spéciale.",
+          "en": "It was a, how shall I put it, slightly unusual day.",
+          "note": "You look for a word"
+        },
+        {
+          "fr": "Je suis à temps partiel, c'est-à-dire que je travaille trois jours par semaine.",
+          "en": "I am part-time, that is, I work three days a week.",
+          "note": "You explain"
+        },
+        {
+          "fr": "Il est arrivé lundi, je veux dire mardi.",
+          "en": "He arrived on Monday, I mean Tuesday.",
+          "note": "You correct"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Match each phrase with what it does.",
+      "pairs": [
+        {
+          "left": "Comment dire ?",
+          "right": "You are looking for the right word"
+        },
+        {
+          "left": "Pardon, je veux dire…",
+          "right": "You correct what you said"
+        },
+        {
+          "left": "C'est-à-dire…",
+          "right": "You explain your idea in more detail"
+        },
+        {
+          "left": "Laissez-moi réfléchir.",
+          "right": "You ask for time before answering"
+        },
+        {
+          "left": "Bref…",
+          "right": "You cut the story short"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Explain what you said. Complete the set phrase with the missing part.",
+      "sentence": "Je suis en congé parental, ___-à-dire que je m'occupe de mon bébé à la maison.",
+      "answers": [
+        "c'est"
+      ],
+      "why": "The set phrase is «c'est-à-dire», with two hyphens. Add «que» when a full sentence follows: «c'est-à-dire que je m'occupe de mon bébé»."
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "You said June, but it was July. Which sentence corrects the mistake clearly?",
+      "options": [
+        "Je suis arrivé en juin, pardon, je veux dire en juillet.",
+        "Je suis arrivé en juin, par exemple, ou bien en juillet.",
+        "Je suis arrivé en juin, et ensuite encore en juillet.",
+        "Je suis arrivé en juin, enfin, un mois avant juillet."
+      ],
+      "answer": 0,
+      "why": "«Pardon, je veux dire» replaces the wrong word with the right one. The other sentences leave a doubt, add a second arrival, or still say June."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "When a word is missing, describe it",
+      "body": [
+        "You may forget a word in the exam. One missing word does not spoil an answer, as long as you go on. Describe the thing in two moves.",
+        "Move one, say what kind of thing it is: «c'est un objet», «c'est un appareil», «c'est une personne», «c'est un endroit», «c'est une sorte de…». Move two, say what it does: «qui sert à…», «qui répare…», «où on peut…».",
+        "You can also use an opposite («c'est le contraire de…») or a comparison («ça ressemble à…»). Do not switch to English: the listener may not follow, and you show less French than you have."
+      ],
+      "examples": [
+        {
+          "fr": "C'est un objet qui sert à ouvrir une bouteille.",
+          "en": "It is an object for opening a bottle.",
+          "note": "Thing + use"
+        },
+        {
+          "fr": "C'est une personne qui répare les voitures.",
+          "en": "It is a person who repairs cars.",
+          "note": "Person + action"
+        },
+        {
+          "fr": "C'est un endroit où on achète des médicaments.",
+          "en": "It is a place where you buy medicine.",
+          "note": "Place + action"
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "Describe a saw. Complete the sentence with one word.",
+      "sentence": "C'est un outil qui sert ___ couper du bois.",
+      "answers": [
+        "à"
+      ],
+      "why": "The phrase is «servir à» followed by an infinitive: «qui sert à couper»."
+    },
+    {
+      "id": "g3",
+      "type": "gap",
+      "prompt": "Describe a plumber. Complete the sentence with one word.",
+      "sentence": "C'est la personne ___ vient réparer les tuyaux quand il y a une fuite.",
+      "answers": [
+        "qui"
+      ],
+      "why": "«Qui» is the subject of «vient»: the person comes. Use «qui» when a verb follows directly."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "A speaker has forgotten a word and describes it. Which word is it?",
+      "context": "C'est un document qu'on signe quand on loue un appartement.",
+      "options": [
+        "un bail",
+        "un loyer",
+        "un reçu",
+        "un locataire"
+      ],
+      "answer": 0,
+      "why": "«Un bail» is the contract you sign to rent a home. «Un loyer» is the money you pay each month, «un reçu» proves that you paid, and «un locataire» is a person."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Put the words in order to describe a fridge.",
+      "words": [
+        "C'est",
+        "un appareil",
+        "qui",
+        "sert",
+        "à",
+        "garder",
+        "les aliments au frais"
+      ],
+      "en": "It is an appliance used to keep food cool.",
+      "why": "First the kind of thing, «un appareil», then its use with «qui sert à» and an infinitive, «garder»."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "Correct once and keep going",
+      "body": [
+        "When you hear your own mistake, repair it once and continue. One quick repair sounds like control. Three tries at the same word break your sentence.",
+        "Repair what changes the meaning: a date, a number, a person, a tense. For a small slip, such as a wrong article, go on. Stopping costs more than the slip.",
+        "If you lose your idea, restart with a shorter sentence: «Je reprends.» or «Ce que je veux dire, c'est que…» Then use a simple subject and verb. A plain sentence that you finish is worth more than a complex one that you leave in the middle.",
+        "After each recording below, play it back and listen for the long silences. For each one, choose the phrase you could have said there, then record again.",
+        "In the two sample answers, the slips before «pardon, je veux dire» are there on purpose, so that you can hear a repair. Copy the repair, not the slip."
+      ],
+      "examples": [
+        {
+          "fr": "Pardon, je reprends.",
+          "en": "Sorry, let me start again."
+        },
+        {
+          "fr": "Ce que je veux dire, c'est que j'aime mon travail.",
+          "en": "What I mean is that I like my job."
+        },
+        {
+          "fr": "J'ai perdu le fil. Je parlais de mon arrivée.",
+          "en": "I have lost my thread. I was talking about my arrival."
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "You forget the word «facture». Which way of going on is best in the exam?",
+      "options": [
+        "J'ai reçu la… comment dire… le papier qui indique le montant à payer.",
+        "J'ai reçu la… comment dire… the bill, vous savez, the hydro bill.",
+        "J'ai reçu la… la… la… Excusez-moi, je ne peux pas continuer.",
+        "J'ai reçu la… la chose. Bref, on peut parler d'un autre sujet ?"
+      ],
+      "answer": 0,
+      "why": "It gains time with «comment dire», then describes the thing: «le papier qui indique le montant à payer». The others use English, stop, or drop the idea."
+    },
+    {
+      "id": "l1",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Votre rendez-vous est mardi, non, pardon, je veux dire mercredi, à quatorze heures. Le bureau est au deuxième étage, c'est-à-dire au-dessus de la pharmacie. Et n'oubliez pas votre, comment dire, votre carte avec photo."
+        }
+      ],
+      "question": "Quand est le rendez-vous ?",
+      "options": [
+        "Mercredi à quatorze heures",
+        "Mardi à quatorze heures",
+        "Mercredi à quatre heures",
+        "Mardi à quatre heures"
+      ],
+      "answer": 0,
+      "why": "The speaker corrects himself: «mardi, non, pardon, je veux dire mercredi». What comes after «je veux dire» replaces what came before. The time is «quatorze heures»."
+    },
+    {
+      "id": "o2",
+      "type": "order",
+      "prompt": "Put the words in order.",
+      "words": [
+        "Je",
+        "ne",
+        "trouve",
+        "plus",
+        "le mot",
+        "exact"
+      ],
+      "en": "I can't remember the exact word.",
+      "why": "«Ne» and «plus» go around the verb «trouve». Say this once, then describe the word."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen, then type the sentence you hear.",
+      "text": "Je ne connais pas le mot, mais je peux l'expliquer.",
+      "en": "I don't know the word, but I can explain it."
+    },
+    {
+      "id": "s1",
+      "type": "speak",
+      "task": 1,
+      "prompt": "Quatre mots vous manquent en français : «snow shovel», «landlord», «job interview» et «library». Expliquez chaque mot en deux phrases, sans le traduire : dites d'abord ce que c'est, puis à quoi ça sert, ce que fait la personne ou ce qu'on y fait.",
+      "prepSeconds": 30,
+      "seconds": 75,
+      "ideas": [
+        "Snow shovel: an object, used in winter",
+        "Landlord: a person, you pay them each month",
+        "Job interview: a meeting, with an employer",
+        "Library: a place, you borrow things there",
+        "Between two items, say «alors» or «ensuite»"
+      ],
+      "checklist": [
+        "I said what kind of thing, person or place each item is.",
+        "I said what it is for, what the person does or what people do there.",
+        "I didn't use any English word.",
+        "When I needed time, I used a French phrase instead of a silence.",
+        "Language: I used «qui sert à», «qui» or «où» to link my ideas.",
+        "Language: I corrected myself at most once per item. The sample answer does this once, on purpose: «les acheter, pardon, je veux dire les emprunter»."
+      ],
+      "modelAnswer": "Alors, la première chose, c'est un objet qu'on utilise en hiver. Il a un long manche et il sert à enlever la neige devant la maison. Ensuite, c'est une personne. C'est elle qui possède l'appartement, et on lui paie le loyer chaque mois. La troisième chose, comment dire, c'est une rencontre avec un employeur. On y répond à des questions quand on cherche un emploi. Enfin, c'est un endroit où il y a beaucoup de livres. On peut les acheter, pardon, je veux dire les emprunter, et on les rapporte après quelques semaines."
+    },
+    {
+      "id": "s2",
+      "type": "speak",
+      "task": 1,
+      "prompt": "Pouvez-vous me raconter un moment qui a changé vos projets ? Dites ce qui s'est passé et ce qui a changé pour vous.",
+      "prepSeconds": 0,
+      "seconds": 120,
+      "ideas": [
+        "Start with a phrase that gives you time",
+        "When and where it happened",
+        "What your life was like before",
+        "What happened, and how you felt",
+        "What changed for you",
+        "If a word is missing, describe it; if you get lost, restart with a short sentence"
+      ],
+      "checklist": [
+        "I began with a phrase that gave me time, not with a silence.",
+        "I said when and where it happened, and what my life was like before.",
+        "I told what changed for me.",
+        "I repaired a mistake once, then went on. The sample answer does this on purpose: «l'été, pardon, je veux dire l'hiver».",
+        "Language: I used the imparfait for the scene and the passé composé for the events.",
+        "Language: I ended with a complete sentence."
+      ],
+      "modelAnswer": "Laissez-moi réfléchir un instant. Je crois que c'est mon premier séjour à Edmonton, il y a cinq ans. À l'époque, je vivais à Montréal, je travaillais dans une banque et j'avais une vie très tranquille. Un jour, mon frère m'a appelé. Il avait ouvert un restaurant là-bas et il m'a proposé de passer l'été, pardon, je veux dire l'hiver, chez lui.\n\nAu début, j'ai hésité. J'avais peur du grand froid et, comment dire, j'avais peur de perdre mes habitudes. Finalement, j'ai pris un congé sans solde, c'est-à-dire que je gardais mon poste, mais que je n'étais pas payé. Je suis parti en janvier avec une seule valise.\n\nSur place, j'ai découvert une ville très vivante malgré la neige. J'ai aidé mon frère au restaurant. Je m'occupais des… je ne trouve plus le mot… des entreprises qui nous vendaient la nourriture et les boissons. Ah oui, des fournisseurs. Ce travail m'a beaucoup plu, parce que je rencontrais des gens toute la journée.\n\nAprès trois mois, j'ai décidé de quitter la banque. Ma famille était surprise, mais elle m'a encouragé. Aujourd'hui, je gère ce restaurant avec mon frère. Ce que je veux dire, c'est que ce voyage m'a appris à essayer des choses nouvelles. Bref, un séjour de trois mois a changé tous mes projets, et je ne le regrette pas."
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "Laissez-moi réfléchir un instant.",
+      "en": "Let me think for a moment.",
+      "also": [
+        "Laissez-moi réfléchir un moment.",
+        "Laisse-moi réfléchir un instant.",
+        "Laisse-moi réfléchir un moment."
+      ]
+    },
+    {
+      "fr": "C'est une bonne question.",
+      "en": "That is a good question.",
+      "also": [
+        "Bonne question."
+      ]
+    },
+    {
+      "fr": "Comment dire ?",
+      "en": "How shall I put it?",
+      "also": [
+        "Comment dirais-je ?"
+      ]
+    },
+    {
+      "fr": "Je veux dire mardi, pas lundi.",
+      "en": "I mean Tuesday, not Monday.",
+      "also": [
+        "Je veux dire mardi, et non lundi.",
+        "Je veux dire mardi, et pas lundi."
+      ]
+    },
+    {
+      "fr": "C'est-à-dire que je travaille trois jours par semaine.",
+      "en": "That is, I work three days a week.",
+      "also": [
+        "Autrement dit, je travaille trois jours par semaine."
+      ]
+    },
+    {
+      "fr": "Ce que je veux dire, c'est que j'aime mon travail.",
+      "en": "What I mean is that I like my job.",
+      "also": [
+        "Ce que je veux dire, c'est que j'aime mon emploi.",
+        "Ce que je veux dire, c'est que j'aime mon métier."
+      ]
+    },
+    {
+      "fr": "Je ne trouve plus le mot exact.",
+      "en": "I can't remember the exact word.",
+      "also": [
+        "Je ne me rappelle plus le mot exact.",
+        "Je ne me rappelle pas le mot exact.",
+        "Je ne me souviens plus du mot exact.",
+        "Je ne me souviens pas du mot exact.",
+        "Le mot exact m'échappe."
+      ]
+    },
+    {
+      "fr": "C'est un objet qui sert à couper.",
+      "en": "It is an object used for cutting.",
+      "also": [
+        "C'est un objet qu'on utilise pour couper.",
+        "C'est un objet utilisé pour couper.",
+        "C'est un objet pour couper."
+      ]
+    },
+    {
+      "fr": "C'est une sorte de manteau.",
+      "en": "It is a kind of coat.",
+      "also": [
+        "C'est un genre de manteau.",
+        "C'est une espèce de manteau.",
+        "C'est un type de manteau."
+      ]
+    },
+    {
+      "fr": "C'est le contraire de « facile ».",
+      "en": "It is the opposite of \"easy\".",
+      "also": [
+        "C'est l'opposé de « facile ».",
+        "C'est l'inverse de « facile »."
+      ]
+    },
+    {
+      "fr": "Pardon, je reprends.",
+      "en": "Sorry, let me start again.",
+      "also": [
+        "Pardon, je recommence.",
+        "Désolé, je reprends.",
+        "Désolée, je reprends.",
+        "Désolé, je recommence.",
+        "Désolée, je recommence.",
+        "Excusez-moi, je reprends."
+      ]
+    },
+    {
+      "fr": "J'ai perdu le fil.",
+      "en": "I have lost my thread.",
+      "also": [
+        "J'ai perdu le fil de mes idées."
+      ]
+    }
+  ]
+}

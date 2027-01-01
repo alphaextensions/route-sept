@@ -1,0 +1,327 @@
+{
+  "id": "m10-l2",
+  "minutes": 30,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "Thesis, reasons, examples",
+      "body": [
+        "An opinion text is built from three main kinds of sentences. The thesis is what the writer wants you to believe or do. The reasons say why. The examples show it with a case, a place or a number.",
+        "Put a question to each sentence. \"What does the writer want?\" gives you the thesis. \"Why?\" gives you a reason. \"Such as?\" gives you an example.",
+        "The thesis often carries words of duty or judgement: «il faut», «devrait», «mérite», «aurait tort de», «il est temps de». It can come at the start, after the introduction, or in the last lines. Reasons come with «car», «en effet», «d'abord», «de plus». Examples come with «par exemple», «ainsi», «prenons le cas de», or with a name and a number."
+      ],
+      "examples": [
+        {
+          "fr": "Il faut garder les petites gares ouvertes.",
+          "en": "Small stations must stay open.",
+          "note": "Thesis: what the writer wants"
+        },
+        {
+          "fr": "En effet, beaucoup d'habitants n'ont pas de voiture.",
+          "en": "Indeed, many residents do not have a car.",
+          "note": "Reason: why"
+        },
+        {
+          "fr": "Dans notre village, par exemple, un élève sur trois prend le train.",
+          "en": "In our village, for example, one student in three takes the train.",
+          "note": "Example: such as"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "What does each word tell you about the sentence it opens?",
+      "pairs": [
+        {
+          "left": "par exemple",
+          "right": "one case will show the idea"
+        },
+        {
+          "left": "de plus",
+          "right": "another reason is added"
+        },
+        {
+          "left": "c'est pourquoi",
+          "right": "the consequence follows"
+        },
+        {
+          "left": "certes",
+          "right": "the writer grants a point to the other side"
+        },
+        {
+          "left": "toutefois",
+          "right": "the text turns in another direction"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "These four sentences come from the same opinion piece. Which one is the thesis?",
+      "options": [
+        "Les écoles devraient ouvrir leur bibliothèque le soir.",
+        "Beaucoup d'élèves n'ont pas d'endroit calme à la maison.",
+        "Dans une école voisine, quarante jeunes viennent déjà chaque soir.",
+        "De plus, les locaux sont déjà chauffés et éclairés."
+      ],
+      "answer": 0,
+      "why": "«Devraient» says what the writer wants. The other sentences serve it: two answer \"why?\" (no quiet place at home, rooms already heated) and the one about a nearby school answers \"such as?\"."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Put the words in order.",
+      "words": [
+        "Nous",
+        "aurions tort",
+        "de",
+        "fermer",
+        "les petites écoles",
+        "de quartier"
+      ],
+      "en": "We would be wrong to close the small neighbourhood schools.",
+      "why": "«Avoir tort de» + infinitive means to be wrong to do something. In the conditional, it often states a thesis: the writer wants the schools to stay open."
+    },
+    {
+      "id": "r1",
+      "type": "read",
+      "kind": "Opinion piece",
+      "text": "Et si on ouvrait les laboratoires ?\n\nOn s'inquiète beaucoup de la méfiance envers la science, et l'on y répond souvent par une campagne d'affichage. Il existe un moyen plus direct : les universités d'ici auraient tout intérêt à accueillir le public dans leurs laboratoires, quelques samedis par année.\n\nD'abord, on fait davantage confiance à ce qu'on a vu. Un visiteur qui regarde une chercheuse recommencer dix fois la même mesure comprend pourquoi une réponse prend des années. Ensuite, l'exercice est utile aux scientifiques eux-mêmes : expliquer son travail à un enfant de dix ans oblige à aller à l'essentiel.\n\nPrenons le cas d'un petit institut qui étudie les lacs. Depuis qu'il reçoit des curieux, les inscriptions à ses stages d'été ont doublé, et des pêcheurs lui envoient chaque semaine leurs observations.\n\nCertains laboratoires manipulent des produits dangereux et resteront fermés, c'est normal. Que les autres ouvrent leurs portes.",
+      "question": "Quelle thèse l'auteur défend-il ?",
+      "options": [
+        "Les universités gagneraient à recevoir des visiteurs.",
+        "Un petit institut a vu doubler ses inscriptions.",
+        "La recherche demande beaucoup de temps et de patience.",
+        "Tous les laboratoires devraient ouvrir leurs portes."
+      ],
+      "answer": 0,
+      "why": "«Auraient tout intérêt à accueillir le public» is the thesis, and the last line repeats it. The institute that studies lakes is the example, and the time that research takes supports a reason. «Tous les laboratoires» goes too far: some «resteront fermés, c'est normal»."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "What is this example for?",
+      "body": [
+        "Some questions name an example and ask why the writer uses it: «Pourquoi l'auteur parle-t-il de… ?» or «À quoi sert l'exemple de… ?». The answer is never the example itself. It is the idea behind it.",
+        "Find that idea in the sentence before the example, or in the one after it. When a story opens the text, the idea comes after: look for the first general sentence, the one with no name and no number.",
+        "Then finish this sentence: \"The writer tells me this to show that…\". Choose the option that matches your ending. Be careful with options that only repeat a detail of the example."
+      ],
+      "examples": [
+        {
+          "fr": "Les petits gestes comptent. Ainsi, une école a réduit ses déchets de moitié en remplaçant ses gobelets jetables.",
+          "en": "Small actions matter. One school, for instance, halved its waste by replacing its disposable cups.",
+          "note": "The example shows that small actions matter. It is not about cups."
+        }
+      ]
+    },
+    {
+      "id": "r2",
+      "type": "read",
+      "kind": "Opinion piece",
+      "text": "Réparer plutôt que jeter\n\nVotre cafetière à 40 $ tombe en panne. La faire réparer coûterait 60 $, et le technicien n'est pas libre avant trois semaines. Que faites-vous ? Comme presque tout le monde, vous la jetez et vous en achetez une autre.\n\nOn reproche volontiers aux consommateurs d'aimer le neuf. Le reproche est injuste : tout, dans le système actuel, les pousse à remplacer. Les pièces sont introuvables, les appareils sont collés au lieu d'être vissés, et les modes d'emploi ne disent rien des réparations.\n\nCe n'est donc pas aux clients de changer d'abord, mais aux fabricants. Une loi pourrait les obliger à vendre des pièces pendant dix ans et à indiquer, sur chaque emballage, si l'appareil est facile à réparer. Quand réparer deviendra plus simple que jeter, les habitudes suivront.",
+      "question": "Pourquoi l'auteure raconte-t-elle l'histoire de la cafetière ?",
+      "options": [
+        "Pour montrer que tout pousse les gens à remplacer.",
+        "Pour conseiller d'acheter des appareils plus chers.",
+        "Pour se plaindre de la lenteur d'un technicien.",
+        "Pour prouver que les gens aiment trop le neuf."
+      ],
+      "answer": 0,
+      "why": "The general sentence after the story gives its purpose: «tout, dans le système actuel, les pousse à remplacer». The idea that people love new things is there too, but the writer rejects it: «le reproche est injuste». The slow technician is only a detail of the story."
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Complete the second half of this pair of reasons.",
+      "sentence": "D'une part, le train pollue moins que la voiture ; d'autre ___, il libère les routes.",
+      "answers": [
+        "part"
+      ],
+      "why": "«D'une part… d'autre part…» presents two reasons side by side. When you see the first half, expect a second reason of the same weight."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "The voice of the other side",
+      "body": [
+        "A good argument also mentions what opponents say. This is a trap for readers: the words are in the text, but they are not the writer's opinion.",
+        "Look for a pair. The first half grants a point: «certes», «il est vrai que», «on dira que», «bien sûr». The second half takes the lead back: «mais», «pourtant», «toutefois», «il n'en reste pas moins que». The writer's own view is in the second half.",
+        "When an option matches the text, ask who says it. If it belongs to «les critiques», «les promoteurs» or «on», and a «mais» follows, reject it as the writer's thesis."
+      ],
+      "examples": [
+        {
+          "fr": "Certes, ce projet coûte cher, mais il est nécessaire.",
+          "en": "Granted, this project is expensive, but it is necessary.",
+          "note": "The writer is for the project."
+        },
+        {
+          "fr": "Il est vrai que la ville est belle. Elle n'en est pas moins bruyante.",
+          "en": "It is true that the city is beautiful. It is noisy all the same.",
+          "note": "The writer's point is the noise."
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "What does the writer think?",
+      "context": "Certes, les caméras rassurent certains commerçants. Mais elles n'empêchent pas les vols : elles les filment.",
+      "options": [
+        "Les caméras ne sont pas efficaces contre le vol.",
+        "Les caméras sont utiles, puisqu'elles rassurent.",
+        "Les commerçants ont tort de craindre le vol.",
+        "Les caméras devraient filmer jour et nuit."
+      ],
+      "answer": 0,
+      "why": "«Certes» grants that cameras are reassuring, then «mais» brings the writer's own view: «elles n'empêchent pas les vols». The option with «rassurent» stops at the first half."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "Complete the phrase that keeps the writer's point after a concession.",
+      "sentence": "La rénovation coûtera cher ; il n'en reste pas ___ qu'elle est urgente.",
+      "answers": [
+        "moins"
+      ],
+      "hint": "The opposite of «plus».",
+      "why": "«Il n'en reste pas moins que» means \"the fact remains that\". It follows a point granted to the other side and brings back the writer's own view."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen and write the sentence.",
+      "text": "Certes, le projet coûte cher, mais il est nécessaire.",
+      "en": "Granted, the project is expensive, but it is necessary."
+    },
+    {
+      "id": "r3",
+      "type": "read",
+      "kind": "Opinion piece",
+      "text": "Le téléphone à l'école : interdire ne suffit pas\n\nIl est vrai que le téléphone distrait. Les enseignants le répètent, et personne ne les contredira : une classe où chacun regarde son écran n'apprend pas grand-chose. On comprend donc que plusieurs écoles aient choisi de l'interdire complètement.\n\nCette réponse me paraît pourtant trop courte. Un élève privé de téléphone pendant la journée le retrouve dès la sortie, sans avoir appris à s'en servir. Il passera d'ailleurs sa vie d'adulte avec cet appareil dans la poche. Qui lui montrera comment vérifier une information ou couper les notifications quand il travaille ?\n\nC'est le rôle de l'école. Quelques heures par année, confiées à des enseignants bien préparés, feraient davantage que n'importe quel règlement. Rangeons les téléphones pendant les cours de maths, soit. Mais prévoyons aussi des cours où on les sort du sac pour apprendre.",
+      "question": "Que souhaite l'auteur de ce texte ?",
+      "options": [
+        "Que l'école apprenne aux élèves à bien utiliser le téléphone.",
+        "Que toutes les écoles interdisent complètement le téléphone.",
+        "Que les élèves gardent leur téléphone pendant les maths.",
+        "Que les parents limitent le téléphone après la sortie."
+      ],
+      "answer": 0,
+      "why": "The first paragraph grants a point («il est vrai que»), then «pourtant» opens the writer's own view: teaching students to use the phone «est le rôle de l'école». The total ban belongs to other people, and «soit» accepts that phones stay away in math."
+    },
+    {
+      "id": "r4",
+      "type": "read",
+      "kind": "Opinion piece",
+      "text": "Acheter maintenant, payer plus tard\n\nUn canapé à 900 $, sans rien débourser avant six mois : l'offre s'affiche partout, du magasin de meubles au site de vêtements. Elle rend service à ceux dont le réfrigérateur tombe en panne la veille de la paie, et personne ne souhaite la voir disparaître.\n\nLe danger se cache dans les petites lignes. Après six mois, le moindre retard entraîne des intérêts de plus de vingt pour cent, calculés depuis le jour de l'achat. Une lectrice m'a montré ses relevés : son canapé lui a finalement coûté 1 240 $. Elle n'avait pas lu le contrat, et le vendeur ne lui en avait rien dit.\n\nLes commerçants répondent que c'est au client de se renseigner. C'est lui demander beaucoup, un samedi après-midi, dans un magasin bondé.\n\nObligeons plutôt les magasins à afficher le prix total, intérêts compris, en chiffres aussi gros que ceux de la promesse. Il ne s'agit pas d'interdire le crédit, mais de le rendre lisible.",
+      "question": "Quelle est la thèse de l'auteure ?",
+      "options": [
+        "Les magasins devraient montrer clairement le coût du crédit.",
+        "Les magasins devraient cesser de vendre des meubles à crédit.",
+        "Les clients devraient mieux se renseigner avant d'acheter.",
+        "Une cliente a payé son canapé beaucoup plus cher que prévu."
+      ],
+      "answer": 0,
+      "why": "The thesis comes at the end, with «obligeons plutôt les magasins à afficher le prix total». The sofa at 1,240 dollars is the example. «C'est au client de se renseigner» is what the sellers say, and the text rejects a ban: «il ne s'agit pas d'interdire le crédit»."
+    },
+    {
+      "id": "r5",
+      "type": "read",
+      "kind": "Opinion piece",
+      "text": "Des bureaux vides, des familles qui attendent\n\nDepuis l'essor du télétravail, des tours de bureaux restent à moitié vides au centre des grandes villes. Dans le même temps, des familles attendent un logement pendant des années. La solution paraît évidente : transformons ces bureaux en appartements.\n\nLes promoteurs répondent que l'opération est compliquée. Ils n'ont pas tort : le centre d'un étage de bureaux manque de lumière, et refaire la plomberie coûte parfois aussi cher que construire.\n\nMais ce calcul oublie l'essentiel. Un quartier neuf en périphérie exige des routes, des égouts, une école et des lignes d'autobus, et c'est toute la ville qui paie. Au centre, ces services existent déjà. L'ancien immeuble d'une compagnie d'assurances, transformé l'an dernier, abrite aujourd'hui cent vingt familles à dix minutes à pied de tout.\n\nQue la Ville aide donc les propriétaires prêts à se lancer. À long terme, elle y gagnera.",
+      "question": "Selon l'auteur, pourquoi la ville a-t-elle intérêt à transformer ces bureaux ?",
+      "options": [
+        "Les services publics sont déjà en place au centre.",
+        "Les travaux de plomberie y coûtent moins cher.",
+        "Les étages de bureaux reçoivent beaucoup de lumière.",
+        "Les quartiers neufs restent souvent à moitié vides."
+      ],
+      "answer": 0,
+      "why": "The question asks for a reason, so look after «mais ce calcul oublie l'essentiel»: «au centre, ces services existent déjà». Light and plumbing are the promoters' objections, and two options turn them around. It is the office towers that are half empty."
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "Il faut garder les petites gares ouvertes.",
+      "en": "Small stations must stay open.",
+      "also": [
+        "Les petites gares doivent rester ouvertes.",
+        "Il faut que les petites gares restent ouvertes."
+      ]
+    },
+    {
+      "fr": "Prenons le cas d'un petit institut.",
+      "en": "Let's take the case of a small institute."
+    },
+    {
+      "fr": "Nous aurions tort de fermer cette école.",
+      "en": "We would be wrong to close this school.",
+      "also": [
+        "On aurait tort de fermer cette école."
+      ]
+    },
+    {
+      "fr": "avoir tout intérêt à essayer",
+      "en": "to have every reason to try",
+      "also": [
+        "avoir toutes les raisons d'essayer"
+      ]
+    },
+    {
+      "fr": "d'une part… d'autre part…",
+      "en": "on the one hand… on the other hand…",
+      "also": [
+        "d'un côté… de l'autre…",
+        "d'un côté… de l'autre côté…"
+      ]
+    },
+    {
+      "fr": "Certes, le projet coûte cher, mais il est nécessaire.",
+      "en": "Granted, the project is expensive, but it is necessary.",
+      "also": [
+        "Certes, le projet est cher, mais il est nécessaire.",
+        "Il est vrai que le projet coûte cher, mais il est nécessaire."
+      ]
+    },
+    {
+      "fr": "Il n'en reste pas moins que c'est urgent.",
+      "en": "The fact remains that it is urgent.",
+      "also": [
+        "Il n'en demeure pas moins que c'est urgent.",
+        "Toujours est-il que c'est urgent."
+      ]
+    },
+    {
+      "fr": "Le danger se cache dans les petites lignes.",
+      "en": "The danger is hidden in the small print.",
+      "also": [
+        "Le danger est caché dans les petites lignes.",
+        "Le danger se cache dans les petits caractères.",
+        "Le danger est caché dans les petits caractères."
+      ]
+    },
+    {
+      "fr": "Le reproche est injuste.",
+      "en": "The criticism is unfair.",
+      "also": [
+        "La critique est injuste."
+      ]
+    },
+    {
+      "fr": "Ce calcul oublie l'essentiel.",
+      "en": "This calculation leaves out the main point.",
+      "also": [
+        "Ce calcul néglige l'essentiel."
+      ]
+    },
+    {
+      "fr": "à long terme",
+      "en": "in the long run",
+      "also": [
+        "sur le long terme",
+        "à la longue"
+      ]
+    }
+  ]
+}

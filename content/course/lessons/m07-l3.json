@@ -1,0 +1,323 @@
+{
+  "id": "m07-l3",
+  "minutes": 30,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "Choose a connector with two questions",
+      "body": [
+        "A connector tells the reader how two ideas fit together. Before you choose one, ask two questions. First: what is the link: cause, result, contrast or concession? Second: what comes next: a full clause with a subject and a verb, or only a noun?",
+        "For a cause, «parce que», «puisque» and «comme» take a clause. «Puisque» gives a reason the other person already knows or accepts. «Comme» usually opens the sentence.",
+        "With a noun, use «grâce à» for a cause you welcome, «à cause de» for a problem, and «en raison de» for a neutral, formal tone. The most common mistake is to mix the two groups, as in «à cause de il pleut»."
+      ],
+      "examples": [
+        {
+          "fr": "Je prends l'autobus parce que l'essence coûte cher.",
+          "en": "I take the bus because gas is expensive.",
+          "note": "clause"
+        },
+        {
+          "fr": "Je prends l'autobus à cause du prix de l'essence.",
+          "en": "I take the bus because of the price of gas.",
+          "note": "noun; «de» + «le» = «du»"
+        },
+        {
+          "fr": "Comme il était tard, nous sommes rentrés.",
+          "en": "As it was late, we went home.",
+          "note": "cause first"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "Choose the words that complete the sentence. The speaker is happy about the cause.",
+      "context": "… pistes cyclables, j'arrive au travail en forme et de bonne humeur.",
+      "options": [
+        "Grâce aux",
+        "À cause des",
+        "Parce que les",
+        "Malgré les"
+      ],
+      "answer": 0,
+      "why": "A noun follows and the effect is welcome, so «grâce à», here «grâce aux». «À cause de» presents the cause as a problem, «parce que» needs a clause, and «malgré» would mean that the bike paths make this harder."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "Choose the words that complete the sentence.",
+      "context": "Pour les longs trajets, je préfère le train … je peux y travailler.",
+      "options": [
+        "parce que",
+        "à cause de",
+        "c'est pourquoi",
+        "malgré"
+      ],
+      "answer": 0,
+      "why": "A clause follows, «je peux y travailler», and it gives the reason: «parce que». «À cause de» and «malgré» need a noun, and «c'est pourquoi» would announce a result."
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Complete with one word.",
+      "sentence": "Nous sommes arrivés en retard à ___ d'un accident sur l'autoroute.",
+      "answers": [
+        "cause"
+      ],
+      "why": "A noun follows, «un accident», and the cause is a problem: «à cause de». Before a vowel, «de» becomes «d'»."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "Result and contrast",
+      "body": [
+        "For a result, «donc», «c'est pourquoi» and «par conséquent» introduce a new statement. «Si bien que» and «tellement… que» join cause and result in one sentence, with the indicative for a real result. «Donc» often sits after the verb: «Il faut donc agir.»",
+        "For a contrast, put two situations side by side. «Alors que» and «tandis que» join two clauses. «En revanche» and «par contre» usually start or interrupt a new sentence. «Au lieu de» comes before an infinitive or a noun.",
+        "«En effet» does not show a contrast. It confirms what you have said and often introduces an explanation.",
+        "For a purpose, «pour» and «afin de» come before an infinitive: «afin de gagner du temps»."
+      ],
+      "examples": [
+        {
+          "fr": "Le quartier est calme, si bien que les familles s'y installent.",
+          "en": "The neighbourhood is quiet, so families move there.",
+          "note": "result"
+        },
+        {
+          "fr": "Mon frère adore la ville, alors que je préfère la campagne.",
+          "en": "My brother loves the city, whereas I prefer the country.",
+          "note": "contrast"
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "Complete with one word.",
+      "sentence": "Les loyers ont beaucoup augmenté, c'est ___ de nombreux jeunes vivent encore chez leurs parents.",
+      "answers": [
+        "pourquoi"
+      ],
+      "hint": "announces a result",
+      "why": "The rise comes first and its result follows: «c'est pourquoi», \"that is why\". Don't add «que» after it."
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "Choose the words that complete the sentence.",
+      "context": "En ville, on peut tout faire à pied. À la campagne, …, la voiture est presque obligatoire.",
+      "options": [
+        "en revanche",
+        "par conséquent",
+        "en effet",
+        "puisque"
+      ],
+      "answer": 0,
+      "why": "The two places are opposites: contrast, so «en revanche». «En effet» would confirm the first sentence, and «par conséquent» would make the second a result of it."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Build the sentence. It starts with the capital letter.",
+      "words": [
+        "Les logements",
+        "sont",
+        "tellement chers",
+        "que",
+        "les étudiants",
+        "cherchent",
+        "des colocataires"
+      ],
+      "en": "Housing is so expensive that students look for roommates.",
+      "why": "«Tellement» + adjective + «que» links a cause to its result in one sentence."
+    },
+    {
+      "id": "g3",
+      "type": "gap",
+      "prompt": "Complete with one word.",
+      "sentence": "Au lieu ___ fermer des lignes, la ville pourrait ajouter des trains.",
+      "answers": [
+        "de"
+      ],
+      "why": "The connector is «au lieu de», followed by an infinitive: «au lieu de fermer». English uses the -ing form, \"instead of closing\"; French doesn't."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "Concession: grant a point, then go further",
+      "body": [
+        "A concession admits a fact, then says that it does not change your conclusion. It makes an opinion sound fair, and it is a strong move in writing task 3 and speaking task 3.",
+        "The same idea has four constructions. «Malgré» + noun: «malgré le prix». «Même si» + indicative: «même si c'est cher». «Bien que» + subjunctive: «bien que ce soit cher». «Pourtant» or «cependant» with a new statement: «C'est cher. Pourtant, je l'achète.»",
+        "Avoid «malgré que», which many readers consider incorrect, and don't put «mais» and «cependant» together. In a text, vary your connectors, but use one only where there is a real link: three clear ones are better than ten forced ones."
+      ],
+      "examples": [
+        {
+          "fr": "Même si je comprends cet argument, je ne suis pas d'accord.",
+          "en": "Even though I understand this argument, I don't agree.",
+          "note": "concession, then your view"
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "type": "gap",
+      "prompt": "Complete with one word that expresses a concession.",
+      "sentence": "___ le froid, le marché de Noël attire beaucoup de visiteurs.",
+      "answers": [
+        "Malgré"
+      ],
+      "hint": "despite",
+      "why": "Only a noun follows, «le froid», and the visitors come all the same: «malgré» + noun."
+    },
+    {
+      "id": "c4",
+      "type": "choice",
+      "prompt": "Choose the words that complete the sentence.",
+      "context": "… le vélo électrique est cher, il évite l'achat d'une deuxième voiture.",
+      "options": [
+        "Même si",
+        "Bien que",
+        "Malgré",
+        "Pourtant"
+      ],
+      "answer": 0,
+      "why": "The verb is in the indicative, «est», so «même si» fits. «Bien que» would need «soit», «malgré» needs a noun, and «pourtant» starts a new statement: it can't join these two clauses."
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Match each beginning with its ending. Look at what each connector needs.",
+      "pairs": [
+        {
+          "left": "J'ai accepté ce poste malgré",
+          "right": "un salaire plus bas."
+        },
+        {
+          "left": "J'ai accepté ce poste même si",
+          "right": "l'horaire est difficile."
+        },
+        {
+          "left": "J'ai accepté ce poste bien que",
+          "right": "le trajet soit long."
+        },
+        {
+          "left": "J'ai accepté ce poste afin de",
+          "right": "travailler dans mon domaine."
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen and type the sentence.",
+      "text": "Malgré la pluie, beaucoup de gens sont venus à pied.",
+      "en": "Despite the rain, many people came on foot."
+    },
+    {
+      "id": "w1",
+      "type": "write",
+      "task": 3,
+      "prompt": "Faut-il faire payer les patients qui manquent un rendez-vous médical sans prévenir ?\n\nDocument 1 (Inès, secrétaire dans une clinique)\nChaque semaine, une trentaine de patients ne viennent pas à leur rendez-vous et ne préviennent personne. Pendant ce temps, d'autres attendent plus d'un mois pour voir un médecin. Nous envoyons déjà des messages de rappel, mais cela ne suffit pas. Dans une clinique voisine, on demande maintenant vingt-cinq dollars à ceux qui n'appellent pas la veille. En quelques mois, les absences ont diminué de moitié. Il ne s'agit pas de punir les gens, mais de leur rappeler que le temps d'un médecin est précieux pour tout le monde.\n\nDocument 2 (Marc, travailleur social)\nLes patients qui manquent un rendez-vous ne sont pas toujours négligents. Certains n'ont pas pu quitter leur travail, d'autres n'ont trouvé personne pour garder leurs enfants ou ont mal compris la date. Vingt-cinq dollars, ce n'est rien pour une personne aisée, mais c'est beaucoup pour une famille modeste. J'ai vu des gens renoncer à se soigner par peur de recevoir une facture. Avant de faire payer, simplifions les choses : une ligne téléphonique où quelqu'un répond, des messages dans plusieurs langues et des consultations le soir.\n\nRédigez un texte de 120 à 180 mots. Dans une première partie, présentez les deux opinions avec vos propres mots (entre 40 et 60 mots). Dans une deuxième partie, donnez votre point de vue (entre 80 et 120 mots).",
+      "minWords": 120,
+      "maxWords": 180,
+      "checklist": [
+        "I summed up both opinions in my own words, in 40 to 60 words.",
+        "I linked them with a connector of contrast.",
+        "I gave my position in 80 to 120 words, with two reasons and an example.",
+        "I made one concession with «même si», «bien que» or «malgré».",
+        "I checked what follows each connector: a clause or a noun.",
+        "My text has 120 to 180 words."
+      ],
+      "modelAnswer": "Les deux auteurs s'opposent sur l'idée de faire payer les rendez-vous manqués. Selon Inès, trop d'absences privent les autres malades de consultations, si bien qu'une petite somme lui paraît utile. Marc, en revanche, juge cette mesure injuste, parce qu'elle pénalise surtout les plus pauvres. Il préfère que les cliniques soient plus faciles à joindre.\n\nPour ma part, je ne suis pas favorable à ces frais, même si je comprends la fatigue du personnel. D'abord, une absence a souvent une cause sérieuse. Mon voisin, par exemple, a manqué une consultation à cause d'une panne de métro. Comme personne ne répondait au téléphone, il n'a pas pu prévenir la clinique. Le faire payer n'aurait rien changé. Ensuite, la peur d'une facture risque d'éloigner des gens qui ont besoin de soins. Au lieu de les punir, on pourrait leur permettre d'annuler en ligne jusqu'au dernier moment. Ainsi, leur place serait offerte à un autre patient. Il faut donc simplifier le service en priorité."
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "grâce aux nouvelles technologies",
+      "en": "thanks to new technologies"
+    },
+    {
+      "fr": "à cause du manque de temps",
+      "en": "because of the lack of time",
+      "also": [
+        "en raison du manque de temps",
+        "par manque de temps",
+        "faute de temps"
+      ]
+    },
+    {
+      "fr": "C'est pourquoi je suis favorable à cette mesure.",
+      "en": "That is why I support this measure.",
+      "also": [
+        "C'est pour cela que je suis favorable à cette mesure.",
+        "C'est pour ça que je suis favorable à cette mesure.",
+        "Voilà pourquoi je suis favorable à cette mesure.",
+        "C'est pourquoi je suis pour cette mesure.",
+        "C'est pourquoi je soutiens cette mesure.",
+        "C'est pourquoi j'appuie cette mesure."
+      ]
+    },
+    {
+      "fr": "En revanche, les prix ont augmenté.",
+      "en": "On the other hand, prices have gone up.",
+      "also": [
+        "Par contre, les prix ont augmenté."
+      ]
+    },
+    {
+      "fr": "alors que d'autres préfèrent la campagne",
+      "en": "whereas others prefer the country",
+      "also": [
+        "tandis que d'autres préfèrent la campagne"
+      ]
+    },
+    {
+      "fr": "au lieu d'interdire les voitures",
+      "en": "instead of banning cars",
+      "also": [
+        "plutôt que d'interdire les voitures"
+      ]
+    },
+    {
+      "fr": "Même si je comprends cet argument, …",
+      "en": "Even though I understand this argument, …",
+      "also": [
+        "Bien que je comprenne cet argument, …"
+      ]
+    },
+    {
+      "fr": "malgré quelques inconvénients",
+      "en": "despite a few drawbacks",
+      "also": [
+        "en dépit de quelques inconvénients"
+      ]
+    },
+    {
+      "fr": "Il faut donc trouver un équilibre.",
+      "en": "So we need to find a balance.",
+      "also": [
+        "Donc, il faut trouver un équilibre.",
+        "Nous devons donc trouver un équilibre.",
+        "On doit donc trouver un équilibre."
+      ]
+    },
+    {
+      "fr": "si bien que tout le monde y gagne",
+      "en": "so everyone benefits (a result)",
+      "also": [
+        "de sorte que tout le monde y gagne",
+        "donc tout le monde y gagne",
+        "si bien que tout le monde en profite"
+      ]
+    },
+    {
+      "fr": "puisque les besoins changent",
+      "en": "since needs are changing",
+      "also": [
+        "comme les besoins changent",
+        "étant donné que les besoins changent",
+        "vu que les besoins changent"
+      ]
+    }
+  ]
+}

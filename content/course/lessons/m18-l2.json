@@ -1,0 +1,467 @@
+{
+  "id": "m18-l2",
+  "minutes": 40,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "Listen for the loose end",
+      "body": [
+        "In task 2 you ask and the examiner answers in a role. In module 6 you learned to react and follow up. The harder skill is to choose what to follow up on, while the other person is still speaking.",
+        "Most replies contain a loose end: a word that hides something. Listen for four kinds. A vague word: «quelques frais», «assez long», «ça dépend». A soft promise: «en principe», «normalement», «en général». An exception: «sauf», «à condition de», «mais pas toujours». A closed door: «complet», «réservé aux membres», «ce n'est pas possible».",
+        "Catch that one word and ask about it. You need no new idea, because the reply has given you your question. In the next steps you are at a bank, soon after you arrive in the country. The bank and its rules are invented: ask a real bank for its own. You hear what the adviser says, then you find the best follow-up."
+      ],
+      "examples": [
+        {
+          "fr": "Normalement, c'est prêt en une semaine. — Et si ce n'est pas prêt ?",
+          "en": "Normally it is ready in a week. And if it is not ready?",
+          "note": "A soft promise"
+        },
+        {
+          "fr": "C'est ouvert à tous, sauf en juillet. — Que se passe-t-il en juillet ?",
+          "en": "It is open to all, except in July. What happens in July?",
+          "note": "An exception"
+        }
+      ]
+    },
+    {
+      "id": "l1",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Pour les nouveaux arrivants, nous avons une offre intéressante. Le compte est gratuit pendant un an, et vous recevez votre carte de débit tout de suite. Ensuite, des frais s'appliquent chaque mois. Le montant varie selon la formule choisie, mais la plupart des gens s'en sortent bien. Pour ouvrir le compte, vous n'avez besoin que d'une pièce d'identité et d'une adresse. Prévoyez environ une heure pour le rendez-vous."
+        }
+      ],
+      "question": "Quelle information le conseiller laisse-t-il dans le vague ?",
+      "options": [
+        "Le prix à payer après la première année",
+        "Les documents à apporter au rendez-vous",
+        "La durée du rendez-vous à la banque",
+        "Le moment où le client reçoit sa carte"
+      ],
+      "answer": 0,
+      "why": "«Le montant varie selon la formule choisie» gives no figure, and «la plupart des gens s'en sortent bien» only reassures. The rest is precise: «une pièce d'identité et une adresse», «environ une heure» and «tout de suite»."
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "You are the client. Which reply follows up on the vague point?",
+      "context": "Ensuite, des frais s'appliquent chaque mois. Le montant varie selon la formule choisie.",
+      "options": [
+        "Je vois. Et pour la formule la moins chère, ça ferait combien par mois ?",
+        "Je vois. Et est-ce qu'il y a des frais une fois la première année passée ?",
+        "Je vois. Et est-ce que la première année est vraiment gratuite pour moi ?",
+        "Je vois. Et quelle pièce d'identité est-ce que je dois vous apporter ?"
+      ],
+      "answer": 0,
+      "why": "It takes the vague words «le montant» and «la formule» and asks for a figure in one precise case, so the adviser has to answer. The question about «des frais une fois la première année passée» has just been answered, the one about «vraiment gratuite» doubts what was clear, and «quelle pièce d'identité» leaves the vague point behind."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "Four follow-ups, one for each loose end",
+      "body": [
+        "A vague word calls for a figure or an example: «C'est-à-dire ?», «Lesquels, exactement ?», «Ça ferait combien ?» A soft promise calls for the worst case: «Et dans le pire des cas ?» An exception calls for «Dans quels cas ?» A closed door calls for another way in: «Y aurait-il un autre moyen de… ?»",
+        "To vary your questions, wrap some of them: «Pourriez-vous me dire… ?», «J'aimerais savoir…» Inside the wrapper, the question changes. A yes or no question starts with «si»: «J'aimerais savoir si c'est remboursable.» «Qu'est-ce que» becomes «ce que», and «qu'est-ce qui» becomes «ce qui». After the wrapper there is no «est-ce que», and the subject pronoun goes back before the verb: «où est-il ?» becomes «où il est».",
+        "One wrapped question for every three plain ones is enough. Too many of them sound like a letter."
+      ],
+      "examples": [
+        {
+          "fr": "Pourriez-vous me dire ce qui est compris ?",
+          "en": "Could you tell me what is included?",
+          "note": "From «Qu'est-ce qui est compris ?»"
+        },
+        {
+          "fr": "J'aimerais savoir si c'est possible.",
+          "en": "I would like to know if it is possible.",
+          "note": "From «Est-ce que c'est possible ?»"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Match each reply from an employee with the follow-up that pulls on its loose end.",
+      "pairs": [
+        {
+          "left": "En principe, la réponse arrive en dix jours.",
+          "right": "Et dans le pire des cas, il faut attendre combien de temps ?"
+        },
+        {
+          "left": "Il y a quelques frais en plus.",
+          "right": "Lesquels, exactement ?"
+        },
+        {
+          "left": "Ce service est réservé à nos membres.",
+          "right": "Et comment fait-on pour devenir membre ?"
+        },
+        {
+          "left": "Désolée, l'atelier de samedi est complet.",
+          "right": "Y aurait-il une autre séance plus tard ?"
+        },
+        {
+          "left": "Il faut s'y prendre à l'avance.",
+          "right": "C'est-à-dire ? Une semaine ? Un mois ?"
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Pour la carte de crédit, c'est un peu plus délicat. Comme vous venez d'arriver, vous n'avez pas encore de dossier de crédit au pays, alors je ne peux pas vous proposer notre carte habituelle. Il existe quand même une possibilité. Vous nous laissez une somme en garantie, et votre limite correspond à cette somme. Si vous remboursez bien chaque mois, on réexamine votre dossier, et on vous rend votre garantie."
+        }
+      ],
+      "question": "Comment ce client peut-il obtenir une carte de crédit ?",
+      "options": [
+        "En laissant une somme d'argent à la banque",
+        "En attendant la fin de sa première année",
+        "En remboursant d'abord une ancienne dette",
+        "En montrant un dossier de crédit au pays"
+      ],
+      "answer": 0,
+      "why": "The adviser closes one door, «notre carte habituelle», then opens another: «Vous nous laissez une somme en garantie». Paying back every month comes later, to recover that money. The credit file is what this client does not have yet, and no waiting time is given."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "The adviser said «on réexamine votre dossier» but gave no date. Put your follow-up in order.",
+      "words": [
+        "Au bout de",
+        "combien de temps",
+        "est-ce que",
+        "mon dossier",
+        "serait",
+        "réexaminé"
+      ],
+      "en": "After how long would my file be looked at again?",
+      "why": "«Au bout de» means \"at the end of\" a length of time, and it stands before the question word. The conditional «serait» keeps the question polite, because nothing is decided yet."
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Wrap the question «Qu'est-ce qui se passe si je paie en retard ?» Complete it with one word.",
+      "sentence": "Pourriez-vous me dire ___ qui se passe si je paie en retard ?",
+      "answers": [
+        "ce"
+      ],
+      "why": "Inside another question, «qu'est-ce qui» becomes «ce qui». Keeping «qu'est-ce qui» after «me dire» is a common slip, and it is worth listening for in your recordings."
+    },
+    {
+      "id": "l3",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Attention, il y a une chose à retenir. Quand vous retirez de l'argent au guichet d'une autre banque, vous payez des frais, sauf la première fois du mois. À nos propres guichets, c'est toujours gratuit. Pour vos achats en magasin, vous avez droit à vingt-cinq opérations par mois. Au-delà, chaque achat vous coûte un dollar. Beaucoup de clients l'oublient, et ils ont une mauvaise surprise à la fin du mois."
+        }
+      ],
+      "question": "Dans quel cas ce client paiera-t-il des frais ?",
+      "options": [
+        "Au deuxième retrait du mois dans une autre banque",
+        "Au premier retrait du mois dans une autre banque",
+        "Au troisième retrait du mois dans sa propre banque",
+        "Au vingtième achat du mois dans un magasin"
+      ],
+      "answer": 0,
+      "why": "At another bank there are fees «sauf la première fois du mois», so they begin with the second withdrawal. At his own bank it is «toujours gratuit», and shop purchases cost nothing up to «vingt-cinq opérations». «Sauf» and «au-delà» mark the limits."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "You want to check that you understood the rule. Which sentence gets a yes from the adviser?",
+      "context": "Vous avez droit à vingt-cinq opérations par mois. Au-delà, chaque achat vous coûte un dollar.",
+      "options": [
+        "Donc, si je comprends bien, je ne paie qu'à partir du vingt-sixième achat ?",
+        "Donc, si je comprends bien, je ne paie qu'à partir du vingt-cinquième achat ?",
+        "Donc, si je comprends bien, je paie un dollar dès le premier achat du mois ?",
+        "Donc, si je comprends bien, mes achats en magasin sont toujours gratuits ?"
+      ],
+      "answer": 0,
+      "why": "«Au-delà» means beyond that number: twenty-five are free, so the first one you pay for is the twenty-sixth. A good check turns the rule into a case, which shows whether you understood. Repeating «vingt-cinq opérations» word for word would show only that you heard it."
+    },
+    {
+      "id": "s1",
+      "type": "speak",
+      "task": 2,
+      "prompt": "Vous téléphonez à une clinique pour trouver un médecin de famille. On vous donne quatre réponses. Après chacune, réagissez en quelques mots, puis posez une question sur ce que vous venez d'entendre.",
+      "prepSeconds": 0,
+      "seconds": 80,
+      "questions": [
+        {
+          "text": "Pour l'instant, nos médecins ne prennent plus de nouveaux patients, mais il y a une liste. Ça vous intéresse ?",
+          "seconds": 20
+        },
+        {
+          "text": "L'attente peut être assez longue. Ça dépend de votre situation. Vous êtes toujours d'accord ?",
+          "seconds": 20
+        },
+        {
+          "text": "En attendant, vous pouvez voir une infirmière, sauf pour certains problèmes. Ça vous aiderait ?",
+          "seconds": 20
+        },
+        {
+          "text": "Pour vous inscrire, il nous faut votre carte d'assurance maladie et quelques autres papiers. Vous notez ?",
+          "seconds": 20
+        }
+      ],
+      "ideas": [
+        "A closed door: how do you get on the list?",
+        "Vague: «assez longue», «ça dépend» of what?",
+        "An exception: which problems?",
+        "Vague: which papers, and how to send them?"
+      ],
+      "checklist": [
+        "I reacted before I asked",
+        "Each question used a word from the reply I had heard",
+        "I asked about «ça dépend» or «assez longue»",
+        "I asked about the exception after «sauf»",
+        "I used one wrapped question, such as «Pourriez-vous me dire…»"
+      ],
+      "modelAnswer": "1. Ah, c'est dommage, mais oui, ça m'intéresse. Comment est-ce qu'on s'inscrit sur cette liste ? Est-ce que je peux le faire maintenant, avec vous, au téléphone ?\n\n2. Oui, bien sûr. Vous dites que ça dépend de ma situation : pourriez-vous me dire ce qui compte le plus ? Mon âge ? Mon état de santé ? Et dans le pire des cas, il faudrait attendre un an ?\n\n3. Oui, ça me rassure. Mais pour quels problèmes est-ce que l'infirmière ne pourrait pas me recevoir ? Et dans ce cas, où est-ce que je devrais aller ?\n\n4. Oui, je note. De quels papiers s'agit-il, exactement ? J'aimerais aussi savoir si je peux vous les envoyer par courriel, ou s'il faut que je passe à la clinique."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "Run the whole exchange",
+      "body": [
+        "You are going to record two whole situations, both invented. The voice cannot hear you, so the task gives you the order of the subjects, and your follow-ups get no answer: the voice goes on to the next subject. In the exam, you choose your own order and the examiner answers what you asked.",
+        "At each turn, do three things in 25 to 30 seconds. React to what you heard. Ask one follow-up on its loose end. Then open the next subject with a link: «Et pour ce qui est du prix… ?», «Autre chose :», «J'aimerais aussi savoir…» Many replies end with a short question, such as «C'est votre cas ?»: answer it in a word or two, then ask yours.",
+        "Use the two minutes of preparation for one key word per subject. Do not write the follow-ups: they can only come from the replies. After it, each exchange here lasts about three and a half minutes, as in the exam, with the time of the replies included. That leaves room for five subjects.",
+        "Finish as people do. Say what you will do next and thank the person: «Je vais en parler à ma femme et je vous rappelle. Merci de votre aide.»"
+      ],
+      "examples": [
+        {
+          "fr": "Ça me va. Et pour ce qui est des horaires ?",
+          "en": "That suits me. And as for the times?",
+          "note": "React, then open the next subject"
+        },
+        {
+          "fr": "C'est un peu juste pour moi. Vous n'auriez rien plus tard ?",
+          "en": "That is a bit tight for me. Would you have anything later?",
+          "note": "Say what does not suit you, then ask"
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "The employee says «En général, on rembourse les clients.» Ask about the exceptions. Complete the question with one word.",
+      "sentence": "Vous dites « en général ». Dans ___ cas est-ce que vous ne remboursez pas ?",
+      "answers": [
+        "quels",
+        "quel"
+      ],
+      "why": "«En général» tells you that exceptions exist, and «dans quels cas» asks for them. «Cas» is masculine and has the same form in the singular, so «quel» and «quels» are both correct."
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "The examiner plays your friend Nadia, who found a cheaper phone plan. She says «Il a fallu que j'insiste un peu.» Which follow-up fits?",
+      "options": [
+        "Ah bon ? Et tu t'y es prise comment, pour les convaincre ?",
+        "Ah bon ? Et vous vous y êtes prise comment, pour les convaincre ?",
+        "Ah bon ? Et est-ce qu'il a fallu que tu insistes un peu ?",
+        "Ah bon ? Veuillez m'indiquer la marche à suivre."
+      ],
+      "answer": 0,
+      "why": "Nadia is a friend, so «tu», and «s'y prendre» asks how she did it, which is what her reply leaves open. «Vous vous y êtes prise» breaks the friendly tone, «est-ce qu'il a fallu que tu insistes» asks what she has just said, and «Veuillez m'indiquer» belongs in an official letter."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen, then type the sentence you hear.",
+      "text": "Dans ce cas, y aurait-il une autre solution ?",
+      "en": "In that case, would there be another solution?"
+    },
+    {
+      "id": "s2",
+      "type": "speak",
+      "task": 2,
+      "prompt": "Je travaille pour un organisme qui met les nouveaux arrivants en contact avec une personne de leur métier, pour les aider à trouver un emploi. Ce programme de parrainage vous intéresse. Interrogez-moi dans cet ordre :\n1. les conditions pour participer\n2. le choix de la personne\n3. le rythme des rencontres\n4. le prix\n5. l'inscription\nÀ chaque réponse, réagissez et demandez une précision, puis passez au point suivant.",
+      "prepSeconds": 120,
+      "seconds": 163,
+      "questions": [
+        {
+          "text": "Programme de parrainage professionnel, bonjour. Qu'est-ce que je peux faire pour vous ?",
+          "seconds": 25
+        },
+        {
+          "text": "Il faut avoir un diplôme ou de l'expérience, et être arrivé au pays récemment. C'est votre cas ?",
+          "seconds": 27
+        },
+        {
+          "text": "C'est nous qui choisissons la personne, selon votre métier. En général, ça se passe bien. Ça vous convient ?",
+          "seconds": 27
+        },
+        {
+          "text": "Vous vous voyez une ou deux fois par mois, pendant six mois. Au début, c'est parfois un peu plus. Ça vous paraît possible ?",
+          "seconds": 27
+        },
+        {
+          "text": "Le programme est gratuit. On vous demande seulement de signer un engagement. Vous avez d'autres questions ?",
+          "seconds": 27
+        },
+        {
+          "text": "Pour vous inscrire, il suffit de m'écrire en décrivant votre parcours. Mais attention, les places partent vite. Qu'est-ce que je peux vous préciser ?",
+          "seconds": 30
+        }
+      ],
+      "ideas": [
+        "First turn: say hello, say who you are and why you are calling, then ask about the conditions",
+        "Loose ends: «récemment», «en général», «un peu plus»",
+        "Ask what the signed commitment contains",
+        "Last turn: the places go quickly, so how many are left?",
+        "Finish: check one point, say what you will do, thank the person"
+      ],
+      "checklist": [
+        "I said «vous» from start to end",
+        "I reacted to each reply before my next question",
+        "At least three of my questions used a word from the reply",
+        "I used three forms of question, one of them wrapped",
+        "I asked «et si…» or «dans quels cas» at least once",
+        "I said what I would do next and thanked the person"
+      ],
+      "modelAnswer": "1. Bonjour ! Je m'appelle Tomas, je suis ingénieur civil, et je suis arrivé à Winnipeg au printemps. On m'a parlé de votre programme de parrainage. Pour commencer, quelles sont les conditions pour y participer ?\n\n2. Je crois que oui, j'ai un diplôme et huit ans d'expérience. Mais qu'est-ce que vous entendez par « récemment » ? Il y a une limite précise ? Et la personne qui m'accompagnerait, est-ce que je peux la choisir ?\n\n3. Oui, c'est rassurant. Et si jamais on ne s'entend pas, est-ce qu'on peut changer de personne ? J'aimerais aussi savoir combien de fois on se rencontre.\n\n4. Oui, ça me paraît raisonnable. Quand vous dites « un peu plus », ça ferait combien d'heures le premier mois ? Je travaille le soir, c'est pour ça que je pose la question. Et pour ce qui est du prix, combien coûte le programme ?\n\n5. Gratuit, c'est une très bonne nouvelle. Par contre, pourriez-vous me dire ce que contient cet engagement ? Qu'est-ce qui se passe si je dois arrêter avant la fin ? Et si je me décide, comment est-ce que je dois m'inscrire ?\n\n6. D'accord. Il reste combien de places, à peu près ? Si j'ai bien compris, je vous envoie un message qui décrit mon parcours, et c'est vous qui me proposez quelqu'un. Je vous écris ce soir. Merci beaucoup de votre aide, et bonne journée."
+    },
+    {
+      "id": "s3",
+      "type": "speak",
+      "task": 2,
+      "prompt": "Je suis Camille, et nous sommes amis depuis longtemps. J'habite depuis un an dans une coopérative d'habitation, et vous cherchez un logement. Interrogez-moi dans cet ordre :\n1. le principe\n2. le loyer\n3. le travail demandé aux habitants\n4. le temps d'attente\n5. une visite possible\nÀ chaque réponse, réagissez et demandez une précision, puis passez au point suivant.",
+      "prepSeconds": 120,
+      "seconds": 163,
+      "questions": [
+        {
+          "text": "Salut ! Alors, il paraît que tu cherches un appartement ?",
+          "seconds": 25
+        },
+        {
+          "text": "En gros, personne n'est propriétaire. Chacun loue son logement, mais on gère l'immeuble ensemble. Tu vois l'idée ?",
+          "seconds": 27
+        },
+        {
+          "text": "On paie nettement moins qu'ailleurs. Ça augmente un peu chaque année, c'est normal. Pas mal, non ?",
+          "seconds": 27
+        },
+        {
+          "text": "Chacun donne quelques heures par mois. Moi, je m'occupe du jardin. Ça te ferait peur ?",
+          "seconds": 27
+        },
+        {
+          "text": "Moi, j'ai attendu presque deux ans. Mais il y a des gens qui entrent plus vite. Ça te décourage ?",
+          "seconds": 27
+        },
+        {
+          "text": "Si ça te tente, il y a une visite le mois prochain. Il faut juste s'inscrire. Tu viendrais ?",
+          "seconds": 30
+        }
+      ],
+      "ideas": [
+        "Say «tu», and speak as you would to a friend",
+        "Loose ends: «un peu chaque année», «quelques heures»",
+        "«Il y a des gens qui entrent plus vite»: who, and why?",
+        "Last turn: say yes or no to the visit, and thank Camille"
+      ],
+      "checklist": [
+        "I said «tu» to Camille, and «vous» only for all the neighbours together",
+        "I reacted in a friendly way: «Ah oui ?», «Tant mieux», «Aïe»",
+        "I asked for a figure or an example at least twice",
+        "I asked about at least two loose ends, such as «un peu» or «plus vite»",
+        "I said clearly whether I would come to the visit",
+        "I asked some questions the way friends do, without «est-ce que»"
+      ],
+      "modelAnswer": "1. Salut, Camille ! Oui, je cherche depuis septembre, et je commence à désespérer. Tu habites bien dans une coopérative, toi ? Je t'avoue que je n'ai jamais compris le principe. Tu peux m'expliquer ?\n\n2. Oui, je crois. Mais alors, si le chauffage tombe en panne, c'est vous qui le réparez, ou vous appelez quelqu'un ? Et côté loyer, ça donne quoi ?\n\n3. La chance ! « Un peu », ça veut dire combien ? Dix dollars ? Cinquante ? Et j'imagine qu'en échange, il faut travailler. Qu'est-ce qu'on demande aux habitants ?\n\n4. Le jardin, un peu, je suis nul en jardinage ! Et toi, tu l'as choisi, ou on te l'a imposé ? Et si quelqu'un ne fait jamais sa part, qu'est-ce qui se passe ? Dis-moi aussi : pour avoir une place, il faut attendre longtemps ?\n\n5. Un peu, oui. Deux ans, c'est énorme ! Et les gens qui entrent plus vite, ils font comment ? C'est parce qu'ils ont des enfants, ou parce qu'ils connaissent quelqu'un ? Bon, malgré tout, ça m'intéresse. Tu crois que je pourrais venir voir comment c'est ?\n\n6. Oui, ça me tente vraiment. Tu sais quel jour c'est ? Et je m'inscris où, directement avec toi ? Si tu as le temps, on pourrait prendre un café juste après, comme ça tu me montreras ton jardin. Merci, Camille, tu me rends un sacré service !"
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "Et dans le pire des cas ?",
+      "en": "And in the worst case?",
+      "also": [
+        "Et au pire ?"
+      ]
+    },
+    {
+      "fr": "Lesquels, exactement ?",
+      "en": "Which ones, exactly?",
+      "also": [
+        "Lesquelles, exactement ?"
+      ]
+    },
+    {
+      "fr": "Dans quels cas est-ce que ce n'est pas possible ?",
+      "en": "In which cases is it not possible?",
+      "also": [
+        "Dans quel cas est-ce que ce n'est pas possible ?",
+        "Dans quels cas n'est-ce pas possible ?",
+        "Dans quels cas ce n'est pas possible ?"
+      ]
+    },
+    {
+      "fr": "Y aurait-il un autre moyen de payer ?",
+      "en": "Would there be another way to pay?",
+      "also": [
+        "Y aurait-il une autre façon de payer ?",
+        "Est-ce qu'il y aurait un autre moyen de payer ?",
+        "Il y aurait un autre moyen de payer ?"
+      ]
+    },
+    {
+      "fr": "Pourriez-vous me dire ce qui est compris ?",
+      "en": "Could you tell me what is included?",
+      "also": [
+        "Pourriez-vous me dire ce qui est inclus ?",
+        "Vous pourriez me dire ce qui est compris ?",
+        "Est-ce que vous pourriez me dire ce qui est compris ?"
+      ]
+    },
+    {
+      "fr": "J'aimerais savoir si c'est remboursable.",
+      "en": "I would like to know if it is refundable.",
+      "also": [
+        "Je voudrais savoir si c'est remboursable."
+      ]
+    },
+    {
+      "fr": "Au bout de combien de temps ?",
+      "en": "After how long?",
+      "also": [
+        "Après combien de temps ?"
+      ]
+    },
+    {
+      "fr": "Et pour ce qui est du prix ?",
+      "en": "And as for the price?",
+      "also": [
+        "Et en ce qui concerne le prix ?",
+        "Et quant au prix ?"
+      ]
+    },
+    {
+      "fr": "C'est un peu juste pour moi.",
+      "en": "That is a bit tight for me."
+    },
+    {
+      "fr": "Tu t'y es pris comment ?",
+      "en": "How did you go about it?",
+      "also": [
+        "Tu t'y es prise comment ?",
+        "Comment tu t'y es pris ?",
+        "Comment tu t'y es prise ?",
+        "Comment t'y es-tu pris ?",
+        "Comment t'y es-tu prise ?"
+      ]
+    },
+    {
+      "fr": "Je vais y réfléchir et je vous rappelle.",
+      "en": "I will think about it and call you back.",
+      "also": [
+        "Je vais y réfléchir et je vous rappellerai."
+      ]
+    }
+  ]
+}

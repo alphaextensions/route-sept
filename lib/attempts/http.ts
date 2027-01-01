@@ -1,20 +1,30 @@
 import "server-only";
 import { z } from "zod";
 import { apiUser } from "@/lib/auth";
+import { logFault } from "@/lib/log";
 import { AttemptError } from "./errors";
 import { LEARNER_HEADER } from "./learner-header";
 
-const statusOf = { NOT_FOUND: 404, ALREADY_FINISHED: 409, INVALID: 400, TOO_MANY_TESTS: 429 } as const;
+const statusOf = {
+  NOT_FOUND: 404,
+  LOCKED: 403,
+  ALREADY_FINISHED: 409,
+  INVALID: 400,
+  TOO_MANY_TESTS: 429,
+  TOO_MANY_REPORTS: 429,
+} as const;
 
 function send(status: number, body?: unknown): Response {
   const headers = { "Cache-Control": "private, no-store" };
   return body === undefined ? new Response(null, { status: 204, headers }) : Response.json(body, { status, headers });
 }
 
-/** For the logs. Never the message, which could quote a learner's answers. */
-function codeOf(error: unknown) {
-  const { code, name } = error as Error & { code?: string | number };
-  return code ?? name;
+/** Whether one of our own pages sent this. Something that is no browser may say nothing about it: it has no visitor's cookies to misuse. */
+function fromThisSite({ headers }: Request): boolean {
+  const site = headers.get("sec-fetch-site");
+  if (site) return site === "same-origin";
+  const origin = headers.get("origin");
+  return origin === null || URL.parse(origin)?.host === (headers.get("x-forwarded-host") ?? headers.get("host"));
 }
 
 /**
@@ -22,11 +32,12 @@ function codeOf(error: unknown) {
  * learner it was made for: someone else may have signed in since, in another tab.
  */
 export async function respond(request: Request, work: (userId: string) => Promise<unknown>): Promise<Response> {
+  if (request.method !== "GET" && !fromThisSite(request)) return send(403, { error: "OTHER_SITE" });
   let user;
   try {
     user = await apiUser();
   } catch (error) {
-    console.error("Attempt request refused, sign-in could not be checked:", codeOf(error));
+    logFault("Attempt request refused, sign-in could not be checked:", error);
     return send(503, { error: "SIGN_IN_UNAVAILABLE" });
   }
   if (!user) return send(401, { error: "SIGNED_OUT" });
@@ -37,12 +48,17 @@ export async function respond(request: Request, work: (userId: string) => Promis
     return send(200, await work(user.id));
   } catch (error) {
     if (error instanceof AttemptError) return send(statusOf[error.code], { error: error.code });
-    console.error("Attempt request failed:", codeOf(error));
+    logFault("Attempt request failed:", error);
     return send(500, { error: "SERVER_ERROR" });
   }
 }
 
+/** Far above the longest text or answers that a page sends. */
+const MAX_BODY_BYTES = 256_000;
+
 export async function readBody<T>(request: Request, schema: z.ZodType<T>): Promise<T> {
+  // Browsers always say it. Without it, what the host lets through is the limit.
+  if (Number(request.headers.get("content-length")) > MAX_BODY_BYTES) throw new AttemptError("INVALID");
   const parsed = schema.safeParse(await request.json().catch(() => undefined));
   if (!parsed.success) throw new AttemptError("INVALID");
   return parsed.data;

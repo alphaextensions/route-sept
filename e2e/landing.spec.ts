@@ -69,7 +69,7 @@ test("typing scores turns the compass and names the skill to work on", async ({ 
 test("the header stays in view and leads to each section and the test", async ({ page }) => {
   await page.goto("/");
   const header = page.getByRole("banner");
-  for (const [link, id] of [["What you get", "inside"], ["Score compass", "scores"], ["The course", "how"], ["Questions", "questions"]]) {
+  for (const [link, id] of [["What you get", "inside"], ["Score compass", "scores"], ["The course", "course"], ["Questions", "questions"]]) {
     await header.getByRole("link", { name: link }).click();
     await expect(page.locator(`#${id}`)).toBeInViewport();
     await expect(header).toBeInViewport();
@@ -126,11 +126,35 @@ test.describe("without JavaScript", () => {
 
   test("the page still reads and leads to the test", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByRole("heading", { name: "Your road to NCLC 7" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Your road toward NCLC 7" })).toBeVisible();
     await expect(page.getByRole("link", { name: "Take the initial test" }).first()).toHaveAttribute("href", "/start");
     await expect(page.locator("audio[controls]")).toBeVisible();
     await expect(page.getByText("NCLC 7 starts at 453 in reading.")).toBeVisible();
     await page.getByText("Is my result official?").click();
     await expect(page.getByText("nobody can promise you one")).toBeVisible();
   });
+});
+
+test("the course is described as it is: written with AI help, not yet read by a teacher", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#course")).toContainText("written and cross-checked with AI assistance, and no French teacher has reviewed it yet");
+  expect(await page.locator("body").innerText()).not.toMatch(/to NCLC 7/);
+});
+
+test("the sample question keeps the focus on the answer that was chosen", async ({ page }) => {
+  await page.goto("/");
+  const option = page.getByRole("group").filter({ has: page.locator(".sample-option") }).getByRole("button").first();
+  await expect(async () => {
+    await option.click();
+    await expect(option).toHaveAttribute("aria-disabled", "true", { timeout: 500 });
+  }).toPass();
+  await expect(option).toBeFocused();
+});
+
+test("the first stop on a page leads past the menu", async ({ page }) => {
+  await page.goto("/pricing");
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Skip to the content" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("main")).toBeFocused();
 });

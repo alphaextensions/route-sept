@@ -1,0 +1,406 @@
+{
+  "id": "m09-l3",
+  "minutes": 30,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "Read between the words",
+      "body": [
+        "Harder questions often ask for something nobody says: «Que comprend-on ?», «Que laisse entendre la femme ?». You have to conclude it, as you do in your own language when a friend says “I'll take my umbrella”.",
+        "Use three kinds of clue. Facts: if this is true, what else must be true? Small words: «encore», «enfin», «même», «ne… plus» carry a hidden story. Contrast: when what happened differs from what was expected, the speaker's feeling is in the gap.",
+        "Then test your conclusion. Say: “I believe this because I heard…” and name the words. If you can name them, it is an inference. If you can't, it is a guess."
+      ],
+      "examples": [
+        {
+          "fr": "Il ne prend plus l'avion.",
+          "en": "He doesn't fly any more.",
+          "note": "Hidden: he used to fly"
+        },
+        {
+          "fr": "Le chauffage marche enfin.",
+          "en": "The heating is working at last.",
+          "note": "Hidden: it had been broken for a while"
+        },
+        {
+          "fr": "On devait être vingt. Quinze chaises sont restées vides.",
+          "en": "There were supposed to be twenty of us. Fifteen chairs stayed empty.",
+          "note": "Contrast: few people came"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "What does each sentence tell you without saying it?",
+      "pairs": [
+        {
+          "left": "Elle est enfin arrivée.",
+          "right": "We had been waiting for her."
+        },
+        {
+          "left": "Elle est encore en retard.",
+          "right": "It is not the first time."
+        },
+        {
+          "left": "Elle ne mange plus de viande.",
+          "right": "She used to eat it."
+        },
+        {
+          "left": "Même elle a réussi l'examen.",
+          "right": "Nobody expected that of her."
+        },
+        {
+          "left": "Elle a failli tomber.",
+          "right": "In the end, she stayed on her feet."
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "What must be true about Simon?",
+      "context": "Depuis que Simon a vendu sa voiture, il arrive à l'heure.",
+      "options": [
+        "He used to be late.",
+        "He has moved closer to work.",
+        "He has stopped working.",
+        "His car was too old."
+      ],
+      "answer": 0,
+      "why": "«Depuis que… il arrive à l'heure» marks a change, so before the sale he did not arrive on time. A move or an old car is possible, but no word in the sentence supports it."
+    },
+    {
+      "id": "l1",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Quand je commence, il fait encore nuit et les rues sont à moi. L'hiver, ma journée dépend entièrement du ciel : s'il en tombe vingt centimètres, le téléphone sonne à deux heures du matin, et il faut que les voitures puissent circuler avant sept heures. Les gens me font signe quand je passe, sauf ceux dont je viens de bloquer l'entrée avec un beau mur blanc ! L'été, je conduis d'autres camions, mais je m'ennuie un peu."
+        }
+      ],
+      "question": "Quel est le métier de cette femme ?",
+      "options": [
+        "Elle déneige les rues.",
+        "Elle conduit un autobus.",
+        "Elle livre des journaux.",
+        "Elle répare des voitures."
+      ],
+      "answer": 0,
+      "why": "She never names snow, but the facts point to it: winter work that «dépend du ciel», «vingt centimètres», and «un beau mur blanc» left in front of the driveways. «D'autres camions» shows that she drives one in winter too."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "When the words smile and the facts don't",
+      "body": [
+        "Irony says the opposite of what it means. The sign is a clash: a very positive word next to a bad fact. «Le train a trois heures de retard. Quelle chance !» Trust the fact, not the compliment. A device voice reads irony flatly, so the clash is your best clue. People may also stretch the word or pause before it.",
+        "French also softens criticism. «Ce n'est pas donné» means it is expensive. «On ne peut pas dire que ce soit réussi» means it is a failure. «Ce n'est pas l'idéal» usually means there is a problem.",
+        "Listen for hidden reproach too. «Tu aurais pu m'appeler» is usually not about ability: you didn't call, and I mind. Listen for «tu aurais pu», «vous auriez pu» or «tu aurais dû» with an infinitive."
+      ],
+      "examples": [
+        {
+          "fr": "Trois heures d'attente, bravo l'organisation !",
+          "en": "A three-hour wait, great organization.",
+          "note": "Irony: the organization was bad"
+        },
+        {
+          "fr": "Il est joli, ce manteau, mais il n'est pas donné.",
+          "en": "That's a nice coat, but it isn't cheap.",
+          "note": "Softened: it is expensive"
+        },
+        {
+          "fr": "Vous auriez pu nous avertir.",
+          "en": "You could have warned us.",
+          "note": "Reproach: you didn't"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "What does the woman mean by «Du beau travail !»?",
+      "context": "— Le technicien est passé ? — Oui, avec trois heures de retard, et le lave-vaisselle fuit toujours. Du beau travail !",
+      "options": [
+        "The repair was badly done.",
+        "The repair was slow but good.",
+        "The job was too big for one person.",
+        "The technician was very polite."
+      ],
+      "answer": 0,
+      "why": "The praise clashes with the facts: he came «avec trois heures de retard» and the machine «fuit toujours» (still leaks). The facts win, so the compliment is ironic."
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Complete the reproach with the past participle of «pouvoir».",
+      "sentence": "Tu aurais ___ me prévenir, je t'ai attendu une heure !",
+      "answers": [
+        "pu"
+      ],
+      "why": "«Tu aurais pu» + infinitive is a reproach: the person did not give any warning. The past participle of «pouvoir» is «pu»."
+    },
+    {
+      "id": "l2",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Alors, ces vacances au chalet ?"
+        },
+        {
+          "voice": "F",
+          "text": "Magnifiques ! Le site promettait une vue sur le lac. En montant sur une chaise, effectivement, on voyait un peu d'eau."
+        },
+        {
+          "voice": "M",
+          "text": "Et le calme ?"
+        },
+        {
+          "voice": "F",
+          "text": "Ah, le calme… Les voisins refaisaient leur terrasse. Dès six heures, un vrai concert ! Et quand j'ai appelé le propriétaire, il m'a répondu que les ouvriers étaient très gentils. Me voilà rassurée !"
+        },
+        {
+          "voice": "M",
+          "text": "Tu y retourneras l'an prochain ?"
+        },
+        {
+          "voice": "F",
+          "text": "Bien sûr. Le jour où on me paiera pour y aller."
+        }
+      ],
+      "question": "Que pense la femme de ses vacances ?",
+      "options": [
+        "Elles l'ont beaucoup déçue.",
+        "Elles l'ont bien reposée.",
+        "Elles lui ont coûté trop cher.",
+        "Elles l'ont agréablement surprise."
+      ],
+      "answer": 0,
+      "why": "«Magnifiques», «un vrai concert» and «me voilà rassurée» clash with the facts: almost no view, and noise from six in the morning. The last line means that she will never go back. She says nothing about the price she paid."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Build a softened criticism.",
+      "words": [
+        "On ne peut pas dire",
+        "que",
+        "le service",
+        "ait été",
+        "très rapide"
+      ],
+      "en": "You can't say the service was very fast.",
+      "why": "«On ne peut pas dire que» takes the subjunctive: «ait été». It is a polite way to say that the service was slow."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "Conclude, but not too much",
+      "body": [
+        "An inference is a small step from the words, not a jump. Wrong options in these questions often jump: they are possible in real life, but the recording does not support them.",
+        "Watch for three jumps. Too strong: the speaker is annoyed, and the option says she is going to resign. Too personal: it is what you would feel in her place. Too literal: it takes an ironic sentence at its word.",
+        "Between two options, choose the one that needs fewer extra ideas. If you have to add “maybe because…”, leave it."
+      ]
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "What can you conclude about this man?",
+      "context": "J'ai relu le contrat trois fois et, avant de signer, j'ai quand même appelé ma sœur, qui est avocate.",
+      "options": [
+        "He was cautious before he signed.",
+        "He regrets having signed.",
+        "He signed against his sister's advice.",
+        "He found an error in the contract."
+      ],
+      "answer": 0,
+      "why": "Reading a contract «trois fois» and still calling a lawyer shows caution, a small step from the words. Regret, bad advice or an error would each need a fact that he does not give."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "The speaker means “he didn't even say thank you”. Complete with one small word.",
+      "sentence": "Je l'ai aidé tout l'après-midi, et il ne m'a même ___ dit merci !",
+      "answers": [
+        "pas"
+      ],
+      "why": "«Ne… même pas» means “not even”. It shows the gap between what was expected and what happened, so it carries disappointment."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen for what almost happened, then write the sentence.",
+      "text": "Heureusement que tu étais là, sinon j'abandonnais.",
+      "en": "It's a good thing you were there, otherwise I would have given up."
+    },
+    {
+      "id": "l3",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Tu as vu ? Ils ont choisi Véronique pour diriger l'agence de Halifax."
+        },
+        {
+          "voice": "F",
+          "text": "Oui, je l'ai appris ce matin, en même temps que tout le monde. Pourtant, en mars, mon directeur m'avait conseillé de commencer à chercher un logement là-bas."
+        },
+        {
+          "voice": "M",
+          "text": "Ah… Et maintenant, qu'est-ce que tu vas faire ?"
+        },
+        {
+          "voice": "F",
+          "text": "Mon travail, comme d'habitude. Véronique est compétente, je n'ai rien contre elle. Mais disons que j'ai passé l'heure du midi à mettre à jour mon CV."
+        }
+      ],
+      "question": "Que comprend-on au sujet de la femme ?",
+      "options": [
+        "Elle pensait obtenir le poste.",
+        "Elle a refusé le poste.",
+        "Elle juge Véronique incapable.",
+        "Elle a déjà déménagé à Halifax."
+      ],
+      "answer": 0,
+      "why": "Her director told her to look for housing in Halifax, so she expected the job. «Pourtant» marks the contrast with what happened, and updating her CV shows her disappointment. She calls Véronique «compétente»."
+    },
+    {
+      "id": "l4",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "La dernière épicerie du village fermera ses portes samedi, après quarante ans. Toute la semaine, les habitants sont venus saluer Rosa, la propriétaire."
+        },
+        {
+          "voice": "F",
+          "text": "C'est touchant, vraiment. J'ai reçu des fleurs, des cartes, même un gâteau. Il y a des gens qui m'ont embrassée et que je n'avais pas vus depuis l'ouverture du supermarché, sur la grande route. Ils m'ont dit que mon épicerie allait beaucoup leur manquer. Je leur ai souri. Que voulez-vous que je leur réponde ?"
+        }
+      ],
+      "question": "Que laisse entendre Rosa ?",
+      "options": [
+        "Des clients l'ont quittée pour le supermarché.",
+        "Elle va travailler au supermarché.",
+        "Ses clients ne lui ont rien offert.",
+        "Elle espère rouvrir son épicerie."
+      ],
+      "answer": 0,
+      "why": "She had not seen these people «depuis l'ouverture du supermarché»: they went to shop there. That is why «allait beaucoup leur manquer» sounds strange to her, and why she only smiled. She did receive presents: «des fleurs, des cartes, même un gâteau»."
+    },
+    {
+      "id": "l5",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Léa, vous avez vu ce nouveau spectacle hier soir. Alors ?"
+        },
+        {
+          "voice": "F",
+          "text": "Les décors sont splendides, les costumes aussi, on a visiblement dépensé sans compter. Les comédiens connaissent leur texte, ce qui est la moindre des choses. Quant à l'histoire… Eh bien, j'ai eu tout le temps d'admirer les décors."
+        },
+        {
+          "voice": "M",
+          "text": "Vous êtes sévère !"
+        },
+        {
+          "voice": "F",
+          "text": "Pas du tout. Autour de moi, plusieurs spectateurs avaient l'air très reposés à la fin. Il reste des places pour toute la semaine, et cela ne m'étonne pas."
+        }
+      ],
+      "question": "Que reproche Léa au spectacle ?",
+      "options": [
+        "Son histoire est ennuyeuse.",
+        "Ses décors sont ordinaires.",
+        "Ses comédiens oublient leur texte.",
+        "Ses billets sont trop chers."
+      ],
+      "answer": 0,
+      "why": "If she had «tout le temps d'admirer les décors», the story did not hold her attention, and the «très reposés» spectators had probably slept. The sets are «splendides» and the actors know their lines."
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "Tu aurais pu me prévenir.",
+      "en": "You could have let me know.",
+      "also": [
+        "Vous auriez pu me prévenir.",
+        "Tu aurais pu m'avertir.",
+        "Vous auriez pu m'avertir.",
+        "Tu aurais pu me le dire.",
+        "Vous auriez pu me le dire."
+      ]
+    },
+    {
+      "fr": "Il ne m'a même pas dit merci.",
+      "en": "He didn't even thank me.",
+      "also": [
+        "Il ne m'a même pas remercié.",
+        "Il ne m'a même pas remerciée."
+      ]
+    },
+    {
+      "fr": "Ce n'est pas donné.",
+      "en": "It isn't cheap.",
+      "also": [
+        "C'est pas donné.",
+        "Ce n'est pas bon marché."
+      ]
+    },
+    {
+      "fr": "C'est la moindre des choses.",
+      "en": "It's the least one can do."
+    },
+    {
+      "fr": "J'ai failli abandonner.",
+      "en": "I almost gave up.",
+      "also": [
+        "J'ai presque abandonné."
+      ]
+    },
+    {
+      "fr": "On ne peut pas dire que ce soit réussi.",
+      "en": "You can't say it's a success.",
+      "also": [
+        "On ne peut pas dire que c'est réussi.",
+        "On ne peut pas dire que ce soit une réussite.",
+        "On ne peut pas dire que ce soit un succès."
+      ]
+    },
+    {
+      "fr": "Heureusement que tu étais là.",
+      "en": "It's a good thing you were there.",
+      "also": [
+        "Heureusement que vous étiez là.",
+        "Heureusement, tu étais là.",
+        "Heureusement, vous étiez là."
+      ]
+    },
+    {
+      "fr": "Elle a laissé entendre qu'elle allait partir.",
+      "en": "She hinted that she was going to leave.",
+      "also": [
+        "Elle a laissé entendre qu'elle partirait."
+      ]
+    },
+    {
+      "fr": "Cela ne m'étonne pas.",
+      "en": "That doesn't surprise me.",
+      "also": [
+        "Ça ne m'étonne pas.",
+        "Cela ne me surprend pas.",
+        "Ça ne me surprend pas."
+      ]
+    },
+    {
+      "fr": "Que voulez-vous que je vous dise ?",
+      "en": "What do you want me to say?",
+      "also": [
+        "Qu'est-ce que vous voulez que je vous dise ?",
+        "Que veux-tu que je te dise ?",
+        "Qu'est-ce que tu veux que je te dise ?"
+      ]
+    }
+  ]
+}

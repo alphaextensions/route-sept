@@ -1,0 +1,174 @@
+{
+  "id": "m04-check",
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "lesson": "m04-l1",
+      "prompt": "Choose the right verb.",
+      "context": "Nous … tranquillement quand l'alarme a sonné.",
+      "options": [
+        "dînions",
+        "avons dîné",
+        "dînerons",
+        "sommes dînés"
+      ],
+      "answer": 0,
+      "why": "The meal was in progress when the alarm cut in: backdrop, so the imparfait «dînions». The event is «a sonné»."
+    },
+    {
+      "id": "q2",
+      "type": "gap",
+      "lesson": "m04-l1",
+      "prompt": "Put the verb in the right past tense.",
+      "sentence": "L'été dernier, elle ___ (passer) trois semaines à Moncton, puis elle est rentrée chez elle.",
+      "answers": [
+        "a passé"
+      ],
+      "why": "«Trois semaines» counts the whole period and «puis» leads to the next event, so the passé composé. With an object, «passer» takes «avoir»: «a passé»."
+    },
+    {
+      "id": "q3",
+      "type": "read",
+      "lesson": "m04-l1",
+      "kind": "Blog post",
+      "text": "Dimanche, je suis allée à la patinoire avec mon fils. Il y avait beaucoup de monde et la glace était en mauvais état. Nous avons patiné dix minutes, puis il est tombé. Il pleurait, mais il n'avait rien de grave. Nous avons pris un chocolat chaud et nous sommes rentrés en métro. La prochaine fois, nous irons le matin.",
+      "question": "Qu'ont-ils fait après la chute de l'enfant ?",
+      "options": [
+        "Ils ont bu quelque chose, puis ils sont partis.",
+        "Ils ont encore patiné pendant dix minutes.",
+        "Ils sont allés chez le médecin en métro.",
+        "Ils ont attendu qu'il y ait moins de monde."
+      ],
+      "answer": 0,
+      "why": "After «il est tombé», the next events in the passé composé are «nous avons pris un chocolat chaud» and «nous sommes rentrés». The ten minutes on the ice came before the fall."
+    },
+    {
+      "id": "q4",
+      "type": "choice",
+      "lesson": "m04-l2",
+      "prompt": "What does this sentence tell you?",
+      "context": "Quand la réunion a commencé, Omar avait déjà distribué les documents.",
+      "options": [
+        "Omar gave out the documents before the meeting.",
+        "Omar gave out the documents after the meeting started.",
+        "Omar was giving out the documents as the meeting started.",
+        "Omar was planning to give out the documents later."
+      ],
+      "answer": 0,
+      "why": "«Avait déjà distribué» is the plus-que-parfait: it comes before «a commencé», so the documents were already given out."
+    },
+    {
+      "id": "q5",
+      "type": "gap",
+      "lesson": "m04-l2",
+      "prompt": "Put the verb in the right past tense.",
+      "sentence": "Quand j'ai sonné chez mes cousins, un voisin m'a dit qu'ils ___ (partir) la veille.",
+      "answers": [
+        "étaient partis"
+      ],
+      "why": "«La veille» puts the departure before the conversation: plus-que-parfait. «Partir» takes «être» and agrees with «ils»: «étaient partis»."
+    },
+    {
+      "id": "q6",
+      "type": "dictation",
+      "lesson": "m04-l2",
+      "prompt": "Listen and type the sentence.",
+      "text": "Elle avait déjà mangé quand nous avons téléphoné.",
+      "en": "She had already eaten when we phoned."
+    },
+    {
+      "id": "q7",
+      "type": "gap",
+      "lesson": "m04-l3",
+      "prompt": "Replace the words in the question with a pronoun.",
+      "sentence": "— Tu as expliqué le problème à tes collègues ? — Oui, je ___ ai tout expliqué.",
+      "answers": [
+        "leur"
+      ],
+      "why": "It is «expliquer quelque chose à quelqu'un». «À» and several people gives «leur»."
+    },
+    {
+      "id": "q8",
+      "type": "choice",
+      "lesson": "m04-l3",
+      "prompt": "Choose the correct answer to the question.",
+      "context": "Vous voulez des pommes ?",
+      "options": [
+        "Oui, j'en voudrais trois.",
+        "Oui, je voudrais trois.",
+        "Oui, je les voudrais trois.",
+        "Oui, j'y voudrais trois."
+      ],
+      "answer": 0,
+      "why": "«Des pommes» with a number is replaced by «en», and the number stays at the end: «j'en voudrais trois»."
+    },
+    {
+      "id": "q9",
+      "type": "listen",
+      "lesson": "m04-l3",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Tu as prêté ton vélo à Karine ?"
+        },
+        {
+          "voice": "F",
+          "text": "Non, je l'ai prêté à son frère. Il en a besoin pour aller au travail, parce que sa voiture est au garage. Je lui ai demandé de me le rendre samedi."
+        }
+      ],
+      "question": "Pourquoi la femme a-t-elle prêté son vélo ?",
+      "options": [
+        "Le frère de Karine n'a pas sa voiture.",
+        "Karine doit aller au travail samedi.",
+        "Le vélo de Karine est en réparation.",
+        "Karine n'a plus besoin de sa voiture."
+      ],
+      "answer": 0,
+      "why": "She lent it «à son frère», Karine's brother: «il en a besoin pour aller au travail, parce que sa voiture est au garage». «En» stands for the bike."
+    },
+    {
+      "id": "q10",
+      "type": "gap",
+      "lesson": "m04-l4",
+      "prompt": "Complete with «qui», «que», «dont» or «où».",
+      "sentence": "La personne ___ m'a répondu au téléphone était très patiente.",
+      "answers": [
+        "qui"
+      ],
+      "why": "After the gap come «m'» and the verb «a répondu», with no subject. The subject is missing, so «qui»."
+    },
+    {
+      "id": "q11",
+      "type": "choice",
+      "lesson": "m04-l4",
+      "prompt": "Choose the word that completes the sentence.",
+      "context": "Elle a obtenu un résultat … elle est très fière.",
+      "options": [
+        "dont",
+        "qu'",
+        "qui",
+        "où"
+      ],
+      "answer": 0,
+      "why": "It is «être fier de»: «elle est fière de ce résultat». The «de» calls for «dont»."
+    },
+    {
+      "id": "q12",
+      "type": "order",
+      "lesson": "m04-l4",
+      "prompt": "Build the sentence. It starts with the capital letter.",
+      "words": [
+        "C'est",
+        "une expérience",
+        "dont",
+        "je",
+        "me souviendrai longtemps"
+      ],
+      "en": "It is an experience I will remember for a long time.",
+      "why": "It is «se souvenir de», so «dont», placed right after «une expérience»."
+    }
+  ],
+  "phrases": []
+}

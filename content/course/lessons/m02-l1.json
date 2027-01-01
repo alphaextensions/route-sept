@@ -1,0 +1,370 @@
+{
+  "id": "m02-l1",
+  "minutes": 25,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "Three questions: who, where, why",
+      "body": [
+        "An announcement is short, and in the exam you hear it once. You don't need every word. You need three answers: who is speaking, where you are, and why they are speaking.",
+        "The first words often give you the place. «Chers clients» means a shop. «Les passagers du vol» means an airport. «Chers voyageurs» means a station, a train or a bus. If the opening is neutral, such as «Mesdames et messieurs», wait for two words from the same world: «caisse» and «rayon», or «quai» and «voie».",
+        "Use the same routine each time. If the choices are printed, look at them before the recording. Listen for the place words. Then wait for the main verb, which gives the reason. The question comes at the end, after the recording. If you miss a word, let it go and keep listening."
+      ],
+      "examples": [
+        {
+          "fr": "Chers clients, notre magasin ferme dans dix minutes.",
+          "en": "Dear customers, our store closes in ten minutes.",
+          "note": "Who: the store. Where: in the store. Why: it is closing."
+        },
+        {
+          "fr": "Le train en provenance de Montréal entre en gare, quai numéro trois.",
+          "en": "The train from Montréal is arriving at platform three.",
+          "note": "«gare» and «quai» give the place."
+        },
+        {
+          "fr": "Les passagers du vol pour Halifax sont priés de se présenter à la porte huit.",
+          "en": "Passengers for the Halifax flight are asked to go to gate eight.",
+          "note": "«vol» and «porte» give the place."
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Where would you hear each announcement?",
+      "pairs": [
+        {
+          "left": "Le prochain arrêt est le dernier de la ligne.",
+          "right": "On a bus"
+        },
+        {
+          "left": "L'embarquement commence à la porte douze.",
+          "right": "At an airport"
+        },
+        {
+          "left": "Profitez de nos prix au rayon boulangerie.",
+          "right": "In a supermarket"
+        },
+        {
+          "left": "Les visites aux malades se terminent à vingt heures.",
+          "right": "In a hospital"
+        },
+        {
+          "left": "Les livres empruntés doivent être rendus à l'accueil.",
+          "right": "In a library"
+        },
+        {
+          "left": "Le film commencera dans cinq minutes, salle trois.",
+          "right": "At a movie theatre"
+        }
+      ]
+    },
+    {
+      "id": "l1",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Chers clients, il est vingt heures quarante-cinq. Nous fermons dans quinze minutes. Merci de passer à la caisse avec vos derniers articles. Les caisses libre-service se trouvent à côté du rayon des fruits et légumes."
+        }
+      ],
+      "question": "Où entend-on cette annonce ?",
+      "options": [
+        "Dans un supermarché.",
+        "Dans un magasin de vêtements.",
+        "Sur un marché en plein air.",
+        "Dans une pharmacie."
+      ],
+      "answer": 0,
+      "why": "«Le rayon des fruits et légumes» and «les caisses libre-service» belong together in a supermarket. A clothing store or a pharmacy has a «caisse» too, and a market sells fruit, but only the supermarket fits all the words."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "The verb gives the reason",
+      "body": [
+        "Once you know the place, listen for what the speaker is doing. Announcements use a small set of formulas, and each one tells you the purpose.",
+        "«Nous vous informons que» gives news. «Nous vous rappelons que» repeats a rule or a date. «Nous vous invitons à» suggests an action. «Vous êtes priés de» is a polite order. «Nous nous excusons» means that something went wrong.",
+        "The cause often comes after «en raison de» or «à cause de». The cause is not the message. In «En raison de la neige, le vol est annulé», the news is the cancelled flight, not the snow."
+      ],
+      "examples": [
+        {
+          "fr": "Nous vous rappelons qu'il est interdit de fumer.",
+          "en": "We remind you that smoking is not allowed.",
+          "note": "Purpose: a rule."
+        },
+        {
+          "fr": "Les visiteurs sont priés de laisser leur manteau au vestiaire.",
+          "en": "Visitors are asked to leave their coats in the cloakroom.",
+          "note": "Purpose: a polite order."
+        },
+        {
+          "fr": "En raison de travaux, l'entrée principale est fermée.",
+          "en": "Because of construction work, the main entrance is closed.",
+          "note": "Cause first, news second."
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "What is the speaker doing?",
+      "context": "Nous vous rappelons que les billets doivent être achetés avant de monter à bord.",
+      "options": [
+        "Reminding people of a rule",
+        "Apologizing for a problem",
+        "Inviting people to an event",
+        "Announcing a new price"
+      ],
+      "answer": 0,
+      "why": "«Nous vous rappelons que» introduces something people should already know. Here it is the rule about buying the ticket first."
+    },
+    {
+      "id": "l2",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Mesdames et messieurs, votre attention, s'il vous plaît. Le train à destination d'Ottawa, prévu à seize heures dix, partira avec quarante minutes de retard en raison d'un problème technique. Les voyageurs sont priés d'attendre dans la salle B. Nous nous excusons de ce contretemps."
+        }
+      ],
+      "question": "Quel est le but de cette annonce ?",
+      "options": [
+        "Annoncer un retard.",
+        "Annuler un départ.",
+        "Changer la destination d'un train.",
+        "Vendre des billets pour Ottawa."
+      ],
+      "answer": 0,
+      "why": "The news is «partira avec quarante minutes de retard». The train still leaves, so nothing is cancelled, and «un problème technique» is only the cause."
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Complete the announcement with the word that introduces the cause.",
+      "sentence": "En ___ d'une panne d'électricité, tous les vols du soir sont annulés.",
+      "answers": [
+        "raison"
+      ],
+      "why": "«En raison de» means «because of» and is common in announcements. What follows is the cause, and the news comes after the comma."
+    },
+    {
+      "id": "l3",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Bonjour à tous. Avant de commencer la visite, je vous demande d'éteindre vos téléphones et de rester avec le groupe. Les photos sont permises, mais sans flash, car la lumière abîme les tableaux. Nous commençons par la salle des peintres canadiens."
+        }
+      ],
+      "question": "Qui parle ?",
+      "options": [
+        "Une guide de musée.",
+        "Une peintre canadienne.",
+        "Une photographe.",
+        "Une vendeuse de téléphones."
+      ],
+      "answer": 0,
+      "why": "«La visite», «le groupe» and «les tableaux» show a guide in a museum. She mentions phones, photos and painters, but her role is to lead the visit."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "Beware of the word you heard",
+      "body": [
+        "Wrong answers often contain a word from the recording. It feels right because you recognize it. The right answer often says the same thing in other words.",
+        "So check the whole idea, not one word. Ask yourself: did the speaker say this about this thing? If the recording says that the Halifax flight is late and the Toronto flight is on time, an option that says «Le vol pour Toronto est en retard» uses real words to make a false sentence.",
+        "When two options seem possible, go back to the three questions. Keep the option that fits who, where and why together."
+      ]
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "Read this announcement. Which sentence gives its message?",
+      "context": "Le restaurant du premier étage est fermé pour travaux. Vous pouvez manger au café, près de l'entrée principale.",
+      "options": [
+        "Il faut aller manger à un autre endroit.",
+        "Le restaurant est près de l'entrée.",
+        "Le café est fermé pour travaux.",
+        "On peut manger au premier étage."
+      ],
+      "answer": 0,
+      "why": "The restaurant is closed and «Vous pouvez manger au café», so people must go somewhere else. The other options reuse words from the text but put them together in the wrong way."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen, then write the sentence.",
+      "text": "Le magasin ferme ses portes dans quelques minutes.",
+      "en": "The store closes its doors in a few minutes."
+    },
+    {
+      "id": "l4",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Bonjour, ici votre commandant. Nous arriverons à Winnipeg avec dix minutes d'avance. Sur place, il neige et il fait moins douze. Nous allons maintenant traverser une zone de turbulences. Merci de retourner à votre place et d'attacher votre ceinture."
+        }
+      ],
+      "question": "Que doivent faire les passagers maintenant ?",
+      "options": [
+        "S'asseoir et s'attacher.",
+        "Mettre leur manteau.",
+        "Préparer leurs bagages.",
+        "Choisir une autre place."
+      ],
+      "answer": 0,
+      "why": "The request comes after «Merci de»: «retourner à votre place» and «attacher votre ceinture». «S'asseoir et s'attacher» says the same thing in other words."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Put the apology in order.",
+      "words": [
+        "Nous",
+        "vous prions",
+        "de nous excuser",
+        "pour",
+        "ce retard"
+      ],
+      "en": "Please accept our apologies for this delay.",
+      "why": "The formula is «prier quelqu'un de» + infinitive: «Nous vous prions de nous excuser». Then «pour» gives what the apology is about."
+    },
+    {
+      "id": "d2",
+      "type": "dictation",
+      "prompt": "Listen, then write the sentence.",
+      "text": "Les passagers sont priés de rester assis.",
+      "en": "Passengers are asked to stay seated."
+    },
+    {
+      "id": "l5",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Chers visiteurs, en raison d'une panne de chauffage, la grande piscine est fermée aujourd'hui. Le petit bassin et le gymnase restent ouverts aux heures habituelles. Si vous avez déjà acheté un billet pour la grande piscine, présentez-vous à l'accueil : nous vous donnerons une nouvelle entrée, valable jusqu'à la fin du mois."
+        }
+      ],
+      "question": "Pourquoi fait-on cette annonce ?",
+      "options": [
+        "Pour signaler qu'une partie du centre est fermée.",
+        "Pour signaler que tout le centre est fermé.",
+        "Pour donner les nouveaux horaires du gymnase.",
+        "Pour vendre des billets à prix réduit."
+      ],
+      "answer": 0,
+      "why": "Only «la grande piscine est fermée»; the small pool and the gym «restent ouverts». The hours are «habituelles», so they have not changed."
+    },
+    {
+      "id": "l6",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Bonjour à toutes et à tous, ici la direction. Je vous rappelle que l'exercice d'évacuation aura lieu ce matin, à dix heures trente. Quand vous entendrez l'alarme, arrêtez votre travail, prenez l'escalier et rejoignez vos collègues dans le stationnement. N'utilisez pas l'ascenseur."
+        }
+      ],
+      "question": "À qui s'adresse cette annonce ?",
+      "options": [
+        "Aux employés d'une entreprise.",
+        "Aux pompiers du quartier.",
+        "Aux clients d'un stationnement.",
+        "Aux techniciens de l'ascenseur."
+      ],
+      "answer": 0,
+      "why": "«La direction», «arrêtez votre travail» and «vos collègues» show that a manager is speaking to staff. The parking lot is only the meeting point."
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "Votre attention, s'il vous plaît.",
+      "en": "Your attention, please."
+    },
+    {
+      "fr": "Nous vous informons que le vol est retardé.",
+      "en": "We inform you that the flight is delayed.",
+      "also": [
+        "Nous vous informons que le vol est en retard.",
+        "Nous vous informons que le vol a du retard."
+      ]
+    },
+    {
+      "fr": "Nous vous rappelons que le magasin ferme à vingt et une heures.",
+      "en": "We remind you that the store closes at nine p.m.",
+      "also": [
+        "Nous vous rappelons que le magasin ferme à neuf heures du soir.",
+        "Nous vous rappelons que le magasin ferme à 21 heures.",
+        "Nous vous rappelons que le magasin ferme à 21 h."
+      ]
+    },
+    {
+      "fr": "Les voyageurs sont priés de patienter.",
+      "en": "Travellers are asked to wait.",
+      "also": [
+        "Les voyageurs sont priés d'attendre.",
+        "Les passagers sont priés de patienter.",
+        "Les passagers sont priés d'attendre.",
+        "On demande aux voyageurs de patienter.",
+        "On demande aux voyageurs d'attendre."
+      ]
+    },
+    {
+      "fr": "en raison d'un problème technique",
+      "en": "because of a technical problem",
+      "also": [
+        "à cause d'un problème technique"
+      ]
+    },
+    {
+      "fr": "Le train partira avec vingt minutes de retard.",
+      "en": "The train will leave twenty minutes late.",
+      "also": [
+        "Le train va partir avec vingt minutes de retard.",
+        "Le train partira avec 20 minutes de retard."
+      ]
+    },
+    {
+      "fr": "Merci de passer à la caisse.",
+      "en": "Please go to the checkout.",
+      "also": [
+        "Veuillez passer à la caisse.",
+        "Passez à la caisse, s'il vous plaît.",
+        "Veuillez vous rendre à la caisse.",
+        "Merci de vous rendre à la caisse."
+      ]
+    },
+    {
+      "fr": "Présentez-vous à l'accueil.",
+      "en": "Go to the front desk.",
+      "also": [
+        "Rendez-vous à l'accueil.",
+        "Allez à l'accueil.",
+        "Présentez-vous à la réception.",
+        "Allez à la réception.",
+        "Veuillez vous présenter à l'accueil."
+      ]
+    },
+    {
+      "fr": "aux heures habituelles",
+      "en": "at the usual times",
+      "also": [
+        "aux horaires habituels"
+      ]
+    },
+    {
+      "fr": "Nous nous excusons de ce contretemps.",
+      "en": "We apologize for the inconvenience.",
+      "also": [
+        "Nous nous excusons pour ce contretemps.",
+        "Nous vous prions de nous excuser pour ce contretemps.",
+        "Nous vous prions de nous excuser de ce contretemps.",
+        "Nous sommes désolés de ce contretemps.",
+        "Nous sommes désolés pour ce contretemps.",
+        "Veuillez nous excuser pour ce contretemps."
+      ]
+    }
+  ]
+}

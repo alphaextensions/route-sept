@@ -1,0 +1,159 @@
+{
+  "id": "m01-l1",
+  "minutes": 25,
+  "steps": [
+    {
+      "id": "e1", "type": "explain", "title": "Four papers, two families",
+      "body": [
+        "TCF Canada has four papers. In two of them you understand French: you listen or read, then choose an answer. In the other two you produce French: you write or speak.",
+        "The French names look alike, so read them in two halves. The first word gives the family: «compréhension» means you understand, «expression» means you produce. The second word gives the channel: «orale» is sound, «écrite» is text.",
+        "Two halves, one paper. Use this each time you meet a name, and you won't mix up «compréhension orale» and «expression orale»."
+      ],
+      "examples": [
+        { "fr": "la compréhension orale", "en": "listening", "note": "understand + sound" },
+        { "fr": "la compréhension écrite", "en": "reading", "note": "understand + text" },
+        { "fr": "l'expression écrite", "en": "writing", "note": "produce + text" },
+        { "fr": "l'expression orale", "en": "speaking", "note": "produce + sound" }
+      ]
+    },
+    {
+      "id": "m1", "type": "match", "prompt": "Match each paper to what a candidate does in it.",
+      "pairs": [
+        { "left": "La compréhension orale", "right": "J'écoute et je choisis une réponse." },
+        { "left": "La compréhension écrite", "right": "Je lis et je choisis une réponse." },
+        { "left": "L'expression écrite", "right": "Je rédige trois textes." },
+        { "left": "L'expression orale", "right": "Je parle avec un examinateur." }
+      ]
+    },
+    {
+      "id": "c1", "type": "choice", "prompt": "Which paper is this candidate talking about?",
+      "context": "Je cherche le passage utile, je le relis lentement, puis je choisis une réponse parmi quatre.",
+      "options": ["La compréhension écrite", "La compréhension orale", "L'expression écrite", "L'expression orale"],
+      "answer": 0,
+      "why": "«Je le relis» shows that there is a text, and «je choisis une réponse» shows that you understand rather than produce. In the listening paper you cannot go back."
+    },
+    {
+      "id": "e2", "type": "explain", "title": "Listening and reading: who controls the clock?",
+      "body": [
+        "Both papers have 39 questions with four options and one right answer. In both, the questions get harder as you go, and the harder ones count for more.",
+        "The difference is the clock. Listening lasts 35 minutes and each recording is played once, so the recording sets your pace. Your job is to choose, let go and be ready for the next one.",
+        "Reading lasts 60 minutes and you set the pace. A good plan is to go quickly through the short, easy texts and keep time for the long ones at the end.",
+        "Our advice for both papers: give every question an answer. A blank can't earn anything, and a wrong answer costs nothing."
+      ],
+      "examples": [
+        { "fr": "Chaque enregistrement est diffusé une seule fois.", "en": "Each recording is played only once." },
+        { "fr": "Je passe à la question suivante.", "en": "I move on to the next question." }
+      ]
+    },
+    {
+      "id": "g1", "type": "gap", "prompt": "Complete the rule of the listening paper.",
+      "sentence": "Écoutez bien : vous entendrez chaque enregistrement une seule ___.",
+      "answers": ["fois"], "hint": "The word for 'time' when you count: once, twice…",
+      "why": "«Une fois» counts how many times something happens. «Temps» is time as a quantity: «je n'ai pas le temps»."
+    },
+    {
+      "id": "c2", "type": "choice", "prompt": "What is Amina's best move?",
+      "context": "Pendant l'épreuve de compréhension orale, Amina n'a pas compris l'enregistrement numéro douze. Le numéro treize va commencer.",
+      "options": [
+        "Elle choisit la réponse la plus probable et se prépare pour la suite.",
+        "Elle demande à écouter encore une fois l'enregistrement numéro douze.",
+        "Elle continue de réfléchir au numéro douze pendant le numéro treize.",
+        "Elle laisse le numéro douze sans réponse et ferme les yeux un moment."
+      ],
+      "answer": 0,
+      "why": "The recording is played once, so number twelve is over. «Se prépare pour la suite» protects number thirteen; thinking back could cost her two questions instead of one."
+    },
+    {
+      "id": "d1", "type": "dictation", "prompt": "Listen and type the sentence. It says why you let a question go in the listening paper.",
+      "text": "Pendant l'écoute, je ne peux pas revenir en arrière.",
+      "en": "While I'm listening, I can't go back."
+    },
+    {
+      "id": "e3", "type": "explain", "title": "Writing and speaking: three tasks each",
+      "body": [
+        "Writing gives you 60 minutes for three texts: a message (60 to 120 words), an article or report of an experience (120 to 150 words), then a comparison of two opinions with your own view (120 to 180 words).",
+        "Speaking takes 12 minutes with an examiner. Task 1 is a guided interview about you, for about 2 minutes. In task 2 you ask the questions: 5 minutes 30, including 2 minutes to prepare. In task 3 you give and defend your view for 4 minutes 30. Tasks 1 and 3 have no preparation time.",
+        "Notice the same climb in both papers: first everyday life, then an exchange or a story, then an opinion. When you see a task, ask three things: who am I speaking or writing to, what do they need from me, and how long do I have? At the end of this lesson, you will try the first minute of speaking task 1."
+      ],
+      "examples": [
+        { "fr": "Présentez-vous.", "en": "Introduce yourself.", "note": "speaking, task 1" },
+        { "fr": "Posez-moi des questions sur cet emploi.", "en": "Ask me questions about this job.", "note": "speaking, task 2" },
+        { "fr": "Êtes-vous d'accord avec cette idée ?", "en": "Do you agree with this idea?", "note": "speaking, task 3" }
+      ]
+    },
+    {
+      "id": "m2", "type": "match", "prompt": "Match what you do to the task.",
+      "pairs": [
+        { "left": "Écrire un court message", "right": "Writing, task 1" },
+        { "left": "Raconter une expérience dans un article", "right": "Writing, task 2" },
+        { "left": "Comparer deux opinions par écrit", "right": "Writing, task 3" },
+        { "left": "Répondre à des questions sur sa vie", "right": "Speaking, task 1" },
+        { "left": "Poser des questions pour s'informer", "right": "Speaking, task 2" },
+        { "left": "Défendre son point de vue de vive voix", "right": "Speaking, task 3" }
+      ]
+    },
+    {
+      "id": "c3", "type": "choice", "prompt": "You hear or read this instruction. Which task is it?",
+      "context": "J'ai un appartement à louer à Halifax et vous cherchez un logement. Posez-moi des questions pour savoir si l'appartement vous convient.",
+      "options": ["Speaking, task 2", "Speaking, task 1", "Speaking, task 3", "Writing, task 1"],
+      "answer": 0,
+      "why": "«Posez-moi des questions» gives you the lead: you ask, the examiner answers. In task 1 it is the other way round, and in task 3 you defend an opinion."
+    },
+    {
+      "id": "g2", "type": "gap", "prompt": "Complete the sentence with the person you meet in the speaking paper.",
+      "sentence": "À l'oral, le candidat parle avec un ___ pendant douze minutes.",
+      "answers": ["examinateur"], "hint": "The French word for 'examiner'. Mind the ending.",
+      "why": "The examiner is «un examinateur» or «une examinatrice». Here «un» asks for the masculine form."
+    },
+    {
+      "id": "m3", "type": "match", "prompt": "Match each paper to its time and what you do with it.",
+      "pairs": [
+        { "left": "La compréhension orale", "right": "35 minutes pour 39 questions" },
+        { "left": "La compréhension écrite", "right": "60 minutes pour 39 questions" },
+        { "left": "L'expression écrite", "right": "60 minutes pour trois textes" },
+        { "left": "L'expression orale", "right": "12 minutes avec un examinateur" }
+      ]
+    },
+    {
+      "id": "o1", "type": "order", "prompt": "Put the words in order. It is a good thing to remember before both comprehension papers.",
+      "words": ["Vous", "n'avez", "pas", "besoin", "de", "tout comprendre"],
+      "en": "You don't need to understand everything.",
+      "why": "«Ne… pas» goes around the verb «avez», and «tout» comes before the infinitive: «tout comprendre»."
+    },
+    {
+      "id": "r1", "type": "read", "kind": "Email",
+      "text": "Salut Karim,\n\nÇa y est, j'ai passé le TCF Canada à Ottawa ! En lecture, j'ai même eu le temps de vérifier mes réponses. À l'écrit, j'ai terminé mes trois textes, mais je n'ai pas pu les relire. À l'oral, l'examinatrice était souriante et j'ai posé beaucoup de questions. Par contre, pendant l'écoute, je suis restée bloquée sur une question difficile et j'ai raté les trois suivantes. Si je repasse l'examen, c'est surtout là que je veux faire mieux.\n\nÀ bientôt,\nLucie",
+      "question": "Quelle épreuve Lucie veut-elle travailler en priorité ?",
+      "options": ["La compréhension orale", "La compréhension écrite", "L'expression écrite", "L'expression orale"],
+      "answer": 0,
+      "why": "«C'est surtout là que je veux faire mieux» points back to «pendant l'écoute», where she missed three questions. Writing had a small problem too, but «surtout» marks her priority."
+    },
+    {
+      "id": "s1", "type": "speak", "task": 1,
+      "prompt": "Présentez-vous. Dites-moi où vous habitez, ce que vous faites et pourquoi vous préparez le TCF Canada.",
+      "prepSeconds": 0, "seconds": 60,
+      "ideas": ["Your name and where you live", "Your work or studies", "Why you need the exam", "The paper that worries you most, or least"],
+      "checklist": [
+        "I said my name, where I live and what I do.",
+        "I gave a reason for taking the exam, with «parce que» or «pour».",
+        "I added at least one detail, such as a city, a job or a length of time.",
+        "I spoke for most of the minute, without a long silence.",
+        "Language: every sentence had one main verb, such as «je suis», «j'ai» or «j'habite».",
+        "Language: I used «depuis» with the present, as in «j'habite ici depuis deux ans»."
+      ],
+      "modelAnswer": "Bonjour, je m'appelle Daniel et j'habite à Calgary depuis deux ans. Je travaille comme cuisinier dans un restaurant du centre-ville. Je prépare le TCF Canada parce que je voudrais m'installer définitivement au Canada avec ma famille. Je parle français avec un collègue presque tous les jours, donc l'oral ne me fait pas trop peur. Par contre, j'écris rarement, et je dois encore m'entraîner pour l'expression écrite. J'étudie le soir, quand mes enfants dorment."
+    }
+  ],
+  "phrases": [
+    { "fr": "Je prépare le TCF Canada.", "en": "I'm preparing for TCF Canada.", "also": ["Je me prépare au TCF Canada.", "Je suis en train de préparer le TCF Canada."] },
+    { "fr": "Chaque enregistrement est diffusé une seule fois.", "en": "Each recording is played only once.", "also": ["Chaque enregistrement n'est diffusé qu'une fois.", "Chaque enregistrement n'est diffusé qu'une seule fois.", "Chaque enregistrement est diffusé seulement une fois."] },
+    { "fr": "Je passe à la question suivante.", "en": "I move on to the next question.", "also": ["Je passe à la prochaine question."] },
+    { "fr": "Vous n'avez pas besoin de tout comprendre.", "en": "You don't need to understand everything.", "also": ["Tu n'as pas besoin de tout comprendre.", "Il n'est pas nécessaire de tout comprendre."] },
+    { "fr": "Je choisis la réponse la plus probable.", "en": "I choose the most likely answer." },
+    { "fr": "J'ai eu le temps de vérifier mes réponses.", "en": "I had time to check my answers.", "also": ["J'ai eu du temps pour vérifier mes réponses."] },
+    { "fr": "Je bloque sur une question.", "en": "I'm stuck on a question.", "also": ["Je suis bloqué sur une question.", "Je suis bloquée sur une question."] },
+    { "fr": "J'habite à Calgary depuis deux ans.", "en": "I've been living in Calgary for two years.", "also": ["Je vis à Calgary depuis deux ans.", "J'habite Calgary depuis deux ans.", "Ça fait deux ans que j'habite à Calgary.", "Cela fait deux ans que j'habite à Calgary.", "Ça fait deux ans que je vis à Calgary."] },
+    { "fr": "L'oral ne me fait pas trop peur.", "en": "Speaking doesn't scare me too much.", "also": ["Je n'ai pas trop peur de l'oral."] },
+    { "fr": "Je dois encore m'entraîner.", "en": "I still need to practise.", "also": ["J'ai encore besoin de m'entraîner.", "Il faut encore que je m'entraîne.", "Je dois encore pratiquer.", "J'ai encore besoin de pratiquer."] }
+  ]
+}

@@ -1,0 +1,311 @@
+{
+  "id": "m04-l4",
+  "minutes": 28,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "«qui» or «que»: look at what follows",
+      "body": [
+        "Short sentences are clear, but ten in a row sound flat. Linking two of them with a relative pronoun gives you a richer sentence: «J'ai une amie. Elle vit à Régina.» becomes «J'ai une amie qui vit à Régina.»",
+        "Don't choose between \"who\", \"which\" and \"that\". Look at the French words after the gap.",
+        "If a verb comes next, its subject is missing: use «qui». Little words such as «me», «lui», «ne» or «se» can stand before that verb. If a new subject comes next, such as «je», «nous» or «mes parents», and the verb lacks its object, use «que».",
+        "«Que» becomes «qu'» before a vowel: «le livre qu'elle lit». «Qui» never changes: «la dame qui arrive»."
+      ],
+      "examples": [
+        {
+          "fr": "C'est un quartier qui me plaît.",
+          "en": "It is a neighbourhood that I like.",
+          "note": "The verb «plaît» follows: «qui»."
+        },
+        {
+          "fr": "C'est un quartier que j'aime.",
+          "en": "It is a neighbourhood that I love.",
+          "note": "A subject, «j'», follows: «que»."
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Complete with «qui», «que», «dont» or «où».",
+      "sentence": "J'ai un collègue ___ parle quatre langues.",
+      "answers": [
+        "qui"
+      ],
+      "why": "A verb, «parle», comes right after the gap. It needs a subject, so «qui»."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "Complete with «qui», «que», «dont» or «où».",
+      "sentence": "Le film ___ nous avons vu hier était trop long.",
+      "answers": [
+        "que"
+      ],
+      "why": "A new subject, «nous», follows, and «voir» lacks its object: we saw the film. So «que»."
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "Choose the word that completes the sentence.",
+      "context": "C'est le livre … il m'a prêté.",
+      "options": [
+        "qu'",
+        "qui",
+        "dont",
+        "où"
+      ],
+      "answer": 0,
+      "why": "«Il» is a new subject and «prêter» lacks its object, so «que» is needed. Before the vowel of «il», it becomes «qu'»."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Build the sentence. It starts with the capital letter.",
+      "words": [
+        "Le voisin",
+        "que",
+        "j'ai rencontré",
+        "hier",
+        "parle",
+        "trois langues"
+      ],
+      "en": "The neighbour I met yesterday speaks three languages.",
+      "why": "«Que j'ai rencontré hier» comes right after the noun it describes, «le voisin». Then the main verb «parle» follows."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "«dont» for «de», «où» for a place or a time",
+      "body": [
+        "Some verbs and expressions need «de»: «parler de», «avoir besoin de», «avoir envie de», «se souvenir de», «se servir de», «rêver de», «être fier de». With these, use «dont». It replaces «de» and the noun.",
+        "The test: put the short sentence back together. «J'ai besoin de ce document» has «de», so «le document dont j'ai besoin». «Je lis ce document» has no «de», so «le document que je lis».",
+        "Use «où» for the place where something happens, and also for the time when it happens: «la ville où je travaille», «le jour où je suis arrivé». English says \"the day when\", but French doesn't use «quand» here. But a place can also be a plain object: «la ville que j'ai visitée». You visit the city itself, with no «à» or «dans», so «que»."
+      ],
+      "examples": [
+        {
+          "fr": "C'est le sujet dont nous avons parlé.",
+          "en": "It is the subject we talked about.",
+          "note": "«parler de»"
+        },
+        {
+          "fr": "C'est un projet dont je suis fière.",
+          "en": "It is a project I am proud of.",
+          "note": "«être fier de»"
+        },
+        {
+          "fr": "L'année où j'ai déménagé, il a beaucoup neigé.",
+          "en": "The year I moved, it snowed a lot.",
+          "note": "a time: «où»"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Match each beginning with its ending.",
+      "pairs": [
+        {
+          "left": "Voici l'outil dont",
+          "right": "je me sers tous les jours."
+        },
+        {
+          "left": "Voici la ville où",
+          "right": "ma mère est née."
+        },
+        {
+          "left": "Voici la collègue qui",
+          "right": "m'a aidée à déménager."
+        },
+        {
+          "left": "Voici le logement que",
+          "right": "nous avons visité lundi."
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "Choose the word that completes the sentence.",
+      "context": "C'est exactement l'aide … nous avons besoin.",
+      "options": [
+        "dont",
+        "que",
+        "qui",
+        "où"
+      ],
+      "answer": 0,
+      "why": "It is «avoir besoin de»: the «de» calls for «dont». «Que» is the most common mistake here, because English says \"that we need\"."
+    },
+    {
+      "id": "g3",
+      "type": "gap",
+      "prompt": "Complete with «qui», «que», «dont» or «où».",
+      "sentence": "Le restaurant ___ nous avons mangé hier soir était très bruyant.",
+      "answers": [
+        "où"
+      ],
+      "why": "We ate in the restaurant: «dans ce restaurant» is a place, so «où»."
+    },
+    {
+      "id": "g4",
+      "type": "gap",
+      "prompt": "Complete with «qui», «que», «dont» or «où».",
+      "sentence": "Le projet ___ je t'ai parlé commence lundi.",
+      "answers": [
+        "dont"
+      ],
+      "why": "It is «parler de quelque chose»: «je t'ai parlé de ce projet». «De» gives «dont»."
+    },
+    {
+      "id": "g5",
+      "type": "gap",
+      "prompt": "Complete with «qui», «que», «dont» or «où».",
+      "sentence": "Je me souviens du jour ___ j'ai reçu mon premier salaire.",
+      "answers": [
+        "où"
+      ],
+      "why": "After a time such as «le jour», «le moment» or «l'année», French uses «où», not «quand»."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "Join two sentences in three moves",
+      "body": [
+        "Take «J'ai acheté un vélo. Je me sers de ce vélo tous les jours.» First, find the noun that appears twice: «vélo». Second, look at its job in the second sentence: subject, object, after «de», or a place or time. Here it comes after «de», so «dont». Third, put the link right after the noun and take the repeated words out: «J'ai acheté un vélo dont je me sers tous les jours.»",
+        "The mistake to watch is keeping both. Write «l'homme que je connais», not «l'homme que je le connais». The link already does the job of the pronoun."
+      ]
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "Join the two sentences.",
+      "context": "J'ai un ami. Il travaille à l'hôpital.",
+      "options": [
+        "J'ai un ami qui travaille à l'hôpital.",
+        "J'ai un ami qu'il travaille à l'hôpital.",
+        "J'ai un ami qui il travaille à l'hôpital.",
+        "J'ai un ami dont il travaille à l'hôpital."
+      ],
+      "answer": 0,
+      "why": "«Il» is the subject of «travaille», so «qui» replaces it. «Il» then disappears: the subject can't appear twice."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen and type the sentence.",
+      "text": "C'est la ville où nous avons passé l'été.",
+      "en": "It is the city where we spent the summer."
+    },
+    {
+      "id": "r1",
+      "type": "read",
+      "kind": "Ad",
+      "text": "Chambre à louer à Québec\n\nNous cherchons une personne calme qui aime les chats. La chambre que nous louons est au deuxième étage. C'est une maison où chacun prépare ses repas, mais nous mangeons ensemble le dimanche. Le salon, dont nous ne nous servons pas en semaine, peut devenir votre bureau. L'autobus qui va à l'université s'arrête devant la porte. La chambre est libre à partir du premier mai.",
+      "question": "Que peut-on faire dans le salon pendant la semaine ?",
+      "options": [
+        "Y installer un espace de travail",
+        "Y manger avec les autres",
+        "Y laisser les chats seuls",
+        "Y attendre l'autobus"
+      ],
+      "answer": 0,
+      "why": "«Le salon, dont nous ne nous servons pas en semaine, peut devenir votre bureau»: they don't use the living room on weekdays, so you can work there. The shared meals are on Sundays."
+    },
+    {
+      "id": "w1",
+      "type": "write",
+      "task": 1,
+      "prompt": "Vous venez de déménager. Écrivez un message à votre ami Amir : décrivez votre nouveau logement et votre quartier, parlez d'une personne que vous avez rencontrée et invitez votre ami.",
+      "minWords": 60,
+      "maxWords": 120,
+      "checklist": [
+        "I described the home, the neighbourhood and one person.",
+        "I used «qui», «que», «dont» and «où» at least once each.",
+        "I put each link right after the noun it describes.",
+        "I invited my friend, with a day or a time.",
+        "My message has 60 to 120 words."
+      ],
+      "modelAnswer": "Salut Amir,\n\nJ'ai enfin déménagé ! Mon nouveau logement est un petit appartement qui se trouve au troisième étage d'une vieille maison. Il y a une grande cuisine où on peut manger à six, et un balcon que je vais remplir de fleurs. C'est le quartier dont je rêvais : il est très vivant et il y a un marché où je fais mes courses le samedi. J'ai aussi rencontré ma voisine, une dame qui vit ici depuis trente ans et que tout le monde connaît.\n\nViens voir tout ça dimanche ! Je t'invite à souper vers dix-huit heures.\n\nÀ dimanche,\nNina"
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "C'est un quartier qui me plaît.",
+      "en": "It is a neighbourhood that I like.",
+      "also": [
+        "C'est un quartier que j'aime.",
+        "C'est un quartier que j'aime bien."
+      ]
+    },
+    {
+      "fr": "C'est quelqu'un que je connais bien.",
+      "en": "It is someone I know well.",
+      "also": [
+        "C'est une personne que je connais bien."
+      ]
+    },
+    {
+      "fr": "C'est exactement l'aide dont j'ai besoin.",
+      "en": "It is exactly the help I need.",
+      "also": [
+        "C'est exactement l'aide qu'il me faut."
+      ]
+    },
+    {
+      "fr": "le projet dont je t'ai parlé",
+      "en": "the project I told you about",
+      "also": [
+        "le projet dont je vous ai parlé"
+      ]
+    },
+    {
+      "fr": "une expérience dont je me souviens bien",
+      "en": "an experience I remember well",
+      "also": [
+        "une expérience que je me rappelle bien"
+      ]
+    },
+    {
+      "fr": "le jour où je suis arrivé",
+      "en": "the day I arrived",
+      "also": [
+        "le jour où je suis arrivée",
+        "le jour de mon arrivée"
+      ]
+    },
+    {
+      "fr": "l'endroit où je me sens bien",
+      "en": "the place where I feel good",
+      "also": [
+        "le lieu où je me sens bien"
+      ]
+    },
+    {
+      "fr": "la personne qui m'a aidé",
+      "en": "the person who helped me",
+      "also": [
+        "la personne qui m'a aidée"
+      ]
+    },
+    {
+      "fr": "C'est une ville où il fait bon vivre.",
+      "en": "It is a good city to live in.",
+      "also": [
+        "C'est une ville où l'on vit bien.",
+        "C'est une ville où on vit bien.",
+        "C'est une ville agréable à vivre."
+      ]
+    },
+    {
+      "fr": "un travail dont je suis fier",
+      "en": "a job I am proud of",
+      "also": [
+        "un travail dont je suis fière",
+        "un emploi dont je suis fier",
+        "un emploi dont je suis fière"
+      ]
+    }
+  ]
+}

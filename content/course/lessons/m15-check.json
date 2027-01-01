@@ -1,0 +1,290 @@
+{
+  "id": "m15-check",
+  "minutes": 25,
+  "steps": [
+    {
+      "id": "k1",
+      "type": "choice",
+      "prompt": "A talk opens like this. What is the speaker about to do?",
+      "context": "On accuse souvent les jeunes de ne plus s'informer. Les chiffres semblent le confirmer : ils n'achètent plus de journaux. Or, si l'on regarde de plus près…",
+      "options": [
+        "Challenge a common idea about young people",
+        "Give more proof that newspapers are losing readers",
+        "Advise young people to buy a newspaper",
+        "Describe how newspapers have changed over the years"
+      ],
+      "answer": 0,
+      "why": "«On accuse souvent» gives a common idea, «les chiffres semblent le confirmer» accepts it only in appearance, and «or» is the turn. After «or, si l'on regarde de plus près», expect the opposite of the opening, not more proof of it.",
+      "lesson": "m15-l1"
+    },
+    {
+      "id": "k2",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Je suis pharmacien, et on me demande souvent quel est le meilleur moment pour prendre un médicament. La notice répond à cette question. Elle ne répond pas à celle qui m'inquiète."
+        },
+        {
+          "voice": "M",
+          "text": "Dans mon quartier, des gens coupent leurs comprimés en deux pour les faire durer jusqu'à la fin du mois. Ils n'en parlent pas, ou ils en parlent en baissant la voix. Alors, ce soir, je vous demande une seule chose : si c'est le prix qui vous arrête, dites-le-nous."
+        }
+      ],
+      "question": "Quel message ce pharmacien veut-il faire passer ?",
+      "options": [
+        "Il faut oser parler du prix de ses médicaments.",
+        "Il faut prendre ses médicaments à heure fixe.",
+        "Il faut lire la notice avec plus d'attention.",
+        "Il faut couper les comprimés, mais seulement certains."
+      ],
+      "answer": 0,
+      "why": "The time of day and the leaflet belong to the start, which he sets aside: «elle ne répond pas à celle qui m'inquiète». The landing is «si c'est le prix qui vous arrête, dites-le-nous». People cut their tablets to save money, and this is the danger, not his advice.",
+      "lesson": "m15-l1"
+    },
+    {
+      "id": "k3",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Chaque hiver, je compte des oiseaux. Pendant une heure, à la même fenêtre, je note ceux que je vois, et j'envoie ma feuille à une équipe de recherche. Je ne suis pas biologiste, je suis comptable à la retraite."
+        },
+        {
+          "voice": "F",
+          "text": "Au début, je croyais qu'on voulait me faire plaisir. Que pouvait valoir ma petite feuille à côté des instruments d'un laboratoire ? J'ai compris le jour où une chercheuse nous a montré une carte : des milliers de points, d'un océan à l'autre, sur trente hivers. Aucun laboratoire ne pourrait payer tant de gens pour regarder par la fenêtre."
+        },
+        {
+          "voice": "F",
+          "text": "Attention, il y a des règles. On ne compte pas deux fois le même oiseau, et on écrit zéro quand on n'a rien vu. C'est le plus difficile, car personne n'est fier d'envoyer un zéro. C'est pourtant grâce à nos zéros que l'équipe a su quelle espèce disparaissait."
+        },
+        {
+          "voice": "F",
+          "text": "Alors, si vous avez une fenêtre et une heure devant vous, ne vous demandez pas si vous êtes assez savants. Demandez-vous si vous êtes assez rigoureux."
+        }
+      ],
+      "question": "Quelle est l'idée principale de cette femme ?",
+      "options": [
+        "Des amateurs sérieux peuvent faire avancer la science.",
+        "N'importe qui peut faire de la recherche sans règles.",
+        "Les laboratoires devraient engager plus de chercheurs.",
+        "Les oiseaux disparaissent parce qu'on les observe mal."
+      ],
+      "answer": 0,
+      "why": "Her doubt at the start («ma petite feuille») is answered by the map of «milliers de points», which no laboratory could pay for. Then comes the condition, and the landing joins the two: not «assez savants», but «assez rigoureux». «Attention, il y a des règles» excludes research without rules.",
+      "lesson": "m15-l1"
+    },
+    {
+      "id": "k4",
+      "type": "choice",
+      "prompt": "Which summary respects both sources?",
+      "context": "Selon le syndicat, une infirmière sur quatre aurait l'intention de partir. La direction affirme, elle, que les départs n'ont pas augmenté cette année.",
+      "options": [
+        "The union speaks of plans to leave, management of real departures.",
+        "One nurse in four has already left this year.",
+        "Management confirms that one nurse in four wants to leave the hospital.",
+        "The journalist has checked that the nurses will leave."
+      ],
+      "answer": 0,
+      "why": "«Aurait l'intention de partir» is an intention, reported in the conditional and owned by the union. Management speaks of «les départs», which have already happened. The two statements are about different things, so one doesn't confirm the other, and the journalist guarantees neither.",
+      "lesson": "m15-l2"
+    },
+    {
+      "id": "k5",
+      "type": "gap",
+      "prompt": "The wait was sixty days and is now forty. Complete with one small word.",
+      "sentence": "En un an, le délai a baissé ___ vingt jours.",
+      "answers": [
+        "de"
+      ],
+      "why": "«Baisser de» gives the difference: sixty minus forty is twenty. «Baisser à» would give the new level, and that would be «à quarante jours».",
+      "lesson": "m15-l2"
+    },
+    {
+      "id": "k6",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Une photo, trois secondes, et votre téléphone vous dit si une tache sur votre peau est dangereuse. L'entreprise qui vend cette application annonce quatre-vingt-quinze pour cent de bonnes réponses. Le chiffre est exact, mais il vient de ses propres essais, réalisés avec des photos prises en clinique, sous une lumière parfaite."
+        },
+        {
+          "voice": "F",
+          "text": "Nous avons refait le test avec des photos que nos patients avaient prises chez eux, dans leur salle de bains. On tombe à soixante-dix pour cent."
+        },
+        {
+          "voice": "M",
+          "text": "Julie Arsenault est dermatologue. Son équipe a examiné trois cents photos. L'entreprise ne conteste pas ses résultats, mais elle assure qu'une nouvelle version réglera le problème d'ici l'été."
+        },
+        {
+          "voice": "F",
+          "text": "Je ne suis pas contre cet outil. S'il pousse quelqu'un à consulter, tant mieux. Ce qui m'inquiète, c'est la personne à qui l'on répond que tout va bien, et qui range son téléphone."
+        },
+        {
+          "voice": "M",
+          "text": "En attendant la version promise, l'application a déjà été téléchargée deux cent mille fois. Et sur sa page d'accueil, le chiffre de quatre-vingt-quinze pour cent n'a pas bougé."
+        }
+      ],
+      "question": "Que reproche surtout ce reportage à l'entreprise ?",
+      "options": [
+        "De vanter un résultat obtenu dans des conditions idéales.",
+        "D'avoir inventé le résultat de ses propres essais.",
+        "De contester les résultats de la dermatologue.",
+        "De refuser d'améliorer son application malgré les critiques."
+      ],
+      "answer": 0,
+      "why": "«Le chiffre est exact», but it comes from photos taken «sous une lumière parfaite»; at home, it falls to seventy. The last sentence carries the criticism: the page still shows the old figure. The company «ne conteste pas» the doctor's results, and it promises «une nouvelle version».",
+      "lesson": "m15-l2"
+    },
+    {
+      "id": "k7",
+      "type": "match",
+      "prompt": "What is each speaker doing?",
+      "pairs": [
+        {
+          "left": "Je vous suis jusque-là, mais pas plus loin.",
+          "right": "Agreeing up to a limit"
+        },
+        {
+          "left": "Vous déformez ma pensée.",
+          "right": "Correcting a false summary"
+        },
+        {
+          "left": "Au fond, nous disons la même chose.",
+          "right": "Seeing no real disagreement"
+        },
+        {
+          "left": "J'avoue que je n'y avais pas pensé.",
+          "right": "Accepting a new argument"
+        },
+        {
+          "left": "Rien ne me fera changer d'avis.",
+          "right": "Refusing to move"
+        }
+      ],
+      "lesson": "m15-l3"
+    },
+    {
+      "id": "k8",
+      "type": "choice",
+      "prompt": "What do the two speakers end up agreeing on?",
+      "context": "— Un journal doit corriger ses erreurs en première page. — En première page, c'est trop. Mais au même endroit que l'erreur, oui. — Cela m'irait, à condition que ce soit dès le lendemain.",
+      "options": [
+        "A correction should appear where the mistake did.",
+        "Every correction belongs on the front page.",
+        "A correction can wait for a week or two if the mistake is small.",
+        "A correction belongs only on the website."
+      ],
+      "answer": 0,
+      "why": "The second speaker refuses the front page but offers «au même endroit que l'erreur». The first accepts with «cela m'irait», on one condition: «dès le lendemain». So the front page is abandoned, and nobody accepts a long wait.",
+      "lesson": "m15-l3"
+    },
+    {
+      "id": "k9",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Cent habitants tirés au sort pour décider de l'avenir du vieux port : enfin une assemblée qui ressemble à la ville ! Au conseil municipal, je ne vois ni étudiants ni chauffeurs de taxi."
+        },
+        {
+          "voice": "F",
+          "text": "Elle ressemble à la ville, d'accord. Mais si elle se trompe, qui rendra des comptes ? Moi, je suis élue. Si je décide mal, on me renvoie chez moi aux prochaines élections."
+        },
+        {
+          "voice": "M",
+          "text": "Ces gens auront écouté des ingénieurs, des commerçants, des pêcheurs. Combien d'élus passent quatre jours entiers sur un seul dossier ?"
+        },
+        {
+          "voice": "F",
+          "text": "Trop peu, je le reconnais. C'est bien pour cela que je veux les entendre, ces cent personnes. Qu'elles étudient le dossier, qu'elles nous donnent leur avis, et que nous soyons obligés de leur répondre, point par point."
+        },
+        {
+          "voice": "M",
+          "text": "Un avis, cela se range dans un tiroir."
+        },
+        {
+          "voice": "F",
+          "text": "Pas si nous devons y répondre en public."
+        },
+        {
+          "voice": "M",
+          "text": "Ce serait déjà un progrès, je ne dis pas le contraire. Mais tant que vous gardez le dernier mot, vous invitez les gens à parler, pas à décider."
+        },
+        {
+          "voice": "F",
+          "text": "Exactement. Décider, c'est le travail pour lequel on nous a choisis."
+        }
+      ],
+      "question": "Qu'est-ce qui oppose vraiment ces deux personnes ?",
+      "options": [
+        "Le choix de ceux qui prendront la décision finale.",
+        "L'intérêt de réunir des habitants tirés au sort.",
+        "Le temps que les élus passent sur les dossiers.",
+        "La présence d'experts pendant les réunions."
+      ],
+      "answer": 0,
+      "why": "Both want the hundred residents to study the question, and she admits that «trop peu» of the elected members spend four whole days on one file. The gap is «le dernier mot»: he wants residents to decide, while she keeps the decision for those who were elected. Nobody objects to the engineers.",
+      "lesson": "m15-l3"
+    },
+    {
+      "id": "k10",
+      "type": "choice",
+      "prompt": "What does the director imply?",
+      "context": "— Votre laboratoire va-t-il recruter cette année ? — Nous avons trois chaises, deux microscopes, et l'un des deux est prêté par un ami.",
+      "options": [
+        "The laboratory has no money to hire anyone.",
+        "The laboratory has hired three people.",
+        "The laboratory is going to sell its equipment.",
+        "The laboratory prefers to work with friends."
+      ],
+      "answer": 0,
+      "why": "He answers a question about hiring with a list of what he owns, and it is very short: «deux microscopes», one of them «prêté par un ami». Join the question and the list: there is no money. The three chairs are furniture, not new colleagues.",
+      "lesson": "m15-l4"
+    },
+    {
+      "id": "k11",
+      "type": "gap",
+      "prompt": "The speaker removes one explanation and gives another. Complete with one word.",
+      "sentence": "Ce n'est pas ___ les gens soient indifférents, c'est que personne ne leur explique rien.",
+      "answers": [
+        "que"
+      ],
+      "hint": "Look at the verb «soient»",
+      "why": "«Ce n'est pas que…, c'est que…» removes a wrong explanation, then gives the right one. The subjunctive «soient» fits «ce n'est pas que»; after «parce que», the verb would be «sont». The speaker's idea is in the second half: nobody explains anything to them.",
+      "lesson": "m15-l4"
+    },
+    {
+      "id": "k12",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "On compare souvent la mémoire à une vidéo : il suffirait d'appuyer sur un bouton pour revoir la scène. Si c'était vrai, le travail des tribunaux serait bien plus simple."
+        },
+        {
+          "voice": "F",
+          "text": "La recherche raconte une autre histoire. Chaque fois que nous nous souvenons, nous reconstruisons, avec ce que nous avons sous la main : une conversation, un article, une image. Imaginez que l'on montre le même accident de voiture à deux groupes. On demande aux uns à quelle vitesse les voitures se sont heurtées, aux autres à quelle vitesse elles se sont écrasées l'une contre l'autre. Un seul verbe change, et cela peut suffire à faire augmenter la vitesse estimée."
+        },
+        {
+          "voice": "F",
+          "text": "Retenez bien ceci : ces témoins ne mentent pas. Voilà ce qui rend la chose si délicate. Un menteur finit parfois par se contredire. Une personne sincère qui se trompe, elle, reste très convaincante."
+        },
+        {
+          "voice": "F",
+          "text": "C'est pourquoi des chercheurs conseillent d'enregistrer tout le premier entretien avec la police. Pas seulement pour savoir ce que le témoin a répondu. Pour savoir ce qu'on lui a demandé."
+        }
+      ],
+      "question": "Que laisse entendre la conférencière à la fin ?",
+      "options": [
+        "La façon d'interroger un témoin peut changer son souvenir.",
+        "Les témoins sont sincères, mais la police l'oublie.",
+        "Les enregistrements remplaceront bientôt les témoins.",
+        "Un témoin très convaincant a rarement tort."
+      ],
+      "answer": 0,
+      "why": "Join two clues: in the example of the accident, «un seul verbe change», and the estimated speed can go up; at the end, the recording is there to show «ce qu'on lui a demandé». So the question itself can change the memory. The witnesses are sincere, «ces témoins ne mentent pas», but nobody says that the police forget it, and a sincere person who is wrong «reste très convaincante».",
+      "lesson": "m15-l4"
+    }
+  ],
+  "phrases": []
+}

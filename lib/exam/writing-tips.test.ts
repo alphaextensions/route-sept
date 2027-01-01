@@ -1,4 +1,6 @@
+import { readdirSync, readFileSync } from "node:fs";
 import { expect, test } from "vitest";
+import type { LessonFile } from "@/content/course/steps";
 import { content } from "@/lib/content";
 import { writingTips } from "./writing-tips";
 
@@ -24,9 +26,13 @@ test("60 and 120 words are inside, 59 and 121 are not", () => {
   expect(tips(filler(121))).toContainEqual({ kind: "length", words: 121, min: 60, max: 120 });
 });
 
-test("one block gets the paragraphs tip", () => {
-  expect(kinds("Salut.\nÀ bientôt.")).not.toContain("paragraphs");
-  expect(kinds("Salut. À bientôt.\n\n")).toContain("paragraphs");
+test("one block gets the paragraphs tip, unless the text is short or the task asks for a single paragraph", () => {
+  expect(kinds(`Salut.\n${filler(100)}`)).not.toContain("paragraphs");
+  expect(kinds(`Salut. ${filler(100)}\n\n`)).toContain("paragraphs");
+  expect(kinds(filler(80))).toContain("paragraphs");
+  expect(kinds(filler(79))).not.toContain("paragraphs");
+  // A summary of 40 to 60 words, that came out too long.
+  expect(writingTips(filler(100), { minWords: 40, maxWords: 60, message: false }).map(({ kind }) => kind)).toEqual(["length", "linking"]);
 });
 
 test("a word used 5 times is named, 4 times is not", () => {
@@ -93,11 +99,11 @@ test.each([
 });
 
 test("no greeting or sign-off tip when the task is not a message", () => {
-  expect(writingTips("Je suis là.", { ...task, message: false }).map((tip) => tip.kind)).toEqual(["length", "paragraphs", "linking"]);
+  expect(writingTips("Je suis là.", { ...task, message: false }).map((tip) => tip.kind)).toEqual(["length", "linking"]);
 });
 
 test("tips come in the order of the design's table", () => {
-  expect(kinds("parc ".repeat(5))).toEqual(["length", "paragraphs", "linking", "repeated", "greeting", "sign-off"]);
+  expect(kinds("parc ".repeat(130))).toEqual(["length", "paragraphs", "linking", "repeated", "greeting", "sign-off"]);
 });
 
 test("aujourd'hui and presqu'île are named whole", () => {
@@ -133,6 +139,8 @@ test.each([
 
 test.each([
   "À très bientôt",
+  "J’espère de te voir.",
+  "Au plaisir de vous lire,",
   "Bonne journée !",
   "Bonne soirée,",
   "À la prochaine",
@@ -187,4 +195,45 @@ test.each([
 
 test.each(["Viens si tu veux.", "Appelle quand tu arrives.", "Alors viens."])("%s is only simply linked", (text) => {
   expect(kinds(text)).toContain("linking");
+});
+
+const slips = (text: string, kind: "elision" | "accents") =>
+  tips(text).flatMap((tip) => (tip.kind === kind ? tip.found : []));
+
+test("a vowel that should have been dropped is pointed at, once", () => {
+  expect(slips("Je habite ici parce que il est tard. Ce est bien si il vient. je habite là.", "elision")).toEqual([
+    "Je habite", "parce que il", "Ce est", "si il",
+  ]);
+});
+
+test("words that take no elision are left alone", () => {
+  const right = "Le onze mai, le oui, le yaourt, la une du journal, le haut, la Hollande. Ce à quoi je pense. Puis-je avoir ça ? Si elle vient, si on part. Prends-le avec toi.";
+  expect(slips(right, "elision")).toEqual([]);
+});
+
+test("common words without their accents are shown, and « a » before a time", () => {
+  expect(slips("La semaine derniere etait tres belle. Rendez-vous a 18 heures.", "accents")).toEqual([
+    "derniere", "etait", "tres", "a 18 heures",
+  ]);
+  expect(slips("On commence a 9 h 30. Je viens samedi a 14 heures.", "accents")).toEqual(["a 9 h", "a 14 heures"]);
+  for (const right of [
+    "Il a 18 ans et il a mangé à 18 h.",
+    "Il est arrivé il y a 2 heures. Je t'ai appelé il y a 3 heures. Le train est parti il y a 1 heure.",
+    "Il y a 3 heures de route. Il y en a 18 heures de cours. On a 3 heures de cours le lundi. On a 2 h de retard.",
+    "Il a 3 heures de libre. Elle a 24 heures pour répondre. Le magasin a 2 heures de retard. Le cours a 2 heures.",
+    "Le train qui arrive a 2 heures de retard. Mon rendez-vous a 1 heure de retard.",
+    "Il est parti il y a deux heures. On a trois heures de cours. Il y a une heure, je dormais.",
+  ]) expect(slips(right, "accents"), right).toEqual([]);
+});
+
+test("nothing in the course's own French is taken for a slip", { timeout: 30_000 }, () => {
+  const lessons = readdirSync("content/course/lessons").map((name) => JSON.parse(readFileSync(`content/course/lessons/${name}`, "utf8")) as Pick<LessonFile, "steps"> & Partial<LessonFile>);
+  const french = lessons.flatMap(({ steps, phrases = [] }) => [
+    ...phrases.map(({ fr }) => fr),
+    ...steps.flatMap((step) =>
+      step.type === "write" || step.type === "speak" ? [step.modelAnswer, step.prompt] : step.type === "read" ? [step.text] : step.type === "listen" ? step.script.map(({ text }) => text) : [],
+    ),
+  ]);
+  expect(french.length).toBeGreaterThan(700);
+  expect(french.flatMap((text) => [...slips(text, "elision"), ...slips(text, "accents")])).toEqual([]);
 });

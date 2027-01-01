@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useEffect, useSyncExternalStore } from "react";
+import { ContinueForm } from "./ContinueForm";
 
 const never = () => () => {};
 
@@ -12,7 +12,6 @@ const never = () => () => {};
  * presses the button, so that a link from someone else can't sign them in to that person's account unnoticed.
  */
 export function StandardLink({ next }: { next: string }) {
-  const router = useRouter();
   // Null on the server.
   const hash = useSyncExternalStore(never, () => location.hash, () => null);
   const session = new URLSearchParams(hash?.slice(1));
@@ -21,8 +20,9 @@ export function StandardLink({ next }: { next: string }) {
   const expired = hash !== null && !(accessToken && refreshToken);
 
   useEffect(() => {
-    if (expired) router.replace(`/sign-in?expired=1&next=${encodeURIComponent(next)}`);
-  }, [expired, next, router]);
+    // A new page load. The router would move on before React has taken over this page's title and tags, and leave them behind.
+    if (expired) location.replace(`/sign-in?expired=1&next=${encodeURIComponent(next)}`);
+  }, [expired, next]);
 
   if (!accessToken || !refreshToken) {
     return (
@@ -41,19 +41,11 @@ export function StandardLink({ next }: { next: string }) {
     <>
       <p>Press the button to finish signing in.</p>
       {/* The session must not stay behind in the browser's history. */}
-      <form
-        method="post"
-        action="/auth/confirm"
-        className="flex flex-col"
-        onSubmit={() => history.replaceState(null, "", location.pathname + location.search)}
-      >
+      <ContinueForm onSend={() => history.replaceState(null, "", location.pathname + location.search)}>
         <input type="hidden" name="access_token" value={accessToken} />
         <input type="hidden" name="refresh_token" value={refreshToken} />
         <input type="hidden" name="next" value={next} />
-        <button type="submit" className="btn">
-          Continue to Route Sept
-        </button>
-      </form>
+      </ContinueForm>
     </>
   );
 }

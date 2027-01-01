@@ -1,0 +1,184 @@
+{
+  "id": "m14-check",
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "k1",
+      "type": "gap",
+      "lesson": "m14-l1",
+      "prompt": "Say how. Put the verb in the «-ant» form.",
+      "sentence": "Samira s'est fait des amis à Regina en ___ des cours de danse. (suivre)",
+      "answers": [
+        "suivant"
+      ],
+      "why": "The gérondif says how she made friends. «Nous suivons» without «-ons», plus «-ant», gives «suivant»."
+    },
+    {
+      "id": "k2",
+      "type": "choice",
+      "lesson": "m14-l1",
+      "prompt": "Which words could replace «n'étant pas citoyenne»?",
+      "context": "N'étant pas citoyenne, Olga ne peut pas voter.",
+      "options": [
+        "comme elle n'est pas citoyenne",
+        "bien qu'elle ne soit pas citoyenne",
+        "avant d'être citoyenne",
+        "pour ne pas être citoyenne"
+      ],
+      "answer": 0,
+      "why": "At the start of a sentence, a participle without «en» often gives a cause: she can't vote because she is not a citizen. «Bien que» would oppose the two facts, «avant de» would give a time, and «pour» a purpose."
+    },
+    {
+      "id": "k3",
+      "type": "choice",
+      "lesson": "m14-l1",
+      "prompt": "It was the judge who was leaving the room. Which sentence says this in careful French?",
+      "options": [
+        "La juge a répondu à l'avocat en quittant la salle.",
+        "L'avocat a répondu à la juge en quittant la salle.",
+        "La juge a répondu à l'avocat quittant la salle.",
+        "La juge a répondu à l'avocat qui quittait la salle."
+      ],
+      "answer": 0,
+      "why": "In careful French, with «en», the «-ant» action belongs to the subject of the main verb, here «la juge». If «l'avocat» is the subject, he is the one leaving. Without «en», «quittant» describes the noun before it, «l'avocat», exactly like «qui quittait»."
+    },
+    {
+      "id": "k4",
+      "type": "gap",
+      "lesson": "m14-l2",
+      "prompt": "Write the verb in the futur antérieur (two words).",
+      "sentence": "Le comité publiera son rapport quand il ___ toutes les familles. (consulter)",
+      "answers": [
+        "aura consulté"
+      ],
+      "why": "The meetings with the families must be finished before the report comes out. So «quand» takes the futur antérieur: «avoir» in the future, «il aura», and the participle."
+    },
+    {
+      "id": "k5",
+      "type": "order",
+      "lesson": "m14-l2",
+      "prompt": "Say when the tenant will get the keys.",
+      "words": [
+        "Je",
+        "vous",
+        "remettrai",
+        "les clés",
+        "dès que",
+        "vous",
+        "aurez",
+        "payé le premier loyer"
+      ],
+      "en": "I will hand you the keys as soon as you have paid the first month's rent.",
+      "why": "The payment is finished first: «vous aurez payé». The keys come second, in the simple future: «je vous remettrai»."
+    },
+    {
+      "id": "k6",
+      "type": "listen",
+      "lesson": "m14-l2",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Bonjour, monsieur Traoré, ici le service d'aide juridique. J'ai ouvert votre dossier, mais il y manque une copie de votre bail. Dès que vous nous l'aurez envoyée, une avocate lira l'ensemble des documents. Elle vous appellera une fois qu'elle aura tout étudié. Il est donc inutile de prendre rendez-vous vous-même. Surtout, n'écrivez pas à votre propriétaire avant d'avoir parlé avec elle. Il faut compter une dizaine de jours. Bonne journée."
+        }
+      ],
+      "question": "Que doit faire monsieur Traoré en premier ?",
+      "options": [
+        "Envoyer une copie de son bail.",
+        "Prendre rendez-vous avec une avocate.",
+        "Lire l'ensemble des documents.",
+        "Écrire à son propriétaire."
+      ],
+      "answer": 0,
+      "why": "Everything waits for the lease: «dès que vous nous l'aurez envoyée, une avocate lira…». An appointment is «inutile», the lawyer reads the documents, not he, and he must not write to the owner before he has spoken with her."
+    },
+    {
+      "id": "k7",
+      "type": "gap",
+      "lesson": "m14-l3",
+      "prompt": "Complete with one word.",
+      "sentence": "Nous tenons ___ remercier toute l'équipe de l'hôpital.",
+      "answers": [
+        "à"
+      ],
+      "why": "It is «tenir à faire quelque chose», “to be keen to do something”. The formula «je tiens à vous remercier» is useful in a formal message."
+    },
+    {
+      "id": "k8",
+      "type": "choice",
+      "lesson": "m14-l3",
+      "prompt": "Complete the answer with the right words.",
+      "context": "— Vos enfants profitent-ils des activités du musée ? — Oui, ils ___ chaque dimanche.",
+      "options": [
+        "en profitent",
+        "y profitent",
+        "les profitent",
+        "leur profitent"
+      ],
+      "answer": 0,
+      "why": "It is «profiter de quelque chose», and «de» with a thing gives «en». «Y» would need «à», «les» a verb without a preposition, and «leur» a person after «à»."
+    },
+    {
+      "id": "k9",
+      "type": "match",
+      "lesson": "m14-l3",
+      "prompt": "Which little word comes before an infinitive?",
+      "pairs": [
+        {
+          "left": "s'engager",
+          "right": "à"
+        },
+        {
+          "left": "parvenir",
+          "right": "à"
+        },
+        {
+          "left": "refuser",
+          "right": "de"
+        },
+        {
+          "left": "oublier",
+          "right": "de"
+        },
+        {
+          "left": "souhaiter",
+          "right": "no preposition"
+        }
+      ]
+    },
+    {
+      "id": "k10",
+      "type": "gap",
+      "lesson": "m14-l4",
+      "prompt": "Write the past participle.",
+      "sentence": "Les questions que les journalistes ont ___ étaient très précises. (poser)",
+      "answers": [
+        "posées"
+      ],
+      "why": "Asked what? «Les questions», represented by «que» on the left of the verb, feminine plural: «posées». «Les journalistes» is the subject and doesn't count with «avoir»."
+    },
+    {
+      "id": "k11",
+      "type": "choice",
+      "lesson": "m14-l4",
+      "prompt": "Complete the sentence.",
+      "context": "La directrice nous a ___ pour nous annoncer la bonne nouvelle.",
+      "options": [
+        "téléphoné",
+        "téléphonée",
+        "téléphonés",
+        "téléphonées"
+      ],
+      "answer": 0,
+      "why": "It is «téléphoner à quelqu'un», so «nous» means «à nous», an indirect object, and the participle doesn't change. The subject, «la directrice», has no effect with «avoir» either."
+    },
+    {
+      "id": "k12",
+      "type": "dictation",
+      "lesson": "m14-l4",
+      "prompt": "A woman is speaking. Listen for two participles, then write the sentence.",
+      "text": "La réponse que j'ai reçue m'a beaucoup surprise.",
+      "en": "The answer I received surprised me a lot."
+    }
+  ],
+  "phrases": []
+}

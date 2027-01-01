@@ -1,0 +1,392 @@
+{
+  "id": "m02-l3",
+  "minutes": 25,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "Three boxes: who, what, what next",
+      "body": [
+        "Most voicemails follow the same path. The caller says hello, gives a name, says why they are calling, asks for something, and says what happens next. If you know the path, you know what is coming.",
+        "On paper or in your head, make three boxes. Who: the name, and above all the link to the person called, such as a friend, a clinic or a boss. What: what the caller wants. Next: what the person called has to do.",
+        "The link matters more than the name. You may miss «Tremblay», but «du garage» or «des ressources humaines» tells you who is calling. «Tu» usually points to a friend, a relative or a close colleague; «vous» usually points to a service or to work."
+      ],
+      "examples": [
+        {
+          "fr": "Bonjour, c'est Lina, du cabinet dentaire.",
+          "en": "Hello, it's Lina from the dental office.",
+          "note": "Who."
+        },
+        {
+          "fr": "Je vous appelle au sujet de votre commande.",
+          "en": "I'm calling about your order.",
+          "note": "The subject: what it is about."
+        },
+        {
+          "fr": "Rappelez-moi avant midi.",
+          "en": "Call me back before noon.",
+          "note": "Next."
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "What does the caller do in each sentence?",
+      "pairs": [
+        {
+          "left": "C'est Paul à l'appareil.",
+          "right": "Says who is calling"
+        },
+        {
+          "left": "Je t'appelle au sujet du déménagement.",
+          "right": "Gives the subject of the call"
+        },
+        {
+          "left": "Tu pourrais m'aider à porter le canapé ?",
+          "right": "Asks for help"
+        },
+        {
+          "left": "Finalement, je ne viens plus samedi.",
+          "right": "Changes a plan"
+        },
+        {
+          "left": "Rappelle-moi ce soir.",
+          "right": "Asks for a call back"
+        },
+        {
+          "left": "Pas la peine de me rappeler.",
+          "right": "Says no answer is needed"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "Who is calling Mme Roy?",
+      "context": "Bonjour, madame Roy. Luc Tremblay, du garage. Votre voiture est prête, vous pouvez venir la chercher.",
+      "options": [
+        "Someone who repairs cars",
+        "Someone who sells houses",
+        "A friend with a new car",
+        "A driver who is late"
+      ],
+      "answer": 0,
+      "why": "«Du garage» gives the link, and «Votre voiture est prête» confirms it. The «vous» and «madame» also show that this is not a friend."
+    },
+    {
+      "id": "l1",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Bonjour, madame Benali, ici Bruno Lavoie. Je vous appelle au sujet de la fuite d'eau dans votre cuisine. Je peux passer demain, entre huit heures et dix heures, pour réparer le robinet. Si vous êtes absente, laissez la clé à votre voisine."
+        }
+      ],
+      "question": "Qui appelle madame Benali ?",
+      "options": [
+        "Un plombier.",
+        "Un voisin.",
+        "Un agent immobilier.",
+        "Un vendeur de cuisines."
+      ],
+      "answer": 0,
+      "why": "He does not name his job, but «la fuite d'eau» and «réparer le robinet» describe a plumber's work. The neighbour is mentioned only for the key."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "Who does what",
+      "body": [
+        "Voicemails mix two lists: what the caller will do and what the caller wants from you. Wrong answers often take an action from the wrong list.",
+        "Listen to the subject of the verb. «Je m'occupe du repas» is the caller's job. «Tu peux prendre le pain ?», «Pourriez-vous m'envoyer le contrat ?» and «N'oublie pas les clés» are yours.",
+        "A request is often a question or a polite form, not an order: «Est-ce que tu pourrais…», «J'aimerais que vous…», «Ce serait gentil de…». When you hear one, put the verb that follows in the second box."
+      ],
+      "examples": [
+        {
+          "fr": "Je réserve la table, et toi, tu préviens Marie ?",
+          "en": "I'll book the table, and you let Marie know?",
+          "note": "Two jobs: the caller's and yours."
+        },
+        {
+          "fr": "Pourriez-vous me confirmer votre adresse ?",
+          "en": "Could you confirm your address for me?",
+          "note": "A request in the form of a question."
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "What does the caller want you to do?",
+      "context": "Je m'occupe des boissons. Les assiettes, je les ai déjà. Et toi, tu peux passer prendre le gâteau à la pâtisserie ?",
+      "options": [
+        "Pick up the cake",
+        "Buy the drinks",
+        "Bake a cake",
+        "Bring the plates"
+      ],
+      "answer": 0,
+      "why": "«Je m'occupe des boissons» and «les assiettes, je les ai déjà» are the caller's jobs. The question to you is «tu peux passer prendre le gâteau ?», and «passer prendre» means to pick up."
+    },
+    {
+      "id": "l2",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Salut, Thomas, c'est Inès. Je suis encore au bureau et ma réunion va durer longtemps. Est-ce que tu pourrais aller chercher Léo à l'école à quinze heures trente ? Je m'occupe du souper en rentrant. Merci, tu me sauves la vie !"
+        }
+      ],
+      "question": "Que demande Inès à Thomas ?",
+      "options": [
+        "D'aller chercher Léo à l'école.",
+        "De préparer le souper.",
+        "De la rejoindre au bureau.",
+        "De participer à une réunion."
+      ],
+      "answer": 0,
+      "why": "The request follows «Est-ce que tu pourrais»: «aller chercher Léo à l'école». Supper is her own job: «Je m'occupe du souper»."
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Complete the formula that gives the subject of the call.",
+      "sentence": "Je vous appelle au ___ de votre demande d'emploi.",
+      "answers": [
+        "sujet"
+      ],
+      "why": "«Au sujet de» means «about». What follows it is the topic of the whole message, so listen well there."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen, then write the sentence.",
+      "text": "Rappelle-moi dès que tu as ce message.",
+      "en": "Call me back as soon as you get this message."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "When the plan changes",
+      "body": [
+        "Many voicemails exist because something has changed. You hear the old plan first and the new one after it. The question is usually about the new one, and the old one waits among the wrong answers.",
+        "Four signals tell you to cross out what you noted: «finalement» (in the end, after all), «plutôt» (instead), «au lieu de» (instead of) and «ne… plus» (no longer). «Mais» often comes right before them.",
+        "Also listen for what you do not need to do: «pas besoin de» and «ce n'est pas la peine de» cancel the action that follows. If you catch only the verb, you will do the opposite."
+      ],
+      "examples": [
+        {
+          "fr": "On se voit plutôt chez moi.",
+          "en": "Let's meet at my place instead.",
+          "note": "New place."
+        },
+        {
+          "fr": "Venez à neuf heures au lieu de dix heures.",
+          "en": "Come at nine instead of ten.",
+          "note": "Nine is the new time."
+        },
+        {
+          "fr": "Pas besoin d'apporter ton ordinateur.",
+          "en": "No need to bring your computer.",
+          "note": "The action is cancelled."
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Bonjour, c'est Nadia, du salon de coiffure. Vous avez rendez-vous samedi à onze heures avec Marco, mais il est malade. Je vous propose plutôt de venir mercredi à la même heure, avec Sophie. Si cela ne vous convient pas, rappelez-nous avant ce soir."
+        }
+      ],
+      "question": "Quel rendez-vous Nadia propose-t-elle ?",
+      "options": [
+        "Mercredi à onze heures, avec Sophie.",
+        "Samedi à onze heures, avec Sophie.",
+        "Mercredi à onze heures, avec Marco.",
+        "Samedi à onze heures, avec Marco."
+      ],
+      "answer": 0,
+      "why": "After «plutôt», the day and the hairdresser change: «mercredi» and «Sophie». The time stays, because she says «à la même heure»."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Put the sentence in order.",
+      "words": [
+        "Ce n'est",
+        "pas la peine",
+        "de",
+        "me",
+        "rappeler"
+      ],
+      "en": "There is no need to call me back.",
+      "why": "«Ce n'est pas la peine de» takes an infinitive, and the pronoun «me» goes right before that infinitive."
+    },
+    {
+      "id": "d2",
+      "type": "dictation",
+      "prompt": "Listen, then write the sentence.",
+      "text": "Pourriez-vous me rappeler avant jeudi midi ?",
+      "en": "Could you call me back before noon on Thursday?"
+    },
+    {
+      "id": "l4",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Bonjour, monsieur Diallo, ici la bibliothèque du quartier. Le livre que vous avez réservé est arrivé. Nous le gardons pour vous jusqu'à vendredi. Passez le prendre au comptoir avec votre carte. Ce n'est pas la peine de nous rappeler."
+        }
+      ],
+      "question": "Que doit faire monsieur Diallo ?",
+      "options": [
+        "Aller chercher un livre.",
+        "Rappeler la bibliothèque.",
+        "Rendre un livre en retard.",
+        "Renouveler sa carte."
+      ],
+      "answer": 0,
+      "why": "«Passez le prendre au comptoir» is the next step: go and pick the book up. «Ce n'est pas la peine de nous rappeler» cancels the call."
+    },
+    {
+      "id": "l5",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Bonjour, Samuel, c'est madame Pelletier, des ressources humaines. Votre entretien s'est très bien passé et nous aimerions vous revoir. Avant cela, il nous faut les coordonnées de deux anciens employeurs. Envoyez-les-moi par courriel d'ici mercredi, et je vous appellerai ensuite pour fixer la date."
+        }
+      ],
+      "question": "Que doit faire Samuel maintenant ?",
+      "options": [
+        "Envoyer les coordonnées de deux employeurs.",
+        "Appeler madame Pelletier pour fixer une date.",
+        "Se présenter mercredi à un entretien.",
+        "Téléphoner à ses anciens employeurs."
+      ],
+      "answer": 0,
+      "why": "His job is «Envoyez-les-moi par courriel», where «les» stands for «les coordonnées». The phone call is hers, «je vous appellerai», and Wednesday is the deadline for the email."
+    },
+    {
+      "id": "l6",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Salut, Claire, c'est Julien. Pour la chambre, j'ai finalement trouvé un colocataire, donc elle n'est plus libre. Par contre, mon frère déménage à Sherbrooke en juin et il vend tous ses meubles. Si quelque chose t'intéresse, écris-lui directement. Je t'envoie son adresse courriel par texto."
+        }
+      ],
+      "question": "Que propose Julien à Claire ?",
+      "options": [
+        "De contacter son frère pour des meubles.",
+        "De louer la chambre de l'appartement.",
+        "D'aider son frère à déménager.",
+        "De chercher un appartement à Sherbrooke."
+      ],
+      "answer": 0,
+      "why": "The room «n'est plus libre», so that offer is over. The new idea follows «Par contre»: the brother «vend tous ses meubles» and Claire can write to him."
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "C'est Paul à l'appareil.",
+      "en": "This is Paul speaking.",
+      "also": [
+        "Ici Paul.",
+        "Paul à l'appareil."
+      ]
+    },
+    {
+      "fr": "Je vous appelle au sujet de votre commande.",
+      "en": "I'm calling about your order.",
+      "also": [
+        "Je vous appelle à propos de votre commande.",
+        "Je vous appelle concernant votre commande.",
+        "Je vous téléphone au sujet de votre commande.",
+        "Je t'appelle au sujet de ta commande.",
+        "Je t'appelle à propos de ta commande."
+      ]
+    },
+    {
+      "fr": "Est-ce que tu pourrais aller chercher Léo ?",
+      "en": "Could you go and pick up Léo?",
+      "also": [
+        "Tu pourrais aller chercher Léo ?",
+        "Pourrais-tu aller chercher Léo ?",
+        "Est-ce que vous pourriez aller chercher Léo ?",
+        "Pourriez-vous aller chercher Léo ?",
+        "Vous pourriez aller chercher Léo ?"
+      ]
+    },
+    {
+      "fr": "Je m'occupe du repas.",
+      "en": "I'll take care of the meal.",
+      "also": [
+        "Je vais m'occuper du repas.",
+        "Je m'occuperai du repas.",
+        "Je me charge du repas."
+      ]
+    },
+    {
+      "fr": "Rappelle-moi dès que possible.",
+      "en": "Call me back as soon as possible.",
+      "also": [
+        "Rappelez-moi dès que possible.",
+        "Rappelle-moi le plus tôt possible.",
+        "Rappelez-moi le plus tôt possible.",
+        "Rappelle-moi le plus vite possible.",
+        "Rappelez-moi le plus vite possible."
+      ]
+    },
+    {
+      "fr": "Ce n'est pas la peine de me rappeler.",
+      "en": "There is no need to call me back.",
+      "also": [
+        "Il n'est pas nécessaire de me rappeler.",
+        "Tu n'as pas besoin de me rappeler.",
+        "Vous n'avez pas besoin de me rappeler.",
+        "Pas besoin de me rappeler.",
+        "Inutile de me rappeler."
+      ]
+    },
+    {
+      "fr": "On se voit plutôt mercredi.",
+      "en": "Let's meet on Wednesday instead.",
+      "also": [
+        "Voyons-nous plutôt mercredi.",
+        "On se retrouve plutôt mercredi.",
+        "Retrouvons-nous plutôt mercredi."
+      ]
+    },
+    {
+      "fr": "Finalement, je ne peux plus venir.",
+      "en": "I can't come after all.",
+      "also": [
+        "Finalement, je ne peux pas venir.",
+        "Je ne peux pas venir, finalement.",
+        "Je ne peux plus venir, finalement."
+      ]
+    },
+    {
+      "fr": "Si cela ne vous convient pas, rappelez-nous.",
+      "en": "If that doesn't suit you, call us back.",
+      "also": [
+        "Si ça ne vous convient pas, rappelez-nous.",
+        "Si cela ne te convient pas, rappelle-nous.",
+        "Si ça ne te convient pas, rappelle-nous."
+      ]
+    },
+    {
+      "fr": "Envoyez-moi les documents d'ici mercredi.",
+      "en": "Send me the documents by Wednesday.",
+      "also": [
+        "Envoie-moi les documents d'ici mercredi.",
+        "Envoyez-moi les documents d'ici à mercredi.",
+        "Envoie-moi les documents d'ici à mercredi."
+      ]
+    }
+  ]
+}

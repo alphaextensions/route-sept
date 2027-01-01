@@ -1,0 +1,183 @@
+{
+  "id": "m07-check",
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "lesson": "m07-l1",
+      "prompt": "Choose the form that completes the sentence.",
+      "context": "J'aimerais que mon employeur … mieux mes contraintes familiales.",
+      "options": [
+        "comprenne",
+        "comprend",
+        "comprendra",
+        "comprendrait"
+      ],
+      "answer": 0,
+      "why": "«J'aimerais que» expresses a wish about someone else: subjunctive, «comprenne». The conditional is already in «j'aimerais» and is not repeated after «que»."
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "lesson": "m07-l1",
+      "prompt": "Complete with the verb in the right form.",
+      "sentence": "Je doute que cette mesure ___ suffisante.",
+      "answers": [
+        "soit"
+      ],
+      "hint": "être, in the present",
+      "why": "«Douter que» expresses doubt: subjunctive. «Être» with a singular subject gives «soit»."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "lesson": "m07-l1",
+      "prompt": "Build the sentence. It starts with the capital letter.",
+      "words": [
+        "Il est normal",
+        "que",
+        "les clients",
+        "veuillent",
+        "être",
+        "remboursés"
+      ],
+      "en": "It is normal that customers want to be refunded.",
+      "why": "«Il est normal que» is a judgement, so «vouloir» is in the subjunctive: «veuillent»."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "lesson": "m07-l2",
+      "prompt": "Choose the form that completes the sentence.",
+      "context": "Si le billet … moins cher, nous irions plus souvent à Québec.",
+      "options": [
+        "était",
+        "serait",
+        "sera",
+        "soit"
+      ],
+      "answer": 0,
+      "why": "The result «nous irions» is conditional, so «si» takes the imparfait: «était». Never put a conditional or a future after this «si»."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "lesson": "m07-l2",
+      "prompt": "Complete with the future or the conditional. Type one word.",
+      "sentence": "Si nous achetons cette maison, nous ___ encore des dettes dans vingt ans, c'est certain.",
+      "answers": [
+        "aurons"
+      ],
+      "hint": "avoir",
+      "why": "«Si nous achetons» is in the present, a real possibility, and «dans vingt ans» places the result in the future: «nous aurons». «C'est certain» rules out the conditional."
+    },
+    {
+      "id": "g3",
+      "type": "gap",
+      "lesson": "m07-l2",
+      "prompt": "Complete the polite request.",
+      "sentence": "Nous vous ___ reconnaissants de nous répondre rapidement.",
+      "answers": [
+        "serions"
+      ],
+      "hint": "être, in the conditional",
+      "why": "The future stem «ser-» and the ending «-ions»: «nous serions». This is a formal way to ask for a reply."
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "lesson": "m07-l3",
+      "prompt": "Choose the words that complete the sentence.",
+      "context": "Le spectacle en plein air est annulé … mauvais temps.",
+      "options": [
+        "en raison du",
+        "parce que le",
+        "grâce au",
+        "bien que le"
+      ],
+      "answer": 0,
+      "why": "A noun follows with no verb, and it gives the cause in a neutral, formal tone: «en raison du». «Parce que» and «bien que» need a clause, and «grâce à» is for a welcome cause."
+    },
+    {
+      "id": "g4",
+      "type": "gap",
+      "lesson": "m07-l3",
+      "prompt": "Complete with one word.",
+      "sentence": "Même ___ mon appartement est petit, je n'ai pas envie de déménager.",
+      "answers": [
+        "si"
+      ],
+      "hint": "even though",
+      "why": "The verb is in the indicative, «est», and the sentence makes a concession: «même si»."
+    },
+    {
+      "id": "r1",
+      "type": "read",
+      "lesson": "m07-l3",
+      "kind": "Article",
+      "text": "Une chasse aux fausses nouvelles\n\nÀ Sherbrooke, un petit journal en ligne a fait un test pendant six mois : chaque semaine, deux journalistes vérifiaient une rumeur envoyée par les lecteurs. La rédaction craignait de manquer de temps. Pourtant, la nouvelle rubrique est devenue la plus lue du site, si bien qu'elle a été adoptée pour de bon.\n\nTout n'a pas été facile. Comme les réponses paraissaient seulement le vendredi, certains lecteurs se sont plaints : en quelques jours, une fausse information avait le temps de faire le tour de la ville. Le journal a donc créé une page spéciale, où une première réponse est publiée en moins de vingt-quatre heures.\n\nMalgré ce succès, la rédactrice en chef, Maude Gagnon, reste prudente. « Nous aidons surtout les gens qui nous lisent déjà, explique-t-elle. Ceux qui partagent le plus de rumeurs, en revanche, ne visitent presque jamais notre site. »",
+      "question": "Pourquoi le journal a-t-il créé une page spéciale ?",
+      "options": [
+        "Les réponses arrivaient trop tard pour les lecteurs.",
+        "Les journalistes n'avaient plus le temps de vérifier.",
+        "La nouvelle rubrique n'attirait pas assez de lecteurs.",
+        "La rédactrice voulait attirer un tout nouveau public."
+      ],
+      "answer": 0,
+      "why": "«Comme» gives the cause: the answers appeared only on Fridays, so readers «se sont plaints» that a rumour had time to spread. «Donc» then introduces the result, the page with a first answer «en moins de vingt-quatre heures»."
+    },
+    {
+      "id": "c4",
+      "type": "choice",
+      "lesson": "m07-l4",
+      "prompt": "What does this sentence mean?",
+      "context": "La vie en colocation n'a pas que des avantages.",
+      "options": [
+        "Elle a aussi des inconvénients.",
+        "Elle n'a aucun avantage réel.",
+        "Elle a seulement des avantages.",
+        "Elle a plus d'avantages qu'avant."
+      ],
+      "answer": 0,
+      "why": "«Ne… pas que» means \"not only\". Sharing a home has advantages, but not only advantages: it also has drawbacks."
+    },
+    {
+      "id": "g5",
+      "type": "gap",
+      "lesson": "m07-l4",
+      "prompt": "Complete the passive with the past participle.",
+      "sentence": "Dans mon quartier, les ordures sont ___ par la ville chaque mardi.",
+      "answers": [
+        "ramassées"
+      ],
+      "hint": "ramasser",
+      "why": "The participle of a passive agrees with the subject. «Les ordures» is feminine plural: «ramassées»."
+    },
+    {
+      "id": "l1",
+      "type": "listen",
+      "lesson": "m07-l4",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Vous avez vécu à Winnipeg et à Montréal. Où vit-on le mieux, à votre avis ?"
+        },
+        {
+          "voice": "M",
+          "text": "On me pose souvent la question. À Winnipeg, je payais moins cher pour un appartement plus grand. À Montréal, il y a plus de spectacles et on se déplace mieux sans voiture. Mais tout cela est moins important pour moi que les gens. À Winnipeg, on s'aidait beaucoup entre voisins, et ça me manque. Ici, à Montréal, je ne connais que la dame d'en face."
+        }
+      ],
+      "question": "Qu'est-ce qui compte le plus pour cet homme ?",
+      "options": [
+        "Les relations avec ses voisins",
+        "La taille de son appartement",
+        "Le choix de spectacles en ville",
+        "La qualité des transports en commun"
+      ],
+      "answer": 0,
+      "why": "He says that all the rest «est moins important pour moi que les gens», and that he misses the help between neighbours. He mentions the other points only to compare the two cities."
+    }
+  ],
+  "phrases": []
+}

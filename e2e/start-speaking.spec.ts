@@ -3,7 +3,7 @@ import content from "../content/tcf-canada.json" with { type: "json" };
 import { checkAccessibility } from "./helpers/accessibility";
 import { collectBodies } from "./helpers/bodies";
 import { goToPart, ideas, opinion, startCheck } from "./helpers/check";
-import { newEmail, signIn } from "./helpers/sign-in";
+import { newEmail, onSecondDevice, signIn } from "./helpers/sign-in";
 
 const interview = content.speaking.interview.find(({ id }) => id === "i3")!;
 const button = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
@@ -372,9 +372,8 @@ test("the feedback shows speaking time for each question, and is the same on ano
   await expect(main(page).locator("dd[lang=fr]")).toHaveText([opinion.for, opinion.against]);
   await expect(page.getByRole("link", { name: "See my result" })).toHaveAttribute("href", "/start");
 
-  const second = await browser.newContext();
-  const phone = await second.newPage();
-  await signIn(phone, email, "/start/speaking");
+  const phone = await onSecondDevice(browser, page, "/start/speaking");
+  const second = phone.context();
   await expect(feedback(phone)).toBeVisible();
   expect(await shown(phone)).toBe(text);
   await second.close();
@@ -545,9 +544,8 @@ test('"Skip speaking" is always there and gives "Skipped"', async ({ page, brows
   await expect(main(page).getByText("Skipped", { exact: true })).toBeVisible();
   await expect(tips(page)).toHaveCount(0);
 
-  const second = await browser.newContext();
-  const phone = await second.newPage();
-  await signIn(phone, email, "/start/speaking");
+  const phone = await onSecondDevice(browser, page, "/start/speaking");
+  const second = phone.context();
   await expect(main(phone).getByText("Skipped", { exact: true })).toBeVisible();
   await second.close();
 });

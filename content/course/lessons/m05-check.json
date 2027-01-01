@@ -1,0 +1,176 @@
+{
+  "id": "m05-check",
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "lesson": "m05-l1",
+      "prompt": "Which plan fits this prompt?",
+      "context": "Vous avez perdu votre sac dans l'autobus. Vous écrivez au service des objets trouvés : vous expliquez où et quand vous l'avez perdu, vous décrivez le sac et vous demandez comment le récupérer.",
+      "options": [
+        "«Vous»; where and when you lost it, what it looks like, how to get it back",
+        "«Tu»; where and when you lost it, what it looks like, how to get it back",
+        "«Vous»; where and when you lost it, why you were late, how to get it back",
+        "«Vous»; what it looks like, how much it cost, who can bring it to you"
+      ],
+      "answer": 0,
+      "why": "You write to a service, so «vous». The points are «où et quand vous l'avez perdu», «vous décrivez le sac» and «comment le récupérer»."
+    },
+    {
+      "id": "r1",
+      "type": "read",
+      "lesson": "m05-l1",
+      "kind": "Message",
+      "text": "Salut Bruno,\n\nJe t'écris parce que je cherche une place dans une voiture pour aller à la conférence de Sherbrooke, le 9 octobre. Est-ce que tu pourrais m'emmener ?\n\nJe peux partir à l'heure qui t'arrange, et je n'aurai qu'un petit sac. Si tu es fatigué, je peux aussi conduire au retour.\n\nDis-moi ce que tu en penses.\n\nÀ bientôt,\nLéna",
+      "question": "The prompt was: «Vous demandez à un collègue de vous emmener à une conférence. Vous donnez la date, vous parlez de vos bagages et vous proposez de payer l'essence.» Which point is missing?",
+      "options": [
+        "The offer to pay for gas",
+        "The date of the conference",
+        "The size of her luggage",
+        "The request for a ride"
+      ],
+      "answer": 0,
+      "why": "She gives the request («tu pourrais m'emmener»), the date («le 9 octobre») and the luggage («un petit sac»). She offers to drive, but says nothing about paying for gas."
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "lesson": "m05-l1",
+      "prompt": "Complete with the French for «your».",
+      "sentence": "Bonjour Monsieur Lam, pourriez-vous me confirmer ___ adresse ?",
+      "answers": [
+        "votre"
+      ],
+      "why": "«Bonjour Monsieur Lam» and «pourriez-vous» are formal, so the possessive is «votre»."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "lesson": "m05-l2",
+      "prompt": "Complete with one word.",
+      "sentence": "Merci d'___ restée avec moi à l'hôpital.",
+      "answers": [
+        "être"
+      ],
+      "why": "For something already done, «merci de» takes a past infinitive. «Rester» uses «être»: «merci d'être restée»."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "lesson": "m05-l2",
+      "prompt": "Build a formal apology.",
+      "words": [
+        "Je vous prie",
+        "de",
+        "m'excuser",
+        "pour",
+        "mon absence"
+      ],
+      "en": "Please accept my apologies for my absence.",
+      "why": "The block is «je vous prie de m'excuser», then «pour» and a noun."
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "lesson": "m05-l2",
+      "prompt": "Match each sentence to what it does.",
+      "pairs": [
+        {
+          "left": "Ça te dirait de courir avec nous ?",
+          "right": "invites a friend"
+        },
+        {
+          "left": "Nous vous invitons à notre assemblée annuelle.",
+          "right": "invites someone formally"
+        },
+        {
+          "left": "Toutes mes excuses pour ce malentendu.",
+          "right": "apologizes"
+        },
+        {
+          "left": "Je ne sais pas comment te remercier.",
+          "right": "thanks a friend"
+        },
+        {
+          "left": "Je vous informe que l'ascenseur est en panne.",
+          "right": "informs a group formally"
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "type": "gap",
+      "lesson": "m05-l3",
+      "prompt": "Put the adjective in the right form.",
+      "sentence": "Nous logeons dans un ___ hôtel du centre. (vieux)",
+      "answers": [
+        "vieil"
+      ],
+      "why": "«Hôtel» is masculine and starts with a vowel sound, because the «h» is silent. «Vieux» becomes «vieil»: «un vieil hôtel»."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "lesson": "m05-l3",
+      "prompt": "You describe your teacher, Monsieur Diallo. Which sentence is correct?",
+      "options": [
+        "C'est un homme patient, et il est toujours de bonne humeur.",
+        "Il est un homme patient, et c'est toujours de bonne humeur.",
+        "C'est un homme patiente, et il est toujours de bonne humeur.",
+        "Il est homme patient, et il est toujours de bon humeur."
+      ],
+      "answer": 0,
+      "why": "Before a noun with «un», use «c'est»: «c'est un homme patient». Before a description without an article, use «il est»: «il est toujours de bonne humeur»."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "lesson": "m05-l3",
+      "prompt": "Listen and write this description of a place.",
+      "text": "C'est un petit village tranquille au bord du lac.",
+      "en": "It's a quiet little village by the lake."
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "lesson": "m05-l4",
+      "prompt": "Which sentence has all its endings right?",
+      "options": [
+        "Mes amies sont parties hier, et elles ont adoré la ville.",
+        "Mes amies sont partis hier, et elles ont adoré la ville.",
+        "Mes amies sont parties hier, et elles ont adorées la ville.",
+        "Mes amies sont parties hier, et elles ont adorer la ville."
+      ],
+      "answer": 0,
+      "why": "With «être», the participle agrees with «mes amies»: «parties». With «avoir», it does not agree with the subject: «elles ont adoré»."
+    },
+    {
+      "id": "g4",
+      "type": "gap",
+      "lesson": "m05-l4",
+      "prompt": "Make «Envoie-moi les photos» formal. Keep the command.",
+      "sentence": "___-moi les photos, s'il vous plaît.",
+      "answers": [
+        "Envoyez"
+      ],
+      "why": "In the «vous» form, the command of «envoyer» is «envoyez»: «envoyez-moi». «S'il vous plaît» is formal too."
+    },
+    {
+      "id": "c4",
+      "type": "choice",
+      "lesson": "m05-l4",
+      "prompt": "Which single change gives this message one register?",
+      "context": "Salut Paul, merci pour ton message. Je suis d'accord pour jeudi. Pouvez-vous apporter les billets ? Je t'embrasse, Rosa",
+      "options": [
+        "«Pouvez-vous» must become «Peux-tu»",
+        "«Salut Paul» must become «Bonjour Monsieur»",
+        "«ton message» must become «votre message»",
+        "«Je t'embrasse» must become «Cordialement»"
+      ],
+      "answer": 0,
+      "why": "«Salut», «ton message» and «je t'embrasse» all speak to a friend. Only «Pouvez-vous» is formal, so «Peux-tu» puts it right."
+    }
+  ],
+  "phrases": []
+}

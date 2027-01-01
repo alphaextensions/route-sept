@@ -1,20 +1,23 @@
 "use client";
 
-import { useContext, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { unbroken } from "@/components/French";
+import { ExtraTimeNote } from "@/components/ExtraTimeNote";
 import type { Notice as Reason } from "@/components/test-runner/attempt-session";
 import { Clock } from "@/components/test-runner/Clock";
 import { learnerStorage } from "@/components/test-runner/learner-storage";
 import { Notice } from "@/components/test-runner/Notice";
 import { PlaceContext } from "@/components/test-runner/place";
-import { WRITING_MAX_LENGTH, WRITING_MINUTES, type Draft } from "@/lib/checks/types";
-import { countWords } from "@/lib/exam/words";
+import { WRITING_MINUTES, type Draft } from "@/lib/checks/types";
+import { withExtra, type ExtraTime } from "@/lib/exam/extra-time";
 import { createCheckApi } from "./api";
+import { ChooseText, TextConflict } from "./ChooseText";
 import { createDraft } from "./draft";
 import { partPath } from "./parts";
+import { TextBox } from "./TextBox";
+import { useDraft } from "./use-draft";
 import { useFeedbackOnce } from "./use-feedback";
-import { wordsText } from "./words-text";
 
 const FAULT = "Something went wrong on our side. Your text is safe on this device.";
 const messages: Partial<Record<Reason, string>> = {
@@ -39,6 +42,7 @@ export function WritingPart({
   prompt,
   minWords,
   maxWords,
+  extra,
 }: {
   userId: string;
   checkId: string;
@@ -47,12 +51,11 @@ export function WritingPart({
   prompt: string;
   minWords: number;
   maxWords: number;
+  extra: ExtraTime;
 }) {
-  const [draft] = useState(() =>
+  const [draft, state] = useDraft(() =>
     createDraft({ checkId, saved, storage: learnerStorage(userId), api: createCheckApi(userId) }),
   );
-  // Null until the page has read this device: what is typed earlier would be lost.
-  const state = useSyncExternalStore(draft.subscribe, draft.getState, () => null);
   const [asking, setAsking] = useState(false);
   const box = useRef<HTMLTextAreaElement>(null);
   const question = useRef<HTMLHeadingElement>(null);
@@ -63,31 +66,7 @@ export function WritingPart({
   }, [held]);
   const place = { ...useContext(PlaceContext), home: partPath("writing") };
 
-  useEffect(() => {
-    draft.start();
-    // Another tab may change the text, and a page that is put away may never come back.
-    const onVisibility = () => {
-      if (document.visibilityState === "hidden") draft.leave();
-      else draft.look();
-    };
-    // One that the browser kept may be days old.
-    const onPageShow = ({ persisted }: PageTransitionEvent) => {
-      if (persisted) draft.look();
-    };
-    addEventListener("storage", draft.refresh);
-    addEventListener("pagehide", draft.leave);
-    addEventListener("pageshow", onPageShow);
-    addEventListener("online", draft.look);
-    document.addEventListener("visibilitychange", onVisibility);
-    return () => {
-      removeEventListener("storage", draft.refresh);
-      removeEventListener("pagehide", draft.leave);
-      removeEventListener("pageshow", onPageShow);
-      removeEventListener("online", draft.look);
-      document.removeEventListener("visibilitychange", onVisibility);
-      draft.stop();
-    };
-  }, [draft]);
+  const minutes = withExtra(WRITING_MINUTES, extra);
 
   const done = !!state?.done;
   useFeedbackOnce(done);
@@ -124,79 +103,22 @@ export function WritingPart({
             {unbroken(prompt)}
           </p>
         </section>
-        <div className="flex flex-col gap-3">
-          <div className="flex min-h-11 flex-wrap items-center justify-between gap-x-4 gap-y-2">
-            <label htmlFor="text" className="text-lg font-bold">
-              Your text
-            </label>
-            {startedAt === null ? (
-              <p className="text-muted">{WRITING_MINUTES} minutes, from your first key</p>
-            ) : (
-              <Countdown deadline={startedAt + WRITING_MINUTES * 60_000} />
-            )}
-          </div>
-          <textarea
-            ref={box}
-            id="text"
-            lang="fr"
-            rows={12}
-            value={text}
-            onChange={({ target }) => draft.change(target.value)}
-            readOnly={!state || busy}
-            maxLength={WRITING_MAX_LENGTH}
-            aria-describedby="length"
-            // The exam has no spelling help either.
-            spellCheck={false}
-            autoCorrect="off"
-            autoComplete="off"
-            className="field w-full resize-y py-3 text-lg leading-relaxed"
-          />
-          <p id="length" className="flex flex-wrap justify-between gap-x-4">
-            <span data-testid="words" className="font-bold tabular-nums">
-              {wordsText(countWords(text))}
-            </span>{" "}
-            <span className="text-muted">
-              The task asks for {minWords} to {maxWords}.
-            </span>
-          </p>
-        </div>
+        <TextBox ref={box} text={text} onChange={draft.change} readOnly={!state || busy} minWords={minWords} maxWords={maxWords}>
+          {startedAt === null ? (
+            <p className="text-muted">{minutes} minutes, from your first key</p>
+          ) : (
+            <Countdown minutes={minutes} deadline={startedAt + minutes * 60_000} />
+          )}
+        </TextBox>
+        {startedAt === null && <ExtraTimeNote extra={extra} />}
         <div role="status" className="empty:sr-only">
           {notice && !submitNotice && <Notice notice={notice}>{messages[notice] ?? FAULT}</Notice>}
         </div>
         <div role="alert" className="empty:sr-only">
-          {other && (
-            <div className="warning">
-              <h2 id="choice" ref={question} tabIndex={-1}>
-                This message was also changed on another device
-              </h2>
-              <p className="mt-2">Both texts are safe. Choose which one to go on with: until then, nothing more is sent.</p>
-            </div>
-          )}
+          {other && <TextConflict ref={question} />}
           {submitNotice && !other && <Notice notice={submitNotice}>{submitMessages[submitNotice] ?? FAULT}</Notice>}
         </div>
-        {other && (
-          <section aria-labelledby="choice" className="panel flex flex-col gap-4 p-5 sm:p-6">
-            <h3 className="text-lg font-bold">The other text</h3>
-            {other.text.trim() ? (
-              <p lang="fr" className="note text-lg wrap-anywhere whitespace-pre-wrap">
-                {other.text}
-              </p>
-            ) : (
-              <p className="note">It is empty.</p>
-            )}
-            <p className="text-muted">
-              {wordsText(countWords(other.text))}. The text on this screen has {wordsText(countWords(text))}.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <button type="button" onClick={() => choose("mine")} className="btn btn-quiet max-sm:w-full">
-                Keep the text on this screen
-              </button>
-              <button type="button" onClick={() => choose("other")} className="btn btn-quiet max-sm:w-full">
-                Use the other text
-              </button>
-            </div>
-          </section>
-        )}
+        {other && <ChooseText text={text} other={other.text} onChoose={choose} />}
         <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
           <button type="button" onClick={finish} disabled={busy} className="btn disabled:opacity-100 max-sm:w-full">
             {busy ? "Finishing…" : "Finish writing"}
@@ -230,13 +152,13 @@ export function WritingPart({
 }
 
 /** Shows the pace of the exam. At zero it only says so. */
-function Countdown({ deadline }: { deadline: number }) {
+function Countdown({ minutes, deadline }: { minutes: number; deadline: number }) {
   const [up, setUp] = useState(() => Date.now() >= deadline);
   const [warning, setWarning] = useState("");
   return (
     <>
       <div role="status" className={up ? "text-muted" : "sr-only"}>
-        {up ? `${WRITING_MINUTES} minutes are up. Take the time you need to finish.` : warning}
+        {up ? `${minutes} minutes are up. Take the time you need to finish.` : warning}
       </div>
       {!up && <Clock deadline={deadline} now={Date.now} onWarning={setWarning} onEnd={() => setUp(true)} />}
     </>

@@ -1,13 +1,15 @@
 import Link from "next/link";
+import { withFrench } from "@/components/French";
 import type { Check } from "@/lib/checks/types";
-import { nextSkill } from "@/lib/exam/rough-level";
+import { focusSkill, modulesFor, modulesText, type ModuleOutline } from "@/lib/course/focus";
 import { CheckSummary } from "./CheckSummary";
 import { tipsForWriting, type TaskLimits } from "./tip-text";
 
-/** Where to begin, from the lower of listening and reading. There is no reading practice yet, only the explanations. */
-function NextStep({ check, task }: { check: Check; task: TaskLimits }) {
-  const { listening, reading, writing, speaking } = check;
-  const right = { L: listening.right!, R: reading.right! };
+/** Where to begin: the first module for everyone, then the lower of listening and reading. */
+function NextStep({ check, task, modules }: { check: Check; task: TaskLimits; modules: ModuleOutline[] }) {
+  const { reading, writing, speaking } = check;
+  const skill = focusSkill(check);
+  const taught = skill ? modulesFor(modules, skill) : [];
   const tipped = [
     writing && tipsForWriting(writing.text, task).length > 0 && "writing",
     !speaking!.skipped && (speaking!.i3 || speaking!.t1) && "speaking",
@@ -17,38 +19,43 @@ function NextStep({ check, task }: { check: Check; task: TaskLimits }) {
       <h2 id="next" className="text-2xl sm:text-3xl">
         Your next step
       </h2>
-      {nextSkill(right) === "R" ? (
-        <>
-          <p className="text-lg">
-            Reading was the lower of the two. We have no reading practice yet, so start with the reason behind each answer.
-          </p>
-          <Link href={`/results/${reading.attemptId}`} className="btn mt-1">
-            See the reading explanations
-          </Link>
-        </>
+      {skill ? (
+        <p className="text-lg">
+          <strong className="capitalize">{skill}</strong> was the lower of listening and reading. In the course, {modulesText(taught.map(({ number }) => number))}{" "}
+          {taught.length === 1 ? "teaches" : "teach"} it. Start with module 1, which is free and shows how the exam works. After it, go to module{" "}
+          {taught[0].number}, “{withFrench(taught[0].title)}”: your daily page takes you there.
+        </p>
       ) : (
-        <>
-          <p className="text-lg">
-            {right.L === right.R ? "Listening and reading came out level." : "Listening was the lower of the two."} The listening
-            test has 12 questions and takes a closer look.
-          </p>
-          <Link href="/practice/listening" className="btn mt-1">
-            Take the listening test
-          </Link>
-        </>
+        <p className="text-lg">
+          Listening and reading came out level. Start the course with module 1, which is free and shows how the exam works, then take the modules
+          in order. They work on all four skills.
+        </p>
       )}
+      <Link href="/learn" prefetch={false} className="btn mt-1">
+        Open the course
+      </Link>
       {tipped.length > 0 && <p>For {tipped.join(" and ")}, start with the tips above.</p>}
+      <p>
+        {skill === "reading" ? "To see why each answer was right, open " : "For a closer look at your listening, take "}
+        <Link
+          href={skill === "reading" ? `/results/${reading.attemptId}` : "/practice/listening"}
+          className="inline-flex min-h-11 items-center font-bold text-spruce underline underline-offset-4"
+        >
+          {skill === "reading" ? "the reading explanations" : "the listening test"}
+        </Link>
+        {skill === "reading" ? "." : ": 12 questions, then an estimate of your level."}
+      </p>
     </section>
   );
 }
 
 /** The result of the latest initial test, and what to do with it. */
-export function CheckResult({ check, task, begin }: { check: Check; task: TaskLimits; begin: () => Promise<void> }) {
+export function CheckResult({ check, task, modules, begin }: { check: Check; task: TaskLimits; modules: ModuleOutline[]; begin: () => Promise<void> }) {
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-5 py-10">
       <h1 className="text-4xl sm:text-5xl">Your result</h1>
       <CheckSummary check={check} task={task} latest />
-      <NextStep check={check} task={task} />
+      <NextStep check={check} task={task} modules={modules} />
       <div className="flex flex-col gap-3">
         <div className="flex flex-wrap gap-3">
           <form action={begin}>

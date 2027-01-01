@@ -1,0 +1,374 @@
+{
+  "id": "m08-l2",
+  "minutes": 30,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "What the first part must do",
+      "body": [
+        "Task 3 gives you a question and two short documents. You write 120 to 180 words in two parts. The instructions ask for 40 to 60 words in the first part, where you present the two opinions in your own words, and 80 to 120 words in the second, where you give your position. Respect both limits. This lesson is about the first part.",
+        "The first part has a fixed plan of three sentences. One: the topic of both documents. Two: the first person's opinion, with one or two reasons. Three: the second person's opinion, with one or two reasons and a word of contrast.",
+        "Before you write, fill in a small grid for each document: who speaks, for or against, two reasons in two or three words each. Then put the documents aside and write from your grid. This keeps you from copying.",
+        "Some documents name the person and the side. Others are extracts that inform and never say «pour» or «contre». Then look at the facts the author has chosen and ask: what would this person like to see happen?"
+      ],
+      "examples": [
+        {
+          "fr": "Les deux documents portent sur le prix des transports.",
+          "en": "Both documents are about the price of transport.",
+          "note": "Sentence 1: the topic"
+        },
+        {
+          "fr": "Selon Alain, chauffeur, les billets sont trop chers pour les familles.",
+          "en": "According to Alain, a driver, tickets are too expensive for families.",
+          "note": "Sentence 2: the first opinion"
+        },
+        {
+          "fr": "Marta estime au contraire que ce prix est justifié.",
+          "en": "Marta, on the contrary, considers this price justified.",
+          "note": "Sentence 3: the second opinion"
+        }
+      ]
+    },
+    {
+      "id": "r1",
+      "type": "read",
+      "kind": "Two opinions",
+      "text": "Faut-il rendre l'autobus gratuit ?\n\nDocument 1 (Nadine, infirmière)\nDepuis que l'autobus est gratuit dans notre ville, je laisse ma voiture au garage. J'économise près de cent dollars par mois et mes deux adolescents se déplacent sans me demander de les conduire. Il y a aussi moins de bouchons le matin, et mes patients arrivent plus souvent à l'heure. On me dit que cette gratuité coûte cher. C'est vrai, mais une route aussi coûte cher, et personne n'achète de billet pour y rouler. Quand un service est utile à tous, il me paraît normal que les impôts le financent.\n\nDocument 2 (Robert, retraité)\nOn nous promet l'autobus gratuit, mais rien n'est gratuit : quelqu'un paie toujours. Sans la vente des billets, la ville n'aura plus assez d'argent pour entretenir les véhicules ni pour ajouter des trajets. Dans mon quartier, l'autobus ne passe déjà qu'une fois par heure, et l'arrêt n'a même pas d'abri. Si les passagers deviennent plus nombreux, avec quoi paiera-t-on les nouveaux chauffeurs ? Je préférerais payer mon billet, même un peu plus cher, et ne plus attendre trente minutes dans le froid.",
+      "question": "Sur quoi Nadine et Robert s'opposent-ils ?",
+      "options": [
+        "Sur l'idée que la ville, et non les passagers, paie l'autobus",
+        "Sur le nombre de trajets à ajouter dans les quartiers éloignés",
+        "Sur l'utilité de l'autobus pour les familles et les retraités",
+        "Sur le prix que devrait coûter un billet pour les adolescents"
+      ],
+      "answer": 0,
+      "why": "Nadine finds it normal «que les impôts le financent»; Robert would rather «payer mon billet». Both find the bus useful, and neither discusses a price for teenagers. The point where they disagree is the topic of your first sentence."
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "You fill in the grid for Robert: retired, against. What is his main reason?",
+      "options": [
+        "Without ticket money, the service will not be good enough",
+        "In winter, people prefer their cars because buses are cold",
+        "Retired people should pay less than the other passengers",
+        "Taxes in his town have already gone up too much this year"
+      ],
+      "answer": 0,
+      "why": "He says that «sans la vente des billets», the city will not have enough money to maintain the buses or add trips. The wait in the cold is his example of poor service, not a reason to prefer cars."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "Reporting an opinion",
+      "body": [
+        "Name the person once, with a detail from the document: «Nadine, infirmière». Then choose one of two tools. «Selon» or «d'après» plus the name already means \"in this person's opinion\", so the sentence goes straight to the idea. A reporting verb does the same work after the name: «Nadine estime que».",
+        "Choose a verb that shows the attitude. «Estimer que» and «souligner que» are neutral. «Se réjouir de» and «apprécier» are positive. «Craindre», «regretter» and «s'opposer à» are negative. After «craindre que» and «regretter que», the verb is in the subjunctive; with a noun you avoid the question: «Robert craint une baisse de la qualité».",
+        "Mark the change of side with «au contraire», «en revanche» or «tandis que». Never say who is right. Words such as «heureusement», «avec raison» or «malheureusement» give your opinion, and it is not time for it yet."
+      ],
+      "examples": [
+        {
+          "fr": "D'après Nadine, la circulation est plus fluide.",
+          "en": "According to Nadine, traffic flows better."
+        },
+        {
+          "fr": "Robert craint que le service devienne moins bon.",
+          "en": "Robert fears that the service may get worse.",
+          "note": "Subjunctive after «craindre que»"
+        },
+        {
+          "fr": "Nadine apprécie la gratuité, tandis que Robert s'y oppose.",
+          "en": "Nadine likes free transport, whereas Robert is against it."
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Match each reporting verb with its meaning.",
+      "pairs": [
+        {
+          "left": "estimer que",
+          "right": "to consider that"
+        },
+        {
+          "left": "souligner que",
+          "right": "to stress that"
+        },
+        {
+          "left": "craindre",
+          "right": "to fear"
+        },
+        {
+          "left": "se réjouir de",
+          "right": "to be pleased about"
+        },
+        {
+          "left": "s'opposer à",
+          "right": "to be against"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Report an opinion. Complete the expression that means \"according to\".",
+      "sentence": "D'___ Robert, la gratuité entraînerait une baisse de la qualité.",
+      "answers": [
+        "après"
+      ],
+      "why": "«D'après» means the same as «selon». Nothing else is needed: the idea follows directly. The conditional «entraînerait» shows a result that is only imagined."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "Which sentence reports Robert's opinion correctly?",
+      "options": [
+        "Selon Robert, la gratuité est une mauvaise idée.",
+        "Selon Robert, il pense que la gratuité est une mauvaise idée.",
+        "Selon que Robert, la gratuité est une mauvaise idée.",
+        "Selon à Robert, la gratuité est une mauvaise idée."
+      ],
+      "answer": 0,
+      "why": "«Selon» is followed directly by the name, then by the idea. «Selon Robert, il pense que» says the same thing twice, and «selon» takes neither «que» nor «à» before a name."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "Robert is afraid of a result. Write the verb in the right form.",
+      "sentence": "Robert craint que l'autobus ne ___ plus aussi souvent. (venir)",
+      "answers": [
+        "vienne"
+      ],
+      "why": "«Craindre que» takes the subjunctive: «que l'autobus vienne». Here «ne… plus» is an ordinary negative: he fears that it will no longer come as often."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "New words, same idea",
+      "body": [
+        "Copying sentences from the documents shows that you can copy, not that you can write. It is also a risk in the exam: a text that copies them can be refused a level. You may keep the key words of the topic, such as «autobus» or «billet». For the rest, use three moves.",
+        "Move 1: go from the detail to the idea. «Cent dollars par mois» becomes «des économies». Move 2: change a verb or an adjective into a noun. «Les prix augmentent» becomes «la hausse des prix». Move 3: go from «je» to «il» or «elle», and change «mon» to «son».",
+        "Then check two things. Have you added an idea that is not there? Have you made the opinion stronger or weaker? A fair summary is one that Nadine and Robert would both accept."
+      ],
+      "examples": [
+        {
+          "fr": "J'économise près de cent dollars par mois.",
+          "en": "I save almost a hundred dollars a month.",
+          "note": "The document"
+        },
+        {
+          "fr": "Elle fait des économies importantes.",
+          "en": "She makes significant savings.",
+          "note": "Your words: detail to idea, «je» to «elle»"
+        },
+        {
+          "fr": "Il y a moins de bouchons le matin.",
+          "en": "There are fewer traffic jams in the morning.",
+          "note": "The document"
+        },
+        {
+          "fr": "Elle constate une amélioration de la circulation.",
+          "en": "She notices an improvement in traffic.",
+          "note": "Your words: a noun takes over"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "Which sentence sums up this extract fairly, in new words?",
+      "context": "J'économise près de cent dollars par mois et mes deux adolescents se déplacent sans me demander de les conduire.",
+      "options": [
+        "Nadine y voit un gain d'argent et davantage d'autonomie pour ses enfants.",
+        "Nadine économise près de cent dollars par mois et ses adolescents se déplacent seuls.",
+        "Nadine gagne plus d'argent depuis que ses enfants travaillent en ville.",
+        "Nadine a raison : cette mesure est excellente pour toutes les familles."
+      ],
+      "answer": 0,
+      "why": "«Un gain d'argent» and «davantage d'autonomie» replace the details with ideas. «Près de cent dollars par mois» is copied from the document, «ses enfants travaillent» is not in it, and «a raison» gives the writer's opinion."
+    },
+    {
+      "id": "m2",
+      "type": "match",
+      "prompt": "Change a sentence into a noun phrase. Match the pairs.",
+      "pairs": [
+        {
+          "left": "Les prix augmentent.",
+          "right": "la hausse des prix"
+        },
+        {
+          "left": "Le service est moins bon.",
+          "right": "la baisse de la qualité"
+        },
+        {
+          "left": "On attend moins longtemps.",
+          "right": "la réduction de l'attente"
+        },
+        {
+          "left": "Tout le monde peut entrer.",
+          "right": "l'accès pour tous"
+        },
+        {
+          "left": "Les petites boutiques ferment.",
+          "right": "la disparition des commerces"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "type": "choice",
+      "prompt": "A student drafts the first part of task 3. Which sentence should come out?",
+      "options": [
+        "Heureusement, Robert rappelle avec raison que rien n'est gratuit.",
+        "Les deux documents portent sur la gratuité de l'autobus.",
+        "Robert s'inquiète au contraire pour la qualité du service.",
+        "D'après Nadine, la mesure allège aussi la circulation."
+      ],
+      "answer": 0,
+      "why": "«Heureusement» and «avec raison» take Robert's side, and the first part must stay neutral. The other sentences give the topic or report an opinion."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Report the second opinion with a contrast. Put the sentence in order.",
+      "words": [
+        "Robert",
+        "estime au contraire",
+        "que",
+        "cette mesure",
+        "nuirait",
+        "à la qualité du service"
+      ],
+      "en": "Robert, on the contrary, considers that this measure would harm the quality of the service.",
+      "why": "Name, reporting verb and contrast, «que», then the idea. «Nuire» is followed by «à»: «nuire à la qualité»."
+    },
+    {
+      "id": "c5",
+      "type": "choice",
+      "prompt": "Compare two first parts. Which one is better, and why?",
+      "context": "Version A : Les deux documents portent sur la gratuité de l'autobus. Nadine, infirmière, y est favorable, car elle dépense moins et la circulation s'améliore. Robert, retraité, redoute en revanche un service de moins bonne qualité, faute d'argent.\n\nVersion B : Nadine dit qu'elle laisse sa voiture au garage et qu'elle économise près de cent dollars par mois. Elle dit aussi qu'il y a moins de bouchons le matin. Robert n'est pas d'accord.",
+      "options": [
+        "A: both sides get similar space, and the ideas are in new words",
+        "A: the writer adds an opinion, which makes the text more personal",
+        "B: it keeps the exact words of the documents, so it is more accurate",
+        "B: the second opinion is clear enough without any reason"
+      ],
+      "answer": 0,
+      "why": "Version A gives each person a position and a reason. Version B repeats «elle dit», copies «près de cent dollars par mois» and never says why Robert disagrees."
+    },
+    {
+      "id": "w1",
+      "type": "write",
+      "task": 3,
+      "prompt": "Que faire des vieux bâtiments du centre-ville ?\n\nDocument 1 (extrait d'un guide du patrimoine)\nL'ancienne gare a fermé ses portes il y a quarante ans. Aujourd'hui, elle abrite une bibliothèque, un café et deux salles de musique. On a conservé les murs de pierre et la grande horloge, que des visiteurs viennent photographier chaque été. Le chantier a duré trois ans et a donné du travail à une soixantaine d'artisans de la région. Une ville qui garde ses vieux bâtiments garde aussi une partie de sa mémoire : les enfants du quartier savent où leurs arrière-grands-parents prenaient le train, et ils en sont fiers.\n\nDocument 2 (extrait d'un magazine d'urbanisme)\nRestaurer un immeuble de 1910 coûte souvent plus cher que d'en construire un neuf. Les fenêtres laissent passer le froid, les escaliers sont trop étroits et rien n'est prévu pour les fauteuils roulants. Pendant qu'on discute de la couleur des briques, des familles cherchent un logement. Sur le même terrain, un bâtiment moderne pourrait en accueillir quatre-vingts. Une photo et une plaque suffisent parfois à rappeler le passé ; les besoins d'aujourd'hui, eux, ne peuvent pas attendre.\n\nCes auteurs ne disent pas clairement « pour » ou « contre » : trouvez d'abord ce que chacun défend. Rédigez ensuite seulement la première partie de la tâche 3 : présentez les deux opinions avec vos propres mots (entre 40 et 60 mots), sans donner votre point de vue.",
+      "minWords": 40,
+      "maxWords": 60,
+      "checklist": [
+        "My first sentence gives the topic of both documents.",
+        "I say what each author defends, although neither says it directly.",
+        "I give at least one reason for each side.",
+        "I use a word of contrast, such as «en revanche» or «tandis que».",
+        "I have not copied more than three words in a row, apart from the topic.",
+        "Nothing in my text shows which side I prefer."
+      ],
+      "modelAnswer": "Les deux documents portent sur l'avenir des bâtiments anciens. Le premier auteur souhaite qu'on les restaure : selon lui, ils retrouvent une utilité, créent des emplois et transmettent l'histoire du quartier. Le second estime au contraire que ces travaux sont trop coûteux et qu'il vaut mieux construire des logements modernes, confortables et accessibles à tous."
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "Les deux documents portent sur la gratuité des transports.",
+      "en": "Both documents are about free transport.",
+      "also": [
+        "Les deux documents portent sur les transports gratuits.",
+        "Les deux documents parlent de la gratuité des transports.",
+        "Les deux documents traitent de la gratuité des transports."
+      ]
+    },
+    {
+      "fr": "Selon l'auteur, cette mesure est inutile.",
+      "en": "According to the author, this measure is pointless.",
+      "also": [
+        "D'après l'auteur, cette mesure est inutile.",
+        "Selon l'auteure, cette mesure est inutile.",
+        "D'après l'auteure, cette mesure est inutile.",
+        "Selon l'autrice, cette mesure est inutile.",
+        "D'après l'autrice, cette mesure est inutile."
+      ]
+    },
+    {
+      "fr": "D'après elle, tout le monde y gagne.",
+      "en": "According to her, everyone benefits from it.",
+      "also": [
+        "Selon elle, tout le monde y gagne.",
+        "D'après elle, tout le monde en profite.",
+        "Selon elle, tout le monde en profite."
+      ]
+    },
+    {
+      "fr": "L'auteur estime que le prix est justifié.",
+      "en": "The author considers that the price is justified.",
+      "also": [
+        "L'auteure estime que le prix est justifié.",
+        "L'auteur considère que le prix est justifié.",
+        "L'auteure considère que le prix est justifié.",
+        "L'auteur trouve que le prix est justifié.",
+        "L'auteur juge que le prix est justifié."
+      ]
+    },
+    {
+      "fr": "Elle souligne que les familles font des économies.",
+      "en": "She stresses that families save money.",
+      "also": [
+        "Elle insiste sur le fait que les familles font des économies."
+      ]
+    },
+    {
+      "fr": "Il craint une baisse de la qualité.",
+      "en": "He fears a drop in quality.",
+      "also": [
+        "Il craint une baisse de qualité.",
+        "Il redoute une baisse de la qualité.",
+        "Il redoute une baisse de qualité.",
+        "Il a peur d'une baisse de la qualité."
+      ]
+    },
+    {
+      "fr": "Elle se réjouit de ce changement.",
+      "en": "She is pleased about this change.",
+      "also": [
+        "Elle est contente de ce changement.",
+        "Elle est heureuse de ce changement.",
+        "Elle est satisfaite de ce changement."
+      ]
+    },
+    {
+      "fr": "Robert, en revanche, s'y oppose.",
+      "en": "Robert, on the other hand, is against it.",
+      "also": [
+        "Robert, par contre, s'y oppose.",
+        "En revanche, Robert s'y oppose.",
+        "Par contre, Robert s'y oppose.",
+        "Robert, en revanche, y est opposé.",
+        "Robert, en revanche, est contre."
+      ]
+    },
+    {
+      "fr": "Elle y est favorable, tandis que lui la juge trop chère.",
+      "en": "She is in favour of it, whereas he finds it too expensive.",
+      "also": [
+        "Elle y est favorable, tandis qu'il la juge trop chère.",
+        "Elle y est favorable, alors que lui la juge trop chère.",
+        "Elle y est favorable, alors qu'il la juge trop chère.",
+        "Elle y est favorable, tandis que lui la trouve trop chère.",
+        "Elle y est favorable, alors que lui la trouve trop chère.",
+        "Elle y est favorable, alors qu'il la trouve trop chère."
+      ]
+    },
+    {
+      "fr": "Cette mesure nuirait à la qualité du service.",
+      "en": "This measure would harm the quality of the service."
+    }
+  ]
+}

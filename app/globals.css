@@ -6,7 +6,7 @@
   --background: #ffffff;
   --soft: #e9f1ee;
   --line: #cbd9d5;
-  --control: #7c918d;
+  --control: #6f8480;
   --text: #0e2326;
   --muted: #45605f;
   --spruce: #134e4a;
@@ -75,6 +75,12 @@
     letter-spacing: -0.015em;
     text-wrap: balance;
   }
+  h1,
+  h2,
+  h3 {
+    /* With wide letter spacing one long word can be wider than a phone. */
+    overflow-wrap: anywhere;
+  }
   h1 {
     font-size: 1.875rem;
   }
@@ -92,6 +98,24 @@
 }
 
 @layer components {
+  /* The first stop on every page, in sight only when it has the focus. */
+  .skip-link {
+    position: absolute;
+    z-index: 30;
+    top: 0.5rem;
+    left: 0.5rem;
+  }
+  .skip-link:not(:focus) {
+    width: 1px;
+    height: 1px;
+    min-height: 0;
+    overflow: hidden;
+    padding: 0;
+    border: 0;
+    margin: 0;
+    box-shadow: none;
+    clip-path: inset(50%);
+  }
   .btn {
     @apply inline-flex min-h-12 cursor-pointer items-center justify-center rounded-2xl border-2 border-spruce bg-spruce px-6 py-2 text-center font-bold text-on-spruce;
     @apply hover:brightness-110 disabled:cursor-default disabled:opacity-60;
@@ -140,6 +164,171 @@ body:has([data-in-test]) :is(.site-header, .footer-links) {
   display: none;
 }
 
+/* The learner's pages. Signed out, only the link to saved results. */
+.site-nav {
+  display: flex;
+  gap: 0.25rem;
+}
+.site-nav-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  color: var(--spruce);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.site-nav-icon,
+html:not([data-signed-in]) .site-nav-label,
+html:not([data-signed-in]) .site-nav-link:not([href="/progress"]),
+html[data-signed-in] .site-nav-your {
+  display: none;
+}
+html[data-signed-in] .site-nav-link {
+  border-radius: 0.75rem;
+  padding-inline: 0.875rem;
+  color: var(--text);
+  text-decoration: none;
+}
+html[data-signed-in] .site-nav-link:hover {
+  background: var(--soft);
+}
+html[data-signed-in] .site-nav-link[aria-current] {
+  color: var(--spruce);
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.5rem;
+}
+@media (max-width: 47.99rem) {
+  /* On a phone, a bar within reach of the thumb. */
+  html[data-signed-in] .site-nav {
+    position: fixed;
+    z-index: 20;
+    inset: auto 0 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0;
+    border-top: 1px solid var(--line);
+    background: var(--background);
+    padding: 0.25rem 0.25rem calc(0.25rem + env(safe-area-inset-bottom));
+  }
+  html[data-signed-in] .site-nav-link {
+    min-height: 3.5rem;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.125rem;
+    padding-inline: 0;
+    font-size: 0.8125rem;
+    line-height: 1.2;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  html[data-signed-in] .site-nav-link:hover {
+    background: none;
+  }
+  html[data-signed-in] .site-nav-link[aria-current] {
+    text-decoration: none;
+  }
+  .site-nav-icon {
+    border-radius: 999px;
+    padding: 0.125rem 0.875rem;
+  }
+  html[data-signed-in] .site-nav-icon {
+    display: block;
+  }
+  .site-nav-icon svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  .site-nav-link[aria-current] .site-nav-icon {
+    background: var(--spruce);
+    color: var(--on-spruce);
+  }
+  /* "Progress" in one piece. */
+  @media (max-width: 22rem) {
+    html[data-signed-in] .site-nav-link {
+      font-size: 0.75rem;
+    }
+  }
+  /* On a very low screen, as at 400% zoom, a fixed bar would take a quarter of the room: there it stands in the header. */
+  @media (max-height: 31.99rem) {
+    html[data-signed-in] .site-nav {
+      position: static;
+      border-top: 0;
+      flex: 1 1 100%;
+    }
+    html[data-signed-in] .site-header {
+      flex-wrap: wrap;
+    }
+    html[data-signed-in] .site-header > :has(.site-nav) {
+      flex: 1 1 100%;
+    }
+  }
+  @media (min-height: 32rem) {
+    /* The end of the page, and whatever has the focus, stay above the bar. */
+    html[data-signed-in] {
+      scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+    }
+    html[data-signed-in] body:not(:has([data-in-test])) {
+      padding-bottom: calc(4.125rem + env(safe-area-inset-bottom));
+    }
+  }
+}
+
+/*
+ * In a lesson on a phone, the button that leads on stays in sight above the bar until its own place in the step is reached.
+ * It moves within its parent, so the rows between it and the step are taken out of the layout. Not on a screen that is too low.
+ */
+@media (max-width: 47.99rem) and (min-height: 32rem) {
+  html[data-signed-in] .lesson .step-row {
+    display: contents;
+  }
+  html[data-signed-in] .lesson .step-main {
+    position: sticky;
+    z-index: 10;
+    /* A little under the bar, or a line of text shows between them. */
+    bottom: calc(4rem + env(safe-area-inset-bottom));
+    /* From edge to edge of the page, so that no text shows beside it. Not in vw, which counts a scrollbar as well. */
+    width: auto;
+    align-self: stretch;
+    margin: -0.5rem -1.25rem;
+    padding: 1rem 1.25rem 0.5rem;
+    background: linear-gradient(transparent, var(--background) 0.75rem);
+  }
+  html[data-signed-in]:has(.lesson .step-main) {
+    scroll-padding-bottom: calc(10rem + env(safe-area-inset-bottom));
+  }
+}
+
+/* The clock of a mock paper stays in sight while the page scrolls. On a low screen it would cover too much of the text. */
+@media (min-height: 32rem) {
+  .paper-clock {
+    position: sticky;
+    z-index: 10;
+    top: 0;
+    margin: -0.75rem -1.25rem;
+    padding: 0.75rem 1.25rem;
+    background: var(--background);
+  }
+}
+/* The task and the text of a mock paper, side by side and wider than the column where there is room. */
+@media (min-width: 64rem) {
+  .beside {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    margin-inline: calc((100% - min(72rem, 100vw - 3rem)) / 2);
+  }
+}
+
+/* Where the browser puts its own colours in place of ours, the current place needs another sign. */
+@media (forced-colors: active) {
+  html[data-signed-in] .site-nav-link[aria-current],
+  .btn[aria-current] {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.25rem;
+  }
+}
+
 /* On the landing page the header stays in view, with its sections and the way into the test. */
 .landing-nav,
 .landing-start {
@@ -160,8 +349,12 @@ body:has(.landing) .landing-start {
     display: none;
   }
 }
+/* A learner who is signed in has their own pages there. */
+html[data-signed-in] body:has(.landing) .landing-start {
+  display: none;
+}
 @media (min-width: 64rem) {
-  body:has(.landing) .landing-nav {
+  html:not([data-signed-in]) body:has(.landing) .landing-nav {
     display: flex;
     gap: 0.5rem;
   }

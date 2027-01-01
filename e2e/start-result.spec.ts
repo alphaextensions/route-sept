@@ -6,7 +6,7 @@ import { probe } from "./helpers/bodies";
 import { attemptIdOf, finishCheck, ideas, startCheck } from "./helpers/check";
 import { deleteTexts, shiftBack } from "./helpers/database";
 import { finishByApi, heading } from "./helpers/listening";
-import { newEmail, signIn } from "./helpers/sign-in";
+import { newEmail, onSecondDevice, signIn } from "./helpers/sign-in";
 
 const task = content.writing.flatMap(({ tasks }) => tasks).find(({ id }) => id === "A1")!;
 const SPOKEN: SpeakingInput = { skipped: false, i3: { seconds: 32, pauses: 3 }, t1: null };
@@ -48,9 +48,8 @@ test('a finished test shows four rows: two bands, two "Not scored" with tips', a
   await page.reload();
   await expectResult(page);
 
-  const second = await browser.newContext();
-  const phone = await second.newPage();
-  await signIn(phone, email, "/start");
+  const phone = await onSecondDevice(browser, page, "/start");
+  const second = phone.context();
   await expectResult(phone);
   await second.close();
 });
@@ -70,12 +69,18 @@ test("the lower skill is the next step, and equal results offer the 12-question 
   await startCheck(page);
   let last = await finishCheck(page, { listening: 5, reading: 4 }, SPOKEN);
   await page.goto("/start");
-  await expect(next(page)).toContainText("Reading was the lower of the two");
+  await expect(next(page)).toContainText("reading was the lower of listening and reading");
   await expect(next(page)).toContainText("For writing and speaking, start with the tips above.");
-  await expect(next(page).getByRole("link")).toHaveAttribute("href", `/results/${last.reading.id}`);
+  await expect(next(page).getByRole("link", { name: "the reading explanations" })).toHaveAttribute("href", `/results/${last.reading.id}`);
+  await expect(next(page).getByRole("link", { name: "Open the course" })).toHaveAttribute("href", "/learn");
+  // The course follows it: the modules are named, and after module 1 the first of them comes next.
+  await expect(next(page)).toContainText(/modules 3, 10 and \d+ teach it\. Start with module 1/);
+  await page.goto("/today");
+  await expect(main(page).getByRole("region", { name: "Give reading more of your time" })).toContainText(/modules 3, 10 and \d+ teach it\. They are part of premium\./);
+  await page.goto("/start");
 
   for (const [right, reason] of [
-    [{ listening: 2, reading: 5 }, "Listening was the lower of the two"],
+    [{ listening: 2, reading: 5 }, "listening was the lower of listening and reading"],
     [{ listening: 4, reading: 4 }, "Listening and reading came out level"],
   ] as const) {
     await again(page).click();
@@ -83,7 +88,7 @@ test("the lower skill is the next step, and equal results offer the 12-question 
     last = await finishCheck(page, right);
     await page.goto("/start");
     await expect(next(page)).toContainText(reason);
-    await expect(next(page).getByRole("link", { name: "Take the listening test" })).toHaveAttribute("href", "/practice/listening");
+    await expect(next(page).getByRole("link", { name: "the listening test" })).toHaveAttribute("href", "/practice/listening");
   }
 });
 
@@ -190,7 +195,7 @@ test('a deleted text says "Text deleted", and the test stays finished', async ({
   for (const address of ["/start", "/progress"]) {
     await page.goto(address);
     await expect(row(page, "Writing")).toContainText("Text deleted");
-    await expect(row(page, "Writing")).not.toContainText(/Not scored|Tips|Nothing to flag/);
+    await expect(row(page, "Writing")).not.toContainText(/Not scored|Tips|Nothing found/);
     await expect(row(page, "Writing").getByRole("link")).toHaveCount(0);
     await expect(row(page, "Speaking")).toContainText("Not scored");
   }

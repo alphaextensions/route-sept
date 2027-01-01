@@ -2,7 +2,9 @@
 
 import { useEffect, useEffectEvent, useState } from "react";
 import { CardPage } from "@/components/CardPage";
+import { ExtraTimeNote } from "@/components/ExtraTimeNote";
 import type { AttemptView } from "@/lib/attempts/types";
+import type { ExtraTime } from "@/lib/exam/extra-time";
 import { ApiError, createAttemptApi } from "./api";
 import { hasWork, type Notice as Reason } from "./attempt-session";
 import { learnerStorage, type KeyValue } from "./learner-storage";
@@ -121,6 +123,7 @@ export function EntryScreen({
   intro,
   questions,
   minutes,
+  extra,
   rules,
   marker,
   button,
@@ -130,7 +133,9 @@ export function EntryScreen({
   title: string;
   intro: string;
   questions: number;
+  /** With the extra time. */
   minutes: number;
+  extra: ExtraTime;
   rules: string[];
   /** The class that gives the list its skill's colour. */
   marker: string;
@@ -174,6 +179,7 @@ export function EntryScreen({
             <li key={rule}>{rule}</li>
           ))}
         </ul>
+        <ExtraTimeNote extra={extra} />
         {phase.notice && (
           <p role="alert" className="note">
             {startMessages[phase.notice] ?? "Something went wrong on our side. Please press the button again in a moment."}

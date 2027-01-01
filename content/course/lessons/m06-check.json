@@ -1,0 +1,190 @@
+{
+  "id": "m06-check",
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "lesson": "m06-l1",
+      "prompt": "The examiner asks «Qu'est-ce que vous faites pendant votre temps libre ?» Which reply has all three moves: answer, detail and reason?",
+      "options": [
+        "Je fais de la photo, surtout au bord du lac. J'aime ça parce que ça m'oblige à sortir, même en hiver.",
+        "Je fais de la photo, surtout au bord du lac. J'y vais le dimanche matin avec mon appareil et un ami.",
+        "Je fais de la photo. J'aime ça parce que c'est agréable et parce que ça me plaît vraiment beaucoup.",
+        "Je n'ai pas beaucoup de temps libre, parce que je travaille le soir et que j'ai trois jeunes enfants."
+      ],
+      "answer": 0,
+      "why": "It answers («Je fais de la photo»), adds where («au bord du lac») and gives a real reason («parce que ça m'oblige à sortir»). The reply with «le dimanche matin» has no reason, the one with «c'est agréable» has no detail, and «Je n'ai pas beaucoup de temps libre» does not name an activity."
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "lesson": "m06-l1",
+      "prompt": "You started last autumn and you are still learning. Complete the sentence with one word.",
+      "sentence": "J'apprends l'espagnol ___ l'automne dernier.",
+      "answers": [
+        "depuis"
+      ],
+      "why": "«Depuis» goes with the present, «j'apprends», for something that started in the past and continues. It works with a date as well as with a length of time."
+    },
+    {
+      "id": "l1",
+      "type": "listen",
+      "lesson": "m06-l1",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Je suis arrivé à Calgary il y a six ans. J'ai d'abord été chauffeur de taxi, et maintenant je suis électricien. Côté projets, j'ai l'intention de créer ma propre entreprise avec un collègue. Pour l'instant, nous cherchons un local."
+        }
+      ],
+      "question": "Quel est le projet de cet homme ?",
+      "options": [
+        "Ouvrir une entreprise avec un collègue",
+        "Changer de métier pour être électricien",
+        "Travailler comme chauffeur de taxi",
+        "Quitter Calgary pour une autre ville"
+      ],
+      "answer": 0,
+      "why": "His plan follows «j'ai l'intention de»: «créer ma propre entreprise avec un collègue». He was a taxi driver first, and he is already an electrician."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "lesson": "m06-l2",
+      "prompt": "Put the words in order to make a question. Start with «À partir de».",
+      "words": [
+        "À partir de",
+        "quel âge",
+        "est-ce que",
+        "les enfants",
+        "peuvent",
+        "s'inscrire"
+      ],
+      "en": "From what age can children sign up?",
+      "why": "«À partir de» goes before the question word «quel âge». After «est-ce que», the subject «les enfants» comes before the verb «peuvent»."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "lesson": "m06-l2",
+      "prompt": "Ask which documents are needed. Complete the question with one word.",
+      "sentence": "___ sont les documents à fournir pour l'inscription ?",
+      "answers": [
+        "Quels"
+      ],
+      "why": "«Quel» agrees with the noun, even when «être» stands between them. «Documents» is masculine plural, so it is «quels»."
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "lesson": "m06-l2",
+      "prompt": "Match each question with its answer.",
+      "pairs": [
+        {
+          "left": "Combien de temps dure la visite ?",
+          "right": "Environ une heure et demie."
+        },
+        {
+          "left": "D'où est-ce qu'on part ?",
+          "right": "De l'entrée du musée."
+        },
+        {
+          "left": "Avec qui est-ce qu'on fait la visite ?",
+          "right": "Avec une guide de la ville."
+        },
+        {
+          "left": "Pourquoi faut-il réserver ?",
+          "right": "Parce que les groupes sont petits."
+        },
+        {
+          "left": "Quand a lieu la prochaine visite ?",
+          "right": "Samedi à dix heures."
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "lesson": "m06-l3",
+      "prompt": "The employee says the sentence below. Which follow-up question uses the answer and moves the exchange forward?",
+      "context": "Le stationnement est gratuit pour nos clients, mais il est fermé les jours de match.",
+      "options": [
+        "Et ces jours-là, où est-ce que je peux me garer ?",
+        "Et est-ce que le stationnement est gratuit ou payant ?",
+        "Et est-ce qu'il y a un stationnement pour les clients ?",
+        "Et combien coûte le stationnement les jours sans match ?"
+      ],
+      "answer": 0,
+      "why": "«Ces jours-là» picks up «les jours de match», the exception you were told about. The other questions have already been answered: there is parking, and it is free on other days."
+    },
+    {
+      "id": "l2",
+      "type": "listen",
+      "lesson": "m06-l3",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Pour le cours de natation, vous pouvez payer en deux fois. Vous versez la moitié à l'inscription et le reste au début du mois de mars. Par contre, si vous arrêtez le cours, nous ne remboursons pas."
+        }
+      ],
+      "question": "Quelle phrase montre que le client a bien compris ?",
+      "options": [
+        "Si j'ai bien compris, je paie la deuxième partie en mars.",
+        "Si j'ai bien compris, je dois tout payer à l'inscription.",
+        "Si j'ai bien compris, je paie la première partie en mars.",
+        "Si j'ai bien compris, vous me remboursez si j'arrête."
+      ],
+      "answer": 0,
+      "why": "The client pays half at registration and «le reste au début du mois de mars». There is no refund: «nous ne remboursons pas»."
+    },
+    {
+      "id": "g3",
+      "type": "gap",
+      "lesson": "m06-l3",
+      "prompt": "Imagine a problem. Complete the question with one word.",
+      "sentence": "Et si le vol est annulé, qu'est-ce ___ se passe ?",
+      "answers": [
+        "qui"
+      ],
+      "why": "«Qu'est-ce qui» asks \"what\" when it is the subject of the verb, here «se passe». «Qu'est-ce que» would need a subject after it, as in «qu'est-ce que je fais»."
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "lesson": "m06-l4",
+      "prompt": "A speaker has forgotten a word and describes it. Which word is it?",
+      "context": "C'est un objet qui sert à rester au sec. On l'ouvre et on le tient au-dessus de sa tête quand il pleut.",
+      "options": [
+        "un parapluie",
+        "un imperméable",
+        "un sac à dos",
+        "un rideau"
+      ],
+      "answer": 0,
+      "why": "You open «un parapluie» and hold it above your head. «Un imperméable» is also for the rain, but you wear it."
+    },
+    {
+      "id": "c4",
+      "type": "choice",
+      "lesson": "m06-l4",
+      "prompt": "You said that you have two brothers, but you have three. Which sentence repairs the mistake and goes on?",
+      "options": [
+        "J'ai deux frères, pardon, je veux dire trois, et ils vivent à Laval.",
+        "J'ai deux frères, c'est-à-dire que j'ai des frères, et ils vivent à Laval.",
+        "J'ai deux frères, comment dire, deux ou trois, et ils vivent à Laval.",
+        "J'ai deux frères, bref, ils sont deux, et ils vivent à Laval."
+      ],
+      "answer": 0,
+      "why": "«Pardon, je veux dire trois» replaces the wrong number once, and the sentence continues. The others repeat the mistake or leave the number unclear."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "lesson": "m06-l4",
+      "prompt": "Listen, then type the sentence you hear.",
+      "text": "Laissez-moi réfléchir un instant avant de répondre.",
+      "en": "Let me think for a moment before answering."
+    }
+  ],
+  "phrases": []
+}

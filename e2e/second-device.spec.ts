@@ -4,7 +4,7 @@ import type { AttemptResult, AttemptView } from "@/lib/attempts/types";
 import { checkAccessibility } from "./helpers/accessibility";
 import { finishByApi, heading, hear, options, positionFor, skipTo, speedUpRecordings, type Outcome } from "./helpers/listening";
 import { copyResult, shiftBack } from "./helpers/database";
-import { askForLink, emailedLink, newEmail, openLink, signIn } from "./helpers/sign-in";
+import { askForLink, emailedLink, newEmail, onSecondDevice, openLink, signIn } from "./helpers/sign-in";
 
 /** 7 right, 4 wrong and 1 blank. */
 const MIXED: Outcome[] = [
@@ -185,7 +185,7 @@ test("the questions open by keyboard, without JavaScript", async ({ page, browse
 });
 
 test("/progress lists finished tests newest first, and is friendly when there are none", async ({ page, browser }) => {
-  await signIn(page, newEmail());
+  await signIn(page, newEmail(), "/progress");
   await expect(page.getByText("You haven’t finished a test yet.")).toBeVisible();
   await expect(tests(page)).toHaveCount(0);
   const offers = page.getByRole("main").getByRole("link");
@@ -262,6 +262,11 @@ test("search engines are kept out of every page", async ({ page }) => {
     await page.goto(path);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, nofollow");
   }
+  // Without a token that page leads on to another, and leaves none of its own title and tags there.
+  await expect(page).toHaveURL(/\/sign-in\?expired=1/);
+  await expect(page).toHaveTitle("This link did not work · Route Sept");
+  await expect(page.locator("head title")).toHaveCount(1);
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(1);
 });
 
 test("the front page and the header lead to saved results", async ({ page }) => {
@@ -326,7 +331,7 @@ test("answers left on this device when time ran out offline are sent, not scored
   await page.route("**/api/**", (route) => route.abort());
   await context.setOffline(false);
   await page.getByRole("link", { name: "Go to the home page" }).click();
-  await expect(page.getByRole("heading", { name: "Your road to NCLC 7" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Your road toward NCLC 7" })).toBeVisible();
   await page.unrouteAll();
   await anHourAgo(page, id);
 
@@ -407,9 +412,8 @@ test("a test whose time ran out elsewhere can be scored on a second device, and 
   await saved;
   await page.goto("/");
 
-  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
-  const phone = await context.newPage();
-  await signIn(phone, email);
+  const phone = await onSecondDevice(browser, page, "/progress", { viewport: { width: 390, height: 844 } });
+  const context = phone.context();
   await expect(tests(phone)).toContainText("Still running");
   await expect(phone.getByRole("button", { name: "Score it now" })).toHaveCount(0);
   await phone.goto(`/results/${id}`);
@@ -445,9 +449,9 @@ test("a test more than a day past its time is scored when /progress is opened", 
 });
 
 test("no other site can show a page in a frame, and types are never guessed", async ({ page }) => {
-  for (const path of ["/", "/sign-in", "/auth/callback?token_hash=x&type=email", "/nowhere", "/api/attempts/x"]) {
+  for (const path of ["/", "/sign-in", "/sign-up", "/forgot-password", "/auth/callback?token_hash=x&type=email", "/nowhere", "/api/attempts/x"]) {
     const headers = (await page.request.get(path)).headers();
-    expect(headers["content-security-policy"], path).toBe("frame-ancestors 'none'");
+    expect(headers["content-security-policy"], path).toMatch(/script-src 'self' 'nonce-[\w+/=]+' 'strict-dynamic';.*frame-ancestors 'none'/);
     expect(headers["x-content-type-options"], path).toBe("nosniff");
     if (path.startsWith("/auth/")) expect(headers["referrer-policy"]).toBe("same-origin");
   }

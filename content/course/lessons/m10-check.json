@@ -1,0 +1,193 @@
+{
+  "id": "m10-check",
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "lesson": "m10-l1",
+      "prompt": "You have only the title, the first line and the last line. What is the main idea?",
+      "context": "Titre : Les toits blancs, une fraîcheur bon marché. Début : L'été, un toit noir peut atteindre soixante-dix degrés. Fin : Quelques pots de peinture blanche suffisent donc à rendre un immeuble plus agréable.",
+      "options": [
+        "Peindre un toit en blanc rafraîchit un immeuble à peu de frais.",
+        "Un toit noir peut atteindre soixante-dix degrés en été.",
+        "La peinture blanche coûte trop cher aux propriétaires.",
+        "Les étés deviennent plus chauds dans toutes les villes."
+      ],
+      "answer": 0,
+      "why": "The last line gives the idea: a few pots of paint are enough («suffisent») to make a building more comfortable. The temperature of black roofs is only the starting fact."
+    },
+    {
+      "id": "r1",
+      "type": "choice",
+      "lesson": "m10-l1",
+      "prompt": "What is the main idea of this text?",
+      "context": "L'ordinateur permet de presque tout noter : un étudiant rapide tape deux fois plus de mots qu'il n'en écrit à la main. On pourrait donc croire qu'il apprend mieux. Or, d'après une enquête récente, ceux qui écrivent à la main expliquent mieux les idées du cours une semaine plus tard. Comme ils ne peuvent pas tout copier, ils doivent choisir, résumer et reformuler.",
+      "options": [
+        "Écrire à la main aide à mieux comprendre un cours.",
+        "Un étudiant rapide tape deux fois plus de mots au clavier.",
+        "Les ordinateurs devraient disparaître des salles de cours.",
+        "Taper vite au clavier permet de mieux retenir les idées."
+      ],
+      "answer": 0,
+      "why": "«On pourrait donc croire» introduces a belief, and «or» turns the text around: those who write by hand «expliquent mieux les idées du cours». The typing speed is a detail, and nobody in the text asks for a ban on computers."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "lesson": "m10-l1",
+      "prompt": "What is the writer's main point?",
+      "context": "Samira a mis neuf mois à trouver un médecin de famille. Son cousin attend encore. Leur histoire est banale : dans la région, une personne sur cinq n'a pas de médecin. Il faudra en former davantage, mais aussi confier plus de soins aux infirmières et aux pharmaciens.",
+      "options": [
+        "Il faut plus de médecins et des soins mieux partagés.",
+        "Samira a attendu neuf mois pour trouver un médecin.",
+        "Les pharmaciens ont trop de travail dans la région.",
+        "Les médecins de famille voient trop peu de patients."
+      ],
+      "answer": 0,
+      "why": "The text opens with one person's story, then widens it: «leur histoire est banale». The last sentence, with «il faudra», says what the writer wants. Samira is only the example."
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "lesson": "m10-l2",
+      "prompt": "These sentences come from one opinion piece. Match each one with its role.",
+      "pairs": [
+        {
+          "left": "Les musées devraient être gratuits le dimanche.",
+          "right": "the thesis"
+        },
+        {
+          "left": "En effet, le prix décourage beaucoup de familles.",
+          "right": "a reason"
+        },
+        {
+          "left": "Dans une ville voisine, par exemple, les visites ont doublé.",
+          "right": "an example"
+        },
+        {
+          "left": "Certes, les musées y perdront un peu d'argent.",
+          "right": "a point granted to the other side"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "lesson": "m10-l2",
+      "prompt": "Complete the link between the reason and the conclusion.",
+      "sentence": "Cette ligne de train relie dix villages. C'est ___ il faut la conserver.",
+      "answers": [
+        "pourquoi"
+      ],
+      "hint": "One word. It is also a question word.",
+      "why": "«C'est pourquoi» introduces the consequence of what was said before. In an argument, the thesis often follows it."
+    },
+    {
+      "id": "r2",
+      "type": "read",
+      "lesson": "m10-l2",
+      "kind": "Opinion piece",
+      "text": "Louer aux touristes ou loger les habitants ?\n\nDans notre quartier, une porte sur cinq a sa boîte à clés. Derrière, il n'y a plus de voisins, mais des voyageurs qui restent trois nuits.\n\nLes propriétaires se défendent : le tourisme fait vivre les restaurants, et chacun est libre de louer son bien. Le premier argument est juste. Le second l'est moins, car cette liberté a un prix que d'autres paient. Quand un appartement rapporte plus en une semaine de festival qu'en un mois de bail, il quitte le marché, et les loyers voisins montent. L'école du quartier a ainsi perdu une classe entière en deux ans.\n\nIl ne s'agit pas de chasser les visiteurs. Mais une limite s'impose : que chacun puisse louer le logement où il habite, pendant ses vacances, et rien de plus.",
+      "question": "Quelle est la thèse de l'auteur ?",
+      "options": [
+        "La location aux touristes doit être limitée.",
+        "Le tourisme fait vivre les restaurants du quartier.",
+        "Chacun doit pouvoir louer son bien comme il veut.",
+        "L'école du quartier perd trop d'élèves."
+      ],
+      "answer": 0,
+      "why": "«Une limite s'impose» states what the writer wants. The restaurants are a point granted to the owners («le premier argument est juste»), the freedom to rent is the owners' opinion, and the school is an example of the effects."
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "lesson": "m10-l3",
+      "prompt": "What is the writer doing?",
+      "context": "Le site de la Ville est un modèle de simplicité : il ne faut que onze clics et trois mots de passe pour signaler un trou dans la rue. Bravo !",
+      "options": [
+        "Il se moque d'un site trop compliqué.",
+        "Il félicite la Ville pour un site simple.",
+        "Il explique comment signaler un problème.",
+        "Il annonce l'ouverture d'un nouveau site."
+      ],
+      "answer": 0,
+      "why": "The praise «un modèle de simplicité» does not match the fact: «onze clics et trois mots de passe». When praise and fact disagree, the praise is ironic."
+    },
+    {
+      "id": "r3",
+      "type": "read",
+      "lesson": "m10-l3",
+      "kind": "Article",
+      "text": "Emprunter une perceuse comme on emprunte un roman\n\nUne perceuse ne sert souvent que quelques minutes par an. Faut-il vraiment que chaque famille possède la sienne ? Depuis un an, la « bibliothèque d'objets » de notre quartier répond que non, et on ne peut que s'en réjouir.\n\nPour 30 $ par année, les membres empruntent des outils, des tentes ou des machines à coudre. Le local est minuscule, et les heures d'ouverture gagneraient à être élargies. Mais ce sont là les défauts d'un succès : l'équipe attendait 100 inscriptions, elle en a reçu 600.\n\nSurtout, on y rencontre des gens qu'on n'aurait jamais croisés ailleurs. Un retraité y montre à une étudiante comment poser une étagère ; elle lui explique son téléphone. Souhaitons à ce service d'être imité partout.",
+      "question": "Quelle est l'attitude de l'auteure envers ce service ?",
+      "options": [
+        "Elle l'approuve, malgré quelques défauts.",
+        "Elle le critique, car le local est trop petit.",
+        "Elle le décrit sans prendre position.",
+        "Elle le juge parfait, sans aucune réserve."
+      ],
+      "answer": 0,
+      "why": "«On ne peut que s'en réjouir» and «souhaitons à ce service d'être imité partout» show clear approval. The small room and short hours are real criticisms, so «parfait» is too strong, but «mais» puts them in second place."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "lesson": "m10-l3",
+      "prompt": "Put the words in order.",
+      "words": [
+        "Cette réforme",
+        "soulève",
+        "plus de questions",
+        "qu'elle",
+        "n'apporte",
+        "de réponses"
+      ],
+      "en": "This reform raises more questions than it gives answers.",
+      "why": "«Plus de… que» compares two quantities, and the second part often takes a «ne» that has no negative meaning. The sentence is a criticism: the reform does not solve much."
+    },
+    {
+      "id": "c4",
+      "type": "choice",
+      "lesson": "m10-l4",
+      "prompt": "What does this sentence tell you?",
+      "context": "Une centaine d'élèves ont assisté à la conférence sur le climat.",
+      "options": [
+        "Les élèves étaient présents à la conférence.",
+        "Les élèves ont aidé à préparer la conférence.",
+        "Les élèves ont demandé une autre conférence.",
+        "Les élèves ont donné eux-mêmes la conférence."
+      ],
+      "answer": 0,
+      "why": "«Assister à» means to be present at. It looks like English \"to assist\", but \"to help\" is «aider»."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "lesson": "m10-l4",
+      "prompt": "Complete with a noun from the family of «lent».",
+      "sentence": "Les habitants se plaignent de la ___ des travaux, qui durent depuis trois ans.",
+      "answers": [
+        "lenteur"
+      ],
+      "hint": "The quality of being slow.",
+      "why": "«-eur» can make a feminine noun of quality from an adjective: «lent, la lenteur», like «doux, la douceur». The word means slowness, and three years of roadworks confirm it."
+    },
+    {
+      "id": "r4",
+      "type": "choice",
+      "lesson": "m10-l4",
+      "prompt": "What does «engouement» mean here?",
+      "context": "Il y a quinze ans, la Ville cherchait des volontaires pour cultiver ses terrains vides. Aujourd'hui, l'engouement pour les jardins partagés est tel que 900 personnes sont inscrites sur la liste d'attente, et certaines patientent depuis quatre ans. La Ville promet d'ouvrir trois nouveaux terrains.",
+      "options": [
+        "un grand enthousiasme",
+        "un manque d'intérêt",
+        "une hausse des prix",
+        "une longue dispute"
+      ],
+      "answer": 0,
+      "why": "«Tel que» introduces the result, and the result gives the meaning: «900 personnes» are waiting for a garden, some for four years. The contrast with the past helps too: fifteen years ago, the city had to look for volunteers."
+    }
+  ],
+  "phrases": []
+}

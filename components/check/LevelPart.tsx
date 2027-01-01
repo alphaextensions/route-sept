@@ -5,6 +5,7 @@ import { useCallback, useMemo } from "react";
 import { forgetAttempt } from "@/components/test-runner/attempt-session";
 import { EntryScreen, useEntry } from "@/components/test-runner/entry";
 import { PlaceContext, type Place } from "@/components/test-runner/place";
+import type { ExtraTime } from "@/lib/exam/extra-time";
 import { partNames, partPath } from "./parts";
 
 const parts = {
@@ -33,12 +34,14 @@ export function LevelPart({
   attemptId,
   questions,
   minutes,
+  extra,
 }: {
   userId: string;
   part: keyof typeof parts;
   attemptId: string;
   questions: number;
   minutes: number;
+  extra: ExtraTime;
 }) {
   const router = useRouter();
   const { paper, intro, rules, marker } = parts[part];
@@ -77,6 +80,7 @@ export function LevelPart({
         intro={intro}
         questions={questions}
         minutes={minutes}
+      extra={extra}
         rules={[...rules, ...clockRules]}
         marker={marker}
         button={`Start ${part}`}

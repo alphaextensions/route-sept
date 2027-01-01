@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useCallback } from "react";
+import type { ExtraTime } from "@/lib/exam/extra-time";
 import { ATTEMPT_KEY, forgetAttempt, hasWork, holdsAttempt } from "./attempt-session";
 import { EntryScreen, useEntry } from "./entry";
 import type { KeyValue } from "./learner-storage";
@@ -12,12 +13,14 @@ export function TestRunner({
   wanted,
   questions,
   minutes,
+  extra,
 }: {
   userId: string;
   /** The test to open if this device holds it, instead of the one it remembers. */
   wanted: string | null;
   questions: number;
   minutes: number;
+  extra: ExtraTime;
 }) {
   const router = useRouter();
   const entry = useEntry(userId, {
@@ -58,6 +61,7 @@ export function TestRunner({
       intro="Recordings from easy to hard, with a Canadian and a French voice. It is a short test in the style of TCF Canada, at the pace of the real exam."
       questions={questions}
       minutes={minutes}
+      extra={extra}
       rules={[
         "Each recording plays once. Then the question appears.",
         "Use headphones if you can, and find a quiet place.",

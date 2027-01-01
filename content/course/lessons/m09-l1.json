@@ -1,0 +1,440 @@
+{
+  "id": "m09-l1",
+  "minutes": 30,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "The interviewer draws your map",
+      "body": [
+        "In an interview, one person asks and the other answers. The answers are often long, fast and full of detail. The questions are usually shorter and clearer, and each one opens a new part of the recording. So use the questions as signposts.",
+        "Follow three moves. Theme: the presenter's first sentence usually says who the guest is and what the topic is. Signpost: at each question, tell yourself in two or three words what is coming, such as “reason”, “problem” or “advice”. First words: listen hardest to the start of the answer, then to what follows «mais», «en fait» or «par contre».",
+        "While you listen, name each part in two words, such as “his reason” or “a problem”. The exam question comes after the recording, and your list then tells you which part it is about. If you hear a question about a difficulty, go back in your head to the answer that followed something like «le plus dur»."
+      ],
+      "examples": [
+        {
+          "fr": "Comment l'idée est-elle née ?",
+          "en": "How did the idea come about?",
+          "note": "Signpost: the beginning of the story"
+        },
+        {
+          "fr": "Qu'est-ce qui vous a poussé à partir ?",
+          "en": "What made you leave?",
+          "note": "Signpost: the reason"
+        },
+        {
+          "fr": "Qu'est-ce qui a été le plus dur ?",
+          "en": "What was the hardest part?",
+          "note": "Signpost: a difficulty"
+        },
+        {
+          "fr": "Et si c'était à refaire ?",
+          "en": "And if you had to do it again?",
+          "note": "Signpost: a look back, perhaps a regret"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Read each interviewer question. What will the answer give you?",
+      "pairs": [
+        {
+          "left": "Qu'est-ce qui vous a décidée à quitter Toronto ?",
+          "right": "a reason"
+        },
+        {
+          "left": "Comment vous y êtes-vous prise ?",
+          "right": "a method, step by step"
+        },
+        {
+          "left": "Où en est le projet aujourd'hui ?",
+          "right": "the present stage"
+        },
+        {
+          "left": "Que diriez-vous à un débutant ?",
+          "right": "advice"
+        },
+        {
+          "left": "Avec le recul, avez-vous des regrets ?",
+          "right": "a judgment on the past"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "The interview is over, and you hear the question «Quelle difficulté Karim rencontre-t-il ?». Which signpost opened the part you need?",
+      "options": [
+        "«Et qu'est-ce qui vous complique la vie ?»",
+        "«Et comment vous est venue cette idée ?»",
+        "«Et quels sont vos projets pour l'été ?»",
+        "«Et à qui s'adresse votre boutique ?»"
+      ],
+      "answer": 0,
+      "why": "«Ce qui vous complique la vie» is another way to say a difficulty. The other questions open the parts about the origin, the future and the customers."
+    },
+    {
+      "id": "l1",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Nous recevons ce matin Karim Belkacem, qui a quitté un poste d'ingénieur pour ouvrir une boulangerie à Rimouski. Karim, qu'est-ce qui vous a poussé à changer de vie ?"
+        },
+        {
+          "voice": "M",
+          "text": "Beaucoup de gens pensent que j'étais épuisé. Pas du tout, j'aimais bien mon travail. Seulement, je passais mes journées devant un écran, et je ne voyais jamais le résultat de ce que je faisais."
+        },
+        {
+          "voice": "F",
+          "text": "Et aujourd'hui, qu'est-ce qui vous semble le plus difficile ?"
+        },
+        {
+          "voice": "M",
+          "text": "Se lever à trois heures, on s'y habitue. Par contre, trouver du personnel, c'est un casse-tête permanent."
+        }
+      ],
+      "question": "Qu'est-ce qui est le plus difficile pour Karim aujourd'hui ?",
+      "options": [
+        "Recruter des employés.",
+        "Se lever en pleine nuit.",
+        "Rester devant un écran.",
+        "Supporter la fatigue."
+      ],
+      "answer": 0,
+      "why": "The signpost is «qu'est-ce qui vous semble le plus difficile ?». He sets aside the early mornings with «on s'y habitue», then answers after «par contre»: «trouver du personnel». The screen belongs to the first question, about his old job."
+    },
+    {
+      "id": "l2",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Sophie Tran, votre association remet en état de vieux vélos et les donne à de nouveaux arrivants. Comment l'idée est-elle née ?"
+        },
+        {
+          "voice": "F",
+          "text": "En regardant dans la cour de mon immeuble ! Il y avait là une dizaine de vélos abandonnés, que personne n'osait enlever."
+        },
+        {
+          "voice": "M",
+          "text": "Et qui les répare ?"
+        },
+        {
+          "voice": "F",
+          "text": "Au début, je payais un mécanicien, mais ça coûtait trop cher. Maintenant, ce sont des retraités du quartier qui s'en chargent, et ils forment aussi des jeunes."
+        },
+        {
+          "voice": "M",
+          "text": "Que vous manque-t-il aujourd'hui ?"
+        },
+        {
+          "voice": "F",
+          "text": "Pas des vélos, on en a trop ! C'est un local plus grand qu'il nous faut."
+        }
+      ],
+      "question": "Qui répare les vélos maintenant ?",
+      "options": [
+        "Des retraités du quartier.",
+        "Un mécanicien payé.",
+        "De nouveaux arrivants.",
+        "Les voisins de l'immeuble."
+      ],
+      "answer": 0,
+      "why": "After the signpost «Et qui les répare ?», she gives the past first («Au début, je payais un mécanicien»), then the present: «Maintenant, ce sont des retraités du quartier». The newcomers receive the bikes."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "Listen for the summary, then for yes or no",
+      "body": [
+        "A good interviewer often sums up the answer: «Donc, si je vous comprends bien…», «Autrement dit…», «En somme…». This is a gift. You hear the idea a second time, in simpler words.",
+        "But check the reaction. «Exactement», «tout à fait» and «c'est bien ça» confirm the summary. «Pas tout à fait», «je n'irais pas jusque-là» and «ce n'est pas ce que je dis» correct it, and the correct version comes next. A wrong option may repeat the rejected summary.",
+        "Guests also correct a common belief before they give their own view. In «ce n'est pas tant A que B», the speaker's idea is B. After «en fait» or «contrairement à ce qu'on croit», expect the real answer."
+      ],
+      "examples": [
+        {
+          "fr": "Autrement dit, vous recommenceriez demain ?",
+          "en": "In other words, you would start again tomorrow?",
+          "note": "The interviewer's summary"
+        },
+        {
+          "fr": "Je n'irais pas jusque-là.",
+          "en": "I wouldn't go that far.",
+          "note": "The summary is too strong"
+        },
+        {
+          "fr": "Ce n'est pas tant le prix que le délai qui pose problème.",
+          "en": "The problem is not so much the price as the waiting time.",
+          "note": "The real problem: «le délai»"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "What does the guest think?",
+      "context": "— Donc, on peut apprendre la menuiserie seul, avec des vidéos ? — Pas tout à fait. Les bases, il vaut mieux les apprendre en cours. Les vidéos, c'est bien ensuite.",
+      "options": [
+        "Beginners should start with a class.",
+        "Beginners can learn alone from videos.",
+        "Beginners should avoid videos completely.",
+        "Beginners need several years of classes."
+      ],
+      "answer": 0,
+      "why": "«Pas tout à fait» corrects the interviewer's summary, and the real advice follows: «les bases, il vaut mieux les apprendre en cours». Videos come later, so they are not forbidden."
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "The interviewer sums up. Complete with the verb «comprendre».",
+      "sentence": "Si je vous ___ bien, vous ne regrettez rien ?",
+      "answers": [
+        "comprends"
+      ],
+      "why": "«Si je vous comprends bien» is a fixed way to announce a summary. After «je», the present of «comprendre» is «comprends». Listen for the reaction that follows it."
+    },
+    {
+      "id": "l3",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Claire Fontaine, vous êtes urbaniste. Donc, selon vous, il faudrait interdire les voitures au centre-ville ?"
+        },
+        {
+          "voice": "F",
+          "text": "Ce n'est pas tout à fait ce que je dis. Beaucoup de gens n'ont pas d'autre moyen d'aller travailler. Ce que je demande, c'est qu'on leur donne d'abord le choix : des autobus fréquents, des trottoirs déneigés, des pistes cyclables sûres."
+        },
+        {
+          "voice": "M",
+          "text": "Autrement dit, les transports d'abord, les restrictions ensuite ?"
+        },
+        {
+          "voice": "F",
+          "text": "Exactement. Dans l'ordre inverse, on punit les gens au lieu de les aider."
+        }
+      ],
+      "question": "Que souhaite Claire Fontaine ?",
+      "options": [
+        "Qu'on améliore d'abord les transports.",
+        "Qu'on interdise vite les voitures.",
+        "Qu'on renonce à toute restriction.",
+        "Qu'on limite les voitures avant tout."
+      ],
+      "answer": 0,
+      "why": "She rejects the first summary with «Ce n'est pas tout à fait ce que je dis» and confirms the second with «Exactement»: «les transports d'abord, les restrictions ensuite». Restrictions are not refused, they come later."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Build an interviewer's question about a reason.",
+      "words": [
+        "Qu'est-ce qui",
+        "vous a",
+        "donné",
+        "envie",
+        "de changer",
+        "de métier"
+      ],
+      "en": "What made you want to change careers?",
+      "why": "«Qu'est-ce qui» is the subject, so the verb follows it. «Donner envie» takes «de» and an infinitive: «donné envie de changer»."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen for «ce n'est pas tant… que», then write the sentence.",
+      "text": "Ce n'est pas tant le salaire que l'ambiance qui compte.",
+      "en": "What matters is not so much the pay as the atmosphere."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "If you get lost, wait for the next signpost",
+      "body": [
+        "In a long recording, everyone misses a sentence. The danger is what comes next: you try to rebuild the lost sentence and miss three more.",
+        "Let it go. The next question from the interviewer starts a new part, and it often repeats a key word from the answer you missed: «Et ce local, vous l'avez trouvé ?» tells you that the guest needed a place. Come back in at that point.",
+        "In practice at home, note one word per question, such as «idée», «problème», «avenir». After the recording, say what the guest answered for each word. In the exam, you can do the same in your head."
+      ]
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "Complete the interviewer's summary with one word.",
+      "sentence": "Vous gagnez moins, mais vous choisissez vos horaires. Autrement ___, vous êtes plus libre.",
+      "answers": [
+        "dit"
+      ],
+      "why": "«Autrement dit» means “in other words”. What follows repeats the idea more simply, so it is a second chance to understand."
+    },
+    {
+      "id": "l4",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Yann Morvan, vous enseignez le français à des adultes, à Winnipeg. On imagine que le plus dur, pour eux, c'est la grammaire."
+        },
+        {
+          "voice": "M",
+          "text": "C'est ce que je croyais aussi. En fait, ce n'est pas tant la grammaire que la peur de se tromper. Certains connaissent toutes les règles et n'ouvrent jamais la bouche."
+        },
+        {
+          "voice": "F",
+          "text": "Alors, comment les aidez-vous à se lancer ?"
+        },
+        {
+          "voice": "M",
+          "text": "Je les fais travailler par deux, jamais devant tout le groupe. Et je ne corrige rien pendant qu'ils parlent. Les corrections viennent après, par écrit."
+        },
+        {
+          "voice": "F",
+          "text": "Et ça marche ?"
+        },
+        {
+          "voice": "M",
+          "text": "Au bout d'un mois, j'ai du mal à les faire taire !"
+        }
+      ],
+      "question": "Selon Yann, qu'est-ce qui empêche ses élèves de parler ?",
+      "options": [
+        "La crainte de faire des erreurs.",
+        "Le manque de vocabulaire.",
+        "Une grammaire trop faible.",
+        "Des corrections trop fréquentes."
+      ],
+      "answer": 0,
+      "why": "In «ce n'est pas tant la grammaire que la peur de se tromper», his idea is the second part, reworded as «la crainte de faire des erreurs». Some students «connaissent toutes les règles», and he does not correct them while they speak."
+    },
+    {
+      "id": "l5",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Amina Cissé, pour raconter l'immigration à Gatineau, votre musée a exposé des objets prêtés par les habitants. Comment les gens ont-ils réagi à votre appel ?"
+        },
+        {
+          "voice": "F",
+          "text": "Avec méfiance. Ils avaient peur de ne jamais revoir une photo ou un bijou de famille. On a donc signé un contrat avec chacun, et tout a été rendu."
+        },
+        {
+          "voice": "M",
+          "text": "Et les visiteurs ?"
+        },
+        {
+          "voice": "F",
+          "text": "Ravis, évidemment. Mais beaucoup voulaient entendre les histoires, pas seulement regarder des vitrines. La dernière semaine, deux familles sont venues raconter la leur, et la salle était pleine."
+        },
+        {
+          "voice": "M",
+          "text": "Si c'était à refaire, que changeriez-vous ?"
+        },
+        {
+          "voice": "F",
+          "text": "J'inviterais les familles dès le premier jour, et pas à la fin."
+        }
+      ],
+      "question": "Que regrette Amina ?",
+      "options": [
+        "De ne pas avoir donné la parole aux familles plus tôt.",
+        "D'avoir choisi de parler de l'immigration.",
+        "D'avoir perdu des objets prêtés par des familles.",
+        "D'avoir signé un contrat avec chaque habitant."
+      ],
+      "answer": 0,
+      "why": "«Si c'était à refaire» is the signpost for a regret. «J'inviterais les familles dès le premier jour, et pas à la fin» shows that they came too late. The objects are not lost: «tout a été rendu», thanks to the contracts."
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "Qu'est-ce qui vous a poussé à changer de vie ?",
+      "en": "What made you change your life?",
+      "also": [
+        "Qu'est-ce qui vous a poussée à changer de vie ?",
+        "Qu'est-ce qui t'a poussé à changer de vie ?",
+        "Qu'est-ce qui t'a poussée à changer de vie ?",
+        "Qu'est-ce qui vous a fait changer de vie ?"
+      ]
+    },
+    {
+      "fr": "Comment l'idée est-elle née ?",
+      "en": "How did the idea come about?",
+      "also": [
+        "Comment est née l'idée ?",
+        "Comment est-ce que l'idée est née ?",
+        "Comment l'idée est née ?",
+        "D'où est venue l'idée ?"
+      ]
+    },
+    {
+      "fr": "Si c'était à refaire, que changeriez-vous ?",
+      "en": "If you had to do it again, what would you change?",
+      "also": [
+        "Si c'était à refaire, qu'est-ce que vous changeriez ?",
+        "Si c'était à refaire, vous changeriez quoi ?",
+        "Si c'était à refaire, que changerais-tu ?",
+        "Si c'était à refaire, qu'est-ce que tu changerais ?"
+      ]
+    },
+    {
+      "fr": "Si je vous comprends bien, vous ne regrettez rien.",
+      "en": "If I understand you correctly, you have no regrets.",
+      "also": [
+        "Si je vous comprends bien, vous n'avez aucun regret.",
+        "Si je vous comprends bien, vous n'avez pas de regrets.",
+        "Si je te comprends bien, tu ne regrettes rien.",
+        "Si je te comprends bien, tu n'as aucun regret."
+      ]
+    },
+    {
+      "fr": "Autrement dit, c'est une question de temps.",
+      "en": "In other words, it's a matter of time.",
+      "also": [
+        "En d'autres termes, c'est une question de temps.",
+        "En d'autres mots, c'est une question de temps."
+      ]
+    },
+    {
+      "fr": "Ce n'est pas tout à fait ce que je dis.",
+      "en": "That's not quite what I'm saying.",
+      "also": [
+        "Ce n'est pas exactement ce que je dis.",
+        "Ce n'est pas vraiment ce que je dis."
+      ]
+    },
+    {
+      "fr": "Je n'irais pas jusque-là.",
+      "en": "I wouldn't go that far.",
+      "also": [
+        "Je n'irais pas aussi loin.",
+        "Je n'irais pas si loin."
+      ]
+    },
+    {
+      "fr": "On s'y habitue.",
+      "en": "You get used to it.",
+      "also": [
+        "On s'y fait."
+      ]
+    },
+    {
+      "fr": "C'est un vrai casse-tête.",
+      "en": "It's a real headache.",
+      "also": [
+        "C'est un véritable casse-tête."
+      ]
+    },
+    {
+      "fr": "Avec le recul, je ferais autrement.",
+      "en": "Looking back, I would do things differently.",
+      "also": [
+        "Avec le recul, je ferais les choses autrement.",
+        "Avec le recul, je ferais différemment.",
+        "Avec le recul, je ferais les choses différemment.",
+        "Avec le recul, je m'y prendrais autrement."
+      ]
+    }
+  ]
+}

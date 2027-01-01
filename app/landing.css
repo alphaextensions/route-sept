@@ -569,43 +569,6 @@
   .journey-stop:nth-child(even) > div { grid-column: 1; justify-self: end; }
 }
 
-/* Questions */
-.question {
-  border-bottom: 2px solid var(--line);
-}
-.question summary {
-  display: flex;
-  min-height: 4rem;
-  cursor: pointer;
-  list-style: none;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-block: 0.75rem;
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 700;
-}
-.question summary::-webkit-details-marker {
-  display: none;
-}
-.question summary svg {
-  width: 1.5rem;
-  flex: none;
-  color: var(--spruce);
-}
-.question-open {
-  transform-origin: center;
-  transition: transform 0.25s;
-}
-.question[open] .question-open {
-  transform: scaleY(0);
-}
-.question p {
-  max-width: 38rem;
-  padding: 0 2.5rem 1.4rem 0;
-}
-
 /* Last call */
 .last {
   position: relative;
@@ -641,4 +604,21 @@
 }
 html:has(.landing) {
   scroll-behavior: smooth;
+}
+
+/* One way in for visitors and one for learners who are signed in. The layout knows which before the page is painted. */
+html[data-signed-in] .landing .for-visitor,
+html:not([data-signed-in]) .landing .for-learner {
+  display: none;
+}
+
+/* The modules, read down each column. */
+.course-modules li {
+  break-inside: avoid;
+}
+@media (min-width: 48rem) {
+  .course-modules {
+    columns: 2;
+    column-gap: 3rem;
+  }
 }

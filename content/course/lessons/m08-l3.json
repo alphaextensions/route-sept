@@ -1,0 +1,359 @@
+{
+  "id": "m08-l3",
+  "minutes": 45,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "Five moves for the second part",
+      "body": [
+        "After the summary, leave a blank line and give your own view. The instructions of the task ask for 40 to 60 words in the summary and 80 to 120 words in this part. Respect both limits. Decide your position before you write: a text that changes its mind halfway is hard to follow.",
+        "Use five moves, one or two sentences each. Position: answer the question of the prompt at once. Reason 1, with its result. Reason 2, with an example. A point for the other side, and your answer to it. A close that brings the reader back to your position.",
+        "The first words of each move can always be the same: «Pour ma part», «D'abord», «Ensuite», «Certes… ; toutefois», «C'est pourquoi». You then think about ideas, not about how to begin."
+      ],
+      "examples": [
+        {
+          "fr": "Pour ma part, je suis plutôt favorable à cette mesure.",
+          "en": "For my part, I am rather in favour of this measure.",
+          "note": "Position"
+        },
+        {
+          "fr": "D'abord, elle ferait gagner du temps aux familles.",
+          "en": "First, it would save families time.",
+          "note": "Reason 1"
+        },
+        {
+          "fr": "Ensuite, elle créerait des emplois. Dans ma ville, par exemple, un café a déjà embauché deux personnes.",
+          "en": "Next, it would create jobs. In my town, for example, one café has already hired two people.",
+          "note": "Reason 2 and example"
+        },
+        {
+          "fr": "Certes, elle coûte cher ; toutefois, elle est utile à tous.",
+          "en": "It is expensive, certainly; however, it is useful to everyone.",
+          "note": "The other side, and your answer"
+        },
+        {
+          "fr": "C'est pourquoi il faudrait au moins l'essayer.",
+          "en": "That is why we should at least try it.",
+          "note": "Close"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "The question is «Faut-il passer à la semaine de travail de quatre jours ?» Which sentence opens your second part best?",
+      "options": [
+        "Pour ma part, je suis favorable à cette idée, à condition que les salaires restent les mêmes.",
+        "Il y a des avantages et des inconvénients, et chacun est libre de penser ce qu'il veut.",
+        "Selon le premier document, la semaine de quatre jours améliore la santé des employés.",
+        "De nos jours, le travail occupe une place importante dans la vie de tout le monde."
+      ],
+      "answer": 0,
+      "why": "«Je suis favorable à cette idée» answers the question at once, and «à condition que» adds a limit. The others take no position, go back to the summary, or stay general."
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Match each opening to the job it does.",
+      "pairs": [
+        {
+          "left": "Je suis convaincue que…",
+          "right": "states your position"
+        },
+        {
+          "left": "De plus, …",
+          "right": "adds another reason"
+        },
+        {
+          "left": "Prenons le cas de…",
+          "right": "introduces an example"
+        },
+        {
+          "left": "Certes, …",
+          "right": "grants a point to the other side"
+        },
+        {
+          "left": "C'est pourquoi…",
+          "right": "draws a conclusion"
+        }
+      ]
+    },
+    {
+      "id": "r1",
+      "type": "read",
+      "kind": "Task 3 answer",
+      "text": "Les deux documents portent sur la semaine de quatre jours. Inès, informaticienne, s'en réjouit : elle se dit plus reposée et tout aussi efficace. Paul, propriétaire d'un restaurant, juge au contraire cette formule irréaliste pour les petites entreprises, qui devraient embaucher.\n\nPour ma part, je suis favorable à cette réduction, à condition qu'elle reste un choix. D'abord, un employé reposé commet moins d'erreurs et tombe moins souvent malade ; l'entreprise y gagne donc aussi. Ensuite, ce jour libre permet de régler ce qu'on ne peut pas faire le soir. Ma sœur, par exemple, en profite pour accompagner notre père à ses rendez-vous médicaux, sans demander de congé. Certes, un restaurant ne peut pas fermer un jour de plus. Toutefois, il pourrait proposer des horaires plus souples à son équipe.\n\nC'est pourquoi je préfère encourager les entreprises volontaires plutôt que d'imposer la même règle à toutes.",
+      "question": "Quelle est la position de l'auteur ?",
+      "options": [
+        "Il approuve la mesure, mais refuse qu'elle soit obligatoire pour toutes les entreprises.",
+        "Il rejette la mesure, car les restaurants devraient fermer un jour de plus.",
+        "Il approuve la mesure, pourvu que toutes les entreprises l'appliquent.",
+        "Il hésite, car les deux documents lui semblent aussi convaincants l'un que l'autre."
+      ],
+      "answer": 0,
+      "why": "He is «favorable à cette réduction, à condition qu'elle reste un choix», and his close repeats it: encourage volunteers «plutôt que d'imposer la même règle à toutes»."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "In the same answer, how does the writer support the second reason?",
+      "options": [
+        "With what one person in the family does on the free day",
+        "With a figure taken from the first of the two documents",
+        "With the words of a doctor who takes care of employees",
+        "With a comparison between several countries in Europe"
+      ],
+      "answer": 0,
+      "why": "«Ma sœur, par exemple, en profite pour accompagner notre père» is one person, one action and one result. An ordinary example like this is enough. You do not need figures or experts."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "From a reason to an argument",
+      "body": [
+        "A bare reason such as «c'est bon pour la santé» convinces nobody. Ask yourself «et alors ?», \"so what?\", and write the answer. Reason: a rested employee works better. So what? He makes fewer mistakes. So what? The company gains too.",
+        "Link the reason to its result with «donc», «si bien que» or «ce qui» plus a verb. This is where your grammar shows, so one reason with a good link does more for your text than three bare ones.",
+        "For the second reason, add an example made of three things: who, what and with what result. «Ma voisine», «mon ancien collègue» or «dans ma ville» are good starts. The example can be invented, but it must be believable and must prove your reason, not another one.",
+        "Do not go back to the reasons of the documents with the same words. If you share one, develop it with your own example."
+      ],
+      "examples": [
+        {
+          "fr": "Le trajet est plus court, si bien que les enfants dorment davantage.",
+          "en": "The trip is shorter, so the children sleep more.",
+          "note": "Result with «si bien que»"
+        },
+        {
+          "fr": "Les prix baissent, ce qui aide les étudiants.",
+          "en": "Prices go down, which helps students.",
+          "note": "Result with «ce qui»"
+        },
+        {
+          "fr": "Mon voisin, par exemple, a vendu sa voiture et prend l'autobus.",
+          "en": "My neighbour, for example, sold his car and takes the bus.",
+          "note": "Example: who, what, result"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "Your reason is «Un employé reposé travaille mieux.» Which sentence develops it?",
+      "options": [
+        "Il fait moins d'erreurs, si bien que l'équipe perd moins de temps à les corriger.",
+        "Autrement dit, quand on est reposé, on travaille mieux que lorsqu'on est fatigué.",
+        "De plus, les transports coûtent cher et les loyers augmentent chaque année.",
+        "C'est mon opinion personnelle, et je la trouve tout à fait juste et raisonnable."
+      ],
+      "answer": 0,
+      "why": "It answers \"so what?\": fewer mistakes, then less time lost, linked by «si bien que». The others repeat the reason, change the topic, or only say that you agree with yourself."
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Add a condition to your position. Write the verb in the right form.",
+      "sentence": "Je suis favorable à cette mesure, à condition qu'elle ___ progressive. (être)",
+      "answers": [
+        "soit"
+      ],
+      "why": "«À condition que» is always followed by the subjunctive, here «soit»."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "Complete the link between the reason and its result with one word.",
+      "sentence": "Les bureaux ferment plus tôt, ce ___ permet aux parents d'aller chercher leurs enfants.",
+      "answers": [
+        "qui"
+      ],
+      "why": "«Ce qui» takes up the whole idea before it and is the subject of «permet». Use «ce que» when another subject follows: «ce que les parents apprécient»."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "Nuance without hesitation",
+      "body": [
+        "At B2 you can have a clear position and still see the other side. Give one point to the other person, then answer it in the same breath: «Certes, … ; toutefois, …». The second half must come back to your side, or the reader will think you have changed your mind.",
+        "Say «je pense que» once at most. You also have «à mon avis», «je suis convaincu que» and «il me semble que». Often you need no opinion phrase at all: your position is already known, so state the reason directly.",
+        "For a proposal, the conditional sounds measured: «il faudrait», «il vaudrait mieux», «on pourrait», each followed by an infinitive. The close is a good place for one. Do not bring in a new reason there."
+      ],
+      "examples": [
+        {
+          "fr": "Certes, le train est plus lent ; toutefois, il pollue moins.",
+          "en": "The train is slower, certainly; however, it pollutes less.",
+          "note": "The answer comes back to the train"
+        },
+        {
+          "fr": "Il me semble que cette solution est plus juste.",
+          "en": "It seems to me that this solution is fairer.",
+          "note": "Instead of «je pense que»"
+        },
+        {
+          "fr": "Il vaudrait mieux commencer par un essai de six mois.",
+          "en": "It would be better to start with a six-month trial.",
+          "note": "A measured close"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "type": "choice",
+      "prompt": "You are in favour of the four-day week. Which sentence grants a point to the other side, then defends your view?",
+      "options": [
+        "Certes, la mesure a un coût ; toutefois, les absences pour maladie diminueraient.",
+        "Certes, la mesure a un coût ; de plus, elle serait difficile à organiser.",
+        "Certes, la mesure est utile ; toutefois, elle coûterait beaucoup trop cher.",
+        "La mesure a un coût, et c'est pourquoi je refuse d'en entendre parler."
+      ],
+      "answer": 0,
+      "why": "«Certes» grants the cost, then «toutefois» returns to an advantage of the measure. A sentence that ends on «difficile à organiser» or «beaucoup trop cher» leaves the last word to the other side, and «je refuse d'en entendre parler» drops your view."
+    },
+    {
+      "id": "c5",
+      "type": "choice",
+      "prompt": "Compare two versions of the same reasons. Which one is better, and why?",
+      "context": "Version A : Je pense que c'est bien. Je pense que c'est bon pour la santé. Je pense aussi que c'est bon pour les familles.\n\nVersion B : À mon avis, cette mesure est bénéfique. Elle protège la santé des employés et leur laisse davantage de temps pour leur famille.",
+      "options": [
+        "B: one opinion phrase is enough, and precise verbs carry the reasons",
+        "B: it gives no opinion, so the text stays neutral from start to end",
+        "A: saying «je pense que» several times makes the position stronger",
+        "A: the word «bon» is more precise than «protéger» or «bénéfique»"
+      ],
+      "answer": 0,
+      "why": "«Protège la santé» and «laisse davantage de temps» say exactly what changes. Version A repeats «je pense que» and «bon». Version B does give an opinion, with «à mon avis»."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "State your position. Put the sentence in order.",
+      "words": [
+        "Je",
+        "suis convaincue",
+        "que",
+        "cette mesure",
+        "profiterait",
+        "à tous les employés"
+      ],
+      "en": "I am convinced that this measure would benefit all employees.",
+      "why": "A woman writes «convaincue», a man «convaincu». «Être convaincu que» is followed by the indicative or, for an imagined result, the conditional: «profiterait». «Profiter à quelqu'un» means \"to benefit someone\"."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen and type the sentence.",
+      "text": "À mon avis, cette solution est juste, mais difficile à appliquer.",
+      "en": "In my opinion, this solution is fair but difficult to apply."
+    },
+    {
+      "id": "w1",
+      "type": "write",
+      "task": 3,
+      "prompt": "Vaut-il mieux acheter en ligne ou dans les magasins du quartier ?\n\nDocument 1 (Léa, étudiante)\nEn ligne, je compare dix magasins en cinq minutes et je paie presque toujours moins cher. Le colis arrive chez moi et, si l'article ne me plaît pas, je le renvoie. J'habite dans un petit village : sans Internet, je devrais faire une heure de route pour trouver des chaussures. Les avis des autres clients m'évitent aussi de mauvaises surprises. On me répète que les petits commerces vont disparaître. Pourquoi ne vendent-ils pas en ligne, eux aussi ? Ils toucheraient des gens qui ne passeront jamais devant leur vitrine.\n\nDocument 2 (Gérard, libraire)\nUn site ne vous demandera jamais ce que vous avez aimé lire cet hiver. Moi, je connais mes clients et je les conseille, même quand ils repartent les mains vides. Une librairie, c'est aussi un endroit où l'on se croise et où l'on prend des nouvelles d'un voisin. Quand un commerce ferme, la rue se vide et des gens du quartier perdent leur emploi. Les géants d'Internet, eux, ne parrainent pas l'équipe de hockey de nos enfants. Le petit prix d'aujourd'hui nous coûtera cher demain.\n\nRédigez un texte de 120 à 180 mots. Dans une première partie, présentez les deux opinions avec vos propres mots (entre 40 et 60 mots). Dans une deuxième partie, donnez votre point de vue (entre 80 et 120 mots).",
+      "minWords": 120,
+      "maxWords": 180,
+      "checklist": [
+        "Part 1 sums up both opinions in my own words, without my view, in 40 to 60 words.",
+        "Part 2 starts after a blank line, answers the question at once and has 80 to 120 words.",
+        "I give two different reasons, and one of them leads to a result.",
+        "One reason has an example: who, what and with what result.",
+        "I grant one point to the other side and answer it.",
+        "My last sentence agrees with my first position. The whole task took me about 25 minutes, the time we suggest."
+      ],
+      "modelAnswer": "Ces deux documents portent sur nos habitudes d'achat. Léa, étudiante, préfère les sites Internet, qu'elle trouve pratiques et économiques, surtout loin des grandes villes. Gérard, libraire, défend au contraire les commerces de proximité : selon lui, ils offrent de vrais conseils et font vivre le quartier.\n\nPour ma part, je privilégie les magasins de mon quartier, sans renoncer tout à fait à Internet. D'abord, quand on peut essayer un produit, on se trompe moins souvent, ce qui évite des retours inutiles et polluants. Ensuite, un bon vendeur nous fait économiser de l'argent. L'an dernier, par exemple, je voulais changer de vélo ; le réparateur de ma rue m'a montré qu'il suffisait de remplacer une pièce à vingt dollars. Certes, certains villages n'ont plus de boutiques ; toutefois, la plupart des gens ont encore le choix.\n\nC'est pourquoi il vaudrait mieux pousser d'abord la porte du commerce d'à côté, et garder Internet pour le reste."
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "Pour ma part, je suis plutôt favorable à cette idée.",
+      "en": "For my part, I am rather in favour of this idea.",
+      "also": [
+        "Quant à moi, je suis plutôt favorable à cette idée.",
+        "Pour ma part, je suis plutôt pour cette idée.",
+        "Pour ma part, je suis plutôt en faveur de cette idée."
+      ]
+    },
+    {
+      "fr": "Je suis convaincu que cette mesure est utile.",
+      "en": "I am convinced that this measure is useful.",
+      "also": [
+        "Je suis convaincue que cette mesure est utile.",
+        "Je suis persuadé que cette mesure est utile.",
+        "Je suis persuadée que cette mesure est utile."
+      ]
+    },
+    {
+      "fr": "Il me semble que cette solution est plus juste.",
+      "en": "It seems to me that this solution is fairer.",
+      "also": [
+        "Cette solution me semble plus juste.",
+        "Cette solution me paraît plus juste.",
+        "Il me semble que cette solution est plus équitable.",
+        "Cette solution me semble plus équitable."
+      ]
+    },
+    {
+      "fr": "J'y suis favorable, à condition que ce soit un choix.",
+      "en": "I am in favour of it, provided that it is a choice.",
+      "also": [
+        "J'y suis favorable, pourvu que ce soit un choix.",
+        "Je suis pour, à condition que ce soit un choix.",
+        "Je suis pour, pourvu que ce soit un choix."
+      ]
+    },
+    {
+      "fr": "Les prix baissent, ce qui aide les familles.",
+      "en": "Prices go down, which helps families.",
+      "also": [
+        "Les prix diminuent, ce qui aide les familles."
+      ]
+    },
+    {
+      "fr": "Il se repose davantage, si bien qu'il fait moins d'erreurs.",
+      "en": "He rests more, so he makes fewer mistakes.",
+      "also": [
+        "Il se repose plus, si bien qu'il fait moins d'erreurs.",
+        "Il se repose davantage, donc il fait moins d'erreurs.",
+        "Il se repose plus, donc il fait moins d'erreurs.",
+        "Il se repose davantage, de sorte qu'il fait moins d'erreurs.",
+        "Il se repose davantage, si bien qu'il commet moins d'erreurs."
+      ]
+    },
+    {
+      "fr": "Prenons le cas de ma voisine.",
+      "en": "Let's take the case of my neighbour.",
+      "also": [
+        "Prenons le cas de mon voisin."
+      ]
+    },
+    {
+      "fr": "Certes, cela coûte cher ; toutefois, c'est utile à tous.",
+      "en": "It is expensive, certainly; however, it is useful to everyone.",
+      "also": [
+        "Certes, ça coûte cher ; toutefois, c'est utile à tous.",
+        "Certes, c'est cher ; toutefois, c'est utile à tous.",
+        "Certes, cela coûte cher ; cependant, c'est utile à tous.",
+        "Certes, c'est cher ; cependant, c'est utile à tous.",
+        "Certes, cela coûte cher ; toutefois, c'est utile à tout le monde."
+      ]
+    },
+    {
+      "fr": "C'est pourquoi il faudrait au moins essayer.",
+      "en": "That is why we should at least try.",
+      "also": [
+        "C'est pour cela qu'il faudrait au moins essayer.",
+        "C'est pour ça qu'il faudrait au moins essayer.",
+        "Voilà pourquoi il faudrait au moins essayer.",
+        "C'est pourquoi on devrait au moins essayer.",
+        "C'est pourquoi nous devrions au moins essayer."
+      ]
+    },
+    {
+      "fr": "Il vaudrait mieux laisser le choix à chacun.",
+      "en": "It would be better to leave the choice to each person.",
+      "also": [
+        "Il serait préférable de laisser le choix à chacun.",
+        "Ce serait mieux de laisser le choix à chacun."
+      ]
+    }
+  ]
+}

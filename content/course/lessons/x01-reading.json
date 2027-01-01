@@ -1,0 +1,590 @@
+{
+  "id": "x01-reading",
+  "steps": [
+    {
+      "id": "q1",
+      "type": "read",
+      "kind": "Sign",
+      "text": "SALLE DE LAVAGE\n\nLa sécheuse numéro 2 est en panne. Le réparateur passera jeudi matin.\n\nEn attendant, utilisez les sécheuses du troisième étage. Merci de ne pas débrancher l'appareil.",
+      "question": "Que doit faire un locataire qui veut sécher son linge avant jeudi ?",
+      "options": [
+        "Aller au troisième étage",
+        "Attendre le réparateur",
+        "Débrancher l'appareil",
+        "Téléphoner au propriétaire"
+      ],
+      "answer": 0,
+      "why": "Until the repair, the sign says «utilisez les sécheuses du troisième étage». The repairer comes only on Thursday, so waiting for him doesn't help before then, and unplugging the machine is what the sign asks people not to do."
+    },
+    {
+      "id": "q2",
+      "type": "read",
+      "kind": "Text message",
+      "text": "Allô Sofia ! Demain matin, la Ville nettoie notre rue, alors j'ai déplacé la voiture. Le stationnement de l'église était plein. Elle est donc derrière la pharmacie, et c'est gratuit jusqu'à midi. Les clés sont dans l'entrée, comme d'habitude. Bonne route, et embrasse ta mère ! Marc",
+      "question": "Où Marc a-t-il laissé la voiture ?",
+      "options": [
+        "Derrière la pharmacie",
+        "À côté de l'église",
+        "Dans leur rue",
+        "Chez la mère de Sofia"
+      ],
+      "answer": 0,
+      "why": "The car is «derrière la pharmacie». The church car park «était plein», and the street has to be empty because the city is cleaning it tomorrow. Sofia is about to drive to her mother's; the car isn't there yet."
+    },
+    {
+      "id": "q3",
+      "type": "read",
+      "kind": "Food label",
+      "text": "SOUPE AUX LENTILLES\n\nAgiter avant d'ouvrir. Verser dans une casserole et chauffer cinq minutes à feu moyen, sans faire bouillir. Ne pas ajouter d'eau.\n\nAprès ouverture, garder au réfrigérateur et consommer dans les trois jours.",
+      "question": "Selon l'étiquette, que faut-il éviter ?",
+      "options": [
+        "De faire bouillir la soupe",
+        "De secouer la soupe avant de l'ouvrir",
+        "De chauffer la soupe dans une casserole",
+        "De mettre un reste de soupe au réfrigérateur"
+      ],
+      "answer": 0,
+      "why": "«Sans faire bouillir» says what not to do. The other three are things the label asks for: «agiter» means to shake, the soup goes «dans une casserole», and what is left goes «au réfrigérateur»."
+    },
+    {
+      "id": "q4",
+      "type": "read",
+      "kind": "Notice",
+      "text": "OBJETS PERDUS\n\nVous avez perdu un objet dans le centre commercial ? Venez au comptoir 4, près de l'entrée nord, avec une pièce d'identité. Nous ne donnons aucun renseignement par téléphone ni par courriel.\n\nLes objets sont gardés trente jours. Ensuite, nous les donnons à un organisme du quartier.",
+      "question": "Que faut-il faire pour reprendre un objet perdu ?",
+      "options": [
+        "Aller en personne au comptoir",
+        "Téléphoner au centre commercial",
+        "Décrire l'objet dans un courriel",
+        "Attendre la fin des trente jours"
+      ],
+      "answer": 0,
+      "why": "The notice says «Venez au comptoir 4», with an identity document. It gives no information «par téléphone ni par courriel». After thirty days the objects are given away, so waiting would mean losing them."
+    },
+    {
+      "id": "q5",
+      "type": "read",
+      "kind": "Classified ad",
+      "text": "À DONNER, OTTAWA\n\nTable de cuisine en bois et quatre chaises, en bon état. Un pied de chaise est à recoller. C'est gratuit, mais il faut venir les chercher avant dimanche : nous déménageons lundi et le camion est déjà plein. Apportez une couverture pour protéger la table.\n\nÉcrire à Paul.",
+      "question": "Pourquoi Paul donne-t-il ces meubles ?",
+      "options": [
+        "Il ne peut pas les emporter.",
+        "Il les trouve en trop mauvais état.",
+        "Il vient d'en acheter de nouveaux.",
+        "Il n'a pas réussi à les vendre."
+      ],
+      "answer": 0,
+      "why": "Paul is moving on Monday and «le camion est déjà plein», so there is no room for the furniture. One chair leg needs glue, but the set is «en bon état», and he says nothing about new furniture or a sale."
+    },
+    {
+      "id": "q6",
+      "type": "read",
+      "kind": "Email",
+      "text": "Objet : sortie en raquettes\n\nBonjour Amira,\n\nVous êtes bien inscrite à la sortie de samedi. Présentez-vous à 9 h 30 au chalet d'accueil, où Daniel vous attendra. Apportez votre dîner et de l'eau. Nous vous prêterons les raquettes et les bâtons. Au retour, nous servirons du chocolat chaud à tout le monde.\n\nEn cas de tempête, nous vous téléphonerons avant 8 h.\n\nÀ samedi,\nJulie Caron",
+      "question": "Qu'est-ce qu'Amira doit apporter samedi ?",
+      "options": [
+        "Un repas",
+        "Des raquettes",
+        "Des bâtons de marche",
+        "Une boisson chaude"
+      ],
+      "answer": 0,
+      "why": "Julie writes «Apportez votre dîner et de l'eau»; in Canada, «dîner» is the midday meal. The club lends the snowshoes and the poles («nous vous prêterons»), and it serves the hot chocolate itself."
+    },
+    {
+      "id": "q7",
+      "type": "read",
+      "kind": "Note",
+      "text": "Bonjour Monsieur Lavallée,\n\nMerci de surveiller notre appartement pendant les vacances ! Les plantes du salon ont besoin d'eau deux fois par semaine. Le chat est chez ma sœur, donc ne vous inquiétez pas pour lui. Si un colis arrive, laissez-le dans l'entrée. La concierge vous donnera la clé. Nous rentrons le 18.\n\nNadia et Tom",
+      "question": "Quel service Monsieur Lavallée va-t-il rendre ?",
+      "options": [
+        "Arroser les plantes",
+        "Nourrir le chat",
+        "Poster un colis",
+        "Accueillir la sœur de Nadia"
+      ],
+      "answer": 0,
+      "why": "The plants «ont besoin d'eau deux fois par semaine», so he will water them. The cat is staying with Nadia's sister, and a parcel only has to be left «dans l'entrée», not posted."
+    },
+    {
+      "id": "q8",
+      "type": "read",
+      "kind": "Notice",
+      "text": "STATION DES TILLEULS\n\nL'ascenseur est fermé jusqu'au 30 mai.\n\nVous êtes en fauteuil roulant ou avec une poussette ? Descendez à la station suivante, Place-du-Marché, et prenez la navette gratuite jusqu'ici. Elle passe toutes les dix minutes.\n\nLes escaliers restent ouverts et les trains circulent normalement.",
+      "question": "À quels voyageurs cet avis propose-t-il une solution ?",
+      "options": [
+        "À ceux qui ne peuvent pas monter l'escalier",
+        "À ceux dont le train est en retard",
+        "À ceux qui n'ont pas de billet",
+        "À ceux qui travaillent à la station"
+      ],
+      "answer": 0,
+      "why": "The free shuttle is for people «en fauteuil roulant ou avec une poussette», who need the lift that is closed. The trains «circulent normalement», so nobody is being helped with a delay, and «gratuite» is about the shuttle, not about tickets."
+    },
+    {
+      "id": "q9",
+      "type": "read",
+      "kind": "Form",
+      "text": "CAMP DE JOUR : FICHE DE SANTÉ\n\nEnfant : Maya Roy, 8 ans\nAllergie : arachides\nMédicament : oui, à prendre à midi\nSait nager : non\nPersonnes autorisées à venir la chercher : Luc Roy (père), Denise Roy (grand-mère)\n\nNote du parent : Maya peut aller à la piscine, mais elle doit toujours porter un gilet de sauvetage.",
+      "question": "Qu'est-ce que cette fiche indique sur Maya ?",
+      "options": [
+        "Elle peut se baigner avec un gilet.",
+        "Elle n'a pas le droit d'aller à la piscine.",
+        "Elle rentre seule à la maison.",
+        "Elle prend un médicament le soir."
+      ],
+      "answer": 0,
+      "why": "The parent's note says she «peut aller à la piscine» with «un gilet de sauvetage». She can't swim, but that doesn't keep her from going. Her father or grandmother collects her, and the medicine is «à midi»."
+    },
+    {
+      "id": "q10",
+      "type": "read",
+      "kind": "Restaurant review",
+      "text": "Au Poêlon bleu, rue Principale\n\nNous y sommes allés samedi en famille. Quarante minutes d'attente pour une omelette ! Mais quelle omelette... Les enfants ont tout mangé, et l'addition était raisonnable. La salle est un peu bruyante. Nous reviendrons, mais un matin de semaine, quand il y a moins de monde.\n\nIsabelle",
+      "question": "Que pense Isabelle de ce restaurant ?",
+      "options": [
+        "C'est bon, mais le service est lent.",
+        "C'est rapide, mais la cuisine est moyenne.",
+        "C'est bon, mais trop cher en famille.",
+        "C'est trop bruyant pour y retourner."
+      ],
+      "answer": 0,
+      "why": "«Mais quelle omelette» is praise, and «quarante minutes d'attente» is her complaint. The bill «était raisonnable», so it isn't expensive, and despite the noise she writes «nous reviendrons»."
+    },
+    {
+      "id": "q11",
+      "type": "read",
+      "kind": "Email",
+      "text": "Bonjour à tous,\n\nLe 14 juin, Madame Morin dirigera notre chorale pour la dernière fois : elle prend sa retraite ! Après le concert, une surprise l'attend. La salle est réservée et le repas est commandé, alors n'apportez rien à manger. Par contre, nous préparons un album : envoyez-moi d'ici le 1er juin une photo de vous avec elle.\n\nEt surtout, pas un mot ! Madame Morin croit que chacun rentrera chez soi après le concert.\n\nMerci,\nCatherine",
+      "question": "Que demande Catherine aux membres de la chorale ?",
+      "options": [
+        "De lui envoyer une photo",
+        "De préparer un plat",
+        "De réserver une salle",
+        "D'annoncer la fête à Madame Morin"
+      ],
+      "answer": 0,
+      "why": "She wants «une photo de vous avec elle» for the album. The meal is already ordered («n'apportez rien à manger») and the room is «réservée». «Pas un mot» means the party must stay a secret."
+    },
+    {
+      "id": "q12",
+      "type": "read",
+      "kind": "Short news item",
+      "text": "LA PATINOIRE ROUVRE SES PORTES\n\nLa patinoire municipale accueillera de nouveau le public vendredi. Elle était fermée depuis deux semaines à cause d'un problème de réfrigération. Pendant ce temps, les familles devaient aller à la patinoire privée, où l'entrée coûte deux fois plus cher.\n\nPour s'excuser, la Ville offrira l'entrée à tous de vendredi à dimanche. Dès lundi, il faudra de nouveau acheter un billet, au prix habituel.",
+      "question": "Que fera la Ville pour les patineurs ?",
+      "options": [
+        "Elle les laissera entrer gratuitement pendant trois jours.",
+        "Elle remboursera les billets de la patinoire privée.",
+        "Elle ouvrira une deuxième patinoire vendredi.",
+        "Elle baissera le prix des billets dès lundi."
+      ],
+      "answer": 0,
+      "why": "The City «offrira l'entrée à tous de vendredi à dimanche»: three free days. From Monday the price is «habituel», so it doesn't go down, and nobody promises to pay back the tickets bought at the private rink."
+    },
+    {
+      "id": "q13",
+      "type": "read",
+      "kind": "Email",
+      "text": "Objet : chauffage, appartement 12\n\nBonjour Madame Petit,\n\nJe vous ai appelée mardi parce que le chauffage de ma chambre ne fonctionne plus. Vous m'aviez promis un plombier pour mercredi, mais personne n'est venu. La nuit dernière, il faisait 14 degrés dans la pièce, et j'ai dormi dans le salon.\n\nJe comprends que les plombiers sont très occupés en janvier. Pourriez-vous toutefois me donner une date précise ? Je travaille de la maison cette semaine : n'importe quelle heure me convient.\n\nMerci,\nKarim Benali",
+      "question": "Pourquoi Karim écrit-il à Madame Petit ?",
+      "options": [
+        "Pour savoir quand la réparation aura lieu",
+        "Pour lui apprendre que le chauffage est en panne",
+        "Pour changer l'heure de la visite du plombier",
+        "Pour l'informer qu'il quitte l'appartement"
+      ],
+      "answer": 0,
+      "why": "His request is «Pourriez-vous toutefois me donner une date précise ?». She already knows about the problem, because he called on Tuesday, and any time suits him, so he isn't changing an appointment."
+    },
+    {
+      "id": "q14",
+      "type": "read",
+      "kind": "Programme information",
+      "text": "UN TOIT BIEN AU CHAUD : AIDE À LA RÉNOVATION\n\nVous êtes propriétaire et vous voulez mieux isoler votre logement ? Nous remboursons 40 % du coût des travaux, jusqu'à 5 000 $. L'aide couvre l'isolation des murs et du toit, mais non le remplacement des fenêtres.\n\n1. Faites évaluer votre logement par un conseiller reconnu.\n2. Envoyez-nous son rapport et le prix proposé par deux entreprises.\n3. Attendez notre accord écrit. Les travaux commencés avant cette date ne sont pas remboursés.\n4. Envoyez vos factures dans les soixante jours qui suivent la fin des travaux.\n\nL'évaluation est à vos frais, mais nous vous la rembourserons si votre demande est acceptée.",
+      "question": "Quel propriétaire n'aura aucune aide pour ses travaux ?",
+      "options": [
+        "Celui qui les commence avant l'accord écrit",
+        "Celui qui dépense plus de 5 000 $",
+        "Celui qui paie d'abord l'évaluation",
+        "Celui qui envoie ses factures après un mois"
+      ],
+      "answer": 0,
+      "why": "«Les travaux commencés avant cette date ne sont pas remboursés.» The amount of 5,000 dollars is the most the programme pays back, not a limit on the cost of the work. One month is well inside «soixante jours», and everyone pays for the assessment first."
+    },
+    {
+      "id": "q15",
+      "type": "read",
+      "kind": "Email",
+      "text": "Objet : place en garderie\n\nBonjour Monsieur Bélanger,\n\nJe vous remercie de nous avoir proposé une place pour Zoé à la garderie Les Érables. Lors de notre visite, les éducatrices nous ont fait très bonne impression, la cour est agréable et le tarif correspond à notre budget.\n\nJ'ai pourtant décidé de refuser. J'avais compris que vous ouvriez à 6 h 30, mais le contrat que j'ai reçu hier indique 7 h 30. Or, je commence à travailler à 7 h, et mon conjoint, qui est de nuit, n'est pas encore rentré à cette heure-là.\n\nSi vos heures d'ouverture changeaient, je serais très heureuse d'en reparler avec vous.\n\nCordialement,\nInès Moreau",
+      "question": "Pourquoi Inès refuse-t-elle cette place ?",
+      "options": [
+        "La garderie ouvre trop tard pour elle.",
+        "Le tarif est plus élevé que prévu.",
+        "Les éducatrices ne lui ont pas plu.",
+        "Son conjoint préfère garder Zoé le jour."
+      ],
+      "answer": 0,
+      "why": "The contract «indique 7 h 30», but Inès starts work at 7:00 and her partner is not home from his night shift. She praises the staff, and the price «correspond à notre budget». Her partner's hours are part of the problem, but she never says that he wants to look after Zoé himself."
+    },
+    {
+      "id": "q16",
+      "type": "read",
+      "kind": "Personal account",
+      "text": "Quand j'ai commencé comme préposé dans un hôpital de Laval, je courais. Laver, habiller, servir les repas : j'étais fier de finir avant tout le monde.\n\nUn matin, une patiente de quatre-vingt-dix ans m'a dit gentiment : « Vous êtes très efficace, mais je ne connais même pas votre prénom. » Cette phrase m'a arrêté net.\n\nDepuis, je me présente, je m'assois une minute, je demande comment s'est passée la nuit. Je termine après mes collègues, c'est vrai, et ma chef s'en est d'abord inquiétée. Mais les patients m'appellent moins souvent dans la journée, et je rentre chez moi moins fatigué.",
+      "question": "Qu'est-ce que cet homme a changé dans son travail ?",
+      "options": [
+        "Il prend le temps de parler aux patients.",
+        "Il s'organise pour finir plus tôt.",
+        "Il laisse ses collègues servir les repas.",
+        "Il demande aux patients de l'appeler moins."
+      ],
+      "answer": 0,
+      "why": "After the patient's remark he writes «je me présente, je m'assois une minute, je demande comment s'est passée la nuit». He now finishes later, not earlier, and fewer calls are a result he noticed, not something he asked for."
+    },
+    {
+      "id": "q17",
+      "type": "read",
+      "kind": "News article",
+      "text": "Studios de musique : un départ difficile\n\nUn an après leur ouverture, les trois studios municipaux où l'on peut venir répéter sont deux fois moins occupés que prévu. La Ville pensait d'abord que les habitants ne les connaissaient pas, ou que la musique les intéressait peu.\n\nUne enquête menée auprès de mille personnes montre autre chose. Le service est connu, et ceux qui l'ont essayé en sont très satisfaits. Mais il faut réserver la veille, avant 17 h. Or, beaucoup de gens, surtout ceux dont l'horaire de travail change, ne savent pas aussi tôt s'ils seront libres.\n\nLa Ville renonce donc à la campagne de publicité qu'elle préparait. Dès mars, on pourra réserver une heure à l'avance.",
+      "question": "D'après l'enquête, qu'est-ce qui explique ce départ difficile ?",
+      "options": [
+        "L'obligation de réserver un jour à l'avance",
+        "Le manque de publicité de la Ville",
+        "La mauvaise qualité des studios",
+        "Le peu d'intérêt des habitants pour la musique"
+      ],
+      "answer": 0,
+      "why": "The problem is that «il faut réserver la veille», when many people don't yet know if they will be free. Too little publicity and too little interest were the City's first ideas, but the survey «montre autre chose»: the service «est connu». Those who tried it are «très satisfaits»."
+    },
+    {
+      "id": "q18",
+      "type": "read",
+      "kind": "Health article",
+      "text": "Dix mille pas, sinon rien ?\n\nSur bien des montres, l'objectif est réglé d'avance : dix mille pas par jour. Le chiffre est rond, facile à retenir, et on finit par le prendre pour une frontière.\n\nÀ Halifax, la kinésiologue Anne Tessier a suivi pendant un an soixante personnes qui marchaient très peu. Celles qui sont passées de deux mille à quatre mille pas dormaient mieux et montaient l'escalier plus facilement. Elles étaient pourtant loin de l'objectif affiché à leur poignet.\n\nFaut-il donc marcher moins ? Pas du tout, répond-elle. « Mais quelqu'un qui croit avoir échoué parce que sa montre ne l'a pas félicité abandonne au bout d'un mois, et c'est dommage. »",
+      "question": "Quel est le message principal de l'article ?",
+      "options": [
+        "Marcher un peu plus est déjà utile.",
+        "Marcher aide, mais à partir de dix mille pas.",
+        "Marcher trop longtemps nuit à la santé.",
+        "Les montres comptent mal nos pas."
+      ],
+      "answer": 0,
+      "why": "People who went «de deux mille à quatre mille pas» already slept better and climbed stairs more easily, though they were «loin de l'objectif». So ten thousand is not a line one has to cross. The article criticises the target that watches set, not the way they count, and it never says that long walks do harm."
+    },
+    {
+      "id": "q19",
+      "type": "read",
+      "kind": "App review",
+      "text": "Trois mois avec Frigonote\n\nFrigonote promet de remplacer le calendrier collé sur le réfrigérateur. Chacun y note ses rendez-vous, ses achats et ses tâches, dans sa propre couleur.\n\nChez nous, l'installation a pris cinq minutes, et même mon père, qui déteste les applications, s'en sert tous les jours. J'aime surtout la liste d'épicerie commune : nous n'achetons plus trois litres de lait le même soir.\n\nPar contre, mon téléphone sonne sans arrêt pour me rappeler les tâches de tout le monde. Pour choisir ses rappels, il faut payer 6 $ par mois. À ce prix-là, je garde la version gratuite et je coupe le son.",
+      "question": "Quel défaut l'auteur trouve-t-il à cette application ?",
+      "options": [
+        "Il faut payer pour régler les rappels.",
+        "Elle est utile, mais trop compliquée.",
+        "Elle ne permet pas de partager une liste.",
+        "La version gratuite est limitée à trois mois."
+      ],
+      "answer": 0,
+      "why": "«Pour choisir ses rappels, il faut payer 6 $ par mois»: that is the complaint. The writer's father uses the app every day, the shared list is the best part, and three months is how long the family has tried it."
+    },
+    {
+      "id": "q20",
+      "type": "read",
+      "kind": "Article",
+      "text": "Des cours qui font enfin salle comble\n\nDans une usine de Winnipeg, la direction offrait depuis trois ans des cours de français gratuits à ses employés. Elle les avait placés pendant les heures de travail, puis avait promis une prime à ceux qui iraient jusqu'au bout. La salle restait pourtant presque vide.\n\nL'an dernier, elle a plutôt demandé aux employés ce qui les retenait. La réponse était simple : ils avaient peur de faire des fautes devant leur chef ou leurs collègues. L'entreprise s'est donc entendue avec deux usines voisines. Depuis, les groupes sont mélangés, et personne n'y retrouve quelqu'un de son équipe.\n\nLa prime, elle, a disparu. Il y a maintenant une liste d'attente.",
+      "question": "Qu'est-ce qui a convaincu les employés de suivre les cours ?",
+      "options": [
+        "La possibilité d'apprendre loin de leurs collègues",
+        "La prime promise à la fin des cours",
+        "Le choix d'un horaire pendant le travail",
+        "L'arrivée de professeurs des usines voisines"
+      ],
+      "answer": 0,
+      "why": "Their fear was «de faire des fautes devant leur chef ou leurs collègues», and in the mixed groups nobody meets «quelqu'un de son équipe». The working-hours timetable and the bonus came first, when the room was «presque vide». The neighbouring factories bring other learners; the article says nothing about their teachers."
+    },
+    {
+      "id": "q21",
+      "type": "read",
+      "kind": "Letter to the editor",
+      "text": "Madame la rédactrice en chef,\n\nVotre article de samedi présente les résidents de la rue des Pins comme des ennemis du tramway. Permettez-moi de corriger cette image.\n\nNous attendons ce tramway depuis quinze ans, et beaucoup d'entre nous n'ont pas de voiture. Il y a trois ans, nous avons même signé une lettre en sa faveur. Ce que nous contestons, c'est la coupe de soixante érables pour élargir la rue. La Ville avait étudié un autre trajet, par le boulevard voisin, puis elle y a renoncé sans explication.\n\nNous ne demandons pas l'arrêt du projet, seulement que cette étude soit rendue publique. Est-ce vraiment être contre le progrès ?\n\nHélène Dubé",
+      "question": "Que reproche Hélène Dubé au journal ?",
+      "options": [
+        "D'avoir déformé la position des résidents",
+        "D'avoir caché au public une étude de la Ville",
+        "D'avoir critiqué le projet de tramway",
+        "D'avoir approuvé la coupe des arbres"
+      ],
+      "answer": 0,
+      "why": "The article shows the residents «comme des ennemis du tramway», and she wants to «corriger cette image»: they want the tram, but not the loss of the trees. The unpublished study is her complaint against the City, not the newspaper."
+    },
+    {
+      "id": "q22",
+      "type": "read",
+      "kind": "Portrait",
+      "text": "Courir pour deux\n\nPendant quinze ans, Ahmed Kaci a couru contre la montre. Depuis deux ans, il court à Ottawa avec Julie, qui est aveugle. Une courte corde relie leurs poignets, et Ahmed décrit le chemin : une côte, une plaque de glace, un chien qui dort.\n\nSes temps sont moins bons qu'avant, et il ne participe plus aux compétitions. Il ne s'en plaint pas. « Avant, je faisais le tour du lac et je n'aurais pas su vous dire s'il y avait des arbres. Maintenant, Julie veut savoir de quelle couleur est l'eau. Les gens croient que je lui prête mes yeux. C'est plutôt elle qui m'a appris à m'en servir. »",
+      "question": "Qu'est-ce qu'Ahmed a gagné en courant avec Julie ?",
+      "options": [
+        "Il remarque enfin ce qui l'entoure.",
+        "Il améliore ses résultats en compétition.",
+        "Il a retrouvé le plaisir d'être le premier.",
+        "Il reçoit l'admiration des autres coureurs."
+      ],
+      "answer": 0,
+      "why": "Before, he couldn't have said «s'il y avait des arbres»; now he looks, because Julie asks. «C'est plutôt elle qui m'a appris à m'en servir» means that she taught him to use his eyes. His times are «moins bons», he has stopped competing, and admiration is not what he talks about."
+    },
+    {
+      "id": "q23",
+      "type": "read",
+      "kind": "Article",
+      "text": "Un réfrigérateur sur le trottoir\n\nDevant une église de Gatineau, un réfrigérateur reste branché jour et nuit. Chacun peut y déposer des aliments ou en prendre, sans s'inscrire ni donner de raison.\n\nAu début, des voisins craignaient la saleté. Or, une dizaine de bénévoles nettoient l'appareil à tour de rôle, et les plaintes ont cessé. Un épicier apporte même ses invendus le vendredi.\n\nMais pour Lucie Gauthier, qui a lancé le projet, la vraie réussite est ailleurs : « Ceux qui se servent un jour reviennent souvent remplir une tablette la semaine suivante. Quand quelqu'un ouvre la porte, on ne sait pas s'il vient donner ou prendre. C'est exactement ce que nous voulions. »",
+      "question": "De quoi Lucie Gauthier est-elle le plus fière ?",
+      "options": [
+        "Rien ne distingue ceux qui donnent de ceux qui prennent.",
+        "L'appareil reste propre grâce au travail des bénévoles.",
+        "Les familles les plus pauvres sont servies en premier.",
+        "Les voisins ont accepté de payer l'électricité."
+      ],
+      "answer": 0,
+      "why": "For her the real success is that «on ne sait pas s'il vient donner ou prendre». The clean fridge is true, but the article mentions it before saying that «la vraie réussite est ailleurs». Nobody has to register, so no family goes first."
+    },
+    {
+      "id": "q24",
+      "type": "read",
+      "kind": "Article",
+      "text": "Une heure, un seul tableau\n\nDans un petit musée de Moncton, une visite guidée ne ressemble pas aux autres : le groupe s'assoit devant un tableau et y reste une heure. Pas de dates à retenir, pas de long discours. Le guide, Félix Cormier, demande seulement à chacun de dire ce qu'il voit.\n\nLes débuts sont un peu gênants. On nomme une barque, un nuage, puis le silence s'installe. Alors quelqu'un aperçoit une silhouette à une fenêtre, et la discussion repart.\n\n« Au bout de dix minutes, ils regardent leur montre, raconte Félix. À la fin, c'est moi qui dois regarder la mienne. »\n\nLa visite, qui devait durer un hiver, entre dans sa troisième année.",
+      "question": "Que veut dire le guide quand il parle de sa montre ?",
+      "options": [
+        "Les visiteurs ne voient plus le temps passer.",
+        "Les visiteurs trouvent la séance trop longue.",
+        "Il s'ennuie plus vite que les visiteurs.",
+        "Il commence souvent la visite en retard."
+      ],
+      "answer": 0,
+      "why": "At first the visitors check the time: «ils regardent leur montre». By the end they have stopped, so the guide has to watch the clock for them: «c'est moi qui dois regarder la mienne». They find the hour long only at the start. «Dois» shows a duty, not boredom, and nothing is said about starting late."
+    },
+    {
+      "id": "q25",
+      "type": "read",
+      "kind": "Narrative extract",
+      "text": "Le samedi, mon père faisait des crêpes. C'était son seul plat, et il le préparait avec le sérieux d'un chirurgien. À seize ans, je trouvais cette cérémonie ridicule. Je descendais exprès à midi, quand tout était froid. Ma mère soupirait ; lui ne disait rien. Il posait devant moi une assiette couverte et retournait à son journal.\n\nJ'ai maintenant un fils de quinze ans. Samedi dernier, à midi, j'ai couvert son assiette et j'ai ouvert le journal. Je n'en ai pas lu une ligne : j'écoutais l'escalier.",
+      "question": "Que découvre le narrateur samedi dernier ?",
+      "options": [
+        "Ce que son père ressentait en l'attendant",
+        "Que son fils n'aime pas ses crêpes",
+        "Que son père préférait lire en paix",
+        "Qu'il cuisine aussi mal que son père"
+      ],
+      "answer": 0,
+      "why": "He is now the father with the covered plate and the newspaper, but he doesn't read: «j'écoutais l'escalier». So he understands that his father's paper hid the same waiting. That is why the idea of a father who wanted to read in peace is wrong."
+    },
+    {
+      "id": "q26",
+      "type": "read",
+      "kind": "Article",
+      "text": "Quand l'annonce affiche le salaire\n\nDe plus en plus d'offres d'emploi précisent le salaire. Les candidats gagnent du temps, et les entreprises reçoivent moins de candidatures inutiles.\n\nMais l'effet le plus fort se produit à l'intérieur, observe la conseillère Mireille Cyr. « Une employée qui a dix ans d'expérience découvre dans une annonce que son futur collègue gagnera plus qu'elle. Le lendemain, elle est dans le bureau de son patron. »\n\nCertaines entreprises revoient donc tous leurs salaires avant de publier une offre. D'autres trouvent une solution moins courageuse : elles annoncent « de 45 000 $ à 90 000 $ », ce qui n'apprend rien à personne.",
+      "question": "Selon Mireille Cyr, que provoque surtout cette pratique ?",
+      "options": [
+        "Des demandes d'augmentation du personnel en place",
+        "Des départs vers des entreprises concurrentes",
+        "Une hausse du nombre de candidatures",
+        "Une baisse du salaire des nouveaux employés"
+      ],
+      "answer": 0,
+      "why": "For her «l'effet le plus fort se produit à l'intérieur»: an experienced employee sees that a new colleague will earn more, and the next day «elle est dans le bureau de son patron», clearly to ask for more. She doesn't say that the employee leaves, and companies receive fewer useless applications."
+    },
+    {
+      "id": "q27",
+      "type": "read",
+      "kind": "News report",
+      "text": "Deux villages, bientôt une seule mairie\n\nPar 54 % des voix, les habitants de Sainte-Aube ont approuvé dimanche la fusion de leur municipalité avec sa voisine, Rivière-Blanche, qui s'était déjà prononcée en ce sens au mois de mars. Un conseil commun entrera en fonction le 1er janvier.\n\nLes deux villages, qui comptent ensemble 2 300 habitants, se partagent depuis dix ans un service d'incendie et une patinoire. L'argument financier a peu pesé dans la campagne : selon l'étude remise au printemps, la fusion n'allégera guère les impôts, car les salaires des employés seront alignés sur les plus élevés des deux. Les auteurs de cette étude y voyaient surtout un moyen de pourvoir les emplois vacants. À Sainte-Aube, la direction générale est sans titulaire depuis quatorze mois ; trois candidats se sont retirés en apprenant qu'il s'agissait d'un mi-temps.\n\nLes opposants redoutaient surtout de perdre leur école. L'entente signée par les deux conseils garantit son maintien pendant cinq ans et ne dit rien de la suite. Quant au nom de la nouvelle municipalité, il sera choisi à l'automne, après une consultation des habitants.",
+      "question": "Selon l'étude, quel serait le principal avantage de cette fusion ?",
+      "options": [
+        "Il sera plus facile de recruter du personnel.",
+        "Les habitants paieront nettement moins d'impôts.",
+        "L'avenir de l'école sera assuré pour de bon.",
+        "Les villages auront enfin un service d'incendie commun."
+      ],
+      "answer": 0,
+      "why": "The study saw the merger as «un moyen de pourvoir les emplois vacants»: a full post attracts candidates whom «un mi-temps» drove away. It says that taxes will hardly go down («n'allégera guère les impôts»). The school is safe for five years only, and it comes from the agreement, not from the study. The fire service has been shared «depuis dix ans»."
+    },
+    {
+      "id": "q28",
+      "type": "read",
+      "kind": "Official report",
+      "text": "RAPPORT D'ENQUÊTE (extrait)\n\n4. Analyse\n\n4.1 Le 9 février, à 5 h 40, onze wagons vides d'un train de marchandises ont déraillé à la sortie d'une courbe. Personne n'a été blessé.\n\n4.2 Le rail s'est rompu à l'endroit d'une fissure interne, par un froid de 34 degrés sous zéro. Le train roulait à la vitesse autorisée et l'équipe de conduite a respecté la procédure.\n\n4.3 Cette fissure avait été détectée en novembre. Sa taille était inférieure au seuil qui impose un remplacement immédiat ; l'exploitant pouvait donc se contenter de la surveiller. Une seconde inspection, prévue en janvier, a été reportée faute de personnel.\n\n4.4 L'enquête n'a pas permis d'établir que cette inspection aurait évité l'accident, car on connaît mal la vitesse à laquelle une fissure s'agrandit par grand froid. C'est précisément pourquoi le Bureau juge insuffisant le seuil actuel, fixé d'après des essais réalisés entre 0 et 20 degrés.\n\n5. Recommandation\n\nLe Bureau recommande que, de décembre à mars, la découverte d'une fissure, quelle qu'en soit la taille, entraîne une limitation de la vitesse des trains jusqu'au remplacement du rail.",
+      "question": "Quelle critique ce rapport formule-t-il ?",
+      "options": [
+        "La règle en vigueur ne convient pas au grand froid.",
+        "L'exploitant a enfreint la règle sur les fissures.",
+        "L'équipe de conduite roulait trop vite dans la courbe.",
+        "L'inspection de janvier aurait empêché l'accident."
+      ],
+      "answer": 0,
+      "why": "The report finds «insuffisant le seuil actuel», because it rests on tests «entre 0 et 20 degrés» and the rail broke at 34 below zero. The company followed the rule: it «pouvait donc se contenter de la surveiller». The missed inspection is a fact, but the enquiry «n'a pas permis d'établir que cette inspection aurait évité l'accident». The train's speed was «autorisée»."
+    },
+    {
+      "id": "q29",
+      "type": "read",
+      "kind": "Editorial",
+      "text": "Une cour fermée à clé\n\nDès le mois prochain, les cours des six écoles primaires seront fermées à clé le soir et la fin de semaine. On aurait tort de crier au scandale : trois vitres ont été brisées au printemps, et le personnel n'est pas payé pour surveiller un ballon à vingt-deux heures.\n\nNotre désaccord porte sur le remède. Dans deux quartiers, cette cour est le seul endroit où un enfant peut faire du vélo sans croiser une voiture. On la ferme à tous pour en punir quelques-uns, que la clôture n'arrêtera d'ailleurs pas : elle mesure un mètre vingt.\n\nOn objectera que les familles disposent du parc municipal. C'est exact, et il est très beau. Mais il se trouve de l'autre côté du boulevard, que la Ville elle-même déconseille aux enfants de traverser seuls. Le feu promis il y a quatre ans n'est toujours pas installé.\n\nQue l'on ferme les cours à vingt et une heures et que l'on y ajoute un bon éclairage, nous y sommes favorables. Le conseil scolaire devrait en revanche renoncer à la mesure telle qu'elle est prévue.",
+      "question": "Que fait l'auteur dans le paragraphe qui commence par « On objectera » ?",
+      "options": [
+        "Il répond à un argument favorable à la fermeture.",
+        "Il admet que les cours d'école sont peu utiles.",
+        "Il propose une autre façon d'éviter les dégâts.",
+        "Il reproche aux familles de négliger le parc."
+      ],
+      "answer": 0,
+      "why": "«On objectera que» introduces what the other side could say: families have the park. The author grants the fact («C'est exact») and then shows why it doesn't settle the matter: the park is «de l'autre côté du boulevard», which children shouldn't cross alone. So he gives up nothing on the school yards, and he blames the City, not the families. His own solution comes in the last paragraph."
+    },
+    {
+      "id": "q30",
+      "type": "read",
+      "kind": "Science article",
+      "text": "Des arbres sur ordonnance ?\n\nLes habitants des rues bordées d'arbres consomment moins de médicaments contre l'anxiété, selon une étude menée dans quarante quartiers d'une grande ville. La nouvelle a fait le tour des réseaux sociaux, et un conseiller municipal propose déjà de « planter plutôt que soigner ».\n\nLes auteures, elles, sont plus prudentes. Elles rappellent que les rues vertes sont souvent les plus riches, et que le revenu protège la santé de bien des façons. Une fois cette différence prise en compte, l'écart diminue de moitié, sans toutefois disparaître. Reste une explication qu'elles n'ont pas pu écarter : peut-être les gens en bonne santé choisissent-ils plus volontiers de vivre près des parcs. Aucune d'elles, d'ailleurs, n'a employé le mot « traitement ».\n\nFaut-il en conclure que l'étude ne vaut rien ? Ce serait une autre façon de mal la lire. Elle rend l'hypothèse plus solide ; elle ne la démontre pas. Et comme les arbres rafraîchissent les rues et retiennent l'eau de pluie, la Ville a déjà d'excellentes raisons d'en planter, sans leur prêter en plus un diplôme de médecine.",
+      "question": "Quel jugement l'auteur porte-t-il sur cette étude ?",
+      "options": [
+        "Elle est sérieuse, mais on en exagère la portée.",
+        "Elle est originale, mais elle oublie le revenu.",
+        "Elle établit enfin l'effet des arbres sur l'anxiété.",
+        "Elle est prudente, mais elle n'apprend rien d'utile."
+      ],
+      "answer": 0,
+      "why": "The study «rend l'hypothèse plus solide ; elle ne la démontre pas», while the councillor already wants to «planter plutôt que soigner». It did not forget income: the authors measured the gap again once this difference was «prise en compte». To say that it teaches nothing would be «une autre façon de mal la lire»."
+    },
+    {
+      "id": "q31",
+      "type": "read",
+      "kind": "Humour column",
+      "text": "La Semaine du bien-être\n\nLa direction a organisé une « Semaine du bien-être », et je tiens à l'en remercier publiquement.\n\nLundi, chacun a reçu une balle en mousse à presser en cas de stress. La mienne est bleue : c'est, m'a-t-on précisé, la couleur du calme. Mardi, atelier de détente obligatoire. Pendant ces deux heures, quarante-trois courriels se sont accumulés ; j'ai donc pu prolonger ma détente chez moi, jusqu'à vingt-trois heures. Mercredi, une spécialiste nous a expliqué l'importance de savoir dire non. Quelqu'un a demandé si l'on pouvait commencer par le rapport de vendredi. Nous avons beaucoup ri. La direction, un peu moins.\n\nJeudi, un sondage anonyme mesurait notre bonheur, de « élevé » à « très élevé ». Il fallait indiquer son service. Comme je suis seul dans le mien depuis le départ d'Annie, qu'on n'a jamais remplacée, je me suis senti particulièrement écouté.\n\nVendredi, j'ai remis le rapport. Quant à la balle, elle est parfaite sous mon bureau, qui penchait depuis deux ans. C'est la première chose que l'on répare ici depuis longtemps.",
+      "question": "Que laisse entendre l'auteur au sujet du sondage ?",
+      "options": [
+        "Il ne permettait pas de dire la vérité.",
+        "Il a révélé le profond malaise des employés.",
+        "Il a enfin donné la parole au personnel.",
+        "Il portait sur le remplacement d'Annie."
+      ],
+      "answer": 0,
+      "why": "The answers went only from «élevé» to «très élevé», and the only person in a department can't stay anonymous once he has to «indiquer son service». «Je me suis senti particulièrement écouté» is therefore ironic: taking it at face value leads to the idea that staff were finally heard. Annie's empty post is the writer's own remark."
+    },
+    {
+      "id": "q32",
+      "type": "read",
+      "kind": "Debate article",
+      "text": "Faut-il garder les chats à la maison ?\n\nÀ Val-Fleuri, une pétition réclame que les chats n'aient plus le droit de sortir. Deux voix s'affrontent.\n\nPour l'ornithologue Paul Giroux, il y a urgence. « Un chat bien nourri chasse quand même. En juin, dans mon quartier, j'ai ramassé trente jeunes oiseaux, presque tous tombés du nid. Et qu'on ne me parle pas de clochette : les petits l'entendent, mais ils ne savent pas encore voler. »\n\nSamira Haddad, vétérinaire, refuse d'enfermer des animaux du 1er janvier au 31 décembre. « Je soigne des chats qui ne sortent jamais : ils s'ennuient, ils grossissent, ils déchirent les rideaux. » Elle ne nie pas pour autant les chiffres de l'ornithologue. « Si tout se joue en quelques semaines, qu'on me donne des dates, et je fermerai ma porte. Mais qu'on me laisse la rouvrir ensuite ! »\n\n« Donnez-moi le printemps et le début de l'été, soupire Paul Giroux, et je vous laisse le reste. Mais tout le monde, et le même jour. »\n\nLe conseil municipal se prononcera en mars.",
+      "question": "Quelle solution les deux personnes pourraient-elles accepter ?",
+      "options": [
+        "Enfermer tous les chats pendant la saison des nids",
+        "Garder les chats à l'intérieur toute l'année",
+        "Faire porter une clochette aux chats qui sortent",
+        "Laisser chaque propriétaire libre de décider"
+      ],
+      "answer": 0,
+      "why": "She will shut her door for «quelques semaines» if she is given dates, and he asks only for «le printemps et le début de l'été», when the young birds fall from the nest. All year is what she refuses. He rejects the bell, because the young birds «ne savent pas encore voler», and he wants «tout le monde, et le même jour», so it can't be left to each owner."
+    },
+    {
+      "id": "q33",
+      "type": "read",
+      "kind": "Essay extract",
+      "text": "La vraie recette\n\nOn me demande souvent où manger une « vraie » soupe vietnamienne à Montréal. Je réponds : chez ma tante, mais elle ne prend pas de réservations.\n\nLa question m'embarrasse pourtant. La soupe de ma tante contient du panais, parce qu'en 1981 elle ne trouvait pas de radis blanc à l'épicerie du coin. Quand le radis est enfin arrivé, c'est nous, les enfants, qui avons réclamé le panais. Sa soupe est-elle moins authentique que celle de Hanoï ? Celle de Hanoï a changé aussi, et personne là-bas ne s'en excuse. Seuls ceux qui sont partis sont priés de rester fidèles, comme s'ils devaient garder le musée pendant que les autres vivent. À Hanoï, une cuisinière qui innove passe pour une artiste ; ma tante, elle, doit présenter ses papiers.\n\nQu'on me comprenne bien : toutes les soupes ne se valent pas. Celle qu'on m'a servie hier, sucrée comme un dessert, m'a attristée. Mais je lui reprochais d'être mauvaise, non d'être infidèle. Il en va d'une cuisine comme d'une langue : c'est quand elle ne bouge plus qu'il faut s'inquiéter.",
+      "question": "Quelle idée l'auteure défend-elle ?",
+      "options": [
+        "Une cuisine vivante est une cuisine qui change.",
+        "Les émigrés ont le devoir de préserver les recettes.",
+        "Toutes les versions d'un plat ont la même valeur.",
+        "On cuisine mieux dans le pays d'origine."
+      ],
+      "answer": 0,
+      "why": "She compares cooking to a language: «c'est quand elle ne bouge plus qu'il faut s'inquiéter». Asking emigrants to «garder le musée» is the view she mocks. She also refuses the easy opposite, that everything is equally good: «toutes les soupes ne se valent pas»."
+    },
+    {
+      "id": "q34",
+      "type": "read",
+      "kind": "Science article",
+      "text": "Pourquoi tout prend plus de temps que prévu\n\nCombien de temps vous faudra-t-il pour monter cette armoire ? Pour comprendre nos erreurs de prévision, l'équipe de la psychologue Irina Vasseur a suivi 240 volontaires chargés d'assembler un meuble, de classer des dossiers ou de préparer un repas.\n\nUn premier groupe devait donner un chiffre global ; il a prévu, en moyenne, un tiers de temps de moins que la durée réelle. Un deuxième devait d'abord décomposer le travail en étapes. L'écart s'est réduit, mais seulement chez les participants qui avaient déjà accompli la tâche. Chez les autres, la liste oubliait justement ce qui allait poser problème, tout en leur donnant une assurance trompeuse.\n\nLes meilleures prévisions sont venues d'un troisième groupe, auquel on indiquait simplement le temps que d'autres avaient mis. « Chacun est persuadé que son cas sera différent, commente la chercheuse. On prévoit mieux quand on accepte qu'il ne le soit pas. »\n\nL'expérience portait sur des tâches de moins de trois heures, effectuées seul. Rien ne permet encore d'affirmer que la méthode convienne à un chantier de plusieurs mois ou à un travail d'équipe.",
+      "question": "D'après l'expérience, dans quel cas la liste des étapes n'aide-t-elle pas ?",
+      "options": [
+        "Quand la personne n'a jamais fait ce travail",
+        "Quand la personne connaît trop bien ce travail",
+        "Quand le travail doit durer plusieurs mois",
+        "Quand plusieurs personnes se partagent le travail"
+      ],
+      "answer": 0,
+      "why": "Listing the steps helped «seulement chez les participants qui avaient déjà accompli la tâche». For the others, the list «oubliait justement ce qui allait poser problème». Work that lasts months or is done in a team was not part of the experiment: «Rien ne permet encore d'affirmer» anything about it, so the study shows neither success nor failure there."
+    },
+    {
+      "id": "q35",
+      "type": "read",
+      "kind": "Narrative extract",
+      "text": "« Tout va bien ici », disait toujours Rosa en commençant, avant même que sa mère ait posé la question. Elle avait trouvé cette méthode dès la deuxième semaine : annoncer la conclusion, puis choisir les détails.\n\nCe dimanche-là, elle décrivit la neige sur le canal, le prix des mangues, le rire de sa voisine. Elle parla de la clinique, de ses couloirs clairs, des médecins qui passent d'une langue à l'autre. Elle ne précisa pas qu'elle les croisait surtout le soir, quand ils rentraient chez eux et qu'elle sortait son chariot et ses seaux.\n\n— Et tes patients ? demanda sa mère, qui gardait au mur, là-bas, la photo de la remise des diplômes.\n\n— Ils sont gentils, dit Rosa.\n\nC'était presque vrai : l'un d'eux, la veille, lui avait tenu la porte. Il y eut un silence, un peu plus long que d'habitude.\n\n— Tu manges bien, au moins ?\n\n— Oui, maman.\n\n— Et mets de la crème sur tes mains, le soir. L'eau de Javel, ça abîme la peau. Le reste viendra, ma fille.\n\nAprès avoir raccroché, Rosa resta longtemps assise, les mains sur les genoux. Elle n'avait jamais parlé d'eau de Javel.",
+      "question": "Que suggère la fin du texte ?",
+      "options": [
+        "La mère a deviné ce que Rosa lui cache.",
+        "La mère croit que Rosa soigne des patients.",
+        "Rosa a fini par avouer son vrai métier.",
+        "Rosa regrette d'avoir parlé de sa voisine."
+      ],
+      "answer": 0,
+      "why": "Rosa cleans the clinic in the evening and lets her mother believe she treats patients. But the mother's advice about her hands, «L'eau de Javel, ça abîme la peau», is advice for someone who cleans, and Rosa «n'avait jamais parlé d'eau de Javel». So the mother has understood. «Et tes patients ?» suggests that she believes the story, and the ending corrects this. Rosa admits nothing."
+    },
+    {
+      "id": "q36",
+      "type": "read",
+      "kind": "Official decision",
+      "text": "COMMISSION DES PLAINTES : AVIS 318 (extrait)\n\nLes faits. M. R. a reçu une facture d'eau de 2 140 $, soit près de dix fois le montant habituel. Une conduite enterrée dans son jardin s'était percée. Il l'a fait réparer neuf jours après avoir reçu la facture, dont il demande l'annulation complète.\n\nLa position du fournisseur. Selon le règlement, toute l'eau qui a franchi le compteur est due, même si elle a été perdue. L'entretien de la conduite revient en outre au propriétaire.\n\nL'avis. La Commission ne conteste aucun de ces deux points. Le même règlement oblige toutefois le fournisseur à avertir l'abonné « sans délai » lorsque sa consommation dépasse le double de la moyenne. Or, les relevés, transmis à distance chaque semaine, révélaient l'anomalie dès le 3 mai, et M. R. ne l'a apprise que par la facture du 30 juin.\n\nLa Commission propose donc que M. R. paie l'eau perdue jusqu'au 10 mai, date à laquelle un avertissement normal lui serait parvenu, et que le reste soit annulé. Cet avis n'est pas un jugement : chacune des parties dispose de trente jours pour le refuser.",
+      "question": "Pour quelle raison la Commission propose-t-elle de réduire la facture ?",
+      "options": [
+        "Le fournisseur a trop tardé à prévenir le client.",
+        "Le client a fait réparer rapidement sa conduite.",
+        "L'eau perdue dans le sol n'a pas à être payée.",
+        "L'entretien de la conduite revient au fournisseur."
+      ],
+      "answer": 0,
+      "why": "The supplier has to warn the customer «sans délai», and its readings showed the problem «dès le 3 mai», yet M. R. learned of it only from the bill of 30 June. The Commission accepts both of the supplier's points: lost water that went through the meter «est due», and the pipe is the owner's job. The quick repair is among the facts, but the opinion doesn't rest on it."
+    },
+    {
+      "id": "q37",
+      "type": "read",
+      "kind": "Formal letter",
+      "text": "Objet : traduction automatique des feuillets remis aux patients\n\nMadame la Ministre,\n\nL'Association des traducteurs médicaux vous remercie de l'avoir consultée et souhaite préciser sa position.\n\nNous ne contestons ni l'objectif du projet ni l'outil choisi. Aujourd'hui, un patient qui ne lit pas la langue du feuillet repart le plus souvent les mains vides. Un logiciel qui traduit en quelques secondes vers quarante langues constitue un progrès, et nos membres s'en servent eux-mêmes.\n\nLe projet prévoit cependant qu'un professionnel relira les textes « en cas de doute ». Or, une erreur de ce type éveille rarement le doute : la phrase est claire, correcte, et fausse. Lors de l'essai du printemps, « deux fois par jour » est devenu « tous les deux jours » dans un feuillet que personne n'avait signalé.\n\nNous demandons donc la relecture systématique de toute consigne qui porte sur une dose, une durée ou une interdiction. Les renseignements pratiques, tels que les horaires, pourraient en être dispensés. À cette condition, notre association soutiendra publiquement le projet.\n\nVeuillez agréer, Madame la Ministre, l'expression de nos sentiments respectueux.\n\nHélène Sorel, présidente",
+      "question": "Qu'est-ce que l'association juge insuffisant dans ce projet ?",
+      "options": [
+        "La relecture prévue des textes traduits",
+        "Le nombre de langues proposées aux patients",
+        "La rapidité du logiciel choisi par le ministère",
+        "Le contrôle des renseignements sur les horaires"
+      ],
+      "answer": 0,
+      "why": "The project has texts checked only «en cas de doute», but such mistakes seldom raise a doubt, so the association asks for «la relecture systématique» of doses, lengths of time and things forbidden. It calls the fast software with its forty languages «un progrès». Opening hours are the very thing it would leave unchecked: they «pourraient en être dispensés»."
+    },
+    {
+      "id": "q38",
+      "type": "read",
+      "kind": "Essay extract",
+      "text": "À vous de choisir\n\nQuand mon père est tombé malade, la spécialiste a tracé deux colonnes sur une feuille. D'un côté, l'opération ; de l'autre, les médicaments. Elle a donné les chiffres, les risques, les délais, avec une clarté que j'admire encore. Puis elle a posé son crayon : « C'est à vous de choisir. »\n\nIl y a soixante ans, on aurait sans doute opéré mon père sans lui demander son avis, et personne ne souhaite revenir à cette époque. Le droit de décider, il a fallu se battre pour l'obtenir.\n\nMais mon père, ce jour-là, ne réclamait pas un droit. Il a regardé la feuille, puis la spécialiste : « Et vous, à ma place ? » Elle a répondu qu'elle ne pouvait pas se prononcer. Elle était prudente, correcte, irréprochable. Nous sommes sortis avec toutes les informations, et je ne l'avais jamais vu aussi seul. Dans la voiture, il m'a demandé mon avis. J'ai répondu, moi aussi, que c'était à lui de choisir.\n\nOn peut confisquer à quelqu'un sa décision. On peut aussi la lui laisser tout entière, comme on laisse un colis devant une porte.",
+      "question": "Que suggère l'image du colis laissé devant une porte ?",
+      "options": [
+        "Laisser choisir peut être une manière d'abandonner.",
+        "Décider pour un malade revient à le voler.",
+        "Une information claire suffit à rendre libre.",
+        "Les médecins devraient reprendre la décision."
+      ],
+      "answer": 0,
+      "why": "A parcel left at the door is delivered without a word or any help, as the father was left with the facts and had never looked «aussi seul». Clear information was therefore not enough. Taking a patient's decision away is the other mistake, in the sentence with «confisquer», and «personne ne souhaite revenir à cette époque» rules out giving the power back to doctors."
+    },
+    {
+      "id": "q39",
+      "type": "read",
+      "kind": "Research summary",
+      "text": "Tutorat gratuit et poursuite des études : une évaluation sur quatre ans\n\nRésumé. De nombreuses écoles offrent un tutorat gratuit aux élèves en difficulté, le plus souvent pour améliorer leurs notes. Cette étude en mesure les effets à plus long terme. Dans douze écoles secondaires, 860 élèves volontaires ont été répartis au hasard en deux groupes ; seul le premier a été accompagné, deux heures par semaine, par un étudiant. À la fin de l'année, les notes des deux groupes étaient comparables. Trois ans plus tard, en revanche, 61 % des élèves accompagnés s'étaient inscrits à des études supérieures, contre 48 % des autres. L'écart tient presque entièrement aux élèves dont les parents n'avaient pas fait de telles études. D'après les entretiens, le tuteur a moins servi de professeur que de guide, capable d'expliquer un formulaire d'admission ou une demande de prêt.\n\nDeux limites doivent être soulignées. Tous les participants étant volontaires, rien ne dit que l'effet serait le même si le tutorat devenait obligatoire. Par ailleurs, l'enquête s'arrête à l'inscription et ne suit pas les étudiants jusqu'au diplôme. Les auteurs estiment néanmoins que juger ces programmes sur les seules notes conduirait à supprimer des mesures utiles.",
+      "question": "Quelle question cette étude laisse-t-elle sans réponse ?",
+      "options": [
+        "Les élèves accompagnés terminent-ils leurs études ?",
+        "Le tutorat améliore-t-il les notes dès la première année ?",
+        "L'effet dépend-il des études faites par les parents ?",
+        "Le tutorat encourage-t-il à s'inscrire aux études supérieures ?"
+      ],
+      "answer": 0,
+      "why": "The survey «s'arrête à l'inscription et ne suit pas les étudiants jusqu'au diplôme», so nobody knows whether they finish. The other three questions are answered: the marks «étaient comparables», the gap comes from pupils whose parents had not studied further, and 61 % against 48 % «s'étaient inscrits à des études supérieures»."
+    }
+  ]
+}

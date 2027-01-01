@@ -9,8 +9,8 @@ const html = (text: string, speakingNext = true) =>
 const tips = (text: string) => [...html(text).matchAll(/<li>(.*?)<\/li>/g)].map(([, tip]) => tip);
 
 test("each tip is worded as something counted or not found, with its French marked as French", () => {
-  expect(tips(`Je suis ${"bien ".repeat(6)}`)).toEqual([
-    "8 words. The task asks for 60 to 120.",
+  expect(tips(`Je suis ${"bien ".repeat(6)}${"7 ".repeat(130)}`)).toEqual([
+    "138 words. The task asks for 60 to 120.",
     "All in one block. Try separating your ideas.",
     'We didn’t find any linking words. Try <span lang="fr">« en plus »</span>, <span lang="fr">« donc »</span> or <span lang="fr">« par contre »</span>.',
     'You used <span lang="fr">« bien »</span> 6 times.',

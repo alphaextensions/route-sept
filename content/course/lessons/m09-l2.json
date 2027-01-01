@@ -1,0 +1,409 @@
+{
+  "id": "m09-l2",
+  "minutes": 30,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "One question: how would this person vote?",
+      "body": [
+        "Many recordings give an opinion, and the exam question asks what the speaker thinks. The topic can be complex, but the position is one of three: for, against or undecided. While you listen, ask yourself: if this person voted tonight, would it be yes, no or a blank ballot?",
+        "Collect markers. For: «je suis tout à fait d'accord», «je trouve ça très bien», «il était temps». Against: «je n'y crois pas», «je n'en vois pas l'intérêt», «c'est hors de question». Undecided: «je suis partagé», «ça dépend», «d'un côté… de l'autre».",
+        "Then add the shade. «Oui, à condition que…» is a yes with a condition. «Je ne suis pas convaincu» is a polite no. Wrong options often have the right position with the wrong reason, or the right reason with the wrong position, so check both halves."
+      ],
+      "examples": [
+        {
+          "fr": "Il était temps qu'on s'en occupe !",
+          "en": "It was about time someone dealt with it.",
+          "note": "For"
+        },
+        {
+          "fr": "Je n'en vois pas l'intérêt.",
+          "en": "I don't see the point of it.",
+          "note": "Against"
+        },
+        {
+          "fr": "Je ne sais pas trop quoi en penser.",
+          "en": "I don't really know what to think of it.",
+          "note": "Undecided"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Match each sentence to the position it shows.",
+      "pairs": [
+        {
+          "left": "Je partage entièrement cet avis.",
+          "right": "agrees fully"
+        },
+        {
+          "left": "D'accord, à condition que ce soit gratuit.",
+          "right": "agrees, with a condition"
+        },
+        {
+          "left": "Je suis vraiment partagée.",
+          "right": "is undecided"
+        },
+        {
+          "left": "Je ne suis pas très convaincu.",
+          "right": "disagrees politely"
+        },
+        {
+          "left": "C'est hors de question.",
+          "right": "refuses firmly"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "A company wants to move to another city. Which employee is still undecided?",
+      "options": [
+        "«D'un côté, ça m'arrange ; de l'autre, ça m'inquiète.»",
+        "«Au début, j'hésitais ; maintenant, j'ai hâte.»",
+        "«Ça m'inquiète un peu, mais je vais les suivre.»",
+        "«C'est tout réfléchi : je ne partirai pas.»"
+      ],
+      "answer": 0,
+      "why": "«D'un côté… de l'autre» puts two feelings side by side and chooses neither. The others all reach a decision: «maintenant, j'ai hâte», «je vais les suivre» and «je ne partirai pas»."
+    },
+    {
+      "id": "l1",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Un groupe de citoyens réclame une clinique ouverte la nuit dans le quartier. Nous avons posé la question à Marc, qui habite juste en face."
+        },
+        {
+          "voice": "M",
+          "text": "Moi, je signe tout de suite ! On me dit que ça coûtera cher, et je ne dis pas le contraire. N'empêche que ma voisine a passé neuf heures aux urgences avec son bébé, pour une simple otite. Et puis, moins de monde à l'hôpital, c'est moins d'attente pour les cas graves. Alors oui, on paiera un peu plus d'impôts. Et après ?"
+        }
+      ],
+      "question": "Que pense Marc de cette clinique de nuit ?",
+      "options": [
+        "Il y est favorable, malgré le coût.",
+        "Il y est opposé, à cause du coût.",
+        "Il hésite, car il ignore le coût.",
+        "Il y est favorable, car elle ne coûtera rien."
+      ],
+      "answer": 0,
+      "why": "«Moi, je signe tout de suite» is a clear yes. He admits the cost («je ne dis pas le contraire»), then sets it aside with «Et après ?», which here means “So what?”."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "The concession: borrowed words",
+      "body": [
+        "Speakers often begin with the other side's argument. They say «certes», «c'est vrai que», «je veux bien croire que» or «j'ai beau». For a few seconds, they sound as if they agree. They are borrowing the words, to answer them better.",
+        "Wait for the turn: «mais», «seulement», «n'empêche que», «il n'en reste pas moins que». The speaker's own position is after it. Give more weight to the second half than to the first, even if the first half is longer.",
+        "The turn is the difference between a concession and real hesitation. In a concession, one side wins. In hesitation, the speaker goes back and forth and closes nothing."
+      ],
+      "examples": [
+        {
+          "fr": "C'est vrai que c'est pratique, mais je n'en veux pas.",
+          "en": "It's true that it's convenient, but I don't want it.",
+          "note": "Against"
+        },
+        {
+          "fr": "Certes, c'est cher. Il n'en reste pas moins que c'est nécessaire.",
+          "en": "Granted, it's expensive. The fact remains that it's necessary.",
+          "note": "For"
+        },
+        {
+          "fr": "J'ai beau chercher, je ne vois pas d'autre solution.",
+          "en": "However hard I look, I see no other solution.",
+          "note": "«Avoir beau» + infinitive: an effort without result"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Complete the concession with one word. It means “However much I love the city”.",
+      "sentence": "J'ai ___ adorer la ville, je rêve d'un jardin.",
+      "answers": [
+        "beau"
+      ],
+      "why": "«Avoir beau» + infinitive grants a point that changes nothing. The speaker's real wish is in the second half: «je rêve d'un jardin»."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "What is this woman's position on the app?",
+      "context": "Je veux bien croire que cette application est pratique. N'empêche que mes données, elles, partent on ne sait où. Je m'en passerai.",
+      "options": [
+        "Against: she worries about her data.",
+        "Against: she finds it hard to use.",
+        "For: she finds it very practical.",
+        "Undecided: she needs more time."
+      ],
+      "answer": 0,
+      "why": "«Je veux bien croire que» only grants that the app is practical. The turn «n'empêche que» brings her real concern, her data, and «je m'en passerai» (I'll do without it) closes the question."
+    },
+    {
+      "id": "l2",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Le travail à distance, j'en entends beaucoup de bien, et je comprends pourquoi : pas de trajet, pas de bouchons, moins de stress le matin. Je l'ai fait pendant deux ans, et c'est vrai que je mangeais mieux. Il n'en reste pas moins que les jeunes employés, eux, apprennent en regardant les autres travailler. Chez nous, trois d'entre eux sont partis parce qu'ils se sentaient abandonnés. Alors, quand on me propose d'en faire la règle pour toute l'équipe, je réponds non."
+        }
+      ],
+      "question": "Quelle est la position de cette directrice ?",
+      "options": [
+        "Elle refuse d'imposer le travail à distance à tous.",
+        "Elle veut étendre le travail à distance à tous.",
+        "Elle hésite encore à essayer le travail à distance.",
+        "Elle craint que le travail à distance soit stressant."
+      ],
+      "answer": 0,
+      "why": "The first half is a concession: «c'est vrai que je mangeais mieux». Her position comes after «il n'en reste pas moins que», and the last words settle it: «en faire la règle pour toute l'équipe, je réponds non». She has already tried it, for two years."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Build a polite disagreement.",
+      "words": [
+        "Je ne suis pas",
+        "convaincu",
+        "que ce soit",
+        "la meilleure",
+        "solution"
+      ],
+      "en": "I'm not convinced that it's the best solution.",
+      "why": "After «ne pas être convaincu que», French uses the subjunctive: «que ce soit». In a recording, this phrase is a soft way to say no."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "Soft words, clear positions",
+      "body": [
+        "French speakers often say yes with a negative. «Je ne suis pas contre» leans towards yes. «Ce n'est pas bête» and «ce n'est pas faux» are approval. Don't count the «pas»: ask what the whole phrase does.",
+        "Some yeses are weak. «Oui, enfin…», «si vous le dites» and «admettons» accept for the sake of the discussion, without conviction. The next sentence usually brings the objection.",
+        "Positions also move. «Au départ… mais» and «j'ai changé d'avis» tell you to keep only the last position. The first one is likely to wait for you among the wrong options."
+      ],
+      "examples": [
+        {
+          "fr": "Je ne suis pas contre, au contraire.",
+          "en": "I'm not against it, quite the opposite.",
+          "note": "For"
+        },
+        {
+          "fr": "Admettons. Mais qui va payer ?",
+          "en": "Let's say so. But who is going to pay?",
+          "note": "Not convinced"
+        },
+        {
+          "fr": "Je vous suis sur ce point.",
+          "en": "I'm with you on this point.",
+          "note": "Agrees, but on this point only"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "What does this man think of a vegetable garden on the roof?",
+      "context": "Un potager sur le toit de l'immeuble ? Je ne suis pas contre, loin de là.",
+      "options": [
+        "He likes the idea.",
+        "He dislikes the idea.",
+        "He would like it somewhere else.",
+        "He has no opinion on it."
+      ],
+      "answer": 0,
+      "why": "«Je ne suis pas contre» already leans towards yes, and «loin de là» (far from it) makes it stronger. It has nothing to do with distance."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen, decide on the position, then write the sentence.",
+      "text": "Je ne suis pas contre, mais ça dépend du prix.",
+      "en": "I'm not against it, but it depends on the price."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "She accepts the idea. Complete with one small word.",
+      "sentence": "Je ne vois pas d'inconvénient ___ ce qu'on essaie pendant un mois.",
+      "answers": [
+        "à"
+      ],
+      "why": "The phrase is «ne pas voir d'inconvénient à ce que», which means “to have no objection to”. Two negative ideas, «pas» and «inconvénient», add up to a yes."
+    },
+    {
+      "id": "l3",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Nadia, votre quartier pourrait accueillir un grand festival chaque été. Vous tenez un café : vous devez être ravie !"
+        },
+        {
+          "voice": "F",
+          "text": "Ravie, c'est beaucoup dire. Pour mon commerce, dix jours de foule, ça ne se refuse pas. Mais j'habite juste au-dessus, et je connais le bruit, les rues bloquées, les déchets au petit matin. Un jour, je me dis que c'est une chance ; le lendemain, je me vois déjà déménager."
+        },
+        {
+          "voice": "M",
+          "text": "Et si vous deviez voter demain ?"
+        },
+        {
+          "voice": "F",
+          "text": "Reposez-moi la question après la réunion d'information. Pour l'instant, je serais bien incapable de vous répondre."
+        }
+      ],
+      "question": "Quelle est l'opinion de Nadia sur le festival ?",
+      "options": [
+        "Elle n'a pas encore pris position.",
+        "Elle y est favorable pour ses affaires.",
+        "Elle y est opposée à cause du bruit.",
+        "Elle préférerait un festival plus court."
+      ],
+      "answer": 0,
+      "why": "She goes back and forth, «un jour… le lendemain», and no side wins. «Je serais bien incapable de vous répondre» confirms that she is undecided. Business and noise are both true, but neither is her conclusion."
+    },
+    {
+      "id": "l4",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Supprimer les devoirs à l'école primaire ? J'applaudis ! Après six heures de classe, un enfant a besoin de jouer, pas de remplir des fiches d'exercices."
+        },
+        {
+          "voice": "M",
+          "text": "Je vous suis sur les fiches, Hélène, elles ne servent pas à grand-chose. Mais de là à tout supprimer, non. Lire vingt minutes chaque soir, ça reste indispensable."
+        },
+        {
+          "voice": "F",
+          "text": "Lire, bien sûr, Antoine, mais pour le plaisir, pas parce que l'école l'exige."
+        },
+        {
+          "voice": "M",
+          "text": "Sauf que, sans obligation, Hélène, beaucoup d'enfants n'ouvriraient jamais un livre."
+        }
+      ],
+      "question": "Sur quel point les deux invités sont-ils d'accord ?",
+      "options": [
+        "Les fiches d'exercices sont peu utiles.",
+        "Tous les devoirs doivent disparaître.",
+        "La lecture du soir doit être obligatoire.",
+        "Les journées de classe sont trop longues."
+      ],
+      "answer": 0,
+      "why": "«Je vous suis sur les fiches» marks the one shared point. Antoine stops there, with «de là à tout supprimer, non», and Hélène refuses compulsory reading: «pas parce que l'école l'exige»."
+    },
+    {
+      "id": "l5",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Quand ma fille m'a annoncé qu'elle prenait une année de pause avant l'université, j'étais furieux. Pour moi, c'était une année perdue, point final. Elle est partie planter des arbres en Colombie-Britannique, puis elle a travaillé dans une auberge au Yukon. Elle est revenue avec des économies et, surtout, avec une idée claire de ce qu'elle voulait étudier. Je ne dirais pas que c'est la solution pour tous les jeunes, loin de là. Mais si mon fils me pose la même question l'an prochain, il sera peut-être surpris par ma réponse."
+        }
+      ],
+      "question": "Que pense cet homme de l'année de pause aujourd'hui ?",
+      "options": [
+        "Elle peut être utile à certains jeunes.",
+        "Elle fait perdre du temps aux jeunes.",
+        "Elle devrait être proposée à tous les jeunes.",
+        "Elle détourne les jeunes de l'université."
+      ],
+      "answer": 0,
+      "why": "«Une année perdue» was his first opinion. The good result for his daughter, and the surprising answer he promises his son, show that he has changed his mind. «Pas la solution pour tous» keeps the approval limited."
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "Je ne suis pas convaincu que ce soit une bonne idée.",
+      "en": "I'm not convinced that it's a good idea.",
+      "also": [
+        "Je ne suis pas convaincue que ce soit une bonne idée.",
+        "Je ne suis pas persuadé que ce soit une bonne idée.",
+        "Je ne suis pas persuadée que ce soit une bonne idée."
+      ]
+    },
+    {
+      "fr": "Je suis assez partagée sur la question.",
+      "en": "I have mixed feelings about it.",
+      "also": [
+        "Je suis assez partagé sur la question.",
+        "Je suis partagée sur la question.",
+        "Je suis partagé sur la question."
+      ]
+    },
+    {
+      "fr": "Je n'en vois pas l'intérêt.",
+      "en": "I don't see the point of it.",
+      "also": [
+        "Je n'en vois pas l'utilité.",
+        "Je ne vois pas l'intérêt."
+      ]
+    },
+    {
+      "fr": "C'est hors de question.",
+      "en": "It's out of the question.",
+      "also": [
+        "Il n'en est pas question."
+      ]
+    },
+    {
+      "fr": "Je ne dis pas le contraire, mais ça coûte cher.",
+      "en": "I'm not denying it, but it's expensive.",
+      "also": [
+        "Je ne dis pas le contraire, mais cela coûte cher.",
+        "Je ne dis pas le contraire, mais c'est cher."
+      ]
+    },
+    {
+      "fr": "Il n'en reste pas moins que c'est nécessaire.",
+      "en": "The fact remains that it's necessary.",
+      "also": [
+        "Il n'en demeure pas moins que c'est nécessaire.",
+        "Toujours est-il que c'est nécessaire."
+      ]
+    },
+    {
+      "fr": "Je vous suis sur ce point.",
+      "en": "I'm with you on this point.",
+      "also": [
+        "Je te suis sur ce point.",
+        "Je suis d'accord avec vous sur ce point.",
+        "Je suis d'accord avec toi sur ce point."
+      ]
+    },
+    {
+      "fr": "De là à tout supprimer, non.",
+      "en": "But getting rid of everything, no."
+    },
+    {
+      "fr": "Je n'y vois pas d'inconvénient.",
+      "en": "I have no objection.",
+      "also": [
+        "Je n'y vois aucun inconvénient.",
+        "Je n'ai pas d'objection.",
+        "Je n'ai aucune objection."
+      ]
+    },
+    {
+      "fr": "Au départ, j'étais contre, mais j'ai changé d'avis.",
+      "en": "At first I was against it, but I changed my mind.",
+      "also": [
+        "Au début, j'étais contre, mais j'ai changé d'avis.",
+        "Au départ, j'étais contre, mais j'ai changé d'idée.",
+        "Au début, j'étais contre, mais j'ai changé d'idée."
+      ]
+    },
+    {
+      "fr": "On a beau dire, rien ne change.",
+      "en": "Whatever people say, nothing changes.",
+      "also": [
+        "Quoi qu'on dise, rien ne change.",
+        "Quoi que l'on dise, rien ne change."
+      ]
+    }
+  ]
+}

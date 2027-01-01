@@ -1,0 +1,56 @@
+{
+  "id": "x02-writing",
+  "steps": [
+    {
+      "id": "w1",
+      "type": "write",
+      "task": 1,
+      "prompt": "En juillet, vous serez bénévole dans un festival de musique à Edmonton. L'équipe cherche encore du monde. Vous écrivez un message à votre ami Mehdi : vous lui proposez de participer avec vous, vous lui décrivez le festival et vous lui expliquez ce que font les bénévoles.\n\nRédigez un message de 60 à 120 mots.",
+      "minWords": 60,
+      "maxWords": 120,
+      "checklist": [
+        "My message has 60 to 120 words.",
+        "I did all three things: I invited Mehdi to take part, described the festival, and explained what the volunteers do.",
+        "I open with a greeting, close with a short friendly ending, and give each main idea its own paragraph.",
+        "I write to a friend: «tu» everywhere, with no «vous» for him and no formal phrases.",
+        "I linked my ideas with at least two words such as «mais», «parce que» or «en échange», and I checked that verbs agree with their subjects and adjectives with their nouns.",
+        "Model answer: I compared it with my text. The course wrote it, at about the level to aim for; it is not a marked candidate answer."
+      ],
+      "modelAnswer": "Salut Mehdi !\n\nComment vas-tu ? Cet été, je serai bénévole dans un festival de musique à Edmonton, du 8 au 11 juillet, et on cherche encore du monde. Ça te dirait de venir avec moi ?\n\nC'est un festival en plein air, au bord de la rivière, avec des groupes de tout le pays. L'ambiance est très chaleureuse. Les bénévoles accueillent le public, vérifient les billets ou aident les musiciens à s'installer. On travaille quatre heures par jour. En échange, on reçoit les repas et on peut assister gratuitement aux concerts.\n\nPour t'inscrire, remplis le formulaire sur le site du festival avant le 15 mai. Choisis l'équipe de l'accueil, comme moi !\n\nRéponds-moi vite,\nSamira"
+    },
+    {
+      "id": "w2",
+      "type": "write",
+      "task": 2,
+      "prompt": "Vous avez participé à une activité pour découvrir la nature ou les sciences (promenade guidée, observation des oiseaux ou du ciel, visite d'un zoo, d'un musée ou d'un jardin botanique, etc.). Vous écrivez un article pour le site d'une association de votre ville. Vous racontez cette expérience, vous décrivez ce que vous avez ressenti et vous expliquez pourquoi les lecteurs devraient essayer à leur tour.\n\nRédigez un article de 120 à 150 mots.",
+      "minWords": 120,
+      "maxWords": 150,
+      "checklist": [
+        "My article has 120 to 150 words.",
+        "I did all three things: I told the story, described at least two feelings, and gave readers at least one reason to try.",
+        "My article has a title, an opening that says what, when and where, and an ending addressed to the readers.",
+        "I link the events and the reasons with words such as «puis», «au début», «quand», «donc» or «d'autre part».",
+        "I write for readers I don't know, in complete sentences, and I checked my past tenses: «passé composé» for what happened, «imparfait» for the scene and feelings.",
+        "Model answer: I compared it with my text. The course wrote it, at about the level to aim for; it is not a marked candidate answer."
+      ],
+      "modelAnswer": "Compter les oiseaux, un jeu sérieux\n\nSamedi dernier, j'ai participé à un comptage d'oiseaux sur une plage de l'Île-du-Prince-Édouard. Je n'y connaissais rien et j'avais peur de gêner les spécialistes.\n\nNous nous sommes retrouvés à six heures du matin. Il faisait froid et le vent soufflait fort. Une biologiste nous a prêté des jumelles, puis elle nous a montré comment reconnaître trois espèces. Pendant deux heures, j'ai noté tout ce que je voyais. Au début, je confondais tous les oiseaux et j'étais un peu découragé. Mais quand j'en ai enfin reconnu un sans aide, je me suis senti très fier.\n\nJe vous conseille donc d'essayer. D'une part, vous aiderez les chercheurs, qui ne peuvent pas être partout. D'autre part, vous regarderez votre région autrement. Aucune connaissance n'est nécessaire : il suffit d'être patient et bien habillé."
+    },
+    {
+      "id": "w3",
+      "type": "write",
+      "task": 3,
+      "prompt": "Supprimer les pourboires ?\n\nDocument 1\nDans son restaurant de Kelowna, Simone Brodeur a supprimé les pourboires il y a deux ans. Depuis, la cuisinière et les serveurs touchent un salaire fixe, même les soirs de tempête où la salle reste vide. « Mais je n'ai pas commencé par là, précise-t-elle. J'ai d'abord augmenté les salaires, puis j'ai montré les comptes à toute l'équipe. » Un de ses voisins a fait l'inverse : les prix du menu ont monté, la paie n'a presque pas bougé et personne n'a su où passait la différence. « Chez lui, dit-elle, ce sont les employés qui y ont perdu. »\n\nDocument 2\nServeur à Sudbury depuis neuf ans, Mathieu Lavigne gagne bien sa vie en juillet, beaucoup moins en février. Il aimerait, lui aussi, savoir d'avance ce qu'il touchera à la fin du mois, et il trouve anormal que la cuisine ne reçoive rien. « Seulement, on se trompe d'outil », soupire-t-il. Son ancien patron ne voulait plus de pourboires : trois collègues sont partis en quelques mois. Partager cet argent entre la salle et la cuisine, garantir assez d'heures de travail en hiver : voilà ce qu'il essaierait dès demain, sans toucher à ce que les clients laissent sur la table.\n\nFaut-il, selon vous, supprimer les pourboires dans les restaurants ?\n\nRédigez un texte de 120 à 180 mots, en deux parties.\nPremière partie : présentez les deux opinions avec vos propres mots (40 à 60 mots).\nDeuxième partie : donnez votre position sur le sujet (80 à 120 mots).",
+      "minWords": 120,
+      "maxWords": 180,
+      "checklist": [
+        "My first part has 40 to 60 words, my second 80 to 120, and the total is at most 180.",
+        "My first part says what each person accepts and where they differ: a condition for one, another method for the other. It does not reduce them to «pour» and «contre».",
+        "My first part does not show my opinion, and I copied no sentence from the documents.",
+        "My second part answers the question clearly, with at least two reasons and one example, linked with words such as «d'abord», «ensuite» or «certes».",
+        "My tone is neutral, my verbs agree with their subjects, and I used the subjunctive after phrases such as «à condition que».",
+        "Model answer: I compared it with my text. The course wrote it, at about the level to aim for; it is not a marked candidate answer."
+      ],
+      "modelAnswer": "Les deux documents parlent des pourboires dans les restaurants. Simone Brodeur, propriétaire, est satisfaite de les avoir supprimés, mais selon elle, il faut d'abord mieux payer le personnel et tout lui expliquer. Mathieu Lavigne, serveur, souhaite aussi des revenus plus stables et plus justes. Cependant, il préfère garder les pourboires et les partager.\n\nÀ mon avis, il faudrait supprimer peu à peu les pourboires. D'abord, un employé a besoin de savoir combien il gagnera. Par exemple, quand ma sœur travaillait dans un café, elle recevait cent dollars certains samedis et presque rien le lundi. Elle n'arrivait pas à faire un budget et elle a changé de métier. Ensuite, beaucoup de clients se sentent obligés de donner, même quand ils sont déçus. Certes, un partage serait plus juste pour la cuisine. Mais quand le restaurant est vide, il n'y a presque rien à partager. Je suis donc favorable à ce changement, à condition que les patrons augmentent vraiment les salaires et que les clients soient prévenus."
+    }
+  ]
+}

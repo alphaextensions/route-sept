@@ -4,7 +4,7 @@ import { checkAccessibility } from "./helpers/accessibility";
 import { collectBodies, probe } from "./helpers/bodies";
 import { goToPart, ideas, startCheck } from "./helpers/check";
 import { skipSpeaking } from "./helpers/database";
-import { newEmail, signIn } from "./helpers/sign-in";
+import { newEmail, onSecondDevice, signIn } from "./helpers/sign-in";
 
 const task = content.writing[0].tasks[0];
 const box = (page: Page) => page.getByRole("textbox", { name: "Your text" });
@@ -33,9 +33,7 @@ async function idleLaptop(laptop: Page, browser: Browser) {
   const email = newEmail();
   await openWriting(laptop, email);
   await write(laptop, "Salut de l'ordinateur");
-  const context = await browser.newContext();
-  const phone = await context.newPage();
-  await signIn(phone, email, "/start/writing");
+  const phone = await onSecondDevice(browser, laptop, "/start/writing");
   await expect(box(phone)).toHaveValue("Salut de l'ordinateur");
   await write(phone, "Salut du téléphone");
   await write(phone, "Salut du téléphone, fini");
@@ -116,9 +114,8 @@ test("text typed on one device is there on another", async ({ page, browser }) =
   const done = saved(page);
   await page.getByRole("link", { name: "Your progress" }).click();
   await done;
-  const second = await browser.newContext();
-  const phone = await second.newPage();
-  await signIn(phone, email, "/start");
+  const phone = await onSecondDevice(browser, page, "/start");
+  const second = phone.context();
   await expect(main(phone).getByRole("listitem").nth(2)).toContainText("In progress");
   await phone.getByRole("link", { name: "Carry on with writing" }).click();
   await expect(box(phone)).toHaveValue("Salut Nora");
@@ -143,9 +140,8 @@ test("finishing without typing submits the text on the screen, which came from a
   const email = newEmail();
   await openWriting(page, email);
   await write(page, "Salut de l'ordinateur");
-  const second = await browser.newContext();
-  const phone = await second.newPage();
-  await signIn(phone, email, "/start/writing");
+  const phone = await onSecondDevice(browser, page, "/start/writing");
+  const second = phone.context();
   await expect(box(phone)).toHaveValue("Salut de l'ordinateur");
   await write(phone, "Salut du téléphone");
   await second.close();
@@ -229,9 +225,8 @@ test("words typed offline are still there after a reload, when the phone made mo
   await page.route("**/api/checks/**", (route) => route.abort());
   await box(page).fill("Salut, écrit hors ligne");
   await expect(main(page)).toContainText("No connection right now");
-  const context = await browser.newContext();
-  const phone = await context.newPage();
-  await signIn(phone, email, "/start/writing");
+  const phone = await onSecondDevice(browser, page, "/start/writing");
+  const context = phone.context();
   for (const text of ["Salut du", "Salut du téléphone", "Salut du téléphone, fini"]) await write(phone, text);
   await page.unroute("**/api/checks/**");
   await page.reload();
@@ -369,28 +364,27 @@ test("the model answer is in no response or page before \"Finish writing\"", asy
   for (const { request, text } of after) for (const point of [...task.mustCover, ...ideas]) expect(text, request).not.toContain(point);
 });
 
-test("a short single block shows the length, paragraph, linking and sign-off tips, and the model answer", async ({ page }) => {
+test("a short single block shows the length, linking and sign-off tips, and the model answer", async ({ page }) => {
   await openWriting(page);
   await box(page).fill("Salut Nora ! J'ai un nouvel appartement et je suis content.");
   await finish(page).click();
   await expect(tips(page)).toHaveText([
     "10 words. The task asks for 60 to 120.",
-    "All in one block. Try separating your ideas.",
     /^We found only simple linking words\. Try «.en plus.», «.donc.» or «.par contre.»\.$/,
     /^We didn’t find a sign-off, such as «.À bientôt.»\.$/,
   ]);
   await expect(main(page)).toContainText("Not scored");
-  await expect(main(page)).toContainText("They look at the shape of your text, not the quality of your French.");
+  await expect(main(page)).toContainText("They can’t judge the meaning, or whether your text answers the task");
   expect(await shown(page)).toContain(task.modelAnswer);
   expect(await shown(page)).not.toMatch(/NCLC|correct|well done|you forgot/i);
   await expect(page.getByRole("link", { name: "Go on to speaking" })).toHaveAttribute("href", "/start/speaking");
 });
 
-test('the model answer itself gets "Nothing to flag in these checks"', async ({ page }) => {
+test('the model answer itself isn’t called right: the checks only found nothing', async ({ page }) => {
   await openWriting(page);
   await box(page).fill(task.modelAnswer);
   await finish(page).click();
-  await expect(page.getByRole("heading", { name: "Nothing to flag in these checks" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Nothing found, which doesn’t mean it is right" })).toBeVisible();
   await expect(tips(page)).toHaveCount(0);
 });
 

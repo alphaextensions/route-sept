@@ -1,0 +1,308 @@
+{
+  "id": "m04-l2",
+  "minutes": 27,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "One step further back",
+      "body": [
+        "You are telling a story in the past, and you need to mention something that happened even earlier. French marks that step back with the plus-que-parfait. It is close to the English \"had done\": «j'avais oublié», I had forgotten.",
+        "To build it, take the passé composé and put the helper verb in the imparfait: «j'ai fini» becomes «j'avais fini», and «elle est partie» becomes «elle était partie». The choice of «avoir» or «être» stays the same, and so do the agreements.",
+        "The test: find the moment where your story is. If the verb happened before that moment, and you are going back to mention it, use the plus-que-parfait."
+      ],
+      "examples": [
+        {
+          "fr": "Quand je suis arrivé, le film avait commencé.",
+          "en": "When I arrived, the film had started.",
+          "note": "The film first, then me."
+        },
+        {
+          "fr": "Quand je suis arrivé, le film a commencé.",
+          "en": "When I arrived, the film started.",
+          "note": "Me first, then the film."
+        },
+        {
+          "fr": "Elle était triste parce qu'elle avait perdu son chat.",
+          "en": "She was sad because she had lost her cat.",
+          "note": "The cause comes before the feeling."
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "What does this sentence tell you?",
+      "context": "Quand je suis arrivée à la gare, le train était parti.",
+      "options": [
+        "The train left before I got to the station.",
+        "The train left while I was getting on.",
+        "The train left a little after I arrived.",
+        "The train was about to leave when I arrived."
+      ],
+      "answer": 0,
+      "why": "«Était parti» is the plus-que-parfait: the departure comes before «je suis arrivée»."
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Match each passé composé with its plus-que-parfait.",
+      "pairs": [
+        {
+          "left": "elle est sortie",
+          "right": "elle était sortie"
+        },
+        {
+          "left": "elle a sorti le chien",
+          "right": "elle avait sorti le chien"
+        },
+        {
+          "left": "ils sont venus",
+          "right": "ils étaient venus"
+        },
+        {
+          "left": "ils ont vu",
+          "right": "ils avaient vu"
+        },
+        {
+          "left": "nous nous sommes perdus",
+          "right": "nous nous étions perdus"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Put the verb in the plus-que-parfait.",
+      "sentence": "Hier matin, Paul avait l'air épuisé : il ___ (travailler) toute la nuit.",
+      "answers": [
+        "avait travaillé"
+      ],
+      "why": "The night of work comes before the moment of the story, «hier matin», and explains it. «Travailler» takes «avoir»: «avait travaillé»."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "Put the verb in the plus-que-parfait.",
+      "sentence": "Quand j'ai appelé Nadia, elle ___ (partir) dix minutes plus tôt.",
+      "answers": [
+        "était partie"
+      ],
+      "hint": "Which helper verb does «partir» take? Think about the agreement too.",
+      "why": "«Dix minutes plus tôt» puts her departure before the call. «Partir» takes «être», and the participle agrees with «elle»: «était partie»."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "Three mistakes to stop making",
+      "body": [
+        "Mistake 1: using it for everything that is long ago. The plus-que-parfait is not a \"far past\". If you tell events in the order they happened, stay in the passé composé: «j'ai mangé, puis je suis sorti».",
+        "Mistake 2: the wrong helper verb. Say «j'étais allé», not «j'avais allé», and «je m'étais trompé», not «je m'avais trompé».",
+        "Mistake 3: the wrong place for small words. «Déjà», «jamais», «pas» and «pas encore» go between the helper verb and the participle: «il avait déjà mangé», «je n'avais jamais vu la mer».",
+        "Three places where you will need it: after «parce que», to give an earlier cause; after «il m'a dit que», to report something already done; and with «la veille» (the day before) or «plus tôt» (earlier)."
+      ],
+      "examples": [
+        {
+          "fr": "Il m'a dit qu'il avait trouvé un emploi.",
+          "en": "He told me that he had found a job."
+        },
+        {
+          "fr": "La veille, nous avions réservé une table.",
+          "en": "The day before, we had booked a table."
+        },
+        {
+          "fr": "Je n'avais pas encore reçu la lettre.",
+          "en": "I had not received the letter yet."
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "Choose the right verb.",
+      "context": "Quand je suis arrivé à la caisse, je n'avais pas mon portefeuille : je l'… au bureau une heure plus tôt.",
+      "options": [
+        "avais laissé",
+        "ai laissé",
+        "étais laissé",
+        "laissais"
+      ],
+      "answer": 0,
+      "why": "«Une heure plus tôt» counts back from the moment at the till, so French takes a step back in time: «je l'avais laissé». «Laisser» takes «avoir», not «être»."
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "Choose the right verb.",
+      "context": "Samedi, j'ai fait les courses, puis j'… le dîner.",
+      "options": [
+        "ai préparé",
+        "avais préparé",
+        "étais préparé",
+        "préparerai"
+      ],
+      "answer": 0,
+      "why": "«Puis» shows that the events are told in order. There is no step back, so the passé composé is enough: «j'ai préparé»."
+    },
+    {
+      "id": "g3",
+      "type": "gap",
+      "prompt": "Put the verb in the right past tense.",
+      "sentence": "Mardi, le propriétaire m'a dit qu'il ___ (réparer) le chauffage la veille.",
+      "answers": [
+        "avait réparé"
+      ],
+      "hint": "The repair came before the conversation.",
+      "why": "«La veille» means the day before Tuesday, so the repair comes before «m'a dit». Reporting something already done takes the plus-que-parfait: «avait réparé»."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Build the sentence. It starts with the capital letter.",
+      "words": [
+        "Je",
+        "n'avais",
+        "jamais",
+        "conduit",
+        "sur la neige"
+      ],
+      "en": "I had never driven on snow.",
+      "why": "«Jamais» goes between the helper verb «avais» and the participle «conduit»."
+    },
+    {
+      "id": "g4",
+      "type": "gap",
+      "prompt": "Use both words in brackets. Put the verb in the plus-que-parfait.",
+      "sentence": "Quand la police est arrivée, le voleur ___ (déjà / quitter) l'immeuble.",
+      "answers": [
+        "avait déjà quitté"
+      ],
+      "hint": "Three words. Where does «déjà» go?",
+      "why": "The thief left before the police came: plus-que-parfait. «Déjà» goes between the helper verb and the participle: «avait déjà quitté»."
+    },
+    {
+      "id": "g5",
+      "type": "gap",
+      "prompt": "Put the verb in the right past tense.",
+      "sentence": "Ce matin-là, j'étais en retard : la veille, j'___ (oublier) de mettre mon réveil.",
+      "answers": [
+        "avais oublié"
+      ],
+      "why": "«La veille» takes you back to the day before «ce matin-là», so the verb is in the plus-que-parfait: «j'avais oublié»."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen and type the sentence.",
+      "text": "Nous avions réservé, mais la table était occupée.",
+      "en": "We had booked, but the table was taken."
+    },
+    {
+      "id": "r1",
+      "type": "read",
+      "kind": "Email",
+      "text": "Bonjour à tous,\n\nHier matin, à neuf heures, des clients ont trouvé la porte du magasin fermée. Voici l'explication. La veille, Thomas avait fermé le magasin et il avait gardé la clé, comme d'habitude. Mais pendant la nuit, il est tombé malade et il est allé à l'hôpital. Quand je suis arrivée, j'ai dû appeler un serrurier, qui a ouvert la porte à dix heures. Thomas va mieux. À partir de demain, deux personnes auront une clé.\n\nSylvie",
+      "question": "Pourquoi le magasin était-il fermé à neuf heures ?",
+      "options": [
+        "L'employé qui avait la clé était malade.",
+        "Thomas avait perdu la clé pendant la nuit.",
+        "Le serrurier avait mal réparé la porte.",
+        "Sylvie avait oublié sa clé chez elle."
+      ],
+      "answer": 0,
+      "why": "The plus-que-parfait gives the earlier cause: Thomas «avait gardé la clé» the day before. Then he fell ill in the night. The key was not lost, and Sylvie had none."
+    },
+    {
+      "id": "w1",
+      "type": "write",
+      "task": 1,
+      "prompt": "Hier soir, vous n'êtes pas allé(e) à l'anniversaire de votre amie Clara. Écrivez-lui un message : excusez-vous, expliquez ce qui s'est passé et proposez une autre rencontre.",
+      "minWords": 60,
+      "maxWords": 120,
+      "checklist": [
+        "I apologized in the first lines.",
+        "I explained the problem with at least two verbs in the plus-que-parfait.",
+        "I kept the passé composé for events told in order.",
+        "I suggested another day to meet.",
+        "My message has 60 to 120 words."
+      ],
+      "modelAnswer": "Bonjour Clara,\n\nJe suis vraiment désolé de ne pas être venu à ton anniversaire hier soir. Pourtant, j'avais acheté ton cadeau et j'avais même réservé un taxi. Mais quand je suis rentré du travail, j'ai trouvé de l'eau partout dans la cuisine : un tuyau avait éclaté pendant la journée. Le propriétaire, qui habite en bas, a appelé un plombier, qui est parti à minuit. Je n'ai pas pu te prévenir, parce que j'avais laissé mon téléphone au bureau.\n\nEs-tu libre samedi prochain ? J'aimerais t'inviter au restaurant et te donner ton cadeau.\n\nÀ bientôt,\nMathieu"
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "Le film avait déjà commencé.",
+      "en": "The film had already started."
+    },
+    {
+      "fr": "J'avais oublié mon téléphone.",
+      "en": "I had forgotten my phone.",
+      "also": [
+        "J'avais oublié mon cellulaire.",
+        "J'avais oublié mon portable."
+      ]
+    },
+    {
+      "fr": "Je n'avais jamais vu la mer.",
+      "en": "I had never seen the sea."
+    },
+    {
+      "fr": "Elle était déjà partie.",
+      "en": "She had already left."
+    },
+    {
+      "fr": "La veille, nous avions réservé une table.",
+      "en": "The day before, we had booked a table.",
+      "also": [
+        "Nous avions réservé une table la veille.",
+        "La veille, on avait réservé une table.",
+        "On avait réservé une table la veille."
+      ]
+    },
+    {
+      "fr": "Il m'a dit qu'il avait trouvé un emploi.",
+      "en": "He told me that he had found a job.",
+      "also": [
+        "Il m'a dit qu'il avait trouvé un travail.",
+        "Il m'a dit qu'il avait trouvé du travail."
+      ]
+    },
+    {
+      "fr": "Je me suis rendu compte que je m'étais trompé.",
+      "en": "I realized that I had made a mistake.",
+      "also": [
+        "Je me suis rendu compte que je m'étais trompée.",
+        "Je me suis rendu compte que j'avais fait une erreur.",
+        "J'ai réalisé que je m'étais trompé.",
+        "J'ai réalisé que je m'étais trompée.",
+        "Je me suis aperçu que je m'étais trompé.",
+        "Je me suis aperçue que je m'étais trompée."
+      ]
+    },
+    {
+      "fr": "Je n'avais pas encore reçu la lettre.",
+      "en": "I had not received the letter yet.",
+      "also": [
+        "Je n'avais toujours pas reçu la lettre."
+      ]
+    },
+    {
+      "fr": "Je suis désolé de ne pas être venu.",
+      "en": "I am sorry I didn't come.",
+      "also": [
+        "Je suis désolée de ne pas être venue.",
+        "Désolé de ne pas être venu.",
+        "Désolée de ne pas être venue."
+      ]
+    },
+    {
+      "fr": "Je n'ai pas pu te prévenir.",
+      "en": "I wasn't able to let you know.",
+      "also": [
+        "Je n'ai pas pu vous prévenir.",
+        "Je n'ai pas pu t'avertir.",
+        "Je n'ai pas pu vous avertir."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,359 @@
+{
+  "id": "m10-l4",
+  "minutes": 30,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "Guess from the neighbours",
+      "body": [
+        "You will meet unknown words in the exam. That is normal, and most of them do not matter. First ask: do I need this word to answer? If not, read on.",
+        "If you need it, use three steps. One: what is its job? A thing, an action, a description? «Une», «cette» or «le» before it usually announces a noun, but «le» right before a verb is a pronoun («il le freine»). Two: read the sentence before and the sentence after. Look for a cause, a result, an opposite, or a list of examples. Three: put your guess in the sentence and read it again. Does the whole paragraph still make sense?",
+        "You don't need an exact translation. \"Something bad\", \"it goes up\" or \"a kind of tool\" is often enough to choose the right option."
+      ],
+      "examples": [
+        {
+          "fr": "Autrefois bruyante, la rue est désormais paisible.",
+          "en": "Once noisy, the street is now peaceful.",
+          "note": "«Autrefois… désormais» marks an opposite: «paisible» is the contrary of noisy."
+        },
+        {
+          "fr": "Il a fallu écoper : l'eau montait dans la barque.",
+          "en": "They had to bail: water was rising in the boat.",
+          "note": "The cause after the colon explains the verb."
+        },
+        {
+          "fr": "Pelles, râteaux, brouettes : tout était rouillé.",
+          "en": "Shovels, rakes, wheelbarrows: everything was rusty.",
+          "note": "A list: garden tools, even if you know only one of them"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "What does «pénurie» mean here?",
+      "context": "Faute d'infirmières, deux étages de l'hôpital restent fermés. Cette pénurie de personnel dure depuis l'automne.",
+      "options": [
+        "un manque",
+        "une grève",
+        "une épidémie",
+        "une rénovation"
+      ],
+      "answer": 0,
+      "why": "«Faute d'infirmières» means \"because there are not enough nurses\", and «cette pénurie» takes up the same idea with «cette». A strike or an epidemic could close a hospital floor, but the text gives another cause."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "What does «morne» mean here?",
+      "context": "Autrefois animé, le quartier est hélas devenu morne : plus de cafés, plus d'enfants dans les rues, des vitrines vides partout.",
+      "options": [
+        "triste et sans vie",
+        "bruyant et dangereux",
+        "riche et élégant",
+        "calme et agréable"
+      ],
+      "answer": 0,
+      "why": "«Autrefois animé» announces an opposite, and the list after the colon confirms it: «plus de cafés, plus d'enfants». The writer regrets the change, so «agréable» does not fit."
+    },
+    {
+      "id": "r1",
+      "type": "read",
+      "kind": "Article",
+      "text": "Des terres qui disparaissent\n\nAutour des grandes villes, les champs reculent. Chaque année, de nouveaux quartiers prennent la place de terres agricoles : un hectare ici, deux hectares là, jamais assez pour faire la une des journaux, mais toujours dans le même sens. En trente ans, la région étudiée par une équipe de géographes a ainsi perdu un dixième de ses fermes.\n\nLes conséquences sont connues. Les légumes viennent de plus loin, et les agriculteurs qui restent cultivent des champs séparés par des routes et des centres commerciaux. Découragés par le prix des terrains, beaucoup de jeunes renoncent à reprendre la ferme de leurs parents.\n\nQuelques municipalités tentent d'endiguer le phénomène. Elles interdisent toute construction au-delà d'une certaine limite et encouragent les logements en hauteur. Les premiers résultats sont modestes, mais encourageants : dans deux d'entre elles, la surface cultivée n'a pas diminué depuis cinq ans.",
+      "question": "Dans ce texte, que veut dire « endiguer le phénomène » ?",
+      "options": [
+        "Freiner cette évolution",
+        "Étudier cette évolution",
+        "Accélérer cette évolution",
+        "Cacher cette évolution"
+      ],
+      "answer": 0,
+      "why": "The next sentence shows how they do it: «elles interdisent toute construction». The result is that farmland «n'a pas diminué». So they are holding the change back. The word comes from «digue», a wall that holds back water."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "Guess from the family",
+      "body": [
+        "Many long words are short words with something added. Cut the word: beginning, middle, end. The middle often belongs to a family you know.",
+        "Useful beginnings: «re-» (again), «dé-» or «dés-» (undo, remove), «in-», «im-» or «ir-» (not), «sur-» (too much), «sous-» (not enough, under), «mé-» or «mal-» (badly). Useful endings: «-able» (that can be done), «-eur» or «-euse» on a verb (person or machine that does it), «-ment», «-tion» and «-age» in a noun (the action), «-té», or «-eur» on an adjective (the quality: «doux», «la douceur»). Without an article, «-ment» is often an adverb: «doucement».",
+        "Then test your guess with the context, as before. The family gives an idea; the sentence confirms it. Some words only seem to have one of these pieces: the «im-» of «important» does not mean \"not\"."
+      ],
+      "examples": [
+        {
+          "fr": "désencombrer → dés + encombrer",
+          "en": "to clear out → undo + clutter up",
+          "note": "The action of removing what is in the way"
+        },
+        {
+          "fr": "irremplaçable → ir + remplacer + able",
+          "en": "irreplaceable → not + replace + that can be",
+          "note": "That cannot be replaced"
+        },
+        {
+          "fr": "la surconsommation → sur + consommation",
+          "en": "overconsumption → too much + consumption",
+          "note": "The fact of consuming too much"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Cut each word into pieces and find its meaning.",
+      "pairs": [
+        {
+          "left": "surpeuplé",
+          "right": "with too many people"
+        },
+        {
+          "left": "sous-estimer",
+          "right": "to judge something too low"
+        },
+        {
+          "left": "le dépeuplement",
+          "right": "the loss of inhabitants"
+        },
+        {
+          "left": "méconnu",
+          "right": "not known as well as it should be"
+        },
+        {
+          "left": "inoubliable",
+          "right": "that you will always remember"
+        },
+        {
+          "left": "redémarrer",
+          "right": "to start again"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Complete with the adjective from the family of «habiter» that means \"not lived in\".",
+      "sentence": "Personne ne vit dans cette maison depuis dix ans : elle est ___.",
+      "answers": [
+        "inhabitée"
+      ],
+      "hint": "Beginning: «in-». Check the agreement.",
+      "why": "«In-» means not, and «habitée» means lived in. The adjective agrees with «maison»: feminine singular. Careful: French «inhabité» is the opposite of English \"inhabited\"."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "Complete with a noun from the family of «vieillir».",
+      "sentence": "Le ___ de la population augmente les besoins en soins de santé.",
+      "answers": [
+        "vieillissement"
+      ],
+      "hint": "The action of getting older. It ends in «-ment».",
+      "why": "Verbs like «vieillir» (nous vieillissons) often make their noun in «-issement»: «vieillissement», aging. In the same way, «ralentir» gives «ralentissement». «La vieillesse» is feminine and means old age."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "Words that look like English",
+      "body": [
+        "English and French share thousands of words, so a word that looks English usually helps you. Some of them usually have another meaning. In the exam, a wrong option may use the English meaning.",
+        "Learn the common ones, and use the same test for the others: put the English meaning in the sentence. If the sentence becomes strange, trust the context.",
+        "Be careful with «éventuellement». It never means \"in the end\"; it means \"possibly\". And «actuellement» means \"at the moment\", not \"in fact\"."
+      ],
+      "examples": [
+        {
+          "fr": "Nous pourrions éventuellement agrandir l'école.",
+          "en": "We could possibly make the school bigger.",
+          "note": "Not \"eventually\""
+        },
+        {
+          "fr": "L'usine est actuellement fermée.",
+          "en": "The factory is closed at the moment.",
+          "note": "Not \"actually\""
+        },
+        {
+          "fr": "Le délai est de dix jours.",
+          "en": "The time allowed is ten days.",
+          "note": "Its usual sense. In «sans délai» (without delay), it is closer to the English word."
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "type": "match",
+      "prompt": "Match each word with the meaning it usually has.",
+      "pairs": [
+        {
+          "left": "actuellement",
+          "right": "at the moment"
+        },
+        {
+          "left": "éventuellement",
+          "right": "possibly, if needed"
+        },
+        {
+          "left": "une formation",
+          "right": "a training course"
+        },
+        {
+          "left": "assister à",
+          "right": "to be present at"
+        },
+        {
+          "left": "un délai",
+          "right": "an amount of time allowed"
+        },
+        {
+          "left": "sensible",
+          "right": "easily affected"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "What does «prétend» mean here?",
+      "context": "Le fabricant prétend que son savon respecte l'environnement. Aucune étude ne le confirme.",
+      "options": [
+        "affirme sans le prouver",
+        "fait semblant",
+        "reconnaît à regret",
+        "démontre clairement"
+      ],
+      "answer": 0,
+      "why": "«Prétendre que» means to claim, often with doubt from the writer. It is not \"to pretend\", which is «faire semblant». The second sentence explains the doubt: «aucune étude ne le confirme»."
+    },
+    {
+      "id": "r2",
+      "type": "read",
+      "kind": "Report",
+      "text": "Nouvelle clinique de quartier : où en est-on ?\n\nLa clinique du quartier reçoit actuellement ses patients dans les locaux d'une ancienne école. L'endroit est vaste, mais vétuste : le chauffage tombe souvent en panne et l'ascenseur ne fonctionne plus depuis un an.\n\nLe déménagement dans un bâtiment neuf est prévu pour septembre. Le délai a été fixé avec l'entreprise de construction, qui s'est engagée par contrat à le respecter. D'ici là, tous les rendez-vous sont maintenus.\n\nLa direction étudie d'autres améliorations. Un service de radiologie pourrait éventuellement s'ajouter l'an prochain, si le ministère accorde les fonds nécessaires. Une formation de deux jours sera par ailleurs offerte au personnel de l'accueil, afin de mieux recevoir les patients qui parlent peu français.\n\nLes habitants sont invités à assister à la réunion d'information du 12 mai, à 19 h, au centre communautaire.",
+      "question": "Que dit le texte sur le service de radiologie ?",
+      "options": [
+        "Son ouverture est possible, mais pas certaine.",
+        "Il finira par ouvrir au cours de l'an prochain.",
+        "Il fonctionne déjà dans l'ancienne école.",
+        "Il ouvrira en septembre avec la clinique."
+      ],
+      "answer": 0,
+      "why": "«Pourrait éventuellement» means \"could possibly\", and «si le ministère accorde les fonds» adds a condition. The option with «finira par ouvrir» reads «éventuellement» as English \"eventually\"."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen and write the sentence.",
+      "text": "Cette pénurie de médecins touche surtout les régions rurales.",
+      "en": "This shortage of doctors affects rural areas most of all."
+    },
+    {
+      "id": "r3",
+      "type": "read",
+      "kind": "Article",
+      "text": "Le retour des petites boutiques\n\nPendant dix ans, rien ne semblait pouvoir arrêter le commerce en ligne. Dans la région étudiée par une équipe d'économistes, ses ventes augmentaient de 20 % par an, et les magasins fermaient les uns après les autres. Depuis deux ans, pourtant, la croissance s'essouffle : 4 % l'an dernier, à peine 2 % cette année.\n\nLes raisons sont multiples. Les frais de livraison ont augmenté, les retours sont rarement gratuits, et beaucoup de clients sont las de recevoir des vêtements qui ne ressemblent pas aux photos.\n\nLes boutiques de quartier en profitent. Une libraire raconte que ses clients viennent chercher « ce qu'aucun site ne donne : un conseil ». Un cordonnier, lui, a dû embaucher une deuxième personne pour répondre à la demande.\n\nPersonne n'annonce la fin des achats sur Internet. Mais ceux qui croyaient la rue commerçante condamnée ont sans doute parlé trop vite.",
+      "question": "Dans ce texte, « la croissance s'essouffle » signifie que les ventes en ligne…",
+      "options": [
+        "augmentent moins vite qu'avant.",
+        "baissent un peu plus chaque année.",
+        "progressent de plus en plus vite.",
+        "ont presque complètement cessé."
+      ],
+      "answer": 0,
+      "why": "Family: «souffle» is breath, so «s'essouffler» is to run out of breath, to lose energy. Context: 20 %, then 4 %, then 2 %. Sales still go up, but slowly. A smaller increase is not a fall."
+    },
+    {
+      "id": "r4",
+      "type": "read",
+      "kind": "Article",
+      "text": "Le bruit, ce grand oublié\n\nOn mesure la qualité de l'air, on analyse l'eau du robinet. Le bruit, lui, reste relégué au second plan. C'est une erreur, affirment des chercheurs qui ont suivi 3 000 habitants de grandes villes pendant huit ans.\n\nLeur constat est clair : dormir près d'une route très fréquentée augmente le risque de maladies du cœur, même chez ceux qui se disent habitués au vacarme. L'oreille s'accoutume, le corps non. Chaque camion qui passe accélère légèrement le pouls, nuit après nuit.\n\nDes solutions existent, et elles ne sont pas ruineuses. Une chaussée plus lisse, une vitesse réduite la nuit ou une rangée de bureaux entre la route et les logements suffisent à atténuer nettement le bruit.\n\nReste à convaincre les élus. Contrairement à un parc ou à une patinoire, le silence ne s'inaugure pas et ne se photographie pas. Voilà sans doute pourquoi il attend toujours son tour.",
+      "question": "D'après cet article, comment les villes traitent-elles le problème du bruit ?",
+      "options": [
+        "Comme une question secondaire",
+        "Comme une priorité de santé",
+        "Comme un problème trop coûteux",
+        "Comme un danger déjà écarté"
+      ],
+      "answer": 0,
+      "why": "«Relégué au second plan» contains «second», and the last line confirms it: silence «attend toujours son tour». Family helps with «ruineuses» too, from «ruine»: the solutions are not too expensive, so the option about cost is wrong."
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "faute de personnel",
+      "en": "because of a lack of staff",
+      "also": [
+        "par manque de personnel",
+        "à cause du manque de personnel",
+        "à cause d'un manque de personnel",
+        "en raison du manque de personnel",
+        "en raison d'un manque de personnel"
+      ]
+    },
+    {
+      "fr": "une pénurie de logements",
+      "en": "a housing shortage",
+      "also": [
+        "une pénurie de logement",
+        "un manque de logements"
+      ]
+    },
+    {
+      "fr": "le vieillissement de la population",
+      "en": "the aging of the population"
+    },
+    {
+      "fr": "La croissance s'essouffle.",
+      "en": "Growth is slowing down.",
+      "also": [
+        "La croissance ralentit."
+      ]
+    },
+    {
+      "fr": "reléguer au second plan",
+      "en": "to treat as less important"
+    },
+    {
+      "fr": "freiner un phénomène",
+      "en": "to slow a trend down",
+      "also": [
+        "ralentir un phénomène",
+        "freiner une tendance",
+        "ralentir une tendance"
+      ]
+    },
+    {
+      "fr": "éventuellement",
+      "en": "possibly, if needed"
+    },
+    {
+      "fr": "Le délai a été respecté.",
+      "en": "The deadline was met.",
+      "also": [
+        "Les délais ont été respectés.",
+        "La date limite a été respectée.",
+        "L'échéance a été respectée."
+      ]
+    },
+    {
+      "fr": "assister à une réunion",
+      "en": "to attend a meeting"
+    },
+    {
+      "fr": "Le fabricant prétend que c'est sans danger.",
+      "en": "The manufacturer claims that it is safe.",
+      "also": [
+        "Le fabricant affirme que c'est sans danger.",
+        "Le fabricant soutient que c'est sans danger.",
+        "Le fabricant prétend que ce n'est pas dangereux.",
+        "Le fabricant affirme que ce n'est pas dangereux."
+      ]
+    },
+    {
+      "fr": "Les frais de livraison ont augmenté.",
+      "en": "Delivery costs have gone up.",
+      "also": [
+        "Les coûts de livraison ont augmenté."
+      ]
+    }
+  ]
+}

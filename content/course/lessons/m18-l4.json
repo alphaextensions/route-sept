@@ -1,0 +1,548 @@
+{
+  "id": "m18-l4",
+  "minutes": 60,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "Three tasks, three roles",
+      "body": [
+        "The speaking paper lasts 12 minutes. The three tasks follow one another, and each one gives you a different role. The hard part is to change role quickly.",
+        "Task 1, about 2 minutes: you are yourself, and the examiner leads. Answer, open, stop. Task 2, 5 minutes 30 with 2 minutes of preparation: you play a part, and you lead. Ask, react, follow up. Task 3, 4 minutes 30 with no preparation: you defend a view, and the examiner may cut in. Answer, support, return.",
+        "Between two tasks, take one breath and ask yourself two things. Who leads now? Is it «tu» or «vous»? The second question matters in task 2, where the examiner can become a friend.",
+        "Leave each task behind you. If task 1 went badly, nothing you think about it during task 2 can repair it, but it can spoil task 2."
+      ],
+      "examples": [
+        {
+          "fr": "Je travaille dans une imprimerie depuis un an.",
+          "en": "I have worked at a printer's for a year.",
+          "note": "Task 1: you answer"
+        },
+        {
+          "fr": "J'aurais quelques questions à vous poser.",
+          "en": "I have a few questions to ask you.",
+          "note": "Task 2: you lead"
+        },
+        {
+          "fr": "Pour ma part, j'y suis plutôt favorable.",
+          "en": "For my part, I am rather in favour of it.",
+          "note": "Task 3: you take a position"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Match each moment of the paper with the sentence that fits it.",
+      "pairs": [
+        {
+          "left": "Task 1: a question about your job",
+          "right": "Je suis mécanicien depuis une dizaine d'années."
+        },
+        {
+          "left": "Task 2: your first turn",
+          "right": "Bonjour, je vous appelle au sujet de votre annonce."
+        },
+        {
+          "left": "Task 2: your last turn",
+          "right": "Je vais y réfléchir. Merci pour tous ces renseignements."
+        },
+        {
+          "left": "Task 3: your first sentence",
+          "right": "Pour ma part, je suis plutôt opposé à cette idée."
+        },
+        {
+          "left": "Task 3: after an interruption",
+          "right": "Voilà pour votre question. J'en reviens à mon exemple."
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "Task 1 is over. The examiner says «Je suis votre ami Samir. Je pars vivre à Halifax et vous voulez en savoir plus. Posez-moi des questions.» How do you start?",
+      "options": [
+        "Salut, Samir ! Alors, il paraît que tu vas t'installer à Halifax ?",
+        "Bonjour, Monsieur. Pourriez-vous me parler un peu de votre départ ?",
+        "Je trouve que déménager à Halifax est une excellente idée, Samir.",
+        "Bonjour, je m'appelle Lina, j'ai trente ans et j'habite à Moncton."
+      ],
+      "answer": 0,
+      "why": "Samir is a friend, so «tu», and the task asks you to lead with a question. «Bonjour, Monsieur» keeps the register of task 1, «Je trouve que» gives an opinion as in task 3, and «je m'appelle Lina» answers a question nobody asked. The examiner says «vous» when giving the instructions, but you speak to Samir."
+    },
+    {
+      "id": "l1",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Je suis tout à fait pour les consultations médicales à distance. D'abord, elles font gagner du temps. Mon père habite à deux heures de l'hôpital, et maintenant, il parle à son médecin depuis sa cuisine. Ensuite, elles évitent de passer des heures dans une salle pleine de gens malades. L'hiver dernier, j'y ai attrapé la grippe, alors que je venais pour une simple ordonnance. Voilà pourquoi je souhaite que ce service se développe partout."
+        }
+      ],
+      "question": "Quelle étape manque dans cette prise de position ?",
+      "options": [
+        "Une objection, suivie d'une réponse",
+        "Une opinion claire dès le début",
+        "Un exemple pour chaque raison",
+        "Une conclusion qui reprend l'opinion"
+      ],
+      "answer": 0,
+      "why": "He never grants a point to the other side, for example that a doctor cannot examine you through a screen. The rest is there: «Je suis tout à fait pour», his father, the flu, and «Voilà pourquoi je souhaite». Listening for the missing step is what you will do with your own recording."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "Judge your recording in two passes",
+      "body": [
+        "First pass: the task. Play the recording without stopping and use the checklist. Tick a line only if you can say where in the recording you heard it. If you are not sure, leave it empty.",
+        "Second pass: the language. Stop when something sounds wrong, and write the correct sentence. Look for a few common slips: the subjunctive after «il faut que» and «bien que», «si» with the conditional, «être» or «avoir» in the past, and the gender of the nouns you use most.",
+        "Then choose one thing for the task and one thing for the language, and record again only the task that needs it most. Two targets are enough. With ten, you will hear yourself making mistakes and stop talking.",
+        "This tells you what to work on. It cannot give you a score: for that, you need a trained ear, such as a teacher's."
+      ],
+      "examples": [
+        {
+          "fr": "Il faut que je fasse attention.",
+          "en": "I have to be careful.",
+          "note": "Not «que je fais»: subjunctive after «il faut que»"
+        },
+        {
+          "fr": "Je suis resté deux ans à Toronto.",
+          "en": "I stayed in Toronto for two years.",
+          "note": "Not «j'ai resté»: «rester» takes «être»"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "In your recording you hear «Bien que c'est loin, j'y vais à pied.» Correct it with one word.",
+      "sentence": "Bien que ce ___ loin, j'y vais à pied.",
+      "answers": [
+        "soit"
+      ],
+      "why": "«Bien que» is always followed by the subjunctive, and the subjunctive of «être» is «soit». If you prefer the indicative, change the link: «Même si c'est loin»."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "In your recording you hear «Si j'aurais le temps, je ferais du théâtre.» Correct it with one word.",
+      "sentence": "Si j'___ le temps, je ferais du théâtre.",
+      "answers": [
+        "avais"
+      ],
+      "why": "After «si» for an imagined case, French uses the imparfait, «j'avais». The conditional goes in the other half only: «je ferais». English \"if I had\" works the same way."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "You check one sentence of your recording in the second pass. Which version is correct?",
+      "options": [
+        "Il a fallu que je refasse tout mon dossier.",
+        "Il a fallu que je refais tout mon dossier.",
+        "Il a fallu que je referai tout mon dossier.",
+        "Il a fallu de refaire tout mon dossier."
+      ],
+      "answer": 0,
+      "why": "«Il a fallu que» takes the subjunctive, whatever the tense: «que je refasse». «Refais» is the present indicative and «referai» is the future. With an infinitive, «falloir» needs no preposition: «Il a fallu refaire»."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "End a view modestly and firmly. Put the sentence in order.",
+      "words": [
+        "Je ne prétends pas",
+        "avoir",
+        "toutes les réponses",
+        "mais",
+        "je suis sûr",
+        "qu'il faut agir"
+      ],
+      "en": "I do not claim to have all the answers, but I am sure that we must act.",
+      "why": "«Prétendre» with an infinitive means \"to claim\", and it takes no preposition: «prétendre avoir». After «être sûr que», the verb stays in the indicative: «qu'il faut»."
+    },
+    {
+      "id": "l2",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "La formation de guide est ouverte à tous, et aucune expérience n'est demandée. Elle dure trois fins de semaine, au mois de mars. À la fin, vous présentez une salle du musée devant une personne de l'équipe. Si tout se passe bien, vous commencez tout de suite. Sinon, vous aurez une deuxième chance, mais on en reparlera le moment venu. Et ne vous inquiétez pas pour le matériel : on vous le prête."
+        }
+      ],
+      "question": "Quelle est la meilleure question à poser ensuite ?",
+      "options": [
+        "Et cette deuxième chance, ce serait quand ?",
+        "Et est-ce qu'il faut déjà avoir été guide ?",
+        "Et est-ce qu'il y a une épreuve à la fin ?",
+        "Et est-ce que je dois acheter le matériel ?"
+      ],
+      "answer": 0,
+      "why": "«On en reparlera le moment venu» is the loose end: she puts off the details of «une deuxième chance». The other questions are already answered by «aucune expérience n'est demandée», «vous présentez une salle du musée» and «on vous le prête»."
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "Task 3. You are still on your first reason when the examiner says «Il nous reste une minute.» What is the best use of that minute?",
+      "options": [
+        "Finish the example, give the second reason in one sentence, then conclude.",
+        "Stop at once and tell the examiner that you have nothing more to say.",
+        "Speak twice as fast, so that everything you had planned fits in.",
+        "Go back to the first reason and tell it again with a better example."
+      ],
+      "answer": 0,
+      "why": "A second reason in one sentence and a conclusion let the listener hear a complete shape, such as «Il y a aussi le coût. Bref, j'y suis favorable.» Stopping at once wastes the minute, speaking twice as fast makes you hard to follow, and telling the same reason again adds nothing."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen, then type the sentence you hear.",
+      "text": "Laissez-moi reprendre cette idée avec un autre exemple.",
+      "en": "Let me take up this idea again with another example."
+    },
+    {
+      "id": "t1",
+      "type": "tip",
+      "title": "Before you start the paper",
+      "body": [
+        "Find a quiet place and keep about 20 minutes free: the paper itself, then a little time to breathe. Do the three tasks one after the other, without playing them back in between. After them, three written answers to compare will help you judge your own.",
+        "The city project in task 2 is invented. Here each task lasts about as long as in the exam, with the examiner's words included, so you have less for each answer than in the other lessons: 15 seconds in task 1, which is two or three sentences. The clock moves on by itself. In the exam a person listens to you and leads the exchange, so its rhythm will be less regular.",
+        "Take the 2 minutes of preparation in task 2 and none in the other tasks. If you lose your words, say so in French and go on. Do not start again, because in front of an examiner you have to carry on."
+      ]
+    },
+    {
+      "id": "s1",
+      "type": "speak",
+      "task": 1,
+      "prompt": "Tâche 1. Entretien dirigé, sans préparation. Répondez à mes six questions.",
+      "prepSeconds": 0,
+      "seconds": 120,
+      "questions": [
+        {
+          "text": "Bonjour, installez-vous. Pouvez-vous vous présenter en quelques mots ?",
+          "seconds": 15
+        },
+        {
+          "text": "Qu'est-ce qui vous plaît le plus dans ce que vous faites en ce moment ?",
+          "seconds": 15
+        },
+        {
+          "text": "Comment avez-vous appris le français jusqu'à présent ?",
+          "seconds": 15
+        },
+        {
+          "text": "Parlez-moi d'une personne qui compte beaucoup pour vous.",
+          "seconds": 15
+        },
+        {
+          "text": "Y a-t-il un lieu où vous allez quand vous avez besoin de calme ?",
+          "seconds": 15
+        },
+        {
+          "text": "Et quel est votre prochain grand projet ?",
+          "seconds": 15
+        }
+      ],
+      "ideas": [
+        "Answer in the first sentence, open it, then stop",
+        "Yourself: two facts are enough, more questions are coming",
+        "A person: say what they do, not only that they are kind",
+        "A place: name it, then say what you do there"
+      ],
+      "checklist": [
+        "Every answer began with what the question asked for",
+        "I gave at least two full sentences to each question",
+        "I used the present, the past and the conditional or the future",
+        "When I hesitated, I used French words, not silence",
+        "I did not recite a text I knew by heart"
+      ],
+      "modelAnswer": "1. Bonjour. Je m'appelle Irina, j'ai trente-six ans, et je vis à Gatineau avec mon mari et nos jumeaux. Je travaille comme comptable dans une petite entreprise de transport.\n\n2. Ce qui me plaît, c'est de chercher. Quand deux chiffres ne correspondent pas, je vérifie tout, et je finis toujours par trouver l'erreur. Mes collègues m'appellent la détective.\n\n3. J'ai commencé avec des chansons, puis j'ai suivi des cours du soir pendant un an. Mais c'est en parlant avec les parents d'élèves que j'ai vraiment progressé.\n\n4. Ma grand-mère, tout de suite. Elle a appris à lire à cinquante ans, avec les livres de ses enfants. Quand je me décourage, je pense à elle.\n\n5. Oui, un petit parc au bord de la rivière. J'y vais le dimanche matin, avant que la famille se réveille, et je regarde passer les bateaux.\n\n6. Nous aimerions acheter une maison d'ici deux ans. En attendant, je compte passer un examen professionnel, ce qui me permettrait de changer de poste."
+    },
+    {
+      "id": "s2",
+      "type": "speak",
+      "task": 2,
+      "prompt": "Tâche 2. Votre ville cherche des habitants pour un comité citoyen, qui donnera son avis sur l'avenir de l'ancienne gare. Je suis responsable de ce projet à la mairie, et le comité vous intéresse. Interrogez-moi dans cet ordre :\n1. le rôle du comité\n2. les personnes qui peuvent participer\n3. le calendrier\n4. les frais\n5. l'influence réelle du comité\n6. les connaissances nécessaires\n7. la façon de poser sa candidature\nRéagissez à mes réponses et demandez des précisions.",
+      "prepSeconds": 120,
+      "seconds": 210,
+      "questions": [
+        {
+          "text": "Bonjour, service de la vie citoyenne. Je vous écoute.",
+          "seconds": 18
+        },
+        {
+          "text": "Le comité visite la gare, écoute des spécialistes, puis propose ses idées à la mairie. Ça vous tente ?",
+          "seconds": 22
+        },
+        {
+          "text": "C'est ouvert à presque tous les adultes qui habitent ici. C'est votre cas ?",
+          "seconds": 20
+        },
+        {
+          "text": "Il y a une réunion par mois jusqu'à l'été, en général le soir. Ça vous irait ?",
+          "seconds": 22
+        },
+        {
+          "text": "Participer ne coûte rien, et certaines dépenses sont même remboursées. Autre chose ?",
+          "seconds": 20
+        },
+        {
+          "text": "La mairie lit toutes les propositions. Ensuite, c'est elle qui décide. Ça vous surprend ?",
+          "seconds": 22
+        },
+        {
+          "text": "Pas besoin d'être spécialiste : une formation est prévue au début. Ça vous rassure ?",
+          "seconds": 24
+        },
+        {
+          "text": "Vous remplissez un formulaire. S'il y a trop de candidats, on tire au sort. Vous avez une dernière question ?",
+          "seconds": 22
+        }
+      ],
+      "ideas": [
+        "One key word per subject during the preparation",
+        "Loose ends: «presque tous», «en général», «certaines dépenses»",
+        "«C'est elle qui décide»: will the committee get an answer?",
+        "The draw: when will you know?",
+        "Close: check one point, say what you will do, thank the person"
+      ],
+      "checklist": [
+        "I opened by saying who I was and why I was asking",
+        "I said «vous» from start to end",
+        "I reacted to every reply before the next question",
+        "At least four questions came from words I had heard",
+        "I asked at least one question with «et si» or «dans quels cas»",
+        "I closed politely"
+      ],
+      "modelAnswer": "1. Bonjour ! J'habite le quartier de la gare depuis trois ans, et j'ai vu votre annonce à la bibliothèque. Le projet m'intéresse beaucoup. Pourriez-vous me dire ce que fera exactement le comité ?\n\n2. Oui, beaucoup, la gare est fermée depuis si longtemps ! Et ces spécialistes, ce sont plutôt des architectes ou des historiens ? Dites-moi aussi : qui peut participer ?\n\n3. J'habite ici, oui, mais vous dites « presque tous ». Dans quels cas est-ce qu'on ne peut pas s'inscrire ? Et pour ce qui est du calendrier, comment ça s'organise ?\n\n4. Oui, une fois par mois, ça me va. Mais je travaille un soir sur deux. Et si je manque une réunion, est-ce que je dois quitter le comité ? J'aimerais aussi savoir s'il y a des frais à prévoir.\n\n5. Ah, tant mieux. Quand vous parlez de « certaines dépenses », vous pensez à la garde des enfants ? Ma question suivante est un peu directe : est-ce que le comité a une vraie influence ?\n\n6. Non, c'est normal. Mais si elle refuse une idée, est-ce qu'elle nous explique pourquoi ? Et puis je m'inquiète un peu : je n'y connais rien, en architecture. Quelles connaissances est-ce qu'il faut avoir ?\n\n7. Oui, merci ! Cette formation, elle dure combien de temps ? Et si elle a lieu pendant la journée, est-ce que vous nous donnez un papier pour l'employeur ? Bon, je suis décidé. Comment est-ce qu'on pose sa candidature ?\n\n8. Oui : quand est-ce qu'on aura le résultat ? Si je résume, je remplis le formulaire, j'attends votre réponse, et la formation vient ensuite. C'est bien ça ? Je m'en occupe dès ce soir. Merci beaucoup de votre aide, et bonne journée."
+    },
+    {
+      "id": "s3",
+      "type": "speak",
+      "task": 3,
+      "prompt": "Tâche 3. Sans préparation. Donnez votre point de vue et défendez-le. Je peux vous interrompre.",
+      "prepSeconds": 0,
+      "seconds": 270,
+      "questions": [
+        {
+          "text": "Sommes-nous responsables de notre propre santé ?",
+          "seconds": 60
+        },
+        {
+          "text": "Je vous interromps : que dites-vous à une personne qui tombe malade sans avoir fait d'erreur ?",
+          "seconds": 45
+        },
+        {
+          "text": "Mais alors, qui doit agir en premier : l'État ou chacun de nous ?",
+          "seconds": 45
+        },
+        {
+          "text": "Un fumeur ne devrait-il pas payer ses soins plus cher que les autres ?",
+          "seconds": 45
+        },
+        {
+          "text": "Et vous, prenez-vous toujours soin de votre santé ?",
+          "seconds": 22
+        },
+        {
+          "text": "Il nous reste peu de temps. Quelle est votre conclusion ?",
+          "seconds": 23
+        }
+      ],
+      "ideas": [
+        "Position: yes, no, or partly, and say which part",
+        "First reason with one example",
+        "Someone ill through no fault of their own: grant the point, then adjust",
+        "Who first: choose one, then give your second reason",
+        "The smoker: a negative question, so «si» or «non»",
+        "Yourself: honest and short; then a conclusion in new words"
+      ],
+      "checklist": [
+        "I gave my position in the first two sentences",
+        "Each reason had an example",
+        "My first words answered each interruption",
+        "I used the subjunctive at least once, for example after «il faut que»",
+        "I came back to my own argument at least twice",
+        "I ended on a finished conclusion"
+      ],
+      "modelAnswer": "1. En partie seulement, à mon avis. Bien sûr, c'est moi qui décide de marcher ou de prendre l'ascenseur, et personne ne peut le faire à ma place. Mais nos choix dépendent beaucoup de notre vie. Prenons l'exemple de mon beau-frère. Il conduit un camion la nuit et il dort mal. À trois heures du matin, il ne trouve que des sandwichs et des boissons sucrées. Il sait très bien que ce n'est pas bon pour lui, mais tout est fermé. C'est ma première raison : pour faire de bons choix, il faut avoir le choix, et ce n'est pas le cas de tout le monde.\n\n2. Je lui dis qu'elle n'y est pour rien. Une maladie peut venir de la famille, du travail ou du hasard. J'ai une amie très sportive, qui n'a jamais fumé. À trente ans, elle a appris qu'elle avait une maladie du cœur. Autour d'elle, les gens cherchaient une explication : est-ce qu'elle mangeait mal ? Est-ce qu'elle travaillait trop ? Ça lui a fait beaucoup de peine. C'est pour ça que j'ai dit « en partie ». On peut faire attention et tomber malade quand même.\n\n3. L'État, je crois, et cela m'amène à ma deuxième raison. Une décision de l'État change la vie de beaucoup de gens en même temps. Quand on a interdit de fumer dans les restaurants, par exemple, beaucoup de clients n'étaient pas contents, puis la plupart se sont habitués. Un conseil donné à une seule personne n'a pas le même effet. C'est pareil pour les pistes cyclables : si on en construit, les gens bougent plus. Il faut donc que l'État commence. Ensuite, c'est à chacun de faire sa part.\n\n4. Non, je ne crois pas. Je comprends cette objection, parce que les soins coûtent cher à tout le monde. Mais où est-ce qu'on s'arrête ? Après le fumeur, il faudrait faire payer celui qui fait du ski, et celui qui mange trop de sel. En plus, un malade qui a peur de la facture attend trop longtemps, et il arrive à l'hôpital dans un état plus grave. J'en reviens à mon idée : il vaut mieux aider ce fumeur à arrêter que de le punir.\n\n5. Pas toujours, je l'avoue. Je marche beaucoup, mais je dors trop peu, et l'hiver dernier, j'ai annulé trois fois un rendez-vous chez le dentiste. C'est bien la preuve que la volonté ne suffit pas.\n\n6. Pour conclure, je dirais que la santé est une responsabilité partagée. Chacun doit faire sa part, mais la société doit nous aider à la faire. Je ne prétends pas avoir toutes les réponses, mais je suis sûre qu'on peut aider les malades sans les juger."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "Three answers compared: below the target",
+      "body": [
+        "Before you judge your own recording, train your ear on task 2, the citizens' committee. You will read what three people might say after the examiner's second, third and fourth replies. The course wrote them to show three levels. They are not real candidates' answers, no examiner has marked them, and we give them no mark. The target is 10 to 11 out of 20, and saying where an answer stands is our own judgement.",
+        "The examiner says three things. One: «Le comité visite la gare, écoute des spécialistes, puis propose ses idées à la mairie. Ça vous tente ?» Two: «C'est ouvert à presque tous les adultes qui habitent ici. C'est votre cas ?» Three: «Il y a une réunion par mois jusqu'à l'été, en général le soir. Ça vous irait ?»",
+        "The first candidate is below the target. After the visits and the specialists: «Oui. Qui peut participer ?» After «presque tous les adultes»: «Oui. C'est quand, les réunions ?» After the monthly meetings: «Oui, ça va. Tu peux me dire combien ça coûte ? Et… comment je peux inscrire ?»",
+        "Every question can be understood, and the subjects come in the right order. But this is a list read aloud. «Oui» is the only reaction. The two loose ends, «presque tous» and «en général», go by without a question. At this speed, the exchange is over long before its three and a half minutes.",
+        "«Tu peux me dire» is correct French, but wrong here: the person works at the town hall, and nothing in the task suggests a friend. «Comment je peux inscrire» lacks its pronoun, so the examiner may wonder who is to be registered."
+      ],
+      "examples": [
+        {
+          "fr": "Pourriez-vous me dire combien ça coûte ?",
+          "en": "Could you tell me how much it costs?",
+          "note": "Not «tu peux»: «vous» with an official you do not know"
+        },
+        {
+          "fr": "Comment est-ce que je peux m'inscrire ?",
+          "en": "How can I sign up?",
+          "note": "Not «comment je peux inscrire»: «s'inscrire» needs «me»"
+        }
+      ]
+    },
+    {
+      "id": "e4",
+      "type": "explain",
+      "title": "Three answers compared: at the target",
+      "body": [
+        "The second candidate is about at the target. After the visits and the specialists: «Oui, ça m'intéresse beaucoup, parce que j'habite à côté. Les spécialistes, ce sont des architectes ? Et qui peut participer au comité ?» After «presque tous les adultes»: «Oui, j'habite ici depuis trois ans. Mais vous avez dit presque tous. Qui ne peut pas participer ? Et aussi, je voudrais savoir quand est-ce que sont les réunions.» After the monthly meetings: «Le soir, c'est bien pour moi, mais parfois, je travaille tard. Si je ne peux pas venir à une réunion, est-ce que c'est grave ? Et… est-ce que il faut payer quelque chose ?»",
+        "Each turn has the three moves: a reaction with a reason, «parce que j'habite à côté»; a follow-up on a word just heard, «vous avez dit presque tous»; then the next subject. The follow-up about missing a meeting comes from the candidate's own life, so it sounds real.",
+        "The links are simple, «et» and «et aussi», and most questions are short. Two mistakes remain: «quand est-ce que sont les réunions», after «je voudrais savoir», and «est-ce que il». The examiner can answer every question at once, and that is what the task needs."
+      ],
+      "examples": [
+        {
+          "fr": "Je voudrais savoir quand ont lieu les réunions.",
+          "en": "I would like to know when the meetings take place.",
+          "note": "No «est-ce que» inside another sentence"
+        },
+        {
+          "fr": "Est-ce qu'il faut payer quelque chose ?",
+          "en": "Is there anything to pay?",
+          "note": "Not «est-ce que il»: elision before a vowel"
+        }
+      ]
+    },
+    {
+      "id": "e5",
+      "type": "explain",
+      "title": "Three answers compared: above the target",
+      "body": [
+        "The third candidate is clearly above the target. After the visits and the specialists: «Énormément, d'autant que je passe devant cette gare tous les matins ! Vous parlez de spécialistes : y aura-t-il aussi d'anciens employés de la gare ? Et au fait, qui peut poser sa candidature ?» After «presque tous les adultes»: «C'est mon cas, oui. Seulement, votre petit presque m'intrigue : à qui fermez-vous la porte ? Et une fois qu'on est choisi, à quoi ressemble le calendrier ?» After the monthly meetings: «En général, oui, mais il m'arrive de finir tard. Supposons que je manque une séance : est-ce que je pourrais envoyer mon avis par écrit ? Et côté frais, y a-t-il quelque chose à prévoir ?»",
+        "The moves are the same. What changes is the ease. «Votre petit presque m'intrigue» plays with the examiner's word. «À qui fermez-vous la porte ?» asks who is left out with an image. «Supposons que je manque une séance» brings a case and, in the same breath, a solution. The questions take several forms, and «côté frais» opens a subject in two words.",
+        "When you play your own task 2, listen for the second candidate's habits: a reaction with a reason, and a question made from a word you heard. Count them. If there are fewer than three of each, that is your target for the next recording."
+      ]
+    },
+    {
+      "id": "c4",
+      "type": "choice",
+      "prompt": "The examiner says «C'est ouvert à presque tous les adultes qui habitent ici.» Which question from the three candidates pulls on the loose end?",
+      "options": [
+        "Qui ne peut pas participer ?",
+        "C'est quand, les réunions ?",
+        "Qui peut participer au comité ?",
+        "Est-ce qu'il faut payer quelque chose ?"
+      ],
+      "answer": 0,
+      "why": "«Presque tous» means that some people are left out, and «qui ne peut pas participer» asks who they are. «Qui peut participer» has just been answered. The questions about «les réunions» and about paying open new subjects and let the word «presque» go by."
+    },
+    {
+      "id": "m2",
+      "type": "match",
+      "prompt": "Match each sentence with what it shows. They come from the three answers, a little shortened or corrected.",
+      "pairs": [
+        {
+          "left": "Oui. C'est quand, les réunions ?",
+          "right": "One word of reaction, then the next point: below the target"
+        },
+        {
+          "left": "Tu peux me dire combien ça coûte ?",
+          "right": "The wrong register for a town hall: below the target"
+        },
+        {
+          "left": "Ça m'intéresse beaucoup, parce que j'habite à côté.",
+          "right": "A reaction with its reason: at the target"
+        },
+        {
+          "left": "Mais vous avez dit presque tous. Qui ne peut pas participer ?",
+          "right": "A follow-up on a word just heard: at the target"
+        },
+        {
+          "left": "Supposons que je manque une séance : est-ce que je pourrais envoyer mon avis par écrit ?",
+          "right": "A case, with a solution in the same question: above the target"
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "type": "tip",
+      "title": "After the paper",
+      "body": [
+        "Take a short break, then make your two passes on your own recordings. Tick the checklists first, and look at the language after that.",
+        "Write down two targets, one for the task and one for the language. Come back in a few days, record the weakest task again, and compare the two recordings. The questions will be the same, so change your examples: you are training your reactions, not learning an answer."
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "Voilà pour votre question.",
+      "en": "That answers your question.",
+      "also": [
+        "Voilà qui répond à votre question.",
+        "Cela répond à votre question.",
+        "Ça répond à votre question."
+      ]
+    },
+    {
+      "fr": "Je m'inquiète un peu : je n'y connais rien.",
+      "en": "I am a little worried: I know nothing about it.",
+      "also": [
+        "Ça m'inquiète un peu : je n'y connais rien."
+      ]
+    },
+    {
+      "fr": "Si je résume, je remplis le formulaire et j'attends.",
+      "en": "To sum up, I fill in the form and I wait.",
+      "also": [
+        "Pour résumer, je remplis le formulaire et j'attends."
+      ]
+    },
+    {
+      "fr": "Ma question est un peu directe.",
+      "en": "My question is a bit direct."
+    },
+    {
+      "fr": "Je comprends cette objection.",
+      "en": "I understand that objection."
+    },
+    {
+      "fr": "Cela m'amène à ma deuxième raison.",
+      "en": "That brings me to my second reason.",
+      "also": [
+        "Ça m'amène à ma deuxième raison.",
+        "Cela m'amène à ma seconde raison.",
+        "Ça m'amène à ma seconde raison."
+      ]
+    },
+    {
+      "fr": "Laissez-moi reprendre cette idée.",
+      "en": "Let me take up this idea again.",
+      "also": [
+        "Permettez-moi de reprendre cette idée."
+      ]
+    },
+    {
+      "fr": "Je ne prétends pas avoir toutes les réponses.",
+      "en": "I do not claim to have all the answers."
+    },
+    {
+      "fr": "Elle n'y est pour rien.",
+      "en": "It is not her fault.",
+      "also": [
+        "Ce n'est pas sa faute.",
+        "Ce n'est pas de sa faute."
+      ]
+    },
+    {
+      "fr": "C'est bien la preuve que la volonté ne suffit pas.",
+      "en": "It proves that willpower is not enough.",
+      "also": [
+        "Cela prouve que la volonté ne suffit pas.",
+        "Ça prouve que la volonté ne suffit pas."
+      ]
+    },
+    {
+      "fr": "C'est à chacun de faire sa part.",
+      "en": "It is up to each person to do their share."
+    }
+  ]
+}

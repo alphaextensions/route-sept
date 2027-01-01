@@ -1,0 +1,458 @@
+{
+  "id": "m17-l3",
+  "minutes": 95,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "Choose the side you can prove",
+      "body": [
+        "The second part of task 3 is your position. The exam's instructions ask for 80 to 120 words here, after the 40 to 60 of the first part. You know its five moves: position, reason, reason with an example, concession, close. A useful balance is 15, 25, 30, 25 and 15 words, about 110 in all. The balance is our advice; the limits are the exam's.",
+        "Before you choose a side, give yourself one minute. Note two reasons for each side, then ask: for which side do I have a true or believable example? Take that side, even if it is not the one you would defend at dinner. An example you can tell in French is worth more here than a conviction you cannot explain.",
+        "Then test your two reasons. They must answer different questions, such as: who gains from it? What does it cost? What happens in five years? «C'est moins cher» and «on fait des économies» are one reason said twice."
+      ],
+      "examples": [
+        {
+          "fr": "Cette peine coûte moins cher à l'État.",
+          "en": "This penalty costs the state less.",
+          "note": "Reason 1: the cost"
+        },
+        {
+          "fr": "La personne garde son emploi.",
+          "en": "The person keeps their job.",
+          "note": "Reason 2: the effect on a life"
+        },
+        {
+          "fr": "Je partage plutôt l'avis de l'éducatrice, du moins pour un premier délit.",
+          "en": "I tend to agree with the youth worker, at least for a first offence.",
+          "note": "A position with a limit"
+        }
+      ]
+    },
+    {
+      "id": "r1",
+      "type": "read",
+      "kind": "Task 3 answer",
+      "text": "Ces deux documents concernent la réponse de la justice aux petits délits. Nora, éducatrice, recommande des travaux utiles à la collectivité, qui limitent selon elle la récidive. Denis, commerçant cambriolé plusieurs fois, trouve au contraire cette peine trop légère et réclame de la prison pour décourager les voleurs.\n\nJe partage plutôt l'avis de l'éducatrice, du moins pour un premier délit. D'une part, une courte peine de prison fait souvent perdre un emploi ou un logement, si bien que la personne ressort plus fragile qu'avant. D'autre part, un travail utile permet de rencontrer ceux qu'on a lésés. Dans ma ville, un jeune homme a ainsi réparé la vitrine qu'il avait cassée ; le commerçant a fini par l'embaucher. Il est vrai que cette solution peut sembler trop douce aux victimes. Il n'en reste pas moins qu'elle répare quelque chose, ce que la prison ne fait pas.\n\nMieux vaut donc une peine qui répare qu'une peine qui isole, à condition qu'elle soit vraiment exécutée.",
+      "question": "Comment l'auteur répond-il à l'objection des victimes ?",
+      "options": [
+        "Il la comprend, puis affirme que cette peine a le mérite de réparer.",
+        "Il la rejette, car les victimes préfèrent elles aussi cette peine.",
+        "Il l'accepte et finit par recommander une courte peine de prison.",
+        "Il la mentionne, mais passe à un autre sujet sans y répondre."
+      ],
+      "answer": 0,
+      "why": "«Il est vrai que» grants the point, and «il n'en reste pas moins que» returns to his side: the work «répare quelque chose, ce que la prison ne fait pas». The close confirms that he has not changed his mind."
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "You defend community service instead of a short prison sentence. Which pair gives two different reasons?",
+      "options": [
+        "Cette peine coûte moins cher à l'État. / Elle permet de garder son emploi.",
+        "Cette peine coûte moins cher à l'État. / Elle lui fait faire des économies.",
+        "Cette peine donne de bons résultats. / Elle est vraiment efficace.",
+        "Cette peine évite la prison. / Elle permet de rester en liberté."
+      ],
+      "answer": 0,
+      "why": "«Coûte moins cher» is about public money, «garder son emploi» about the person's life: two questions, two reasons. In the other pairs, the second sentence says the first one again: «économies» repeats «moins cher», «efficace» repeats «bons résultats», and «rester en liberté» repeats «évite la prison»."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "Four ways to concede",
+      "body": [
+        "A concession shows that you have understood the other side. It is also where many texts lose their position. Follow two rules. Concede something small: a cost, a delay, a limit. Then come back to your side in the same sentence or in the next one, so that the last word is yours.",
+        "Four patterns, four grammars. «Même si» takes the indicative. «Bien que» takes the subjunctive. «Malgré» takes a noun, with no verb. «Certes, … ; toutefois, …» joins two complete sentences. Learn one of them so well that you can write it under pressure, and a second one for variety.",
+        "For a stronger return, use «Il est vrai que…» in one sentence and «Il n'en reste pas moins que…» in the next. Both take the indicative. The second one means \"the fact remains that\"."
+      ],
+      "examples": [
+        {
+          "fr": "Même si cette peine est légère, elle est efficace.",
+          "en": "Even if this penalty is light, it is effective.",
+          "note": "Indicative"
+        },
+        {
+          "fr": "Bien que cette peine soit légère, elle est efficace.",
+          "en": "Although this penalty is light, it is effective.",
+          "note": "Subjunctive"
+        },
+        {
+          "fr": "Malgré ses limites, cette peine est efficace.",
+          "en": "Despite its limits, this penalty is effective.",
+          "note": "Noun"
+        },
+        {
+          "fr": "Il n'en reste pas moins que cette peine est efficace.",
+          "en": "The fact remains that this penalty is effective.",
+          "note": "A strong return"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Use the grammar to match each beginning with its end.",
+      "pairs": [
+        {
+          "left": "Bien que ce projet",
+          "right": "soit coûteux, il est nécessaire."
+        },
+        {
+          "left": "Même si ce projet",
+          "right": "est coûteux, il est nécessaire."
+        },
+        {
+          "left": "Malgré",
+          "right": "son coût, ce projet est nécessaire."
+        },
+        {
+          "left": "Certes, ce projet est coûteux ;",
+          "right": "toutefois, il est nécessaire."
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Concede a point. Write the verb in the right form.",
+      "sentence": "Bien que certaines victimes ___ déçues, cette solution répare le dommage. (être)",
+      "answers": [
+        "soient",
+        "aient été"
+      ],
+      "why": "«Bien que» always takes the subjunctive, and the subject «certaines victimes» is plural: «soient». The past, «aient été», is also correct. With «même si», you would write «sont»."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "Come back to your side. Complete the expression with one word.",
+      "sentence": "Il n'en reste pas ___ que la prison ne répare rien.",
+      "answers": [
+        "moins"
+      ],
+      "why": "«Il n'en reste pas moins que» is a fixed expression: \"the fact remains that\". It follows a concession and announces that you keep your position. It takes the indicative."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "You are in favour of community service. Which sentence gives your position away to the other side?",
+      "options": [
+        "Certes, cette peine répare le dommage ; toutefois, la prison protège mieux les victimes.",
+        "Certes, cette peine demande de l'encadrement ; toutefois, elle coûte moins qu'une cellule.",
+        "Même si cette peine paraît légère, elle oblige à réfléchir aux conséquences de son geste.",
+        "Bien que certains abandonnent en route, la plupart vont jusqu'au bout de leur travail."
+      ],
+      "answer": 0,
+      "why": "What comes after «toutefois» carries the weight, and here it is «la prison protège mieux les victimes»: the reader thinks that you are for prison. In the other sentences, the weak point comes first and the second half defends community service."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "An example that proves, a close that closes",
+      "body": [
+        "An example has three parts: who, what, with what result. The result must prove the reason that comes right before it, not another one. Write it last, because it does the work: «… ; le commerçant a fini par l'embaucher.»",
+        "Prefer measured verbs to big promises. «Cette loi règle le problème» is easy to attack. «Cette loi contribue à réduire le problème» is hard to deny. You also have «permettre de», «risquer de» and «aider à», each followed by an infinitive.",
+        "The close is one sentence, with no new reason. Say what should be done, and add a limit if you have one: «Mieux vaut donc…, à condition que…». Use the sentence patterns of this lesson, but fill them with your own ideas each time. A text that was learned by heart can be refused a level."
+      ],
+      "examples": [
+        {
+          "fr": "Cette mesure contribuerait à réduire les inégalités.",
+          "en": "This measure would help to reduce inequality.",
+          "note": "Measured: conditional and «contribuer à»"
+        },
+        {
+          "fr": "Interdire ces messages risque de les rendre plus attirants.",
+          "en": "Banning these messages may make them more attractive.",
+          "note": "Measured: «risquer de»"
+        },
+        {
+          "fr": "Mieux vaut donc prévenir que punir.",
+          "en": "It is therefore better to prevent than to punish.",
+          "note": "A close in one sentence"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "Your reason is «Une courte peine de prison fait perdre son emploi.» Which example proves it?",
+      "options": [
+        "Condamné à deux mois, un ancien collègue a perdu le poste qu'il occupait depuis six ans.",
+        "Une ancienne collègue, qui travaille dans une prison, trouve son métier très fatigant.",
+        "De nos jours, beaucoup de gens ont du mal à trouver un emploi stable et bien payé.",
+        "Un de mes voisins, cambriolé deux fois en six ans, a fait installer une caméra."
+      ],
+      "answer": 0,
+      "why": "It has a person, an event and a result, and the result, «a perdu le poste», is the reason itself. The colleague who works in a prison and the neighbour with a camera are real people but prove something else. «Beaucoup de gens» is general and has no link with prison."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Make a measured claim: with this solution, there might be fewer new offences. Put the sentence in order.",
+      "words": [
+        "Cette solution",
+        "contribuerait",
+        "à réduire",
+        "le nombre",
+        "de nouveaux délits"
+      ],
+      "en": "This solution would help to reduce the number of new offences.",
+      "why": "«Contribuer à» is followed by an infinitive. The conditional «contribuerait» keeps the claim modest: you say what could happen, not what is certain."
+    },
+    {
+      "id": "c4",
+      "type": "choice",
+      "prompt": "Which sentence closes a text in favour of community service?",
+      "options": [
+        "Réservons donc la prison aux délits graves et, pour le reste, exigeons une réparation.",
+        "Enfin, la prison est très chère, ce qui constitue un autre argument important.",
+        "Pour conclure, chacun a son opinion et toutes les opinions se valent dans ce débat.",
+        "En conclusion, j'ai parlé de la prison, des victimes et des travaux communautaires."
+      ],
+      "answer": 0,
+      "why": "It says what should be done and agrees with the position. «Un autre argument» opens a new reason when there is no room to develop it. «Toutes les opinions se valent» cancels your position, and «j'ai parlé de» gives a list of topics, not an answer."
+    },
+    {
+      "id": "c5",
+      "type": "choice",
+      "prompt": "This second part is too short and too weak. What is the best repair?",
+      "context": "Je suis contre les courtes peines de prison. D'abord, elles coûtent cher. Ensuite, elles ne servent à rien. De plus, elles sont mauvaises pour les familles. Donc, je suis contre les courtes peines de prison.",
+      "options": [
+        "Keep two reasons, develop each one, and grant one point to the other side",
+        "Add two more reasons at the end, so that the list looks more complete",
+        "Replace «je suis contre» with «je suis totalement contre», which is stronger",
+        "Add a sentence from the document whose author has the same opinion"
+      ],
+      "answer": 0,
+      "why": "The text gives three bare reasons: none has a result, an example or an answer to the other side. Longer lists and stronger words prove nothing more, and copying from a document can lead to a text that is refused a level."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen and type the sentence.",
+      "text": "Certes, cette solution est imparfaite, mais elle protège les victimes.",
+      "en": "This solution is imperfect, certainly, but it protects the victims."
+    },
+    {
+      "id": "t1",
+      "type": "tip",
+      "title": "Two subjects, two sittings",
+      "body": [
+        "Two full tasks follow, and with both of them this lesson takes about 95 minutes. Do the first one now, in 25 minutes: 6 to read and plan, 15 to write, 4 to check. Set a timer, or choose \"Time myself on this step\" and watch the clock. After it, you compare three answers to the same subject, which takes about 15 minutes.",
+        "Keep the second subject for another day: stop when you reach it, after the comparison. The page saves your place and your texts, and the lesson opens again there. Choose a different concession pattern for it. In both, write the two parts in full: the second part depends on having understood the first."
+      ]
+    },
+    {
+      "id": "w1",
+      "type": "write",
+      "task": 3,
+      "prompt": "Le train plutôt que l'avion ?\n\nDocument 1\nPour voir ses clients, Sylvie Marchand prenait l'avion deux fois par mois, pour un vol de cinquante minutes. Un jour, elle a fait le compte : avec le trajet jusqu'à l'aéroport, les contrôles et l'attente, elle mettait quatre heures, autant qu'en train. « Et dans le train, je travaille », ajoute-t-elle. Elle voudrait qu'on supprime l'avion lorsqu'un train relie les mêmes villes en moins de cinq heures. On cesserait enfin de polluer pour gagner quelques minutes, et personne, selon elle, n'y perdrait vraiment.\n\nDocument 2\nRobert Leduc dirige un petit aéroport régional, où travaillent cent vingt personnes. Le train est agréable, admet-il, quand il existe et quand il arrive à l'heure. L'hiver dernier, la neige a bloqué la voie pendant trois jours, et ce sont les avions qui ont transporté les malades et les médicaments. « Si on supprime les vols rentables, on ne pourra plus payer les autres », explique-t-il. Il propose plutôt de rendre le train moins cher et plus rapide : les voyageurs le choisiront alors sans qu'on les y oblige.\n\nFaut-il, selon vous, interdire les vols courts quand il existe un train ?\n\nRédigez un texte de 120 à 180 mots, en deux parties.\nPremière partie : présentez les deux opinions avec vos propres mots (40 à 60 mots).\nDeuxième partie : donnez votre position sur le sujet (80 à 120 mots).",
+      "minWords": 120,
+      "maxWords": 180,
+      "checklist": [
+        "My first part has 40 to 60 words, my second 80 to 120, and the total is at most 180.",
+        "My second part answers the question in its first sentence.",
+        "My two reasons answer different questions, and I did not copy them from the documents.",
+        "My example says who, what and with what result, and it proves the reason before it.",
+        "I grant a point to the other side, and the last word is mine.",
+        "My close says what should be done and brings no new reason."
+      ],
+      "modelAnswer": "Ces documents parlent des vols courts. Sylvie Marchand, qui voyage beaucoup pour son travail, voudrait les interdire quand on peut prendre le train, car ils polluent sans faire gagner beaucoup de temps. Robert Leduc, directeur d'un aéroport, n'est pas de cet avis : ces vols sont utiles à sa région, et il préfère qu'on améliore le train.\n\nPour ma part, je suis favorable à cette interdiction, pourvu que le train soit fiable. D'abord, un train s'arrête au centre-ville, si bien qu'on n'a pas besoin de taxi à l'arrivée. Ensuite, beaucoup d'entreprises n'agissent que si elles y sont obligées. Mon ancien patron, par exemple, nous conseillait de prendre le train, mais personne ne le faisait. Un jour, il a refusé de payer les billets d'avion : en un mois, tout le monde avait changé d'habitude. Il est vrai que certaines régions ont besoin de leur aéroport. Il n'en reste pas moins que beaucoup de voyageurs ont une autre solution. Il faut donc une loi précise, avec des exceptions pour les urgences."
+    },
+    {
+      "id": "e4",
+      "type": "explain",
+      "title": "Three answers compared: below the target",
+      "body": [
+        "You are going to read three second parts for the subject you have just treated. The course wrote them to show three levels. They are not real candidates' answers, no examiner has marked them, and we give them no mark. The target is 10 to 11 out of 20, and saying where a text stands is our own judgement.",
+        "The first is below the target, and it contains mistakes. «Je suis d'accord avec Sylvie Marchand parce que le train c'est bien. Il y a beaucoup des avions et c'est pas bon. Et aussi le train c'est mieux pour la vie. Moi j'ai pris le train dans mon pays. Le voyage était long et il y avait trop de monde. Il faut que tout le monde prend le train parce que le train c'est vraiment bien. Donc je suis d'accord avec Sylvie Marchand.»",
+        "It takes a clear side in its first words, and that is a good start. But it has 73 words, and this part needs at least 80. The only reason is «c'est bien», in three forms. The example works against the writer: «le voyage était long et il y avait trop de monde» does not make anyone want to take the train. There is no word for people who disagree, and the last sentence repeats the first.",
+        "One sentence blurs the meaning: in «le train c'est mieux pour la vie», the reader cannot tell whose life, or how. Most ideas are joined by «et», «et aussi» or «parce que». «Le train c'est bien» and «c'est pas bon» are spoken French. Here is how to write four of its phrases:"
+      ],
+      "examples": [
+        {
+          "fr": "Le train est plus pratique que l'avion.",
+          "en": "The train is more practical than the plane.",
+          "note": "Not «le train c'est bien»: one subject, and a precise word"
+        },
+        {
+          "fr": "Il y a beaucoup d'avions.",
+          "en": "There are many planes.",
+          "note": "Not «beaucoup des avions»: «de» after a quantity"
+        },
+        {
+          "fr": "Ce n'est pas bon pour l'air que nous respirons.",
+          "en": "It is not good for the air we breathe.",
+          "note": "Not «c'est pas bon»: «ne» in writing, and say for what"
+        },
+        {
+          "fr": "Il faut que tout le monde prenne le train.",
+          "en": "Everyone must take the train.",
+          "note": "Not «que tout le monde prend»: subjunctive after «il faut que»"
+        }
+      ]
+    },
+    {
+      "id": "e5",
+      "type": "explain",
+      "title": "Three answers compared: at the target",
+      "body": [
+        "The second answer is about at the target. It has 116 words, and two clear mistakes. «À mon avis, il faut interdire ces vols, mais seulement quand le train est rapide. Premièrement, l'avion pollue beaucoup, donc c'est mieux si on l'utilise pour les longs voyages. Deuxièmement, le train est moins fatigant. Par exemple, l'année dernière, ma sœur allait à un mariage. Elle a choisi le train, elle a dormi pendant le voyage et elle a arrivé en pleine forme. Son mari a pris l'avion, il a attendu trois heures et il était stressé. C'est vrai que le train est parfois en retard, mais les avions aussi ont des retards. Pour conclure, il faut supprimer ces vols et baisser le prix des billets de train, pour que tout le monde peut en profiter.»",
+        "All five moves are there: a position with a limit, «mais seulement quand le train est rapide»; two different reasons, «l'avion pollue» and «le train est moins fatigant»; an example with a person and a result; a concession with its answer, «C'est vrai que le train est parfois en retard, mais…»; and a close that says what to do.",
+        "The connectors are ordinary: «premièrement», «deuxièmement», «par exemple», «pour conclure». They are enough, because each one is in the right place. The words are simple and exact: «en pleine forme», «baisser le prix des billets».",
+        "The mistakes come at «elle a arrivé» and «pour que tout le monde peut», but both sentences are clear at the first reading. This is the difference with the first answer: there, the mistakes add to ideas that are already thin. Here, they sit in a text that does its work."
+      ],
+      "examples": [
+        {
+          "fr": "Elle est arrivée en pleine forme.",
+          "en": "She arrived feeling great.",
+          "note": "Not «elle a arrivé»: «arriver» takes «être»"
+        },
+        {
+          "fr": "pour que tout le monde puisse en profiter",
+          "en": "so that everyone can benefit from it",
+          "note": "Not «peut»: subjunctive after «pour que»"
+        }
+      ]
+    },
+    {
+      "id": "e6",
+      "type": "explain",
+      "title": "Three answers compared: above the target",
+      "body": [
+        "The third answer is clearly above the target. It has 113 words. «Interdire ces vols me paraît justifié, à condition d'offrir une vraie solution de rechange. D'abord, les minutes gagnées en l'air se perdent au sol : quiconque a déjà couru d'un contrôle à l'autre, ses chaussures à la main, le sait bien. Le train change aussi notre rapport au voyage. Depuis qu'il a renoncé à l'avion, mon frère, d'ordinaire si pressé, parle de ses trois heures de trajet comme d'un petit congé. On objectera que l'on prive les gens d'une liberté. Sans doute, mais cela plaide pour des trains plus nombreux, et non pour le maintien de ces lignes. Commençons par les trajets les mieux desservis : dans dix ans, personne ne regrettera les files d'attente.»",
+        "The plan is the same as in the second answer. What changes is the precision. «Les minutes gagnées en l'air se perdent au sol» makes a whole argument in one contrast. «D'ordinaire si pressé» brings the brother to life in three words. «Cela plaide pour des trains plus nombreux» takes the objection and turns it into a reason for the writer's side.",
+        "Compare your own text with the second answer, not with this one. Is there one of the five moves that you left out? Add it before you look for finer words. Then check the verbs after «il faut que» and «pour que»."
+      ]
+    },
+    {
+      "id": "c6",
+      "type": "choice",
+      "prompt": "These sentences follow the ideas of the second answer. Which one grants a point to the other side, then answers it?",
+      "options": [
+        "C'est vrai, le train est parfois en retard, mais les avions aussi.",
+        "Il faut interdire ces vols, mais seulement quand le train est vraiment rapide.",
+        "Elle a dormi pendant tout le voyage, et elle est arrivée en pleine forme.",
+        "L'avion pollue beaucoup, donc c'est mieux si on l'utilise pour les longs voyages."
+      ],
+      "answer": 0,
+      "why": "«Le train est parfois en retard» is a point for the plane, and «les avions aussi» answers it. «Seulement quand le train est vraiment rapide» puts a limit on the position, «elle est arrivée en pleine forme» is the result of an example, and «l'avion pollue beaucoup» is a reason for the writer's own side."
+    },
+    {
+      "id": "m2",
+      "type": "match",
+      "prompt": "Match each sentence with what it shows. They come from the three answers, a little shortened or corrected.",
+      "pairs": [
+        {
+          "left": "Le train, c'est bien, parce que c'est vraiment bien.",
+          "right": "The same word instead of a reason: below the target"
+        },
+        {
+          "left": "J'ai pris le train, et le voyage était trop long.",
+          "right": "An example that works against its writer: below the target"
+        },
+        {
+          "left": "Ma sœur a dormi dans le train, et elle est arrivée en pleine forme.",
+          "right": "A short example that proves the reason: at the target"
+        },
+        {
+          "left": "Pour conclure, il faut baisser le prix des billets de train.",
+          "right": "A close that says what to do: at the target"
+        },
+        {
+          "left": "Cela plaide pour des trains plus nombreux, et non pour le maintien de ces lignes.",
+          "right": "An objection turned into a reason: above the target"
+        }
+      ]
+    },
+    {
+      "id": "w2",
+      "type": "write",
+      "task": 3,
+      "prompt": "Raccourcir les vacances d'été ?\n\nDocument 1\nChaque mois de septembre, l'enseignante Nadine Cormier reprend ce que ses élèves savaient déjà en juin. « Après dix semaines sans ouvrir un livre, certains ne savent plus poser une division », soupire-t-elle. Ceux qui partent en camp ou en voyage s'en sortent bien ; les autres ont passé l'été devant un écran. Elle propose six semaines de vacances en été, et des pauses plus longues en automne et au printemps. Les parents, ajoute-t-elle, n'ont souvent que trois semaines de congé, et faire garder leurs enfants leur coûte une fortune.\n\nDocument 2\nDirecteur d'un camp au bord d'un lac, Malik Benali voit arriver des enfants épuisés et repartir des enfants transformés. En deux mois, ils apprennent à nager, à vivre en groupe, à s'ennuyer aussi. « Ce qu'on apprend l'été ne figure dans aucun bulletin », dit-il. Dans sa région, des fermes et des hôtels comptent sur les étudiants jusqu'à la fin du mois d'août, et ces emplois paient une partie de leurs études. Il se rappelle enfin son ancienne école, sans climatisation : dès la mi-juin, plus personne n'y écoutait.\n\nFaut-il, selon vous, raccourcir les vacances d'été des élèves ?\n\nRédigez un texte de 120 à 180 mots, en deux parties.\nPremière partie : présentez les deux opinions avec vos propres mots (40 à 60 mots).\nDeuxième partie : donnez votre position sur le sujet (80 à 120 mots).",
+      "minWords": 120,
+      "maxWords": 180,
+      "checklist": [
+        "My first part has 40 to 60 words, my second 80 to 120, and the total is at most 180.",
+        "My first part gives each person a position and a reason, without my view.",
+        "My position is clear from the first sentence of the second part.",
+        "One reason leads to a result, and the other has an example.",
+        "I used a concession with the right mood: «bien que» + subjunctive or «même si» + indicative.",
+        "My last sentence agrees with my first position."
+      ],
+      "modelAnswer": "Les deux documents portent sur la durée des vacances d'été. Nadine Cormier, enseignante, voudrait les réduire, parce que les élèves oublient beaucoup de choses et que leur garde coûte cher aux parents. Malik Benali, qui dirige un camp, préfère ne rien changer : selon lui, l'été permet d'apprendre autrement et de gagner un peu d'argent.\n\nJe pense qu'il ne faut pas raccourcir les vacances d'été. En premier lieu, beaucoup d'enfants ont des grands-parents à l'étranger. Deux mois leur permettent de les retrouver, si bien qu'ils gardent un lien avec leur famille. En second lieu, un élève peut progresser sans aller en classe. L'été dernier, par exemple, ma fille a écrit chaque semaine à sa cousine ; en septembre, elle faisait moins de fautes qu'en juin. Bien que l'été soit difficile à organiser pour certains parents, on peut les aider autrement, avec des activités gratuites dans les écoles. Gardons donc nos longues vacances, et occupons-nous mieux de ceux qui ne partent pas."
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "Je partage plutôt l'avis de l'éducatrice.",
+      "en": "I tend to agree with the youth worker."
+    },
+    {
+      "fr": "J'y suis favorable, pourvu que la loi reste limitée.",
+      "en": "I am in favour of it, as long as the law stays limited.",
+      "also": [
+        "J'y suis favorable, à condition que la loi reste limitée."
+      ]
+    },
+    {
+      "fr": "D'une part, cela coûte moins cher ; d'autre part, c'est plus juste.",
+      "en": "On the one hand, it costs less; on the other, it is fairer."
+    },
+    {
+      "fr": "Il est vrai que cette solution a des limites.",
+      "en": "It is true that this solution has limits.",
+      "also": [
+        "C'est vrai que cette solution a des limites.",
+        "Il est vrai que cette solution a ses limites."
+      ]
+    },
+    {
+      "fr": "Il n'en reste pas moins qu'elle est efficace.",
+      "en": "The fact remains that it is effective.",
+      "also": [
+        "Il n'en demeure pas moins qu'elle est efficace."
+      ]
+    },
+    {
+      "fr": "Bien que les travaux soient longs, le résultat en vaut la peine.",
+      "en": "Although the work takes a long time, the result is worth it.",
+      "also": [
+        "Même si les travaux sont longs, le résultat en vaut la peine.",
+        "Bien que les travaux soient longs, le résultat vaut la peine."
+      ]
+    },
+    {
+      "fr": "Malgré son coût, ce projet est nécessaire.",
+      "en": "Despite its cost, this project is necessary.",
+      "also": [
+        "En dépit de son coût, ce projet est nécessaire."
+      ]
+    },
+    {
+      "fr": "Cette mesure contribuerait à réduire les inégalités.",
+      "en": "This measure would help to reduce inequality.",
+      "also": [
+        "Cette mesure aiderait à réduire les inégalités."
+      ]
+    },
+    {
+      "fr": "Les entreprises n'agissent que si elles y sont obligées.",
+      "en": "Companies only act if they are forced to.",
+      "also": [
+        "Les entreprises n'agissent que si elles y sont forcées.",
+        "Les entreprises n'agissent que si elles y sont contraintes."
+      ]
+    },
+    {
+      "fr": "Mieux vaut prévenir que punir.",
+      "en": "It is better to prevent than to punish.",
+      "also": [
+        "Il vaut mieux prévenir que punir.",
+        "Mieux vaut prévenir que de punir.",
+        "Il vaut mieux prévenir que de punir."
+      ]
+    }
+  ]
+}

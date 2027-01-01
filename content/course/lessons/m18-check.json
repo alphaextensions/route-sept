@@ -1,0 +1,214 @@
+{
+  "id": "m18-check",
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "lesson": "m18-l1",
+      "prompt": "The examiner asks «Quel moment de la semaine préférez-vous ?» Which reply answers first, then opens the answer?",
+      "options": [
+        "Le vendredi soir : on cuisine à plusieurs, et mes enfants me racontent leur semaine.",
+        "Ma semaine est très chargée : je travaille tous les jours, et j'ai un cours le mardi.",
+        "Oui, j'aime beaucoup ça, parce que c'est agréable et que je peux bien me reposer.",
+        "Il y a sept jours dans une semaine, et chacun a ses bons et ses mauvais côtés."
+      ],
+      "answer": 0,
+      "why": "«Quel moment» asks for one moment, «Le vendredi soir» names it, and the scene in the kitchen opens the answer. The reply about «un cours le mardi» describes a timetable, «Oui, j'aime beaucoup ça» never says which moment, and «chacun a ses bons et ses mauvais côtés» avoids choosing."
+    },
+    {
+      "id": "l1",
+      "type": "listen",
+      "lesson": "m18-l1",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Au début, j'écrivais tout dans un carnet, et je n'osais parler à personne. Puis une voisine m'a proposé de promener nos chiens ensemble. On a marché tous les matins pendant un an, et elle me corrigeait en riant. Aujourd'hui, je rêve parfois en français, et je ne me sers plus de mon carnet. Les livres m'ont aidée, bien sûr, mais beaucoup moins que ces promenades."
+        }
+      ],
+      "question": "À quelle question cette femme répond-elle ?",
+      "options": [
+        "Comment avez-vous progressé en français ?",
+        "Pourquoi avez-vous décidé d'avoir un chien ?",
+        "Que faites-vous le matin avant le travail ?",
+        "Quels livres lisez-vous en ce moment ?"
+      ],
+      "answer": 0,
+      "why": "Everything she tells leads from «je n'osais parler à personne» to «je rêve parfois en français», which is progress in the language. The dog, the mornings and the books are details of that story, not its subject."
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "lesson": "m18-l1",
+      "prompt": "The examiner asks «Que feriez-vous si vous gagniez une année de liberté ?» Complete the answer with the verb «partir» in the right form.",
+      "sentence": "Si j'avais une année de liberté, je ___ sur les traces de mes grands-parents.",
+      "answers": [
+        "partirais"
+      ],
+      "why": "The question says «feriez», so the answer takes the conditional too: «je partirais». After «si» comes the imparfait, «j'avais». The future «partirai» would need «si j'ai»."
+    },
+    {
+      "id": "l2",
+      "type": "listen",
+      "lesson": "m18-l2",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Notre assurance couvre le vol, l'incendie et les dégâts d'eau dans votre logement. Vous payez vingt dollars par mois, et vous pouvez arrêter quand vous voulez. En cas de problème, vous nous appelez, et on vous rembourse sous dix jours. Pour les objets de valeur, comme un vélo ou un instrument de musique, on regarde au cas par cas. Le contrat peut commencer dès demain, si vous le souhaitez."
+        }
+      ],
+      "question": "Vous possédez un violon. Quelle est la meilleure question à poser ?",
+      "options": [
+        "À quelles conditions mon violon serait-il couvert ?",
+        "Est-ce que vous remboursez en cas de vol ?",
+        "Est-ce que je peux arrêter le contrat plus tard ?",
+        "Dans combien de temps est-ce que ça commence ?"
+      ],
+      "answer": 0,
+      "why": "«Au cas par cas» is the loose end, and it concerns you, because a violin is «un instrument de musique». The other points are clear already: «le vol» is covered, you can stop «quand vous voulez», and it can start «dès demain»."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "lesson": "m18-l2",
+      "prompt": "Make the question «Est-ce que les frais de dossier sont remboursables ?» less direct. Complete it with one word.",
+      "sentence": "J'aimerais savoir ___ les frais de dossier sont remboursables.",
+      "answers": [
+        "si"
+      ],
+      "why": "Inside another sentence, a yes or no question starts with «si», and «est-ce que» disappears. «Que» would announce a fact, not ask a question."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "lesson": "m18-l2",
+      "prompt": "The employee has not said what to do about delays. Put your follow-up in order.",
+      "words": [
+        "À qui",
+        "faudrait-il",
+        "que",
+        "je m'adresse",
+        "en cas de",
+        "retard"
+      ],
+      "en": "Who should I contact if there is a delay?",
+      "why": "The verb is «s'adresser à», so «à» goes in front: «À qui». «Faudrait-il que» takes the subjunctive, which has the same form as the indicative here: «je m'adresse»."
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "lesson": "m18-l3",
+      "prompt": "The examiner has interrupted you. Match what you want to do with the sentence that does it.",
+      "pairs": [
+        {
+          "left": "Gain a few seconds",
+          "right": "Laissez-moi y réfléchir un instant."
+        },
+        {
+          "left": "Grant a point",
+          "right": "Là-dessus, je vous donne raison."
+        },
+        {
+          "left": "Adjust your position",
+          "right": "Disons plutôt que je suis pour, avec des limites."
+        },
+        {
+          "left": "Go back to your argument",
+          "right": "J'en reviens à mon deuxième exemple."
+        },
+        {
+          "left": "Ask what a word means",
+          "right": "Qu'est-ce que vous entendez par « contrôler » ?"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "lesson": "m18-l3",
+      "prompt": "You are arguing for fewer visitors at historic sites. The examiner asks «Et les commerçants qui vivent du tourisme ?» Which reply grants the point and keeps your view?",
+      "options": [
+        "Ils y perdraient un peu, je l'admets. Mais un site abîmé n'attirerait plus personne.",
+        "C'est vrai, je n'y avais pas pensé. Finalement, il vaut mieux ne rien limiter du tout.",
+        "J'y viendrai plus tard. Ma deuxième raison, c'est que les rues sont trop étroites.",
+        "Les commerçants travaillent beaucoup, surtout l'été, et ils vendent de belles choses."
+      ],
+      "answer": 0,
+      "why": "«Je l'admets» grants the loss, and «mais un site abîmé n'attirerait plus personne» answers it with a consequence for the same shopkeepers. «Ne rien limiter du tout» gives up the view, «J'y viendrai plus tard» puts the question off, and «ils vendent de belles choses» talks about shopkeepers without answering."
+    },
+    {
+      "id": "g3",
+      "type": "gap",
+      "lesson": "m18-l3",
+      "prompt": "You have answered the interruption. Go back to your point with one word, a verb that starts with «r».",
+      "sentence": "Pour en ___ à ce que je disais, le prix n'est pas le seul problème.",
+      "answers": [
+        "revenir"
+      ],
+      "why": "«En revenir à» means to go back to a subject you had left. After «pour», the verb is in the infinitive. «Retourner» is for places, not for a subject of conversation."
+    },
+    {
+      "id": "l3",
+      "type": "listen",
+      "lesson": "m18-l4",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Selon vous, faut-il enseigner l'histoire de l'art à tous les élèves ?"
+        },
+        {
+          "voice": "F",
+          "text": "Oui, tout à fait. Cela leur apprend à regarder. Depuis une visite au musée, mon fils remarque des détails que je ne vois même pas."
+        },
+        {
+          "voice": "M",
+          "text": "Et les élèves que cela n'intéresse pas ?"
+        },
+        {
+          "voice": "F",
+          "text": "L'intérêt vient souvent après. Moi, je détestais les musées, jusqu'au jour où une guide m'a expliqué un seul tableau. On ne peut pas aimer ce qu'on n'a jamais rencontré. C'est d'ailleurs ma deuxième raison : sans l'école, beaucoup d'enfants n'entreraient jamais dans un musée."
+        }
+      ],
+      "question": "Comment la candidate répond-elle à l'interruption ?",
+      "options": [
+        "Elle s'appuie sur sa propre expérience",
+        "Elle demande de préciser la question",
+        "Elle reconnaît qu'elle s'est trompée",
+        "Elle reprend l'exemple de son fils"
+      ],
+      "answer": 0,
+      "why": "«Moi, je détestais les musées, jusqu'au jour où…» is her own story, and it supports «L'intérêt vient souvent après». Her son was the example before the interruption. She asks for nothing and withdraws nothing, and «ma deuxième raison» takes her back to her argument."
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "lesson": "m18-l4",
+      "prompt": "End of task 2. The examiner has played the manager of a cultural centre, whom you do not know. Which closing has the right register?",
+      "options": [
+        "Je vous remercie de votre aide. Je vous rappelle dès que j'aurai vérifié mes dates.",
+        "Bon, ben, merci, hein. Je te rappelle quand j'aurai regardé mes dates.",
+        "Je vous prie d'agréer, Madame, l'expression de mes sentiments distingués.",
+        "Voilà, j'ai posé toutes mes questions, donc l'exercice est terminé."
+      ],
+      "answer": 0,
+      "why": "«Vous», a thank you and what you will do next make a natural end with someone you do not know. «Je te rappelle» is for a friend, «Je vous prie d'agréer» is written at the end of a formal letter and never said, and «l'exercice est terminé» leaves the role you are playing."
+    },
+    {
+      "id": "o2",
+      "type": "order",
+      "lesson": "m18-l4",
+      "prompt": "The examiner says «Il nous reste peu de temps.» Put your closing sentence in order.",
+      "words": [
+        "Si je devais",
+        "résumer",
+        "ma position",
+        "je dirais que",
+        "chacun",
+        "y gagnerait"
+      ],
+      "en": "If I had to sum up my position, I would say that everyone would gain from it.",
+      "why": "«Si» takes the imparfait, «je devais», and the result takes the conditional, «je dirais». «Y gagner» means to gain from something, and «y» stands before the verb."
+    }
+  ],
+  "phrases": []
+}

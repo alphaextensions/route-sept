@@ -1,0 +1,442 @@
+{
+  "id": "m17-l2",
+  "minutes": 80,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "Find the view, even when it hides",
+      "body": [
+        "The exam's instructions divide task 3 into two parts: first the two opinions in your own words, in 40 to 60 words, then your position, in 80 to 120. This lesson is about the first part. Its limit counts on its own, not only inside the total of 120 to 180.",
+        "People can defend an opinion without saying «je suis pour» or «je suis contre». A document may tell a story, quote an expert or give facts, and let you find the view. Ask three questions of each document: who has an opinion here? What would this person like to see happen? Which two reasons lead there?",
+        "Two things can mislead you. An example is not a reason: a village with clean water illustrates the idea \"these inventions are useful to all\". And a concession is not a position: after «il reconnaît que», look for «mais». The view comes after it.",
+        "Write your answers as a grid, three or four words per box, and then stop looking at the documents."
+      ],
+      "examples": [
+        {
+          "fr": "Il reconnaît que ce projet fait rêver.",
+          "en": "He admits that this project makes people dream.",
+          "note": "A concession, not his position"
+        },
+        {
+          "fr": "Mais, à ses yeux, on dépense trop.",
+          "en": "But, in his eyes, too much is being spent.",
+          "note": "His position, after «mais»"
+        }
+      ]
+    },
+    {
+      "id": "r1",
+      "type": "read",
+      "kind": "Two documents",
+      "text": "L'exploration de l'espace : une dépense utile ?\n\nDocument 1\nQuand on lui demande à quoi sert une mission vers la Lune, l'ingénieure Claire Morin sourit. « Les satellites qui annoncent les tempêtes et surveillent les incendies de forêt sont nés de ces programmes », rappelle-t-elle. Des systèmes pour purifier l'eau, mis au point pour les astronautes, servent aujourd'hui dans des villages isolés. Selon elle, un pays qui cesse d'explorer perd ses meilleurs chercheurs, qui partent travailler ailleurs. Les sommes paraissent énormes, mais elles sont versées à des entreprises et à des laboratoires bien terrestres, qui emploient des milliers de personnes.\n\nDocument 2\nChaque lancement de fusée fait la une des journaux. Pourtant, remarque l'économiste Hugo Tessier, on parle rarement de ce qu'on ne finance pas pendant ce temps. Dans son pays, plusieurs équipes qui étudiaient des maladies rares ont dû arrêter leurs travaux, faute de moyens, l'année même où le budget spatial augmentait. Il reconnaît que la conquête de l'espace fait rêver et qu'elle a donné quelques inventions utiles. Mais, à ses yeux, on obtiendrait davantage de résultats en confiant cet argent aux chercheurs qui travaillent sur la santé, le climat ou l'alimentation.",
+      "question": "Sur quoi Claire Morin et Hugo Tessier s'opposent-ils ?",
+      "options": [
+        "Sur l'intérêt de consacrer autant d'argent à l'espace",
+        "Sur l'existence d'inventions utiles nées de ces missions",
+        "Sur le nombre de satellites qui surveillent les incendies",
+        "Sur la nécessité de financer la recherche scientifique"
+      ],
+      "answer": 0,
+      "why": "Claire defends the «sommes» that «paraissent énormes»; Hugo thinks that this money would give «davantage de résultats» elsewhere. Both agree that useful inventions exist: Hugo admits it with «il reconnaît que». Both also want research to be funded, and nobody discusses the number of satellites."
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "You fill in the grid for Hugo. Which idea is only a concession, and not a reason for his view?",
+      "options": [
+        "L'espace fait rêver et a produit des inventions utiles.",
+        "D'autres équipes de recherche manquent de moyens.",
+        "Le même argent serait plus efficace ailleurs.",
+        "On oublie les projets que l'on renonce à financer."
+      ],
+      "answer": 0,
+      "why": "The document says «il reconnaît que», then «mais»: he grants this point to the other side. The three other ideas all explain why he finds the spending badly directed. If you gave the concession as his opinion, your summary would say the opposite of the document."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "Three ways to say it differently",
+      "body": [
+        "A text that copies sentences from the documents can be refused a level. You may keep the key words of the subject, such as «espace» or «chercheurs». For the rest, change the sentence, not only one word in it.",
+        "Way 1: climb. Replace a list or an example with the word above it. «Les satellites, les systèmes pour purifier l'eau» becomes «des innovations». Way 2: turn around. Say the same fact from the other end: «un pays perd ses chercheurs» without these programmes, so these programmes «retiennent» the researchers. Way 3: rebuild. Change a verb into a noun, or a cause into a subject: «ils ont arrêté, faute de moyens» becomes «le manque de moyens les a contraints à arrêter».",
+        "Then test your sentence twice. Would the person in the document say \"yes, that is what I think\"? And do you have more than three words in a row from the document, apart from its key words? The three-word test is our own, but it catches most copying."
+      ],
+      "examples": [
+        {
+          "fr": "Les loyers, les factures et l'épicerie augmentent.",
+          "en": "Rent, bills and groceries are going up.",
+          "note": "The document"
+        },
+        {
+          "fr": "Le coût de la vie augmente.",
+          "en": "The cost of living is going up.",
+          "note": "Climb"
+        },
+        {
+          "fr": "Peu de gens connaissent ce service.",
+          "en": "Few people know about this service.",
+          "note": "The document"
+        },
+        {
+          "fr": "Ce service reste méconnu.",
+          "en": "This service remains little known.",
+          "note": "Turn around"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Climb: match each list with the words that sum it up.",
+      "pairs": [
+        {
+          "left": "des satellites, des filtres à eau, de nouveaux matériaux",
+          "right": "des innovations"
+        },
+        {
+          "left": "la faim, les maladies, le manque de logements",
+          "right": "des problèmes sociaux"
+        },
+        {
+          "left": "les tempêtes, les incendies, les inondations",
+          "right": "des catastrophes naturelles"
+        },
+        {
+          "left": "un hôpital, une école, une bibliothèque",
+          "right": "des services publics"
+        },
+        {
+          "left": "les loyers, les factures, l'épicerie",
+          "right": "les dépenses courantes"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "Which sentence reports this idea fairly, in new words?",
+      "context": "Selon elle, un pays qui cesse d'explorer perd ses meilleurs chercheurs, qui partent travailler ailleurs.",
+      "options": [
+        "Selon elle, ces programmes retiennent les scientifiques de talent.",
+        "Selon elle, un pays qui n'explore plus perd ses meilleurs chercheurs.",
+        "Selon elle, les chercheurs qui partent ailleurs trahissent leur pays.",
+        "Selon elle, il faudrait attirer davantage de chercheurs étrangers."
+      ],
+      "answer": 0,
+      "why": "«Retiennent» turns the idea around: without exploration they leave, so with it they stay. «Perd ses meilleurs chercheurs» is copied, with only one verb changed. «Trahissent» makes the opinion harsher than it is, and «chercheurs étrangers» adds an idea that is not in the document."
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Rebuild «Des équipes ont arrêté leurs travaux, faute de moyens.» Complete the new sentence with one word.",
+      "sentence": "Le manque de moyens a contraint des équipes ___ abandonner leurs travaux.",
+      "answers": [
+        "à"
+      ],
+      "why": "The cause becomes the subject, and the verb is «contraindre quelqu'un à faire quelque chose». «Obliger» and «forcer» work in the same way: «obliger une équipe à abandonner»."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "Rebuild «Le budget augmente.» Use the noun that comes from the verb.",
+      "sentence": "L'économiste critique l'___ du budget. (augmenter)",
+      "answers": [
+        "augmentation"
+      ],
+      "why": "«Augmenter» gives «une augmentation», as «diminuer» gives «une diminution» and «fermer» gives «une fermeture». With a noun, you name the whole event in two words and keep the verb of the sentence for the opinion."
+    },
+    {
+      "id": "m2",
+      "type": "match",
+      "prompt": "A student wrote these sentences about Hugo. Match each one with what a careful reader would say.",
+      "pairs": [
+        {
+          "left": "L'économiste a raison de critiquer ces dépenses.",
+          "right": "It takes sides."
+        },
+        {
+          "left": "Chaque lancement de fusée fait la une des journaux.",
+          "right": "It copies the document."
+        },
+        {
+          "left": "L'économiste propose d'interdire les fusées.",
+          "right": "It adds an idea."
+        },
+        {
+          "left": "L'économiste préférerait soutenir d'autres recherches.",
+          "right": "It reports the view fairly."
+        }
+      ]
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "Fit both views into 60 words",
+      "body": [
+        "Plan the first part by numbers: about 10 words for the subject, 20 to 25 for each person. Give both people similar space. If one of them gets one reason and the other three, your summary is no longer balanced.",
+        "To save words, put the job next to the name and use one sentence per person. Join them with a word of contrast: «tandis que» and «alors que» inside a sentence, «en revanche», «au contraire» or «à l'inverse» in a new one. «Quant à» plus a name moves to the second person: «Quant à Hugo Tessier, il…».",
+        "Too long? Take out examples and figures first, then a third reason. Never take out the subject or one of the two positions. Stay neutral until the last word: «heureusement», «à juste titre» or «malheureusement» already belong to your second part."
+      ],
+      "examples": [
+        {
+          "fr": "Quant à l'économiste, il juge ces sommes excessives.",
+          "en": "As for the economist, he finds these sums excessive.",
+          "note": "Moves to the second person"
+        },
+        {
+          "fr": "L'une y voit un progrès, l'autre un gaspillage.",
+          "en": "One sees progress in it, the other a waste.",
+          "note": "Both views in eight words"
+        }
+      ]
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "The engineer is for, the economist is against. Put the sentence in order.",
+      "words": [
+        "L'ingénieure y voit",
+        "une source d'innovation",
+        "tandis que",
+        "l'économiste",
+        "juge",
+        "ces dépenses excessives"
+      ],
+      "en": "The engineer sees a source of innovation in it, whereas the economist considers this spending excessive.",
+      "why": "«Tandis que» puts the two views side by side, with the indicative. «Voir quelque chose dans» becomes «y voir», and «juger» takes a noun and an adjective that agrees with it: «ces dépenses excessives»."
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "This first part is a few words too long: the limit is 60. What do you change?",
+      "context": "Les deux documents portent sur les dépenses spatiales. Claire Morin, ingénieure, les défend : elles ont permis de créer des satellites qui annoncent les tempêtes, des satellites qui surveillent les incendies et des systèmes pour purifier l'eau. Elles retiennent aussi les chercheurs et donnent du travail à de nombreux employés. Hugo Tessier, économiste, les critique au contraire, car d'autres recherches, plus urgentes à ses yeux, manquent d'argent.",
+      "options": [
+        "Replace the list of satellites and systems with «des innovations utiles à tous»",
+        "Take out the last sentence, because the second opinion is easy to guess",
+        "Take out the first sentence, because the reader already knows the subject",
+        "Replace «les critique au contraire» with «les critique malheureusement»"
+      ],
+      "answer": 0,
+      "why": "The list is made of examples, so one general word can replace it and nothing is lost. The subject and the second opinion are what the task asks for. «Malheureusement» saves a single word, and it shows your own view."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen and type the sentence.",
+      "text": "L'économiste admet un avantage, mais il s'oppose à cette dépense.",
+      "en": "The economist admits an advantage, but he is against this spending."
+    },
+    {
+      "id": "w1",
+      "type": "write",
+      "task": 3,
+      "prompt": "L'exploration de l'espace : une dépense utile ?\n\nDocument 1\nQuand on lui demande à quoi sert une mission vers la Lune, l'ingénieure Claire Morin sourit. « Les satellites qui annoncent les tempêtes et surveillent les incendies de forêt sont nés de ces programmes », rappelle-t-elle. Des systèmes pour purifier l'eau, mis au point pour les astronautes, servent aujourd'hui dans des villages isolés. Selon elle, un pays qui cesse d'explorer perd ses meilleurs chercheurs, qui partent travailler ailleurs. Les sommes paraissent énormes, mais elles sont versées à des entreprises et à des laboratoires bien terrestres, qui emploient des milliers de personnes.\n\nDocument 2\nChaque lancement de fusée fait la une des journaux. Pourtant, remarque l'économiste Hugo Tessier, on parle rarement de ce qu'on ne finance pas pendant ce temps. Dans son pays, plusieurs équipes qui étudiaient des maladies rares ont dû arrêter leurs travaux, faute de moyens, l'année même où le budget spatial augmentait. Il reconnaît que la conquête de l'espace fait rêver et qu'elle a donné quelques inventions utiles. Mais, à ses yeux, on obtiendrait davantage de résultats en confiant cet argent aux chercheurs qui travaillent sur la santé, le climat ou l'alimentation.\n\nRédigez seulement la première partie de la tâche 3 : présentez les deux opinions avec vos propres mots, sans donner votre position (40 à 60 mots).",
+      "minWords": 40,
+      "maxWords": 60,
+      "checklist": [
+        "My text has 40 to 60 words.",
+        "My first sentence names the subject and takes no side.",
+        "Each person has a clear position and at least one reason.",
+        "Hugo's concession is not presented as his opinion.",
+        "Apart from key words, I have no more than three words in a row from the documents.",
+        "Both people get about the same number of words."
+      ],
+      "modelAnswer": "Les deux documents parlent de l'argent consacré à l'espace. L'ingénieure Claire Morin est favorable à ces dépenses : selon elle, elles donnent des inventions utiles à tous et gardent les bons scientifiques au pays. L'économiste Hugo Tessier n'est pas d'accord. Il préférerait financer d'autres recherches, par exemple sur les maladies, parce qu'elles manquent d'argent."
+    },
+    {
+      "id": "e4",
+      "type": "explain",
+      "title": "Three answers compared: below the target",
+      "body": [
+        "You are going to read three answers to the task you have just done. The course wrote them to show three levels. They are not real candidates' answers, no examiner has marked them, and we give them no mark. The target is NCLC 7, the level many immigration programs ask for: 10 to 11 out of 20 in writing. Saying that a text is below, at or above it is our own judgement.",
+        "The first is below the target, and it contains mistakes. Read it once before you read our comments. «Dans le document 1 Claire Morin elle dit que les satellites annoncent les tempêtes et surveillent les incendies de forêt. Elle dit aussi que l'espace c'est bien pour les gens qui travail dedans. Et dans le document 2 Hugo Tessier il dit que l'espace fait rêver. Il dit aussi que c'est beaucoup d'argent. Moi je suis d'accord avec lui parce que il y a des gens qui a faim et les fusées sont très cher.»",
+        "Both people are named, and the text tries to report each one: that is a good start. But the task is not done. The text has 75 words, and the limit is 60. «Annoncent les tempêtes et surveillent les incendies de forêt» is copied from the document. «L'espace fait rêver» is what Hugo grants to the other side, not his view. And «Moi je suis d'accord avec lui» belongs in the second part.",
+        "The language makes it harder to read. «Il dit» and «elle dit» come back four times, with no word of contrast between the two people. Saying the subject twice, as in «Hugo Tessier il dit», is for speech, not for an exam text. In «c'est bien pour les gens qui travail dedans», the reader has to guess what is good for them. The correct forms are here:"
+      ],
+      "examples": [
+        {
+          "fr": "les gens qui y travaillent",
+          "en": "the people who work there",
+          "note": "Not «qui travail dedans»: «travail» is the noun"
+        },
+        {
+          "fr": "parce qu'il y a des gens qui ont faim",
+          "en": "because there are people who are hungry",
+          "note": "Not «parce que il y a des gens qui a faim»: elision, and a plural verb"
+        },
+        {
+          "fr": "Les fusées sont très chères.",
+          "en": "Rockets are very expensive.",
+          "note": "Not «très cher»: the adjective agrees with «les fusées»"
+        }
+      ]
+    },
+    {
+      "id": "e5",
+      "type": "explain",
+      "title": "Three answers compared: at the target",
+      "body": [
+        "The second answer is about at the target. It has 59 words, and two mistakes. «Les deux documents parlent de l'argent pour la recherche spatiale. Claire Morin, ingénieure, pense que c'est utile, parce que on a inventé des choses qui servent à tout le monde et les chercheurs restent au pays. Par contre, Hugo Tessier, économiste, trouve que c'est trop cher et que cet argent serait plus utile pour autre domaines, comme la santé.»",
+        "The whole task is there. «Les deux documents parlent de» names the subject. Each person has a job, a position and at least one reason, and Hugo's position is the right one. Nothing shows which side the writer prefers.",
+        "The words are plain, but each one does its work. «Des choses qui servent à tout le monde» sums up the satellites and the water systems without copying them. «Par contre» marks the contrast. Nothing here is rare or clever, and nothing needs to be.",
+        "The two mistakes do not hide the meaning. That is what the target looks like in our judgement: complete, clear and mostly correct, not perfect. Our model answers aim at about this level or a little above, but without the mistakes, so that you can reuse their French."
+      ],
+      "examples": [
+        {
+          "fr": "parce qu'on a inventé des choses utiles",
+          "en": "because useful things have been invented",
+          "note": "Not «parce que on»: elision before a vowel"
+        },
+        {
+          "fr": "pour d'autres domaines",
+          "en": "for other fields",
+          "note": "Not «pour autre domaines»: «d'autres» before a plural noun"
+        }
+      ]
+    },
+    {
+      "id": "e6",
+      "type": "explain",
+      "title": "Three answers compared: above the target",
+      "body": [
+        "The third answer is clearly above the target. It has 56 words. «L'intérêt des programmes spatiaux divise les deux spécialistes. Pour l'ingénieure Claire Morin, ils valent leur prix : ils donnent naissance à des innovations dont chacun profite et retiennent les scientifiques de talent. Sans nier ces bienfaits, l'économiste Hugo Tessier regrette que l'on néglige d'autres recherches ; la santé ou le climat mériteraient, selon lui, de passer en premier.»",
+        "What puts it higher? «Divise les deux spécialistes» gives the subject and the disagreement at once. «Dont chacun profite» packs a second idea into the first. «Sans nier ces bienfaits» deals with Hugo's concession in four words. «Regrette que l'on néglige» uses the subjunctive, and there is no mistake.",
+        "You do not need to write like this. Now look at your own text. If it copies, mixes up a view or gives your opinion, work on that first: it changes more than any new word. If the task is done, correct two or three small mistakes and go on."
+      ]
+    },
+    {
+      "id": "c4",
+      "type": "choice",
+      "prompt": "You are helping the writer of the first answer, the one below the target. Which piece of advice would help most?",
+      "options": [
+        "Give Hugo's real position in your own words, and keep your opinion for the second part.",
+        "Replace «il dit que» with a rarer verb each time, but keep the same ideas in the same order.",
+        "Correct the verbs, the elision and the agreement, but keep all the sentences as they are now.",
+        "Add the sums and the names of the two programmes, so that the summary is more precise."
+      ],
+      "answer": 0,
+      "why": "The text presents «l'espace fait rêver» as Hugo's view and says «je suis d'accord avec lui» in a part that must stay neutral, so the task itself is not done. Rarer verbs or correct endings would improve the French, but the summary would still be wrong. More details would make a text that is already too long even longer."
+    },
+    {
+      "id": "m3",
+      "type": "match",
+      "prompt": "Match each group of words with what it shows. They come from the three answers, a little shortened.",
+      "pairs": [
+        {
+          "left": "surveillent les incendies de forêt",
+          "right": "Copied from the document: below the target"
+        },
+        {
+          "left": "Moi, je suis d'accord avec lui.",
+          "right": "An opinion in the wrong part: below the target"
+        },
+        {
+          "left": "des choses qui servent à tout le monde",
+          "right": "A list summed up in plain words: at the target"
+        },
+        {
+          "left": "Par contre, Hugo Tessier trouve que…",
+          "right": "A simple and clear contrast: at the target"
+        },
+        {
+          "left": "Sans nier ces bienfaits",
+          "right": "A concession in four words: above the target"
+        }
+      ]
+    },
+    {
+      "id": "t1",
+      "type": "tip",
+      "title": "The whole task, perhaps on another day",
+      "body": [
+        "The next step is a full task 3, with both parts. Allow 25 minutes to write it: 6 to read and plan, 15 to write, 4 to check. With this task, the whole lesson takes about 80 minutes.",
+        "If you are tired, stop here and come back another day: the page saves your place and your texts. When you return, start from the grid, as you did for the first part."
+      ]
+    },
+    {
+      "id": "w2",
+      "type": "write",
+      "task": 3,
+      "prompt": "Consulter un médecin par écran\n\nDocument 1\nDans son village du nord de l'Ontario, Marianne Roy n'a plus de médecin depuis trois ans. Pour faire renouveler une ordonnance, elle devait conduire deux heures, parfois sous la neige, et perdre une journée de salaire. Aujourd'hui, elle parle à un médecin depuis sa cuisine, pendant sa pause du midi. « Il me pose les mêmes questions qu'au cabinet et, s'il a un doute, il m'envoie à l'hôpital », explique-t-elle. Elle ajoute que sa mère, qui se déplace difficilement, consulte enfin dès les premiers symptômes, au lieu d'attendre que son état s'aggrave.\n\nDocument 2\nMédecin de famille depuis vingt ans, Philippe Aubert a essayé les consultations à distance, puis les a presque abandonnées. « À l'écran, je ne peux ni écouter un cœur ni toucher un ventre douloureux », explique-t-il. L'an dernier, il a failli ne pas voir une maladie grave chez un homme qui se disait seulement fatigué. Il s'inquiète aussi pour ses patients âgés, souvent perdus devant un ordinateur. Pour lui, l'écran peut servir à commenter un résultat, mais un bon diagnostic et une vraie confiance demandent une rencontre.\n\nQue pensez-vous des consultations médicales à distance ?\n\nRédigez un texte de 120 à 180 mots, en deux parties.\nPremière partie : présentez les deux opinions avec vos propres mots (40 à 60 mots).\nDeuxième partie : donnez votre position sur le sujet (80 à 120 mots).",
+      "minWords": 120,
+      "maxWords": 180,
+      "checklist": [
+        "My first part has 40 to 60 words, and my whole text 120 to 180.",
+        "I found both views, although neither document says «je suis pour» or «je suis contre».",
+        "I used at least two of the three ways: climb, turn around, rebuild.",
+        "Nothing in the first part shows which side I prefer.",
+        "My second part has 80 to 120 words and gives my position in its first sentence.",
+        "I give two reasons, and at least one of them has an example."
+      ],
+      "modelAnswer": "Ces deux documents s'intéressent à la médecine à distance. Marianne Roy, qui habite loin d'un cabinet, s'en félicite : elle gagne du temps, et sa mère se fait soigner plus tôt. Philippe Aubert, médecin, est beaucoup plus prudent. Il a peur de se tromper sans examiner le malade, et il craint que les personnes âgées soient laissées de côté.\n\nÀ mon avis, la consultation par écran est une bonne solution, mais elle ne doit pas remplacer le cabinet. D'abord, elle libère des places : si les demandes simples se règlent à distance, les malades qui ont besoin d'un examen sont reçus plus vite. Ensuite, elle protège les plus fragiles. L'hiver dernier, par exemple, ma voisine, qui était enceinte, a parlé à une sage-femme sans passer deux heures dans une salle pleine de gens grippés. Bien sûr, un médecin ne voit pas tout sur un écran, mais il peut toujours proposer un rendez-vous s'il hésite. Il faudrait donc laisser le choix à chaque patient."
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "Les deux documents s'intéressent à la médecine à distance.",
+      "en": "Both documents look at remote medicine."
+    },
+    {
+      "fr": "Elle y voit une source d'innovation.",
+      "en": "She sees a source of innovation in it."
+    },
+    {
+      "fr": "Quant à l'économiste, il juge ces sommes excessives.",
+      "en": "As for the economist, he finds these sums excessive.",
+      "also": [
+        "Quant à l'économiste, il trouve ces sommes excessives."
+      ]
+    },
+    {
+      "fr": "Il en admet les bienfaits, mais il reste réservé.",
+      "en": "He admits its benefits, but he remains cautious."
+    },
+    {
+      "fr": "À ses yeux, d'autres besoins sont plus urgents.",
+      "en": "In his eyes, other needs are more urgent.",
+      "also": [
+        "Selon lui, d'autres besoins sont plus urgents."
+      ]
+    },
+    {
+      "fr": "Le manque de moyens les a contraints à arrêter.",
+      "en": "The lack of money forced them to stop.",
+      "also": [
+        "Le manque de moyens les a obligés à arrêter.",
+        "Le manque de moyens les a forcés à arrêter.",
+        "Le manque d'argent les a contraints à arrêter.",
+        "Le manque d'argent les a obligés à arrêter.",
+        "Le manque d'argent les a forcés à arrêter."
+      ]
+    },
+    {
+      "fr": "Elle s'en félicite, car elle gagne du temps.",
+      "en": "She is glad about it, because she saves time.",
+      "also": [
+        "Elle s'en réjouit, car elle gagne du temps.",
+        "Elle s'en félicite, parce qu'elle gagne du temps."
+      ]
+    },
+    {
+      "fr": "Il craint que les personnes âgées soient laissées de côté.",
+      "en": "He fears that older people may be left out.",
+      "also": [
+        "Il craint que les personnes âgées ne soient laissées de côté.",
+        "Il redoute que les personnes âgées soient laissées de côté.",
+        "Il redoute que les personnes âgées ne soient laissées de côté."
+      ]
+    },
+    {
+      "fr": "Il préférerait soutenir d'autres recherches.",
+      "en": "He would prefer to support other research.",
+      "also": [
+        "Il préfèrerait soutenir d'autres recherches."
+      ]
+    },
+    {
+      "fr": "L'une y voit un progrès, l'autre un gaspillage.",
+      "en": "One sees progress in it, the other a waste."
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "id": "m08-check",
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "k1",
+      "type": "read",
+      "lesson": "m08-l1",
+      "kind": "Article",
+      "text": "Une soirée de conversation\n\nEn octobre, j'ai poussé la porte d'un café de Moncton où des inconnus se réunissent chaque jeudi pour parler français. J'avais préparé trois phrases, que j'ai oubliées dès l'entrée.\n\nPendant vingt minutes, je me suis contentée de sourire. Puis une dame m'a demandé comment on préparait le thé dans mon pays. Comme le sujet me passionnait, j'ai parlé longtemps sans penser à ma grammaire. Quand je me suis arrêtée, toute la table voulait ma recette.\n\nCe soir-là, j'ai compris que je n'avais pas besoin de phrases parfaites : il me fallait surtout quelque chose à raconter. Depuis, j'y retourne toutes les semaines.\n\nSi la timidité vous retient, venez avec un sujet que vous aimez. Les mots suivront !",
+      "question": "Qu'est-ce qui a changé la soirée de l'auteure ?",
+      "options": [
+        "Une question sur un sujet qu'elle aimait",
+        "Les trois phrases qu'elle avait préparées",
+        "Les corrections d'une dame de son pays",
+        "Une recette de thé qu'on lui a donnée"
+      ],
+      "answer": 0,
+      "why": "The turning point is «Puis une dame m'a demandé comment on préparait le thé dans mon pays». She forgot her sentences, nobody corrected her, and it was the others who wanted her recipe."
+    },
+    {
+      "id": "k2",
+      "type": "gap",
+      "lesson": "m08-l1",
+      "prompt": "Set the scene of a story. Write the verb in the right tense.",
+      "sentence": "Au début, nous ne ___ rien aux règles du jeu. (comprendre)",
+      "answers": [
+        "comprenions"
+      ],
+      "why": "«Au début» sets the scene, and a situation that lasted is in the imparfait: «nous ne comprenions rien»."
+    },
+    {
+      "id": "k3",
+      "type": "order",
+      "lesson": "m08-l1",
+      "prompt": "Say what the experience changed. Put the sentence in order.",
+      "words": [
+        "C'est",
+        "grâce à cette rencontre",
+        "que",
+        "j'ai repris",
+        "confiance en moi"
+      ],
+      "en": "It is thanks to this meeting that I regained my self-confidence.",
+      "why": "«C'est… que» puts the spotlight on the cause, «grâce à cette rencontre». Then come the verb and its object."
+    },
+    {
+      "id": "k4",
+      "type": "read",
+      "lesson": "m08-l2",
+      "kind": "Two opinions",
+      "text": "Peut-on venir au bureau avec son chien ?\n\nDocument 1 (Nora, graphiste)\nDepuis un an, je viens au bureau avec mon chien. Il dort sous ma table et ne gêne personne. À la pause, des collègues qui ne se parlaient jamais sortent ensemble le promener. L'ambiance est plus détendue, et je ne m'inquiète plus de le laisser seul toute la journée.\n\nDocument 2 (Luc, conseiller à la clientèle)\nJ'aime les animaux, mais pas au travail. Une de mes collègues est allergique et doit maintenant s'installer seule au fond du couloir. Quand un chien aboie pendant un appel, c'est moi qui m'excuse auprès du client. On devrait demander l'avis de toute l'équipe avant d'accepter un animal, car certains n'osent pas se plaindre.",
+      "question": "Quel résumé présente les deux opinions de façon juste et neutre ?",
+      "options": [
+        "Nora trouve que son chien rapproche les collègues ; Luc estime que les animaux gênent une partie de l'équipe.",
+        "Nora défend avec raison la présence des chiens ; Luc, lui, exagère les difficultés qu'elle entraîne.",
+        "Nora et Luc acceptent tous deux les chiens au bureau, pourvu que les clients n'entendent aucun bruit.",
+        "Nora vient avec son chien pour éviter une dépense ; Luc déteste les animaux et refuse d'en voir."
+      ],
+      "answer": 0,
+      "why": "It reports one idea from each side with neutral verbs, «trouve» and «estime». «Avec raison» and «exagère» judge the authors. Luc is against dogs at work, and he says «j'aime les animaux»."
+    },
+    {
+      "id": "k5",
+      "type": "gap",
+      "lesson": "m08-l2",
+      "prompt": "Report a positive opinion. Complete the sentence with one word.",
+      "sentence": "Amélie se réjouit ___ cette nouvelle ambiance dans l'équipe.",
+      "answers": [
+        "de"
+      ],
+      "why": "The verb is «se réjouir de»: to be pleased about something."
+    },
+    {
+      "id": "k6",
+      "type": "match",
+      "lesson": "m08-l2",
+      "prompt": "Match what each person says with a fair report in new words.",
+      "pairs": [
+        {
+          "left": "C'est beaucoup trop cher pour nous.",
+          "right": "Il juge le prix excessif."
+        },
+        {
+          "left": "J'ai peur que l'école du village ferme.",
+          "right": "Il craint la fermeture d'un établissement."
+        },
+        {
+          "left": "Enfin un parc à deux pas de chez moi !",
+          "right": "Il se réjouit d'un nouvel espace vert."
+        },
+        {
+          "left": "Je passe des heures dans les bouchons.",
+          "right": "Il se plaint de la durée de ses trajets."
+        }
+      ]
+    },
+    {
+      "id": "k7",
+      "type": "choice",
+      "lesson": "m08-l3",
+      "prompt": "Your reason is «Un musée gratuit attire des gens qui n'y vont jamais.» Which example supports it?",
+      "options": [
+        "Mes voisins, par exemple, y sont entrés pour la première fois lors d'un dimanche gratuit.",
+        "Dans ma ville, par exemple, le musée a changé de directeur et de nom l'année dernière.",
+        "Moi, par exemple, je préfère le cinéma, car je trouve les films beaucoup plus vivants.",
+        "Par exemple, il est plus agréable d'entrer gratuitement que de payer un billet à l'entrée."
+      ],
+      "answer": 0,
+      "why": "It shows who, what and the result: people who entered «pour la première fois» because the day was free. The others change the topic or stay general."
+    },
+    {
+      "id": "k8",
+      "type": "gap",
+      "lesson": "m08-l3",
+      "prompt": "Add a condition to your position. Write the verb in the right form.",
+      "sentence": "J'accepterais cette règle, à condition que chacun ___ donner son avis. (pouvoir)",
+      "answers": [
+        "puisse"
+      ],
+      "why": "«À condition que» takes the subjunctive. The subjunctive of «pouvoir» with «chacun» is «puisse»."
+    },
+    {
+      "id": "k9",
+      "type": "choice",
+      "lesson": "m08-l3",
+      "prompt": "You want shops to stop giving out plastic bags. Which ending brings the sentence back to your view?",
+      "context": "Certes, les sacs en papier coûtent plus cher ; …",
+      "options": [
+        "toutefois, ils polluent beaucoup moins.",
+        "de plus, ils se déchirent sous la pluie.",
+        "il faudrait donc garder le plastique.",
+        "c'est pourquoi personne n'en voudrait."
+      ],
+      "answer": 0,
+      "why": "«Certes» grants a point to the other side, and «toutefois» answers it with an advantage of paper bags. The others add arguments for plastic."
+    },
+    {
+      "id": "k10",
+      "type": "choice",
+      "lesson": "m08-l4",
+      "prompt": "You follow our suggested budget: 10 minutes for task 1, 20 for task 2, 25 for task 3 and 5 spare. After 12 minutes, you are still improving the last line of task 1. What do you do?",
+      "options": [
+        "Leave it as it is and start the plan of task 2",
+        "Take the time you need from the documents of task 3",
+        "Start the message again, with a better plan this time",
+        "Skip task 2 and go straight to the two documents"
+      ],
+      "answer": 0,
+      "why": "The message is complete, and the two minutes you lost fit inside the five spare ones. Improving one line is worth less than time for two longer texts."
+    },
+    {
+      "id": "k11",
+      "type": "gap",
+      "lesson": "m08-l4",
+      "prompt": "Check the agreement. Write the past participle.",
+      "sentence": "La semaine que nous avons ___ à la montagne m'a fait du bien. (passer)",
+      "answers": [
+        "passée"
+      ],
+      "why": "With «avoir», the participle agrees with a direct object placed before it. «Que» stands for «la semaine», feminine singular: «passée»."
+    },
+    {
+      "id": "k12",
+      "type": "choice",
+      "lesson": "m08-l4",
+      "prompt": "You check this draft of task 3. What must you repair first?",
+      "context": "Les deux documents portent sur les voyages en avion. Selon Alice, ils ouvrent l'esprit.\n\nPour ma part, je pense qu'il faudrait voyager moins souvent, mais plus longtemps. D'abord, un long séjour permet de mieux connaître un pays…",
+      "options": [
+        "The first part leaves out the second document",
+        "The first part should say which side you prefer",
+        "The second part gives your position too early",
+        "The two parts should form a single paragraph"
+      ],
+      "answer": 0,
+      "why": "Only Alice's opinion is reported, with «selon Alice». The first part must sum up both documents. Your position belongs where it is, at the start of the second part."
+    }
+  ],
+  "phrases": []
+}

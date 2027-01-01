@@ -1,0 +1,300 @@
+{
+  "id": "m09-check",
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "k1",
+      "type": "listen",
+      "lesson": "m09-l1",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Samir Haddad, vous dirigez une équipe qui restaure de vieux films. Comment ces films arrivent-ils jusqu'à vous ?"
+        },
+        {
+          "voice": "M",
+          "text": "Souvent par hasard. Une famille vide un grenier, trouve des bobines et nous appelle."
+        },
+        {
+          "voice": "F",
+          "text": "Et qu'est-ce qui vous prend le plus de temps ?"
+        },
+        {
+          "voice": "M",
+          "text": "On croit que c'est le nettoyage, mais il ne dure que quelques jours. Ce qui prend des mois, c'est l'enquête : qui a tourné ces images, où, à quelle date ?"
+        },
+        {
+          "voice": "F",
+          "text": "Vous préférez donc les films célèbres ?"
+        },
+        {
+          "voice": "M",
+          "text": "Au contraire. Ce sont les films de famille qui me passionnent."
+        }
+      ],
+      "question": "Qu'est-ce qui demande le plus de temps à l'équipe ?",
+      "options": [
+        "Trouver l'origine des images.",
+        "Nettoyer les vieilles bobines.",
+        "Chercher des films dans les greniers.",
+        "Contacter les familles célèbres."
+      ],
+      "answer": 0,
+      "why": "The signpost is «qu'est-ce qui vous prend le plus de temps ?». After the common belief («On croit que c'est le nettoyage»), he gives the real answer: «l'enquête» into who, where and when."
+    },
+    {
+      "id": "k2",
+      "type": "listen",
+      "lesson": "m09-l1",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Vincent Roy, vous avez vécu un an sans téléphone. Vous conseillez donc à nos auditeurs de jeter le leur ?"
+        },
+        {
+          "voice": "M",
+          "text": "Je n'irais pas jusque-là ! J'ai raté des rendez-vous, et ma mère était furieuse. Mais j'ai compris une chose : avant, je le sortais dès que je m'ennuyais."
+        },
+        {
+          "voice": "F",
+          "text": "Et depuis que vous en avez racheté un ?"
+        },
+        {
+          "voice": "M",
+          "text": "Le soir et le dimanche, il reste dans un tiroir. Le reste du temps, je m'en sers comme tout le monde."
+        }
+      ],
+      "question": "Que fait Vincent aujourd'hui ?",
+      "options": [
+        "Il se sert du téléphone à certains moments.",
+        "Il vit toujours sans téléphone.",
+        "Il sort son téléphone dès qu'il s'ennuie.",
+        "Il conseille à tous de jeter leur téléphone."
+      ],
+      "answer": 0,
+      "why": "The last signpost, «depuis que vous en avez racheté un», opens the present: evenings and Sundays without it, normal use the rest of the time. «Je n'irais pas jusque-là» rejects the advice to throw phones away."
+    },
+    {
+      "id": "k3",
+      "type": "gap",
+      "lesson": "m09-l1",
+      "prompt": "Complete the interviewer's question with one word.",
+      "sentence": "Qu'est-ce ___ vous a surprise à votre arrivée au Canada ?",
+      "answers": [
+        "qui"
+      ],
+      "why": "«Qu'est-ce qui» is used when “what” is the subject of the verb: something surprised her. With «que», another subject would follow, as in «qu'est-ce que vous avez vu ?»."
+    },
+    {
+      "id": "k4",
+      "type": "listen",
+      "lesson": "m09-l2",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Des trottinettes électriques en libre-service, dans notre ville ? J'en ai essayé une en voyage, et j'avoue que c'est amusant. Pour les petits trajets, on gagne du temps, je ne le nie pas. Seulement, ici, la moitié des trottoirs sont en mauvais état, et l'hiver dure cinq mois. J'imagine déjà ces appareils abandonnés dans la neige ! Si la ville a de l'argent à dépenser, qu'elle commence par les trottoirs. Les jouets, on verra plus tard."
+        }
+      ],
+      "question": "Quelle est la position de cette femme sur les trottinettes ?",
+      "options": [
+        "Elle s'oppose au projet pour le moment.",
+        "Elle soutient le projet, qui fait gagner du temps.",
+        "Elle hésite, car elle n'en a jamais essayé.",
+        "Elle soutient le projet, sauf en hiver."
+      ],
+      "answer": 0,
+      "why": "«J'avoue que» and «je ne le nie pas» are concessions. After «seulement», she lists her objections, and she closes with other priorities: «qu'elle commence par les trottoirs»."
+    },
+    {
+      "id": "k5",
+      "type": "match",
+      "lesson": "m09-l2",
+      "prompt": "Match each sentence to the position it shows.",
+      "pairs": [
+        {
+          "left": "Je n'ai rien à redire à ce projet.",
+          "right": "agrees fully"
+        },
+        {
+          "left": "Oui, mais seulement le samedi.",
+          "right": "agrees, with a limit"
+        },
+        {
+          "left": "Un jour je dis oui, le lendemain je dis non.",
+          "right": "is undecided"
+        },
+        {
+          "left": "Cet argument ne tient pas debout.",
+          "right": "rejects the idea"
+        },
+        {
+          "left": "J'étais contre, mais plus maintenant.",
+          "right": "has changed sides"
+        }
+      ]
+    },
+    {
+      "id": "k6",
+      "type": "order",
+      "lesson": "m09-l2",
+      "prompt": "Build a firm answer.",
+      "words": [
+        "Vous",
+        "avez beau",
+        "insister",
+        "je ne changerai",
+        "pas d'avis"
+      ],
+      "en": "However much you insist, I won't change my mind.",
+      "why": "«Avoir beau» + infinitive grants that the other person insists. The speaker's position comes second: «je ne changerai pas d'avis»."
+    },
+    {
+      "id": "k7",
+      "type": "listen",
+      "lesson": "m09-l3",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Alors, ton entretien d'embauche ?"
+        },
+        {
+          "voice": "F",
+          "text": "Il devait durer une heure. Au bout de dix minutes, la directrice a regardé sa montre et m'a remerciée d'être venue."
+        },
+        {
+          "voice": "M",
+          "text": "C'est peut-être bon signe !"
+        },
+        {
+          "voice": "F",
+          "text": "Elle n'a même pas pris mon numéro de téléphone."
+        },
+        {
+          "voice": "M",
+          "text": "Ah… Et les bureaux, ils sont beaux, au moins ?"
+        },
+        {
+          "voice": "F",
+          "text": "Très beaux. J'en garderai un excellent souvenir. Bon, tu me passes l'ordinateur ? Il y a une autre offre qui se termine ce soir."
+        }
+      ],
+      "question": "Que pense la femme de son entretien ?",
+      "options": [
+        "Elle n'obtiendra pas le poste.",
+        "Elle a de bonnes chances d'avoir le poste.",
+        "Elle va refuser le poste.",
+        "Elle aura un deuxième entretien."
+      ],
+      "answer": 0,
+      "why": "Ten minutes instead of an hour and «même pas pris mon numéro» are bad signs. «J'en garderai un excellent souvenir» suggests that she won't return, and she is already looking at «une autre offre»."
+    },
+    {
+      "id": "k8",
+      "type": "listen",
+      "lesson": "m09-l3",
+      "script": [
+        {
+          "voice": "M",
+          "text": "On nous avait promis une piscine pour le mois de juin. Nous sommes en septembre, et je reviens du chantier. J'y ai trouvé un grand trou, deux pelles et un chat qui dormait. Aucun ouvrier. À l'hôtel de ville, on m'assure que les travaux avancent à un bon rythme et que les enfants pourront bientôt se baigner. Avec la pluie annoncée cette semaine, c'est bien possible : le trou devrait se remplir tout seul."
+        }
+      ],
+      "question": "Que laisse entendre le journaliste ?",
+      "options": [
+        "Les travaux n'avancent presque pas.",
+        "La piscine ouvrira dans peu de temps.",
+        "La pluie a abîmé le chantier.",
+        "Les ouvriers travaillent trop vite."
+      ],
+      "answer": 0,
+      "why": "The official words, «à un bon rythme», clash with what he saw: «un grand trou» and «aucun ouvrier», three months late. The joke about the rain filling the hole is ironic."
+    },
+    {
+      "id": "k9",
+      "type": "dictation",
+      "lesson": "m09-l3",
+      "prompt": "Listen for the disappointment, then write the sentence.",
+      "text": "Il n'a même pas pris la peine de répondre.",
+      "en": "He didn't even bother to answer."
+    },
+    {
+      "id": "k10",
+      "type": "listen",
+      "lesson": "m09-l4",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Simon, est-ce que ta blonde est avec toi ? Je n'arrive pas à la joindre."
+        },
+        {
+          "voice": "M",
+          "text": "Non, elle est partie magasiner avec sa mère, et elle a oublié son cellulaire. C'est urgent ?"
+        },
+        {
+          "voice": "F",
+          "text": "Un peu. On devait souper ensemble demain, elle et moi, mais ma gardienne est malade. J'aimerais mieux dîner avec elle, pendant que les enfants sont à l'école."
+        },
+        {
+          "voice": "M",
+          "text": "Ça devrait marcher, elle est en congé. Je lui en parle tantôt, quand elle rentre."
+        },
+        {
+          "voice": "F",
+          "text": "Parfait. Dis-lui que je passerai la prendre en char."
+        }
+      ],
+      "question": "Que veut changer la femme ?",
+      "options": [
+        "Le moment du repas : midi, et non le soir.",
+        "Le moment du repas : le soir, et non midi.",
+        "Le jour du repas : samedi, et non demain.",
+        "Le lieu du repas : chez elle, et non en ville."
+      ],
+      "answer": 0,
+      "why": "In Québec, «souper» is the evening meal and «dîner» the midday one. «Pendant que les enfants sont à l'école» confirms daytime. The day stays the same: «demain»."
+    },
+    {
+      "id": "k11",
+      "type": "match",
+      "lesson": "m09-l4",
+      "prompt": "Match each word to its meaning. One is from Belgium and Switzerland, the others from Québec.",
+      "pairs": [
+        {
+          "left": "nonante",
+          "right": "quatre-vingt-dix"
+        },
+        {
+          "left": "présentement",
+          "right": "en ce moment"
+        },
+        {
+          "left": "frette",
+          "right": "très froid"
+        },
+        {
+          "left": "dispendieux",
+          "right": "cher"
+        },
+        {
+          "left": "pantoute",
+          "right": "pas du tout"
+        }
+      ]
+    },
+    {
+      "id": "k12",
+      "type": "choice",
+      "lesson": "m09-l4",
+      "prompt": "Your friend in Québec leaves you this message. Where is she, and when will she call?",
+      "options": [
+        "At a corner store; she will call again later today.",
+        "At a repair shop; she will call again later today.",
+        "At a corner store; she will call again next week.",
+        "At a repair shop; she has already called today."
+      ],
+      "answer": 0,
+      "why": "In Québec, «un dépanneur» is a corner store, not a person who repairs things, as in France. «Présentement» means at the moment. With the present «je te rappelle», «tantôt» is still to come, on the same day.",
+      "context": "Présentement, je suis au dépanneur. Je te rappelle tantôt."
+    }
+  ],
+  "phrases": []
+}

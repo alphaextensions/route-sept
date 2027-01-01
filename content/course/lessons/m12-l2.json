@@ -1,0 +1,440 @@
+{
+  "id": "m12-l2",
+  "minutes": 50,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "Writing: a fast start and a firm stop",
+      "body": [
+        "You have 60 minutes for three tasks, done in order: 1, 2, 3. Start from the budget in module 8: about 10 minutes for the message, 20 for the article, 25 for the two opinions, and 5 to spare. It is our advice, not an exam rule: if you have found a split that suits you better, keep it.",
+        "Use the first minute or two of each task to answer three questions. Who reads this, «tu» or «vous»? What does the task ask for? List the points in a few words. What is my first line? Take it from a small stock that you know well.",
+        "Keep the last two or three minutes of each task to add a missing point and check your agreements. Then stop. If you polish the message for ten more minutes, you take them from the task that needs them most."
+      ],
+      "examples": [
+        {
+          "fr": "Je t'écris pour te donner de mes nouvelles.",
+          "en": "I'm writing to tell you how I'm doing.",
+          "note": "task 1"
+        },
+        {
+          "fr": "Le mois dernier, j'ai vécu une expérience étonnante.",
+          "en": "Last month, I had a surprising experience.",
+          "note": "task 2"
+        },
+        {
+          "fr": "Les deux auteurs ne voient pas les choses de la même façon.",
+          "en": "The two authors don't see things the same way.",
+          "note": "task 3"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Your stock of first lines. Match each sentence to the text it belongs in.",
+      "pairs": [
+        {
+          "left": "Je t'écris pour t'inviter à mon anniversaire.",
+          "right": "Message à un ami"
+        },
+        {
+          "left": "Madame, Monsieur, je vous écris au sujet de ma facture.",
+          "right": "Message à un service"
+        },
+        {
+          "left": "L'été dernier, j'ai passé une semaine sans voiture.",
+          "right": "Récit d'une expérience"
+        },
+        {
+          "left": "Le premier auteur défend cette idée ; le second la rejette.",
+          "right": "Résumé de deux opinions"
+        },
+        {
+          "left": "Pour ma part, je rejoins plutôt le second auteur.",
+          "right": "Prise de position"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "Task 3 in writing: two documents about cars in the city centre. Which first sentence starts the work at once?",
+      "options": [
+        "Les deux auteurs s'opposent sur la place de la voiture en ville.",
+        "Depuis toujours, les êtres humains ont besoin de se déplacer.",
+        "Je vais vous parler d'un sujet très important et très actuel.",
+        "Bonjour, je m'appelle Paul et j'habite au centre-ville d'Ottawa."
+      ],
+      "answer": 0,
+      "why": "«Les deux auteurs s'opposent sur…» names the topic and the disagreement in one line. The others use up words without saying anything about the documents."
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Contrast the two opinions in a single sentence. The missing word starts with t.",
+      "sentence": "Le premier auteur soutient la mesure, ___ que le second y est opposé.",
+      "answers": [
+        "tandis"
+      ],
+      "why": "«Tandis que» sets two facts side by side to contrast them, like «alors que». Both take the indicative: «le second y est opposé»."
+    },
+    {
+      "id": "l1",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Avec mes étudiants, la première tâche se fait en dix minutes, montre en main. Un message simple, complet, correct, et on passe à la suite."
+        },
+        {
+          "voice": "F",
+          "text": "Vous leur apprenez à bâcler. Un premier texte soigné donne confiance pour les deux autres."
+        },
+        {
+          "voice": "M",
+          "text": "Je veux bien, mais cette confiance coûte cher. L'an dernier, une candidate m'a remis un message superbe, et une troisième tâche arrêtée au milieu d'une phrase. Elle avait résumé les deux opinions. La sienne, on ne la connaîtra jamais."
+        },
+        {
+          "voice": "F",
+          "text": "Un cas ne fait pas une règle. Moi, je vois surtout des gens pressés qui oublient la moitié de la consigne. Ils invitent leur ami, et ils ne lui disent pas comment venir."
+        },
+        {
+          "voice": "M",
+          "text": "C'est bien pourquoi mes dix minutes commencent par une liste : qu'est-ce qu'on me demande, point par point ? Ce que je supprime, ce n'est pas la réflexion, c'est la troisième relecture."
+        },
+        {
+          "voice": "F",
+          "text": "Dans ce cas, nous ne sommes pas si loin l'un de l'autre. Je vous emprunte la liste. Mais gardez-leur du temps pour les accords."
+        },
+        {
+          "voice": "M",
+          "text": "Deux minutes. Pas cinq."
+        }
+      ],
+      "question": "Pourquoi la femme se rapproche-t-elle de l'avis de l'homme ?",
+      "options": [
+        "Elle comprend qu'il fait réfléchir avant d'écrire.",
+        "Elle admet qu'un beau message donne confiance.",
+        "Elle accepte qu'on ne corrige plus les accords.",
+        "Elle pense que la troisième tâche compte davantage."
+      ],
+      "answer": 0,
+      "why": "She feared that speed makes people forget «la moitié de la consigne». His ten minutes start with «une liste», so what he cuts is not «la réflexion». After that she says «nous ne sommes pas si loin». The idea that a careful text gives confidence was hers from the start, and she still asks for time «pour les accords»."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "Two minutes left in task 3, and your text has no ending. Which sentence closes it?",
+      "options": [
+        "C'est pourquoi je suis favorable à cette mesure, si elle reste progressive.",
+        "Il existe d'autres arguments, mais je n'ai pas eu le temps de les écrire.",
+        "Ensuite, le premier auteur donne un autre exemple sur les commerçants.",
+        "Dans l'attente de votre réponse, je vous prie d'agréer mes salutations distinguées."
+      ],
+      "answer": 0,
+      "why": "«C'est pourquoi» draws a conclusion and «je suis favorable» restates your position. «Je n'ai pas eu le temps de les écrire» apologizes instead of concluding, «ensuite» opens a new point, and «Dans l'attente de votre réponse» closes a formal letter, not an opinion."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "Speaking: your first ten seconds, and the interruption",
+      "body": [
+        "Tasks 1 and 3 have no preparation, so your opening has to be a habit. In task 1, answer with a fact and add a detail straight away. In task 3, take the question up in your own words, give your position, and announce two reasons.",
+        "In task 2 you have two minutes to prepare. Choose question topics, one word each, not full sentences: price, times, place, length, conditions, problems. Six words give you six questions, and your eyes stay free for the examiner.",
+        "Can you write those six words down? The rules on paper and on taking notes differ from one test centre to another, so ask yours when you book. Until you have its answer, practise both ways: with the words on paper, and with the words in your head, always in the same order.",
+        "The examiner may cut in during task 3. Use the three moves you learned: answer, support, return. Keep the label of your point in mind, and you will find your place again.",
+        "Decide how you will end before you begin. When you feel time running out, leave out the extra example and go to your closing sentence. A short answer with an ending is easier to follow than a long one that stops in the middle."
+      ],
+      "examples": [
+        {
+          "fr": "Je travaille dans une clinique, plus précisément à l'accueil.",
+          "en": "I work in a clinic, at the front desk to be precise.",
+          "note": "task 1: fact and detail"
+        },
+        {
+          "fr": "J'aurais quelques questions à vous poser.",
+          "en": "I have a few questions to ask you.",
+          "note": "task 2: opening"
+        },
+        {
+          "fr": "J'y suis plutôt favorable, et cela pour deux raisons.",
+          "en": "I'm rather in favour, for two reasons.",
+          "note": "task 3: position and plan"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "Task 2, two minutes of preparation. You want to rent a plot in a community garden. Which plan will help you most?",
+      "options": [
+        "prix ? outils ? horaires ? eau ? durée ? règles ?",
+        "Bonjour, je voudrais savoir combien coûte la location.",
+        "J'aime jardiner depuis mon enfance, surtout les tomates.",
+        "jardin : grand, ensoleillé, fleuri, calme, près du parc"
+      ],
+      "answer": 0,
+      "why": "One word per question, such as «horaires ?», gives you six questions in a few seconds. A full sentence gives you only one, and the plans with «J'aime jardiner» and «ensoleillé» contain nothing to ask."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Put the words in order to make a polite request for task 2.",
+      "words": [
+        "Pourriez-vous",
+        "me dire",
+        "à qui",
+        "je dois",
+        "m'adresser pour réserver"
+      ],
+      "en": "Could you tell me who I should contact to book?",
+      "why": "After «pourriez-vous me dire», the question inside keeps the normal order: «à qui je dois», not «à qui dois-je». «S'adresser à» explains the «à»."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "Announce your second reason in task 3.",
+      "sentence": "D'une part, cette mesure coûte peu ; d'autre ___, elle est facile à appliquer.",
+      "answers": [
+        "part"
+      ],
+      "why": "«D'une part… d'autre part…» presents two reasons as a pair. Learn it as one block, so the listener knows that a second reason is coming."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Type this closing sentence, then say it aloud twice.",
+      "text": "Pour conclure, cette mesure me semble à la fois juste et utile.",
+      "en": "To conclude, this measure seems both fair and useful to me."
+    },
+    {
+      "id": "t1",
+      "type": "tip",
+      "title": "Now against the clock",
+      "body": [
+        "Three tasks follow. Set a timer of 10 minutes for the message, which is our budget. In the two speaking tasks the page asks the questions and runs the clock: about two minutes for the interview, about four and a half for the opinion, as in the exam. Start each answer within a few seconds.",
+        "Here the examiner's next question comes when the seconds of your answer run out. In the exam it can come at any moment, even in the middle of a sentence. Stop there and answer. The questions of task 3 are written to work whichever side you take.",
+        "Then compare with the sample. Ask three questions: did I start at once, did I answer each question before going back to my point, and did I reach my last sentence? If not, do the same task again in a few days, with other examples."
+      ]
+    },
+    {
+      "id": "w1",
+      "type": "write",
+      "task": 1,
+      "prompt": "Vous partez trois semaines en voyage. Vous écrivez à votre voisin Théo, avec qui vous vous entendez bien. Vous lui dites où vous allez et pourquoi, vous lui demandez de s'occuper de votre logement et vous lui expliquez ce qu'il y a à faire.",
+      "minWords": 60,
+      "maxWords": 120,
+      "checklist": [
+        "I said where I am going and why",
+        "I asked for help politely",
+        "I explained at least two precise things to do",
+        "I used «tu» from start to finish",
+        "I stopped at 10 minutes, with two of them for checking"
+      ],
+      "modelAnswer": "Salut Théo,\n\nJe pars le 3 juin pour trois semaines : ma sœur se marie à Halifax, et j'en profite pour voyager avec mes parents, que je n'ai pas vus depuis deux ans.\n\nEst-ce que tu pourrais passer chez moi deux fois par semaine ? Il faudrait arroser les plantes du salon, vider la boîte aux lettres et ouvrir les fenêtres dix minutes. Fais attention au grand cactus, près de la porte : lui, il ne veut presque pas d'eau !\n\nJe peux t'apporter la clé vendredi soir. À mon retour, c'est moi qui cuisine.\n\nMerci d'avance, tu me rends un grand service.\n\nÀ bientôt,\nSamira"
+    },
+    {
+      "id": "s1",
+      "type": "speak",
+      "task": 1,
+      "prompt": "Tâche 1. Entretien dirigé, sans préparation. Répondez à mes six questions.",
+      "prepSeconds": 0,
+      "seconds": 120,
+      "ideas": [
+        "Answer in the first sentence, add one detail, then stop",
+        "First job: where, when, and one thing you had to do",
+        "What it taught you: one lesson, with the moment you learned it",
+        "A surprise: one scene, in the past",
+        "After the exam: a plan, with its reason"
+      ],
+      "checklist": [
+        "I began each answer within about three seconds.",
+        "My first sentence answered the question that was asked.",
+        "I added a detail to each fact.",
+        "When the examiner cut in, I answered the new question at once.",
+        "Language: I used a past tense, the conditional and a form for the future.",
+        "Language: I sounded as if I were talking, not reciting."
+      ],
+      "modelAnswer": "1. Bonjour. Je m'appelle Daniel Osei, j'ai quarante ans et je vis à Edmonton avec ma femme et notre fils. Je travaille dans un entrepôt, où je prépare les commandes.\n\n2. À seize ans, je tenais la caisse dans la boutique de mon oncle, le samedi. Avant de rentrer, je devais compter chaque pièce devant lui.\n\n3. À vérifier sans avoir honte. Un jour, il manquait vingt dollars, et l'erreur venait de moi. Depuis, je relis toujours deux fois.\n\n4. Le silence, le premier matin d'hiver. La neige avait tout recouvert, et on n'entendait plus une seule voiture. Je suis resté longtemps à la fenêtre.\n\n5. Je l'emmènerais au bord de la rivière, très tôt. Nous prendrions un café, puis il ferait du vélo avec mon fils, qui adore les visiteurs.\n\n6. J'aimerais reprendre mon métier d'opticien, et la formation se donne en français. J'ai déjà rencontré une conseillère, qui m'a expliqué les étapes.",
+      "questions": [
+        {
+          "text": "Bonjour. Dites-moi d'abord qui vous êtes et ce qui occupe vos journées.",
+          "seconds": 15
+        },
+        {
+          "text": "Quel a été votre premier emploi, ou votre première responsabilité ?",
+          "seconds": 15
+        },
+        {
+          "text": "Je vous arrête : qu'est-ce que cette expérience vous a appris ?",
+          "seconds": 15
+        },
+        {
+          "text": "Et dans la ville où vous vivez, qu'est-ce qui vous a le plus surpris ?",
+          "seconds": 15
+        },
+        {
+          "text": "Si un ami venait vous voir une seule journée, où l'emmèneriez-vous ?",
+          "seconds": 15
+        },
+        {
+          "text": "Pour finir : une fois l'examen passé, que ferez-vous de votre français ?",
+          "seconds": 15
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "type": "speak",
+      "task": 3,
+      "prompt": "Tâche 3. Sans préparation. Donnez votre point de vue et défendez-le. Je vous interromps plusieurs fois.",
+      "prepSeconds": 0,
+      "seconds": 270,
+      "ideas": [
+        "Position: yes, no, or yes on some conditions, and two reasons",
+        "First reason with one example from your own work or studies",
+        "The boss: say yes or no first, then what changes",
+        "The mistake: what you do, in what order, and why",
+        "The other side: a negative question, so «si» or «non», then one point",
+        "Yourself: short and honest; then a conclusion in new words"
+      ],
+      "checklist": [
+        "I gave my position and announced two reasons in the first few sentences.",
+        "My first words answered each interruption.",
+        "I answered the negative question with «si» or «non», not «oui».",
+        "I came back to one of my reasons at least twice.",
+        "I reached a finished conclusion before the time ran out.",
+        "Language: I used the conditional or the subjunctive at least twice."
+      ],
+      "modelAnswer": "1. Oui, je crois que c'est possible, et cela pour deux raisons. La première, c'est le temps. On passe parfois plus d'heures avec ses collègues qu'avec sa propre famille, et on les voit dans les bons jours comme dans les mauvais. L'hiver dernier, quand ma mère a été opérée, une collègue a pris mes heures du samedi sans que je le lui demande. Ce n'était pas dans son contrat. La deuxième raison, c'est qu'un travail difficile crée des souvenirs communs. Bien sûr, tous les collègues ne deviennent pas des amis. Sur une trentaine de personnes, moi, j'en compte deux. Mais ces deux-là, je pourrais les appeler au milieu de la nuit.\n\n2. Non, là, c'est plus délicat. Un supérieur décide de mes horaires et de mon salaire. Si nous sommes amis, les autres se demandent pourquoi j'ai obtenu mes vacances en juillet, et moi, je n'ose plus lui dire que je ne suis pas d'accord. On peut se respecter, rire et même manger ensemble. Seulement, pour une vraie amitié, il vaut mieux attendre que l'un des deux change de poste. J'en reviens donc à mon idée : entre collègues, ce problème est beaucoup plus rare.\n\n3. Je vais le voir, seul, le jour même. Je lui dis ce que j'ai remarqué, et je lui laisse une journée pour en parler lui-même à la direction. Si l'erreur peut blesser quelqu'un, je n'attends pas : je préviens tout de suite, et je le lui annonce en face. Est-ce que c'est trahir un ami ? Je ne crois pas. Un ami qui me demanderait de me taire me mettrait en danger, moi aussi. Et cela rejoint ma première raison : c'est dans les mauvais jours qu'on voit si une amitié est solide.\n\n4. Si, en partie. Vous pensez sans doute aux disputes, et c'est arrivé dans mon équipe. Deux collègues se sont fâchées pour une histoire de voiture, et pendant un mois, il a fallu que nous transmettions leurs messages. C'était épuisant. Je comprends donc qu'on préfère garder ses distances. Mais si on évite tous les liens pour éviter toutes les disputes, on passe ses journées avec des inconnus. Moi, je préfère prendre ce risque.\n\n5. Oui, un seul, depuis quinze ans. Nous lavions la vaisselle dans le même restaurant, et aujourd'hui, nos enfants jouent ensemble.\n\n6. Qu'on peut trouver de vrais amis au travail, à condition de ne pas en chercher partout et de rester honnête avec eux. Un collègue, on ne le choisit pas ; un ami, si.",
+      "questions": [
+        {
+          "text": "Selon vous, peut-on être vraiment ami avec ses collègues de travail ?",
+          "seconds": 60
+        },
+        {
+          "text": "Je vous interromps : et avec son supérieur, est-ce la même chose ?",
+          "seconds": 45
+        },
+        {
+          "text": "Prenons un cas précis. Un collègue dont vous êtes proche fait une erreur grave, et personne d'autre ne le sait. Que faites-vous ?",
+          "seconds": 45
+        },
+        {
+          "text": "Ceux qui ne pensent pas comme vous n'ont-ils pas un peu raison, eux aussi ?",
+          "seconds": 45
+        },
+        {
+          "text": "Et vous, avez-vous gardé des amis d'un ancien emploi, ou de vos études ?",
+          "seconds": 22
+        },
+        {
+          "text": "Nous arrivons à la fin. Que dois-je retenir de votre position ?",
+          "seconds": 23
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "Je t'écris pour te donner de mes nouvelles.",
+      "en": "I'm writing to tell you how I'm doing.",
+      "also": [
+        "Je vous écris pour vous donner de mes nouvelles."
+      ]
+    },
+    {
+      "fr": "Les deux auteurs s'opposent sur cette question.",
+      "en": "The two authors disagree on this question.",
+      "also": [
+        "Les deux auteurs ne sont pas d'accord sur cette question.",
+        "Les deux auteures s'opposent sur cette question."
+      ]
+    },
+    {
+      "fr": "Le premier défend cette idée, alors que le second la rejette.",
+      "en": "The first defends this idea, whereas the second rejects it.",
+      "also": [
+        "Le premier défend cette idée, tandis que le second la rejette.",
+        "Le premier défend cette idée, alors que le deuxième la rejette.",
+        "Le premier défend cette idée, tandis que le deuxième la rejette."
+      ]
+    },
+    {
+      "fr": "Pour ma part, je rejoins plutôt le second auteur.",
+      "en": "For my part, I tend to agree with the second author.",
+      "also": [
+        "Pour ma part, je rejoins plutôt le deuxième auteur.",
+        "Pour ma part, je suis plutôt d'accord avec le second auteur.",
+        "Pour ma part, je suis plutôt d'accord avec le deuxième auteur."
+      ]
+    },
+    {
+      "fr": "J'aurais quelques questions à vous poser.",
+      "en": "I have a few questions to ask you.",
+      "also": [
+        "J'ai quelques questions à vous poser.",
+        "J'aurais quelques questions à te poser.",
+        "J'ai quelques questions à te poser."
+      ]
+    },
+    {
+      "fr": "Pourriez-vous me dire à qui je dois m'adresser ?",
+      "en": "Could you tell me who I should contact?",
+      "also": [
+        "Pourriez-vous me dire à qui m'adresser ?",
+        "Est-ce que vous pourriez me dire à qui je dois m'adresser ?",
+        "Vous pourriez me dire à qui je dois m'adresser ?",
+        "Pourrais-tu me dire à qui je dois m'adresser ?"
+      ]
+    },
+    {
+      "fr": "J'y suis plutôt favorable, et cela pour deux raisons.",
+      "en": "I'm rather in favour, for two reasons.",
+      "also": [
+        "J'y suis plutôt favorable, pour deux raisons.",
+        "J'y suis plutôt favorable, et ce, pour deux raisons.",
+        "Je suis plutôt pour, et cela pour deux raisons."
+      ]
+    },
+    {
+      "fr": "D'une part, c'est utile ; d'autre part, c'est juste.",
+      "en": "For one thing it's useful; for another, it's fair.",
+      "also": [
+        "D'une part, c'est utile ; d'autre part, c'est équitable."
+      ]
+    },
+    {
+      "fr": "Sur ce point, ils ont en partie raison.",
+      "en": "On this point, they are partly right.",
+      "also": [
+        "Sur ce point, elles ont en partie raison.",
+        "Ils ont en partie raison sur ce point.",
+        "Sur ce point, ils ont partiellement raison."
+      ]
+    },
+    {
+      "fr": "C'est pourquoi je suis favorable à cette mesure.",
+      "en": "That is why I'm in favour of this measure.",
+      "also": [
+        "C'est pour cela que je suis favorable à cette mesure.",
+        "C'est pour ça que je suis favorable à cette mesure.",
+        "Voilà pourquoi je suis favorable à cette mesure.",
+        "C'est pourquoi je suis pour cette mesure.",
+        "C'est pourquoi je soutiens cette mesure.",
+        "C'est pourquoi j'appuie cette mesure."
+      ]
+    },
+    {
+      "fr": "Pour conclure, cette mesure me semble juste.",
+      "en": "To conclude, this measure seems fair to me.",
+      "also": [
+        "En conclusion, cette mesure me semble juste.",
+        "Pour conclure, cette mesure me paraît juste.",
+        "En conclusion, cette mesure me paraît juste.",
+        "Pour conclure, cette mesure me semble équitable."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "id": "m01-l3",
+  "minutes": 25,
+  "steps": [
+    {
+      "id": "e1", "type": "explain", "title": "Find the verb, then the limit",
+      "body": [
+        "Exam instructions use a small set of verbs, mostly in the «vous» form. If you know them, you can start work without translating.",
+        "Read every instruction in two moves. First, find the verb: it tells you what to do. Then find the limit: how many words, how many answers, about what. In «Racontez votre voyage en 120 mots minimum», the verb is «racontez» and the limit is «120 mots minimum».",
+        "Some instructions have two or three verbs. Count them. Each verb is a job, and a job you miss is a part of the answer you leave out."
+      ],
+      "examples": [
+        { "fr": "Choisissez la bonne réponse.", "en": "Choose the right answer.", "note": "one job" },
+        { "fr": "Décrivez votre ville et dites ce que vous en pensez.", "en": "Describe your city and say what you think of it.", "note": "two jobs" },
+        { "fr": "Donnez votre avis et justifiez-le.", "en": "Give your opinion and support it.", "note": "two jobs" }
+      ]
+    },
+    {
+      "id": "m1", "type": "match", "prompt": "Match each verb to the French that means the same.",
+      "pairs": [
+        { "left": "Rédigez", "right": "Écrivez un texte" },
+        { "left": "Racontez", "right": "Dites ce qui s'est passé" },
+        { "left": "Décrivez", "right": "Dites comment c'est" },
+        { "left": "Comparez", "right": "Montrez ce qui est pareil ou différent" },
+        { "left": "Justifiez", "right": "Donnez vos raisons" },
+        { "left": "Cochez", "right": "Mettez une croix dans la case" }
+      ]
+    },
+    {
+      "id": "g1", "type": "gap", "prompt": "Complete the instruction.",
+      "sentence": "Choisissez la bonne réponse ___ les quatre propositions.",
+      "answers": ["parmi"], "hint": "It means 'among' and starts with p.",
+      "why": "«Parmi» means 'among' and is followed by a group: «parmi les quatre propositions». Here «propositions» are the options, not suggestions."
+    },
+    {
+      "id": "c1", "type": "choice", "prompt": "What must this text contain?",
+      "context": "Vous avez participé à un festival. Racontez votre expérience et dites ce que vous en avez pensé.",
+      "options": [
+        "What happened, and your opinion of it",
+        "What happened, and advice for organizers",
+        "What the site looks like, and the prices",
+        "What you will do there, and an invitation"
+      ],
+      "answer": 0,
+      "why": "There are two verbs, so two jobs: «racontez» asks for what happened, and «dites ce que vous en avez pensé» asks for your opinion."
+    },
+    {
+      "id": "e2", "type": "explain", "title": "Hear the question, expect the answer",
+      "body": [
+        "A question word tells you the shape of the answer before you see the options. «Où» expects a place, «pourquoi» a reason, «combien de temps» a length of time.",
+        "The harder ones start with a small word such as «à», «de» or «dans». Learn them as whole blocks. «À qui s'adresse… ?» asks who the text is for. «De quoi s'agit-il ?» asks what it is about. «Dans quel but… ?» asks what the writer wants to achieve.",
+        "In reading, try this each time: read the question, look away, and say what kind of answer you expect. Then look at the options. In listening, you hear the question after the recording, so the question word has to be clear to you at once. Either way, you will recognize the right option more easily, and you won't need English."
+      ],
+      "examples": [
+        { "fr": "À qui s'adresse cette annonce ?", "en": "Who is this ad for?", "note": "expect people" },
+        { "fr": "De quoi s'agit-il ?", "en": "What is it about?", "note": "expect a topic" },
+        { "fr": "Dans quel but Marc écrit-il ?", "en": "What is Marc's purpose in writing?", "note": "expect «pour» + verb" },
+        { "fr": "Que reproche-t-elle à son voisin ?", "en": "What does she blame her neighbour for?", "note": "expect a complaint" }
+      ]
+    },
+    {
+      "id": "m2", "type": "match", "prompt": "All six questions are about one notice. Match each to its answer, without translating.",
+      "pairs": [
+        { "left": "À qui s'adresse l'avis ?", "right": "Aux locataires de l'immeuble" },
+        { "left": "De quoi s'agit-il ?", "right": "D'une panne d'ascenseur" },
+        { "left": "Depuis quand y a-t-il un problème ?", "right": "Depuis lundi matin" },
+        { "left": "Combien de temps dureront les travaux ?", "right": "Environ trois jours" },
+        { "left": "Que doit-on faire en attendant ?", "right": "Prendre l'escalier" },
+        { "left": "Qui peut-on appeler ?", "right": "La gardienne, madame Roy" }
+      ]
+    },
+    {
+      "id": "c2", "type": "choice", "prompt": "What does this question ask you to find?",
+      "context": "Que reproche monsieur Nguyen au magasin ?",
+      "options": ["What he is unhappy about", "What he would like to buy", "What he thanks the staff for", "What he suggests to others"],
+      "answer": 0,
+      "why": "«Reprocher quelque chose à quelqu'un» means to blame someone for something, so look for a complaint. Don't be misled by «proche»: the question is not about being near."
+    },
+    {
+      "id": "g2", "type": "gap", "prompt": "The answer names people. Complete the question with two words.",
+      "sentence": "___ s'adresse cette publicité ? — Aux étudiants étrangers.",
+      "answers": ["À qui", "A qui"], "hint": "«S'adresser» is followed by a small word. It comes first in the question.",
+      "why": "The verb is «s'adresser à», so «à» moves to the front with «qui». The answer keeps it too: «aux» is «à» + «les»."
+    },
+    {
+      "id": "e3", "type": "explain", "title": "Small words that change the question",
+      "body": [
+        "Some small words turn a question around, and tired eyes miss them. These deserve a second look every time.",
+        "In a question, «ne… pas» asks for the option that is absent or false. «Sauf» means 'except'. «Principal» and «surtout» mean that several options may be true, but only one matters most.",
+        "Also look for «selon» and «d'après». They mean 'according to', so the answer is what the person says, not what you think or know."
+      ],
+      "examples": [
+        { "fr": "Quelle information ne figure pas dans le texte ?", "en": "Which information is not in the text?", "note": "look for what is missing" },
+        { "fr": "Ouvert tous les jours, sauf le lundi.", "en": "Open every day except Monday." },
+        { "fr": "D'après l'auteur, quel est le problème principal ?", "en": "According to the writer, what is the main problem?", "note": "the writer's view, one answer" }
+      ]
+    },
+    {
+      "id": "c3", "type": "choice", "prompt": "Read the message and answer: «Quelle information ne figure pas dans ce message ?»",
+      "context": "La piscine ouvre à neuf heures tous les jours, sauf le lundi. Les enfants de moins de dix ans doivent être accompagnés d'un adulte. Le bonnet de bain est obligatoire.",
+      "options": ["Le prix de l'entrée", "Le jour de fermeture", "L'heure d'ouverture", "L'âge pour venir seul"],
+      "answer": 0,
+      "why": "«Ne figure pas» asks for what is missing. The message gives the closing day («sauf le lundi»), the time («neuf heures») and the age («moins de dix ans»), but no price."
+    },
+    {
+      "id": "o1", "type": "order", "prompt": "Put the words in order to form a question you will often meet.",
+      "words": ["Quel", "est", "le but", "principal", "de", "ce message"],
+      "en": "What is the main purpose of this message?",
+      "why": "«Quel est» + noun asks you to identify something. «Quel» agrees with «but», which is masculine. «Principal» can go before or after its noun; here «le but» is one block, so it goes after."
+    },
+    {
+      "id": "d1", "type": "dictation", "prompt": "Listen to the instruction and type it.",
+      "text": "Lisez le texte, puis choisissez la bonne réponse.",
+      "en": "Read the text, then choose the right answer."
+    },
+    {
+      "id": "l1", "type": "listen",
+      "script": [
+        { "voice": "F", "text": "Bonjour, ici la bibliothèque de Gatineau. Vous êtes inscrit à l'atelier de conversation de jeudi. Attention, il n'aura pas lieu au sous-sol, mais dans la grande salle du deuxième étage. L'heure reste la même. N'oubliez pas votre carte de membre. À jeudi !" }
+      ],
+      "question": "Dans quel but la bibliothèque appelle-t-elle ?",
+      "options": [
+        "Pour annoncer un changement de salle",
+        "Pour annoncer un changement d'heure",
+        "Pour proposer une carte de membre",
+        "Pour annuler l'atelier de jeudi"
+      ],
+      "answer": 0,
+      "why": "«Dans quel but» asks for the purpose. After «attention», the caller says «il n'aura pas lieu au sous-sol, mais dans la grande salle»: the room is new, while «l'heure reste la même»."
+    },
+    {
+      "id": "w1", "type": "write", "task": 1,
+      "prompt": "Vous organisez un repas avec vos voisins. Écrivez un message à Clara, qui vient d'arriver dans l'immeuble. Invitez-la, décrivez le repas, précisez le jour et l'heure, et dites-lui ce qu'elle peut apporter.",
+      "minWords": 60, "maxWords": 120,
+      "checklist": [
+        "I found the four jobs after «écrivez»: «invitez», «décrivez», «précisez», «dites»",
+        "I did all four jobs",
+        "I gave a day and a time",
+        "I began with a greeting and ended with my name",
+        "My message has 60 to 120 words"
+      ],
+      "modelAnswer": "Bonjour Clara,\n\nBienvenue dans l'immeuble ! Je m'appelle Samuel et j'habite au troisième étage. Samedi prochain, nous organisons un repas entre voisins et je serais heureux de vous y voir.\n\nC'est une soirée simple et chaleureuse : nous installons une grande table dans la salle commune, chacun apporte un plat et les enfants jouent ensemble. Nous serons une quinzaine de personnes.\n\nLe repas commence à 18 h. Vous pouvez apporter un dessert ou une boisson, comme vous préférez.\n\nÀ samedi, j'espère !\n\nSamuel"
+    }
+  ],
+  "phrases": [
+    { "fr": "Choisissez la bonne réponse.", "en": "Choose the right answer.", "also": ["Choisis la bonne réponse."] },
+    { "fr": "Donnez votre avis et justifiez-le.", "en": "Give your opinion and support it.", "also": ["Donnez votre opinion et justifiez-la.", "Donne ton avis et justifie-le.", "Donne ton opinion et justifie-la."] },
+    { "fr": "Racontez votre expérience.", "en": "Tell us about your experience.", "also": ["Racontez-nous votre expérience.", "Parlez-nous de votre expérience.", "Raconte ton expérience.", "Raconte-nous ton expérience.", "Parle-nous de ton expérience."] },
+    { "fr": "Dites ce que vous en pensez.", "en": "Say what you think of it.", "also": ["Dis ce que tu en penses."] },
+    { "fr": "À qui s'adresse ce message ?", "en": "Who is this message for?", "also": ["À qui ce message s'adresse-t-il ?", "À qui est-ce que ce message s'adresse ?", "À qui est destiné ce message ?", "Pour qui est ce message ?"] },
+    { "fr": "De quoi s'agit-il ?", "en": "What is it about?", "also": ["De quoi est-ce qu'il s'agit ?", "De quoi est-ce que ça parle ?", "De quoi ça parle ?", "De quoi cela parle-t-il ?"] },
+    { "fr": "Dans quel but écrit-il ?", "en": "What is his purpose in writing?", "also": ["Dans quel but est-ce qu'il écrit ?", "Quel est son but en écrivant ?"] },
+    { "fr": "Que reproche-t-elle à son voisin ?", "en": "What does she blame her neighbour for?", "also": ["Qu'est-ce qu'elle reproche à son voisin ?", "Que reproche-t-elle à sa voisine ?", "Qu'est-ce qu'elle reproche à sa voisine ?"] },
+    { "fr": "D'après l'auteur, quel est le problème principal ?", "en": "According to the writer, what is the main problem?", "also": ["Selon l'auteur, quel est le problème principal ?", "D'après l'auteur, quel est le principal problème ?", "Selon l'auteur, quel est le principal problème ?", "D'après l'auteure, quel est le problème principal ?", "Selon l'auteure, quel est le problème principal ?", "Quel est le problème principal, selon l'auteur ?"] },
+    { "fr": "C'est ouvert tous les jours, sauf le lundi.", "en": "It's open every day except Monday.", "also": ["C'est ouvert chaque jour, sauf le lundi.", "C'est ouvert tous les jours, excepté le lundi."] },
+    { "fr": "L'atelier n'aura pas lieu jeudi.", "en": "The workshop won't take place on Thursday.", "also": ["L'atelier ne va pas avoir lieu jeudi."] }
+  ]
+}

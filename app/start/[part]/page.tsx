@@ -7,11 +7,13 @@ import { SpeakingFeedback } from "@/components/check/SpeakingFeedback";
 import { SpeakingPart } from "@/components/check/SpeakingPart";
 import { WritingFeedback } from "@/components/check/WritingFeedback";
 import { WritingPart } from "@/components/check/WritingPart";
+import { getExtraTime } from "@/lib/account/service";
 import { requireUser } from "@/lib/auth";
 import { getDraft, latestCheck, WRITING_TASK } from "@/lib/checks/service";
 import type { Check } from "@/lib/checks/types";
 import { getInterview, getOpinion, getWritingTask } from "@/lib/content";
-import { itemIds, levelMinutes } from "@/lib/exam/sets";
+import { withExtra } from "@/lib/exam/extra-time";
+import { durationSeconds, itemIds } from "@/lib/exam/sets";
 
 export async function generateMetadata({ params }: PageProps<"/start/[part]">): Promise<Metadata> {
   const { part } = await params;
@@ -32,6 +34,7 @@ export default async function PartPage({ params }: PageProps<"/start/[part]">) {
   if (right !== null) redirect(`/results/${attemptId}`);
   if (check.current !== part) redirect("/start");
   const paper = part === "listening" ? "L" : "R";
+  const extra = await getExtraTime(user.id);
   return (
     <LevelPart
       key={attemptId}
@@ -39,7 +42,8 @@ export default async function PartPage({ params }: PageProps<"/start/[part]">) {
       part={part}
       attemptId={attemptId}
       questions={itemIds(paper, "level").length}
-      minutes={levelMinutes(paper)}
+      minutes={Math.round(withExtra(durationSeconds(paper, "level"), extra) / 60)}
+      extra={extra}
     />
   );
 }
@@ -63,13 +67,14 @@ async function Writing({ userId, check }: { userId: string; check: Check }) {
           prompt={task.prompt}
           minWords={task.minWords}
           maxWords={task.maxWords}
+          extra={await getExtraTime(userId)}
         />
       )}
     </>
   );
 }
 
-function Speaking({ userId, check }: { userId: string; check: Check }) {
+async function Speaking({ userId, check }: { userId: string; check: Check }) {
   const interview = getInterview("i3")!;
   const opinion = getOpinion("t1")!;
   if (check.speaking) return <SpeakingFeedback speaking={check.speaking} opinion={opinion} />;
@@ -80,6 +85,7 @@ function Speaking({ userId, check }: { userId: string; check: Check }) {
       key={check.id}
       userId={userId}
       checkId={check.id}
+      extra={await getExtraTime(userId)}
       questions={{
         i3: { text: interview.question, audio: `/${interview.audio}` },
         t1: { text: opinion.question, audio: `/${opinion.audio}` },

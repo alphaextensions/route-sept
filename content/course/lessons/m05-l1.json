@@ -1,0 +1,379 @@
+{
+  "id": "m05-l1",
+  "minutes": 25,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "Read the prompt like a list",
+      "body": [
+        "Task 1 gives you a short situation in French and asks for a message of 60 to 120 words. The prompt already tells you what to write. Your first job is to take it apart.",
+        "Read it once for the situation. Then read it again and answer three questions. Who is the reader? Why are you writing? What are the points to cover?",
+        "To find the points, look for the verbs that follow «vous»: «vous expliquez», «vous proposez», «vous demandez». Each one is a point. Words in brackets or in a list count too: «(date, lieu, matériel)» is three points, not one.",
+        "Before you write, note each point in two or three words, and number them. A message that forgets a point has not done the whole task, even if its French is good."
+      ],
+      "examples": [
+        {
+          "fr": "Vous lui annoncez la nouvelle.",
+          "en": "You tell him or her the news.",
+          "note": "Point: give the news"
+        },
+        {
+          "fr": "Vous vous excusez.",
+          "en": "You apologize.",
+          "note": "Point: say sorry"
+        },
+        {
+          "fr": "Vous lui proposez une sortie.",
+          "en": "You suggest an outing to him or her.",
+          "note": "Point: suggest something"
+        },
+        {
+          "fr": "Vous lui demandez conseil.",
+          "en": "You ask him or her for advice.",
+          "note": "Point: ask a question"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "Who reads this message, and how do you address them?",
+      "context": "Vous ne pouvez pas aller à votre rendez-vous chez le dentiste. Vous écrivez un message au cabinet : vous vous excusez, vous expliquez pourquoi et vous demandez un autre rendez-vous.",
+      "options": [
+        "The dental office, so «vous» from start to finish",
+        "The dental office, so «tu», because the message is short",
+        "Another patient, so «vous» from start to finish",
+        "A friend at the office, so «tu» from start to finish"
+      ],
+      "answer": 0,
+      "why": "The prompt says «un message au cabinet»: you write to an office, not to a friend. With people you don't know, use «vous» all the way through."
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Match each instruction to a sentence that does it.",
+      "pairs": [
+        {
+          "left": "Vous le remerciez.",
+          "right": "Merci encore pour ton aide."
+        },
+        {
+          "left": "Vous vous excusez.",
+          "right": "Je suis désolé pour ce retard."
+        },
+        {
+          "left": "Vous lui proposez une sortie.",
+          "right": "On pourrait aller au musée dimanche."
+        },
+        {
+          "left": "Vous lui demandez conseil.",
+          "right": "À ma place, que ferais-tu ?"
+        },
+        {
+          "left": "Vous lui annoncez une nouvelle.",
+          "right": "Ça y est, j'ai eu mon permis !"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "Which list covers every point of this prompt, and nothing else?",
+      "context": "Votre collègue Samira quitte l'entreprise. Vous écrivez un message à toute l'équipe : vous annoncez son départ, vous proposez un cadeau commun et vous donnez les détails d'un repas d'adieu.",
+      "options": [
+        "Samira is leaving, a shared gift, the details of a farewell meal",
+        "Samira is leaving, her best qualities, the details of a farewell meal",
+        "A shared gift, its price, the shop where you will buy it",
+        "Samira's new job, a shared gift, a thank-you to the team"
+      ],
+      "answer": 0,
+      "why": "Three verbs give three points: «vous annoncez son départ», «vous proposez un cadeau commun», «vous donnez les détails d'un repas d'adieu»."
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "How many things must this message contain?",
+      "context": "Vous organisez un cours de cuisine à la maison de quartier. Vous écrivez aux participants pour leur donner les informations pratiques (date, lieu, matériel) et leur demander s'ils ont des allergies.",
+      "options": [
+        "Four: the date, the place, the equipment and a question about allergies",
+        "Three: the date, the place and the equipment they need to bring",
+        "Two: the date of the class and a question about allergies",
+        "Three: the date, the menu and a question about allergies"
+      ],
+      "answer": 0,
+      "why": "The brackets «(date, lieu, matériel)» hold three points, and «leur demander s'ils ont des allergies» adds a fourth. The menu is not in the prompt."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "One skeleton for every message",
+      "body": [
+        "Use the same five blocks each time, in this order: greeting, reason for writing, the points of the prompt, closing, sign-off. You then spend your energy on the French, not on the plan.",
+        "The reason comes first because the reader should know at once why you are writing: «Je t'écris pour…», «Je vous écris au sujet de…». The points follow in the order of the prompt, so none gets lost.",
+        "A useful budget: about 20 words for the reason, 15 to 25 words for each point, and 10 words for the closing. With three points, that takes you to between 75 and 105 words, safely inside the limits.",
+        "Start a new line after the greeting, and a new paragraph when you change topic. A message in one block is harder to follow."
+      ],
+      "examples": [
+        {
+          "fr": "Bonjour Madame Roy,",
+          "en": "Hello Ms. Roy,",
+          "note": "Greeting"
+        },
+        {
+          "fr": "Je vous écris au sujet de votre annonce.",
+          "en": "I am writing about your ad.",
+          "note": "Reason"
+        },
+        {
+          "fr": "Je suis disponible à partir du 1er mai.",
+          "en": "I am available from May 1.",
+          "note": "A point of the prompt"
+        },
+        {
+          "fr": "Merci d'avance pour votre réponse.",
+          "en": "Thank you in advance for your reply.",
+          "note": "Closing"
+        },
+        {
+          "fr": "Cordialement,",
+          "en": "Kind regards,",
+          "note": "Sign-off; your name goes below it"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "type": "choice",
+      "prompt": "Which sentence is the best opening after «Salut Léa,»?",
+      "context": "Vous avez oublié votre manteau chez votre amie Léa. Vous lui écrivez : vous expliquez la situation et vous demandez quand vous pouvez passer.",
+      "options": [
+        "Je t'écris parce que j'ai oublié mon manteau chez toi hier soir.",
+        "Je t'écris parce que l'hiver est très long cette année à Québec.",
+        "Je vous écris au sujet d'un manteau oublié dans votre établissement.",
+        "Je voudrais passer chez toi demain, alors réponds-moi ce soir."
+      ],
+      "answer": 0,
+      "why": "«Je t'écris parce que j'ai oublié mon manteau chez toi» gives the reason at once and keeps «tu» for a friend. «Je voudrais passer chez toi demain» asks to come by, but Léa would not know why."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Build a formal reason for writing.",
+      "words": [
+        "Je vous écris",
+        "pour",
+        "vous demander",
+        "des renseignements sur",
+        "le cours"
+      ],
+      "en": "I am writing to ask you for information about the course.",
+      "why": "«Je vous écris pour» is followed by an infinitive. The pronoun «vous» goes right before that infinitive: «vous demander»."
+    },
+    {
+      "id": "r1",
+      "type": "read",
+      "kind": "Email",
+      "text": "Bonjour Monsieur Tremblay,\n\nJe vous écris au sujet du cours de français du mardi soir. Je ne pourrai pas venir la semaine prochaine, car je dois travailler jusqu'à 20 heures.\n\nEst-ce que vous pourriez m'envoyer les exercices par courriel ? Je les ferai pendant la fin de semaine.\n\nJe vous remercie d'avance et je vous souhaite une bonne journée.\n\nCordialement,\nOlga Petrenko",
+      "question": "The prompt was: «Vous prévenez votre professeur de votre absence, vous expliquez pourquoi, vous demandez les exercices et vous proposez une date pour rattraper le cours.» Which point did Olga forget?",
+      "options": [
+        "A date to make up the class",
+        "The reason for her absence",
+        "The request for the exercises",
+        "The news that she will be absent"
+      ],
+      "answer": 0,
+      "why": "She covers the absence («Je ne pourrai pas venir»), the reason («je dois travailler») and the exercises («m'envoyer les exercices»). No sentence suggests a date to make up the class. In Canada, «la fin de semaine» is the weekend («le week-end» in France) and «un courriel» is an email."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "Choose «tu» or «vous» once, then keep it",
+      "body": [
+        "The reader decides the register. A friend, a relative or a close colleague gets «tu». A landlord, an office, a teacher, a seller or a neighbour you hardly know gets «vous». A group gets «vous» too, even a group of friends. The prompt says «vous» to you, the test taker. That tells you nothing about how to address your reader.",
+        "The register is more than the pronoun. The greeting, the verbs, the possessives and the sign-off all have to agree with it. Mixing «pourriez-vous» with «ton» is a common slip under time pressure.",
+        "Before you write, note T or V above your list of points. Look at it each time you write a verb or a word for «your»."
+      ],
+      "examples": [
+        {
+          "fr": "Salut Karim, est-ce que tu peux me donner ton avis ? À plus !",
+          "en": "Hi Karim, can you give me your opinion? See you!",
+          "note": "T: «salut», «tu», «ton», «à plus»"
+        },
+        {
+          "fr": "Bonjour Madame, pourriez-vous me donner votre avis ? Cordialement,",
+          "en": "Hello, could you give me your opinion? Kind regards,",
+          "note": "V: «bonjour Madame», «vous», «votre», «cordialement»"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "You answer an ad from someone you don't know. Complete the sentence with a pronoun.",
+      "sentence": "Bonjour Madame Roy, je ___ écris au sujet du logement à louer.",
+      "answers": [
+        "vous"
+      ],
+      "why": "«Bonjour Madame Roy» sets a formal register, so the pronoun is «vous». It goes before the verb: «je vous écris»."
+    },
+    {
+      "id": "c5",
+      "type": "choice",
+      "prompt": "You write to a neighbour you hardly know. Which version keeps one register from start to finish?",
+      "options": [
+        "Bonjour Madame, pourriez-vous baisser le son après 22 h ? Merci de votre compréhension.",
+        "Bonjour Madame, pourrais-tu baisser le son après 22 h ? Merci de votre compréhension.",
+        "Bonjour Madame, pourriez-vous baisser ta musique après 22 h ? Merci et à plus !",
+        "Coucou Madame, pourriez-vous baisser le son après 22 h ? Merci et gros bisous !"
+      ],
+      "answer": 0,
+      "why": "«Bonjour Madame», «pourriez-vous» and «votre compréhension» are all formal. Each other version mixes in an informal word: «pourrais-tu», «ta musique» or «gros bisous»."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "You write to a friend. Complete with the French for «your».",
+      "sentence": "Salut Karim, peux-tu me donner ___ nouvelle adresse ?",
+      "answers": [
+        "ta"
+      ],
+      "why": "«Salut» and «peux-tu» call for the «tu» form, and «adresse» is feminine: «ta». Before a feminine word, «ton» is used only if that word starts with a vowel sound, and the next word here is «nouvelle»."
+    },
+    {
+      "id": "c6",
+      "type": "choice",
+      "prompt": "You have written too much. Which sentence can you cut without losing a point?",
+      "context": "Vous écrivez à un collègue pour lui demander de vous remplacer samedi. Vous expliquez pourquoi et vous proposez quelque chose en échange.",
+      "options": [
+        "Samedi dernier, j'ai regardé un film avec mes cousins.",
+        "Ma sœur se marie à Ottawa et je dois être là.",
+        "Est-ce que tu pourrais prendre mon service de samedi ?",
+        "En échange, je peux travailler à ta place dimanche."
+      ],
+      "answer": 0,
+      "why": "The film with the cousins answers no part of the prompt. The other three sentences give the reason, the request and the offer in return."
+    },
+    {
+      "id": "w1",
+      "type": "write",
+      "task": 1,
+      "prompt": "Vous avez vu une annonce pour un vélo d'occasion. Vous écrivez au vendeur, que vous ne connaissez pas : vous dites pourquoi ce vélo vous intéresse, vous posez deux questions et vous proposez un moment pour le voir.",
+      "minWords": 60,
+      "maxWords": 120,
+      "checklist": [
+        "I say in the first lines that I am writing about the bike.",
+        "I explain why the bike interests me.",
+        "I ask two questions about the bike.",
+        "I suggest a day and a time to see it.",
+        "I use «vous» and «votre» everywhere, with a formal greeting and sign-off.",
+        "My message has a greeting, separate paragraphs, a closing and a sign-off."
+      ],
+      "modelAnswer": "Bonjour Monsieur,\n\nJe vous écris au sujet du vélo bleu que vous vendez. Il m'intéresse beaucoup, car je viens de commencer un nouvel emploi à quatre kilomètres de chez moi et j'aimerais y aller à vélo.\n\nJ'ai deux questions. D'abord, quand l'avez-vous acheté ? Ensuite, est-ce que les freins sont en bon état ?\n\nJe pourrais passer le voir samedi matin, vers 10 heures, ou un soir de semaine, après 18 heures. Est-ce que cela vous conviendrait ?\n\nMerci d'avance pour votre réponse.\n\nCordialement,\nDaniel Costa"
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "Je t'écris parce que j'ai besoin de ton aide.",
+      "en": "I'm writing because I need your help.",
+      "also": [
+        "Je t'écris car j'ai besoin de ton aide.",
+        "Je vous écris parce que j'ai besoin de votre aide.",
+        "Je vous écris car j'ai besoin de votre aide."
+      ]
+    },
+    {
+      "fr": "Je vous écris au sujet de votre annonce.",
+      "en": "I am writing about your ad.",
+      "also": [
+        "Je vous écris à propos de votre annonce.",
+        "Je vous écris concernant votre annonce.",
+        "Je t'écris au sujet de ton annonce.",
+        "Je t'écris à propos de ton annonce."
+      ]
+    },
+    {
+      "fr": "Je vous écris pour vous demander des renseignements.",
+      "en": "I am writing to ask you for information.",
+      "also": [
+        "Je vous écris pour vous demander des informations.",
+        "Je vous écris pour demander des renseignements.",
+        "Je vous écris afin de vous demander des renseignements.",
+        "Je t'écris pour te demander des renseignements."
+      ]
+    },
+    {
+      "fr": "Est-ce que tu pourrais me remplacer samedi ?",
+      "en": "Could you cover for me on Saturday?",
+      "also": [
+        "Tu pourrais me remplacer samedi ?",
+        "Pourrais-tu me remplacer samedi ?",
+        "Est-ce que vous pourriez me remplacer samedi ?",
+        "Pourriez-vous me remplacer samedi ?",
+        "Vous pourriez me remplacer samedi ?"
+      ]
+    },
+    {
+      "fr": "Pourriez-vous me donner votre avis ?",
+      "en": "Could you give me your opinion? (formal)",
+      "also": [
+        "Pourriez-vous me donner votre opinion ?",
+        "Est-ce que vous pourriez me donner votre avis ?",
+        "Est-ce que vous pourriez me donner votre opinion ?",
+        "Vous pourriez me donner votre avis ?"
+      ]
+    },
+    {
+      "fr": "Est-ce que cela vous conviendrait ?",
+      "en": "Would that suit you? (formal)",
+      "also": [
+        "Est-ce que ça vous conviendrait ?",
+        "Cela vous conviendrait-il ?",
+        "Cela vous conviendrait ?",
+        "Ça vous conviendrait ?"
+      ]
+    },
+    {
+      "fr": "Je suis disponible à partir du 1er mai.",
+      "en": "I am available from May 1.",
+      "also": [
+        "Je suis disponible à partir du premier mai.",
+        "Je suis libre à partir du 1er mai.",
+        "Je suis disponible dès le 1er mai.",
+        "Je suis disponible à compter du 1er mai."
+      ]
+    },
+    {
+      "fr": "En échange, je peux travailler à ta place dimanche.",
+      "en": "In return, I can work for you on Sunday.",
+      "also": [
+        "En échange, je peux te remplacer dimanche.",
+        "En échange, je peux travailler à votre place dimanche.",
+        "En échange, je peux vous remplacer dimanche.",
+        "En retour, je peux travailler à ta place dimanche.",
+        "En retour, je peux te remplacer dimanche."
+      ]
+    },
+    {
+      "fr": "Merci d'avance pour votre réponse.",
+      "en": "Thank you in advance for your reply.",
+      "also": [
+        "Merci d'avance de votre réponse.",
+        "Merci d'avance pour ta réponse.",
+        "Merci à l'avance pour votre réponse.",
+        "Je vous remercie d'avance pour votre réponse.",
+        "Je vous remercie d'avance de votre réponse."
+      ]
+    },
+    {
+      "fr": "Merci de votre compréhension.",
+      "en": "Thank you for your understanding.",
+      "also": [
+        "Merci pour votre compréhension.",
+        "Merci de ta compréhension.",
+        "Merci pour ta compréhension.",
+        "Je vous remercie de votre compréhension."
+      ]
+    }
+  ]
+}

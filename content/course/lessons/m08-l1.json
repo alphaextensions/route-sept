@@ -1,0 +1,334 @@
+{
+  "id": "m08-l1",
+  "minutes": 40,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "One skeleton for every article",
+      "body": [
+        "Task 2 asks for an article or a report of an experience, in 120 to 150 words. The prompt usually names the experience and the readers, then the points to cover: tell what happened, give your impressions, advise or recommend. Underline the verbs of the prompt, as you did for task 1.",
+        "Then use the same four parts every time. Opening: when, where and what, in about 25 words. Story: two or three events and one turning point, in about 55 words. What you think of it: what surprised you or what you learned, in about 35 words. Message to the readers: advice or an invitation, in about 20 words.",
+        "These lengths are our advice, not an exam rule. They make about 135 words, safely between the limits. Each part is one short paragraph. You can add a short title: it tells the reader the topic at once. On this site, the words of the title count too."
+      ],
+      "examples": [
+        {
+          "fr": "En mars dernier, j'ai suivi mon premier cours de cuisine à Halifax.",
+          "en": "Last March, I took my first cooking class in Halifax.",
+          "note": "Opening"
+        },
+        {
+          "fr": "Au bout de dix minutes, j'ai senti une odeur de brûlé : mes oignons !",
+          "en": "After ten minutes, I noticed a burning smell: my onions!",
+          "note": "Story"
+        },
+        {
+          "fr": "Cette expérience m'a appris à ne pas me décourager.",
+          "en": "This experience taught me not to get discouraged.",
+          "note": "What you think of it"
+        },
+        {
+          "fr": "Si vous aimez apprendre en riant, essayez !",
+          "en": "If you like to learn while laughing, give it a try!",
+          "note": "Message to the readers"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "You must write an article about your first canoe trip. Which opening does its job: when, where and what?",
+      "options": [
+        "En juillet dernier, j'ai passé deux jours en canot avec des amis dans un parc du Québec.",
+        "Le canot est un sport très ancien, qui se pratique en été sur les lacs et les rivières.",
+        "Dans cet article, je vais vous parler d'un sujet très intéressant pour tout le monde.",
+        "Je vous recommande vivement cette activité, car elle m'a appris beaucoup de choses utiles."
+      ],
+      "answer": 0,
+      "why": "It gives the time («en juillet dernier»), the place («dans un parc du Québec») and the experience («deux jours en canot»). The others give general facts, announce nothing precise, or start with the conclusion."
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Match each sentence to its part of the article.",
+      "pairs": [
+        {
+          "left": "Le mois dernier, j'ai suivi mon premier cours de poterie à Laval.",
+          "right": "Opening"
+        },
+        {
+          "left": "Au bout d'une heure, mon vase s'est effondré et tout le monde a ri.",
+          "right": "Story"
+        },
+        {
+          "left": "Cette soirée m'a appris à accepter mes erreurs.",
+          "right": "What you think of it"
+        },
+        {
+          "left": "Si vous hésitez encore, inscrivez-vous !",
+          "right": "Message to the readers"
+        }
+      ]
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "A story needs a turning point",
+      "body": [
+        "A list of events («puis… puis… puis…») is hard to enjoy. A story has a turning point: a problem, a surprise or a meeting that changes something. Choose it before you write. One is enough.",
+        "Three phrases carry the reader through. «Au début» sets the scene, with the imparfait. «Au bout de» plus a length of time moves the story on, with the passé composé. «C'est à ce moment-là que» marks the turning point.",
+        "Then name a precise feeling and its cause. «C'était bien» says little. «J'étais soulagé de voir que tout le monde riait» shows the reader what happened inside you."
+      ],
+      "examples": [
+        {
+          "fr": "Au début, je ne comprenais rien.",
+          "en": "At first, I did not understand anything.",
+          "note": "Scene: imparfait"
+        },
+        {
+          "fr": "Au bout de deux jours, j'ai osé poser une question.",
+          "en": "After two days, I dared to ask a question.",
+          "note": "Event: passé composé"
+        },
+        {
+          "fr": "C'est à ce moment-là que tout a changé.",
+          "en": "That is when everything changed.",
+          "note": "Turning point"
+        },
+        {
+          "fr": "J'étais fière d'avoir essayé.",
+          "en": "I was proud that I had tried.",
+          "note": "Feeling and cause"
+        }
+      ]
+    },
+    {
+      "id": "r1",
+      "type": "read",
+      "kind": "Article",
+      "text": "Mon premier potager\n\nAu printemps dernier, j'ai loué une petite parcelle dans un jardin collectif de Gatineau. Je n'avais jamais rien planté de ma vie.\n\nAu début, tout semblait facile. J'arrosais mes tomates chaque soir et je discutais avec mes voisins de parcelle. Puis, en juillet, je suis partie dix jours en vacances sans prévenir personne. À mon retour, presque tous mes plants étaient morts. J'étais si découragée que je voulais tout abandonner. C'est alors qu'un vieux monsieur, Émile, m'a donné six plants de courgettes et m'a proposé d'arroser nos jardins à tour de rôle.\n\nCe qui m'a le plus marquée, ce n'est pas la récolte, plutôt modeste, mais cette entraide. J'ai compris qu'un jardin ne se cultive pas seul.\n\nIl reste des parcelles libres pour l'an prochain. Si vous cherchez à la fois des légumes et des amis, tentez l'expérience !",
+      "question": "Qu'est-ce que l'auteure retient surtout de cette expérience ?",
+      "options": [
+        "Le soutien qu'elle a trouvé auprès d'un autre jardinier",
+        "La quantité de légumes qu'elle a récoltés à la fin de l'été",
+        "La facilité avec laquelle ses premiers plants ont poussé",
+        "Le plaisir de jardiner sans avoir besoin de personne"
+      ],
+      "answer": 0,
+      "why": "She says what marked her most was «cette entraide», not «la récolte, plutôt modeste». And «un jardin ne se cultive pas seul» says that she did need other people."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "Look at «Mon premier potager» again. Which sentence is the turning point, where the story changes direction?",
+      "options": [
+        "C'est alors qu'un vieux monsieur, Émile, m'a donné six plants de courgettes.",
+        "Je n'avais jamais rien planté de ma vie.",
+        "J'arrosais mes tomates chaque soir et je discutais avec mes voisins de parcelle.",
+        "Il reste des parcelles libres pour l'an prochain."
+      ],
+      "answer": 0,
+      "why": "She wants to give up, then someone helps her: «C'est alors que» announces the change. The others give the background, describe a habit, or speak to the readers."
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Move the story on in time. The missing word starts with «b».",
+      "sentence": "Au ___ de trois semaines, j'ai enfin réussi à tenir debout sur mes patins.",
+      "answers": [
+        "bout"
+      ],
+      "why": "«Au bout de» plus a length of time means that this time has passed: \"after three weeks\". The event that follows is in the passé composé."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "Mark the turning point. Complete the sentence with one word.",
+      "sentence": "C'est à ce moment-là ___ j'ai compris mon erreur.",
+      "answers": [
+        "que"
+      ],
+      "why": "The frame «c'est… que» puts the spotlight on one part of the sentence, here the moment. Keep «que» even after a time: «c'est ce jour-là que»."
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "Compare two versions of the same moment. Which one works better in an article, and why?",
+      "context": "Version A : C'était bien. J'étais content. Les gens étaient gentils.\n\nVersion B : J'étais soulagé de voir que personne ne se moquait de moi, car je n'avais pas dansé depuis dix ans.",
+      "options": [
+        "Version B: it names a precise feeling and what caused it",
+        "Version B: a long sentence is always better than a short one",
+        "Version A: an article should stay neutral about feelings",
+        "Version A: «content» is more formal than «soulagé»"
+      ],
+      "answer": 0,
+      "why": "«Soulagé» is precise: «de voir que personne ne se moquait de moi» names its cause, and «car je n'avais pas dansé depuis dix ans» explains the fear behind it. In version A, «bien», «content» and «gentils» could describe any day."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Say how strong a feeling was. Put the sentence in order.",
+      "words": [
+        "J'étais",
+        "si nerveuse",
+        "que",
+        "j'ai oublié",
+        "mon propre nom"
+      ],
+      "en": "I was so nervous that I forgot my own name.",
+      "why": "«Si» + adjective + «que» links a feeling to its result. It is an easy way to add detail to a story."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "Say what it changed, then turn to your readers",
+      "body": [
+        "It is easy to stop when the story ends. But look at the prompt: it usually asks for your impressions too, and often for advice. Keep about 55 words for these two parts.",
+        "For the impressions, use one of three frames: «Ce qui m'a le plus surpris, c'est…», «Cette expérience m'a appris à…» with an infinitive, or «Je ne regrette pas de…» with an infinitive. Follow it with something concrete from your story.",
+        "For the last lines, look at who reads. An association's site or a blog speaks to several people, so use «vous» and an imperative: «Si vous hésitez encore, lancez-vous !». There is no letter ending such as «cordialement» in an article."
+      ],
+      "examples": [
+        {
+          "fr": "Ce qui m'a le plus surpris, c'est la patience du moniteur.",
+          "en": "What surprised me most was the instructor's patience.",
+          "note": "A woman writes «surprise»"
+        },
+        {
+          "fr": "Je ne regrette pas d'avoir insisté.",
+          "en": "I don't regret having persisted.",
+          "note": "For a past action: «avoir» or «être» + participle"
+        },
+        {
+          "fr": "Mon conseil : n'y allez pas seuls la première fois.",
+          "en": "My advice: don't go alone the first time.",
+          "note": "To several readers"
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "type": "gap",
+      "prompt": "Speak to your readers. Write the verb in the right form.",
+      "sentence": "Si vous ___ qu'il est trop tard pour apprendre, détrompez-vous ! (croire)",
+      "answers": [
+        "croyez"
+      ],
+      "why": "In a condition with «si», use the present for a real possibility, never the future. The main verb can then be an imperative: «détrompez-vous», \"think again\"."
+    },
+    {
+      "id": "c4",
+      "type": "choice",
+      "prompt": "You are writing for the site of an association that welcomes newcomers. Which last line fits?",
+      "options": [
+        "Si vous venez d'arriver, osez pousser la porte : vous serez bien reçus.",
+        "Faut trop que vous veniez, les gars, c'était vraiment génial !",
+        "Je vous prie d'agréer, Madame, Monsieur, mes salutations distinguées.",
+        "Gros bisous à toute la famille, et à très bientôt, j'espère !"
+      ],
+      "answer": 0,
+      "why": "It speaks to the readers of the site («si vous venez d'arriver») in a warm, standard tone. The others are too familiar for a public article, or belong in a formal letter or a message to family."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen and type the sentence.",
+      "text": "Au début, j'étais inquiet, mais tout s'est bien passé.",
+      "en": "At first, I was worried, but everything went well."
+    },
+    {
+      "id": "w1",
+      "type": "write",
+      "task": 2,
+      "prompt": "Vous avez appris quelque chose de nouveau à l'âge adulte (un sport, un instrument, une langue, la cuisine…). Vous écrivez un article pour le site d'un centre communautaire : vous racontez votre apprentissage, vous dites ce que vous avez ressenti et vous donnez un conseil aux lecteurs.",
+      "minWords": 120,
+      "maxWords": 150,
+      "checklist": [
+        "My opening says when, where and what I learned.",
+        "My story has one turning point: a problem, a surprise or a meeting.",
+        "The scene is in the imparfait and the events are in the passé composé.",
+        "I name a precise feeling and say what caused it.",
+        "I say what the experience taught me or changed.",
+        "I end with advice to the readers, using «vous». The whole task took me about 20 minutes, the time we suggest."
+      ],
+      "modelAnswer": "Apprendre à nager à trente-huit ans\n\nEn janvier dernier, je me suis inscrite à un cours de natation pour adultes à la piscine de mon quartier, à Edmonton. J'avais peur de l'eau depuis mon enfance.\n\nAu début, je refusais de lâcher le bord. J'avais honte, car je pensais que les autres me regardaient. En réalité, ils avaient aussi peur que moi ! Au bout de six semaines, notre monitrice m'a demandé d'enlever ma ceinture de flottaison. J'ai hésité, puis j'ai traversé toute la piscine sans m'arrêter. C'est à ce moment-là que j'ai compris que j'en étais capable.\n\nJ'étais fière, bien sûr, mais surtout soulagée. Cette expérience m'a appris que la peur diminue quand on la partage.\n\nMon conseil : n'attendez pas de vous sentir prêts. Choisissez un cours pour débutants et avancez à votre rythme !"
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "Au début, je ne connaissais personne.",
+      "en": "At first, I did not know anyone."
+    },
+    {
+      "fr": "Au bout de six semaines, j'ai fait de vrais progrès.",
+      "en": "After six weeks, I made real progress.",
+      "also": [
+        "Après six semaines, j'ai fait de vrais progrès.",
+        "Au bout de six semaines, j'ai vraiment progressé.",
+        "Après six semaines, j'ai vraiment progressé.",
+        "Au bout de six semaines, j'avais fait de vrais progrès."
+      ]
+    },
+    {
+      "fr": "C'est à ce moment-là que tout a changé.",
+      "en": "That is when everything changed.",
+      "also": [
+        "C'est là que tout a changé.",
+        "C'est alors que tout a changé."
+      ]
+    },
+    {
+      "fr": "Ce qui m'a le plus surpris, c'est l'accueil des gens.",
+      "en": "What surprised me most was how welcoming people were.",
+      "also": [
+        "Ce qui m'a le plus surprise, c'est l'accueil des gens.",
+        "Ce qui m'a surpris le plus, c'est l'accueil des gens.",
+        "Ce qui m'a surprise le plus, c'est l'accueil des gens."
+      ]
+    },
+    {
+      "fr": "Cette expérience m'a appris à être patient.",
+      "en": "This experience taught me to be patient.",
+      "also": [
+        "Cette expérience m'a appris à être patiente.",
+        "Cette expérience m'a appris la patience."
+      ]
+    },
+    {
+      "fr": "J'étais soulagé de voir que tout allait bien.",
+      "en": "I was relieved to see that everything was fine.",
+      "also": [
+        "J'étais soulagée de voir que tout allait bien.",
+        "J'ai été soulagé de voir que tout allait bien.",
+        "J'ai été soulagée de voir que tout allait bien."
+      ]
+    },
+    {
+      "fr": "J'ai failli abandonner.",
+      "en": "I almost gave up.",
+      "also": [
+        "J'ai presque abandonné."
+      ]
+    },
+    {
+      "fr": "Je ne regrette pas d'avoir essayé.",
+      "en": "I don't regret having tried."
+    },
+    {
+      "fr": "Je vous recommande vivement cette activité.",
+      "en": "I strongly recommend this activity to you.",
+      "also": [
+        "Je vous recommande fortement cette activité.",
+        "Je te recommande vivement cette activité.",
+        "Je te recommande fortement cette activité.",
+        "Je vous conseille vivement cette activité."
+      ]
+    },
+    {
+      "fr": "Si vous hésitez encore, lancez-vous !",
+      "en": "If you are still hesitating, go for it!",
+      "also": [
+        "Si tu hésites encore, lance-toi !"
+      ]
+    }
+  ]
+}

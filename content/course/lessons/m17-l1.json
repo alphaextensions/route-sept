@@ -1,0 +1,338 @@
+{
+  "id": "m17-l1",
+  "minutes": 70,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "Tell less, judge more",
+      "body": [
+        "Task 2 asks for an article or a report of an experience, in 120 to 150 words. You already know the skeleton: opening, story, what you think of it, message to the readers. In this lesson you work on the part that is most often too thin: your judgement.",
+        "A story says what happened. A feeling says what went on inside you. A judgement says what the experience is worth, and why: useful or useless, well or badly organised, worth the price or not. A prompt that says «vous donnez votre avis» or «vous dites ce que vous en avez pensé» asks for this third thing.",
+        "Aim for this balance: opening, 20 words; story, 60; judgement, 40; message to the readers, 20. That makes about 140 words. The balance is our advice; the limits of 120 and 150 are the exam's."
+      ],
+      "examples": [
+        {
+          "fr": "La visite a duré deux heures.",
+          "en": "The visit lasted two hours.",
+          "note": "A fact"
+        },
+        {
+          "fr": "J'étais nerveuse en entrant.",
+          "en": "I was nervous when I went in.",
+          "note": "A feeling"
+        },
+        {
+          "fr": "La visite est bien pensée, car on peut toucher les objets.",
+          "en": "The visit is well designed, because you can touch the objects.",
+          "note": "A judgement, with its reason"
+        }
+      ]
+    },
+    {
+      "id": "r1",
+      "type": "read",
+      "kind": "Article",
+      "text": "Ma première séance du conseil municipal\n\nEn février, j'ai assisté pour la première fois à une séance du conseil municipal de Moncton. On y discutait de l'avenir d'un vieux gymnase dont la toiture menaçait de s'effondrer.\n\nJe pensais m'ennuyer. Pendant une heure, en effet, les élus ont parlé de budget avec des mots que je ne comprenais pas. Puis une adolescente a pris le micro. Elle a expliqué que ce gymnase était le seul endroit où elle pouvait s'entraîner gratuitement. Le silence s'est fait, et la démolition a été reportée.\n\nCette soirée m'a paru utile, car j'ai vu qu'une simple habitante pouvait peser sur une décision. Je regrette seulement que les documents soient si difficiles à lire : un résumé d'une page aurait suffi.\n\nAllez-y au moins une fois, de préférence avec une question précise.",
+      "question": "Quel jugement l'auteur porte-t-il sur cette soirée ?",
+      "options": [
+        "Elle montre que la parole des habitants compte, malgré des documents peu clairs.",
+        "Elle a été ennuyeuse du début à la fin, à cause des discussions sur le budget.",
+        "Elle a été utile, surtout grâce au résumé d'une page distribué aux habitants.",
+        "Elle prouve que les élus prennent leurs décisions sans écouter les habitants."
+      ],
+      "answer": 0,
+      "why": "The judgement is «utile», and its proof is that «une simple habitante pouvait peser sur une décision». Then comes a reservation about the documents. The boredom lasted only until the girl spoke, and the one-page summary is something he would have liked: «aurait suffi» describes what did not happen."
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "You are writing about a training course. Which sentence gives a judgement, not only a fact or a feeling?",
+      "options": [
+        "Cette formation est utile, car on y remplit de vrais formulaires.",
+        "Le deuxième jour, nous avons rempli de vrais formulaires ensemble.",
+        "J'étais très nerveux en entrant dans la salle, le premier matin.",
+        "La formation a duré deux jours et réunissait douze personnes."
+      ],
+      "answer": 0,
+      "why": "«Utile» says what the course is worth, and «car» gives the reason. «Nous avons rempli» and «a duré» only report facts, and «j'étais très nerveux» is a feeling: none of them tells the reader if the course is good."
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Match each sentence with what it does in the article.",
+      "pairs": [
+        {
+          "left": "La visite a commencé à neuf heures.",
+          "right": "reports a fact"
+        },
+        {
+          "left": "J'étais ému en regardant ces photos.",
+          "right": "names a feeling"
+        },
+        {
+          "left": "Ce parcours est bien conçu pour les enfants.",
+          "right": "gives a judgement"
+        },
+        {
+          "left": "Dommage que les textes soient si longs.",
+          "right": "adds a reservation"
+        },
+        {
+          "left": "Réservez au moins une semaine à l'avance.",
+          "right": "advises the readers"
+        }
+      ]
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "Criterion, proof, reservation",
+      "body": [
+        "To judge quickly, choose a criterion before you write. Four of them fit almost any experience: how useful it was, how it was organised, how people were treated, and whether it was worth the time or money.",
+        "Then build three sentences. Criterion: «L'accueil m'a paru excellent.» Proof, taken from your own story: «Une bénévole m'a consacré une heure.» Reservation, one thing that could be better: «En revanche, la salle était trop petite.» The proof must be something the reader has seen in your story, or can picture at once.",
+        "The reservation is where your grammar can show. Use «J'aurais aimé que…» or «Je regrette que…» with the subjunctive, or a past conditional such as «un résumé aurait suffi» for what would have been better."
+      ],
+      "examples": [
+        {
+          "fr": "L'organisation laisse à désirer.",
+          "en": "The organisation leaves something to be desired.",
+          "note": "Criterion, negative but polite"
+        },
+        {
+          "fr": "On m'a renvoyé trois fois d'un guichet à l'autre.",
+          "en": "I was sent from one counter to another three times.",
+          "note": "Proof"
+        },
+        {
+          "fr": "J'aurais aimé que quelqu'un me guide.",
+          "en": "I would have liked someone to guide me.",
+          "note": "Reservation: subjunctive after «aimer que»"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "In your story, a museum guide answered every child's question. Which judgement uses this proof?",
+      "options": [
+        "Le guide est un excellent pédagogue : il a pris le temps de répondre à chaque enfant.",
+        "Le musée est vraiment bien situé : on y accède en métro depuis le centre-ville.",
+        "C'était une visite formidable : je vous assure que tout était parfait ce jour-là.",
+        "Les guides sont trop mal payés : il faudrait augmenter leur salaire sans attendre."
+      ],
+      "answer": 0,
+      "why": "«Pédagogue» is a precise criterion, and «répondre à chaque enfant» takes its proof from the story. «Bien situé» and «mal payés» judge something else, and «tout était parfait» asks the reader to believe you without any proof."
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Add a reservation about the past. Write the verb in the right form.",
+      "sentence": "J'aurais ___ qu'on me prévienne plus tôt. (aimer)",
+      "answers": [
+        "aimé"
+      ],
+      "why": "The past conditional is «avoir» in the conditional plus a past participle: «j'aurais aimé». It says what you wanted and did not get. After «aimer que», the next verb is in the subjunctive: «qu'on me prévienne»."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Give a good point and a reservation: the staff were kind, the waiting was too long. Put the sentence in order.",
+      "words": [
+        "L'accueil",
+        "était chaleureux",
+        "même si",
+        "l'attente",
+        "m'a paru",
+        "interminable"
+      ],
+      "en": "The welcome was warm, even though the wait seemed endless to me.",
+      "why": "«Même si» is followed by the indicative and brings in the reservation. The agreement helps you: «chaleureux» is masculine, so it goes with «l'accueil», not with «l'attente»."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "Make room: compress the story",
+      "body": [
+        "If your story takes 100 words, there is no space left to judge. Most of the lost words are small steps: arriving, sitting down, waiting. Keep the steps that lead to the turning point or give a proof, and compress the rest.",
+        "Tool 1: turn actions into a noun. «J'ai attendu deux heures, puis…» becomes «Après deux heures d'attente, …». Tool 2: use «après avoir» or «après être» plus a participle, but only when both actions have the same subject. Tool 3: report what someone said in one sentence, not in a dialogue: «Il m'a expliqué que le bureau était fermé».",
+        "In tool 3, watch the tense. When the reporting verb is in the past, what was true at that moment goes into the imparfait: «Le bureau est fermé» becomes «que le bureau était fermé»."
+      ],
+      "examples": [
+        {
+          "fr": "Après deux heures d'attente, on m'a appelé.",
+          "en": "After a two-hour wait, I was called.",
+          "note": "A noun replaces three actions"
+        },
+        {
+          "fr": "Après avoir lu l'affiche, j'ai compris mon erreur.",
+          "en": "After reading the poster, I understood my mistake.",
+          "note": "The same person reads and understands"
+        },
+        {
+          "fr": "Elle m'a dit que ma demande était incomplète.",
+          "en": "She told me that my application was incomplete.",
+          "note": "Reported in one sentence"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "Which sentence compresses this passage best?",
+      "context": "Je suis arrivé à huit heures. J'ai pris un numéro. Je me suis assis et j'ai attendu deux heures. Ensuite, une employée m'a appelé.",
+      "options": [
+        "Après deux heures d'attente, une employée m'a enfin appelé.",
+        "Après avoir attendu deux heures, une employée m'a enfin appelé.",
+        "J'ai pris un numéro, puis je me suis assis, puis on m'a appelé.",
+        "Il y avait du monde, comme toujours dans ce genre d'endroit."
+      ],
+      "answer": 0,
+      "why": "The noun «attente» keeps the length of the wait and saves words. «Après avoir attendu…, une employée» is a mistake: it says that the employee waited. «Puis… puis» loses the two hours, and «il y avait du monde» loses the event."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "Report what the nurse said: «Le médecin est en salle d'opération.» Write the verb in the right tense.",
+      "sentence": "L'infirmière m'a dit que le médecin ___ en salle d'opération à ce moment-là. (être)",
+      "answers": [
+        "était"
+      ],
+      "why": "The reporting verb «m'a dit» is in the past, so the present of her words becomes the imparfait: «est» changes to «était». «À ce moment-là» confirms that the two things are at the same time."
+    },
+    {
+      "id": "c4",
+      "type": "choice",
+      "prompt": "Read the prompt and the draft. What should this student add first?",
+      "context": "Consigne : Racontez votre premier don de sang, dites ce que vous avez pensé de l'organisation et conseillez les lecteurs.\n\nBrouillon : En octobre, j'ai donné mon sang pour la première fois dans une école de Regina. J'ai rempli un questionnaire, puis une infirmière a pris ma tension. J'avais un peu peur de l'aiguille. Dix minutes plus tard, c'était fini et je mangeais un biscuit. Allez-y, vous aussi !",
+      "options": [
+        "A judgement on the organisation, with a proof taken from the visit",
+        "A longer description of the needle and of the fear that it caused",
+        "A paragraph on why hospitals everywhere need blood donors so much",
+        "A second invitation to the readers, in stronger and warmer words"
+      ],
+      "answer": 0,
+      "why": "The prompt has three verbs: «racontez», «dites ce que vous avez pensé de l'organisation», «conseillez». The draft tells the story and invites the readers, but it says nothing about the organisation. More fear, general facts or a second invitation would add words and leave that point missing."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen and type the sentence.",
+      "text": "Cette visite m'a ouvert les yeux, malgré une attente trop longue.",
+      "en": "This visit opened my eyes, in spite of too long a wait."
+    },
+    {
+      "id": "t1",
+      "type": "tip",
+      "title": "Two texts, two sittings",
+      "body": [
+        "This lesson ends with two full task 2 prompts, and with both of them it takes about 70 minutes. Do the first one now, in 20 minutes: 4 to plan, 13 to write, 3 to check. Set a timer, or choose \"Time myself on this step\" and watch the clock.",
+        "Keep the second for another day. Stop when you reach it: the page saves your place and your texts, and the lesson opens again there. Before you start it, look at your first text and choose one thing to do better."
+      ]
+    },
+    {
+      "id": "w1",
+      "type": "write",
+      "task": 2,
+      "prompt": "Vous avez accompagné un proche à l'hôpital ou dans une clinique. Vous écrivez un article pour le site d'une association de patients : vous racontez cette journée, vous dites ce que vous avez pensé de l'accueil et de l'organisation, et vous donnez des conseils aux lecteurs.",
+      "minWords": 120,
+      "maxWords": 150,
+      "checklist": [
+        "My text has 120 to 150 words, and the story takes about half of them at most.",
+        "My opening says when, where and who I was with.",
+        "I judge both the welcome and the organisation, as the prompt asks.",
+        "Each judgement has a proof: something that happened that day.",
+        "I say at least one thing that could be better.",
+        "I end with at least one practical piece of advice, using «vous»."
+      ],
+      "modelAnswer": "Six heures aux urgences\n\nUn dimanche de novembre, j'ai accompagné mon père aux urgences d'un hôpital de Winnipeg : il venait de tomber dans l'escalier.\n\nAu bout de dix minutes, une infirmière l'a examiné. Ensuite, nous avons attendu cinq heures sans aucune nouvelle. Mon père avait mal, et je commençais à perdre patience. J'ai fini par interroger un employé. Il m'a expliqué que deux blessés graves étaient arrivés et que les médecins s'occupaient d'eux. Je me suis calmé tout de suite.\n\nL'accueil m'a paru professionnel et humain : malgré la fatigue, le médecin a répondu à toutes nos questions. L'organisation, en revanche, laisse à désirer, car personne ne pense à informer les familles.\n\nMes conseils : apportez la liste des médicaments du malade et de quoi manger, et osez demander des nouvelles."
+    },
+    {
+      "id": "w2",
+      "type": "write",
+      "task": 2,
+      "prompt": "Vous avez fait un achat important que vous avez vite regretté (un appareil, un meuble, un vêtement, un cours…). Vous écrivez un article pour le site d'une association de consommateurs : vous racontez ce qui s'est passé, vous analysez votre erreur et vous dites ce que vous conseillez aux lecteurs.",
+      "minWords": 120,
+      "maxWords": 150,
+      "checklist": [
+        "My text has 120 to 150 words.",
+        "The reader understands what I bought, and when and why I began to regret it.",
+        "I left out the small steps that do not help the story.",
+        "I judge my mistake and give at least one reason for it.",
+        "I report what someone said in one sentence, with the right tense.",
+        "My advice follows from my story, and I speak to the readers with «vous»."
+      ],
+      "modelAnswer": "Un aspirateur à neuf cents dollars\n\nL'hiver dernier, je suis entrée dans un magasin pour acheter une lampe. J'en suis sortie avec un aspirateur à neuf cents dollars.\n\nLe vendeur était très sympathique. Il m'a dit que l'offre se terminait le soir même et que je pouvais payer en plusieurs fois. J'ai signé sans lire le contrat. À la maison, j'ai vu que l'appareil était trop lourd pour mes escaliers. Quand je suis retournée au magasin, on m'a expliqué que les articles en promotion n'étaient pas remboursables. J'étais furieuse contre moi-même.\n\nAvec le recul, mon erreur me paraît évidente : j'ai pensé au rabais, pas à mes besoins. J'aurais dû attendre une nuit avant de décider.\n\nDésormais, je lis les conditions avant de signer. Faites-en autant : deux minutes suffisent."
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "L'accueil était chaleureux, même si l'attente m'a paru interminable.",
+      "en": "The welcome was warm, even though the wait seemed endless to me.",
+      "also": [
+        "L'accueil était chaleureux, même si l'attente m'a semblé interminable.",
+        "L'accueil était chaleureux, bien que l'attente m'ait paru interminable."
+      ]
+    },
+    {
+      "fr": "L'organisation laisse à désirer.",
+      "en": "The organisation leaves something to be desired."
+    },
+    {
+      "fr": "Avec le recul, mon erreur me paraît évidente.",
+      "en": "Looking back, my mistake seems obvious to me.",
+      "also": [
+        "Avec le recul, mon erreur me semble évidente."
+      ]
+    },
+    {
+      "fr": "J'aurais aimé qu'on me prévienne plus tôt.",
+      "en": "I would have liked to be told sooner.",
+      "also": [
+        "J'aurais aimé que l'on me prévienne plus tôt.",
+        "J'aurais voulu qu'on me prévienne plus tôt.",
+        "J'aurais aimé être prévenu plus tôt.",
+        "J'aurais aimé être prévenue plus tôt."
+      ]
+    },
+    {
+      "fr": "Je regrette seulement que les documents soient si difficiles à lire.",
+      "en": "I only regret that the documents are so hard to read.",
+      "also": [
+        "Je regrette seulement que les documents soient aussi difficiles à lire."
+      ]
+    },
+    {
+      "fr": "Un résumé d'une page aurait suffi.",
+      "en": "A one-page summary would have been enough."
+    },
+    {
+      "fr": "Après deux heures d'attente, on m'a enfin appelé.",
+      "en": "After a two-hour wait, I was finally called.",
+      "also": [
+        "Après deux heures d'attente, on m'a enfin appelée.",
+        "Après deux heures d'attente, j'ai enfin été appelé.",
+        "Après deux heures d'attente, j'ai enfin été appelée."
+      ]
+    },
+    {
+      "fr": "J'ai fini par interroger un employé.",
+      "en": "In the end, I asked an employee.",
+      "also": [
+        "J'ai fini par interroger une employée."
+      ]
+    },
+    {
+      "fr": "Il m'a expliqué que le bureau était fermé.",
+      "en": "He explained to me that the office was closed."
+    },
+    {
+      "fr": "Faites-en autant : deux minutes suffisent.",
+      "en": "Do the same: two minutes are enough.",
+      "also": [
+        "Faites de même : deux minutes suffisent.",
+        "Faites la même chose : deux minutes suffisent."
+      ]
+    }
+  ]
+}

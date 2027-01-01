@@ -3,11 +3,13 @@
 import { useContext, useEffect, useState, useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
+import { ExtraTimeNote } from "@/components/ExtraTimeNote";
 import { ApiError } from "@/components/test-runner/api";
 import type { Notice as Reason } from "@/components/test-runner/attempt-session";
 import { Notice } from "@/components/test-runner/Notice";
 import { PlaceContext } from "@/components/test-runner/place";
 import { SPEAKING_SECONDS, type SpeakingInput } from "@/lib/checks/types";
+import { withExtra, type ExtraTime } from "@/lib/exam/extra-time";
 import type { Speech } from "@/lib/exam/speech";
 import { createCheckApi } from "./api";
 import { partPath } from "./parts";
@@ -36,11 +38,15 @@ export function SpeakingPart({
   userId,
   checkId,
   questions,
+  extra,
 }: {
   userId: string;
   checkId: string;
   questions: { i3: Question; t1: Question };
+  extra: ExtraTime;
 }) {
+  const speakFor = { i3: withExtra(SPEAKING_SECONDS.i3, extra), t1: withExtra(SPEAKING_SECONDS.t1, extra) };
+  const prepareFor = withExtra(PREPARE_SECONDS, extra);
   const [api] = useState(() => createCheckApi(userId));
   // A press before the page has come to life would do nothing.
   const ready = useSyncExternalStore(never, () => true, () => false);
@@ -96,10 +102,10 @@ export function SpeakingPart({
   const question = step !== "intro" && (
     <SpeakingQuestion
       key={`${step} ${round}`}
-      number={step === "i3" ? 1 : 2}
+      title={`Question ${step === "i3" ? 1 : 2} of 2`}
       question={questions[step]}
-      maxSeconds={SPEAKING_SECONDS[step]}
-      prepareSeconds={step === "t1" ? PREPARE_SECONDS : 0}
+      maxSeconds={speakFor[step]}
+      prepareSeconds={step === "t1" ? prepareFor : 0}
       microphone={microphone}
       onMicrophone={setMicrophone}
       busy={busy}
@@ -122,10 +128,10 @@ export function SpeakingPart({
               how many long pauses you made.
             </p>
             <ul className="grid list-disc gap-2 pl-5 text-lg">
-              <li>Question 1 is about you. You speak for up to {SPEAKING_SECONDS.i3} seconds.</li>
+              <li>Question 1 is about you. You speak for up to {speakFor.i3} seconds.</li>
               <li>
-                Question 2 asks for your opinion. You have {PREPARE_SECONDS} seconds to prepare, then up to{" "}
-                {SPEAKING_SECONDS.t1} seconds to speak.
+                Question 2 asks for your opinion. You have {prepareFor} seconds to prepare, then up to{" "}
+                {speakFor.t1} seconds to speak.
               </li>
               <li>You can play back your answer and record it again.</li>
               <li>
@@ -134,6 +140,7 @@ export function SpeakingPart({
               <li>If you use a screen reader, headphones keep its voice out of your recording.</li>
               <li>If you leave or reload this page, speaking starts again from question 1.</li>
             </ul>
+            <ExtraTimeNote extra={extra} />
             <div>
               <button
                 type="button"

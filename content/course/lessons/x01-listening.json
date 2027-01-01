@@ -1,0 +1,934 @@
+{
+  "id": "x01-listening",
+  "steps": [
+    {
+      "id": "q1",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Chers clients, aujourd'hui seulement, la boîte de fraises est à trois dollars au lieu de cinq. Les pommes et le pain frais restent au prix habituel."
+        }
+      ],
+      "question": "Quel produit coûte moins cher aujourd'hui ?",
+      "options": [
+        "Les fraises",
+        "Les pommes",
+        "Le pain",
+        "Tous les fruits"
+      ],
+      "answer": 0,
+      "why": "The strawberries are «à trois dollars au lieu de cinq». The apples and the bread stay «au prix habituel», so the offer does not cover all the fruit."
+    },
+    {
+      "id": "q2",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Pardon, madame, cet autobus va à l'aéroport ?"
+        },
+        {
+          "voice": "F",
+          "text": "Non, il va au centre-ville. Pour l'aéroport, c'est le même numéro, mais dans l'autre sens. Traversez la rue, l'arrêt est devant la banque."
+        }
+      ],
+      "question": "Que doit faire l'homme ?",
+      "options": [
+        "Aller à l'arrêt d'en face",
+        "Monter dans cet autobus",
+        "Prendre un autre numéro",
+        "Passer par le centre-ville"
+      ],
+      "answer": 0,
+      "why": "The woman says «Traversez la rue, l'arrêt est devant la banque». The number is right, «c'est le même numéro», but this bus goes the wrong way."
+    },
+    {
+      "id": "q3",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Salut, Paul, c'est Nora. Demain, mon exposition de photos est à l'église, pas au parc. On se retrouve chez moi à six heures et on y va ensemble. Tu te souviens, la dernière fois, c'était à l'école."
+        }
+      ],
+      "question": "Où l'exposition aura-t-elle lieu ?",
+      "options": [
+        "À l'église",
+        "Au parc",
+        "Chez Nora",
+        "À l'école"
+      ],
+      "answer": 0,
+      "why": "Nora says that the exhibition is «à l'église, pas au parc». «Chez moi» is only where they meet before they leave, and the school was «la dernière fois»."
+    },
+    {
+      "id": "q4",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Tu viens manger à la cafétéria avec nous ?"
+        },
+        {
+          "voice": "F",
+          "text": "Pas aujourd'hui. J'ai un appel avec un client à midi. Dommage, j'aime bien leur soupe du mardi ! Je m'achèterai un sandwich plus tard."
+        }
+      ],
+      "question": "Pourquoi la femme ne va-t-elle pas à la cafétéria ?",
+      "options": [
+        "Elle doit parler à un client.",
+        "Elle a déjà mangé un sandwich.",
+        "Elle n'aime pas la nourriture.",
+        "Elle ne travaille pas le mardi."
+      ],
+      "answer": 0,
+      "why": "Her reason is «J'ai un appel avec un client à midi». The sandwich comes later, «je m'achèterai un sandwich plus tard», so she has not eaten yet."
+    },
+    {
+      "id": "q5",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Bienvenue à la chocolaterie. Vous goûterez nos chocolats à la fin de la visite. Avant de vous laver les mains et de mettre un bonnet, laissez vos sacs et vos manteaux au vestiaire. Votre guide arrive dans cinq minutes."
+        }
+      ],
+      "question": "Que doivent faire les visiteurs en premier ?",
+      "options": [
+        "Déposer leurs affaires",
+        "Se laver les mains",
+        "Mettre un bonnet",
+        "Goûter un chocolat"
+      ],
+      "answer": 0,
+      "why": "«Avant de vous laver les mains et de mettre un bonnet, laissez vos sacs et vos manteaux au vestiaire»: the bags and coats come before the rest. The tasting is named first, but it is «à la fin de la visite»."
+    },
+    {
+      "id": "q6",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Bonjour, ici la clinique vétérinaire. L'opération de votre chat s'est bien passée. Il dort encore. Vous pourrez venir le chercher ce soir, après cinq heures. Attention, il ne doit pas aller dehors cette semaine."
+        }
+      ],
+      "question": "Qu'est-ce qui arrivera au chat ce soir ?",
+      "options": [
+        "Il rentrera chez lui.",
+        "Il sera opéré.",
+        "Il sortira dans le jardin.",
+        "Il dormira à la clinique."
+      ],
+      "answer": 0,
+      "why": "The clinic says «Vous pourrez venir le chercher ce soir», so he goes home. The operation is over, «s'est bien passée». He is asleep now, but at the clinic only until this evening, and he must not go outside this week."
+    },
+    {
+      "id": "q7",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Qui prépare la fête des voisins, cette année ?"
+        },
+        {
+          "voice": "M",
+          "text": "Tout le monde ! D'habitude, on achète tout. Cette fois, madame Roy prépare le repas, son fils décore la cour, et moi, je fais les desserts."
+        },
+        {
+          "voice": "F",
+          "text": "Et la musique ?"
+        },
+        {
+          "voice": "M",
+          "text": "On cherche encore quelqu'un."
+        }
+      ],
+      "question": "De quoi l'homme va-t-il s'occuper ?",
+      "options": [
+        "Des desserts",
+        "Du repas",
+        "De la décoration",
+        "De la musique"
+      ],
+      "answer": 0,
+      "why": "The man says «moi, je fais les desserts». The meal is madame Roy's job and the decoration is her son's. For the music, «on cherche encore quelqu'un»."
+    },
+    {
+      "id": "q8",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Bienvenue chez votre fournisseur Internet. Pour payer une facture, faites le un. Pour signaler une panne, faites le deux. Pour annoncer un déménagement, faites le trois. Pour acheter un nouvel appareil, faites le quatre."
+        }
+      ],
+      "question": "Chez vous, Internet ne fonctionne plus. Sur quel numéro appuyez-vous ?",
+      "options": [
+        "Le deux",
+        "Le un",
+        "Le trois",
+        "Le quatre"
+      ],
+      "answer": 0,
+      "why": "Internet that has stopped working is «une panne», and «pour signaler une panne, faites le deux». The other numbers are for a bill, a move and a purchase."
+    },
+    {
+      "id": "q9",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Voici la météo à Sudbury. Ce matin, la pluie continue. Cet après-midi, le ciel sera tout bleu, mais ne sortez pas sans manteau : il fera deux degrés. La neige arrivera pendant la nuit."
+        }
+      ],
+      "question": "Quel temps fera-t-il cet après-midi ?",
+      "options": [
+        "Beau, mais froid",
+        "Beau et chaud",
+        "Gris, mais doux",
+        "Froid, avec de la neige"
+      ],
+      "answer": 0,
+      "why": "In the afternoon «le ciel sera tout bleu», so it won't be grey, but «il fera deux degrés». The rain is for the morning, and the snow comes «pendant la nuit»."
+    },
+    {
+      "id": "q10",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Un message de la bibliothèque. À partir de lundi, vous pourrez garder vos livres quatre semaines au lieu de deux. Rien ne change pour les films : ils sont toujours prêtés pour une semaine. Nos heures d'ouverture restent les mêmes."
+        }
+      ],
+      "question": "Qu'est-ce qui change à partir de lundi ?",
+      "options": [
+        "On pourra garder les livres plus longtemps.",
+        "On pourra emprunter plus de livres.",
+        "On pourra garder les films plus longtemps.",
+        "La bibliothèque fermera plus tard."
+      ],
+      "answer": 0,
+      "why": "Readers may keep books «quatre semaines au lieu de deux». The change is about time, not about how many books. For films, «rien ne change», and the opening hours «restent les mêmes»."
+    },
+    {
+      "id": "q11",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Bonjour, monsieur Nguyen, ici l'hôtel du Vieux Phare. Merci pour votre candidature. Le poste de cuisinier est déjà pris, mais nous cherchons encore un serveur pour l'été. Si cela vous intéresse, rappelez-nous avant vendredi."
+        }
+      ],
+      "question": "Pourquoi l'hôtel appelle-t-il monsieur Nguyen ?",
+      "options": [
+        "Pour lui proposer un autre travail",
+        "Pour l'engager comme cuisinier",
+        "Pour confirmer sa réservation d'été",
+        "Pour lui demander son dossier"
+      ],
+      "answer": 0,
+      "why": "He applied to be a cook, but that job is «déjà pris», and the hotel still needs «un serveur». He is offered a different job. The hotel already has his «candidature»."
+    },
+    {
+      "id": "q12",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "La soupe du jour, elle est faite avec de la crème ?"
+        },
+        {
+          "voice": "F",
+          "text": "Oui, monsieur."
+        },
+        {
+          "voice": "M",
+          "text": "Dommage, je suis allergique au lait. Et la salade ?"
+        },
+        {
+          "voice": "F",
+          "text": "Pas de produits laitiers. Elle est servie avec du poulet."
+        },
+        {
+          "voice": "M",
+          "text": "Parfait, je la prends."
+        }
+      ],
+      "question": "Pourquoi l'homme ne prend-il pas la soupe ?",
+      "options": [
+        "Il ne supporte pas le lait.",
+        "Il ne mange pas de viande.",
+        "Il n'y en a plus aujourd'hui.",
+        "Il n'a pas assez faim."
+      ],
+      "answer": 0,
+      "why": "The soup has cream and he is «allergique au lait». He does eat meat: he accepts the salad «avec du poulet»."
+    },
+    {
+      "id": "q13",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Désolé, le cours de couture du mardi est complet. Il reste des places le jeudi, à sept heures."
+        },
+        {
+          "voice": "F",
+          "text": "Du matin ? Impossible, je travaille."
+        },
+        {
+          "voice": "M",
+          "text": "Je peux vous mettre sur la liste d'attente du mardi."
+        },
+        {
+          "voice": "F",
+          "text": "D'accord, faites ça. On verra bien."
+        }
+      ],
+      "question": "Que décide la femme ?",
+      "options": [
+        "D'attendre une place le mardi",
+        "De s'inscrire au cours du jeudi",
+        "De chercher une autre école",
+        "De changer ses heures de travail"
+      ],
+      "answer": 0,
+      "why": "She answers «D'accord, faites ça» to «la liste d'attente du mardi», so she waits for a Tuesday place. Thursday is «impossible» because she works."
+    },
+    {
+      "id": "q14",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Mélanie Caron, vous êtes infirmière et vous répondez au téléphone la nuit, sur une ligne d'information en santé. Vous dites donc aux gens de quoi ils souffrent ?"
+        },
+        {
+          "voice": "F",
+          "text": "Non, je ne peux pas le savoir sans les voir. Je leur pose des questions pour décider avec eux : rester à la maison, consulter un médecin le lendemain ou aller tout de suite aux urgences. Très souvent, ils raccrochent rassurés et vont se recoucher."
+        }
+      ],
+      "question": "En quoi consiste le travail de Mélanie ?",
+      "options": [
+        "À aider les gens à prendre une décision",
+        "À dire aux gens quelle maladie ils ont",
+        "À prendre des rendez-vous chez le médecin",
+        "À rendre visite aux malades la nuit"
+      ],
+      "answer": 0,
+      "why": "She helps callers choose: «rester à la maison, consulter un médecin le lendemain ou aller tout de suite aux urgences». To the idea that she names the illness, she says «Non, je ne peux pas le savoir sans les voir»."
+    },
+    {
+      "id": "q15",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Devant sa maison, Daniel a remplacé l'asphalte par des plantes. Les voisins le félicitent pour ses fleurs, et la Ville lui a remboursé une partie des travaux. Mais Daniel pensait à autre chose. En trois ans, l'eau est entrée deux fois dans son sous-sol pendant de gros orages. Or, la terre absorbe la pluie, alors que l'asphalte la laisse couler vers les maisons."
+        }
+      ],
+      "question": "Pourquoi Daniel a-t-il fait ces travaux ?",
+      "options": [
+        "Pour protéger sa maison de l'eau",
+        "Pour rendre sa rue plus jolie",
+        "Pour recevoir de l'argent de la Ville",
+        "Pour arroser ses plantes moins souvent"
+      ],
+      "answer": 0,
+      "why": "Water came into his basement twice, and «la terre absorbe la pluie». The flowers and the refund are real, but «Daniel pensait à autre chose» sets them aside as reasons."
+    },
+    {
+      "id": "q16",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Tu as vraiment quitté les réseaux sociaux ?"
+        },
+        {
+          "voice": "F",
+          "text": "Oui, en mars. J'y passais deux heures par soir, et j'en sortais de mauvaise humeur."
+        },
+        {
+          "voice": "M",
+          "text": "Et tes amis ? Et les nouvelles ?"
+        },
+        {
+          "voice": "F",
+          "text": "Mes amis m'appellent, et j'écoute la radio, ça va très bien. Le soir, j'ai recommencé à lire. Non, ça me manque seulement quand j'ai un vieux meuble à vendre. Avant, il partait en une heure !"
+        }
+      ],
+      "question": "Dans quel cas les réseaux sociaux manquent-ils à la femme ?",
+      "options": [
+        "Quand elle veut vendre un objet",
+        "Quand elle veut suivre l'actualité",
+        "Quand elle s'ennuie le soir",
+        "Quand elle veut parler à ses amis"
+      ],
+      "answer": 0,
+      "why": "She misses them «seulement quand j'ai un vieux meuble à vendre». For friends and for the news she has other ways, the phone and the radio, and «ça va très bien»."
+    },
+    {
+      "id": "q17",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Mon restaurant a quitté les applications de livraison l'an dernier. Pourtant, les commandes ne manquaient pas. Mais l'application gardait presque le tiers du prix, et quand un plat arrivait froid, c'est à moi qu'on se plaignait. Maintenant, les clients viennent chercher leur repas eux-mêmes. J'en prépare moins qu'avant, c'est vrai. Mais à la fin du mois, il me reste davantage d'argent, et je connais enfin mes clients."
+        }
+      ],
+      "question": "Quelle a été la conséquence de cette décision pour le restaurant ?",
+      "options": [
+        "Il vend moins, mais il gagne plus.",
+        "Il vend plus, mais il gagne moins.",
+        "Il vend autant, mais à d'autres clients.",
+        "Il reçoit davantage de plaintes."
+      ],
+      "answer": 0,
+      "why": "He prepares fewer meals, «j'en prépare moins qu'avant», but has more money left, «il me reste davantage d'argent». The complaints belong to the time of the application."
+    },
+    {
+      "id": "q18",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Beaucoup de gens visitent un appartement le samedi après-midi, quand tout est calme. Mon conseil : retournez-y un soir de semaine. Vous entendrez les voisins, vous verrez si les autobus passent sous la fenêtre. Et parlez à quelqu'un qui habite l'immeuble : il vous dira ce que l'annonce oublie de dire. Pour le loyer, en revanche, ne perdez pas votre temps, on ne le négocie presque jamais."
+        }
+      ],
+      "question": "Que conseille cette femme ?",
+      "options": [
+        "De revoir le logement à un autre moment",
+        "De faire la visite pendant la fin de semaine",
+        "De discuter le prix avec le propriétaire",
+        "De bien relire tous les détails de l'annonce"
+      ],
+      "answer": 0,
+      "why": "Her advice is «retournez-y un soir de semaine». The Saturday visit is what she criticises, and for the rent she says «ne perdez pas votre temps»."
+    },
+    {
+      "id": "q19",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Quarante candidatures envoyées, et deux réponses, négatives."
+        },
+        {
+          "voice": "F",
+          "text": "Quarante ? Et tu as écrit quarante lettres ?"
+        },
+        {
+          "voice": "M",
+          "text": "Non, j'en ai une bonne. Je change seulement le nom de l'entreprise."
+        },
+        {
+          "voice": "F",
+          "text": "Alors ne cherche pas plus loin. Envoies-en cinq, mais lis chaque annonce et réponds à ce qu'elle demande."
+        },
+        {
+          "voice": "M",
+          "text": "Ça va me prendre un temps fou !"
+        },
+        {
+          "voice": "F",
+          "text": "Moins que quarante lettres pour rien."
+        }
+      ],
+      "question": "Selon la femme, quelle est l'erreur de l'homme ?",
+      "options": [
+        "Il n'adapte pas sa lettre à chaque poste.",
+        "Il n'envoie pas assez de candidatures.",
+        "Il passe trop de temps sur chaque lettre.",
+        "Il se trompe dans le nom des entreprises."
+      ],
+      "answer": 0,
+      "why": "He changes only «le nom de l'entreprise», and she tells him «lis chaque annonce et réponds à ce qu'elle demande». She wants fewer applications, not more: «Envoies-en cinq»."
+    },
+    {
+      "id": "q20",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Le mardi matin, un cinéma de Timmins accueille les parents avec leur bébé. On baisse le son, et personne ne se plaint des pleurs. Les parents parlent surtout du billet à cinq dollars. Carole, la directrice, hausse les épaules : le film, dit-elle, ils n'en voient que la moitié. Mais ensuite, personne ne part. Dans le hall, on boit un café, on compare ses nuits. La semaine dernière, certains n'avaient parlé à aucun adulte depuis trois jours."
+        }
+      ],
+      "question": "Selon Carole, à quoi servent surtout ces matinées ?",
+      "options": [
+        "À sortir les jeunes parents de leur solitude",
+        "À faire payer les places moins cher",
+        "À faire découvrir le cinéma aux bébés",
+        "À offrir aux parents un film sans interruption"
+      ],
+      "answer": 0,
+      "why": "Carole looks at what happens after the film: «personne ne part», and some parents «n'avaient parlé à aucun adulte depuis trois jours». The cheap ticket is what the parents talk about, and she «hausse les épaules». The film itself matters little, since most of them «n'en voient que la moitié»."
+    },
+    {
+      "id": "q21",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "L'appel arrive le soir. C'est la voix de votre petit-fils, en larmes. Il a eu un accident, il lui faut de l'argent. En fait, un logiciel a copié sa voix. Beaucoup de gens pensent démasquer le fraudeur avec une question personnelle, comme le nom du chien. D'autres n'osent pas, de peur de lui livrer un secret. Mais vous ne lui apprendrez rien : il a lu tout ce que votre famille publie en ligne. Raccrochez, et rappelez vous-même votre petit-fils."
+        }
+      ],
+      "question": "Selon cet homme, pourquoi est-il inutile de poser une question personnelle ?",
+      "options": [
+        "Le fraudeur connaît déjà la réponse.",
+        "Le fraudeur raccroche aussitôt.",
+        "Le logiciel invente une réponse.",
+        "On révèle un secret au fraudeur."
+      ],
+      "answer": 0,
+      "why": "The criminal «a lu tout ce que votre famille publie en ligne», so he can answer. Giving away a secret is what some people fear, but the man sets this aside: «vous ne lui apprendrez rien»."
+    },
+    {
+      "id": "q22",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Sophie, vous avez acheté une maison avec vos parents. Qui fait la cuisine ?"
+        },
+        {
+          "voice": "F",
+          "text": "Tout le monde me pose la question ! Nous avons deux cuisines, donc aucune dispute de ce côté-là. Mes parents sont discrets, ils nous aident avec les enfants, et le prix était plus raisonnable à quatre. Ce que nous n'avions pas prévu, mon mari et moi, c'est que nous ne serions plus jamais seuls tous les deux."
+        }
+      ],
+      "question": "Quelle difficulté Sophie n'avait-elle pas prévue ?",
+      "options": [
+        "Le manque de moments en couple",
+        "Les disputes au sujet des repas",
+        "Les remarques de ses parents",
+        "Le coût élevé de la maison"
+      ],
+      "answer": 0,
+      "why": "What they had not foreseen is that «nous ne serions plus jamais seuls tous les deux». People expect arguments about the kitchen, but there are «deux cuisines, donc aucune dispute»."
+    },
+    {
+      "id": "q23",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Depuis le printemps, une petite ville du Nord fait un essai : pour un problème simple, un œil rouge par exemple, on va d'abord à la pharmacie. Les patients évitent une longue attente, et le médecin respire un peu. La pharmacienne, Amira Saleh, réclamait ce projet depuis longtemps, et elle a suivi toutes les formations. Mais elle est seule derrière son comptoir. Quand elle examine un œil, dit-elle, personne ne prépare les médicaments des dix clients qui attendent."
+        }
+      ],
+      "question": "Quel problème la pharmacienne signale-t-elle ?",
+      "options": [
+        "Elle manque de personnel.",
+        "Elle manque de formation.",
+        "Les médecins critiquent son travail.",
+        "Les patients préfèrent voir un médecin."
+      ],
+      "answer": 0,
+      "why": "She is «seule derrière son comptoir», and while she examines someone «personne ne prépare les médicaments». Training is not the problem: «elle a suivi toutes les formations»."
+    },
+    {
+      "id": "q24",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Interdire les ordinateurs dans votre café ? Et les étudiants, alors ?"
+        },
+        {
+          "voice": "F",
+          "text": "Le café d'en face l'a fait, et on y entend de nouveau des conversations."
+        },
+        {
+          "voice": "M",
+          "text": "Peut-être. Mais le mardi matin, sans les étudiants, votre salle est vide. Qui paiera le chauffage ?"
+        },
+        {
+          "voice": "F",
+          "text": "Là, je vous suis : en semaine, on ne change rien. Mais le dimanche, une table de quatre pour un seul écran ?"
+        },
+        {
+          "voice": "M",
+          "text": "Pour un client qui commande trois cafés, madame."
+        }
+      ],
+      "question": "Sur quoi l'homme et la femme sont-ils d'accord ?",
+      "options": [
+        "Il faut accepter les ordinateurs en semaine.",
+        "Les ordinateurs empêchent les conversations.",
+        "Une personne seule doit laisser sa table.",
+        "Le chauffage du café coûte trop cher."
+      ],
+      "answer": 0,
+      "why": "He says that the room would be empty without students on weekdays, and the woman agrees: «Là, je vous suis : en semaine, on ne change rien». Only she praises the conversations at the other café, and only she objects to one person at a table for four on Sundays."
+    },
+    {
+      "id": "q25",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Dans cette usine de Drummondville, les employés proches de la retraite passent leurs derniers mois à regarder travailler les plus jeunes. Ils corrigent un geste, racontent les pannes d'autrefois. La direction a longtemps trouvé l'idée trop chère : payer des gens pour parler ! Puis, un vendredi, un technicien d'expérience a pris sa retraite. Le lundi, personne n'a su redémarrer sa machine. L'arrêt a duré neuf jours."
+        }
+      ],
+      "question": "Qu'est-ce qui a fait changer d'avis la direction ?",
+      "options": [
+        "La perte d'un savoir-faire précieux",
+        "La fatigue des employés les plus âgés",
+        "L'achat d'une machine plus moderne",
+        "Les erreurs répétées des jeunes employés"
+      ],
+      "answer": 0,
+      "why": "After an experienced technician retired, «personne n'a su redémarrer sa machine»: his knowledge had left with him. The machine was not new, and no one says that the young workers keep making mistakes."
+    },
+    {
+      "id": "q26",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Mon épicerie a remplacé ses caissières par des machines. On m'assure que tout va plus vite. Hier, j'ai donc passé mes achats un par un, cherché le code des poireaux, attendu l'employé parce que mon sac pesait trop lourd, puis tout emballé. Le total était exact, rien à dire. Mais il n'avait pas baissé d'un sou. C'est la première fois de ma vie que je travaille gratuitement dans une épicerie."
+        }
+      ],
+      "question": "Que reproche surtout cet homme à ces machines ?",
+      "options": [
+        "Le client fait le travail d'un employé.",
+        "Elles vont vite, mais elles se trompent.",
+        "Les produits coûtent plus cher qu'avant.",
+        "Personne ne vient aider les clients."
+      ],
+      "answer": 0,
+      "why": "He did all the steps himself, and concludes «je travaille gratuitement dans une épicerie». The total was «exact», and the price did not rise: it «n'avait pas baissé»."
+    },
+    {
+      "id": "q27",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Bloquer les loyers pendant deux ans, c'est la seule mesure qui soulagerait les gens dès le mois prochain. Construire, très bien, mais on ne loge personne dans un chantier."
+        },
+        {
+          "voice": "M",
+          "text": "Je ne nie pas l'urgence. C'est la suite qui m'inquiète. Un propriétaire dont les revenus sont bloqués ne refait pas son toit."
+        },
+        {
+          "voice": "F",
+          "text": "La loi l'oblige à entretenir son immeuble."
+        },
+        {
+          "voice": "M",
+          "text": "Encore faut-il des inspecteurs pour la faire respecter. Engagez-en, inscrivez noir sur blanc la date où la mesure prendra fin, et vous me trouverez à vos côtés."
+        },
+        {
+          "voice": "F",
+          "text": "Et si la crise n'est pas terminée à cette date ?"
+        },
+        {
+          "voice": "M",
+          "text": "Nous rouvrirons le débat. Mais je ne signerai pas un chèque en blanc."
+        }
+      ],
+      "question": "Quelle est finalement la position de l'homme sur le blocage des loyers ?",
+      "options": [
+        "Il l'accepterait à certaines conditions.",
+        "Il le refuse, car il nie l'urgence.",
+        "Il l'approuve, mais il le voudrait plus long.",
+        "Il préfère que l'on construise d'abord."
+      ],
+      "answer": 0,
+      "why": "He sets terms: hire inspectors, write down the end date, «et vous me trouverez à vos côtés». He says «Je ne nie pas l'urgence», and it is the woman who mentions building, only to say that it is too slow. He wants an end date, not a longer measure."
+    },
+    {
+      "id": "q28",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "D'un malade, on dit qu'il se bat, qu'il a gagné ou qu'il a perdu. Les journaux parlent toujours d'une longue bataille. L'intention est bonne. Mais j'ai vu une patiente s'excuser devant moi d'être fatiguée, comme un soldat qui aurait quitté son poste. Et si guérir est une victoire, que dira-t-on à celle qui ne guérit pas ? Qu'elle a mal combattu ? Certains patients tiennent à ces mots, ils y puisent de la force, et je ne songe pas à les leur retirer. J'aimerais seulement que nous, soignants, attendions de les entendre dans leur bouche avant de les prendre dans la nôtre."
+        }
+      ],
+      "question": "Que demande ce médecin à ses collègues ?",
+      "options": [
+        "De suivre le vocabulaire choisi par le patient",
+        "De bannir les mots de la guerre à l'hôpital",
+        "D'encourager les malades à se battre davantage",
+        "De parler moins de la fatigue des malades"
+      ],
+      "answer": 0,
+      "why": "Staff should wait to hear these words «dans leur bouche», the patients', before using them. A total ban goes too far: some patients value the words, «et je ne songe pas à les leur retirer»."
+    },
+    {
+      "id": "q29",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "La route de glace qui relie Port-Amont au reste de la région n'ouvrira qu'à la fin du mois, trois semaines plus tard que l'an dernier. Le froid est pourtant bien là. Mais la neige, tombée en abondance dès novembre, recouvre le lac et, comme une couverture, elle le protège du gel. Des équipes déneigent donc le tracé chaque nuit, avec des engins légers. En attendant, les aliments frais arrivent par avion. Le carburant, lui, ne voyage que par la route, et les réserves du village suffisent jusqu'au dix-huit. Le ministère des Transports pourrait limiter le chauffage des bâtiments publics ; il assure que les logements ne seraient pas touchés."
+        }
+      ],
+      "question": "Qu'est-ce qui retarde l'ouverture de la route ?",
+      "options": [
+        "La neige empêche la glace d'épaissir.",
+        "Le froid est arrivé plus tard que prévu.",
+        "Le carburant manque pour les engins.",
+        "Les équipes ne travaillent que la nuit."
+      ],
+      "answer": 0,
+      "why": "The snow lies on the lake and, «comme une couverture, elle le protège du gel», so the ice can't grow thick enough. The cold is not late: «Le froid est pourtant bien là». The fuel is what the village may run short of because the road is closed; it is a result of the delay, not its cause. Night work is part of the solution."
+    },
+    {
+      "id": "q30",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Claire Aubin, vous étudiez l'épave d'un navire marchand découverte au large du phare. Quand la verra-t-on au musée ?"
+        },
+        {
+          "voice": "F",
+          "text": "Jamais, je l'espère. À quarante mètres, dans une eau froide et presque sans oxygène, ce bois a traversé deux siècles sans dommage."
+        },
+        {
+          "voice": "M",
+          "text": "Le sortir coûterait donc trop cher ?"
+        },
+        {
+          "voice": "F",
+          "text": "On le croit souvent. En réalité, un donateur nous a offert la somme. Mais ce qui nous renseigne, c'est la place de chaque objet : la vaisselle près du feu, les outils sous la cargaison. Soulevez la coque, tout se mélange, et vous exposerez un beau bateau muet. Nous préférons le mesurer, le filmer, et le laisser à ceux qui auront un jour de meilleurs instruments."
+        }
+      ],
+      "question": "Pourquoi cette spécialiste veut-elle laisser l'épave au fond de l'eau ?",
+      "options": [
+        "La déplacer ferait perdre des informations.",
+        "La sortir de l'eau coûterait trop cher.",
+        "Son bois est déjà trop abîmé.",
+        "Le musée manque de place pour l'exposer."
+      ],
+      "answer": 0,
+      "why": "What teaches her something is «la place de chaque objet», and if the ship is lifted, «tout se mélange»: it becomes «muet», with nothing left to tell. Money is the interviewer's guess, and she rejects it, because «un donateur nous a offert la somme». The wood has lasted «deux siècles sans dommage»."
+    },
+    {
+      "id": "q31",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Avis du bureau des élections. Dimanche, les électeurs du quartier nord voteront à l'aréna, et non à l'école, où il y a des travaux. Les portes seront ouvertes de neuf heures à vingt heures. Présentez une pièce d'identité. Vous n'en avez pas ? Vous pourrez voter si un électeur du même quartier vous accompagne et confirme par écrit qui vous êtes. Il ne peut le faire que pour une seule personne. Une facture ou une carte de bibliothèque ne suffira pas. Enfin, ceux qui ont déjà voté par la poste n'ont pas à se déplacer."
+        }
+      ],
+      "question": "Que doit faire un électeur qui n'a pas de pièce d'identité ?",
+      "options": [
+        "Venir avec un électeur de son quartier",
+        "Apporter une facture à son nom",
+        "Déclarer par écrit qui il est",
+        "Se présenter à l'école de son quartier"
+      ],
+      "answer": 0,
+      "why": "Without an identity document you can still vote «si un électeur du même quartier vous accompagne» and confirms in writing who you are. A bill «ne suffira pas». It is the other elector who «confirme par écrit», not the voter alone. The post concerns only people who «ont déjà voté». The school has building work, so everyone votes «à l'aréna»."
+    },
+    {
+      "id": "q32",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Prenons deux agences d'une même banque. Dans la première, il y a une file devant chaque guichet. Dans la seconde, une file unique mène à tous les guichets. Nous avons chronométré quatre mille clients : l'attente moyenne est la même, environ six minutes. Or, dans la seconde, les plaintes sont trois fois moins nombreuses. Les employés y étaient peut-être plus aimables. Nous avons donc échangé les deux équipes pendant un mois, et l'écart n'a pas bougé. Reste une différence. Quand il y a plusieurs files, un client sur deux voit passer avant lui quelqu'un qui est arrivé après. Les gens supportent donc assez bien de perdre six minutes. Ils supportent mal que d'autres en perdent moins."
+        }
+      ],
+      "question": "Pourquoi les chercheurs ont-ils échangé les deux équipes ?",
+      "options": [
+        "Pour vérifier si l'accueil expliquait l'écart",
+        "Pour réduire l'attente dans la première agence",
+        "Pour rendre les employés plus aimables",
+        "Pour répondre aux plaintes des clients"
+      ],
+      "answer": 0,
+      "why": "The staff in the second branch «étaient peut-être plus aimables»: that was another possible explanation. The teams changed places to test it, and since «l'écart n'a pas bougé», it was ruled out. The swap was a check, not an attempt to improve the service or to shorten a wait that was «la même» in both places."
+    },
+    {
+      "id": "q33",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Avancer les horloges au printemps, les reculer à l'automne : supprimons ce rituel. Il fatigue tout le monde, et plus personne ne sait à quoi il sert."
+        },
+        {
+          "voice": "M",
+          "text": "Là-dessus, je vous suis volontiers. Et ensuite, quelle heure garderez-vous ?"
+        },
+        {
+          "voice": "F",
+          "text": "L'heure avancée, bien sûr. Les gens veulent de la lumière après le travail."
+        },
+        {
+          "voice": "M",
+          "text": "En janvier, vos enfants partiront donc à l'école en pleine nuit, et le soleil se lèvera pendant le cours de mathématiques."
+        },
+        {
+          "voice": "F",
+          "text": "On peut commencer les cours plus tard."
+        },
+        {
+          "voice": "M",
+          "text": "Et les usines, les autobus, les garderies ? Vous aurez remplacé deux mauvaises nuits par quatre mois de désordre. Gardons l'heure normale toute l'année, et mettons-nous d'accord avec la province voisine avant de voter."
+        }
+      ],
+      "question": "Sur quoi les deux invités sont-ils en désaccord ?",
+      "options": [
+        "Sur l'heure qu'il faudrait garder",
+        "Sur la fin du changement d'heure",
+        "Sur la fatigue causée par ce rituel",
+        "Sur le besoin de lumière des enfants"
+      ],
+      "answer": 0,
+      "why": "She would keep «l'heure avancée» (summer time), and he answers «Gardons l'heure normale toute l'année» (standard time, kept in winter). On ending the change itself, and on the tiredness it causes, he agrees with her: «Là-dessus, je vous suis volontiers». Nobody disputes that children need light; he only uses the dark mornings against her choice."
+    },
+    {
+      "id": "q34",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Il y a trois ans, la Ville s'était engagée à réduire de moitié le sel répandu dans ses rues en hiver, afin de protéger le lac qui l'alimente en eau. Selon un rapport publié ce matin, l'objectif est atteint, sans hausse du nombre d'accidents. Pourtant, le lac est de plus en plus salé. Les auteurs ont d'abord pensé au sel accumulé dans le sol ; les analyses écartent cette piste. Ils rappellent en revanche que les terrains des centres commerciaux couvrent presque autant de surface que les rues, qu'aucune règle ne s'y applique, et que personne ne mesure ce qu'on y verse. La mairie se félicite de ses résultats. Elle n'a pas souhaité commenter cette dernière partie."
+        }
+      ],
+      "question": "Que laisse entendre ce rapport ?",
+      "options": [
+        "Le sel des terrains privés abîme le lac.",
+        "La Ville a menti sur le sel de ses rues.",
+        "Les rues sont devenues plus dangereuses.",
+        "Le vieux sel du sol continue de couler."
+      ],
+      "answer": 0,
+      "why": "The streets get half as much salt and the lake is still «de plus en plus salé», so the salt comes from somewhere else. The report rules out the ground and then points at the shopping centres, where «personne ne mesure ce qu'on y verse». It never says so directly. It does confirm the City's own figures («l'objectif est atteint») and finds no rise in accidents."
+    },
+    {
+      "id": "q35",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Le vieux barrage de la rivière sera démoli l'an prochain. Les saumons vont donc revenir ?"
+        },
+        {
+          "voice": "F",
+          "text": "Ils pourront passer : c'est tout ce que j'affirme. Ce barrage ne sert plus, et il menace les maisons en aval. Cela suffit à justifier les travaux."
+        },
+        {
+          "voice": "M",
+          "text": "Pourtant, l'affiche du ministère montre un saumon qui saute."
+        },
+        {
+          "voice": "F",
+          "text": "Je n'ai pas choisi l'affiche. En quatre-vingts ans, la boue a recouvert les fonds où ces poissons pondaient, et il faudra bien des printemps pour les nettoyer. J'avais demandé que l'on compte les saumons pendant quinze ans. On nous en accorde trois. À ce moment-là, si nous n'avons rien vu, on dira que l'opération a échoué, alors qu'elle aura à peine commencé."
+        }
+      ],
+      "question": "Que craint cette biologiste ?",
+      "options": [
+        "Que l'on juge les résultats trop tôt",
+        "Que les travaux abîment les maisons voisines",
+        "Que le barrage soit démoli pour rien",
+        "Que les saumons ne puissent pas passer"
+      ],
+      "answer": 0,
+      "why": "She asked for fifteen years of counting and got three. If no fish have been seen by then, people will say «que l'opération a échoué, alors qu'elle aura à peine commencé». The houses are in danger from the dam as it stands, not from the work, and that danger «suffit à justifier les travaux». She is sure of one thing about the salmon: «Ils pourront passer»."
+    },
+    {
+      "id": "q36",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Je dessine des plans de métro, et on m'écrit pour me signaler mes erreurs. La rivière n'a pas cette forme, deux stations sont en réalité toutes proches, telle ligne n'est pas droite du tout. C'est vrai, et je l'ai fait exprès. Un jour, pour avoir la paix, j'ai préparé un plan exact, avec chaque virage et chaque distance. Cent voyageurs l'ont essayé. Ils le trouvaient très beau. Ils mettaient aussi deux fois plus de temps à trouver où changer de ligne. Sous terre, personne ne se demande où est la rivière. Un bon plan répond à une question. Il se tait sur les autres."
+        }
+      ],
+      "question": "Selon cet homme, qu'est-ce qui fait un bon plan de métro ?",
+      "options": [
+        "Il ne garde que les renseignements utiles.",
+        "Il respecte les distances réelles.",
+        "Il est agréable à regarder.",
+        "Il aide aussi à se repérer dans la rue."
+      ],
+      "answer": 0,
+      "why": "A good map «répond à une question» and «se tait sur les autres»: it leaves out what the traveller doesn't need. The exact map, with «chaque distance», made people slower, although they found it «très beau». Life above ground is what he leaves aside: «Sous terre, personne ne se demande où est la rivière»."
+    },
+    {
+      "id": "q37",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Une petite ville avait créé une alerte téléphonique pour les tempêtes. La première année, elle a servi deux fois, et les rues se sont vidées en dix minutes. Puis un orage est passé sans que personne soit prévenu, et le maire a dû s'excuser dans le journal. Par prudence, on a donc envoyé un message pour la pluie, puis pour le vent, puis pour la chaleur. Chacun de ces messages était exact, j'insiste. En octobre, la grande tempête est arrivée. Les téléphones ont sonné, et les gens ont continué à promener leur chien. On a parlé d'insouciance. Moi, j'ai demandé à relire les messages de l'été. Il y en avait soixante et un."
+        }
+      ],
+      "question": "Quelle leçon cette femme tire-t-elle de cette histoire ?",
+      "options": [
+        "À force d'avertir, on n'est plus écouté.",
+        "Une fausse alerte détruit la confiance du public.",
+        "Les habitants prennent les tempêtes à la légère.",
+        "Il vaut mieux prévenir trop souvent que pas assez."
+      ],
+      "answer": 0,
+      "why": "After «soixante et un» messages in one summer, people no longer reacted when the great storm came. No alert was false: «Chacun de ces messages était exact». Others spoke of «insouciance», but her answer, «Moi, j'ai demandé à relire les messages de l'été», puts the cause in the number of alerts, not in careless people."
+    },
+    {
+      "id": "q38",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Notre logiciel trie les candidatures sans connaître ni le nom, ni l'âge, ni le sexe des gens. Le travail prend une heure au lieu d'une semaine, et on peut difficilement être plus juste."
+        },
+        {
+          "voice": "F",
+          "text": "Et comment a-t-il appris à reconnaître un bon dossier ?"
+        },
+        {
+          "voice": "M",
+          "text": "Avec ceux des employés que nous avons promus depuis vingt ans."
+        },
+        {
+          "voice": "F",
+          "text": "Promus par vos cadres de l'époque, donc. Et une personne qui s'est arrêtée trois ans pour ses enfants, qu'en fait-il ?"
+        },
+        {
+          "voice": "M",
+          "text": "Il baisse un peu sa note. C'est rare, chez nos anciens promus."
+        },
+        {
+          "voice": "F",
+          "text": "Je n'aurais pas trouvé meilleur exemple. Vous avez effacé les noms, monsieur, pas les habitudes."
+        }
+      ],
+      "question": "Que veut démontrer la femme au sujet du logiciel ?",
+      "options": [
+        "Il reproduit les préférences du passé.",
+        "Il devine l'identité des candidats.",
+        "Il est rapide, mais moins juste que les cadres.",
+        "Il a étudié un nombre insuffisant de dossiers."
+      ],
+      "answer": 0,
+      "why": "The software learned from people promoted by «vos cadres de l'époque», so it marks down a career break as they did: «Vous avez effacé les noms, monsieur, pas les habitudes». She does not prefer the old managers, since their choices are the source of the problem."
+    },
+    {
+      "id": "q39",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Mon arrière-grand-mère consacrait tout son lundi à la lessive. La machine à laver devait lui rendre cette journée, et elle la lui a rendue. Puis on a trouvé normal de changer de chemise chaque matin, et la machine s'est mise à tourner quatre fois par semaine. Je pense à elle quand on me promet un outil qui rédigera mes courriels en trois secondes. Je ne doute pas des trois secondes. Je me demande combien de courriels on attendra de moi l'an prochain. Le temps gagné existe bel et bien. Il est rare, en revanche, qu'il reste longtemps dans la poche de celui qui l'a gagné."
+        }
+      ],
+      "question": "Que pense cet homme des outils qui font gagner du temps ?",
+      "options": [
+        "Ils finissent par augmenter ce qu'on attend de nous.",
+        "Ils sont beaucoup moins rapides qu'on le prétend.",
+        "Ils sont rapides, mais ils font mal le travail.",
+        "Ils sont plus utiles à la maison qu'au bureau."
+      ],
+      "answer": 0,
+      "why": "The machine led to more washing, and he wonders «combien de courriels on attendra de moi l'an prochain»: the time saved is taken back by new demands. Speed is not in doubt: «Je ne doute pas des trois secondes». Nor does he say that the work is badly done: his great-grandmother did get her Monday back, «elle la lui a rendue»."
+    }
+  ]
+}

@@ -1,0 +1,491 @@
+{
+  "id": "m09-l4",
+  "minutes": 28,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "Words you will hear in Québec",
+      "body": [
+        "The French of Québec and the French of France share the same written grammar and nearly all of their vocabulary. A small group of everyday words differs. They are short, frequent and quick to learn.",
+        "Many are neutral and fit any situation: «la fin de semaine» (the weekend), «magasiner» (to shop), «un courriel» (an email), «un dépanneur» (a corner store), «présentement» (at the moment), «dispendieux» (expensive), «un cellulaire» (a cell phone). Others are informal: «un char» (a car), «jaser» (to chat), «mon chum» (my boyfriend), «ma blonde» (my girlfriend).",
+        "Meals need care. In Québec, «le déjeuner» is in the morning, «le dîner» at noon and «le souper» in the evening. In most of France, «le déjeuner» is at noon and «le dîner» in the evening. If a meal matters to the answer, look for a second clue, such as a time.",
+        "«Tantôt» means “a little while ago” or “in a little while”, on the same day. The verb decides: past tense, it has happened; future or present, it is still to come."
+      ],
+      "examples": [
+        {
+          "fr": "Je l'ai vue tantôt.",
+          "en": "I saw her a little while ago.",
+          "note": "Past tense: earlier today"
+        },
+        {
+          "fr": "Je t'appelle tantôt.",
+          "en": "I'll call you in a little while.",
+          "note": "Still to come: later today"
+        },
+        {
+          "fr": "Mon chum travaille en fin de semaine.",
+          "en": "My boyfriend is working this weekend.",
+          "note": "«En fin de semaine»: at the weekend"
+        },
+        {
+          "fr": "Je suis occupée présentement.",
+          "en": "I'm busy at the moment.",
+          "note": "«Présentement»: en ce moment"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Match each word used in Québec to its meaning.",
+      "pairs": [
+        {
+          "left": "la fin de semaine",
+          "right": "le samedi et le dimanche"
+        },
+        {
+          "left": "magasiner",
+          "right": "faire des achats"
+        },
+        {
+          "left": "un char",
+          "right": "une voiture"
+        },
+        {
+          "left": "le souper",
+          "right": "le repas du soir"
+        },
+        {
+          "left": "un dépanneur",
+          "right": "un petit magasin de quartier"
+        },
+        {
+          "left": "jaser",
+          "right": "bavarder"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "Your colleague from Trois-Rivières says: «On dîne ensemble demain ?» When does she most likely want to meet you?",
+      "options": [
+        "Around noon",
+        "In the evening",
+        "Early in the morning",
+        "In the middle of the afternoon"
+      ],
+      "answer": 0,
+      "why": "In Québec, «dîner» is the midday meal. The evening meal is «le souper», and the morning one is «le déjeuner»."
+    },
+    {
+      "id": "l1",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Qu'est-ce que tu fais en fin de semaine ?"
+        },
+        {
+          "voice": "M",
+          "text": "Samedi, je magasine avec ma sœur, elle cherche un manteau d'hiver. On va dîner au marché, puis on continue tout l'après-midi. Pourquoi ?"
+        },
+        {
+          "voice": "F",
+          "text": "J'organise un souper chez moi, samedi, avec des collègues de Trois-Rivières. Tu pourrais venir après tes achats ?"
+        },
+        {
+          "voice": "M",
+          "text": "Avec plaisir ! Par contre, mon char est au garage. Je prendrai l'autobus, alors garde-moi une assiette si je suis en retard."
+        }
+      ],
+      "question": "À quoi la femme invite-t-elle son ami ?",
+      "options": [
+        "À un repas, samedi soir.",
+        "À un repas, samedi midi.",
+        "À une journée d'achats, samedi.",
+        "À une visite du marché, dimanche."
+      ],
+      "answer": 0,
+      "why": "«Un souper» is an evening meal in Québec. The meal at noon is «On va dîner au marché», which he will have with his sister, before the afternoon."
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Complete with the usual word for “email” in Canada. It is one word and starts with “c”.",
+      "sentence": "Envoyez-moi votre dossier complet par ___.",
+      "answers": [
+        "courriel"
+      ],
+      "why": "«Courriel» combines «courrier» and «électronique». It is neutral, so it fits a formal message as well as a chat between friends."
+    },
+    {
+      "id": "l2",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Julie, as-tu vu le courriel de la cliente de Gatineau ? Elle l'a envoyé tantôt, pendant que tu dînais."
+        },
+        {
+          "voice": "F",
+          "text": "Non, je viens de rentrer. Qu'est-ce qu'elle veut ?"
+        },
+        {
+          "voice": "M",
+          "text": "Elle trouve notre projet trop dispendieux. Elle aimerait qu'on enlève la peinture du sous-sol."
+        },
+        {
+          "voice": "F",
+          "text": "Bon, je regarde ça. Je l'appellerai tantôt, après la réunion."
+        },
+        {
+          "voice": "M",
+          "text": "Appelle-la avant, si tu peux. Elle part en vacances ce soir, et elle a aussi contacté deux autres entreprises."
+        }
+      ],
+      "question": "Pourquoi la cliente a-t-elle écrit ?",
+      "options": [
+        "Elle trouve le prix trop élevé.",
+        "Elle veut faire peindre son sous-sol.",
+        "Elle a choisi une autre entreprise.",
+        "Elle veut attendre la fin de ses vacances."
+      ],
+      "answer": 0,
+      "why": "«Trop dispendieux» means «trop cher». She wants to take the painting out, not add it. Notice «tantôt» twice: «Elle l'a envoyé tantôt» is earlier, «Je l'appellerai tantôt» is later."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "Sounds: a few regular changes",
+      "body": [
+        "An accent is not random. It changes certain sounds, nearly always in the same way. Take this part as information: you can't learn an accent by reading about it, and your device's voice may not have these sounds. Read the descriptions, then listen for them on Radio-Canada or in a series.",
+        "First, «t» and «d» take a light «s» or «z» sound before the sounds «i» and «u». «Tu» is close to «tsu», and «mardi» is close to «mardzi». This is very common in Québec, in careful speech too.",
+        "Second, some long vowels glide, especially in informal speech: in «fête» or «neige», the vowel can change a little before it ends. Short «i», «u» and «ou» before many final consonants are more relaxed, as in «vite» or «route».",
+        "Last, a point of grammar: in informal speech, a small «tu» after the verb can mark a yes or no question. It does not mean “you”: «C'est-tu loin ?» is «Est-ce que c'est loin ?»."
+      ],
+      "examples": [
+        {
+          "fr": "Il vient-tu avec nous ?",
+          "en": "Is he coming with us?",
+          "note": "«-tu» marks the question: «Est-ce qu'il vient avec nous ?»"
+        },
+        {
+          "fr": "J'ai pas faim pantoute.",
+          "en": "I'm not hungry at all.",
+          "note": "«Pantoute»: pas du tout, informal"
+        },
+        {
+          "fr": "Il fait frette ce matin.",
+          "en": "It's freezing this morning.",
+          "note": "«Frette»: very cold, informal"
+        },
+        {
+          "fr": "— Merci ! — Bienvenue !",
+          "en": "— Thank you. — You're welcome.",
+          "note": "In France: «de rien», «je vous en prie»"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "You hear something close to «Tsu pars mardzi ?». Which sentence is it?",
+      "options": [
+        "«Tu pars mardi ?»",
+        "«Tu parles mardi ?»",
+        "«Tout part mardi ?»",
+        "«Tu pars mercredi ?»"
+      ],
+      "answer": 0,
+      "why": "Before the sounds «u» and «i», «t» sounds close to «ts» and «d» close to «dz». Take away the light «s» and «z», and you have «Tu pars mardi ?»."
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "A friend in Québec asks: «Ton frère vient-tu souper ?» What does he want to know?",
+      "options": [
+        "Whether your brother is coming for the evening meal",
+        "Whether your brother is coming for the midday meal",
+        "Whether you are both coming for the evening meal",
+        "Whether your brother came to eat yesterday"
+      ],
+      "answer": 0,
+      "why": "The verb «vient» goes with «ton frère», so «-tu» can't be the subject: it marks a yes or no question. «Souper» is the evening meal."
+    },
+    {
+      "id": "m2",
+      "type": "match",
+      "prompt": "Match each informal Québec sentence to its meaning.",
+      "pairs": [
+        {
+          "left": "C'est-tu loin ?",
+          "right": "Is it far?"
+        },
+        {
+          "left": "C'est pas loin pantoute.",
+          "right": "It isn't far at all."
+        },
+        {
+          "left": "Il fait frette dehors.",
+          "right": "It's very cold outside."
+        },
+        {
+          "left": "Il vient-tu demain ?",
+          "right": "Is he coming tomorrow?"
+        },
+        {
+          "left": "— Merci ! — Bienvenue !",
+          "right": "— Thank you. — You're welcome."
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Pardon, madame, est-ce que le dépanneur est loin d'ici ?"
+        },
+        {
+          "voice": "F",
+          "text": "Pas du tout, c'est juste au coin. Vous cherchez quoi, exactement ?"
+        },
+        {
+          "voice": "M",
+          "text": "Du lait, pour le déjeuner des enfants, demain matin."
+        },
+        {
+          "voice": "F",
+          "text": "Ah, du lait, ils n'en ont plus, j'en arrive ! Allez plutôt à l'épicerie, en face de l'église. Elle ferme à neuf heures, ça vous laisse vingt minutes."
+        },
+        {
+          "voice": "M",
+          "text": "Merci beaucoup, madame, c'est très gentil."
+        },
+        {
+          "voice": "F",
+          "text": "Bienvenue ! Et fermez votre manteau, il fait très froid ce soir !"
+        }
+      ],
+      "question": "Pourquoi la femme conseille-t-elle l'épicerie ?",
+      "options": [
+        "Il n'y a plus de lait au dépanneur.",
+        "Le dépanneur est trop loin.",
+        "Le dépanneur ferme dans vingt minutes.",
+        "Le lait y est moins cher."
+      ],
+      "answer": 0,
+      "why": "«Du lait, ils n'en ont plus» is the reason. The store is close, «juste au coin», and the twenty minutes are about the grocery store."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen, then write the sentence.",
+      "text": "En fin de semaine, on va magasiner à Québec.",
+      "en": "This weekend, we're going shopping in Québec City."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "A new accent: stay calm, tune in",
+      "body": [
+        "French is spoken on several continents, and in Canada well beyond Québec: in Acadia, Ontario and Manitoba, for example. You can't study every accent. You can learn to adjust quickly.",
+        "Give your ear a few seconds. At the start, aim only for the topic and the relation between the speakers. Then hold on to what you know: names, numbers, verbs and connectors. When a sound seems odd, look for the pattern, because it will come back. If you hear «tsu» for «tu» once, you will hear it again.",
+        "One unknown word is rarely the whole answer. Keep listening, because people often repeat or explain an idea.",
+        "A few words differ elsewhere too. In Belgium and Switzerland, 70 is «septante» and 90 is «nonante». Belgium says «quatre-vingts» for 80; some Swiss cantons say «huitante». In both countries, as in Québec, many people say «déjeuner, dîner, souper» for the three meals."
+      ],
+      "examples": [
+        {
+          "fr": "Il y a septante-cinq places.",
+          "en": "There are seventy-five seats.",
+          "note": "Belgium, Switzerland: 75"
+        },
+        {
+          "fr": "Ma grand-mère a nonante ans.",
+          "en": "My grandmother is ninety.",
+          "note": "Belgium, Switzerland: 90"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "type": "choice",
+      "prompt": "A speaker from Brussels says: «Le billet coûte nonante-six euros.» How much is it?",
+      "options": [
+        "96 euros",
+        "76 euros",
+        "86 euros",
+        "69 euros"
+      ],
+      "answer": 0,
+      "why": "«Nonante» is 90 in Belgium and Switzerland, so «nonante-six» is 96, or «quatre-vingt-seize». «Septante-six» would be 76."
+    },
+    {
+      "id": "l4",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Élise, vous êtes arrivée de Belgique il y a deux ans. La langue vous a-t-elle posé problème ?"
+        },
+        {
+          "voice": "F",
+          "text": "L'accent, une semaine à peine, le temps de m'habituer. Ce sont les nombres qui m'ont joué des tours. Au bureau, quand je disais septante ou nonante, on me faisait toujours répéter. Par contre, pour les repas, aucune surprise : chez moi aussi, on dîne à midi et on soupe le soir."
+        },
+        {
+          "voice": "M",
+          "text": "Et aujourd'hui ?"
+        },
+        {
+          "voice": "F",
+          "text": "Aujourd'hui, je magasine, je jase, et ma mère me demande au téléphone où j'ai appris tous ces mots !"
+        }
+      ],
+      "question": "Qu'est-ce que ses collègues comprenaient mal ?",
+      "options": [
+        "Sa façon de dire certains nombres.",
+        "Sa façon de nommer les repas.",
+        "Son accent, pendant deux ans.",
+        "Ses messages au téléphone."
+      ],
+      "answer": 0,
+      "why": "«Quand je disais septante ou nonante, on me faisait toujours répéter»: the numbers were the problem. The meals have the same names («aucune surprise»), and the accent took her only a week."
+    },
+    {
+      "id": "l5",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Depuis un an, un ancien autobus transformé en librairie s'arrête dans six villages de la région. Et dès la fin de semaine prochaine, il en visitera deux de plus. Derrière le volant, Maude Gélinas. À la caisse, son conjoint, Étienne."
+        },
+        {
+          "voice": "F",
+          "text": "Au début, on voulait seulement vendre des livres. Mais les gens restent, ils jasent, ils prennent un café. Tantôt, un monsieur est venu sans rien acheter : il voulait nous parler du roman de la dernière fois. C'est pour ça qu'on continue. Ce n'est pas avec des livres à deux dollars qu'on va devenir riches !"
+        }
+      ],
+      "question": "Qu'est-ce qui donne envie à Maude de continuer ?",
+      "options": [
+        "Les échanges avec les visiteurs.",
+        "Les profits de la librairie.",
+        "Le plaisir de conduire un autobus.",
+        "Le plaisir de voyager en couple."
+      ],
+      "answer": 0,
+      "why": "«C'est pour ça qu'on continue» points back to the people who «restent» and «jasent» (chat). The last sentence rules out money. Étienne is her partner («son conjoint»), but she does not give that as a reason."
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "Qu'est-ce que tu fais en fin de semaine ?",
+      "en": "What are you doing this weekend?",
+      "also": [
+        "Qu'est-ce que tu fais cette fin de semaine ?",
+        "Que fais-tu en fin de semaine ?",
+        "Tu fais quoi en fin de semaine ?",
+        "Qu'est-ce que vous faites en fin de semaine ?",
+        "Que faites-vous en fin de semaine ?",
+        "Qu'est-ce que tu fais ce week-end ?"
+      ]
+    },
+    {
+      "fr": "On va magasiner samedi.",
+      "en": "We're going shopping on Saturday.",
+      "also": [
+        "Nous allons magasiner samedi.",
+        "On magasine samedi.",
+        "On va faire du magasinage samedi.",
+        "On va faire les magasins samedi."
+      ]
+    },
+    {
+      "fr": "Je t'envoie un courriel.",
+      "en": "I'll send you an email.",
+      "also": [
+        "Je vous envoie un courriel.",
+        "Je vais t'envoyer un courriel.",
+        "Je vais vous envoyer un courriel.",
+        "Je t'enverrai un courriel.",
+        "Je vous enverrai un courriel."
+      ]
+    },
+    {
+      "fr": "Je te rappelle tantôt.",
+      "en": "I'll call you back in a little while.",
+      "also": [
+        "Je vous rappelle tantôt.",
+        "Je te rappellerai tantôt.",
+        "Je vous rappellerai tantôt.",
+        "Je vais te rappeler tantôt.",
+        "Je te rappelle tout à l'heure.",
+        "Je vous rappelle tout à l'heure."
+      ]
+    },
+    {
+      "fr": "On soupe à quelle heure ?",
+      "en": "What time are we having supper?",
+      "also": [
+        "À quelle heure est-ce qu'on soupe ?",
+        "À quelle heure on soupe ?",
+        "À quelle heure soupe-t-on ?",
+        "Nous soupons à quelle heure ?",
+        "À quelle heure soupons-nous ?"
+      ]
+    },
+    {
+      "fr": "Il y a un dépanneur au coin de la rue.",
+      "en": "There's a convenience store on the corner.",
+      "also": [
+        "Il y a un dépanneur au coin."
+      ]
+    },
+    {
+      "fr": "C'est trop dispendieux pour moi.",
+      "en": "It's too expensive for me.",
+      "also": [
+        "C'est trop cher pour moi."
+      ]
+    },
+    {
+      "fr": "Je ne suis pas disponible présentement.",
+      "en": "I'm not available at the moment.",
+      "also": [
+        "Présentement, je ne suis pas disponible.",
+        "Je ne suis pas disponible en ce moment.",
+        "Je ne suis pas disponible actuellement.",
+        "Je ne suis pas disponible pour le moment."
+      ]
+    },
+    {
+      "fr": "On a jasé toute la soirée.",
+      "en": "We chatted all evening.",
+      "also": [
+        "Nous avons jasé toute la soirée.",
+        "On a bavardé toute la soirée.",
+        "Nous avons bavardé toute la soirée.",
+        "On a discuté toute la soirée."
+      ]
+    },
+    {
+      "fr": "Pourriez-vous répéter plus lentement, s'il vous plaît ?",
+      "en": "Could you repeat that more slowly, please?",
+      "also": [
+        "Pourriez-vous répéter cela plus lentement, s'il vous plaît ?",
+        "Pourriez-vous répéter ça plus lentement, s'il vous plaît ?",
+        "Est-ce que vous pourriez répéter plus lentement, s'il vous plaît ?",
+        "Vous pourriez répéter plus lentement, s'il vous plaît ?",
+        "Pourrais-tu répéter plus lentement, s'il te plaît ?"
+      ]
+    },
+    {
+      "fr": "Il me faut un peu de temps pour m'habituer à l'accent.",
+      "en": "I need a little time to get used to the accent.",
+      "also": [
+        "J'ai besoin d'un peu de temps pour m'habituer à l'accent."
+      ]
+    }
+  ]
+}

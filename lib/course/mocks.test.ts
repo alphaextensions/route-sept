@@ -1,0 +1,54 @@
+import { expect, test } from "vitest";
+import type { Mock, Module } from "./content";
+import { byThird, mockRows, paperStanding, skillModules } from "./mocks";
+import type { Progress } from "./progress";
+
+const mock: Mock = {
+  id: "x01", title: "Mock exam 1", after: "m08",
+  papers: [["listening", 35], ["reading", 60], ["writing", 60], ["speaking", 12]].map(([skill, minutes]) => ({ id: `x01-${skill}`, skill, minutes })) as Mock["papers"],
+};
+const done = (changes: Partial<Progress>): Progress => ({
+  run: 1, step: 39, answers: {}, runFirstRight: 20, runMarked: 39, firstRight: 24, marked: 39, doneAt: "2026-03-01T00:00:00Z", ...changes,
+});
+const task = (right: boolean) => ({ right, tries: 1 });
+
+test("each paper says how it went, by its best sitting, and writing and speaking never get a mark", () => {
+  const unmarked = { runFirstRight: 0, runMarked: 0, firstRight: 0, marked: 0 };
+  const [row] = mockRows([mock], new Map([
+    ["x01-listening", done({})],
+    ["x01-reading", { ...done({}), doneAt: null, runMarked: null, marked: null, firstRight: null }],
+    ["x01-writing", done({ ...unmarked, answers: { w1: task(true), w2: task(false), w3: task(true) } })],
+    ["x01-speaking", done({ ...unmarked, runMarked: null, answers: {} })],
+  ]));
+  expect(row.done).toBe(3);
+  expect(row.papers.map(paperStanding)).toEqual(["Done: 24 of 39 right", "60 minutes", "Done: 2 of 3 tasks", "Done"]);
+  expect(mockRows([mock], new Map())[0].papers.map(paperStanding)).toEqual(["35 minutes", "60 minutes", "60 minutes", "About 12 minutes"]);
+});
+
+test("the result is split into the easier, the middle and the harder third", () => {
+  const steps = Array.from({ length: 39 }, (_, i) => ({ id: `q${i + 1}` }));
+  const answers = { q1: task(true), q13: task(true), q14: task(true), q27: task(false), q39: task(true) };
+  expect(byThird(steps, answers).map(({ first, last, right, total }) => [first, last, right, total])).toEqual([[1, 13, 2, 13], [14, 26, 1, 13], [27, 39, 1, 13]]);
+});
+
+test("a paper that was started again keeps its best result, but its page is a start page", () => {
+  const [{ papers: [paper] }] = mockRows([mock], new Map([["x01-listening", done({ run: 2, runMarked: null, runFirstRight: null, answers: {} })]]));
+  expect(paper).toMatchObject({ done: true, hasResult: false });
+  expect(paperStanding(paper)).toBe("Done: 24 of 39 right");
+  expect(mockRows([mock], new Map([["x01-listening", done({})]]))[0].papers[0].hasResult).toBe(true);
+});
+
+test("each third points to a module of its skill, by the place in the course, and to none once most of it is right", () => {
+  const modules = [["m01", "exam"], ["m05", "reading"], ["m03", "listening"], ["m07", "reading"], ["m02", "reading"]].map(([id, skill]) => ({ id, skill, title: `T ${id}` })) as Module[];
+  const reading = skillModules(modules, "reading");
+  expect(reading.map(({ id, number }) => [id, number])).toEqual([["m05", 2], ["m07", 4], ["m02", 5]]);
+  const steps = Array.from({ length: 39 }, (_, i) => ({ id: `q${i + 1}` }));
+  const right = (count: number) => Object.fromEntries(steps.slice(0, count).map(({ id }) => [id, task(true)]));
+  expect(byThird(steps, right(9), reading).map(({ next }) => next?.id)).toEqual(["m05", "m07", "m02"]);
+  expect(byThird(steps, right(10), reading).map(({ next }) => next?.id)).toEqual([undefined, "m07", "m02"]);
+  // With fewer modules than thirds, the hardest one serves for the rest.
+  expect(byThird(steps, {}, reading.slice(0, 2)).map(({ next }) => next?.id)).toEqual(["m05", "m07", "m07"]);
+  expect(byThird(steps, {}).map(({ next }) => next)).toEqual([null, null, null]);
+  // And none of them says that most was right.
+  expect(byThird(steps, right(10)).map(({ most }) => most)).toEqual([true, false, false]);
+});

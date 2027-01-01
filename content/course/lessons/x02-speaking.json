@@ -1,0 +1,124 @@
+{
+  "id": "x02-speaking",
+  "steps": [
+    {
+      "id": "s1",
+      "type": "speak",
+      "task": 1,
+      "prompt": "Je vais vous poser quelques questions sur vous, votre vie et vos projets. Répondez à chaque question avec des détails.",
+      "prepSeconds": 0,
+      "seconds": 120,
+      "ideas": [
+        "Yourself: your name, where you live, your work or studies",
+        "Something you learned: what it was, how, and who helped you",
+        "A party or a meal: when, where, who was there, and one detail you still see",
+        "People: neighbours, a class, a sport, or colleagues",
+        "Plans: one for work or studies, one for your private life",
+        "About the model answer: the course wrote it, at about the level to aim for. It is not a marked candidate answer."
+      ],
+      "checklist": [
+        "I answered all five questions, and each answer is about what was asked.",
+        "I used most of the time for each question, and I was not cut off in the middle of my main idea.",
+        "I gave at least one detail, reason or example in each answer.",
+        "I linked my sentences with words such as «parce que», «grâce à», «d'abord» or «ensuite».",
+        "I stayed polite, with «vous» if I spoke to the examiner, and I did not sound as if I was reciting.",
+        "I used past tenses to tell the story of the party or meal, and a future or «j'aimerais» for my plans."
+      ],
+      "questions": [
+        {
+          "text": "Bonjour. Pour commencer, pouvez-vous vous présenter en quelques mots ?",
+          "seconds": 19
+        },
+        {
+          "text": "Qu'est-ce que vous avez appris récemment, au travail ou ailleurs ?",
+          "seconds": 19
+        },
+        {
+          "text": "Racontez-moi une fête ou un repas dont vous vous souvenez bien.",
+          "seconds": 19
+        },
+        {
+          "text": "Que faites-vous pour rencontrer des gens là où vous habitez ?",
+          "seconds": 19
+        },
+        {
+          "text": "Et quels sont vos projets pour les deux ou trois prochaines années ?",
+          "seconds": 19
+        }
+      ],
+      "modelAnswer": "Bonjour. Je m'appelle Grace, j'ai trente-neuf ans et je viens du Ghana. J'habite à Saskatoon depuis deux ans avec mon mari et notre fille. Je fais la comptabilité d'un magasin de meubles.\n\nRécemment, j'ai appris à conduire sur la neige. Au début, j'avais très peur, parce que je n'avais jamais vu de neige avant. Heureusement, une collègue m'a accompagnée plusieurs fois, et maintenant, je conduis calmement.\n\nL'été dernier, nous avons fêté les dix ans de notre fille au bord d'un lac. Il a commencé à pleuvoir juste au moment du gâteau. Tout le monde a couru sous un arbre, et on a beaucoup ri !\n\nJe chante dans une chorale tous les mardis. Je ne chante pas très bien, mais les gens sont gentils ! En plus, nous mangeons souvent avec nos voisins. C'est plus facile de se parler autour d'un repas.\n\nD'abord, j'aimerais suivre une formation pour changer de poste. C'est pour cela que j'améliore mon français. Ensuite, si tout va bien, nous achèterons une petite maison. Et je voudrais que mes parents viennent nous voir ici."
+    },
+    {
+      "id": "s2",
+      "type": "speak",
+      "task": 2,
+      "prompt": "Vous voulez passer deux semaines dans une famille francophone de la baie Sainte-Marie, en Nouvelle-Écosse, pour améliorer votre français. Je travaille pour l'organisme qui prépare ces séjours. Vous me téléphonez et vous me posez des questions pour obtenir les informations dont vous avez besoin.",
+      "prepSeconds": 120,
+      "seconds": 210,
+      "ideas": [
+        "Open: say who you are and why you are calling, then ask your first question",
+        "Points you could choose: dates, the family, meals, lessons, activities, getting there, price, cancelling",
+        "The page can't answer you: leave a pause after each question, imagine a reply, and react to it",
+        "Go further on one point: what is included, or what happens if your flight is late",
+        "Close: say what you will do next, then thank the person",
+        "About the model answer: the course wrote it, at about the level to aim for. It is not a marked candidate answer."
+      ],
+      "checklist": [
+        "I asked about at least six different points, which I had found myself.",
+        "At least twice, I reacted to a reply I had imagined, or asked for more about it, before I changed the subject.",
+        "I left a short pause after each question, and I had enough questions for most of the time.",
+        "I greeted the person, said why I was calling, and thanked them at the end.",
+        "I used «vous» and at least one polite form, such as «pourriez-vous» or «j'aimerais savoir».",
+        "I formed my questions in at least three ways, for example with «est-ce que», «comment» and «quel»."
+      ],
+      "modelAnswer": "Un échange possible. Les réponses de l'examinateur sont inventées.\n\nExaminateur : Séjours en français, bonjour !\n\nCandidat : Bonjour. Je m'appelle Andrei et je vous appelle au sujet de vos séjours dans une famille. J'aimerais partir deux semaines pour améliorer mon français. Pourriez-vous me dire quelles sont les dates, cet été ?\n\nExaminateur : Il y a deux départs : le six juillet et le trois août.\n\nCandidat : Le trois août, c'est mieux pour moi, parce que je travaille en juillet. Et comment est-ce que vous choisissez la famille ?\n\nExaminateur : Selon vos goûts et vos habitudes. Vous avez toujours votre propre chambre.\n\nCandidat : Très bien. Je ne mange pas de viande. Est-ce que ça pose un problème ?\n\nExaminateur : Pas du tout, il faut seulement l'écrire sur le formulaire.\n\nCandidat : D'accord, je le ferai. Et les cours, combien d'heures est-ce qu'il y en a par jour ?\n\nExaminateur : Trois heures chaque matin, en groupe de huit personnes.\n\nCandidat : Un petit groupe, c'est parfait, parce que je n'ose pas toujours parler. Et l'après-midi, quelles activités est-ce que vous proposez ?\n\nExaminateur : Du kayak, de la cuisine ou du théâtre.\n\nCandidat : J'adore la cuisine ! Est-ce qu'il faut payer un supplément pour ces activités ?\n\nExaminateur : Non, tout est compris dans le prix, les repas aussi. Le séjour coûte neuf cents dollars.\n\nCandidat : Ah, c'est intéressant. Est-ce que je peux payer en deux fois ?\n\nExaminateur : Oui, la moitié à l'inscription et le reste à l'arrivée.\n\nCandidat : Ça m'arrange. J'aimerais aussi savoir comment on va chez la famille, parce que je n'ai pas de voiture.\n\nExaminateur : Notre minibus vous attend à l'aéroport de Halifax.\n\nCandidat : Parfait. Et si mon avion a du retard, qu'est-ce que je dois faire ?\n\nExaminateur : Vous nous téléphonez, et nous trouvons une solution.\n\nCandidat : Ça me rassure. Alors, je vais en parler avec ma femme ce soir. Est-ce que vous pourriez m'envoyer le formulaire par courriel ? Merci beaucoup pour toutes ces informations, et bonne journée !"
+    },
+    {
+      "id": "s3",
+      "type": "speak",
+      "task": 3,
+      "prompt": "À votre avis, faudrait-il interdire la publicité dans les rues ? Donnez votre opinion et défendez-la. Je vais vous interrompre pour vous poser des questions.",
+      "prepSeconds": 0,
+      "seconds": 270,
+      "ideas": [
+        "Position and reasons: yes, no, or only some posters. Think of how the city looks, children, shops, or money for the city",
+        "Example: a poster or a street you know, and its effect on someone",
+        "People who disagree: grant them a point, then answer it",
+        "If you ran a city: what you would change first, or what you would keep as it is",
+        "Close: how a street differs from a phone, or doesn't, and your position again",
+        "About the model answer: the course wrote it, at about the level to aim for. It is not a marked candidate answer."
+      ],
+      "checklist": [
+        "I gave my position in my first two sentences, and I still held it at the end.",
+        "I answered each question or objection directly before I added anything else.",
+        "I gave one precise example that says who, what happened and with what result.",
+        "I granted at least one point to the other side, then answered it.",
+        "I linked my ideas with at least five words such as «d'abord», «cependant», «par exemple», «donc» or «en conclusion», and I kept a polite tone.",
+        "I heard myself use at least one conditional, such as «on pourrait», and one subjunctive, such as «je voudrais que la rue soit plus belle»."
+      ],
+      "questions": [
+        {
+          "text": "À votre avis, faudrait-il interdire la publicité dans les rues ? Donnez-moi votre opinion.",
+          "seconds": 49
+        },
+        {
+          "text": "Excusez-moi, je vous interromps. Pouvez-vous me donner un exemple précis, dans un endroit que vous connaissez ?",
+          "seconds": 49
+        },
+        {
+          "text": "Attendez. Dans votre ville, certains habitants pensent exactement le contraire. Que leur répondez-vous ?",
+          "seconds": 49
+        },
+        {
+          "text": "Imaginez que vous dirigez une ville. Concrètement, qu'est-ce que vous changeriez, ou pas ?",
+          "seconds": 49
+        },
+        {
+          "text": "On voit aussi beaucoup de publicité sur son téléphone. Est-ce que cela change votre opinion ?",
+          "seconds": 49
+        }
+      ],
+      "modelAnswer": "Oui, je suis pour, au moins en ce qui concerne les grands panneaux. D'abord, nous n'avons pas le choix. À la télévision, je peux changer de chaîne. Dans la rue, au contraire, je vois ces images même si je n'en ai pas envie. Ensuite, c'est une question de beauté. Une ville, ce sont des arbres, des façades, des gens, et pas seulement des voitures et des parfums à vendre. Par contre, je garderais les petites affiches qui annoncent un concert ou une fête de quartier.\n\nOui, je pense à l'arrêt d'autobus près de chez moi, à Moncton. L'hiver dernier, il y avait une énorme affiche pour des hamburgers. Mon fils, qui a six ans, la regardait tous les matins, et tous les soirs, il me demandait d'aller dans ce restaurant. Nous y sommes allés trois fois en un mois ! Puis on a remplacé cette affiche par des dessins d'élèves. Mon fils n'a plus parlé de hamburgers, et les gens souriaient en attendant l'autobus.\n\nJe comprends leur point de vue. Un magasin qui vient d'ouvrir doit se faire connaître, c'est vrai. Cependant, je ne crois pas que les petits commerces profitent beaucoup des grands panneaux. À mon avis, une place coûte cher, donc ce sont surtout les grandes marques qui peuvent la payer. Le boulanger de ma rue, par exemple, n'a pas d'affiche. Ses clients parlent de lui à leurs amis, et sa boutique est toujours pleine.\n\nJe n'interdirais pas tout du jour au lendemain, parce que les affiches rapportent de l'argent à la ville. Je commencerais par les rues autour des écoles et des parcs. Puis, chaque année, on pourrait enlever une partie des panneaux. À leur place, il faudrait que les habitants puissent proposer des photos, des poèmes ou des plans du quartier. Au bout de deux ans, je leur demanderais s'ils sont satisfaits. Si la réponse était non, on en discuterait de nouveau.\n\nNon, pas du tout. C'est vrai, j'en vois beaucoup sur mon téléphone, et cela m'énerve aussi. Mais je peux l'éteindre ou le laisser dans ma poche. Dans la rue, ce n'est pas possible. Comme la publicité est déjà partout, j'aimerais qu'il reste un endroit tranquille. En conclusion, je ne suis pas contre le commerce. Je voudrais seulement que la rue appartienne d'abord aux gens qui y vivent, et que les grands panneaux disparaissent peu à peu."
+    }
+  ]
+}

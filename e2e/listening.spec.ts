@@ -205,6 +205,10 @@ test.describe("on a phone", () => {
       await page.keyboard.press("Enter");
       await page.keyboard.press("abcd"[number % 4]);
       await expect(options(page).nth(number % 4)).toBeChecked();
+      // There is no way back, so one Enter goes to the button and the next one presses it.
+      await page.keyboard.press("Enter");
+      await expect(page.getByRole("button", { name: /^(Next|Finish|See)/ })).toBeFocused();
+      await expect(heading(page, number)).toBeVisible();
       await page.keyboard.press("Enter");
     }
     await expect(page).toHaveURL(/\/results\//);

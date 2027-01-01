@@ -89,10 +89,10 @@ export function SampleQuestion({ audio, question, options, solution, because, sa
         {options.map((option, i) => {
           const state = chosen === null ? undefined : i === solution ? "solution" : i === chosen ? "missed" : "other";
           return (
-            <button key={option} type="button" className="sample-option" data-state={state} disabled={chosen !== null} onClick={() => setChosen(i)}>
+            <button key={option} type="button" className="sample-option" data-state={state} lang="fr" aria-disabled={chosen !== null} onClick={() => chosen === null && setChosen(i)}>
               <span lang="fr">{unbroken(option)}</span>
-              {state === "solution" && <b>Right answer</b>}
-              {state === "missed" && <b>Your answer</b>}
+              {state === "solution" && <b lang="en">Right answer</b>}
+              {state === "missed" && <b lang="en">Your answer</b>}
             </button>
           );
         })}

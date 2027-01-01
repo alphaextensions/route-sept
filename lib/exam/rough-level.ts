@@ -1,5 +1,3 @@
-import type { Paper } from "./types";
-
 export type Band = "below-5" | "5-6" | "7-up";
 
 /** From the number right out of 6. The bands are wide because 6 questions can't measure finely. */
@@ -13,7 +11,3 @@ export const bandText: Record<Band, string> = {
   "5-6": "About NCLC 5 to 6",
   "7-up": "About NCLC 7 or above",
 };
-
-export function nextSkill(right: { L: number; R: number }): Paper {
-  return right.R < right.L ? "R" : "L";
-}

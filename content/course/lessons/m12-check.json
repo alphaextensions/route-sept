@@ -1,0 +1,230 @@
+{
+  "id": "m12-check",
+  "minutes": 20,
+  "steps": [
+    {
+      "id": "g1",
+      "type": "gap",
+      "lesson": "m12-l1",
+      "prompt": "A hard question has cost you time. Say how many minutes you have now, with «rester» in the present.",
+      "sentence": "Cette question m'a pris trois minutes ; il m'en ___ huit pour les cinq derniers textes.",
+      "answers": [
+        "reste"
+      ],
+      "why": "«Il reste» is impersonal, so it stays singular even before «huit»: «il m'en reste huit». «En» stands for «minutes»."
+    },
+    {
+      "id": "l1",
+      "type": "listen",
+      "lesson": "m12-l1",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Depuis un an, les séances du conseil municipal de Grand-Saule sont traduites en langue des signes, en direct et en vidéo. Coût de l'opération : quarante mille dollars. Pour un conseiller de l'opposition, c'est beaucoup pour une trentaine de spectateurs par séance."
+        },
+        {
+          "voice": "M",
+          "text": "Trente, ce sont les gens qui regardent en direct. Moi, je travaille le lundi soir, comme la moitié de mes amis sourds. On regarde le lendemain, et on en discute."
+        },
+        {
+          "voice": "F",
+          "text": "Les relevés de la Ville lui donnent raison : sur toute la semaine, on arrive à six cents. Le conseiller reconnaît qu'il n'avait pas ce total, sans changer d'avis pour autant. À ses yeux, un résumé écrit aurait suffi. Les associations lui répondent que, pour bien des personnes sourdes, le français écrit est une deuxième langue. Reste un effet que nul n'attendait. Deux élus, qui se savaient traduits, ont pris l'habitude de parler plus lentement et de finir leurs phrases. Des citoyens qui entendent très bien ont écrit pour les en remercier."
+        }
+      ],
+      "question": "Pourquoi le chiffre de trente spectateurs est-il trompeur ?",
+      "options": [
+        "Il oublie ceux qui regardent plus tard.",
+        "Il compte aussi des gens qui entendent bien.",
+        "Il date d'avant le début de la traduction.",
+        "Il a été contesté par les élus traduits."
+      ],
+      "answer": 0,
+      "why": "Thirty are the people who watch «en direct». Many watch «le lendemain», and over the week «on arrive à six cents». The hearing citizens appear only at the end, because they like the slower speech, and the two elected members say nothing about the figure."
+    },
+    {
+      "id": "r1",
+      "type": "read",
+      "lesson": "m12-l1",
+      "kind": "Article (invented study)",
+      "text": "Quand les cloisons reviennent\n\nIl y a cinq ans, une société d'assurances supprimait les bureaux fermés de son siège. L'intention était de rapprocher les employés : on a abattu les murs, on a installé de longues tables, et l'on a attendu les conversations.\n\nDes chercheurs ont mesuré ce qui s'est passé. Pendant deux mois avant les travaux, puis deux mois après, des volontaires ont porté un appareil qui enregistrait la durée de leurs échanges, jamais leur contenu. Le temps passé à se parler de vive voix a chuté de plus de moitié. Dans le même temps, les messages écrits entre voisins de table se sont multipliés.\n\nRien d'étonnant, selon les auteurs. Une conversation entendue par quarante collègues n'est plus tout à fait une conversation. Faute de murs, chacun s'en est fabriqué : des écouteurs, un regard fixé sur l'écran, un « je t'écris » lancé à un collègue assis à deux mètres.\n\nLa société aurait pu en conclure que ses employés préféraient la solitude, et rétablir les couloirs d'autrefois. Elle ne l'a pas fait, car la même enquête montrait que les gens se parlaient volontiers dès qu'ils pouvaient s'isoler à deux ou trois. Elle a donc ajouté de petites salles, que l'on occupe vingt minutes au plus, sans réservation. Les échanges de vive voix ont retrouvé leur niveau d'avant les travaux, sans toutefois le dépasser. C'est un résultat modeste pour une dépense qui l'est moins.",
+      "question": "Qu'est-ce qui empêchait les employés de se parler dans le nouvel espace ?",
+      "options": [
+        "Le fait d'être entendus par tous",
+        "Le goût de travailler en solitaire",
+        "La trop grande distance entre les tables",
+        "L'appareil fourni par les chercheurs"
+      ],
+      "answer": 0,
+      "why": "A conversation «entendue par quarante collègues» is no longer a real one, and people talked again «dès qu'ils pouvaient s'isoler à deux ou trois». That same finding rules out a taste for solitude. The device was worn before the works too, and the colleague who gets a message is only «à deux mètres»."
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "lesson": "m12-l2",
+      "prompt": "Speaking task 3. You support a new swimming pool, and you have announced two reasons: health and jobs. The examiner cuts in: «Mais n'est-ce pas trop cher pour une petite ville ?» Which reply answers at once and takes you back to your plan?",
+      "options": [
+        "Si, au début. Mais une piscine crée des emplois, et c'est ma deuxième raison.",
+        "Si, vous avez raison. Mais alors, il vaut mieux abandonner toute cette idée.",
+        "J'y viendrai plus tard. Mais laissez-moi d'abord finir mon introduction.",
+        "C'est une bonne question. Mais vous, qu'en pensez-vous, personnellement ?"
+      ],
+      "answer": 0,
+      "why": "«Si, au début» answers the negative question, and «c'est ma deuxième raison» uses the interruption as a bridge. «Abandonner toute cette idée» gives up the position for one objection, «J'y viendrai plus tard» refuses to answer, and «qu'en pensez-vous» hands the examiner your job."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "lesson": "m12-l2",
+      "prompt": "Put the words in order to sum up two documents in one sentence of writing task 3.",
+      "words": [
+        "Les deux auteurs",
+        "s'accordent",
+        "sur le problème",
+        "sans",
+        "proposer",
+        "la même solution"
+      ],
+      "en": "The two authors agree on the problem without offering the same solution.",
+      "why": "«S'accorder sur» introduces what they agree on. «Sans» + infinitive then adds the contrast in few words, because both verbs have the same subject."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "lesson": "m12-l2",
+      "prompt": "Contrast the two authors. Complete with one word.",
+      "sentence": "Contrairement ___ premier auteur, la seconde doute que ce projet soit utile.",
+      "answers": [
+        "au"
+      ],
+      "why": "«Contrairement» is followed by «à», and «à» + «le» becomes «au». After «douter que», the verb is in the subjunctive: «soit»."
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "lesson": "m12-l3",
+      "prompt": "It is the week of the exam. Match each situation to the best action.",
+      "pairs": [
+        {
+          "left": "Je ne sais plus à quelle heure me présenter.",
+          "right": "Relire la convocation"
+        },
+        {
+          "left": "On me demande qui je suis.",
+          "right": "Montrer une pièce d'identité"
+        },
+        {
+          "left": "J'ignore combien de temps dure le trajet.",
+          "right": "Faire le chemin à l'avance"
+        },
+        {
+          "left": "L'enregistrement commence, mais je n'entends rien.",
+          "right": "Prévenir le surveillant"
+        },
+        {
+          "left": "C'est la veille et je me sens fatigué.",
+          "right": "Se coucher tôt"
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "type": "listen",
+      "lesson": "m12-l3",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Cinq jours avant l'examen, je ferme les livres de mes étudiants. La conjugaison qu'ils ne savent pas le lundi, ils ne la sauront pas le vendredi."
+        },
+        {
+          "voice": "F",
+          "text": "Les livres, d'accord, mais pas la radio. Une oreille qui n'entend plus de français pendant cinq jours se rendort."
+        },
+        {
+          "voice": "M",
+          "text": "Je n'ai jamais demandé le silence. Qu'ils écoutent, qu'ils lisent, pour le plaisir."
+        },
+        {
+          "voice": "F",
+          "text": "Pour le plaisir seulement ? Moi, je garde dix minutes par jour avec un minuteur. Sinon, le jour venu, le premier document est fini avant qu'ils soient réveillés."
+        },
+        {
+          "voice": "M",
+          "text": "Et s'ils ratent votre exercice, ils dorment mal."
+        },
+        {
+          "voice": "F",
+          "text": "C'est bien pour ça que je le choisis facile. Je ne cherche pas à savoir ce qu'ils valent. Je veux que le geste reste naturel."
+        },
+        {
+          "voice": "M",
+          "text": "Un exercice facile, pourquoi pas. Tant qu'on ne leur impose pas une épreuve complète la veille."
+        },
+        {
+          "voice": "F",
+          "text": "La veille ? Jamais de la vie. La veille, ils préparent leur sac et ils se couchent."
+        }
+      ],
+      "question": "Pourquoi la femme donne-t-elle un exercice chaque jour ?",
+      "options": [
+        "Pour entretenir un réflexe, sans juger le niveau",
+        "Pour mesurer les progrès avant le jour de l'examen",
+        "Pour revoir la conjugaison une dernière fois",
+        "Pour habituer les étudiants aux épreuves complètes"
+      ],
+      "answer": 0,
+      "why": "She does not want to know «ce qu'ils valent»; she wants «que le geste reste naturel». The easy exercise keeps them awake for the first recording. Conjugation is the man's example of what it is too late to learn, and both of them refuse a full paper the day before."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "lesson": "m12-l3",
+      "prompt": "At the test centre, a member of staff speaks to the candidates. Type the sentence.",
+      "text": "Veuillez patienter devant la salle jusqu'à ce qu'on vous appelle.",
+      "en": "Please wait outside the room until you are called."
+    },
+    {
+      "id": "r2",
+      "type": "read",
+      "lesson": "m12-l4",
+      "kind": "Report (invented centre)",
+      "text": "Après un résultat décevant : ce que font ceux qui progressent\n\nUn centre de langues a suivi 150 adultes qui avaient manqué leur objectif dans une seule compétence et qui voulaient repasser un examen. Six mois plus tard, 90 d'entre eux avaient atteint cet objectif.\n\nLe rapport s'est d'abord intéressé au nombre d'heures. Il décevra les partisans de l'effort à tout prix : ceux qui ont réussi n'avaient étudié que 5 % de plus que les autres, un écart trop faible pour expliquer quoi que ce soit. Le point de départ ne l'explique pas davantage, puisque les notes des deux groupes étaient alors presque identiques.\n\nLa différence apparaît dans l'emploi des heures. Chez les 90, les deux tiers du temps allaient à la compétence manquée, et le reste servait à entretenir les trois autres. Les 60 autres partageaient leur travail en quatre parts égales, « pour ne rien perdre ». Ils n'ont rien perdu, en effet : leurs résultats sont restés les mêmes partout, y compris là où ils auraient dû monter.\n\nIl serait toutefois imprudent d'en tirer une règle absolue. Lors d'une enquête précédente, des candidats avaient délaissé complètement leurs points forts, et un sur trois avait reculé dans une autre compétence. Le rapport recommande donc une priorité, non une exclusivité. Il rappelle enfin qu'il ne dit rien des personnes à qui il manque deux compétences ou plus, et dont la situation demande un autre plan.",
+      "question": "Selon ce rapport, qu'est-ce qui distinguait ceux qui ont réussi ?",
+      "options": [
+        "La façon dont ils répartissaient leur temps",
+        "Le nombre total d'heures qu'ils avaient étudié",
+        "Le niveau qu'ils avaient au point de départ",
+        "L'abandon complet de leurs points forts"
+      ],
+      "answer": 0,
+      "why": "«La différence apparaît dans l'emploi des heures»: two thirds for the missing skill, the rest for the others. The number of hours was almost the same, «un écart trop faible», and so were the marks at the start. Dropping the strong skills completely comes from an earlier survey, where one person in three lost ground."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "lesson": "m12-l4",
+      "prompt": "Lena's goal is NCLC 7 in each skill. Use the figures from the lesson. What should she conclude?",
+      "context": "Compréhension orale : 470. Compréhension écrite : 440. Expression écrite : 12 sur 20. Expression orale : 10 sur 20.",
+      "options": [
+        "La compréhension écrite est la seule compétence sous l'objectif.",
+        "L'expression orale est la seule compétence sous l'objectif.",
+        "La compréhension écrite et l'expression orale sont sous l'objectif.",
+        "Les quatre compétences ont atteint ou dépassé l'objectif."
+      ],
+      "answer": 0,
+      "why": "NCLC 7 is 453 to 498 in reading, so 440 in «compréhension écrite» is below it. In listening, 470 is between 458 and 502. In speaking, 10 is inside the range of 10 to 11, and 12 in writing is above it. Lena should still compare the figures with the current official table."
+    },
+    {
+      "id": "g3",
+      "type": "gap",
+      "lesson": "m12-l4",
+      "prompt": "Name the skill that comes first in your plan. Complete with two words.",
+      "sentence": "Voici la compétence ___ je vais consacrer le plus de temps.",
+      "answers": [
+        "à laquelle"
+      ],
+      "why": "«Consacrer du temps à» keeps its «à» before the relative, and «compétence» is feminine singular: «à laquelle».",
+      "hint": "«consacrer du temps à une compétence»"
+    }
+  ],
+  "phrases": []
+}

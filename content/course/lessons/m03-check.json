@@ -1,0 +1,204 @@
+{
+  "id": "m03-check",
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "k1",
+      "type": "read",
+      "lesson": "m03-l1",
+      "kind": "City notice",
+      "text": "COLLECTE DES GROS OBJETS\n\nLa prochaine collecte des meubles et des gros appareils aura lieu le jeudi 9 avril. Déposez vos objets devant votre immeuble la veille, après 19 h, ou le matin même, avant 7 h. Ne bloquez pas le trottoir.\n\nLes ordinateurs et les téléviseurs ne sont pas ramassés : apportez-les à l'écocentre, ouvert du mardi au samedi.\n\nLa collecte suivante est prévue le jeudi 14 mai.",
+      "question": "À quel moment peut-on sortir un vieux canapé ?",
+      "options": [
+        "Le mercredi 8 avril à 20 h",
+        "Le jeudi 9 avril à 8 h",
+        "Le mercredi 8 avril à 17 h",
+        "Le mardi 7 avril à 20 h"
+      ],
+      "answer": 0,
+      "why": "«La veille, après 19 h» means Wednesday 8 April from 7 p.m. On Thursday you must be done «avant 7 h», so 8 a.m. is too late."
+    },
+    {
+      "id": "k2",
+      "type": "gap",
+      "lesson": "m03-l1",
+      "prompt": "Complete with one word. 30 April is the last possible day.",
+      "sentence": "Envoyez votre dossier le 30 avril au plus ___ : après cette date, il sera refusé.",
+      "answers": [
+        "tard"
+      ],
+      "hint": "The opposite of «tôt».",
+      "why": "«Au plus tard» marks the last possible moment. Its opposite, «au plus tôt», marks the first."
+    },
+    {
+      "id": "k3",
+      "type": "read",
+      "lesson": "m03-l1",
+      "kind": "Library rules",
+      "text": "SALLES DE TRAVAIL\n\nLes salles sont réservées aux groupes de deux à six personnes. La réservation se fait en ligne, pour deux heures au maximum. Si personne n'attend, vous pouvez rester une heure de plus.\n\nLes boissons fermées sont permises, mais les repas sont interdits. Un groupe qui arrive avec plus de quinze minutes de retard perd sa place.\n\nAvant de partir, merci d'effacer le tableau et d'éteindre l'écran.",
+      "question": "Que risque un groupe qui arrive vingt minutes en retard ?",
+      "options": [
+        "De ne plus pouvoir utiliser la salle",
+        "De devoir payer des frais de retard",
+        "D'avoir la salle une heure de moins",
+        "De ne plus pouvoir réserver en ligne"
+      ],
+      "answer": 0,
+      "why": "Twenty minutes is «plus de quinze minutes de retard», and such a group «perd sa place». The text mentions no fee and no ban on booking again."
+    },
+    {
+      "id": "k4",
+      "type": "read",
+      "lesson": "m03-l2",
+      "kind": "Email from a clinic",
+      "text": "Objet : votre rendez-vous du 12 mars\n\nBonjour Monsieur Diallo,\n\nVous avez rendez-vous avec la docteure Lemieux le jeudi 12 mars à 10 h. Comme elle participera à un congrès cette semaine-là, elle ne pourra pas vous recevoir. Elle vous propose le 17 mars à 9 h ou le 19 mars à 14 h.\n\nMerci de nous indiquer votre choix d'ici vendredi. Nous sommes désolés de ce contretemps.\n\nCordialement,\nL'équipe de la clinique",
+      "question": "Pourquoi la clinique écrit-elle à M. Diallo ?",
+      "options": [
+        "Pour fixer une nouvelle date de rendez-vous",
+        "Pour lui rappeler son rendez-vous du 12 mars",
+        "Pour l'inviter à participer à un congrès",
+        "Pour lui présenter une nouvelle docteure"
+      ],
+      "answer": 0,
+      "why": "The doctor «ne pourra pas vous recevoir» on 12 March, and the clinic asks him to choose between two other dates. The conference is only the reason."
+    },
+    {
+      "id": "k5",
+      "type": "choice",
+      "lesson": "m03-l2",
+      "prompt": "What is the writer of this sign doing?",
+      "context": "Merci de ne pas prendre l'ascenseur ce matin : un technicien le vérifie.",
+      "options": [
+        "Asking people not to use the elevator",
+        "Thanking people for using the stairs",
+        "Apologizing because the elevator is slow",
+        "Saying that the elevator works again"
+      ],
+      "answer": 0,
+      "why": "«Merci de» + infinitive is a polite request, and «ne pas» makes it negative: please don't take the elevator. A thank-you would be about something already done."
+    },
+    {
+      "id": "k6",
+      "type": "read",
+      "lesson": "m03-l2",
+      "kind": "Email",
+      "text": "Bonjour Madame,\n\nJe m'appelle Hugo Martel et je suis en deuxième année de soins infirmiers. Je me permets de vous écrire, car je cherche un stage de six semaines à partir de mai. Votre résidence accueille beaucoup de personnes âgées, et c'est avec elles que j'aimerais travailler plus tard.\n\nVous trouverez mon CV ci-joint. Je suis disponible pour une rencontre quand cela vous conviendra.\n\nJe vous prie d'agréer, Madame, mes salutations respectueuses.\n\nHugo Martel",
+      "question": "Que comprend-on sur Hugo et la personne à qui il écrit ?",
+      "options": [
+        "Ils ne se connaissent pas encore.",
+        "Elle est sa professeure à l'école.",
+        "Ils ont déjà travaillé ensemble.",
+        "Elle est une amie de sa famille."
+      ],
+      "answer": 0,
+      "why": "He introduces himself, «Je m'appelle Hugo Martel», and uses the careful opening «Je me permets de vous écrire». With the very formal closing, this is a first contact."
+    },
+    {
+      "id": "k7",
+      "type": "read",
+      "lesson": "m03-l3",
+      "kind": "Service ad",
+      "text": "FENÊTRES PROPRES POUR LE PRINTEMPS\n\nEn avril, faites laver vos fenêtres à partir de 80 $ ! Ce prix comprend dix fenêtres, à l'extérieur seulement. L'intérieur coûte 40 $ de plus.\n\nNotre équipe se déplace sans frais à Winnipeg ; pour les autres villes, comptez 25 $.\n\nRéservez avant le 31 mars et recevez un rabais de 10 $. Paiement par carte ou par virement ; nous n'acceptons pas l'argent comptant.",
+      "question": "Qu'est-ce qui est compris dans le prix de 80 $ ?",
+      "options": [
+        "Le lavage extérieur de dix fenêtres",
+        "Le lavage de dix fenêtres des deux côtés",
+        "Le lavage de toutes les fenêtres de la maison",
+        "Le déplacement de l'équipe hors de Winnipeg"
+      ],
+      "answer": 0,
+      "why": "The limit is in the same sentence: «dix fenêtres, à l'extérieur seulement». The inside costs «40 $ de plus», and travel is free only in Winnipeg."
+    },
+    {
+      "id": "k8",
+      "type": "choice",
+      "lesson": "m03-l3",
+      "prompt": "Who gets in free?",
+      "context": "Entrée gratuite pour les enfants de moins de 12 ans accompagnés d'un adulte, tous les jours, sauf les jours fériés.",
+      "options": [
+        "Une fille de 10 ans qui vient un mardi ordinaire avec sa mère",
+        "Un garçon de 9 ans qui vient seul un samedi ordinaire",
+        "Un garçon de 12 ans qui vient un mercredi ordinaire avec son père",
+        "Une fille de 8 ans qui vient un jour férié avec sa tante"
+      ],
+      "answer": 0,
+      "why": "She is under 12, she comes with an adult, and the day is not a holiday. «Moins de 12 ans» leaves out a child who is already 12, and «sauf les jours fériés» leaves out public holidays."
+    },
+    {
+      "id": "k9",
+      "type": "read",
+      "lesson": "m03-l3",
+      "kind": "Job ad",
+      "text": "LIVREURS ET LIVREUSES À VÉLO, HALIFAX\n\nVous aimez bouger ? Rejoignez notre équipe pour livrer des repas, le soir et la fin de semaine.\n\nVous devez avoir 18 ans ou plus et posséder un téléphone intelligent. Nous prêtons le vélo et le casque. Aucune expérience n'est nécessaire. La connaissance de l'anglais est souhaitée.\n\nContrat de trois mois, qui peut être renouvelé. Pour postuler, remplissez le formulaire sur notre site.",
+      "question": "De quoi le candidat a-t-il absolument besoin ?",
+      "options": [
+        "D'un téléphone à lui",
+        "D'un vélo en bon état",
+        "D'une expérience en livraison",
+        "D'une bonne connaissance de l'anglais"
+      ],
+      "answer": 0,
+      "why": "«Vous devez» introduces what is needed: being 18 or over and «posséder un téléphone intelligent». The bike is lent, and English is only «souhaitée»."
+    },
+    {
+      "id": "k10",
+      "type": "choice",
+      "lesson": "m03-l4",
+      "prompt": "Which sentence says the same thing?",
+      "context": "Faute de neige, la piste de ski ouvrira plus tard que prévu.",
+      "options": [
+        "On devra patienter avant de pouvoir skier.",
+        "On pourra skier plus tard le soir.",
+        "On ne pourra pas skier de tout l'hiver.",
+        "On ne pourra pas skier à cause d'une tempête."
+      ],
+      "answer": 0,
+      "why": "«Ouvrira plus tard que prévu» means the season starts late, so skiers have to wait. «Faute de neige» means there is not enough snow, the opposite of a storm."
+    },
+    {
+      "id": "k11",
+      "type": "match",
+      "lesson": "m03-l4",
+      "prompt": "Match the phrases with the same meaning.",
+      "pairs": [
+        {
+          "left": "prolonger un contrat",
+          "right": "le faire durer plus longtemps"
+        },
+        {
+          "left": "reporter une visite",
+          "right": "la faire plus tard que prévu"
+        },
+        {
+          "left": "annuler une commande",
+          "right": "dire qu'on n'en veut plus"
+        },
+        {
+          "left": "rembourser un client",
+          "right": "lui rendre son argent"
+        },
+        {
+          "left": "engager un employé",
+          "right": "lui donner du travail"
+        }
+      ]
+    },
+    {
+      "id": "k12",
+      "type": "read",
+      "lesson": "m03-l4",
+      "kind": "Message to neighbours",
+      "text": "Chers voisins,\n\nLa fête de la rue aura bien lieu samedi prochain, mais pas au parc : comme on annonce de la pluie, l'école nous prête son gymnase.\n\nChacun apporte un plat à partager ; les boissons sont offertes par le comité. Nous avons assez de tables, mais il nous manque encore une vingtaine de chaises. Si vous pouvez en prêter, écrivez à Fatou avant jeudi.\n\nÀ samedi !\nLe comité",
+      "question": "Que dit le message sur la fête ?",
+      "options": [
+        "Elle se tiendra à l'intérieur.",
+        "Elle est annulée à cause de la pluie.",
+        "Elle est avancée à jeudi.",
+        "Les repas y seront offerts par le comité."
+      ],
+      "answer": 0,
+      "why": "«L'école nous prête son gymnase» means the party moves indoors, and «aura bien lieu samedi» rules out a cancellation or a new day. The committee offers only «les boissons»."
+    }
+  ],
+  "phrases": []
+}

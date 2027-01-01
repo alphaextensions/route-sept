@@ -1,9 +1,11 @@
 import "server-only";
 import { z } from "zod";
+import { getExtraTime } from "@/lib/account/service";
 import { refuseIfLevelPart, refuseUnlessLevelPart } from "@/lib/checks/service";
 import { content, getItem } from "@/lib/content";
 import { deal } from "@/lib/exam/deal";
 import { estimateShort } from "@/lib/exam/score";
+import { extraOf, withExtra } from "@/lib/exam/extra-time";
 import { durationSeconds, itemIds } from "@/lib/exam/sets";
 import type { Paper, SetKind } from "@/lib/exam/types";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -29,6 +31,7 @@ type Row = {
   option_order: Record<string, number[]>;
   heard: string[];
   current_index: number;
+  started_at: string;
   deadline_at: string;
   finished_at: string | null;
   points: number | null;
@@ -36,7 +39,7 @@ type Row = {
   responses: { item_id: string; choice: number | null; correct: boolean; rev: number }[];
 };
 const COLUMNS =
-  "id, paper, set_kind, item_ids, option_order, heard, current_index, deadline_at, finished_at, points, nclc, responses(item_id, choice, correct, rev)";
+  "id, paper, set_kind, item_ids, option_order, heard, current_index, started_at, deadline_at, finished_at, points, nclc, responses(item_id, choice, correct, rev)";
 
 async function load(userId: string, id: string): Promise<Row | null> {
   if (!z.uuid().safeParse(id).success) return null;
@@ -119,7 +122,7 @@ function toView(row: Row, now: Date): AttemptView {
 type FinishedRow = Pick<Row, "id" | "paper" | "set_kind" | "item_ids" | "finished_at" | "points" | "nclc"> & {
   responses: { correct: boolean }[];
 };
-function toSummary(row: FinishedRow): Omit<AttemptResult, "review"> {
+function toSummary(row: FinishedRow): Omit<AttemptResult, "review" | "extraTime"> {
   return {
     status: "finished",
     id: row.id,
@@ -135,8 +138,10 @@ function toSummary(row: FinishedRow): Omit<AttemptResult, "review"> {
 
 function toResult(row: Row): AttemptResult {
   const choices = choicesOf(row);
+  const given = (Date.parse(row.deadline_at) - Date.parse(row.started_at)) / 1000;
   return {
     ...toSummary(row),
+    extraTime: extraOf(durationSeconds(row.paper, row.set_kind), given),
     review: row.item_ids.map((id) => ({
       id,
       level: itemOf(row, id).level,
@@ -182,6 +187,7 @@ export async function startAttempt(
   if (setKind === "level") await refuseUnlessLevelPart(userId, id, paper);
   else await refuseIfLevelPart(userId, id);
   const ids = itemIds(paper, setKind);
+  const seconds = withExtra(durationSeconds(paper, setKind), await getExtraTime(userId));
   const outcome: "ok" | "too many" = await call("start_attempt", {
     p_user: userId,
     p_attempt: id,
@@ -191,7 +197,7 @@ export async function startAttempt(
     p_item_ids: ids,
     p_option_order: deal(ids),
     p_now: now.toISOString(),
-    p_deadline: new Date(now.getTime() + durationSeconds(paper, setKind) * 1000).toISOString(),
+    p_deadline: new Date(now.getTime() + seconds * 1000).toISOString(),
     p_limit: STARTS_PER_DAY,
   });
   if (outcome === "too many") throw new AttemptError("TOO_MANY_TESTS");

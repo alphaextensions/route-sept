@@ -1,3 +1,4 @@
+import { firstPlaces, grammarSlips, type GrammarSlips } from "./grammar-slips";
 import { countWords, splitWords } from "./words";
 
 // The lists a French teacher should check.
@@ -10,6 +11,7 @@ const signOffs = [
   "à tout à l'heure", "à tout de suite", "à ce soir", "à demain", "à la semaine prochaine",
   "à lundi", "à mardi", "à mercredi", "à jeudi", "à vendredi", "à samedi", "à dimanche",
   "bonne journée", "bonne fin de journée", "bonne soirée", "bonne nuit", "bonne semaine", "bon week-end", "bon weekend",
+  "j'espère te voir", "j'espère vous voir", "j'espère de te voir", "j'espère de vous voir", "hâte de te voir", "hâte de vous voir", "au plaisir de te", "au plaisir de vous",
   "je t'embrasse", "je vous embrasse", "bise", "bises", "bisous", "bien à toi", "bien à vous",
   "amitiés", "amicalement", "cordialement", "salutations",
 ];
@@ -61,6 +63,29 @@ const smallWords = new Set(
     .split(" "),
 );
 
+/** Without their accents these are no French words, so they can only be slips. */
+const accented = new Set(
+  (
+    "très après déjà être même problème école était étais étaient voilà bientôt numéro téléphone février décembre français française ça garçon " +
+    "dernière première année années journée soirée réponse étudiant étudiante événement intéressant intéressante préfère désolé désolée fête " +
+    "père mère frère élève bibliothèque hôpital hôtel théâtre musée café équipe échange économie écrire étude études également peut-être " +
+    "expérience différent différente différents nécessaire santé société qualité sécurité liberté cinéma médecin système règle problèmes"
+  )
+    .split(" ")
+    .map(bareOf),
+);
+/** What loses its last letter before a vowel. "ce" only before être: "ce à quoi" is right. */
+const short = "je|me|te|se|ne|de|le|la|que|jusque|lorsque|puisque|parce que";
+/** Before these, and before other words with a silent h, too. "onze", "oui" and the like take no elision. */
+const vowelStart = "(?!(?:onz|oui|ouistiti|un(?:e)?(?![\\p{L}])|y(?=[aeiouo])))(?:[aeiouàâéèêëîïôûœæ]|y(?![\\p{L}])|h(?:abit|eure|omme|istoire|ôpital|ôtel|iver|ier|umain|uile|ygiène|erbe|éberg|ésit))[\\p{L}-]*";
+const missedElision = new RegExp(`(?<![\\p{L}\\p{N}'-])(?:(${short})\\s+(${vowelStart})|(ce)\\s+(est|était|étaient)|(si)\\s+(ils?))(?![\\p{L}])`, "giu");
+/** « rendez-vous a 18 heures », « on commence a 18 h 30 ». Only after these: « il y a 2 heures » and « on a 3 heures de cours » are right. */
+const missedAt = new RegExp(
+  "(?<=(?<![\\p{L}\\p{N}'-])(?:rendez-vous|rdv|commence|commencera|finit|finira|ouvre|ferme|arrive|arriverai|viens|venir|arriver|partir|demain|(?:lun|mar|mercre|jeu|vendre|same)di|dimanche)\\s+)" +
+  "a\\s+\\d{1,2}\\s?h(?:eures?)?(?![\\p{L}])(?!\\s+(?:de(?![\\p{L}])|d'|pour(?![\\p{L}])))",
+  "giu",
+);
+
 // The apostrophe is part of these words, so they aren't split there.
 const wordPattern = /(?:aujourd'hui|quelqu'une?|presqu'îles?)|[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)*/gu;
 
@@ -71,7 +96,22 @@ export type WritingTip =
   | { kind: "linking"; simple: boolean }
   | { kind: "repeated"; word: string; times: number }
   | { kind: "greeting" }
-  | { kind: "sign-off" };
+  | { kind: "sign-off" }
+  | ({ kind: "grammar" } & GrammarSlips)
+  /** `found`: the places, as the learner wrote them. */
+  | { kind: "elision" | "accents"; found: string[] };
+
+/** A function, because the list above needs it before this line is reached. */
+function bareOf(text: string): string {
+  return text.normalize("NFD").replace(/\p{M}/gu, "");
+}
+const MOST_SLIPS = 4;
+
+/** « je habite », « parce que il », « si il ». */
+const elisions = (text: string) => firstPlaces([...text.matchAll(missedElision)].map(([wrote]) => wrote), MOST_SLIPS);
+/** Common words that lost their accents, and « a » for « à » before a time. */
+const lostAccents = (text: string) =>
+  firstPlaces([...[...text.matchAll(wordPattern)].map(([word]) => word).filter((word) => accented.has(word.toLowerCase())), ...[...text.matchAll(missedAt)].map(([wrote]) => wrote)], MOST_SLIPS);
 
 /** Without accents, capitals or punctuation, and padded, so that a phrase matches whole words only. */
 function plain(text: string): string {
@@ -96,6 +136,10 @@ function repeatedWords(text: string) {
     .slice(0, 3);
 }
 
+/** Shorter texts, and tasks that ask for no more, are often right in one paragraph. */
+const PARAGRAPHS_FROM = 80;
+export const needsParagraphs = (words: number, maxWords: number) => Math.min(words, maxWords) >= PARAGRAPHS_FROM;
+
 export function writingTips(
   text: string,
   task: { minWords: number; maxWords: number; message: boolean },
@@ -109,8 +153,12 @@ export function writingTips(
   }
   if (!clean) return tips;
 
-  if (!clean.includes("\n")) tips.push({ kind: "paragraphs" });
+  if (needsParagraphs(words, task.maxWords) && !clean.includes("\n")) tips.push({ kind: "paragraphs" });
   if (!hasAny(clean, linkingWords)) tips.push({ kind: "linking", simple: simpleLinkingWord.test(clean) });
+  for (const [kind, found] of [["elision", elisions(clean)], ["accents", lostAccents(clean)]] as const) {
+    if (found.length) tips.push({ kind, found });
+  }
+  for (const slips of grammarSlips(clean, task.message)) tips.push({ kind: "grammar", ...slips });
   for (const [word, times] of repeatedWords(clean)) tips.push({ kind: "repeated", word, times });
   if (task.message) {
     const [firstLine] = clean.split("\n");

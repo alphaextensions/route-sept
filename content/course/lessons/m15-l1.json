@@ -1,0 +1,370 @@
+{
+  "id": "m15-l1",
+  "minutes": 30,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "Start, turn, landing",
+      "body": [
+        "In a long recording, one person may speak for more than a minute without a break. Nobody remembers every sentence, and you don't need to. You need three things: where the talk starts, where it turns, and where it lands.",
+        "Start: the speaker often opens with what people usually think, or with a story. This is not usually the main point. Turn: a word such as «mais», «or» or «pourtant» announces what the speaker came to say. Landing: «alors», «donc» or «retenez que» tells the listener what to think or do.",
+        "As you listen, hold one short sentence in your head for each part, in English or in French. The question comes after the recording, so you can't know which part it will be about. With three sentences, you are ready for any of them."
+      ],
+      "examples": [
+        {
+          "fr": "On me parle toujours du prix des loyers.",
+          "en": "People always talk to me about the price of rent.",
+          "note": "Start: what others say"
+        },
+        {
+          "fr": "Mais ce soir, je voudrais vous parler d'autre chose.",
+          "en": "But tonight, I would like to talk to you about something else.",
+          "note": "Turn: her own subject begins"
+        },
+        {
+          "fr": "Retenez donc une seule chose : demandez de l'aide.",
+          "en": "So remember one thing only: ask for help.",
+          "note": "Landing: what to do"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Match each sentence with the job it does in a talk.",
+      "pairs": [
+        {
+          "left": "On croit souvent que la science avance toute seule.",
+          "right": "A common idea, about to be questioned"
+        },
+        {
+          "left": "Or, les chiffres disent autre chose.",
+          "right": "The turn: the speaker's own point begins"
+        },
+        {
+          "left": "Prenons le cas d'une petite clinique.",
+          "right": "An example to illustrate the point"
+        },
+        {
+          "left": "Passons maintenant au deuxième problème.",
+          "right": "A new part of the talk"
+        },
+        {
+          "left": "Si vous ne deviez retenir qu'une idée, ce serait celle-ci.",
+          "right": "The conclusion"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "A talk opens like this. What is most likely to come next?",
+      "context": "On répète que les gens ne font plus confiance aux médecins. J'ai longtemps cru la même chose. Et puis, j'ai passé un an dans une clinique de quartier.",
+      "options": [
+        "An experience that contradicts the common idea",
+        "Figures that confirm the common idea",
+        "A list of the services in the clinic",
+        "A complaint about the way patients behave today"
+      ],
+      "answer": 0,
+      "why": "«J'ai longtemps cru la même chose» puts the belief in the past, and «et puis» announces what changed it. So the common idea is about to be contradicted, not confirmed. The clinic is where the change happened, not the subject."
+    },
+    {
+      "id": "l1",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Bonjour. Je dirige la bibliothèque de Brandon depuis dix ans, et on me demande souvent si les gens lisent encore. La réponse est oui, mais ce n'est pas le plus important à mes yeux."
+        },
+        {
+          "voice": "M",
+          "text": "Regardez qui pousse notre porte : un étudiant qui n'a pas Internet chez lui, un père qui remplit un formulaire, une dame qui a envie de parler à quelqu'un. Certains n'ouvriront jamais un livre ici. Et alors ? Aujourd'hui, une bibliothèque, c'est d'abord un lieu où chacun a sa place."
+        }
+      ],
+      "question": "Quelle est l'idée principale de cet homme ?",
+      "options": [
+        "La bibliothèque sert avant tout à accueillir tout le monde.",
+        "La bibliothèque attire encore du monde, mais de moins en moins de lecteurs.",
+        "La bibliothèque devrait acheter davantage de livres pour les étudiants.",
+        "La bibliothèque sera bientôt remplacée par Internet."
+      ],
+      "answer": 0,
+      "why": "The start is about reading, but «ce n'est pas le plus important à mes yeux» turns away from it. The three visitors all lead to the landing: «un lieu où chacun a sa place». He says that people do still read, not that there are fewer readers, and Internet is only a service that one visitor lacks at home."
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "The speaker announces the end of the talk. Complete with «venir» in the present.",
+      "sentence": "J'en ___ maintenant à ma conclusion.",
+      "answers": [
+        "viens"
+      ],
+      "why": "«J'en viens à» means “I now come to”. It is one of the clearest signals of a landing: when you hear it, give the next two sentences all your attention."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "The main point holds the details together",
+      "body": [
+        "To find the main point, ask of each story or figure: why am I being told this? If the same answer keeps coming back, that answer is the main point.",
+        "Wrong options come in four kinds. A detail: it is true, but it explains only one part of the talk. The idea set aside: the speaker mentions it, then moves away from it. The jump: it goes in the right direction but says «toujours», «tous» or «il suffit de» when the speaker did not. The outsider: it is a sensible idea on the subject that nobody expressed.",
+        "Before you choose, test your option against the start, the turn and the landing. The right one agrees with all three."
+      ]
+    },
+    {
+      "id": "l2",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Bonsoir à toutes et à tous. Je suis infirmière depuis vingt-deux ans, et quand je dis que je travaille aux urgences, on me parle toujours de la même chose : l'attente. On me dit qu'il faudrait plus de lits, plus de médecins, plus de salles. Je ne vais pas prétendre le contraire."
+        },
+        {
+          "voice": "F",
+          "text": "Mais ce soir, je voudrais vous parler d'une autre porte : celle de la sortie. La semaine dernière, un homme de quatre-vingts ans est revenu nous voir trois jours après être rentré chez lui. Son cœur allait bien. Seulement, personne ne lui avait expliqué que son nouveau médicament remplaçait l'ancien, et il prenait les deux."
+        },
+        {
+          "voice": "F",
+          "text": "Des retours comme celui-là, j'en vois presque chaque jour. Depuis six mois, dans mon service, nous prenons dix minutes avec chaque patient avant son départ. Nous lui demandons de nous redire, avec ses mots, ce qu'il devra faire à la maison."
+        },
+        {
+          "voice": "F",
+          "text": "Dix minutes, cela semble un luxe quand le couloir est plein. C'est pourtant du temps que nous regagnons. Alors, si vous voulez raccourcir l'attente à l'entrée, commencez par soigner la sortie."
+        }
+      ],
+      "question": "Quelle est l'idée principale de cette infirmière ?",
+      "options": [
+        "Mieux préparer les départs permet de réduire l'attente.",
+        "Il suffit d'ajouter des lits pour supprimer l'attente.",
+        "Les patients âgés devraient rester plus longtemps à l'hôpital.",
+        "Les médecins prescrivent trop de médicaments aux patients."
+      ],
+      "answer": 0,
+      "why": "Start: everyone talks about beds and doctors. Turn: «une autre porte : celle de la sortie». Landing: «commencez par soigner la sortie». She accepts that more beds would help, but never says they are enough. The old man's problem was a missing explanation, not a short stay or too many prescriptions."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "In the nurse's talk, why does she tell this story?",
+      "context": "Un homme de quatre-vingts ans est revenu nous voir trois jours après être rentré chez lui. Son cœur allait bien. Seulement, personne ne lui avait expliqué que son nouveau médicament remplaçait l'ancien.",
+      "options": [
+        "To show what happens when a departure is badly explained",
+        "To show that the man was sent home while still ill",
+        "To show that older people often forget what doctors tell them",
+        "To show that the new medicine did not work"
+      ],
+      "answer": 0,
+      "why": "Ask why you are being told this. «Personne ne lui avait expliqué» is the point: the fault lies in the departure. «Son cœur allait bien» rules out an illness that was still there, and he could not forget something that nobody had told him."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Build a sentence that rejects the usual solution.",
+      "words": [
+        "Ce n'est pas en ajoutant",
+        "des lits",
+        "que nous",
+        "réglerons",
+        "le problème"
+      ],
+      "en": "It is not by adding beds that we will solve the problem.",
+      "why": "«Ce n'est pas… que» puts the rejected idea in front. When you hear it in a talk, expect the speaker's own idea soon after."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "The landing adds something",
+      "body": [
+        "A conclusion rarely repeats the talk. It draws a consequence: what the speaker asks for, regrets, or has learned. A question such as «Que demande cet homme ?» or «Quelle conclusion tire-t-elle ?» is about this step.",
+        "Speakers often come back to a word from the start and give it a new value. A talk that opens with “I was afraid of the telephone” may end with “today, I am the one who calls”. Link the last sentence to the first one, and the conclusion becomes clear.",
+        "If you lose a passage in the middle, don't try to rebuild it. Keep the last idea you understood, and wait for the next «mais», «or», «donc» or «alors». The landing often gives you what you missed."
+      ],
+      "examples": [
+        {
+          "fr": "Je ne demande pas plus d'argent. Je demande du temps.",
+          "en": "I am not asking for more money. I am asking for time.",
+          "note": "What is refused, then what is asked"
+        },
+        {
+          "fr": "On disait que ce quartier était perdu. C'est lui qui nous a sauvés.",
+          "en": "People said this neighbourhood was lost. It is the one that saved us.",
+          "note": "The opening idea is turned around"
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "On m'a demandé de vous parler de mes découvertes. Je vais plutôt vous parler de ce que je n'ai pas trouvé. Pendant quatre ans, mon équipe a cherché à savoir si une plante très courante pouvait calmer la douleur. Nous avons travaillé avec soin. Résultat : aucun effet."
+        },
+        {
+          "voice": "M",
+          "text": "J'ai écrit un article pour le dire. Trois revues scientifiques me l'ont refusé. Pas parce que le travail était mauvais, mais parce qu'il n'apportait, paraît-il, rien de nouveau."
+        },
+        {
+          "voice": "M",
+          "text": "Or, deux ans plus tard, j'ai rencontré une chercheuse de Calgary qui venait de passer dix-huit mois sur la même plante, avec la même méthode, pour arriver au même résultat. Personne n'avait pu lui dire que le chemin était sans issue."
+        },
+        {
+          "voice": "M",
+          "text": "Un échec que l'on cache n'est donc pas seulement triste : il coûte cher, et on le paie deux fois. Je n'attends pas des revues qu'elles célèbrent nos échecs. Je leur demande de leur faire une petite place, pour que les suivants commencent là où nous nous sommes arrêtés."
+        }
+      ],
+      "question": "Que demande ce chercheur en conclusion ?",
+      "options": [
+        "Que l'on publie aussi les recherches sans résultat positif.",
+        "Que l'on finance davantage les études sur les plantes.",
+        "Que les revues contrôlent mieux la qualité des articles.",
+        "Que chaque étude soit refaite par une deuxième équipe."
+      ],
+      "answer": 0,
+      "why": "He asks the journals to give failures «une petite place», so that others can start «là où nous nous sommes arrêtés». His article was refused although the work was good, so quality is not the issue. The second team in Calgary is his example of waste, not something he recommends."
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "In this talk, who “pays” the second time?",
+      "context": "Un échec que l'on cache coûte cher, et on le paie deux fois.",
+      "options": [
+        "The next team, which does the same work again",
+        "The first team, which has to start its study again",
+        "The journals, which lose their readers",
+        "The patients, who buy a useless plant"
+      ],
+      "answer": 0,
+      "why": "The image rests on the researcher from Calgary: she spent «dix-huit mois sur la même plante» because nobody could warn her. The first team stopped after its own study. Readers and patients who buy the plant are never mentioned."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen for the comparison, then write the sentence.",
+      "text": "Nos échecs cachés coûtent plus cher que nos succès.",
+      "en": "Our hidden failures cost more than our successes."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "Complete with the two-letter word that brings in a fact against what was said.",
+      "sentence": "On pensait que ce traitement était sans danger. ___, trois études prouvent le contraire.",
+      "answers": [
+        "Or"
+      ],
+      "why": "«Or» introduces a new fact that changes the argument. It is short and easy to miss, but in a talk it often marks the turn. Don't confuse it with «ou», which offers a choice."
+    },
+    {
+      "id": "t1",
+      "type": "tip",
+      "title": "Train with three sentences",
+      "body": [
+        "At home, play a long recording once and write three sentences: start, turn, landing. Then play it again and correct them. The second listening is for training only: in the exam, each recording is played once.",
+        "Your three sentences don't need good French. They need the right idea."
+      ]
+    },
+    {
+      "id": "l4",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Quand j'ai reçu la lettre qui me convoquait comme jurée, j'ai d'abord cherché une excuse. J'avais un commerce, deux enfants, et surtout une certitude : la justice, c'était l'affaire des juristes. Qu'est-ce qu'une fleuriste pouvait bien y faire ?"
+        },
+        {
+          "voice": "F",
+          "text": "Le procès a duré trois semaines. Je n'ai pas le droit de vous raconter nos discussions, et je ne le ferai pas. Mais je peux vous dire ce que cette expérience a changé. Le premier jour, j'écoutais un témoin et je savais tout de suite s'il mentait. Du moins, je le croyais. À la fin, je ne me demandais plus : est-ce que je le crois ? Je me demandais : qu'est-ce qui le prouve ?"
+        },
+        {
+          "voice": "F",
+          "text": "Depuis, je lis le journal autrement. Devant un titre qui désigne déjà un coupable, j'attends. Mes amis trouvent que je suis devenue lente à juger. Je le prends comme un compliment."
+        },
+        {
+          "voice": "F",
+          "text": "On dit que les jurés rendent service à la justice, et c'est sans doute vrai. Dans mon cas, c'est plutôt l'inverse."
+        }
+      ],
+      "question": "Qu'est-ce que cette femme retient de son expérience ?",
+      "options": [
+        "Être jurée lui a appris à juger avec prudence.",
+        "Être juré est utile, mais juger reste un travail de spécialistes.",
+        "Un bon juré devine vite qui dit la vérité.",
+        "Être juré prend trop de temps aux commerçants."
+      ],
+      "answer": 0,
+      "why": "The start gives her old idea, «l'affaire des juristes». The turn is what the trial changed: from «est-ce que je le crois ?» to «qu'est-ce qui le prouve ?». The landing, «c'est plutôt l'inverse», means that the court did her a service. Leaving justice to specialists, guessing who lies and the shop to run all belong to her first reactions."
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "J'en viens maintenant à ma conclusion.",
+      "en": "I now come to my conclusion.",
+      "also": [
+        "J'en viens à ma conclusion maintenant.",
+        "Maintenant, j'en viens à ma conclusion."
+      ]
+    },
+    {
+      "fr": "Je ne vais pas prétendre le contraire.",
+      "en": "I won't claim otherwise.",
+      "also": [
+        "Je ne prétendrai pas le contraire."
+      ]
+    },
+    {
+      "fr": "À mes yeux, ce n'est pas le plus important.",
+      "en": "In my view, that is not the most important thing.",
+      "also": [
+        "Ce n'est pas le plus important à mes yeux.",
+        "Ce n'est pas, à mes yeux, le plus important."
+      ]
+    },
+    {
+      "fr": "Prenons le cas d'une petite clinique.",
+      "en": "Let's take the case of a small clinic.",
+      "also": [
+        "Prenons l'exemple d'une petite clinique."
+      ]
+    },
+    {
+      "fr": "C'était vrai. Du moins, je le croyais.",
+      "en": "It was true. At least, I thought so."
+    },
+    {
+      "fr": "Je le prends comme un compliment.",
+      "en": "I take it as a compliment.",
+      "also": [
+        "Je prends cela comme un compliment.",
+        "Je prends ça comme un compliment."
+      ]
+    },
+    {
+      "fr": "Dans mon cas, c'est plutôt l'inverse.",
+      "en": "In my case, it's rather the opposite.",
+      "also": [
+        "Dans mon cas, c'est plutôt le contraire."
+      ]
+    },
+    {
+      "fr": "Cette recherche était sans issue.",
+      "en": "That research was a dead end."
+    },
+    {
+      "fr": "Si vous ne deviez retenir qu'une idée, ce serait celle-ci.",
+      "en": "If you were to remember only one idea, it would be this one.",
+      "also": [
+        "Si vous ne deviez retenir qu'une seule idée, ce serait celle-ci."
+      ]
+    },
+    {
+      "fr": "Qu'est-ce qui le prouve ?",
+      "en": "What proves it?",
+      "also": [
+        "Qu'est-ce qui prouve cela ?",
+        "Qu'est-ce qui prouve ça ?"
+      ]
+    }
+  ]
+}

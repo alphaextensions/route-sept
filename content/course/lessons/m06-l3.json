@@ -1,0 +1,413 @@
+{
+  "id": "m06-l3",
+  "minutes": 30,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "React, then follow up",
+      "body": [
+        "A list of ten questions sounds like a form. An exchange sounds like two people. The difference is what you do with the answer: you show that you heard it, then you use it.",
+        "Work in a loop. React in a few words: «Ah, très bien», «C'est dommage», «Je vois». Then follow up: take one word from the answer and ask about it. If the person says «liste d'attente», ask how long the list is.",
+        "Go back to your list of topics only when a topic is finished. One follow-up for every two or three answers is enough to make it a real exchange."
+      ],
+      "examples": [
+        {
+          "fr": "Ah, c'est une bonne nouvelle !",
+          "en": "Oh, that is good news!",
+          "note": "The answer suits you"
+        },
+        {
+          "fr": "C'est dommage.",
+          "en": "That is a pity.",
+          "note": "The answer does not suit you"
+        },
+        {
+          "fr": "Ah bon ? Pourquoi ?",
+          "en": "Really? Why?",
+          "note": "The answer surprises you"
+        },
+        {
+          "fr": "D'accord, je vois.",
+          "en": "All right, I see.",
+          "note": "A neutral answer"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Match each answer from an employee with the best reaction.",
+      "pairs": [
+        {
+          "left": "C'est gratuit pour les enfants.",
+          "right": "Parfait, je viendrai avec ma fille."
+        },
+        {
+          "left": "Samedi, c'est malheureusement complet.",
+          "right": "C'est dommage. Et dimanche ?"
+        },
+        {
+          "left": "Il faut une pièce d'identité.",
+          "right": "D'accord, je prendrai mon passeport."
+        },
+        {
+          "left": "Le trajet dure trois heures.",
+          "right": "Ah, c'est plus long que je pensais."
+        },
+        {
+          "left": "L'ascenseur est en panne.",
+          "right": "Je vois. Je prendrai l'escalier."
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "The employee says the sentence below. Which follow-up question shows that you listened?",
+      "context": "Le cours est complet, mais il y a une liste d'attente.",
+      "options": [
+        "Comment est-ce que je peux m'inscrire sur cette liste ?",
+        "Est-ce qu'il reste encore des places dans ce cours ?",
+        "Est-ce que je peux commencer le cours lundi prochain ?",
+        "Est-ce que vous avez une liste de tous vos cours ?"
+      ],
+      "answer": 0,
+      "why": "It picks up «une liste d'attente» with «cette liste» and moves forward. The others ignore that the course is full («complet») or ask about a different list."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "Check what you understood",
+      "body": [
+        "Checking is not a weakness. It is what careful people do with a price or a date, and it gives you time to think. Say the information again in your own words, then ask for a yes: «Si j'ai bien compris, je dois payer avant vendredi, c'est bien ça ?»",
+        "If one word is new, ask about that word: «Qu'est-ce que vous entendez par \"forfait\" ?» or «Vous voulez dire que c'est gratuit ?»",
+        "If you missed everything, ask for it again politely with «vous pourriez»: «Pardon, vous pourriez répéter, s'il vous plaît ?» Naming the part you missed is even better: «vous pourriez répéter le prix ?»"
+      ],
+      "examples": [
+        {
+          "fr": "Si j'ai bien compris, le petit-déjeuner est inclus.",
+          "en": "If I understood correctly, breakfast is included."
+        },
+        {
+          "fr": "Donc, je dois arriver avant midi, c'est bien ça ?",
+          "en": "So I must arrive before noon, is that right?"
+        },
+        {
+          "fr": "Qu'est-ce que vous entendez par « frais de dossier » ?",
+          "en": "What do you mean by \"application fee\"?"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "You did not catch the price. You are talking to an employee you do not know. What do you say?",
+      "options": [
+        "Pardon, vous pourriez répéter le prix, s'il vous plaît ?",
+        "Pardon, je pourrais répéter le prix, s'il vous plaît ?",
+        "Pardon, vous avez répété le prix, s'il vous plaît ?",
+        "Hein ? Tu peux répéter le prix, s'il te plaît ?"
+      ],
+      "answer": 0,
+      "why": "«Vous pourriez» is a polite request to the other person. «Je pourrais» makes you the one who repeats, «vous avez répété» is about the past, and «tu» does not fit with a stranger."
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Check what the person means. Complete the question with one word.",
+      "sentence": "Vous voulez ___ que le chauffage n'est pas inclus ?",
+      "answers": [
+        "dire"
+      ],
+      "why": "«Vouloir dire» is \"to mean\". «Vous voulez dire que…» checks an idea by saying it in your own words."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Put the words in order to check what you understood.",
+      "words": [
+        "Si j'ai",
+        "bien compris",
+        "l'électricité",
+        "n'est pas",
+        "incluse dans le loyer"
+      ],
+      "en": "If I understood correctly, electricity is not included in the rent.",
+      "why": "«Si j'ai bien compris» opens the check, then a normal sentence repeats the information. «Incluse» agrees with «l'électricité», which is feminine."
+    },
+    {
+      "id": "l1",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Votre chambre est réservée pour le treize juillet. Elle sera prête à partir de seize heures. Si vous arrivez plus tôt, vous pouvez laisser vos bagages à l'accueil dès midi."
+        }
+      ],
+      "question": "Quelle phrase montre que le client a bien compris ?",
+      "options": [
+        "Donc, je pourrai entrer dans la chambre à seize heures.",
+        "Donc, je pourrai entrer dans la chambre à midi.",
+        "Donc, je dois arriver à l'accueil avant midi.",
+        "Donc, ma chambre est réservée pour le seize juillet."
+      ],
+      "answer": 0,
+      "why": "The room is ready «à partir de seize heures». Noon is only for the luggage («laisser vos bagages à l'accueil dès midi»), and the date is «le treize juillet»."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "Three follow-ups for any situation",
+      "body": [
+        "Imagine a problem, with «et si» and the present: «Et si je tombe malade, est-ce que je peux changer la date ?» You can also ask «Qu'est-ce qui se passe si je suis en retard ?» Here \"what\" is the subject of «se passe», so it is «qu'est-ce qui». Before a subject such as «je» or «vous», it is «qu'est-ce que».",
+        "Ask for advice: «Qu'est-ce que vous me conseillez ?» When there are several choices, use «lequel», which agrees with the noun it replaces: «un forfait» gives «lequel», «une chambre» gives «laquelle».",
+        "Ask for a detail or an example: «C'est-à-dire ?», «Par exemple ?» With these three, you can continue even when your prepared questions are finished.",
+        "Here you practise alone. In the first recording, you hear the employee's replies one by one and answer each of them. In the second, imagine a short answer after each question, then react to it aloud."
+      ],
+      "examples": [
+        {
+          "fr": "Et si je dois annuler ?",
+          "en": "And if I have to cancel?",
+          "note": "A problem"
+        },
+        {
+          "fr": "Laquelle me conseillez-vous ?",
+          "en": "Which one do you recommend?",
+          "note": "Advice"
+        },
+        {
+          "fr": "C'est-à-dire ?",
+          "en": "Meaning?",
+          "note": "A detail"
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "Imagine a problem. Put the verb «rater» in the right form.",
+      "sentence": "Et si je ___ le dernier autobus, est-ce que je peux dormir sur place ?",
+      "answers": [
+        "rate"
+      ],
+      "why": "After «si», use the present when the result is also in the present («je peux»): «si je rate». Never put the future right after this «si»."
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "The employee says the sentence below. Which follow-up question is correct?",
+      "context": "Nous avons deux forfaits : le forfait de base et le forfait complet.",
+      "options": [
+        "Lequel me conseillez-vous pour une famille ?",
+        "Laquelle me conseillez-vous pour une famille ?",
+        "Quel me conseillez-vous pour une famille ?",
+        "Duquel me conseillez-vous pour une famille ?"
+      ],
+      "answer": 0,
+      "why": "«Lequel» replaces «un forfait», which is masculine singular. «Quel» needs a noun after it, and «conseiller» takes a direct object, so «duquel» is wrong."
+    },
+    {
+      "id": "r1",
+      "type": "read",
+      "kind": "Email",
+      "text": "Bonjour,\n\nMerci de votre intérêt pour notre atelier de poterie. Il a lieu tous les jeudis, de 18 h à 20 h, au centre communautaire. Le prix est de 120 $ pour six semaines et la terre est fournie. Pour réserver votre place, il suffit de remplir le formulaire sur notre site.\n\nAu plaisir de vous accueillir,\nMarc Tremblay",
+      "question": "Quelle question reste-t-il à poser à Marc ?",
+      "options": [
+        "Est-ce qu'il faut apporter un tablier ?",
+        "Quel jour l'atelier a-t-il lieu ?",
+        "Combien de semaines dure l'atelier ?",
+        "Comment est-ce qu'on peut réserver ?"
+      ],
+      "answer": 0,
+      "why": "The email gives the day («tous les jeudis»), the length («six semaines») and how to book («remplir le formulaire»). It says nothing about clothes, so the apron is the one useful question."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen, then type the sentence you hear.",
+      "text": "Et si je dois annuler, est-ce que c'est possible ?",
+      "en": "And if I have to cancel, is it possible?"
+    },
+    {
+      "id": "s1",
+      "type": "speak",
+      "task": 2,
+      "prompt": "Vous appelez un camping pour réserver une place. Écoutez les réponses de l'employé, une par une. Après chaque réponse, réagissez en quelques mots, puis posez une question. Après la dernière, vérifiez aussi ce que vous avez compris.",
+      "prepSeconds": 0,
+      "seconds": 95,
+      "ideas": [
+        "One place left: can you book it now?",
+        "No fires: how can you cook?",
+        "Dogs on a leash: is there an extra charge?",
+        "No phone signal: what if there is an emergency?",
+        "After the last reply, check: «Si j'ai bien compris…»"
+      ],
+      "questions": [
+        {
+          "text": "Il nous reste un seul emplacement pour samedi.",
+          "seconds": 20
+        },
+        {
+          "text": "Je vous préviens, les feux sont interdits en ce moment.",
+          "seconds": 20
+        },
+        {
+          "text": "Les chiens sont acceptés, mais en laisse.",
+          "seconds": 20
+        },
+        {
+          "text": "Ah, et il n'y a pas de réseau au camping.",
+          "seconds": 35
+        }
+      ],
+      "checklist": [
+        "I reacted to each reply in a few words before I asked my question.",
+        "Each question was about what the employee had said.",
+        "I checked the main points at the end with «si j'ai bien compris» or «c'est bien ça ?».",
+        "My reaction matched the news: pleased, sorry or surprised.",
+        "Language: my questions had a clear form, such as «est-ce que» or «et si» with the present.",
+        "Language: I said «vous» from start to finish."
+      ],
+      "modelAnswer": "Ah, j'ai de la chance ! Est-ce que vous pouvez me le réserver tout de suite ?\n\nC'est dommage, mais je comprends. Et dans ce cas, comment est-ce qu'on peut faire la cuisine ?\n\nTrès bien, mon chien a l'habitude. Est-ce qu'il y a un supplément à payer pour lui ?\n\nAh bon ? Et si j'ai une urgence pendant la nuit, qu'est-ce que je dois faire ?\n\nD'accord. Si j'ai bien compris, vous me gardez le dernier emplacement pour samedi, je ne peux pas faire de feu et mon chien doit rester en laisse. C'est bien ça ?"
+    },
+    {
+      "id": "s2",
+      "type": "speak",
+      "task": 2,
+      "prompt": "Je suis votre voisin et j'organise un covoiturage pour aller au travail. Vous aimeriez y participer. Posez-moi au moins huit questions pour obtenir les informations dont vous avez besoin (prix, horaires, lieu de rendez-vous, règles, etc.).",
+      "prepSeconds": 120,
+      "seconds": 210,
+      "ideas": [
+        "Say «vous»; after each question, imagine a short answer and react to it",
+        "Price and place: how you pay, where people meet",
+        "Time: departure, return, late days",
+        "Conditions: number of people, music, phone calls",
+        "Problems: snow, illness, holidays",
+        "Check the main points before you say goodbye"
+      ],
+      "checklist": [
+        "I asked at least eight questions.",
+        "I reacted to the answers I imagined, and followed up on two of them or more.",
+        "I asked about at least one problem, such as snow or a late day.",
+        "I checked the main points before I said goodbye.",
+        "Language: I used «qu'est-ce qui» and «qu'est-ce que» in the right place.",
+        "Language: I said «vous» from start to finish."
+      ],
+      "modelAnswer": "Bonjour, je suis votre voisin du deuxième étage. J'ai vu votre annonce pour le covoiturage, et ça m'intéresse. Est-ce que vous avez un moment ?\n\nMerci. D'abord, est-ce qu'il reste une place dans la voiture ?\n\nParfait. Et vous êtes combien, en général ?\n\nJe vois. À quelle heure est-ce que vous partez le matin ?\n\nAh, c'est plus tôt que je pensais. Où est-ce qu'on se retrouve ?\n\nTrès bien, c'est pratique. Je travaille près de l'hôpital. Est-ce que vous pouvez me déposer là-bas ?\n\nC'est gentil. Et le soir, vers quelle heure est-ce qu'on rentre ?\n\nD'accord. Et si je finis plus tard, qu'est-ce que vous me conseillez ?\n\nBonne idée, je prendrai l'autobus. Parlons du prix : combien est-ce que chaque personne paie ?\n\nPar semaine ou par mois ?\n\nTrès bien, c'est raisonnable. Est-ce que je paie aussi quand je suis en vacances ?\n\nTant mieux. Et s'il y a une tempête de neige, qu'est-ce qui se passe ?\n\nAh, vous envoyez un message la veille. Avez-vous besoin de mon numéro ?\n\nUne dernière chose : est-ce qu'on peut téléphoner pendant le trajet ?\n\nJe comprends, c'est normal. Donc, si j'ai bien compris, on part à sept heures devant l'immeuble, et je vous paie au début du mois. C'est bien ça ?\n\nParfait. Quand est-ce que je peux commencer ?\n\nAlors, à lundi. Merci beaucoup et bonne soirée !"
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "Ah, c'est une bonne nouvelle !",
+      "en": "Oh, that is good news!",
+      "also": [
+        "Oh, c'est une bonne nouvelle !",
+        "Ah, quelle bonne nouvelle !",
+        "Oh, quelle bonne nouvelle !",
+        "C'est une bonne nouvelle !"
+      ]
+    },
+    {
+      "fr": "C'est dommage.",
+      "en": "That is a pity.",
+      "also": [
+        "Quel dommage.",
+        "Dommage."
+      ]
+    },
+    {
+      "fr": "C'est plus long que je pensais.",
+      "en": "It is longer than I thought.",
+      "also": [
+        "C'est plus long que je ne pensais.",
+        "C'est plus long que je le pensais.",
+        "C'est plus long que je ne le pensais.",
+        "C'est plus long que ce que je pensais.",
+        "C'est plus long que je croyais."
+      ]
+    },
+    {
+      "fr": "Si j'ai bien compris, je dois payer avant vendredi.",
+      "en": "If I understood correctly, I must pay before Friday.",
+      "also": [
+        "Si j'ai bien compris, il faut que je paie avant vendredi.",
+        "Si j'ai bien compris, il faut que je paye avant vendredi.",
+        "Si j'ai bien compris, il faut payer avant vendredi."
+      ]
+    },
+    {
+      "fr": "C'est bien ça ?",
+      "en": "Is that right?",
+      "also": [
+        "C'est ça ?",
+        "C'est bien cela ?",
+        "Est-ce que c'est bien ça ?",
+        "Est-ce bien ça ?",
+        "C'est exact ?",
+        "C'est correct ?"
+      ]
+    },
+    {
+      "fr": "Pardon, vous pourriez répéter, s'il vous plaît ?",
+      "en": "Sorry, could you repeat that, please?",
+      "also": [
+        "Pardon, pourriez-vous répéter, s'il vous plaît ?",
+        "Pardon, est-ce que vous pourriez répéter, s'il vous plaît ?",
+        "Excusez-moi, pourriez-vous répéter, s'il vous plaît ?",
+        "Désolé, pourriez-vous répéter, s'il vous plaît ?",
+        "Désolée, pourriez-vous répéter, s'il vous plaît ?",
+        "Pardon, tu pourrais répéter, s'il te plaît ?"
+      ]
+    },
+    {
+      "fr": "Vous voulez dire que c'est gratuit ?",
+      "en": "Do you mean that it is free?",
+      "also": [
+        "Voulez-vous dire que c'est gratuit ?",
+        "Est-ce que vous voulez dire que c'est gratuit ?",
+        "Tu veux dire que c'est gratuit ?",
+        "Est-ce que tu veux dire que c'est gratuit ?"
+      ]
+    },
+    {
+      "fr": "Et si je dois annuler ?",
+      "en": "And if I have to cancel?",
+      "also": [
+        "Et s'il faut que j'annule ?"
+      ]
+    },
+    {
+      "fr": "Qu'est-ce qui se passe si je suis en retard ?",
+      "en": "What happens if I am late?",
+      "also": [
+        "Que se passe-t-il si je suis en retard ?",
+        "Qu'est-ce qui arrive si je suis en retard ?",
+        "Qu'est-ce qui se passe si j'arrive en retard ?",
+        "Que se passe-t-il si j'arrive en retard ?"
+      ]
+    },
+    {
+      "fr": "Qu'est-ce que vous me conseillez ?",
+      "en": "What do you recommend?",
+      "also": [
+        "Que me conseillez-vous ?",
+        "Vous me conseillez quoi ?",
+        "Qu'est-ce que vous me recommandez ?",
+        "Que me recommandez-vous ?",
+        "Qu'est-ce que tu me conseilles ?",
+        "Que me conseilles-tu ?"
+      ]
+    },
+    {
+      "fr": "Dans ce cas, comment est-ce que je peux faire ?",
+      "en": "In that case, what can I do?",
+      "also": [
+        "Dans ce cas, comment puis-je faire ?",
+        "Dans ce cas, qu'est-ce que je peux faire ?",
+        "Dans ce cas, que puis-je faire ?",
+        "Dans ce cas, comment je peux faire ?"
+      ]
+    }
+  ]
+}

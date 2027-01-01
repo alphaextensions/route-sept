@@ -1,0 +1,378 @@
+{
+  "id": "m13-l3",
+  "minutes": 45,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "«Dont»: find the hidden «de»",
+      "body": [
+        "You know «dont» after a verb with «de»: «le projet dont je parle». The same test works after an adjective and after a noun. Put the second sentence back together, and look for «de».",
+        "After a verb: «se souvenir de», «se plaindre de», «s'occuper de». After an adjective: «être fier de», «satisfait de», «responsable de». After a noun, where English says \"whose\": «les livres de cette romancière» gives «une romancière dont j'admire les livres».",
+        "In the \"whose\" pattern, two things differ from English. The noun keeps its article, «les livres», never «ses livres», because «dont» already says whose. And the order is subject, verb, object: \"whose books I admire\" is «dont j'admire les livres».",
+        "«Dont» also means \"including\" before a number or a name: «Six personnes ont témoigné, dont deux médecins»."
+      ],
+      "examples": [
+        {
+          "fr": "C'est un résultat dont l'équipe est très fière.",
+          "en": "It is a result the team is very proud of.",
+          "note": "«être fier de»"
+        },
+        {
+          "fr": "J'ai une voisine dont le mari est chercheur.",
+          "en": "I have a neighbour whose husband is a researcher.",
+          "note": "«le mari de ma voisine»"
+        },
+        {
+          "fr": "C'est un pays dont je connais mal l'histoire.",
+          "en": "It is a country whose history I don't know well.",
+          "note": "article, not «son histoire»"
+        },
+        {
+          "fr": "Elle parle quatre langues, dont l'arabe.",
+          "en": "She speaks four languages, including Arabic.",
+          "note": "\"including\""
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Complete with one word: «dont», or a form of «lequel».",
+      "sentence": "Je vais vous raconter une expérience ___ je me souviens très bien.",
+      "answers": [
+        "dont"
+      ],
+      "why": "It is «se souvenir de quelque chose»: «je me souviens de cette expérience». A «de» alone gives «dont». «Que» needs a verb without a preposition, such as «oublier»."
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "Join the two sentences.",
+      "context": "C'est une romancière. J'admire ses livres.",
+      "options": [
+        "C'est une romancière dont j'admire les livres.",
+        "C'est une romancière dont j'admire ses livres.",
+        "C'est une romancière dont les livres j'admire.",
+        "C'est une romancière que j'admire ses livres."
+      ],
+      "answer": 0,
+      "why": "«Ses livres» means «les livres de cette romancière», so «dont». Keeping «ses» would say \"whose\" twice. «Dont les livres j'admire» copies the English order, and «que» can't replace a noun with «de»."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Build the sentence with \"whose\".",
+      "words": [
+        "Le centre",
+        "accueille",
+        "des familles",
+        "dont",
+        "les enfants",
+        "ne parlent pas",
+        "encore français"
+      ],
+      "en": "The centre welcomes families whose children don't speak French yet.",
+      "why": "«Les enfants de ces familles» gives «des familles dont les enfants». «Dont» follows the noun it describes, then come the subject and the verb."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "A preposition and «lequel»",
+      "body": [
+        "Many verbs need another preposition: «réfléchir à», «compter sur», «travailler pour», «se battre contre». In English you can leave it at the end: \"the question I am thinking about\". In French, it moves to the front of the clause: «la question à laquelle je réfléchis».",
+        "For a thing, use the preposition and a form of «lequel» that agrees with the noun: «lequel», «laquelle», «lesquels», «lesquelles». With «à», three forms melt into one word: «auquel», «auxquels», «auxquelles». «À laquelle» stays in two words.",
+        "For a person, «qui» is simpler, and right after almost every preposition: «la collègue avec qui je travaille». The exceptions are «parmi» and «entre», which need «lesquels» or «lesquelles».",
+        "Three questions give you the form. Which preposition does the verb need? Is the noun masculine or feminine? Is it singular or plural? For a place, «où» can often replace «dans lequel»: «l'immeuble où j'habite» or «l'immeuble dans lequel j'habite»."
+      ],
+      "examples": [
+        {
+          "fr": "C'est une question à laquelle je ne peux pas répondre.",
+          "en": "It is a question I can't answer.",
+          "note": "«répondre à», feminine singular"
+        },
+        {
+          "fr": "Voici un projet auquel je tiens beaucoup.",
+          "en": "Here is a project that matters a lot to me.",
+          "note": "«tenir à», masculine singular"
+        },
+        {
+          "fr": "L'entreprise pour laquelle il travaille recrute.",
+          "en": "The company he works for is hiring.",
+          "note": "«travailler pour»"
+        },
+        {
+          "fr": "C'est quelqu'un sur qui on peut compter.",
+          "en": "It is someone you can count on.",
+          "note": "a person: «qui»"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Match each noun with the ending that agrees with it.",
+      "pairs": [
+        {
+          "left": "un projet",
+          "right": "auquel tout le monde participe"
+        },
+        {
+          "left": "une cérémonie",
+          "right": "à laquelle tout le monde participe"
+        },
+        {
+          "left": "des ateliers",
+          "right": "auxquels tout le monde participe"
+        },
+        {
+          "left": "des réunions",
+          "right": "auxquelles tout le monde participe"
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "Complete with one word: «dont», or a form of «lequel».",
+      "sentence": "C'est une maladie contre ___ il existe un vaccin.",
+      "answers": [
+        "laquelle"
+      ],
+      "why": "«Contre» needs a form of «lequel» for a thing. «Une maladie» is feminine singular: «contre laquelle». «Dont» never follows a preposition."
+    },
+    {
+      "id": "g3",
+      "type": "gap",
+      "prompt": "Complete with one word: «dont», or a form of «lequel».",
+      "sentence": "Le concours ___ elle s'est inscrite aura lieu en mai.",
+      "answers": [
+        "auquel"
+      ],
+      "why": "The verb is «s'inscrire à». «Le concours» is masculine singular, so «à» and «lequel» melt into «auquel». «Dont» would need «de»."
+    },
+    {
+      "id": "g4",
+      "type": "gap",
+      "prompt": "Complete with one word: «dont», or a form of «lequel».",
+      "sentence": "Voici les documents sans ___ votre demande sera refusée.",
+      "answers": [
+        "lesquels"
+      ],
+      "why": "«Les documents» is masculine plural, and «sans» doesn't melt with the pronoun: «sans lesquels». Only «à» and «de» do that."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "Choose the words that complete the sentence.",
+      "context": "La collègue … je partage mon bureau vient de Moncton.",
+      "options": [
+        "avec qui",
+        "avec que",
+        "avec lequel",
+        "dont"
+      ],
+      "answer": 0,
+      "why": "It is «partager un bureau avec quelqu'un», and «qui» is right for a person after a preposition. «Que» can't follow a preposition, «lequel» is masculine («avec laquelle» would be correct too), and «dont» would lose «avec»."
+    },
+    {
+      "id": "o2",
+      "type": "order",
+      "prompt": "Build the sentence. It starts with the capital letter.",
+      "words": [
+        "C'est",
+        "une décision",
+        "à laquelle",
+        "nous avons",
+        "longtemps réfléchi"
+      ],
+      "en": "It is a decision we thought about for a long time.",
+      "why": "The verb is «réfléchir à», so «à» moves to the front of the clause. «Une décision» is feminine, and «à laquelle» stays in two words."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "«Dont» or «duquel»?",
+      "body": [
+        "Both contain «de», but they don't share the work. When «de» stands alone, use «dont». When «de» is the end of a longer preposition, use «duquel», «de laquelle», «desquels» or «desquelles».",
+        "The longer prepositions to know: «à côté de», «près de», «au cours de», «au sein de», «à partir de», «en face de». So: «le parc dont je parle», but «le parc près duquel j'habite».",
+        "«Grâce à» works like «à»: «le programme grâce auquel», «la bourse grâce à laquelle».",
+        "For a person, «qui» still works: «l'homme à côté de qui j'étais assis»."
+      ],
+      "examples": [
+        {
+          "fr": "Le débat au cours duquel elle a parlé était tendu.",
+          "en": "The debate during which she spoke was tense.",
+          "note": "«au cours de»"
+        },
+        {
+          "fr": "L'école en face de laquelle j'habite va fermer.",
+          "en": "The school I live opposite is going to close.",
+          "note": "«en face de»"
+        },
+        {
+          "fr": "C'est le professeur grâce à qui j'ai réussi.",
+          "en": "He is the teacher thanks to whom I succeeded.",
+          "note": "a person"
+        }
+      ]
+    },
+    {
+      "id": "g5",
+      "type": "gap",
+      "prompt": "Complete with one word: «dont», or a form of «lequel».",
+      "sentence": "Le parc près ___ nous habitons va être agrandi.",
+      "answers": [
+        "duquel"
+      ],
+      "why": "«De» is part of «près de», so «dont» is not possible. «Le parc» is masculine singular: «de» and «lequel» melt into «duquel»."
+    },
+    {
+      "id": "g6",
+      "type": "gap",
+      "prompt": "Complete with one word: «dont», or a form of «lequel».",
+      "sentence": "La réunion au cours de ___ il a démissionné a duré trois heures.",
+      "answers": [
+        "laquelle"
+      ],
+      "why": "«Au cours de» is a long preposition. «La réunion» is feminine singular, and «de laquelle» stays in two words."
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "Choose the word or words that complete the sentence.",
+      "context": "L'association … je m'occupe aide les nouveaux arrivants.",
+      "options": [
+        "dont",
+        "que",
+        "à laquelle",
+        "sur laquelle"
+      ],
+      "answer": 0,
+      "why": "It is «s'occuper de», and this «de» stands alone, so «dont». «Que» would lose «de», and the verb takes neither «à» nor «sur»."
+    },
+    {
+      "id": "c4",
+      "type": "choice",
+      "prompt": "Join the two sentences.",
+      "context": "Le programme est gratuit. J'ai trouvé un emploi grâce à ce programme.",
+      "options": [
+        "Le programme grâce auquel j'ai trouvé un emploi est gratuit.",
+        "Le programme grâce à lequel j'ai trouvé un emploi est gratuit.",
+        "Le programme dont j'ai trouvé un emploi est gratuit.",
+        "Le programme auquel j'ai trouvé un emploi grâce est gratuit."
+      ],
+      "answer": 0,
+      "why": "The whole preposition «grâce à» moves to the front, and «à» melts with «lequel»: «grâce auquel», never «à lequel». «Dont» loses the idea of \"thanks to\". In French, no part of the preposition stays behind at the end."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen, then write the sentence.",
+      "text": "C'est un sujet auquel je n'avais jamais pensé.",
+      "en": "It is a subject I had never thought about."
+    },
+    {
+      "id": "r1",
+      "type": "read",
+      "kind": "Article",
+      "text": "Une seconde vie pour le Lumina\n\nFermé depuis douze ans, le cinéma Lumina rouvrira ses portes à l'automne. Le bâtiment, dont la façade date de 1928, appartenait à une banque à laquelle la ville l'a racheté. Les travaux, pour lesquels plus de quatre cents habitants ont donné de l'argent, ont duré dix-huit mois. Sans ces dons, auxquels le maire a rendu hommage, la grande salle serait devenue un stationnement.\n\nLe projet a pourtant failli échouer. L'entreprise à laquelle on avait confié le toit a fait faillite en plein hiver, et l'association au sein de laquelle les bénévoles s'étaient regroupés s'est divisée. Les uns voulaient un musée ; les autres, un lieu où l'on puisse de nouveau voir des films.\n\nC'est finalement une troisième idée qui l'a emporté, celle dont personne n'attendait grand-chose : une salle que les écoles utiliseront le jour et qui redeviendra un cinéma le soir. « Un patrimoine dont on ne se sert plus est un patrimoine mort », résume l'architecte, Inès Caron.",
+      "question": "Qu'est-ce qui a permis de sauver la grande salle ?",
+      "options": [
+        "L'argent donné par des habitants.",
+        "Un prêt accordé par une banque.",
+        "L'ouverture d'un musée dans le bâtiment.",
+        "Le travail de l'entreprise chargée du toit."
+      ],
+      "answer": 0,
+      "why": "«Sans ces dons […] la grande salle serait devenue un stationnement»: the gifts are those of «plus de quatre cents habitants». The bank is the former owner, «à laquelle la ville l'a racheté». The museum was only one group's wish, and the roofing company «a fait faillite»."
+    },
+    {
+      "id": "w1",
+      "type": "write",
+      "task": 3,
+      "prompt": "Acheter son logement ou rester locataire ?\n\nDocument 1\nPendant douze ans, Kofi Mensah, électricien à Gatineau, a payé un loyer qui augmentait presque chaque année. « Il ne me restait rien de cet argent », résume-t-il. Avec sa femme, il a donc acheté une petite maison. Leur prêt durera vingt-cinq ans, mais chaque versement les rapproche du jour où elle leur appartiendra entièrement. Kofi peut repeindre les murs ou planter un arbre sans demander la permission à personne. Surtout, aucun propriétaire ne pourra reprendre le logement et obliger ses enfants à changer d'école. À ses yeux, acheter, c'est offrir un avenir plus sûr à sa famille.\n\nDocument 2\nConseillère budgétaire à Québec, Claire Dumas reçoit souvent de jeunes couples qui ont acheté trop vite. Ils avaient calculé le coût du prêt, raconte-t-elle, mais pas celui du toit à refaire, des taxes ou de l'assurance. Elle-même est locataire et ne s'en plaint pas. Quand son chauffe-eau tombe en panne, c'est le propriétaire qui paie. L'an dernier, elle a accepté un meilleur poste dans une autre ville et a déménagé en deux mois. « Une maison peut devenir une prison, prévient-elle. Je préfère placer mes économies et garder ma liberté. »\n\nVaut-il mieux, selon vous, acheter son logement ou rester locataire ?\n\nRédigez un texte de 120 à 180 mots, en deux parties.\nPremière partie : présentez les deux opinions avec vos propres mots (40 à 60 mots).\nDeuxième partie : donnez votre position sur le sujet (80 à 120 mots).",
+      "minWords": 120,
+      "maxWords": 180,
+      "checklist": [
+        "My first part has 40 to 60 words, my second 80 to 120, and the total is at most 180.",
+        "My first part gives both opinions in my own words, without my view.",
+        "My second part opens with my position, then gives two reasons and an example.",
+        "I used «dont» at least once.",
+        "I used a preposition and a form of «lequel» at least once.",
+        "Each form of «lequel» agrees with its noun."
+      ],
+      "modelAnswer": "Les deux documents comparent l'achat et la location d'un logement. Kofi Mensah défend l'achat : un propriétaire paie pour un bien qu'il gardera et dont personne ne peut le chasser. Claire Dumas, au contraire, préfère louer, car un acheteur doit faire face à des frais auxquels il n'a pas pensé, alors qu'un locataire peut partir facilement.\n\nÀ mon avis, il vaut mieux louer pendant les premières années, puis acheter. D'abord, un nouvel arrivant connaît mal la ville dans laquelle il s'installe. À Winnipeg, j'ai loué un appartement dans un quartier dont on m'avait dit beaucoup de bien. Six mois plus tard, j'ai trouvé un emploi à l'autre bout de la ville, et j'ai pu déménager sans rien perdre. Ensuite, un achat demande des économies dont peu de jeunes familles disposent. Je reconnais qu'un loyer ne rapporte rien. Cependant, un prêt auquel on consacre tout son salaire apporte plus d'inquiétude que de sécurité. Il ne faut donc pas se presser."
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "C'est un sujet auquel je tiens beaucoup.",
+      "en": "It is a subject that matters a lot to me.",
+      "also": [
+        "C'est un sujet qui me tient à cœur."
+      ]
+    },
+    {
+      "fr": "C'est une question à laquelle il est difficile de répondre.",
+      "en": "It is a question that is hard to answer."
+    },
+    {
+      "fr": "C'est une expérience dont je garde un bon souvenir.",
+      "en": "It is an experience I have good memories of."
+    },
+    {
+      "fr": "C'est un pays dont j'admire la culture.",
+      "en": "It is a country whose culture I admire."
+    },
+    {
+      "fr": "la raison pour laquelle je suis venu",
+      "en": "the reason why I came",
+      "also": [
+        "la raison pour laquelle je suis venue"
+      ]
+    },
+    {
+      "fr": "l'entreprise dans laquelle je travaille",
+      "en": "the company I work in",
+      "also": [
+        "l'entreprise où je travaille",
+        "la compagnie dans laquelle je travaille",
+        "la compagnie où je travaille"
+      ]
+    },
+    {
+      "fr": "C'est quelqu'un sur qui on peut compter.",
+      "en": "It is someone you can count on.",
+      "also": [
+        "C'est quelqu'un sur qui l'on peut compter.",
+        "C'est quelqu'un sur qui vous pouvez compter.",
+        "C'est quelqu'un sur qui tu peux compter."
+      ]
+    },
+    {
+      "fr": "un problème auquel il faut trouver une solution",
+      "en": "a problem that needs a solution"
+    },
+    {
+      "fr": "le programme grâce auquel j'ai trouvé un emploi",
+      "en": "the programme thanks to which I found a job",
+      "also": [
+        "le programme grâce auquel j'ai trouvé un travail"
+      ]
+    },
+    {
+      "fr": "une réunion au cours de laquelle tout a changé",
+      "en": "a meeting during which everything changed"
+    },
+    {
+      "fr": "la façon dont on enseigne les langues",
+      "en": "the way languages are taught",
+      "also": [
+        "la manière dont on enseigne les langues",
+        "la façon dont les langues sont enseignées",
+        "la manière dont les langues sont enseignées"
+      ]
+    }
+  ]
+}

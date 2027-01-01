@@ -32,6 +32,8 @@ const result = spawnSync(command, args, {
     SUPABASE_SERVICE_ROLE_KEY: read("SECRET_KEY"),
     // Must match auth.site_url in supabase/config.toml.
     SITE_URL: "http://localhost:3100",
+    // Longer than auth.email.max_frequency in supabase/config.toml, and short enough for the tests.
+    LINK_WAIT_SECONDS: "5",
   },
 });
 process.exit(result.status ?? 1);

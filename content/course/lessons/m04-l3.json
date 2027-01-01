@@ -1,0 +1,333 @@
+{
+  "id": "m04-l3",
+  "minutes": 27,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "Look at the word after the verb",
+      "body": [
+        "Pronouns stop you from repeating the same noun. To choose one, don't start from English. Look at the little word that joins the verb to the noun in French.",
+        "No preposition, and a specific noun: use «le», «la» or «les». «Je vois ma voisine» becomes «je la vois». Both people and things work.",
+        "«À» and a person: use «lui» for one person, man or woman, and «leur» for several. «À», «dans», «en», «sur» or «chez» and a place or a thing: use «y». A few verbs, such as «penser à», keep «à» when you mean a person: «je pense à lui».",
+        "«De» and a thing, or «du», «des», «un» or a number: use «en». Keep the number at the end: «j'ai deux enfants» becomes «j'en ai deux». For a person after «de», keep «de»: «je parle d'elle»."
+      ],
+      "examples": [
+        {
+          "fr": "Je téléphone à mon frère. → Je lui téléphone.",
+          "en": "I phone my brother. → I phone him.",
+          "note": "«téléphoner à» and a person"
+        },
+        {
+          "fr": "Je connais ce quartier. → Je le connais.",
+          "en": "I know this neighbourhood. → I know it.",
+          "note": "no preposition"
+        },
+        {
+          "fr": "Je vais au marché. → J'y vais.",
+          "en": "I go to the market. → I go there.",
+          "note": "«à» and a place"
+        },
+        {
+          "fr": "J'ai besoin de ce livre. → J'en ai besoin.",
+          "en": "I need this book. → I need it.",
+          "note": "«avoir besoin de»"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Match each sentence with its short form.",
+      "pairs": [
+        {
+          "left": "Je parle à ma voisine.",
+          "right": "Je lui parle."
+        },
+        {
+          "left": "Je vois ma voisine.",
+          "right": "Je la vois."
+        },
+        {
+          "left": "Je parle à mes voisins.",
+          "right": "Je leur parle."
+        },
+        {
+          "left": "Je vais chez mes voisins.",
+          "right": "J'y vais."
+        },
+        {
+          "left": "Je parle de mon projet.",
+          "right": "J'en parle."
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "Choose the correct answer to the question.",
+      "context": "Vous avez vu le médecin ?",
+      "options": [
+        "Oui, je l'ai vu hier.",
+        "Oui, je lui ai vu hier.",
+        "Oui, j'y ai vu hier.",
+        "Oui, j'en ai vu hier."
+      ],
+      "answer": 0,
+      "why": "It is «voir quelqu'un», with no preposition, so «le médecin» becomes «le», or «l'» before a vowel. «Lui» would need a verb with «à»."
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Replace the words in the question with a pronoun.",
+      "sentence": "— Tu as téléphoné à ta conseillère ? — Oui, je ___ ai téléphoné ce matin.",
+      "answers": [
+        "lui"
+      ],
+      "why": "It is «téléphoner à quelqu'un». «À» and one person gives «lui», for a woman as well as for a man."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "Replace the words in the question with a pronoun.",
+      "sentence": "— Vous cherchez vos clés ? — Oui, je ___ cherche depuis dix minutes.",
+      "answers": [
+        "les"
+      ],
+      "why": "«Chercher» takes no preposition in French, even though English says \"look for\". «Vos clés» is plural: «les»."
+    },
+    {
+      "id": "g3",
+      "type": "gap",
+      "prompt": "Replace the words in the question with a pronoun.",
+      "sentence": "— Combien d'enfants avez-vous ? — J'___ ai deux.",
+      "answers": [
+        "en"
+      ],
+      "why": "With a number, the noun is replaced by «en» and the number stays: «j'en ai deux». «J'ai deux» on its own is not complete."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "Where the pronoun goes",
+      "body": [
+        "The pronoun goes before the verb it belongs to. With one verb: «je lui parle». In the passé composé, it goes before the helper verb: «je lui ai parlé».",
+        "With two verbs, such as «vouloir», «pouvoir», «devoir» or «aller» and an infinitive, it goes before the infinitive: «je vais lui parler», «je peux le faire».",
+        "In the negative, «ne» comes first, then the pronoun, then the verb: «je ne lui parle pas», «je ne l'ai pas vu». The one exception is an order without «pas»: the pronoun follows the verb, with a hyphen, as in «appelle-le».",
+        "In writing, one more check. When «le», «la» or «les» comes before «avoir», the participle agrees with it: «mes clés, je les ai trouvées». There is no agreement with «lui», «leur», «y» or «en»."
+      ],
+      "examples": [
+        {
+          "fr": "Je vais leur écrire ce soir.",
+          "en": "I am going to write to them tonight.",
+          "note": "before the infinitive"
+        },
+        {
+          "fr": "Nous n'y sommes jamais allés.",
+          "en": "We have never been there.",
+          "note": "«ne», pronoun, helper verb"
+        },
+        {
+          "fr": "Je ne l'ai pas encore lu.",
+          "en": "I haven't read it yet.",
+          "note": "before «ai»"
+        }
+      ]
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Build the sentence. It starts with the capital letter.",
+      "words": [
+        "Je",
+        "ne",
+        "leur",
+        "ai",
+        "pas encore",
+        "répondu"
+      ],
+      "en": "I haven't answered them yet.",
+      "why": "It is «répondre à quelqu'un», so «leur». The order is «ne», then the pronoun, then the helper verb «ai»."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "Choose the sentence that means the same.",
+      "context": "Je veux acheter ce vélo.",
+      "options": [
+        "Je veux l'acheter.",
+        "Je veux acheter le.",
+        "Je le veux acheter.",
+        "Je veux lui acheter."
+      ],
+      "answer": 0,
+      "why": "«Ce vélo» is what I want to buy, with no preposition: «le», or «l'» before a vowel. With two verbs, it goes before the infinitive «acheter»."
+    },
+    {
+      "id": "g4",
+      "type": "gap",
+      "prompt": "Replace the words in the question with a pronoun.",
+      "sentence": "— Vous allez souvent à la bibliothèque ? — Oui, j'___ vais tous les jeudis.",
+      "answers": [
+        "y"
+      ],
+      "why": "It is «aller à» and a place, so «y»: «j'y vais»."
+    },
+    {
+      "id": "g5",
+      "type": "gap",
+      "prompt": "Replace the words in the question with a pronoun.",
+      "sentence": "— Tu as besoin de la voiture ce soir ? — Non, je n'___ ai pas besoin.",
+      "answers": [
+        "en"
+      ],
+      "why": "It is «avoir besoin de». «De» and a thing gives «en»: «je n'en ai pas besoin»."
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "Choose the correct answer to the question.",
+      "context": "Vous êtes allée au bureau hier ?",
+      "options": [
+        "Non, je n'y suis pas allée.",
+        "Non, je ne suis pas y allée.",
+        "Non, je ne suis y pas allée.",
+        "Non, je ne lui suis pas allée."
+      ],
+      "answer": 0,
+      "why": "«Au bureau» is «à» and a place, so «y». It goes after «ne» and before the helper verb: «je n'y suis pas allée»."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen and type the sentence.",
+      "text": "Je leur ai écrit, mais ils n'ont pas répondu.",
+      "en": "I wrote to them, but they didn't answer."
+    },
+    {
+      "id": "li1",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Allô, Sophie ? Tu as parlé à la propriétaire ?"
+        },
+        {
+          "voice": "F",
+          "text": "Oui, je lui ai parlé hier. Le contrat, je l'ai déjà signé. Mais elle attend encore la lettre de ton employeur. Tu l'as ?"
+        },
+        {
+          "voice": "M",
+          "text": "Non, pas encore. Je vais la demander au bureau demain matin."
+        },
+        {
+          "voice": "F",
+          "text": "Parfait. Elle en a besoin avant vendredi."
+        }
+      ],
+      "question": "Que va faire l'homme demain matin ?",
+      "options": [
+        "Demander une lettre à son employeur",
+        "Signer le contrat de location",
+        "Téléphoner à la propriétaire",
+        "Apporter le contrat au bureau"
+      ],
+      "answer": 0,
+      "why": "He says «je vais la demander au bureau demain matin». «La» stands for «la lettre de ton employeur». The contract is already signed: «je l'ai déjà signé»."
+    },
+    {
+      "id": "s1",
+      "type": "speak",
+      "task": 1,
+      "prompt": "Parlez-moi d'un endroit où vous allez souvent et d'une personne que vous aimez y retrouver.",
+      "prepSeconds": 0,
+      "seconds": 90,
+      "ideas": [
+        "Name the place and the person once, then use pronouns",
+        "Where it is and how often you go: «j'y vais…»",
+        "Why you like it: «je l'aime bien parce que…»",
+        "Who the person is: «je le connais…» or «je la connais…»",
+        "What you say or give to this person: «je lui…»",
+        "What you eat, drink or buy there: «j'en…»"
+      ],
+      "checklist": [
+        "I named the place and the person, and said where the place is.",
+        "I said how often I go there and why I like it.",
+        "I said something I do, say or give to this person.",
+        "I kept going for most of the 90 seconds.",
+        "Language: I replaced a noun at least three times with «y», «en», «le», «la», «lui» or «leur».",
+        "Language: I put each pronoun before the verb, as in «j'y vais» or «je lui parle»."
+      ],
+      "modelAnswer": "Près de chez moi, à Ottawa, il y a une piscine municipale. J'y vais deux fois par semaine, le mardi soir et le samedi matin. Je l'aime beaucoup parce qu'elle est propre et calme. J'y retrouve souvent mon amie Rosa. Je la connais depuis cinq ans : nous avons travaillé ensemble dans un hôtel. Je lui raconte presque tout, et elle me donne de bons conseils. Après la piscine, nous allons au café. Moi, je prends un gâteau, mais Rosa n'en mange jamais. Elle a deux enfants et je leur apporte parfois des livres. L'été, la piscine est fermée, alors nous allons au lac. Nous y passons souvent toute la journée."
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "J'y vais deux fois par semaine.",
+      "en": "I go there twice a week."
+    },
+    {
+      "fr": "Je la connais depuis cinq ans.",
+      "en": "I have known her for five years.",
+      "also": [
+        "Ça fait cinq ans que je la connais.",
+        "Cela fait cinq ans que je la connais."
+      ]
+    },
+    {
+      "fr": "Je lui ai téléphoné ce matin.",
+      "en": "I phoned him (or her) this morning.",
+      "also": [
+        "Je l'ai appelé ce matin.",
+        "Je l'ai appelée ce matin.",
+        "Ce matin, je lui ai téléphoné."
+      ]
+    },
+    {
+      "fr": "Je ne leur ai pas encore répondu.",
+      "en": "I haven't answered them yet.",
+      "also": [
+        "Je ne leur ai toujours pas répondu."
+      ]
+    },
+    {
+      "fr": "J'en ai deux.",
+      "en": "I have two of them."
+    },
+    {
+      "fr": "Je n'en ai pas besoin.",
+      "en": "I don't need it."
+    },
+    {
+      "fr": "Je vais le faire demain.",
+      "en": "I am going to do it tomorrow.",
+      "also": [
+        "Je le ferai demain.",
+        "Je vais faire ça demain."
+      ]
+    },
+    {
+      "fr": "Je peux vous l'envoyer ce soir.",
+      "en": "I can send it to you tonight.",
+      "also": [
+        "Je peux te l'envoyer ce soir."
+      ]
+    },
+    {
+      "fr": "Je n'y suis jamais allé.",
+      "en": "I have never been there.",
+      "also": [
+        "Je n'y suis jamais allée.",
+        "Je ne suis jamais allé là-bas.",
+        "Je ne suis jamais allée là-bas."
+      ]
+    },
+    {
+      "fr": "On en parle souvent.",
+      "en": "We often talk about it.",
+      "also": [
+        "Nous en parlons souvent."
+      ]
+    }
+  ]
+}

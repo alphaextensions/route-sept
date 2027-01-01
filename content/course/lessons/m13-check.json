@@ -1,0 +1,190 @@
+{
+  "id": "m13-check",
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "k1",
+      "type": "gap",
+      "lesson": "m13-l1",
+      "prompt": "Report the promise and shift the tense.",
+      "sentence": "« Je rembourserai le prêt en mai. » → Il avait promis qu'il ___ le prêt en mai. (rembourser)",
+      "answers": [
+        "rembourserait"
+      ],
+      "why": "The reporting verb «avait promis» is in the past, so the future «rembourserai» becomes the conditional «rembourserait». The imparfait would report a present."
+    },
+    {
+      "id": "k2",
+      "type": "choice",
+      "lesson": "m13-l1",
+      "prompt": "Which sentence reports the police officer's question correctly?",
+      "context": "« Qu'est-ce qui s'est passé ? »",
+      "options": [
+        "La policière a demandé au témoin ce qui s'était passé.",
+        "La policière a demandé au témoin ce que s'était passé.",
+        "La policière a demandé au témoin qu'est-ce qui s'était passé.",
+        "La policière a demandé au témoin ce qui se passerait."
+      ],
+      "answer": 0,
+      "why": "«Qu'est-ce qui» becomes «ce qui», and the passé composé becomes the plus-que-parfait «s'était passé». «Ce que» needs another subject, «qu'est-ce qui» belongs to a direct question, and «se passerait» would report a future."
+    },
+    {
+      "id": "k3",
+      "type": "listen",
+      "lesson": "m13-l1",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Le directeur du musée a annoncé hier que le prix des billets n'augmenterait pas cette année. Il a toutefois reconnu que les visites guidées, gratuites jusqu'ici, deviendraient payantes dès janvier. Interrogé sur la fermeture possible d'une salle, il a répondu qu'aucune décision n'avait été prise. De leur côté, les guides affirment que personne ne les a consultés. Ils rappellent que le directeur leur avait promis de ne rien changer sans leur accord, et ils demandent à le rencontrer avant la fin du mois."
+        }
+      ],
+      "question": "Qu'est-ce qui va changer en janvier ?",
+      "options": [
+        "Il faudra payer les visites guidées.",
+        "Le prix des billets augmentera.",
+        "Une salle du musée fermera.",
+        "Les guides changeront de directeur."
+      ],
+      "answer": 0,
+      "why": "The director admitted «que les visites guidées […] deviendraient payantes»: this conditional is a future seen from the past. The ticket price stays the same («n'augmenterait pas»), and for the room «aucune décision n'avait été prise». The guides only ask to meet him."
+    },
+    {
+      "id": "k4",
+      "type": "gap",
+      "lesson": "m13-l2",
+      "prompt": "Answer with two pronouns.",
+      "sentence": "— Tu as rendu les livres à Karim ? — Oui, je ___ ai rendus samedi.",
+      "answers": [
+        "les lui"
+      ],
+      "why": "«Les livres» gives «les», «à Karim» gives «lui», and «les» comes before «lui». The participle «rendus» agrees with «les»."
+    },
+    {
+      "id": "k5",
+      "type": "choice",
+      "lesson": "m13-l2",
+      "prompt": "Choose the correct answer to the question.",
+      "context": "Votre fille vous a parlé de ce projet ?",
+      "options": [
+        "Non, elle ne m'en a pas parlé.",
+        "Non, elle ne m'a pas en parlé.",
+        "Non, elle n'en m'a pas parlé.",
+        "Non, elle ne me l'a pas parlé."
+      ],
+      "answer": 0,
+      "why": "«De ce projet» gives «en», after «me»: «m'en». The two pronouns stay together before «a». «Le» is not possible, because the verb is «parler de quelque chose»."
+    },
+    {
+      "id": "k6",
+      "type": "order",
+      "lesson": "m13-l2",
+      "prompt": "Build the clerk's sentence.",
+      "words": [
+        "Nous",
+        "pouvons",
+        "vous",
+        "le",
+        "renvoyer",
+        "par la poste"
+      ],
+      "en": "We can send it back to you by mail.",
+      "why": "The pronouns belong to «renvoyer», so they stand before the infinitive. «Vous» comes before «le»."
+    },
+    {
+      "id": "k7",
+      "type": "gap",
+      "lesson": "m13-l3",
+      "prompt": "Complete with a form of «lequel».",
+      "sentence": "La clinique dans ___ elle travaille ouvre aussi le dimanche.",
+      "answers": [
+        "laquelle"
+      ],
+      "why": "«La clinique» is feminine singular, and «dans» doesn't melt with the pronoun: «dans laquelle». «Où» could replace both words, but not follow «dans»."
+    },
+    {
+      "id": "k8",
+      "type": "choice",
+      "lesson": "m13-l3",
+      "prompt": "Choose the word that completes the sentence.",
+      "context": "C'est un droit … beaucoup de gens ignorent l'existence.",
+      "options": [
+        "dont",
+        "que",
+        "auquel",
+        "qui"
+      ],
+      "answer": 0,
+      "why": "Put the sentence back together: «beaucoup de gens ignorent l'existence de ce droit». The «de» after the noun gives «dont», \"whose\". «Que» would need a verb without an object, but «ignorent» already has «l'existence». Nothing here takes «à», and «qui» would need to be a subject."
+    },
+    {
+      "id": "k9",
+      "type": "match",
+      "lesson": "m13-l3",
+      "prompt": "Match each beginning with the only ending that fits.",
+      "pairs": [
+        {
+          "left": "les efforts grâce",
+          "right": "auxquels il a réussi"
+        },
+        {
+          "left": "les raisons pour",
+          "right": "lesquelles elle est partie"
+        },
+        {
+          "left": "la réunion au cours",
+          "right": "de laquelle ils ont voté"
+        },
+        {
+          "left": "le prêt",
+          "right": "dont je t'ai parlé"
+        },
+        {
+          "left": "le voisin avec",
+          "right": "qui je joue aux échecs"
+        }
+      ]
+    },
+    {
+      "id": "k10",
+      "type": "gap",
+      "lesson": "m13-l4",
+      "prompt": "Complete with «ce qui», «ce que» or «ce dont».",
+      "sentence": "Le vaccin est gratuit pour tous, ___ peu de gens savent.",
+      "answers": [
+        "ce que"
+      ],
+      "why": "A new subject, «peu de gens», comes next, and «savoir» takes a direct object: «ce que». «Ce» sums up the whole fact before the comma."
+    },
+    {
+      "id": "k11",
+      "type": "choice",
+      "lesson": "m13-l4",
+      "prompt": "Which sentence is correct in formal writing?",
+      "options": [
+        "Aucun des deux candidats n'a répondu à la question.",
+        "Aucun des deux candidats n'a pas répondu à la question.",
+        "Aucun des deux candidats n'ont répondu à la question.",
+        "Aucun des deux candidats a répondu à la question."
+      ],
+      "answer": 0,
+      "why": "«Aucun» as a subject takes «ne», without «pas», and a singular verb: «n'a répondu». «Ont» is plural, and «a répondu» without «ne» belongs to conversation: formal writing keeps «ne»."
+    },
+    {
+      "id": "k12",
+      "type": "read",
+      "lesson": "m13-l4",
+      "kind": "Letter to a newspaper",
+      "text": "La carte du magasin\n\nQuand la vendeuse m'a proposé la carte de crédit du magasin, ce qu'elle décrivait semblait parfait : aucune dépense à prévoir, aucun papier à fournir. Je venais d'arriver au pays, et je n'avais ni expérience du crédit ni personne à qui demander conseil. J'ai signé.\n\nElle n'a pas menti : la carte elle-même ne coûte rien. Ce dont elle ne m'a pas parlé, c'est du taux d'intérêt. J'ai mis un an à rembourser mes achats, ce qui m'a coûté plus de cent dollars. J'ai relu mon contrat : tout y était, en petits caractères, à la page onze.\n\nJe ne demande ni remboursement ni excuses. Ce que je voudrais, c'est que l'information la plus importante figure à la première page, là où l'on signe. Nul n'a envie de lire onze pages debout devant une caisse, et les magasins le savent très bien.\n\nLeïla, Winnipeg",
+      "question": "Que reproche Leïla au magasin ?",
+      "options": [
+        "De ne pas avoir signalé le taux d'intérêt.",
+        "D'avoir fait payer une carte annoncée gratuite.",
+        "D'avoir refusé de la rembourser.",
+        "D'avoir changé le contrat après la signature."
+      ],
+      "answer": 0,
+      "why": "«Ce dont elle ne m'a pas parlé, c'est du taux d'intérêt» is the complaint. The card itself «ne coûte rien», she asks for «ni remboursement ni excuses», and the contract had not changed: «tout y était»."
+    }
+  ],
+  "phrases": []
+}

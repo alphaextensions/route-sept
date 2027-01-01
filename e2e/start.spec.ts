@@ -5,7 +5,7 @@ import { collectBodies, probe } from "./helpers/bodies";
 import { attemptIdOf, finishLevelByApi, goToPart, ideas, startCheck } from "./helpers/check";
 import { shiftBack } from "./helpers/database";
 import { heading, hear, options, playButton, speedUpRecordings } from "./helpers/listening";
-import { newEmail, signIn } from "./helpers/sign-in";
+import { newEmail, onSecondDevice, signIn } from "./helpers/sign-in";
 
 const button = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
 const parts = (page: Page) => page.getByRole("main").getByRole("listitem");
@@ -164,9 +164,8 @@ test("listening started on one device goes on at the same question on another", 
   await heard;
   await answer(page, 3);
 
-  const second = await browser.newContext();
-  const phone = await second.newPage();
-  await signIn(phone, email, "/start");
+  const phone = await onSecondDevice(browser, page, "/start");
+  const second = phone.context();
   await phone.getByRole("link", { name: "Carry on with listening" }).click();
   await expect(phone.getByRole("heading", { name: "Listening is still running" })).toBeVisible();
   await expect(phone.getByText("Question 2 of 6")).toBeVisible();

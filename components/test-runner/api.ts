@@ -14,7 +14,9 @@ export type FailureReason =
   | "other-account"
   /** No such attempt for this learner. */
   | "missing"
-  /** No more tests today. Only a start is refused for this. */
+  /** A lesson that needs premium. */
+  | "locked"
+  /** No more today. Only the start of a test and a problem report are refused for this. */
   | "too-many"
   | "finished";
 
@@ -28,9 +30,11 @@ const reasons: Record<string, FailureReason> = {
   SIGNED_OUT: "signed-out",
   OTHER_ACCOUNT: "other-account",
   NOT_FOUND: "missing",
+  LOCKED: "locked",
   ALREADY_FINISHED: "finished",
   INVALID: "rejected",
   TOO_MANY_TESTS: "too-many",
+  TOO_MANY_REPORTS: "too-many",
 };
 const TIMEOUT_MS = 15_000;
 

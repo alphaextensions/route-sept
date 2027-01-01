@@ -1,0 +1,382 @@
+{
+  "id": "m06-l1",
+  "minutes": 30,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "Answer, detail, reason",
+      "body": [
+        "Task 1 is a guided interview of about two minutes, with no preparation. The examiner asks about you: your home, your work or studies, your free time, your plans. You know all the answers already. The work is to say enough about each one.",
+        "Use three moves for every question. First, answer it. Then add one detail: a place, a number, a person, an example. Then give a reason with «parce que» or «ce qui me plaît, c'est».",
+        "Three moves take about fifteen seconds. Eight questions answered this way fill two minutes, with no silence to fear.",
+        "Do not learn a speech by heart. The examiner may stop you with a new question, and a learned text is hard to restart. Learn the moves, and change the words each time."
+      ],
+      "examples": [
+        {
+          "fr": "J'habite à Halifax.",
+          "en": "I live in Halifax.",
+          "note": "Answer"
+        },
+        {
+          "fr": "C'est un petit appartement près du port.",
+          "en": "It is a small apartment near the harbour.",
+          "note": "Detail"
+        },
+        {
+          "fr": "J'aime ce quartier parce que je peux aller au travail à pied.",
+          "en": "I like this area because I can walk to work.",
+          "note": "Reason"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "The examiner asks «Où habitez-vous ?» Which answer has all three moves: answer, detail and reason?",
+      "options": [
+        "J'habite à Regina, dans une maison avec un jardin. Ça me plaît parce que mes enfants peuvent jouer dehors.",
+        "J'habite à Regina, dans une maison avec un jardin. Il y a trois chambres, un salon et un grand garage.",
+        "J'habite à Regina. Cette ville me plaît beaucoup, parce que je m'y sens vraiment très bien.",
+        "Je suis arrivée au Canada en mars avec mes enfants, parce que mon mari avait déjà un emploi ici."
+      ],
+      "answer": 0,
+      "why": "It answers («J'habite à Regina»), describes the home («une maison avec un jardin») and gives a reason («parce que mes enfants peuvent jouer dehors»). The answer with «trois chambres» has no reason, the one with «je m'y sens vraiment très bien» goes from the answer to the reason with no detail, and «Je suis arrivée au Canada en mars» never says where she lives."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "The examiner asks «Et pourquoi avez-vous choisi cette ville ?» Which reply answers the question?",
+      "options": [
+        "Parce que ma sœur y vivait déjà. Elle m'a beaucoup aidé au début.",
+        "Oui, je l'ai choisie. C'est une grande ville dans l'ouest du pays.",
+        "Je l'ai choisie il y a quatre ans. C'était au mois de septembre.",
+        "Comme je le disais, j'ai deux enfants et je travaille dans une banque."
+      ],
+      "answer": 0,
+      "why": "«Pourquoi» asks for a reason, and only «Parce que ma sœur y vivait déjà» gives one. The others describe the city, give a date, or go back to a prepared text."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "Three time frames: now, before, next",
+      "body": [
+        "Good answers move between the present, the past and the future. This also gives you more to say about any topic: what you do now, what you did before, and what you plan.",
+        "For something that started in the past and is still true, use the present with «depuis»: «Je travaille ici depuis deux ans.» English says \"I have worked\"; French keeps the present.",
+        "For your life before, use «avant» and the imparfait: «Avant, j'étais professeur.» For one finished event, use the passé composé: «J'ai dû suivre une formation.» For plans, use «je compte» or «j'aimerais» with an infinitive, or «j'ai l'intention de» with an infinitive."
+      ],
+      "examples": [
+        {
+          "fr": "Je travaille ici depuis deux ans.",
+          "en": "I have worked here for two years.",
+          "note": "Now"
+        },
+        {
+          "fr": "Avant, j'étais professeur de mathématiques.",
+          "en": "Before, I was a math teacher.",
+          "note": "Before"
+        },
+        {
+          "fr": "Je compte passer mon permis de conduire.",
+          "en": "I plan to get my driver's licence.",
+          "note": "Next"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "You started this job two years ago and you still have it. Which sentence says so?",
+      "options": [
+        "Je travaille dans cette clinique depuis deux ans.",
+        "J'ai travaillé dans cette clinique pendant deux ans.",
+        "J'ai travaillé dans cette clinique il y a deux ans.",
+        "Je travaille dans cette clinique il y a deux ans."
+      ],
+      "answer": 0,
+      "why": "«Depuis» with the present means it is still true. The passé composé with «pendant» or «il y a» says the job is over, and «il y a» cannot go with the present here."
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "You moved to Winnipeg three years ago and you still live there. Complete the sentence with one word.",
+      "sentence": "J'habite à Winnipeg ___ trois ans.",
+      "answers": [
+        "depuis"
+      ],
+      "why": "«Depuis» with the present gives the length of something that is still going on: «J'habite à Winnipeg depuis trois ans.»"
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "Talk about a plan. Complete the sentence with one word.",
+      "sentence": "J'ai l'intention ___ reprendre mes études l'an prochain.",
+      "answers": [
+        "de"
+      ],
+      "why": "The set phrase is «avoir l'intention de» followed by an infinitive, here «reprendre». Compare «je compte reprendre», which takes no preposition."
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Match each sentence starter with its meaning.",
+      "pairs": [
+        {
+          "left": "Je m'occupe de…",
+          "right": "I am in charge of…"
+        },
+        {
+          "left": "Je compte…",
+          "right": "I plan to…"
+        },
+        {
+          "left": "Ce qui me plaît, c'est…",
+          "right": "What I like is…"
+        },
+        {
+          "left": "J'ai grandi à…",
+          "right": "I grew up in…"
+        },
+        {
+          "left": "J'ai dû…",
+          "right": "I had to…"
+        }
+      ]
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Put the words in order. Start with «Avant de».",
+      "words": [
+        "Avant de",
+        "venir au Canada",
+        "je",
+        "travaillais",
+        "comme",
+        "comptable"
+      ],
+      "en": "Before coming to Canada, I worked as an accountant.",
+      "why": "«Avant de» takes an infinitive, «venir». The imparfait «travaillais» describes your situation at that time, and «comme» comes before a job with no article."
+    },
+    {
+      "id": "l1",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Je m'appelle Leïla et je vis à Moncton depuis deux ans. Au Maroc, j'étais pharmacienne. Pour l'instant, je travaille dans une garderie, mais je compte reprendre mon ancien métier dès que possible."
+        }
+      ],
+      "question": "Que veut faire Leïla ?",
+      "options": [
+        "Travailler de nouveau comme pharmacienne",
+        "Ouvrir une garderie dans son quartier",
+        "Retourner vivre au Maroc avec sa famille",
+        "Commencer des études pour devenir professeure"
+      ],
+      "answer": 0,
+      "why": "She was a pharmacist («j'étais pharmacienne») and plans to go back to it: «je compte reprendre mon ancien métier». The daycare is only her job for now."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "Link the topics and use the recorder",
+      "body": [
+        "Long silences often come between two topics. Keep three links ready: «Côté travail» for your job, «En dehors du travail» for free time, «Pour ce qui est de mes projets» for plans. Each one gives you a second to think.",
+        "The recorder in this lesson stays on your device. It shows your speaking time and nothing else: it cannot judge your grammar, your accent or your silences. You do that by playing the recording back and comparing it with the sample answer.",
+        "Work in rounds. Record once, listen for the long silences, and note the topic where you stopped. Read the sample, take one phrase from it, then record again and compare the two tries."
+      ],
+      "examples": [
+        {
+          "fr": "Côté travail, je suis dans la restauration.",
+          "en": "As for work, I am in the restaurant business."
+        },
+        {
+          "fr": "En dehors du travail, je joue au soccer.",
+          "en": "Outside work, I play soccer."
+        },
+        {
+          "fr": "Pour ce qui est de mes projets, j'aimerais acheter une maison.",
+          "en": "As for my plans, I would like to buy a house."
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "type": "choice",
+      "prompt": "You have finished talking about your job. Which sentence moves naturally to your free time?",
+      "options": [
+        "En dehors du travail, je fais beaucoup de vélo.",
+        "À cause du travail, je fais beaucoup de vélo.",
+        "Pendant le travail, je fais beaucoup de vélo.",
+        "Grâce au travail, je fais beaucoup de vélo."
+      ],
+      "answer": 0,
+      "why": "«En dehors du travail» means \"outside work\", so it opens the topic of free time. «À cause de» and «grâce à» give a cause, and «pendant» keeps you at work."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen, then type the sentence you hear.",
+      "text": "Je travaille comme cuisinier depuis l'automne dernier.",
+      "en": "I have worked as a cook since last autumn."
+    },
+    {
+      "id": "s1",
+      "type": "speak",
+      "task": 1,
+      "prompt": "Parlez-moi de l'endroit où vous habitez. Où est-ce ? Comment est votre logement ? Qu'est-ce qui vous plaît dans votre quartier, et pourquoi ?",
+      "prepSeconds": 0,
+      "seconds": 40,
+      "ideas": [
+        "Answer: your city or area, and since when",
+        "Detail: what your home is like",
+        "Detail: who you live with",
+        "Reason: one thing you like there, and why"
+      ],
+      "checklist": [
+        "I said where I live and since when.",
+        "I gave at least one detail about my home.",
+        "I gave a reason why I like my area.",
+        "I started at once and had no long silence.",
+        "Language: I used the present with «depuis».",
+        "Language: my adjectives agree, as in «un petit appartement», «une petite maison»."
+      ],
+      "modelAnswer": "J'habite à Québec depuis un an et demi. Avec ma femme, nous louons un appartement au troisième étage d'un vieil immeuble. Il n'est pas très grand, mais il est clair et bien chauffé. J'aime notre quartier parce que tout est proche : il y a une boulangerie, une épicerie et un arrêt d'autobus au coin de la rue. En revanche, c'est un peu bruyant le soir, surtout en été."
+    },
+    {
+      "id": "s2",
+      "type": "speak",
+      "task": 1,
+      "prompt": "Que faites-vous dans la vie ? Parlez-moi de votre travail ou de vos études : ce que vous faites maintenant, ce que vous faisiez avant et ce que vous aimeriez faire plus tard.",
+      "prepSeconds": 0,
+      "seconds": 60,
+      "ideas": [
+        "What you do, where, and since when",
+        "One or two of your usual tasks",
+        "What you did before",
+        "What you like about it, and why",
+        "What you plan to do next"
+      ],
+      "checklist": [
+        "I said what I do now, what I did before and what I plan to do.",
+        "I described one or two of my usual tasks.",
+        "I gave a reason with «parce que» or «ce qui me plaît, c'est».",
+        "I changed the words of the sample: I didn't recite it.",
+        "Language: I used the imparfait for my life before.",
+        "Language: I used «j'aimerais», «je compte» or «j'ai l'intention de» for my plans."
+      ],
+      "modelAnswer": "Je suis mécanicien dans un garage de Saskatoon depuis trois ans. Je m'occupe surtout de l'entretien des voitures : je change les pneus, je vérifie les freins et je parle avec les clients. L'automne est la période la plus chargée, parce que tout le monde veut ses pneus d'hiver en même temps. Avant de venir au Canada, je travaillais déjà dans ce domaine, mais dans une entreprise plus petite. Ce qui me plaît, c'est de trouver la cause d'un problème. C'est un peu comme une enquête. Plus tard, j'aimerais suivre une formation sur les voitures électriques, parce qu'il y en a de plus en plus."
+    },
+    {
+      "id": "s3",
+      "type": "speak",
+      "task": 1,
+      "prompt": "Présentez-vous et parlez-moi de votre vie : votre logement, votre travail ou vos études, vos loisirs et vos projets.",
+      "prepSeconds": 0,
+      "seconds": 120,
+      "ideas": [
+        "Who you are and where you live",
+        "Your work or studies: now and before",
+        "Your free time, with one example from the past",
+        "Your plans, with a reason for each",
+        "If you stop, use a link such as «En dehors du travail»"
+      ],
+      "checklist": [
+        "I talked about all four topics: home, work or studies, free time, plans.",
+        "I gave at least one detail and one reason for each topic.",
+        "I used a link such as «côté travail» or «pour ce qui est de» between topics.",
+        "I had no silence longer than about three seconds.",
+        "Language: I used the present, a past tense and a form for the future.",
+        "Language: I said «depuis» with the present, not with a past tense."
+      ],
+      "modelAnswer": "Alors, je m'appelle Amina, j'ai trente-quatre ans et je viens d'Algérie. J'habite à Ottawa depuis quatre ans avec mon mari et nos deux filles. Nous avons un appartement près d'un grand parc. J'aime beaucoup ce quartier parce qu'il est calme et que l'école est à cinq minutes à pied.\n\nCôté travail, je suis assistante dentaire. Je travaille dans une petite clinique du centre-ville, où je prépare le matériel et j'accueille les patients. Ce qui me plaît, c'est le contact avec les gens, surtout avec les enfants qui ont un peu peur. Avant de venir au Canada, j'étais vendeuse dans un magasin de vêtements, donc j'ai dû suivre une formation. C'était difficile au début, mais je ne regrette pas mon choix.\n\nEn dehors du travail, je fais de la natation deux fois par semaine. Ça me détend après une longue journée. La fin de semaine, nous sortons souvent en famille. L'hiver dernier, par exemple, nous avons patiné sur le canal pour la première fois. Je suis tombée plusieurs fois, mais nous avons beaucoup ri.\n\nPour ce qui est de mes projets, je compte m'inscrire à un cours d'anglais à l'automne. Plus tard, j'aimerais devenir hygiéniste dentaire, parce que c'est un métier avec plus de responsabilités. Avec mon mari, nous avons aussi l'intention d'acheter une petite maison. Il faudra être patients, mais nous économisons un peu chaque mois."
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "J'habite ici depuis trois ans.",
+      "en": "I have lived here for three years.",
+      "also": [
+        "Je vis ici depuis trois ans.",
+        "Ça fait trois ans que j'habite ici.",
+        "Cela fait trois ans que j'habite ici.",
+        "Ça fait trois ans que je vis ici."
+      ]
+    },
+    {
+      "fr": "Je travaille comme infirmier.",
+      "en": "I work as a nurse.",
+      "also": [
+        "Je travaille comme infirmière.",
+        "Je suis infirmier.",
+        "Je suis infirmière."
+      ]
+    },
+    {
+      "fr": "Je m'occupe de l'accueil des clients.",
+      "en": "I am in charge of welcoming customers.",
+      "also": [
+        "Je m'occupe d'accueillir les clients.",
+        "Je suis chargé de l'accueil des clients.",
+        "Je suis chargée de l'accueil des clients.",
+        "Je suis responsable de l'accueil des clients."
+      ]
+    },
+    {
+      "fr": "Ce qui me plaît, c'est le contact avec les gens.",
+      "en": "What I like is the contact with people.",
+      "also": [
+        "Ce que j'aime, c'est le contact avec les gens."
+      ]
+    },
+    {
+      "fr": "Avant de venir au Canada, j'étais professeur.",
+      "en": "Before coming to Canada, I was a teacher.",
+      "also": [
+        "Avant de venir au Canada, j'étais professeure.",
+        "Avant de venir au Canada, j'étais enseignant.",
+        "Avant de venir au Canada, j'étais enseignante.",
+        "Avant de venir au Canada, j'étais prof."
+      ]
+    },
+    {
+      "fr": "J'ai dû suivre une formation.",
+      "en": "I had to take a training course.",
+      "also": [
+        "J'ai dû faire une formation.",
+        "Il a fallu que je suive une formation."
+      ]
+    },
+    {
+      "fr": "En dehors du travail, je fais du sport.",
+      "en": "Outside work, I do sport.",
+      "also": [
+        "En dehors de mon travail, je fais du sport.",
+        "Hors du travail, je fais du sport."
+      ]
+    },
+    {
+      "fr": "Pour ce qui est de mes projets, j'aimerais acheter une maison.",
+      "en": "As for my plans, I would like to buy a house.",
+      "also": [
+        "Pour ce qui est de mes projets, je voudrais acheter une maison.",
+        "Quant à mes projets, j'aimerais acheter une maison.",
+        "Quant à mes projets, je voudrais acheter une maison.",
+        "En ce qui concerne mes projets, j'aimerais acheter une maison."
+      ]
+    },
+    {
+      "fr": "J'ai l'intention de reprendre mes études.",
+      "en": "I intend to go back to my studies.",
+      "also": [
+        "Je compte reprendre mes études.",
+        "J'ai l'intention de retourner aux études."
+      ]
+    },
+    {
+      "fr": "Je ne regrette pas mon choix.",
+      "en": "I do not regret my choice."
+    }
+  ]
+}

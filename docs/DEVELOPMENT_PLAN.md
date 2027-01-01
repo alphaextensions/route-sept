@@ -80,7 +80,7 @@ The audience stays B1 to NCLC 7. Someone below that gets an honest result and a 
 | **2.0 Scoring trial** | A script that runs the prompts over sample answers, recording score, tokens and cost by model and effort | Repeat scores are stable, correct French is not marked wrong, and real cost is known |
 | **2.1 Writing** | Timed tasks, synced drafts, model answers, feedback, history, daily allowance | A failed call keeps the answer, returns the allowance and allows a retry |
 | **2.2 Speaking** | Consent, recording on iPhone and Android, signed upload, transcript the learner can correct, playback, feedback, scripted role-play with a Claude option | Recordings are deleted after 30 days and with the account |
-| **2.3 Payments** | `/pricing`, Stripe Checkout, signed notices, refunds, access dates | A repeated notice grants access once; a refund removes it |
+| **2.3 Payments** | `/pricing` (built on 31 December: it takes requests for access and shows the price once `lib/course/price.ts` has one), Stripe Checkout, signed notices, refunds, access dates | A repeated notice grants access once; a refund removes it |
 | **2.4 Full check** | AI marking for writing and speaking, with about 35 more minutes of both after the initial test, resumable | It gives all four levels and names the weakest skill |
 | **2.5 Today** | `/today`: a daily list of 10, 25 or 45 minutes chosen by simple rules from weakest skill, unlearned abilities and past mistakes; progress bars per skill | Two learners with different results get different days, and finishing a task changes the next one |
 | **2.6 Safety** | Per-person limits, monthly spending cap and alert, instruction-injection tests | Hitting the cap stops AI calls and leaves practice working |

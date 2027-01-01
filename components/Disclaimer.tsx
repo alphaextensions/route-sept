@@ -13,6 +13,9 @@ export function Disclaimer() {
           <Link href="/start" prefetch={false} className="link">
             Initial test
           </Link>
+          <Link href="/pricing" prefetch={false} className="link">
+            The course
+          </Link>
           <Link href="/practice/listening" className="link">
             Listening test
           </Link>

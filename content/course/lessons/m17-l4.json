@@ -1,0 +1,446 @@
+{
+  "id": "m17-l4",
+  "minutes": 130,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "Forty-five minutes, two kinds of French",
+      "body": [
+        "The three writing tasks are done in order, in 60 minutes. With our suggested budget, task 1 takes 10 minutes, task 2 takes 20 and task 3 takes 25, with 5 spare minutes at the end. In this lesson you train the long stretch: 45 minutes, tasks 2 and 3 without a break. The budget is our advice, not an exam rule.",
+        "The difficulty is the change of gear. Task 2 is personal and in the past: «je», passé composé, imparfait, feelings and a judgement. The first part of task 3 is in the present and without «je»: you report. The second part brings «je» back, but to argue, not to tell.",
+        "Make the change visible. When task 2 is done, breathe, read the question of task 3, then fill in its grid: two names, two positions, two reasons each. Do not write a sentence before the grid is full. The grid stops you from telling a story where a report is needed."
+      ],
+      "examples": [
+        {
+          "fr": "Au bout d'une heure, on nous a enfin ouvert la porte.",
+          "en": "After an hour, they finally opened the door for us.",
+          "note": "Task 2: you tell"
+        },
+        {
+          "fr": "La journaliste s'inquiète de ces retards.",
+          "en": "The journalist is worried about these delays.",
+          "note": "Task 3, part one: you report"
+        },
+        {
+          "fr": "Selon moi, ces retards ont une autre cause.",
+          "en": "In my view, these delays have another cause.",
+          "note": "Task 3, part two: you argue"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "type": "match",
+      "prompt": "Match each sentence with the place where it belongs.",
+      "pairs": [
+        {
+          "left": "Ce soir-là, j'ai compris pourquoi ma grand-mère aimait tant ce village.",
+          "right": "Task 2, the story"
+        },
+        {
+          "left": "Cette fête est bien organisée, mais l'entrée est trop chère.",
+          "right": "Task 2, the judgement"
+        },
+        {
+          "left": "L'historienne s'oppose à ce projet, que le maire juge indispensable.",
+          "right": "Task 3, the two opinions"
+        },
+        {
+          "left": "Certes, ce projet a un prix ; j'y suis pourtant favorable.",
+          "right": "Task 3, your position"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "You began the paper at 10:00 and follow our suggested budget. It is 10:33. Task 2 is complete, but you have not checked it. What do you do?",
+      "options": [
+        "Start task 3 now, and check task 2 in the spare minutes at the end",
+        "Check task 2 carefully first, even if this takes until about 10:40",
+        "Start task 3 now, and write its second part before you read the documents",
+        "Rewrite the opening of task 2, because the first lines count the most"
+      ],
+      "answer": 0,
+      "why": "Task 2 should have ended at 10:30, so you are already using time that belongs to task 3. The text is complete, and the 5 spare minutes exist for this check. Seven more minutes on task 2 would come out of task 3, and you cannot argue about documents that you have not read."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "Three limits, not one",
+      "body": [
+        "In task 3, three limits hold at the same time: 40 to 60 words for the two opinions, 80 to 120 for your position, 120 to 180 in all. A total of 175 can hide a first part that is far too long. Aim for the middle, about 50 and 110, and small counting mistakes will not hurt you.",
+        "Count after each part, not at the end. When you practise on paper, count the words of three lines, find the average, then multiply by the number of lines. In the exam, as on this site, anything between two spaces is one word, so «l'hôpital» and «a-t-il» count as one each.",
+        "Too long: cut an example inside the summary, a second example, or a sentence that says the same thing twice. Too short: add a result with «si bien que», or finish your example with what happened in the end. These repairs add ideas. Empty words such as «comme tout le monde le sait» add only length."
+      ]
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "Your task 3 has 78 words in the first part and 95 in the second, so 173 in all. What do you do?",
+      "options": [
+        "Cut about twenty words from the first part, because it has its own limit of 60",
+        "Change nothing, because a total of 173 is under the limit of 180 words",
+        "Cut about twenty words from the second part, so that the two are balanced",
+        "Move the last sentence of the summary to the start of the second part"
+      ],
+      "answer": 0,
+      "why": "The first part must have 40 to 60 words, whatever the total is. The second part, with 95, is inside its own limits of 80 and 120, so leave it alone. Moving a sentence of the summary would put someone else's opinion where the reader expects yours."
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "prompt": "The question is «Faut-il apprendre à gérer un budget à l'école ?» Which plan is ready to become a second part?",
+      "options": [
+        "pour / éviter les dettes à vingt ans / parents mal informés : mon frère / certes, manque de temps, mais en maths",
+        "pour / moins de dettes / les dettes sont dangereuses / dettes : exemple / certes, mais trop de dettes",
+        "pour et contre / dépend des élèves / avis des parents / avis des professeurs / chacun choisit",
+        "introduction / première partie / deuxième partie / exemple / concession / conclusion / relecture"
+      ],
+      "answer": 0,
+      "why": "It has a position, two different reasons, an example with a person («mon frère») and a concession with its answer («mais en maths»). A plan that says «dettes» in every box has a single reason, «chacun choisit» is no position, and a list of headings contains no ideas."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "Check in three passes",
+      "body": [
+        "You cannot see every mistake in one reading, so look for one thing at a time. Pass 1, the parts: is every point of the prompt there, and is each part inside its limits? Pass 2, the verbs: put your finger on each verb, find its subject, then check the ending and the tense. Pass 3, the small endings: each adjective and each past participle has a noun somewhere. Find it.",
+        "Each task has its own weak points. In task 2, look at the tenses, and at «être» or «avoir» in the passé composé. In task 3, look at the mood after «bien que», «pour que» and «à condition que», and at any words copied from the documents.",
+        "Keep a list of your own mistakes. After each practice, note the two that come back most often. Look for those two first on the day of the exam, because they are the ones that you are most likely to make."
+      ],
+      "examples": [
+        {
+          "fr": "les logements que la ville a rénovés",
+          "en": "the homes that the city has renovated",
+          "note": "The participle looks back to «logements»"
+        },
+        {
+          "fr": "chacun des participants a reçu un livre",
+          "en": "each of the participants received a book",
+          "note": "The subject is «chacun», singular"
+        },
+        {
+          "fr": "à condition que la loi soit claire",
+          "en": "provided that the law is clear",
+          "note": "Subjunctive"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "type": "choice",
+      "prompt": "Pass 2 and pass 3 together: which sentence has no mistake?",
+      "options": [
+        "Les mesures que la ville a prises aident les familles.",
+        "Les mesures que la ville a prises aide les familles.",
+        "Les mesures que la ville a pris aident les familles.",
+        "Les mesures que la ville ont prises aident les familles."
+      ],
+      "answer": 0,
+      "why": "Two verbs, two subjects: «la ville a», singular, and «les mesures aident», plural. The participle «prises» agrees with «mesures», the direct object placed before «avoir». «Aide» follows the nearest noun instead of its subject, «ont» forgets that «la ville» is singular, and «pris» misses the agreement."
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Check the verb. Write it in the passé composé.",
+      "sentence": "Plusieurs familles qui ___ à la réunion ont changé d'avis. (participer)",
+      "answers": [
+        "ont participé"
+      ],
+      "why": "The subject «qui» stands for «plusieurs familles», so the verb is plural: «ont». «Participer» takes «avoir», and its participle has no direct object to agree with, so it stays «participé»."
+    },
+    {
+      "id": "g2",
+      "type": "gap",
+      "prompt": "Check the connector: you are writing the close of task 3. Write the verb in the right form.",
+      "sentence": "Je soutiens ce projet, à condition que les habitants ___ donner leur avis. (pouvoir)",
+      "answers": [
+        "puissent"
+      ],
+      "why": "«À condition que» takes the subjunctive, and «les habitants» is plural: «puissent». This connector is common in task 3, so check its verb each time you use it."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Give yourself a rule for the exam: finishing matters more than one fine sentence. Put it in order.",
+      "words": [
+        "Il vaut mieux",
+        "rendre un texte complet",
+        "que",
+        "de laisser",
+        "une belle phrase",
+        "inachevée"
+      ],
+      "en": "It is better to hand in a complete text than to leave a beautiful sentence unfinished.",
+      "why": "«Il vaut mieux» is followed by an infinitive without «de». The second infinitive, after «que», often takes «de»: «que de laisser»."
+    },
+    {
+      "id": "r1",
+      "type": "read",
+      "kind": "Task 3 answer",
+      "text": "Les deux documents abordent l'éducation financière à l'école. Olivier, conseiller bancaire, la croit indispensable : selon lui, beaucoup de jeunes s'endettent par ignorance. Hélène, enseignante, estime en revanche que ce rôle revient aux parents et que les programmes sont déjà trop lourds.\n\nÀ mon avis, l'école doit absolument enseigner la gestion d'un budget. D'abord, tous les parents ne sont pas à l'aise avec l'argent, si bien que certains enfants n'apprennent rien à la maison. Ensuite, quelques heures suffiraient. Au secondaire, par exemple, mon professeur de mathématiques nous avait fait comparer trois contrats de téléphone ; j'y pense encore avant de signer. Certes, les programmes sont chargés ; toutefois, ces exercices pourraient remplacer d'autres problèmes de calcul.\n\nPour conclure, je crois donc que c'est à la famille, et non à l'école, de transmettre ces connaissances.",
+      "question": "Quel est le principal défaut de ce texte ?",
+      "options": [
+        "La conclusion contredit la position annoncée.",
+        "La première partie oublie l'un des deux avis.",
+        "La deuxième partie ne contient aucun exemple.",
+        "L'auteur donne son avis dans la première partie."
+      ],
+      "answer": 0,
+      "why": "The writer says «l'école doit absolument enseigner», then ends with «c'est à la famille, et non à l'école». Pass 1 catches this: read the first sentence of your position, then the last one. The rest is in place: Olivier and Hélène are both summed up neutrally, and the telephone contracts are an example."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Listen and type the sentence.",
+      "text": "Relisez chaque verbe, puis cherchez son sujet dans la phrase.",
+      "en": "Reread each verb, then look for its subject in the sentence."
+    },
+    {
+      "id": "t1",
+      "type": "tip",
+      "title": "How to do the next two tasks",
+      "body": [
+        "The exercises above and two rounds of writing take a little over two hours in all, with a comparison between them, so spread this lesson over two or three sittings. The page saves your place and your texts. Start the first round when you have 45 free minutes, now or another day. Set a timer for 45 minutes and do both tasks without stopping. Leave the first one after 20 minutes, even if one sentence does not please you. Go on without reading its model answer. You can come back to it with \"Previous step\" after the second.",
+        "If time runs short in task 3, save the shape: position, one reason with an example, one sentence of concession, one sentence to close. A complete text with simple sentences serves you better than a fine opening with nothing after it."
+      ]
+    },
+    {
+      "id": "w1",
+      "type": "write",
+      "task": 2,
+      "prompt": "Vous avez cherché un logement dans une ville que vous connaissiez mal. Vous écrivez un article pour le site d'une association d'accueil : vous racontez votre recherche, vous dites ce que vous pensez de l'aide que vous avez reçue (ou qui vous a manqué) et vous donnez des conseils aux nouveaux arrivants.",
+      "minWords": 120,
+      "maxWords": 150,
+      "checklist": [
+        "I finished in 20 minutes: plan, text and check.",
+        "My text has 120 to 150 words.",
+        "I tell the search, judge the help and give advice: all three points are there.",
+        "My judgement has a reason or a proof.",
+        "Pass 2: I checked the subject and the tense of each verb.",
+        "Pass 3: I checked each past participle and each adjective."
+      ],
+      "modelAnswer": "Vingt visites pour une clé\n\nÀ mon arrivée à Calgary, en août, je pensais trouver un appartement en une semaine. J'en ai visité vingt en deux mois.\n\nAu début, je répondais aux annonces le soir, après le travail : tout était déjà loué. Un jour, un homme m'a demandé un mois de loyer avant la visite. J'allais payer quand une bénévole d'un centre d'accueil m'a dit que c'était une arnaque. Elle m'a aidé à préparer un dossier complet, et j'ai signé mon bail dix jours plus tard.\n\nCette aide a été décisive, parce qu'elle était concrète et gratuite. Je regrette seulement de l'avoir découverte si tard : on devrait en parler dès l'aéroport.\n\nMon conseil : ne versez jamais d'argent sans avoir visité, et demandez de l'aide dès le premier jour."
+    },
+    {
+      "id": "w2",
+      "type": "write",
+      "task": 3,
+      "prompt": "Un monde sans argent liquide ?\n\nDocument 1\nDans le café de Julien Perrault, une affiche prévient les clients : « Carte seulement ». Depuis un an, il ne passe plus une demi-heure chaque soir à compter les pièces, et il n'a plus peur d'être volé en portant la recette à la banque. Les files avancent plus vite et ses comptes sont toujours justes. Quelques habitués ont protesté, puis se sont adaptés. Il est persuadé que, dans dix ans, les billets seront un souvenir, comme les cabines téléphoniques, et que personne ne les regrettera.\n\nDocument 2\nTravailleuse sociale, Rosalie Dubé accompagne des personnes qui vivent avec très peu. Beaucoup répartissent leurs billets dans des enveloppes : une pour l'épicerie, une pour le loyer. « Avec une carte, elles ne voient plus l'argent partir », observe-t-elle. D'autres, arrivées récemment ou sans adresse fixe, n'ont pas encore de compte bancaire ; un commerce qui refuse leurs billets leur ferme la porte. Elle évoque aussi la panne de réseau de l'été dernier : pendant une journée entière, seuls les clients qui avaient de la monnaie ont pu acheter à manger.\n\nLes commerces devraient-ils, selon vous, continuer à accepter l'argent liquide ?\n\nRédigez un texte de 120 à 180 mots, en deux parties.\nPremière partie : présentez les deux opinions avec vos propres mots (40 à 60 mots).\nDeuxième partie : donnez votre position sur le sujet (80 à 120 mots).",
+      "minWords": 120,
+      "maxWords": 180,
+      "checklist": [
+        "I finished in 25 minutes: grid, text and check.",
+        "I counted each part: 40 to 60 words, then 80 to 120.",
+        "The first part is in the present and shows no opinion of mine.",
+        "The second part has a position, two different reasons, an example and a concession.",
+        "Pass 1: my last sentence agrees with my position.",
+        "Pass 2: every verb agrees with its subject, and any verb after «bien que» or «à condition que» is in the subjunctive."
+      ],
+      "modelAnswer": "Ces documents s'interrogent sur la disparition des billets et des pièces. Julien Perrault, qui tient un café, s'en réjouit, car la carte est selon lui plus sûre et plus rapide. Rosalie Dubé, travailleuse sociale, y voit au contraire un danger pour les plus pauvres, qui contrôlent mieux leurs dépenses avec des billets.\n\nSelon moi, tous les commerces devraient continuer à accepter l'argent liquide. Tout d'abord, c'est une question de liberté : chaque paiement par carte laisse une trace, et je ne veux pas que ma banque connaisse toutes mes habitudes. De plus, les pièces apprennent aux enfants la valeur des choses. Ma fille de huit ans, par exemple, réfléchit longtemps avant de dépenser les cinq dollars qu'elle a dans la main. Quand je paie par carte, elle croit que c'est gratuit. Bien que l'argent liquide complique un peu la vie des commerçants, il reste utile à beaucoup de clients. Gardons donc les deux solutions, et laissons chacun choisir."
+    },
+    {
+      "id": "e4",
+      "type": "explain",
+      "title": "Three answers compared: below and at the target",
+      "body": [
+        "Before you go on, look at three answers to task 2, the search for a home. The course wrote them to show three levels. They are not real candidates' answers, no examiner has marked them, and we give them no mark. All three tell almost the same story, so what you see is the difference in the writing. The target is 10 to 11 out of 20, and saying where a text stands is our own judgement.",
+        "The first is below the target, and it contains mistakes. «Je cherche un appartement à Calgary l'année dernière. C'était très difficile. J'ai allé voir beaucoup des appartements et tous était déjà pris. Après j'ai vu un appartement mais le monsieur il voulait l'argent avant. J'ai pas donné. Après j'ai vu un autre appartement mais c'était trop cher. Après une dame m'a aidé. Elle était très gentille. Elle m'a aidé pour les papiers. Après j'ai trouvé un appartement près de mon travail. L'appartement est petit mais j'aime bien. Il y a deux chambres et une cuisine. J'étais très content. Voilà mon histoire. Bonne chance à tous !»",
+        "You can follow the story, but the task is not finished. The text has 95 words, and the minimum is 120. «Elle était très gentille» is its only judgement of the help, and «Bonne chance à tous» is a wish, not advice. «Après» opens four sentences, so the man who wanted money weighs no more than «deux chambres et une cuisine». «Je cherche» is in the present, although the search is over.",
+        "The second is about at the target. It has 130 words, and two clear mistakes. «Ma recherche de logement. L'année dernière, j'ai cherché un appartement à Calgary et c'était plus difficile que prévu. Au début, je regardais les annonces tous les soirs, mais les appartements partaient très vite. Un jour, un propriétaire m'a demandé de payer avant la visite. J'avais besoin d'un logement, alors j'ai failli accepter. Heureusement, une bénévole d'un centre d'accueil m'a expliqué que c'était dangereux. Elle m'a aidé à préparer mes documents, et deux semaines après, j'ai signé mon bail. Je pense que cette aide est très utile, parce que les nouveaux arrivants ne connaissent pas les règles. Par contre, c'est dommage qu'il n'y a pas plus d'informations sur Internet. Je vous conseille de demander de l'aide dès votre arrivée, de visiter plusieurs quartiers et de ne jamais payer avant voir l'appartement.»",
+        "All three points are there. The story has one turning point, «j'ai failli accepter». The judgement, «très utile», has its reason after «parce que», then a reservation after «par contre». The advice is practical and uses «vous». The tenses are right: «je regardais» for a habit, «m'a demandé» for an event. The two mistakes come after «c'est dommage que» and after «avant», and neither stops the reader."
+      ],
+      "examples": [
+        {
+          "fr": "L'année dernière, j'ai cherché un appartement.",
+          "en": "Last year, I looked for a flat.",
+          "note": "First answer. Not «je cherche»: the search is over"
+        },
+        {
+          "fr": "Je suis allé voir beaucoup d'appartements.",
+          "en": "I went to see many flats.",
+          "note": "First answer. Not «j'ai allé» or «beaucoup des»"
+        },
+        {
+          "fr": "Ils étaient tous déjà pris.",
+          "en": "They were all already taken.",
+          "note": "First answer. Not «tous était»: plural verb"
+        },
+        {
+          "fr": "Le monsieur voulait l'argent avant la visite.",
+          "en": "The man wanted the money before the visit.",
+          "note": "First answer. Not «le monsieur il voulait»: one subject"
+        },
+        {
+          "fr": "Je n'ai rien donné.",
+          "en": "I gave nothing.",
+          "note": "First answer. Not «j'ai pas donné»: «ne» in writing"
+        },
+        {
+          "fr": "L'appartement est petit, mais je l'aime bien.",
+          "en": "The flat is small, but I like it.",
+          "note": "First answer. Not «j'aime bien»: «l'» stands for the flat"
+        },
+        {
+          "fr": "C'est dommage qu'il n'y ait pas plus d'informations.",
+          "en": "It is a pity that there is not more information.",
+          "note": "Second answer. Not «qu'il n'y a pas»: subjunctive"
+        },
+        {
+          "fr": "Ne payez jamais avant de voir l'appartement.",
+          "en": "Never pay before you see the flat.",
+          "note": "Second answer. Not «avant voir»"
+        }
+      ]
+    },
+    {
+      "id": "e5",
+      "type": "explain",
+      "title": "Three answers compared: above the target",
+      "body": [
+        "The third answer is clearly above the target. It has 131 words. «Douze visites, une seule clé. En octobre, je débarquais à Calgary avec une valise et une illusion : trouver un toit en une semaine. Un mois plus tard, je connaissais surtout les escaliers de la ville. Un soir, un prétendu propriétaire m'a réclamé un mois de loyer avant même de m'ouvrir. Épuisé, j'allais céder quand une bénévole, à qui je racontais ma journée, a repéré l'arnaque en deux minutes. Grâce au dossier qu'elle m'a ensuite aidé à monter, j'avais les clés dix jours après. Ce soutien m'a été d'autant plus précieux qu'il venait de quelqu'un qui avait vécu la même chose. Dommage qu'il faille le découvrir par hasard : une simple affiche à l'aéroport suffirait. Ne cherchez donc pas seul, méfiez-vous des gens pressés d'encaisser et, surtout, prenez le temps de dire non.»",
+        "It has the same points as the second. What puts it higher is how much each sentence carries. «Une valise et une illusion» sets the mood in five words. «À qui je racontais ma journée» slips the meeting into the main sentence. «D'autant plus précieux qu'il venait de» gives the judgement and its reason together, and «dommage qu'il faille» has the right subjunctive.",
+        "To move from the first answer to the second, you need no rare word. Do every part of the prompt, stay inside the limits, replace a row of «après» with «au début», «un jour» and «heureusement», and give your judgement a reason. Look for these four things in your own text before the second round."
+      ]
+    },
+    {
+      "id": "m2",
+      "type": "match",
+      "prompt": "Match each sentence with what it shows. They come from the three answers, a little shortened or corrected.",
+      "pairs": [
+        {
+          "left": "Après, une dame m'a aidé. Après, j'ai trouvé un appartement.",
+          "right": "Events in a row, all with the same link: below the target"
+        },
+        {
+          "left": "Voilà mon histoire. Bonne chance à tous !",
+          "right": "A wish where the prompt wants advice: below the target"
+        },
+        {
+          "left": "Cette aide est très utile, parce que les nouveaux arrivants ne connaissent pas les règles.",
+          "right": "A judgement with a plain reason: at the target"
+        },
+        {
+          "left": "J'avais besoin d'un logement, alors j'ai failli accepter.",
+          "right": "A turning point told in simple words: at the target"
+        },
+        {
+          "left": "Ce soutien m'a été d'autant plus précieux qu'il venait de quelqu'un qui avait vécu la même chose.",
+          "right": "A judgement and its reason in one complex sentence: above the target"
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "type": "tip",
+      "title": "A second round, on another day",
+      "body": [
+        "Two more tasks follow, with new subjects. Keep them for another day, when you have 45 free minutes. You can stop here: the page saves your place and your texts.",
+        "Before the second round, write down the two mistakes that you found most often in the first. Look for them first when you check."
+      ]
+    },
+    {
+      "id": "w3",
+      "type": "write",
+      "task": 2,
+      "prompt": "Vous avez participé à une activité qui fait découvrir l'histoire ou le patrimoine d'une région (visite, fête, atelier, fouilles…). Vous écrivez un article pour un magazine culturel en ligne : vous racontez cette journée, vous donnez votre avis sur l'activité et vous dites à qui vous la recommandez.",
+      "minWords": 120,
+      "maxWords": 150,
+      "checklist": [
+        "I finished in 20 minutes, and my text has 120 to 150 words.",
+        "My story has one turning point, and I left out the small steps.",
+        "I judge the activity with a criterion and a proof.",
+        "I add at least one reservation.",
+        "I say who should go, and why.",
+        "I looked first for the two mistakes of my first round."
+      ],
+      "modelAnswer": "Archéologue d'un jour\n\nEn juin dernier, j'ai participé à une journée de fouilles ouverte au public, près de Trois-Rivières. J'imaginais déjà des trésors.\n\nEn réalité, nous avons gratté la terre pendant quatre heures, à genoux dans la boue, sans rien trouver. Je m'apprêtais à abandonner quand j'ai senti un petit objet rond sous mes doigts. C'était un bouton de veste. L'archéologue l'a nettoyé et nous a expliqué qu'il avait peut-être appartenu à un soldat. J'étais très émue.\n\nÀ mon avis, cette activité est bien conçue, car on apprend en travaillant avec ses mains. Mon seul regret concerne le prix : quatre-vingts dollars, c'est trop cher pour beaucoup de familles.\n\nJe la recommande aux adultes curieux et aux adolescents patients. Par contre, les jeunes enfants risquent de s'ennuyer."
+    },
+    {
+      "id": "w4",
+      "type": "write",
+      "task": 3,
+      "prompt": "Apprendre la langue : avant ou pendant le travail ?\n\nDocument 1\nArrivée au Canada avec un diplôme de comptable, Elena Petrova a d'abord suivi six mois de cours de français à temps plein. « Mes économies fondaient et j'étais impatiente, admet-elle, mais je ne regrette rien. » Grâce à ces cours, elle a pu passer un entretien, comprendre son contrat et négocier son salaire. Plusieurs de ses amis ont accepté aussitôt un emploi dans un entrepôt où l'on parlait à peine ; trois ans après, ils y sont encore. Elle en conclut que le temps consacré à la langue au départ se rattrape largement par la suite.\n\nDocument 2\nDans son entreprise de menuiserie, Yves Gagnon embauche des nouveaux arrivants dès leurs premières semaines. « On n'apprend pas à nager sur un banc », répète-t-il. Ses employés entendent les mêmes mots chaque jour, avec des gestes, et plaisantent avec leurs collègues à la pause ; au bout de quelques mois, ils se débrouillent. Il a vu trop de gens découragés par de longs cours théoriques, sans revenu ni contacts. Un salaire, dit-il, donne confiance et paie le loyer. Le soir, ceux qui le veulent perfectionnent leur grammaire dans un centre voisin.\n\nSelon vous, vaut-il mieux apprendre la langue avant de travailler ou en travaillant ?\n\nRédigez un texte de 120 à 180 mots, en deux parties.\nPremière partie : présentez les deux opinions avec vos propres mots (40 à 60 mots).\nDeuxième partie : donnez votre position sur le sujet (80 à 120 mots).",
+      "minWords": 120,
+      "maxWords": 180,
+      "checklist": [
+        "I finished in 25 minutes, with a grid before the first sentence.",
+        "My first part has 40 to 60 words, my second 80 to 120.",
+        "Each person has a position and a reason, in my own words.",
+        "My position answers the question «avant ou en travaillant ?» and is easy to find.",
+        "My concession comes back to my side.",
+        "I looked first for the two mistakes of my first round."
+      ],
+      "modelAnswer": "Les deux documents comparent deux façons d'apprendre la langue de son nouveau pays. Elena Petrova, comptable, conseille de suivre d'abord des cours complets, parce qu'ils permettent de trouver un meilleur emploi. Yves Gagnon, chef d'entreprise, pense au contraire qu'on apprend mieux au travail : on pratique tous les jours, on gagne sa vie et on rencontre des gens.\n\nJ'estime, quant à moi, qu'il vaut mieux apprendre en travaillant, à condition de garder quelques cours. D'abord, un salaire, même petit, évite d'avoir des dettes. Ensuite, on oublie vite une langue qu'on ne parle pas. Un ami cuisinier, par exemple, comprenait à peine les commandes à son arrivée ; un an plus tard, c'est lui qui les expliquait aux nouveaux. Il est vrai que la grammaire ne s'apprend pas en cuisine, et mon ami écrivait encore très mal. Il n'en reste pas moins que deux cours par semaine peuvent suffire. Les employeurs devraient donc adapter leurs horaires pour que chacun puisse étudier."
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "Il vaut mieux rendre un texte complet.",
+      "en": "It is better to hand in a complete text.",
+      "also": [
+        "Mieux vaut rendre un texte complet."
+      ]
+    },
+    {
+      "fr": "Ces documents s'interrogent sur la disparition des billets.",
+      "en": "These documents ask questions about the disappearance of banknotes."
+    },
+    {
+      "fr": "Il s'en réjouit, car c'est plus rapide.",
+      "en": "He is pleased about it, because it is faster.",
+      "also": [
+        "Il s'en félicite, car c'est plus rapide.",
+        "Il s'en réjouit, parce que c'est plus rapide."
+      ]
+    },
+    {
+      "fr": "Elle y voit un danger pour les plus pauvres.",
+      "en": "She sees it as a danger for the poorest."
+    },
+    {
+      "fr": "Gardons les deux solutions, et laissons chacun choisir.",
+      "en": "Let's keep both solutions and let everyone choose.",
+      "also": [
+        "Gardons les deux solutions, et laissons tout le monde choisir."
+      ]
+    },
+    {
+      "fr": "Je m'apprêtais à abandonner quand tout a changé.",
+      "en": "I was about to give up when everything changed.",
+      "also": [
+        "J'étais sur le point d'abandonner quand tout a changé.",
+        "J'allais abandonner quand tout a changé."
+      ]
+    },
+    {
+      "fr": "Cette aide a été décisive, parce qu'elle était concrète.",
+      "en": "This help was decisive, because it was practical.",
+      "also": [
+        "Cette aide a été décisive, car elle était concrète."
+      ]
+    },
+    {
+      "fr": "Mon seul regret concerne le prix.",
+      "en": "My only regret is about the price.",
+      "also": [
+        "Mon seul regret, c'est le prix."
+      ]
+    },
+    {
+      "fr": "Je recommande cette activité aux adolescents patients.",
+      "en": "I recommend this activity to patient teenagers."
+    },
+    {
+      "fr": "J'estime, quant à moi, qu'il faut faire les deux.",
+      "en": "I, for my part, believe that we must do both.",
+      "also": [
+        "J'estime, pour ma part, qu'il faut faire les deux.",
+        "Pour ma part, j'estime qu'il faut faire les deux.",
+        "Quant à moi, j'estime qu'il faut faire les deux."
+      ]
+    }
+  ]
+}

@@ -14,24 +14,37 @@ enabled = false
 [local_smtp]
 port = 54324
 
-# Sign-in by emailed link. The hosted project needs the same settings and template.
+# Sign-in by password, and by emailed link. The hosted project needs the same settings and templates (README.md).
 [auth]
 # The address put in emailed links. Must match SITE_URL in scripts/with-local-env.ts.
 site_url = "http://localhost:3100"
 additional_redirect_urls = ["http://localhost:3100/**"]
+# The same as MIN_LENGTH in lib/password.ts.
+minimum_password_length = 10
 
 [auth.email]
-# Wait between two links to one address.
-max_frequency = "5s"
+# Nobody is in before they open the link.
+enable_confirmations = true
+# Supabase's own address for changing a password, which this site doesn't use, asks an older session for a code from the mailbox.
+secure_password_change = true
+# Each link carries a short code too, which this site never shows. Ten digits can't be guessed.
+otp_length = 10
+# Supabase's own wait between two links to one address. Shorter than the site's (LINK_WAIT_SECONDS), so that it never comes first: only
+# an address with an account has to wait it out, and so it would tell whether there is one.
+max_frequency = "1s"
 
-# A first sign-in sends "confirmation", later ones "magic_link": the same mail for both.
+# A first mail to an address sends "confirmation", later links "magic_link".
 [auth.email.template.confirmation]
-subject = "Your Route Sept sign-in link"
-content_path = "./supabase/templates/sign-in.html"
+subject = "Confirm your email for Route Sept"
+content_path = "./supabase/templates/confirm.html"
 
 [auth.email.template.magic_link]
 subject = "Your Route Sept sign-in link"
 content_path = "./supabase/templates/sign-in.html"
+
+[auth.email.template.recovery]
+subject = "Choose your Route Sept password"
+content_path = "./supabase/templates/new-password.html"
 
 # Raised so that the browser tests, which all come from one machine, aren't limited.
 [auth.rate_limit]

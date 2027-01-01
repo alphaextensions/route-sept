@@ -1,0 +1,408 @@
+{
+  "id": "m12-l1",
+  "minutes": 40,
+  "steps": [
+    {
+      "id": "e1",
+      "type": "explain",
+      "title": "Three looks at the clock",
+      "body": [
+        "Listening gives you 39 questions in 35 minutes: a little under a minute each, with the recording included. The recordings set the pace. Your job is to be free, with your answer chosen, when the next one starts.",
+        "Reading gives you 39 questions in 60 minutes, so you set the pace. The average is about a minute and a half, but the first texts need less and the last ones need more.",
+        "Use three checkpoints. They are our advice, not an exam rule, so adjust them after a full practice paper. Aim to reach question 13 by about minute 12, question 26 by about minute 32, and question 39 by about minute 55. The last five minutes are for the questions you left.",
+        "Look at the clock at those points, not after every text. If you are late, spend less time on the next questions you find hard. Don't rush the ones you can do."
+      ],
+      "examples": [
+        {
+          "fr": "J'en suis à la question vingt-six.",
+          "en": "I'm on question twenty-six.",
+          "note": "where you are"
+        },
+        {
+          "fr": "Je suis dans les temps.",
+          "en": "I'm on schedule.",
+          "note": "carry on"
+        },
+        {
+          "fr": "J'ai pris du retard.",
+          "en": "I've fallen behind.",
+          "note": "shorten the next hard ones"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "Reading paper, 32 minutes gone. Which candidate is keeping to the checkpoints we suggest?",
+      "options": [
+        "J'en suis à la question vingt-six et je garde le même rythme.",
+        "J'en suis à la question quinze, car je relis chaque texte.",
+        "J'en suis à la question dix-neuf, mais j'ai revérifié le début.",
+        "J'en suis à la question douze, car je m'arrête à chaque mot."
+      ],
+      "answer": 0,
+      "why": "At about minute 32 our checkpoint is «la question vingt-six». The other three name the habits that cost time: «je relis», «j'ai revérifié» and «je m'arrête à chaque mot»."
+    },
+    {
+      "id": "g1",
+      "type": "gap",
+      "prompt": "Say how much time is left.",
+      "sentence": "Dépêchons-nous : il ne nous ___ que dix minutes avant la fin de l'épreuve.",
+      "answers": [
+        "reste"
+      ],
+      "hint": "The verb is «rester».",
+      "why": "«Il nous reste» + a quantity says what is left. The verb stays singular because its subject is the impersonal «il», and «ne… que» means 'only'."
+    },
+    {
+      "id": "e2",
+      "type": "explain",
+      "title": "After a hard question: choose, let go, reset",
+      "body": [
+        "One hard question costs you one answer. Thinking about it during the next recording can cost you two. So give yourself a fixed routine.",
+        "Choose: rule out the options you know are wrong, then pick the best one left. A blank can't be right, so always put something. Let go: say «question suivante» in your head. Reset: breathe out, and turn to the next question. In listening, that means its printed choices, if there are any: the question itself comes after the recording.",
+        "In reading, we suggest you stop after about two and a half minutes. Choose an answer for now. If your test centre's instructions say you can go back to a question, return to it in the last five minutes.",
+        "Questions get harder through the paper, and harder questions count for more. So a difficult text near the end is normal. It doesn't mean that you are doing badly, and it deserves the time you saved at the start."
+      ],
+      "examples": [
+        {
+          "fr": "J'hésite entre deux réponses.",
+          "en": "I'm hesitating between two answers.",
+          "note": "choose one"
+        },
+        {
+          "fr": "Tant pis, je passe à la suite.",
+          "en": "Never mind, I'm moving on.",
+          "note": "let go"
+        },
+        {
+          "fr": "J'y reviendrai à la fin.",
+          "en": "I'll come back to it at the end.",
+          "note": "reading only"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "Listening paper. You missed a key sentence, and the next recording is about to start. Which thought protects the next question?",
+      "options": [
+        "J'élimine deux réponses, j'en choisis une et j'écoute la suite.",
+        "J'essaie de retrouver la phrase pendant le prochain document.",
+        "Je laisse la réponse vide et j'attends que le document repasse.",
+        "Je relis les quatre réponses jusqu'à ce que je sois certain."
+      ],
+      "answer": 0,
+      "why": "«J'en choisis une et j'écoute la suite» is the whole routine: choose, let go, reset. Each recording is played once, so «j'attends que le document repasse» can't work."
+    },
+    {
+      "id": "d1",
+      "type": "dictation",
+      "prompt": "Type the sentence to think after a hard reading question.",
+      "text": "Je passe à la suite, cette question attendra la fin.",
+      "en": "I'm moving on; this question will wait until the end."
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "prompt": "Put the words in order: your plan for the last five minutes of reading.",
+      "words": [
+        "S'il",
+        "me reste",
+        "du temps",
+        "je",
+        "relirai",
+        "cette question"
+      ],
+      "en": "If I have time left, I will reread this question.",
+      "why": "After «si», French uses the present: «s'il me reste». The future comes in the other half: «je relirai»."
+    },
+    {
+      "id": "e3",
+      "type": "explain",
+      "title": "Eight questions from the hard end",
+      "body": [
+        "This is the final rehearsal: four recordings and four texts at the level of the last third of the papers, with listening and reading mixed. An announcement, a report, a debate and an interview; a set of rules, a study, a report and an opinion piece. Do them in one sitting, without a dictionary.",
+        "The times here are our suggestion. Recordings: listen once, then choose within about ten seconds. Texts: these are long, so allow up to two and a half minutes each. On a full paper you save part of that time on the short texts at the start.",
+        "Change your listening with the type of document. In an announcement or a set of rules, look for the case that is asked about, then its condition. In a report, ask who says what. In a debate, ask what each person still defends at the end. In an opinion piece, look for what comes after «or», «mais» and «pourtant».",
+        "After each answer, read the explanation once and leave it there. The skill you are training is arriving fresh at the next question, whatever happened in the last one."
+      ]
+    },
+    {
+      "id": "l1",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Voici un avis de la Ville de Port-Mélèze. Les vélos abandonnés que nous avons recueillis depuis l'automne seront vendus aux enchères samedi, à partir de dix heures, dans l'ancienne caserne. Si l'un d'eux vous appartient, vous pouvez le reprendre gratuitement jusqu'à vendredi midi, à condition de présenter une photo ou une facture. Sans cette preuve, ou passé ce délai, vous devrez l'acheter comme tout le monde. Pour participer à la vente, il faut s'inscrire en ligne avant jeudi soir ; les autres pourront y assister, sans rien acheter. Le paiement se fait sur place, par carte seulement, et chaque vélo doit être emporté le jour même. Si vous avez besoin d'une livraison, demandez-la à la caisse : elle coûte vingt dollars. Enfin, nos employés n'ont ni réparé ni essayé ces vélos. Nous vous conseillons donc de venir les examiner vendredi après-midi, car aucune vente ne sera annulée."
+        }
+      ],
+      "question": "Un homme n'a ni photo ni facture de son vélo. Comment peut-il le récupérer ?",
+      "options": [
+        "En s'inscrivant en ligne, puis en l'achetant",
+        "En se présentant sur place avant vendredi midi",
+        "En le décrivant avec précision à un employé",
+        "En demandant une livraison à la caisse"
+      ],
+      "answer": 0,
+      "why": "Taking a bike back free needs «une photo ou une facture». «Sans cette preuve», he must buy it «comme tout le monde», and to buy, «il faut s'inscrire en ligne avant jeudi soir». Friday noon helps only people who have proof, a description is never mentioned, and the delivery is for people who have already bought."
+    },
+    {
+      "id": "r1",
+      "type": "read",
+      "kind": "Official rules (invented town)",
+      "text": "VILLE DE BELLERIVE-DU-NORD\nVENTE DE NOURRITURE DANS LA RUE : CONDITIONS DU PERMIS\n\nLe permis de cuisine mobile autorise son titulaire à vendre des repas préparés dans un véhicule, sur l'un des douze emplacements désignés par la Ville. Il est délivré pour une saison, du 1er mai au 31 octobre, et ne peut être ni vendu ni prêté.\n\nAttribution\nLes restaurants établis dans la ville sont prioritaires jusqu'au 1er mars. Passé cette date, les emplacements restants sont attribués selon l'ordre d'arrivée des demandes.\n\nObligations\nLe titulaire occupe son emplacement au moins trois jours par semaine. Toute absence de plus de deux semaines doit être signalée par écrit ; à défaut, l'emplacement est attribué à un autre demandeur, sans remboursement. Il est interdit de s'installer à moins de 50 mètres d'un restaurant ouvert, à moins que celui-ci n'y consente par écrit.\n\nÉvénements\nLors d'une fête organisée par la Ville, les emplacements situés sur le parcours sont suspendus. Le titulaire peut alors occuper un autre emplacement libre ou demander une réduction proportionnelle au nombre de jours perdus. Ces deux mesures ne peuvent être cumulées.\n\nRenouvellement\nLe permis n'est pas renouvelé automatiquement. Le titulaire qui a respecté ses obligations conserve toutefois son emplacement s'il dépose une nouvelle demande avant le 15 janvier. Aucun rappel ne lui est envoyé.",
+      "question": "À cause d'une fête de la Ville, l'emplacement d'une vendeuse est suspendu pendant quatre jours. Que peut-elle obtenir ?",
+      "options": [
+        "Un autre emplacement ou une réduction",
+        "Un autre emplacement et une réduction",
+        "Le remboursement complet de son permis",
+        "Une priorité pour la saison suivante"
+      ],
+      "answer": 0,
+      "why": "She may take another free place «ou demander une réduction», and the next sentence closes the door on both: «Ces deux mesures ne peuvent être cumulées». The word «remboursement» appears only for a long absence, and keeping a place next season depends on the date of the new application."
+    },
+    {
+      "id": "l2",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Depuis septembre, plus aucune sonnerie ne retentit dans les quatre écoles secondaires de Rive-aux-Ormes. L'idée vient d'un groupe d'enseignants, qui jugeait ce bruit inutile et fatigant. Selon la direction, les retards ont baissé d'un quart, et les couloirs seraient plus calmes."
+        },
+        {
+          "voice": "M",
+          "text": "Plus calmes, oui, parce qu'on n'y court plus. Quand rien ne sonne, chacun termine sa phrase, puis sort tranquillement."
+        },
+        {
+          "voice": "F",
+          "text": "Luc Arsenault enseigne l'histoire. Il avait pourtant voté contre le projet, de peur que les cours débordent. Cela n'est pas arrivé, reconnaît-il. Il refuse toutefois d'attribuer la baisse des retards au silence, car la première heure de cours a été repoussée de quinze minutes la même année. La direction, moins prudente, recommande déjà sa méthode aux écoles primaires. Reste une difficulté que personne n'avait prévue : les élèves qui n'ont ni montre ni téléphone demandent l'heure sans arrêt. Il a donc fallu acheter cent vingt horloges."
+        }
+      ],
+      "question": "Quelle est aujourd'hui la position de l'enseignant ?",
+      "options": [
+        "Il voit un progrès, avec une réserve sur sa cause.",
+        "Il craint encore que les cours durent trop longtemps.",
+        "Il veut étendre la méthode aux écoles primaires.",
+        "Il regrette la sonnerie à cause des retards."
+      ],
+      "answer": 0,
+      "why": "He confirms the calm («Plus calmes, oui») and admits that his fear about long lessons did not come true: «Cela n'est pas arrivé». But he «refuse toutefois d'attribuer la baisse des retards au silence», because the day now starts later. The advice to primary schools comes from the management, which is «moins prudente», and late arrivals went down, not up."
+    },
+    {
+      "id": "r2",
+      "type": "read",
+      "kind": "Article (invented study)",
+      "text": "Le retour est-il vraiment plus court ?\n\nChacun en a fait l'expérience : sur une route inconnue, l'aller n'en finit pas, et le retour passe en un instant. La distance est pourtant la même. Longtemps, on a avancé une explication de bon sens : au retour, on reconnaît le paysage, et ce que l'on connaît paraît plus court.\n\nUne équipe de psychologues a voulu la vérifier. Elle a fait parcourir à 90 volontaires un trajet de trente-cinq minutes en autocar. Un premier groupe est revenu par le même chemin ; un deuxième, par une autre route, de longueur égale. Si l'habitude expliquait tout, seul le premier groupe aurait dû trouver le retour plus bref. Or l'impression était aussi forte dans les deux cas.\n\nLes chercheurs ont alors examiné ce que les voyageurs attendaient. Avant le départ, la plupart avaient imaginé un trajet plus court qu'il ne l'a été. Déçus à l'aller, ils se sont préparés au pire pour le retour, et la réalité leur a paru plus douce. Un troisième groupe, averti que la route serait « interminable », n'a d'ailleurs senti aucune différence entre les deux trajets.\n\nL'étude a ses limites. Aucun de ces volontaires n'était pressé, et l'on ignore ce qu'il en serait d'un trajet quotidien. Elle suggère néanmoins que nous mesurons moins le temps lui-même que l'écart entre ce qu'il dure et ce que nous en attendions.",
+      "question": "D'après l'étude, d'où vient cette impression ?",
+      "options": [
+        "D'une prévision trop optimiste au départ",
+        "D'un paysage que l'on reconnaît au retour",
+        "De l'envie de rentrer rapidement chez soi",
+        "De la fatigue accumulée pendant l'aller"
+      ],
+      "answer": 0,
+      "why": "Most travellers «avaient imaginé un trajet plus court», so the way out disappointed them and the way back did not. The landscape is the common-sense explanation, and the second group rules it out: it came back «par une autre route» and felt the same. Nobody was in a hurry, and tiredness is never mentioned."
+    },
+    {
+      "id": "l3",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "M",
+          "text": "Quand une cuisine de restaurant est inspectée, le client devrait voir le résultat sur la porte. Une pastille verte, jaune ou rouge, et tout le monde comprend."
+        },
+        {
+          "voice": "F",
+          "text": "Que le résultat soit public, je le réclame depuis dix ans. Mais une couleur, ce n'est pas un résultat, c'est un verdict."
+        },
+        {
+          "voice": "M",
+          "text": "C'est un résumé. Personne ne lit six pages avant de commander une soupe."
+        },
+        {
+          "voice": "F",
+          "text": "Alors personne ne saura que le rouge du restaurant d'en face venait d'un réfrigérateur en panne, réparé le lendemain. Votre pastille, elle, restera là six mois."
+        },
+        {
+          "voice": "M",
+          "text": "On peut refaire l'inspection plus vite."
+        },
+        {
+          "voice": "F",
+          "text": "Avec quels inspecteurs ? Il en manque déjà. Affichons plutôt la dernière page du rapport : ce qui n'allait pas, et ce qui a été corrigé."
+        },
+        {
+          "voice": "M",
+          "text": "Vous demandez beaucoup à quelqu'un qui a faim."
+        },
+        {
+          "voice": "F",
+          "text": "Je lui demande trente secondes. Votre couleur lui en prend une, et elle le trompe."
+        },
+        {
+          "voice": "M",
+          "text": "Elle l'avertit. Je préfère une alerte imparfaite à une vérité que personne ne regarde."
+        }
+      ],
+      "question": "Sur quoi ces deux personnes s'opposent-elles ?",
+      "options": [
+        "Sur la façon de présenter les résultats",
+        "Sur le droit du public à les connaître",
+        "Sur le sérieux du travail des inspecteurs",
+        "Sur la nécessité d'inspecter les restaurants"
+      ],
+      "answer": 0,
+      "why": "Both want the client to know: «Que le résultat soit public, je le réclame depuis dix ans». He wants «une pastille» on the door, and she wants «la dernière page du rapport». She says that inspectors are too few, not that they work badly, and nobody questions the inspections."
+    },
+    {
+      "id": "r3",
+      "type": "read",
+      "kind": "Report with figures (invented)",
+      "text": "Billets à prix libre : bilan de deux saisons\n\nDepuis deux saisons, un théâtre de 300 places laisse les spectateurs du mercredi fixer eux-mêmes le prix de leur billet. L'objectif était d'attirer ceux que le tarif habituel, 32 $, tenait à l'écart.\n\nLes premiers chiffres sont flatteurs. Le mercredi, la salle est remplie à 90 %, contre 55 % auparavant. Le prix moyen est tombé à 19 $, mais la hausse de la fréquentation compense presque entièrement cette baisse. La direction parle d'un public « renouvelé ».\n\nC'est sur ce mot que le bilan invite à la prudence. D'après un questionnaire rempli par 1 200 spectateurs du mercredi, 82 % d'entre eux fréquentaient déjà ce théâtre. Les uns viennent plus souvent ; les autres ont simplement changé de jour, et la salle du samedi s'en ressent.\n\nQuant aux nouveaux venus, ils ne citent guère le prix. La plupart ont été invités par un ami, et beaucoup avouent qu'ils auraient payé le tarif habituel s'ils avaient osé venir seuls. Certains se sont même sentis gênés de devoir choisir une somme, de peur de paraître avares.\n\nLe rapport ne recommande pas d'abandonner la formule, qui plaît et qui remplit la salle. Il suggère de ne plus y voir une porte d'entrée. Pour accueillir un public nouveau, mieux vaudrait, selon lui, offrir à chaque habitué un second billet, à condition qu'il vienne avec quelqu'un qui n'a jamais poussé la porte.",
+      "question": "Que montre ce bilan ?",
+      "options": [
+        "Le prix libre attire surtout des spectateurs déjà fidèles.",
+        "Le prix libre fait perdre beaucoup d'argent au théâtre.",
+        "Les nouveaux spectateurs viennent pour payer moins cher.",
+        "Les habitués restent fidèles à la soirée du samedi."
+      ],
+      "answer": 0,
+      "why": "The management speaks of a new public, but «82 % d'entre eux fréquentaient déjà ce théâtre». The larger audience «compense presque entièrement» the lower price, so little money is lost. The newcomers «ne citent guère le prix»: a friend invited them. And some regulars «ont simplement changé de jour», which costs Saturday its audience."
+    },
+    {
+      "id": "l4",
+      "type": "listen",
+      "script": [
+        {
+          "voice": "F",
+          "text": "Vous présidez le comité qui choisit les noms de rues de votre ville. On imagine des réunions tranquilles."
+        },
+        {
+          "voice": "M",
+          "text": "Détrompez-vous. Un nom de rue, personne n'y pense, jusqu'au jour où l'on propose de le changer."
+        },
+        {
+          "voice": "F",
+          "text": "Justement, vous refusez presque toutes ces demandes. Vous protégez le passé ?"
+        },
+        {
+          "voice": "M",
+          "text": "Je ne le protège pas, je le laisse visible. Quand une plaque honore un homme que nous n'admirons plus, on me dit : enlevez-la, et tournons la page. Seulement, une page qu'on arrache, on ne la tourne pas. Je préfère ajouter trois lignes dessous, qui disent ce qu'il a fait."
+        },
+        {
+          "voice": "F",
+          "text": "Et pour les rues nouvelles, vous avez carte blanche ?"
+        },
+        {
+          "voice": "M",
+          "text": "Oui, et je ne suis pas très fier de nos débuts. Pendant vingt ans, nous avons choisi des fleurs et des oiseaux. Cela ne fâche personne, c'est entendu. Mais un quartier entier où l'on passe de la rue des Tulipes à la rue du Rossignol, qu'est-ce qu'il raconte de ceux qui l'ont bâti ?"
+        }
+      ],
+      "question": "Que regrette cet homme dans les premiers choix du comité ?",
+      "options": [
+        "Des noms prudents, qui ne disent rien des habitants",
+        "Des plaques trop longues, que personne ne lisait",
+        "Des hommages à des personnes aujourd'hui contestées",
+        "Des changements de noms, décidés trop rapidement"
+      ],
+      "answer": 0,
+      "why": "«Je ne suis pas très fier de nos débuts» leads to the flowers and birds: they upset nobody, but his last question implies that they tell nothing about «ceux qui l'ont bâti». The plaque that honours a man people no longer admire is another subject, where he is satisfied with his method."
+    },
+    {
+      "id": "r4",
+      "type": "read",
+      "kind": "Opinion piece",
+      "text": "Des mots simples, des règles obscures\n\nLes administrations se sont mises au langage clair. Des équipes relisent les lettres, coupent les phrases, remplacent « nonobstant » par « malgré ». Nul ne s'en plaindra : une lettre que son destinataire ne comprend pas est une lettre qui n'est pas arrivée.\n\nOn aurait tort, pourtant, de croire l'affaire réglée. Prenons une aide soumise à onze conditions, dont trois exceptions et deux calculs. On peut l'expliquer avec les mots d'un enfant de dix ans ; elle n'en comptera pas moins onze conditions. Le lecteur comprendra chaque phrase et se perdra dans l'ensemble. Pire, il croira que la faute lui revient, puisque tout était si clair.\n\nOn objectera que les règles sont compliquées parce que les situations le sont, et qu'une règle trop simple est souvent injuste. C'est juste, jusqu'à un certain point. Mais combien de ces conditions répondent à une situation réelle, et combien à un abus observé une seule fois, il y a vingt ans ? Repeinte en couleurs vives, une porte fermée reste une porte fermée.\n\nIl ne s'agit pas de renvoyer les relecteurs chez eux. Il faudrait les inviter plus tôt, autour de la table où l'on écrit la règle, et non au bout du couloir où l'on écrit la lettre. À force d'expliquer onze conditions, ils seraient sans doute les premiers à demander s'il en faut vraiment onze.",
+      "question": "Que reproche l'auteur aux administrations ?",
+      "options": [
+        "De simplifier les mots sans toucher aux règles",
+        "D'écrire des lettres de plus en plus longues",
+        "De s'adresser aux citoyens comme à des enfants",
+        "De créer des règles trop simples pour être justes"
+      ],
+      "answer": 0,
+      "why": "Explained in easy words, the aid «n'en comptera pas moins onze conditions»: the door is repainted, and it «reste une porte fermée». The child of ten only shows how plain the words can be. The idea that a simple rule is unfair is the objection, which the author accepts «jusqu'à un certain point»."
+    }
+  ],
+  "phrases": [
+    {
+      "fr": "Il ne nous reste que dix minutes.",
+      "en": "We only have ten minutes left.",
+      "also": [
+        "Il ne nous reste plus que dix minutes.",
+        "Il nous reste seulement dix minutes.",
+        "Nous n'avons plus que dix minutes.",
+        "On n'a plus que dix minutes."
+      ]
+    },
+    {
+      "fr": "J'en suis à la question vingt-six.",
+      "en": "I'm on question twenty-six.",
+      "also": [
+        "J'en suis à la question 26.",
+        "Je suis à la question vingt-six."
+      ]
+    },
+    {
+      "fr": "J'hésite entre deux réponses.",
+      "en": "I'm hesitating between two answers."
+    },
+    {
+      "fr": "Tant pis, je passe à la suite.",
+      "en": "Never mind, I'm moving on.",
+      "also": [
+        "Tant pis, je continue."
+      ]
+    },
+    {
+      "fr": "J'y reviendrai à la fin.",
+      "en": "I'll come back to it at the end.",
+      "also": [
+        "Je vais y revenir à la fin."
+      ]
+    },
+    {
+      "fr": "S'il me reste du temps, je relirai mes réponses.",
+      "en": "If I have time left, I'll reread my answers.",
+      "also": [
+        "S'il me reste du temps, je vais relire mes réponses.",
+        "S'il reste du temps, je relirai mes réponses.",
+        "Si j'ai encore du temps, je relirai mes réponses."
+      ]
+    },
+    {
+      "fr": "Passé ce délai, il sera trop tard.",
+      "en": "After that deadline, it will be too late.",
+      "also": [
+        "Après ce délai, il sera trop tard."
+      ]
+    },
+    {
+      "fr": "On aurait tort de croire l'affaire réglée.",
+      "en": "It would be wrong to think the matter is settled.",
+      "also": [
+        "On aurait tort de penser que l'affaire est réglée.",
+        "On aurait tort de croire que l'affaire est réglée."
+      ]
+    },
+    {
+      "fr": "C'est juste, jusqu'à un certain point.",
+      "en": "That is true, up to a point.",
+      "also": [
+        "C'est vrai, jusqu'à un certain point."
+      ]
+    },
+    {
+      "fr": "Affichons plutôt le rapport complet.",
+      "en": "Let's display the full report instead."
+    },
+    {
+      "fr": "Il faudrait les inviter plus tôt.",
+      "en": "They should be invited earlier.",
+      "also": [
+        "On devrait les inviter plus tôt."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "id": "x01-speaking",
+  "steps": [
+    {
+      "id": "s1",
+      "type": "speak",
+      "task": 1,
+      "prompt": "Je vais vous poser quelques questions sur vous, votre vie de tous les jours et vos projets. Répondez à chacune en quelques phrases.",
+      "prepSeconds": 0,
+      "seconds": 120,
+      "ideas": [
+        "Yourself: your name, where you live, and one detail people remember",
+        "Your work or studies: what you do, and one thing you like, with a reason",
+        "A person: who they are, what they are like, and what you do together",
+        "Last weekend: two things you did, and how they went",
+        "Next year: one thing you would like to change, and how",
+        "About the model answer: the course wrote it, at about the level to aim for. It is not a marked candidate answer."
+      ],
+      "checklist": [
+        "Task: I answered each question that was asked, not a different one that I had prepared.",
+        "Time: I gave at least two sentences to each question, and I wasn't still speaking when the next one came.",
+        "Structure: I gave the answer first, then a detail, a reason or an example.",
+        "Connectors and register: I joined my sentences with words such as «parce que» or «alors», and I sounded polite and natural, not as if I was reciting.",
+        "Language: I used the passé composé to say what I did last weekend.",
+        "Language: I used «j'aimerais», «je voudrais» or a future to talk about next year."
+      ],
+      "questions": [
+        {
+          "text": "Bonjour. Pouvez-vous vous présenter, s'il vous plaît ?",
+          "seconds": 19
+        },
+        {
+          "text": "Que faites-vous dans la vie, et qu'est-ce que vous aimez dans cette activité ?",
+          "seconds": 19
+        },
+        {
+          "text": "Parlez-moi d'une personne qui compte beaucoup pour vous.",
+          "seconds": 19
+        },
+        {
+          "text": "Qu'est-ce que vous avez fait la fin de semaine dernière ?",
+          "seconds": 19
+        },
+        {
+          "text": "Et qu'est-ce que vous aimeriez changer dans votre vie l'année prochaine ?",
+          "seconds": 19
+        }
+      ],
+      "modelAnswer": "Bonjour. Je m'appelle Daniela, j'ai trente-quatre ans et je viens du Brésil. J'habite à Québec depuis deux ans avec mon mari et notre fils, qui vient de commencer l'école.\n\nJe suis technicienne dans un laboratoire. Ce que j'aime le plus, c'est le travail en équipe : on s'aide beaucoup. En plus, mes horaires sont réguliers, alors je peux passer mes soirées en famille.\n\nC'est ma sœur, Paula. Elle vit encore au Brésil, mais on s'appelle tous les dimanches. Elle est très drôle, et c'est elle qui m'a encouragée à partir.\n\nSamedi, il a plu toute la journée, donc on a fait des crêpes à la maison. Dimanche, je suis allée à la piscine avec mon fils, et il a nagé tout seul pour la première fois.\n\nJ'aimerais avoir plus de temps pour moi. Par exemple, je voudrais m'inscrire à un cours de course à pied. Et si tout va bien, nous achèterons un petit appartement près de l'école."
+    },
+    {
+      "id": "s2",
+      "type": "speak",
+      "task": 2,
+      "prompt": "Vous avez des travaux à faire chez vous. Je travaille dans une « bibliothèque d'outils », où l'on emprunte une perceuse ou une échelle comme on emprunte un livre. Vous venez me voir et vous me posez des questions pour obtenir les informations dont vous avez besoin.",
+      "prepSeconds": 120,
+      "seconds": 210,
+      "ideas": [
+        "Open: say hello, say what you want to do at home, then ask how the place works",
+        "Points you could choose: price, tools, length of a loan, late or broken tools, advice, opening hours, how to join",
+        "The page can't answer you: leave a pause after each question, imagine a reply, and react to it",
+        "Go further on one point: an extra cost, an exception, a limit. «Et si…» works well here",
+        "Close: say what you decide, then thank the person",
+        "About the model answer: the course wrote it, at about the level to aim for. It is not a marked candidate answer."
+      ],
+      "checklist": [
+        "Task: I asked about at least six different points, which I had found myself.",
+        "Task: at least twice, I reacted to a reply I had imagined before I asked again, with words such as «d'accord» or «dans ce cas».",
+        "Time: I left a short pause after each question, and I had enough questions for most of the time.",
+        "Structure: I greeted the person and said why I was there. At the end I said what I had decided and thanked them.",
+        "Register: I said «vous» all the way through, as with someone I don't know.",
+        "Language: I asked in at least three ways, for example with «est-ce que», «combien» and «pourriez-vous»."
+      ],
+      "modelAnswer": "Un échange possible. Les réponses de l'examinateur sont inventées.\n\nExaminateur : Bonjour, bienvenue ! Je peux vous aider ?\n\nCandidate : Bonjour ! Je viens d'emménager dans un vieil appartement et j'ai quelques travaux à faire. Une voisine m'a parlé de votre bibliothèque d'outils. Pourriez-vous m'expliquer comment ça fonctionne ?\n\nExaminateur : Vous réservez un outil en ligne et vous venez le chercher ici.\n\nCandidate : D'accord, c'est simple. Et combien est-ce que ça coûte ?\n\nExaminateur : C'est quarante dollars par an. Ensuite, tous les prêts sont gratuits.\n\nCandidate : Ah, c'est moins cher que d'acheter une perceuse ! Quels outils est-ce que vous avez ? Par exemple, est-ce que vous prêtez des échelles ?\n\nExaminateur : Oui, et nous avons aussi du matériel pour la peinture.\n\nCandidate : Parfait, parce que je voudrais repeindre mon salon. Combien de temps est-ce qu'on peut garder un outil ?\n\nExaminateur : Sept jours, et vous pouvez prolonger une fois.\n\nCandidate : Très bien. Et si je rends un outil en retard, qu'est-ce qui se passe ?\n\nExaminateur : Vous payez deux dollars par jour.\n\nCandidate : Je comprends. J'ai une autre question, parce que je ne suis pas très adroite : si je casse un outil, est-ce que je dois le remplacer ?\n\nExaminateur : Non, pas si c'est un accident. Nous essayons d'abord de le réparer.\n\nCandidate : Ça me rassure ! Est-ce que quelqu'un pourrait me montrer comment utiliser une perceuse ?\n\nExaminateur : Oui, nous donnons un petit cours gratuit le samedi matin.\n\nCandidate : C'est une très bonne idée. À quelle heure est-ce qu'il commence ?\n\nExaminateur : À dix heures.\n\nCandidate : Dans ce cas, je peux venir. Une dernière question : quels papiers est-ce qu'il faut apporter pour s'inscrire ?\n\nExaminateur : Une pièce d'identité et une preuve d'adresse.\n\nCandidate : J'ai mon permis de conduire, mais je n'ai pas de facture avec moi. Je vais donc revenir samedi pour m'inscrire et suivre le cours. Merci beaucoup pour votre aide, et bonne journée !"
+    },
+    {
+      "id": "s3",
+      "type": "speak",
+      "task": 3,
+      "prompt": "À votre avis, faudrait-il éteindre les lumières des rues au milieu de la nuit ? Donnez votre opinion et défendez-la. Je peux vous interrompre pour vous poser des questions.",
+      "prepSeconds": 0,
+      "seconds": 270,
+      "ideas": [
+        "Position: yes, no, or yes in some streets or at some hours",
+        "Money and energy: who pays to light empty streets?",
+        "Safety: walking home, ice in winter, feeling afraid",
+        "An example: a street, a village or a journey at night that you know",
+        "The other side: what they would say, and another solution, such as fewer lights, or lights that come on when someone passes",
+        "About the model answer: the course wrote it, at about the level to aim for. It is not a marked candidate answer."
+      ],
+      "checklist": [
+        "Task: I gave my position in the first two sentences, and I still held it, or explained why it changed, at the end.",
+        "Task: I answered each interruption directly before I went on with my own ideas.",
+        "Structure: I gave two different reasons and one precise example, with a place, a person or a moment.",
+        "Connectors: I marked my reasons and a contrast, for example with «d'abord», «ensuite», «mais» or «par contre».",
+        "Register: I disagreed politely, for example with «je comprends, mais», and I sounded as if I was talking, not reading.",
+        "Language: I used the conditional to suggest something, such as «on pourrait», and I corrected myself when I heard a mistake."
+      ],
+      "questions": [
+        {
+          "text": "À votre avis, faudrait-il éteindre les lumières des rues au milieu de la nuit ?",
+          "seconds": 49
+        },
+        {
+          "text": "Pouvez-vous me donner un exemple, dans votre ville ou dans un endroit que vous connaissez ?",
+          "seconds": 49
+        },
+        {
+          "text": "Je vous arrête. Vos voisins pensent exactement le contraire. Que leur répondez-vous ?",
+          "seconds": 49
+        },
+        {
+          "text": "Pensez aux gens qui travaillent la nuit. Qu'est-ce que votre solution change pour eux ?",
+          "seconds": 49
+        },
+        {
+          "text": "Pour finir, qui devrait prendre cette décision : la mairie ou les habitants ?",
+          "seconds": 49
+        }
+      ],
+      "modelAnswer": "Oui, je suis plutôt pour, par exemple entre une heure et cinq heures du matin. D'abord, à cette heure-là, il n'y a presque personne dehors. On éclaire donc des rues vides, et ce sont les habitants qui paient. Avec cet argent, la ville pourrait réparer les trottoirs. Ensuite, avec toutes ces lumières, on ne voit plus le ciel. Mon fils a découvert les étoiles pendant nos vacances à la campagne, et je trouve ça dommage.\n\nOui, bien sûr. Ma cousine habite dans un village près de Rimouski. Depuis deux ans, on y éteint les lumières à minuit, sauf dans la rue principale. Au début, elle n'était pas contente, parce qu'elle avait peur de promener son chien le soir. Ensuite, elle a acheté une petite lampe et elle s'est habituée. L'année dernière, on a demandé leur avis aux habitants, et la plupart ont voulu continuer.\n\nJe comprends leur inquiétude. Ils me diraient sans doute que le noir fait peur et qu'on peut tomber, surtout l'hiver, quand il y a de la glace. C'est vrai, mais on n'est pas obligé de tout éteindre. On pourrait garder une lumière sur deux, ou installer des lampes qui s'allument quand quelqu'un passe. Je leur proposerais de faire un essai pendant trois mois, puis d'en parler tous ensemble.\n\nC'est un point important. Moi-même, j'ai travaillé la nuit dans une boulangerie, et je rentrais à pied vers quatre heures. Pour ces personnes, il faudrait que les arrêts d'autobus et les grandes rues restent éclairés. Par contre, dans les petites rues où personne ne passe, je ne vois pas l'intérêt. On pourrait aussi demander aux entreprises à quelle heure leurs employés sortent. Comme ça, la ville choisirait mieux les rues à éteindre.\n\nLes deux, à mon avis, mais pas au même moment. Les habitants connaissent leur quartier : ils savent où il y a un escalier dangereux, par exemple. Il faut donc les écouter d'abord. Ensuite, c'est à la mairie de décider, parce que c'est elle qui est responsable. Pour conclure, je reste favorable à cette idée, à condition qu'on avance rue par rue et qu'on écoute les gens."
+    }
+  ]
+}

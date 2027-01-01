@@ -1,7 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { headers } from "next/headers";
 import Link from "next/link";
 import { Disclaimer } from "@/components/Disclaimer";
+import { SkipLink } from "@/components/SkipLink";
+import { SiteNav } from "@/components/SiteNav";
+import { NONCE_HEADER } from "@/lib/content-policy";
+import { SESSION_FLAG } from "@/lib/supabase/session-cookie";
 import "./globals.css";
 
 const heading = localFont({
@@ -29,11 +34,22 @@ export const viewport: Viewport = {
   ],
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+/** Runs before the first paint, so that the links of a signed-in learner don't jump in. */
+const markSignedIn = `if(${SESSION_FLAG}.test(document.cookie))document.documentElement.setAttribute("data-signed-in","")`;
+
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  // Asking for it also makes every page wait for a visit: one that is built beforehand can have no nonce.
+  const nonce = (await headers()).get(NONCE_HEADER) ?? undefined;
   return (
-    <html lang="en" className={`${heading.variable} ${text.variable} h-full antialiased`}>
+    // The script below changes this element before React sees it.
+    <html lang="en" suppressHydrationWarning className={`${heading.variable} ${text.variable} h-full antialiased`}>
+      <head>
+        {/* The browser hides a nonce from the page, so React finds an empty one. */}
+        <script nonce={nonce} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: markSignedIn }} />
+      </head>
       <body className="flex min-h-full flex-col font-sans">
         <header className="site-header flex items-center justify-between gap-4 border-b border-line px-5">
+          <SkipLink />
           <Link href="/" className="inline-flex min-h-16 items-center gap-2.5 font-display text-xl font-extrabold">
             {/* A compass whose north is NCLC 7. */}
             <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
@@ -47,13 +63,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <nav aria-label="On this page" className="landing-nav">
             <a href="#inside">What you get</a>
             <a href="#scores">Score compass</a>
-            <a href="#how">The course</a>
+            <a href="#course">The course</a>
             <a href="#questions">Questions</a>
           </nav>
           <div className="flex items-center gap-5">
-            <Link href="/progress" className="link">
-              Your progress
-            </Link>
+            <SiteNav />
             <Link href="/start" className="btn landing-start">
               Take the test
             </Link>
