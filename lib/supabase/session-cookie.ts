@@ -11,10 +11,13 @@ const DAYS_400 = 400 * 24 * 60 * 60; // as long as the session's own cookies
 /** The flag as it must be set for these cookies, or null when it is right already. */
 export function flagFor(cookies: { name: string; value: string }[]) {
   const signedIn = hasSession(cookies);
-  if (signedIn === cookies.some(({ name, value }) => name === FLAG && value !== "")) return null;
+  if (signedIn === hadSession(cookies)) return null;
   const options = { path: "/", sameSite: "lax", maxAge: signedIn ? DAYS_400 : 0, ...cookieOptions } as const;
   return { name: FLAG, value: signedIn ? "1" : "", options };
 }
+
+/** Whether this browser had a session when it last asked. The page sees it once more after the session has ended. */
+export const hadSession = (cookies: { name: string; value: string }[]) => cookies.some(({ name, value }) => name === FLAG && value !== "");
 
 /** Finds the flag in `document.cookie`. */
 export const SESSION_FLAG = /(?:^|; )signed-in=1/;

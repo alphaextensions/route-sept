@@ -128,6 +128,7 @@ export function EntryScreen({
   marker,
   button,
   onStart,
+  above,
   children,
 }: {
   entry: { api: AttemptApi; storage: KeyValue; tabStorage: KeyValue; phase: Phase };
@@ -142,6 +143,8 @@ export function EntryScreen({
   marker: string;
   button: string;
   onStart: () => void;
+  /** Before everything else. */
+  above?: ReactNode;
   /** Below the button. */
   children?: ReactNode;
 }) {
@@ -164,6 +167,7 @@ export function EntryScreen({
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col justify-center px-5 py-10">
       <div className="panel flex flex-col gap-6 p-6 sm:p-10">
+        {above}
         <h1 className="text-4xl sm:text-5xl">{title}</h1>
         <p className="text-lg">{intro}</p>
         <dl className="grid grid-cols-2 gap-3">

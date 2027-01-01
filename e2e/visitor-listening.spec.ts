@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { checkAccessibility } from "./helpers/accessibility";
 import { heading, hear, options, playButton, positionFor, speedUpRecordings } from "./helpers/listening";
+import { newEmail, signIn } from "./helpers/sign-in";
 
 test.use({ viewport: { width: 390, height: 844 } });
 test.beforeEach(({ page }) => speedUpRecordings(page));
@@ -76,4 +77,30 @@ test("a visitor can't reach a saved test or result", async ({ page }) => {
     await expect(page).toHaveURL(/\/sign-in\?next=/);
   }
   expect((await page.request.post("/api/attempts", { data: {} })).status()).toBe(401);
+});
+
+test("a learner whose session has ended is told that their results are still there, also after a reload", async ({ page, context }) => {
+  const line = page.getByText("You are signed out. Results saved in your account are still there.");
+  await page.goto("/practice/listening");
+  await expect(page.getByRole("link", { name: "Sign in first to save your result" })).toBeVisible();
+  await expect(line).toHaveCount(0);
+  await signIn(page, newEmail(), "/practice/listening");
+  await page.getByRole("button", { name: "Start the test" }).click();
+  await expect(heading(page, 1)).toBeVisible();
+  // The session goes; what else the browser knows stays.
+  await context.clearCookies({ name: /^sb-/ });
+  for (let load = 1; load <= 2; load++) {
+    await page.reload();
+    await expect(line).toBeVisible();
+    await expect(page.getByRole("button", { name: "Start the test" })).toBeVisible();
+  }
+  await checkAccessibility(page, "a learner whose session has ended");
+  await page.getByRole("main").getByRole("link", { name: "Sign in", exact: true }).click();
+  await expect(page).toHaveURL("/sign-in?next=%2Fpractice%2Flistening");
+});
+
+test("the line also shows when only the cookie says that there was a session", async ({ page, context }) => {
+  await context.addCookies([{ name: "signed-in", value: "1", url: "http://localhost:3100" }]);
+  await page.goto("/practice/listening");
+  await expect(page.getByText("You are signed out. Results saved in your account are still there.")).toBeVisible();
 });

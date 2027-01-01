@@ -1,16 +1,24 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { ShortResult } from "@/components/results/ShortResult";
 import type { AttemptResult } from "@/lib/attempts/types";
 import { EntryScreen, reasonOf, type Phase } from "./entry";
+import { usedByLearner } from "./learner-storage";
 import { PlaceContext, shortTest } from "./place";
 import { listeningIntro, listeningRules } from "./TestRunner";
 import { createVisitorApi, pageStorage } from "./visitor-api";
 
-/** The short listening test without an account, from the start button to the result. Nothing of it is stored. */
-export function VisitorTest({ questions, minutes }: { questions: number; minutes: number }) {
+const signIn = `/sign-in?next=${encodeURIComponent(shortTest.home)}`;
+const never = () => () => {};
+
+/**
+ * The short listening test without an account, from the start button to the result. Nothing of it is stored.
+ * `hadSession`: this browser was signed in until now.
+ */
+export function VisitorTest({ questions, minutes, hadSession }: { questions: number; minutes: number; hadSession: boolean }) {
+  const signedOut = useSyncExternalStore(never, () => hadSession || usedByLearner(), () => hadSession);
   const [phase, setPhase] = useState<Phase>({ name: "ready", busy: false, notice: null });
   const [result, setResult] = useState<AttemptResult | null>(null);
   const [over, setOver] = useState<{ timeUp: boolean } | null>(null);
@@ -43,13 +51,25 @@ export function VisitorTest({ questions, minutes }: { questions: number; minutes
         marker="marker:text-listening"
         button="Start the test"
         onStart={start}
+        above={
+          signedOut && (
+            <p className="note">
+              You are signed out. Results saved in your account are still there.{" "}
+              <Link href={signIn} className="link">
+                Sign in
+              </Link>
+            </p>
+          )
+        }
       >
-        <p>
-          Have an account?{" "}
-          <Link href={`/sign-in?next=${encodeURIComponent(shortTest.home)}`} className="link">
-            Sign in first to save your result
-          </Link>
-        </p>
+        {!signedOut && (
+          <p>
+            Have an account?{" "}
+            <Link href={signIn} className="link">
+              Sign in first to save your result
+            </Link>
+          </p>
+        )}
       </EntryScreen>
     </PlaceContext>
   );
