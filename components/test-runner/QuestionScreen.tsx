@@ -98,7 +98,8 @@ export function QuestionScreen({
       {outcome === "failed" && (
         <div className="grid gap-3">
           <p ref={message} tabIndex={-1}>
-            The recording wouldn’t play. Read the transcript instead.
+            The recording wouldn’t play. Read the transcript instead. An answer from the text counts in your score, but not towards a
+            listening level. This test then gives no listening level.
           </p>
           <div className="note" role="status">
             {question.id in transcripts ? (

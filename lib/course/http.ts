@@ -21,6 +21,8 @@ export const progressSchema = z.strictObject({
   step: z.int().min(0).max(1_000),
   answers: z.record(stepId, z.strictObject({ right: z.boolean(), tries: z.int().min(1).max(MAX_TRIES) })),
   done: z.boolean(),
+  /** More than any paper has questions. Pages from before this was noted don't send it. */
+  asText: z.array(stepId).max(100).optional(),
   today,
 });
 export const restartSchema = z.strictObject({ run });

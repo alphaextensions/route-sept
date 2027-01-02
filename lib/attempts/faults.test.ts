@@ -10,7 +10,7 @@ vi.mock("@/lib/supabase/admin", () => {
 });
 
 const row = (itemId: string) => ({
-  id, paper: "L", set_kind: "short", item_ids: [itemId], option_order: { [itemId]: [2, 0, 3, 1] }, heard: [],
+  id, paper: "L", set_kind: "short", item_ids: [itemId], option_order: { [itemId]: [2, 0, 3, 1] }, heard: [], read_as_text: [],
   current_index: 0, deadline_at: "2026-03-01T10:10:48Z", finished_at: null, points: null, nclc: null, responses: [],
 });
 beforeEach(() => void rpc.mockReset());

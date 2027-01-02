@@ -39,7 +39,25 @@ test("the answers are marked as dealt, with the reasons", async () => {
   expect(json.nclc).toBeGreaterThan(3);
   expect(json.review.map(({ chosen, right }: { chosen: number | null; right: number }) => (chosen === null ? null : chosen === right))).toEqual([false, ...Array(10).fill(true), null]);
   expect(json.review[3]).toMatchObject({ options: questions[3].options, why: itemOf("l4").why });
-  expect((await post({ do: "finish", id, answers: [] })).json).toMatchObject({ correct: 0, nclc: 3 });
+  expect((await post({ do: "finish", id, answers: [] })).json).toMatchObject({ correct: 0, answered: 0, nclc: null });
+});
+
+test.each([[0, null], [5, null], [6, 5], [12, 10]])("a visitor who answers %i of 12, all right, gets the level %s", async (answered, nclc) => {
+  const id = randomUUID();
+  const { questions } = await start(id);
+  const answers = questions.slice(0, answered).map((question: { id: string; options: string[] }) => ({
+    itemId: question.id, position: question.options.indexOf(itemOf(question.id).options[0]),
+  }));
+  expect((await post({ do: "finish", id, answers })).json).toMatchObject({ correct: answered, answered, asText: 0, nclc });
+  expect((await post({ do: "finish", id, answers, readAsText: ["l3", "l3"] })).json).toMatchObject({ correct: answered, asText: 1, nclc: null });
+});
+
+test("a visitor with every answer wrong gets the lowest level", async () => {
+  const id = randomUUID();
+  const answers = (await start(id)).questions.map((question: { id: string; options: string[] }) => ({
+    itemId: question.id, position: (question.options.indexOf(itemOf(question.id).options[0]) + 1) % 4,
+  }));
+  expect((await post({ do: "finish", id, answers })).json).toMatchObject({ correct: 0, answered: 12, nclc: 3 });
 });
 
 test("nothing of any other question is given", async () => {
@@ -47,6 +65,7 @@ test("nothing of any other question is given", async () => {
   for (const itemId of ["l13", "l16", "r1", "nonsense"]) {
     expect(await post({ do: "script", itemId })).toEqual({ status: 400, json: { error: "INVALID" } });
     expect(await post({ do: "finish", id: randomUUID(), answers: [{ itemId, position: 0 }] })).toEqual({ status: 400, json: { error: "INVALID" } });
+    expect((await post({ do: "finish", id: randomUUID(), answers: [], readAsText: [itemId] })).status).toBe(400);
   }
   expect((await post({ do: "start", id: "mine" })).status).toBe(400);
 });

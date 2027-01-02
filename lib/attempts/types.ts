@@ -1,4 +1,5 @@
 import type { ExtraTime } from "@/lib/exam/extra-time";
+import type { Score } from "@/lib/exam/evidence";
 import type { Level, Paper, SetKind } from "@/lib/exam/types";
 
 /** What the browser sees. Every option position is 0 to 3 as displayed, never the original index. */
@@ -38,17 +39,15 @@ export type UnfinishedAttempt = {
  * highest wins. `answeredAt` only decides whether the answer was made in time.
  */
 export type AnswerInput = { itemId: string; position: 0 | 1 | 2 | 3 | null; answeredAt: string; rev: number };
-export type AttemptResult = {
+export type AttemptResult = Score & {
   status: "finished";
   id: string;
   paper: Paper;
   setKind: SetKind;
   finishedAt: string;
-  correct: number;
-  total: number;
   /** Null for a short or level test, which is too short to estimate a score out of 699. */
   points: number | null;
-  /** Null for a level test, which gives only a rough band. */
+  /** Null for a level test, which gives only a rough band, and when `noLevel` says why there is none. */
   nclc: number | null;
   /** What the learner had on top of the exam's time. */
   extraTime: ExtraTime;
@@ -63,7 +62,9 @@ export type AttemptResult = {
     right: number;
     why: string;
     script: string;
+    /** The learner had the text in place of the recording. */
+    asText: boolean;
   }[];
 };
 /** A result in the learner's list, which has no level tests. */
-export type AttemptSummary = Omit<AttemptResult, "review" | "nclc" | "extraTime"> & { nclc: number };
+export type AttemptSummary = Omit<AttemptResult, "review" | "extraTime">;

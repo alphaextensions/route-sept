@@ -25,6 +25,7 @@ function rowOf(id: string, now: Date): Row {
     item_ids: ids,
     option_order: deal(ids, randomOf(id)),
     heard: [],
+    read_as_text: [],
     current_index: 0,
     started_at: now.toISOString(),
     deadline_at: new Date(now.getTime() + durationSeconds("L", "short") * 1000).toISOString(),
@@ -44,11 +45,17 @@ export function visitorScript(itemId: string): string {
   return scriptOf(row, itemId);
 }
 
-export function markVisitorTest(id: string, answers: Pick<AnswerInput, "itemId" | "position">[], now = new Date()): AttemptResult {
+/** `readAsText`: the questions whose text was asked for, as the page says: nothing here remembers who got a text. */
+export function markVisitorTest(
+  id: string,
+  answers: Pick<AnswerInput, "itemId" | "position">[],
+  readAsText: string[] = [],
+  now = new Date(),
+): AttemptResult {
   const row = rowOf(id, now);
-  if (answers.some(({ itemId }) => !row.item_ids.includes(itemId))) throw new AttemptError("INVALID");
+  if ([...answers.map(({ itemId }) => itemId), ...readAsText].some((itemId) => !row.item_ids.includes(itemId))) throw new AttemptError("INVALID");
   const given = new Map(answers.map(({ itemId, position }) => [itemId, position === null ? null : row.option_order[itemId][position]]));
   const responses = [...given].map(([item_id, choice]) => ({ item_id, choice, correct: choice === 0, rev: 1 }));
   const marked = row.item_ids.map((itemId) => ({ level: itemOf(row, itemId).level, correct: given.get(itemId) === 0 }));
-  return toResult({ ...row, finished_at: now.toISOString(), nclc: estimateShort(marked), responses });
+  return toResult({ ...row, read_as_text: [...new Set(readAsText)], finished_at: now.toISOString(), nclc: estimateShort(marked), responses });
 }

@@ -16,6 +16,8 @@ import { course } from "@/lib/course/content";
 import { mockRows } from "@/lib/course/mocks";
 import { courseOverview } from "@/lib/course/overview";
 import { getProgress } from "@/lib/course/progress";
+import { noLevel } from "@/lib/exam/evidence";
+import { ESTIMATE } from "@/lib/exam/level-range-text";
 import { formatDate } from "@/lib/format-date";
 import { signOut } from "./actions";
 import { SkillResults } from "./SkillResults";
@@ -42,6 +44,7 @@ export default async function ProgressPage({ searchParams }: PageProps<"/progres
   const finished = underWay ? await latestFinishedCheck(user.id) : latest;
   const lessons = page === 1 ? await getProgress(user.id) : new Map();
   const inCourse = lessons.size > 0 ? courseOverview(course.modules, lessons, await hasPremium(user.id)) : null;
+  const levels = results.flatMap(({ id, nclc, finishedAt }) => (nclc === null ? [] : [{ id, nclc, finishedAt }]));
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-10 px-5 py-10">
       <div className="flex flex-col gap-5">
@@ -107,13 +110,13 @@ export default async function ProgressPage({ searchParams }: PageProps<"/progres
             </h2>
             {results.length > 0 ? (
               <>
-                {page === 1 && results.length > 1 && <LevelChart results={results} />}
+                {page === 1 && levels.length > 1 && <LevelChart results={levels} />}
                 <p className="text-muted">
-                  Your finished listening tests, newest first. Each level is an estimate, not an official score. Harder
-                  questions count for more, so equal results can have different levels.
+                  Your finished listening tests, newest first. {ESTIMATE} Harder questions count for more, so equal
+                  results can have different levels.
                 </p>
                 <ul className="grid gap-3">
-                  {results.map(({ id, correct, total, nclc, finishedAt }) => (
+                  {results.map(({ id, correct, answered, total, asText, nclc, finishedAt }) => (
                     <li key={id}>
                       <Link
                         href={`/results/${id}`}
@@ -125,8 +128,9 @@ export default async function ProgressPage({ searchParams }: PageProps<"/progres
                             {correct} of {total}
                           </span>
                           <span className="font-bold">
-                            <Level nclc={nclc} />
+                            {nclc === null ? noLevel({ answered, total, asText })?.label : <Level nclc={nclc} />}
                           </span>
+                          {nclc === null && <span className="text-muted">{answered} of {total} answered</span>}
                           <span className="w-full text-sm text-muted">
                             <LocalDate iso={finishedAt} utc={`${formatDate(finishedAt, "UTC")} UTC`} />
                           </span>

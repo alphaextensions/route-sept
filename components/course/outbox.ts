@@ -106,9 +106,9 @@ export function createOutbox({ storage, api, review, onSent }: {
   }
 
   async function sendAnswers(key: string, lesson: string): Promise<void> {
-    const { run, step, answers, done } = readObject(storage, key) as Parameters<LessonApi["save"]>[0];
+    const { run, step, answers, done, asText } = readObject(storage, key) as Parameters<LessonApi["save"]>[0];
     const sent = storage.getItem(key);
-    await api(lesson).save({ run, step, answers, done });
+    await api(lesson).save({ run, step, answers, done, asText });
     failures.delete(key);
     // Another tab may have added to it meanwhile. That is sent next.
     if (storage.getItem(key) === sent) storage.setItem(key, JSON.stringify({ ...readObject(storage, key), unsaved: false }));

@@ -1,8 +1,10 @@
 import type { ReactNode, Ref } from "react";
 import { Dial } from "@/components/Dial";
 import type { AttemptResult } from "@/lib/attempts/types";
+import { noLevel } from "@/lib/exam/evidence";
 import type { ExtraTime } from "@/lib/exam/extra-time";
 import { byBand } from "@/lib/exam/gaps";
+import { ESTIMATE } from "@/lib/exam/level-range-text";
 import { Level } from "./Level";
 import { NextStep } from "./NextStep";
 import { QuestionReview } from "./QuestionReview";
@@ -21,7 +23,8 @@ export function ShortResult({
   children?: ReactNode;
   end?: ReactNode;
 }) {
-  const nclc = attempt.nclc!; // only a level test has none
+  const { nclc } = attempt;
+  const without = noLevel(attempt);
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-5 py-10">
       <div className="flex flex-col gap-5">
@@ -37,18 +40,18 @@ export function ShortResult({
               {attempt.correct} of {attempt.total}
             </h1>
             <p className="mt-2 text-xl font-bold">
-              <Level nclc={nclc} />
+              {nclc === null ? without?.label : <Level nclc={nclc} />}
             </p>
           </div>
-          <Dial needles={[{ name: "Listening", level: nclc, colour: "var(--listening)" }]} className="max-w-72 max-sm:mx-auto" />
+          {nclc !== null && <Dial needles={[{ name: "Listening", level: nclc, colour: "var(--listening)" }]} className="max-w-72 max-sm:mx-auto" />}
           <p className="text-muted sm:col-span-2">
-            This is an estimate, not an official score. Twelve questions give only a hint of your level. Harder
-            questions count for more.<WithExtra extra={attempt.extraTime} />
+            {without ? without.reasons.join(" ") : `${ESTIMATE} Twelve questions give only a hint of your level. Harder questions count for more.`}
+            <WithExtra extra={attempt.extraTime} />
           </p>
         </div>
         {children}
       </div>
-      <NextStep bands={byBand(attempt.review)} />
+      <NextStep bands={byBand(attempt.review)} advise={!without} />
       <Explanations review={attempt.review} />
       {end && <div className="border-t border-line pt-8">{end}</div>}
     </main>

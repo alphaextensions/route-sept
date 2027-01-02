@@ -143,9 +143,9 @@ test("the level chart appears from the second result on", async ({ page }) => {
   await expect(page.locator("figure [title]")).toHaveCount(2);
 });
 
-test("the lowest and the highest result name their level in words", async ({ page }) => {
+test("the lowest and the highest result name their level in words, and a blank one says that there is none", async ({ page }) => {
   await signIn(page, newEmail());
-  for (const [outcome, count, level] of [["blank", 0, "Below NCLC 4"], ["right", 12, "NCLC 10 or higher"]] as const) {
+  for (const [outcome, count, level] of [["blank", 0, "Too few answers for a level"], ["wrong", 0, "Below NCLC 4"], ["right", 12, "NCLC 10 or higher"]] as const) {
     const { id } = (await finishByApi(page, all(outcome))).result;
     await page.goto(`/results/${id}`);
     await expect(page.getByRole("heading", { name: `${count} of 12` })).toBeVisible();
@@ -203,7 +203,7 @@ test("/progress lists finished tests newest first, and is friendly when there ar
     await expect(tests(page).nth(i).getByRole("link")).toHaveAttribute("href", `/results/${id}`);
   }
   await expect(tests(page).first()).toContainText("NCLC 10 or higher");
-  await expect(tests(page).last()).toContainText("Below NCLC 4");
+  await expect(tests(page).last()).toContainText("Too few answers for a level");
   for (const text of ["estimate", "Harder questions count for more", "a repeat will look better than your real level"]) {
     await expect(page.getByRole("main")).toContainText(text);
   }

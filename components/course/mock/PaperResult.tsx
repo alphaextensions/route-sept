@@ -44,6 +44,8 @@ export function PaperResult(props: PartProps & {
   const { paper, answers, result, best, modules, level, run, elsewhere, recordings, restarting, restartNotice, onRestart } = props;
   const { steps, skill } = paper;
   const marked = result.marked > 0;
+  /** It says nothing about listening, so it sends the learner to no module of it. */
+  const assisted = level?.kind === "with-text";
   const empty = steps.filter(({ id }) => !answers[id]).length;
   const tasks = steps.filter(({ id }) => answers[id]?.right).length;
   return (
@@ -59,7 +61,7 @@ export function PaperResult(props: PartProps & {
           <>
             <Level range={level} />
             <ul className="grid gap-3 text-lg">
-              {byThird(steps, answers, modules).map(({ name, first, last, right, total, most, next }) => (
+              {byThird(steps, answers, assisted ? [] : modules).map(({ name, first, last, right, total, most, next }) => (
                 <li key={name}>
                   {name}, questions {first} to {last}:{" "}
                   <strong>
@@ -74,9 +76,9 @@ export function PaperResult(props: PartProps & {
                         </Link>
                         .
                       </>
-                    ) : !most ? (
+                    ) : !most || (assisted && right < total) ? (
                       "Read why the wrong ones were wrong, below."
-                    ) : (
+                    ) : assisted ? null : (
                       right < total ? "Most were right, so nothing to go over here. Read why the others were wrong." : "All were right, so nothing to go over here."
                     )}
                   </span>
@@ -143,6 +145,14 @@ export function PaperResult(props: PartProps & {
 /** Always a range, and always said to be an estimate. */
 function Level({ range }: { range: LevelRange | null }) {
   if (!range) return <p className="note">Your estimated level shows here once your answers are saved.</p>;
+  if (range.kind === "with-text") {
+    return (
+      <div className="note grid gap-1">
+        <p className="text-xl font-bold">Practice with text</p>
+        <p>{rangeText(range)}</p>
+      </div>
+    );
+  }
   if (range.kind === "too-few") return <p className="note">{rangeText(range)}</p>;
   return (
     <div className="note grid gap-1">

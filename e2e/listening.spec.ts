@@ -83,7 +83,9 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 900 
       await page.route("**/audio/*", (route) => route.abort());
       await startTest(page);
       await playButton(page).click();
-      await expect(page.getByText("The recording wouldn’t play. Read the transcript instead.")).toBeVisible();
+      const message = page.getByText("The recording wouldn’t play. Read the transcript instead.");
+      await expect(message).toBeFocused();
+      await expect(message).toContainText("An answer from the text counts in your score, but not towards a listening level. This test then gives no listening level.");
       await expect(page.getByText("Bonjour monsieur, vous désirez ?")).toBeVisible();
       await expect(options(page)).toHaveCount(4);
       await options(page).first().check();
@@ -557,6 +559,7 @@ test.describe("on a phone", () => {
     await playButton(page).click();
     await expect(page.getByText("Loading…")).toBeVisible();
     await page.clock.runFor(8_000);
+    await expect(page.getByText("If you read the transcript, this test gives no listening level.")).toBeVisible();
     await page.getByRole("button", { name: "Read the transcript instead" }).click();
     await expect(page.getByText("Bonjour monsieur, vous désirez ?")).toBeVisible();
     await expect(options(page)).toHaveCount(4);

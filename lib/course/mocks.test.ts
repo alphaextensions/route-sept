@@ -38,6 +38,14 @@ test("a paper that was started again keeps its best result, but its page is a st
   expect(mockRows([mock], new Map([["x01-listening", done({})]]))[0].papers[0].hasResult).toBe(true);
 });
 
+test("a best result with recordings read as text says so", () => {
+  const standing = (changes: Partial<Progress>) => paperStanding(mockRows([mock], new Map([["x01-listening", done(changes)]]))[0].papers[0]);
+  expect(standing({ runFirstRight: 24, asText: ["q1", "q2"] })).toBe("Done: 24 of 39 right, practice with text");
+  expect(standing({ runFirstRight: 24, asText: [] })).toBe("Done: 24 of 39 right");
+  // An earlier sitting was better.
+  expect(standing({ asText: ["q1"] })).toBe("Done: 24 of 39 right");
+});
+
 test("each third points to a module of its skill, by the place in the course, and to none once most of it is right", () => {
   const modules = [["m01", "exam"], ["m05", "reading"], ["m03", "listening"], ["m07", "reading"], ["m02", "reading"]].map(([id, skill]) => ({ id, skill, title: `T ${id}` })) as Module[];
   const reading = skillModules(modules, "reading");

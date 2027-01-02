@@ -149,7 +149,7 @@ export function AudioPlayer({
       </div>
       {slow && (
         <div className="col-span-2 flex flex-wrap items-center gap-x-4 gap-y-2">
-          <p>The recording is slow to load.</p>
+          <p>The recording is slow to load. If you read the transcript, this test gives no listening level.</p>
           <button type="button" onClick={fail} className="btn btn-quiet">
             Read the transcript instead
           </button>

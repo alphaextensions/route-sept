@@ -13,6 +13,7 @@ import { isMarked, isTask } from "@/content/course/steps";
 import { minutesText } from "@/lib/course/time";
 import { isLongEnough } from "@/lib/exam/words";
 import { withExtra } from "@/lib/exam/extra-time";
+import { withText } from "@/lib/exam/level-range-text";
 import { createCourseApi } from "../api";
 import { createLessonSession } from "../lesson-session";
 import { isLost, emptyOutbox, workKey } from "../outbox";
@@ -65,12 +66,12 @@ export function PaperPlayer({ userId, seed, paper, saved, texts, extra, modules,
 
   function end(timeUp: boolean) {
     if (state.done) return;
-    const { choices } = sitting.getState()!;
+    const { choices, asText } = sitting.getState()!;
     sitting.end(timeUp);
     const written = (step: string) => ((readObject(storage, workKey(id, step)) as { text?: string }).text ?? texts[step]?.text ?? "").trim();
     // As in the lessons, a text is done when it is as long as the task asks for at least.
     const texted = steps.flatMap((step) => (step.type === "write" ? [[step.id, isLongEnough(written(step.id), step) ? 0 : 1]] : []));
-    session.finish(answersOf(steps, skill === "writing" ? Object.fromEntries(texted) : choices));
+    session.finish(answersOf(steps, skill === "writing" ? Object.fromEntries(texted) : choices), asText);
   }
   const checkTime = useEffectEvent(() => {
     if (phase === "paper" && sitting.isOver()) end(true);
@@ -95,7 +96,8 @@ export function PaperPlayer({ userId, seed, paper, saved, texts, extra, modules,
   // The server works the level out, so once it has the answers of a paper that ended here, the page is asked for again.
   const router = useRouter();
   const withRange = skill === "listening" || skill === "reading";
-  const needsLevel = withRange && state.started && state.done && !state.unsaved && level?.run !== state.run;
+  const assisted = skill === "listening" ? withText(state.asText.length, steps.length) : null;
+  const needsLevel = withRange && !assisted && state.started && state.done && !state.unsaved && level?.run !== state.run;
   useEffect(() => {
     if (needsLevel) router.refresh();
   }, [needsLevel, router]);
@@ -212,7 +214,7 @@ export function PaperPlayer({ userId, seed, paper, saved, texts, extra, modules,
             <PaperResult
               {...props}
               modules={modules}
-              level={level?.run === state.run ? level.range : null}
+              level={assisted ?? (level?.run === state.run ? level.range : null)}
               answers={state.answers}
               result={state.result}
               best={state.best}

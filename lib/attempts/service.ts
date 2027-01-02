@@ -4,6 +4,7 @@ import { getExtraTime } from "@/lib/account/service";
 import { refuseIfLevelPart, refuseUnlessLevelPart } from "@/lib/checks/service";
 import { content, getItem } from "@/lib/content";
 import { deal } from "@/lib/exam/deal";
+import { noLevel, scoreOf } from "@/lib/exam/evidence";
 import { estimateShort } from "@/lib/exam/score";
 import { extraOf, withExtra } from "@/lib/exam/extra-time";
 import { durationSeconds, itemIds } from "@/lib/exam/sets";
@@ -30,6 +31,7 @@ export type Row = {
   item_ids: string[];
   option_order: Record<string, number[]>;
   heard: string[];
+  read_as_text: string[];
   current_index: number;
   started_at: string;
   deadline_at: string;
@@ -39,7 +41,7 @@ export type Row = {
   responses: { item_id: string; choice: number | null; correct: boolean; rev: number }[];
 };
 const COLUMNS =
-  "id, paper, set_kind, item_ids, option_order, heard, current_index, started_at, deadline_at, finished_at, points, nclc, responses(item_id, choice, correct, rev)";
+  "id, paper, set_kind, item_ids, option_order, heard, read_as_text, current_index, started_at, deadline_at, finished_at, points, nclc, responses(item_id, choice, correct, rev)";
 
 async function load(userId: string, id: string): Promise<Row | null> {
   if (!z.uuid().safeParse(id).success) return null;
@@ -119,20 +121,21 @@ export function toView(row: Row, now: Date): AttemptView {
   };
 }
 
-type FinishedRow = Pick<Row, "id" | "paper" | "set_kind" | "item_ids" | "finished_at" | "points" | "nclc"> & {
-  responses: { correct: boolean }[];
+type FinishedRow = Pick<Row, "id" | "paper" | "set_kind" | "item_ids" | "read_as_text" | "finished_at" | "points" | "nclc"> & {
+  responses: { choice: number | null; correct: boolean }[];
 };
-function toSummary(row: FinishedRow): Omit<AttemptResult, "review" | "extraTime"> {
+function toSummary(row: FinishedRow): AttemptSummary {
+  const score = scoreOf(row);
   return {
+    ...score,
     status: "finished",
     id: row.id,
     paper: row.paper,
     setKind: row.set_kind,
     finishedAt: new Date(row.finished_at!).toISOString(),
-    correct: row.responses.filter(({ correct }) => correct).length,
-    total: row.item_ids.length,
     points: row.points,
-    nclc: row.nclc,
+    // Also here, because attempts finished before this rule have one stored all the same.
+    nclc: noLevel(score) ? null : row.nclc,
   };
 }
 
@@ -153,6 +156,7 @@ export function toResult(row: Row): AttemptResult {
       right: row.option_order[id].indexOf(0),
       why: itemOf(row, id).why,
       script: scriptOf(row, id),
+      asText: row.read_as_text.includes(id),
     })),
   };
 }
@@ -233,40 +237,56 @@ export async function saveAnswers(
   );
 }
 
-/** Marks a recording as played. When it failed to play, returns its transcript instead. */
+/** Marks a recording as played. When it failed to play, returns its transcript instead, and only after that is recorded. */
 export async function markHeard(userId: string, id: string, itemId: string, failed: boolean): Promise<{ script?: string }> {
   const row = await loadOrThrow(userId, id);
   if (!row.item_ids.includes(itemId)) throw new AttemptError("INVALID");
-  refuseUnlessOk(await call("mark_heard", { p_user: userId, p_attempt: id, p_item: itemId }));
+  refuseUnlessOk(await call("mark_heard", { p_user: userId, p_attempt: id, p_item: itemId, p_failed: failed }));
   if (!failed) return {};
   console.warn("Recording failed to play:", row.id, itemId);
   return { script: scriptOf(row, itemId) };
 }
 
-/** Safe to repeat: once finished, every call returns the first result. */
+/**
+ * Safe to repeat: once finished, every call returns the first result. `readAsText`: the recordings that failed on the
+ * device, as their own reports may not have come through. It only adds to what is recorded, and leaving one out removes nothing.
+ */
 export async function finishAttempt(
   userId: string,
   id: string,
   answers: AnswerInput[],
   now = new Date(),
+  readAsText: string[] = [],
 ): Promise<AttemptResult> {
   const row = await loadOrThrow(userId, id);
   if (row.finished_at) return toResult(row);
 
+  if (readAsText.some((itemId) => !row.item_ids.includes(itemId))) throw new AttemptError("INVALID");
   const lastAnswers = toStore(row, answers, now);
+  for (const itemId of new Set(readAsText)) {
+    if (row.read_as_text.includes(itemId)) continue;
+    const outcome = await call("mark_heard", { p_user: userId, p_attempt: id, p_item: itemId, p_failed: true });
+    // Another request finished it meanwhile: below, that result is returned.
+    if (outcome === "finished") break;
+    refuseUnlessOk(outcome);
+  }
   // The score is worked out here but the answers are merged there, so the database closes the
   // attempt only when the score belongs to exactly what it holds. If not, score that and ask again.
   // More than two rounds are needed only when other requests change answers in between.
   let choices = choicesOf(row);
+  const asText = new Set([...row.read_as_text, ...readAsText]).size;
   for (let round = 0; round < 10; round++) {
     const marked = row.item_ids.map((itemId) => ({ level: itemOf(row, itemId).level, correct: choices[itemId] === 0 }));
+    const evidence = { answered: Object.keys(choices).length, total: row.item_ids.length, asText };
+    // A learner may read their own row, so a level that isn't given isn't stored. Six questions are always too few for one.
+    const nclc = row.set_kind === "level" || noLevel(evidence) ? null : estimateShort(marked);
     const outcome: { closed: true } | { closed: false; choices: Choices } | null = await call("finish_attempt", {
       p_user: userId,
       p_attempt: id,
       p_answers: lastAnswers,
       p_now: now.toISOString(),
       p_scored: choices,
-      p_nclc: row.set_kind === "level" ? null : estimateShort(marked), // six questions are too few
+      p_nclc: nclc,
     });
     if (!outcome) throw new AttemptError("NOT_FOUND");
     if (outcome.closed) return toResult(await loadOrThrow(userId, id));
@@ -280,17 +300,16 @@ export async function listResults(userId: string, page = 1): Promise<{ results: 
   const from = (page - 1) * RESULTS_PER_PAGE;
   const { data, error } = await createAdminClient()
     .from("attempts")
-    .select("id, paper, set_kind, item_ids, finished_at, points, nclc, responses(correct)")
+    .select("id, paper, set_kind, item_ids, read_as_text, finished_at, points, nclc, responses(choice, correct)")
     .eq("user_id", userId)
     .neq("set_kind", "level")
     .not("finished_at", "is", null)
     .order("finished_at", { ascending: false })
     .order("id") // so that two of the same moment keep their places from page to page
     .range(from, from + RESULTS_PER_PAGE) // one too many, to know whether there are more
-    .overrideTypes<(FinishedRow & { nclc: number })[], { merge: false }>();
+    .overrideTypes<FinishedRow[], { merge: false }>();
   if (error) throw databaseFault(error);
-  const results = data.slice(0, RESULTS_PER_PAGE).map((row) => ({ ...toSummary(row), nclc: row.nclc }));
-  return { results, more: data.length > RESULTS_PER_PAGE };
+  return { results: data.slice(0, RESULTS_PER_PAGE).map(toSummary), more: data.length > RESULTS_PER_PAGE };
 }
 
 /** Closes an attempt with the saved answers. It is dated by its deadline, because that is when the test ended. */

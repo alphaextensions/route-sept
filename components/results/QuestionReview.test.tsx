@@ -13,6 +13,7 @@ const item: Reviewed = {
   right: 0,
   why: "It says « ferme lundi ».",
   script: "",
+  asText: false,
 };
 const html = (changes: Partial<Reviewed> = {}) => renderToStaticMarkup(<QuestionReview number={1} item={{ ...item, ...changes }} />);
 

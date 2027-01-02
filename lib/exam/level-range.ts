@@ -1,5 +1,5 @@
 import { content } from "@/lib/content";
-import type { LevelRange } from "./level-range-text";
+import { withText, type LevelRange } from "./level-range-text";
 import { nclcFor } from "./score";
 import type { Level } from "./types";
 
@@ -18,9 +18,13 @@ const MARGIN = 0.95;
  *
  * Nobody has measured these questions, so the level that the points would give is the top of the range and the one below it the bottom.
  * At the ends the range is open.
+ *
+ * `asText`: how many recordings of a listening paper were read as text. With even one there is no level.
  */
-export function levelRange(skill: "listening" | "reading", answers: (boolean | null)[]): LevelRange {
+export function levelRange(skill: "listening" | "reading", answers: (boolean | null)[], asText = 0): LevelRange {
   const questions = answers.length;
+  const assisted = skill === "listening" && withText(asText, questions);
+  if (assisted) return assisted;
   const answered = answers.filter((right) => right !== null).length;
   if (!answered || answered * 2 < questions) return { kind: "too-few", answered, questions };
   const size = Math.ceil(questions / 3);

@@ -2,8 +2,9 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { LocalDate } from "@/components/LocalDate";
 import type { Check } from "@/lib/checks/types";
+import { noLevel } from "@/lib/exam/evidence";
+import { ESTIMATE } from "@/lib/exam/level-range-text";
 import { bandText, roughBand } from "@/lib/exam/rough-level";
-import { itemIds } from "@/lib/exam/sets";
 import { formatDate } from "@/lib/format-date";
 import { partNames, partPath } from "./parts";
 import { tipsForSpeaking, tipsForWriting, type TaskLimits } from "./tip-text";
@@ -33,7 +34,7 @@ const TipsIn = ({ tips }: { tips: ReactNode[] }) => (
   </>
 );
 
-/** A finished initial test: a rough level for listening and reading, and tips for writing and speaking. */
+/** A finished initial test: a rough level for listening and reading where the answers allow one, and tips for writing and speaking. */
 export function CheckSummary({
   check,
   task,
@@ -57,19 +58,21 @@ export function CheckSummary({
       </p>
       <p className="mt-4 mb-6 text-lg">
         The goal is <strong className="text-maple">NCLC 7</strong> in each skill. Six questions give only a rough idea of your
-        level, not an official score.
+        level. {ESTIMATE}
       </p>
       <ul>
-        {([["listening", "L"], ["reading", "R"]] as const).map(([part, paper]) => {
-          const { attemptId, right } = check[part];
+        {(["listening", "reading"] as const).map((part) => {
+          const score = check.scores[part]!;
+          const without = noLevel(score);
           return (
             <Row
               key={part}
               name={partNames[part]}
-              result={`Rough level: ${bandText[roughBand(right!)]}`}
-              link={{ href: `/results/${attemptId}`, text: `See the ${part} explanations` }}
+              result={without ? without.label : `Rough level: ${bandText[roughBand(score.correct)]}`}
+              link={{ href: `/results/${check[part].attemptId}`, text: `See the ${part} explanations` }}
             >
-              <p className="text-muted">{right} of {itemIds(paper, "level").length} right</p>
+              <p className="text-muted">{score.correct} of {score.total} right</p>
+              {without?.reasons.map((reason) => <p key={reason}>{reason}</p>)}
             </Row>
           );
         })}

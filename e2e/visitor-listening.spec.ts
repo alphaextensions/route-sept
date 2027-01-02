@@ -39,7 +39,7 @@ test("a visitor takes the listening test without an account and sees the result,
   }
   await expect(page.getByRole("heading", { name: "11 of 12" })).toBeFocused();
   await expect(page).toHaveURL("/practice/listening");
-  await expect(page.getByRole("main")).toContainText("This is an estimate, not an official score.");
+  await expect(page.getByRole("main")).toContainText("An estimate, not an official result.");
   await expect(page.getByText("This result is not saved.")).toHaveText(
     "This result is not saved. Create a free account to save your next results and take the initial test across four skills.",
   );
@@ -61,6 +61,7 @@ test("without an account, a recording that fails shows its text, a lost connecti
   await page.getByRole("button", { name: "Start the test" }).click();
   await playButton(page).click();
   await expect(page.getByText("Bonjour monsieur, vous désirez ?")).toBeVisible();
+  await expect(page.getByText("This test then gives no listening level")).toBeVisible();
   await options(page).first().check();
   await context.setOffline(true);
   await page.clock.fastForward("11:00");
@@ -69,6 +70,11 @@ test("without an account, a recording that fails shows its text, a lost connecti
   await context.setOffline(false);
   await expect(page.getByText("Time is up.")).toBeVisible();
   await expect(page.getByRole("heading", { name: /^Your result: [01] of 12$/ })).toBeFocused();
+  await expect(page.getByText("Practice with text", { exact: true })).toBeVisible();
+  await expect(page.getByRole("main")).toContainText("1 of the 12 recordings didn’t play, so you got its text instead.");
+  await expect(page.getByRole("main")).toContainText("You answered 1 of 12 questions.");
+  await expect(page.getByRole("main")).not.toContainText(/NCLC|Work on this next/);
+  await checkAccessibility(page, "a visitor's result without a level");
 });
 
 test("a visitor can't reach a saved test or result", async ({ page }) => {

@@ -13,6 +13,7 @@ import { staffTitle } from "@/lib/admin/title";
 import { course } from "@/lib/course/content";
 import { courseOverview, type ModuleRow } from "@/lib/course/overview";
 import { getProgress } from "@/lib/course/progress";
+import { noLevel, type Score } from "@/lib/exam/evidence";
 import { bandText, roughBand } from "@/lib/exam/rough-level";
 import { formatDay } from "@/lib/format-date";
 import { endPremium, givePremium } from "../../actions";
@@ -24,6 +25,11 @@ function accessState({ startsAt, expiresAt, revokedAt }: LearnerDetail["access"]
   if (revokedAt) return <>ended by staff on <When day iso={revokedAt} /></>;
   if (Date.parse(expiresAt) <= now) return "ran out";
   return Date.parse(startsAt) > now ? "not begun yet" : "open now";
+}
+
+/** "3 of 6, 4 answered: About NCLC 5 to 6". */
+function scoreText(score: Score): string {
+  return `${score.correct} of ${score.total}, ${score.answered} answered: ${noLevel(score)?.label ?? bandText[roughBand(score.correct)]}`;
 }
 
 function checkpointText({ lessons }: ModuleRow): string {
@@ -66,10 +72,10 @@ export default async function LearnerPage({ params }: PageProps<"/admin/learners
               <>
                 <When day iso={initialTest.finishedAt} />
                 <span className="block font-normal">
-                  Listening {initialTest.listening} of {initialTest.outOf}: {bandText[roughBand(initialTest.listening)]}
+                  Listening {scoreText(initialTest.listening)}
                 </span>
                 <span className="block font-normal">
-                  Reading {initialTest.reading} of {initialTest.outOf}: {bandText[roughBand(initialTest.reading)]}
+                  Reading {scoreText(initialTest.reading)}
                 </span>
               </>
             ) : (
