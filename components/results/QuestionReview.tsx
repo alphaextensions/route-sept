@@ -38,7 +38,7 @@ export function QuestionReview({ number, item }: { number: number; item: Reviewe
       </summary>
       <div className="grid gap-4 pt-1 pb-6">
         {item.chosen === null && <p>You left this question blank.</p>}
-        {item.asText && <p>You had the text of this one, not the recording.</p>}
+        {item.asText && <p>This recording didn’t play, so you got its text.</p>}
         <ul className="grid gap-2">
           {item.options.map((option, position) => {
             const right = position === item.right;

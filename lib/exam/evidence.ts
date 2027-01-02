@@ -28,7 +28,7 @@ export function noLevel({ answered, total, asText }: Evidence): { label: string;
   return {
     label: asText ? "Practice with text" : "Too few answers for a level",
     reasons: [
-      ...(asText ? [`You had the text of ${asText} of ${total} recordings. What you read can’t show your listening level, so we give none.`] : []),
+      ...(asText ? [`${asText} of the ${total} recordings didn’t play, so you got ${asText === 1 ? "its" : "their"} text instead. Answers from a text can’t show a listening level, so this result gives none.`] : []),
       ...(tooFew ? [rangeText({ kind: "too-few", answered, questions: total })] : []),
     ],
   };

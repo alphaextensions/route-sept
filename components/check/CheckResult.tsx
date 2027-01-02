@@ -1,9 +1,22 @@
 import Link from "next/link";
 import { withFrench } from "@/components/French";
 import type { Check } from "@/lib/checks/types";
+import { noLevel } from "@/lib/exam/evidence";
 import { focusSkill, modulesFor, modulesText, type ModuleOutline } from "@/lib/course/focus";
 import { CheckSummary } from "./CheckSummary";
 import { tipsForWriting, type TaskLimits } from "./tip-text";
+
+/** What could give a level another time, when a part has none now. */
+function HowToGetLevels({ scores }: Pick<Check, "scores">) {
+  const [listening, reading] = [scores.listening!, scores.reading!];
+  const tooFew = [listening, reading].some((score) => noLevel({ ...score, asText: 0 }));
+  return (
+    <>
+      {listening.asText > 0 && <p>If the recordings play next time, taking the initial test again can show a listening level.</p>}
+      {tooFew && <p>For a level in both, answer at least half of the questions in each part next time.</p>}
+    </>
+  );
+}
 
 /** Where to begin: the first module for everyone, then the lower of listening and reading. */
 function NextStep({ check, task, modules }: { check: Check; task: TaskLimits; modules: ModuleOutline[] }) {
@@ -50,7 +63,7 @@ function NextStep({ check, task, modules }: { check: Check; task: TaskLimits; mo
           {skill === "reading" ? "." : ": 12 questions, then an estimate of your level."}
         </p>
       ) : (
-        <p>To get a level, take the initial test again: answer at least half of the questions in each part, and hear every recording.</p>
+        <HowToGetLevels scores={check.scores} />
       )}
     </section>
   );

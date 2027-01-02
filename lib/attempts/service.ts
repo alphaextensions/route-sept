@@ -134,7 +134,7 @@ function toSummary(row: FinishedRow): AttemptSummary {
     setKind: row.set_kind,
     finishedAt: new Date(row.finished_at!).toISOString(),
     points: row.points,
-    // The stored one was worked out from the right answers alone.
+    // Also here, because attempts finished before this rule have one stored all the same.
     nclc: noLevel(score) ? null : row.nclc,
   };
 }
@@ -274,15 +274,19 @@ export async function finishAttempt(
   // attempt only when the score belongs to exactly what it holds. If not, score that and ask again.
   // More than two rounds are needed only when other requests change answers in between.
   let choices = choicesOf(row);
+  const asText = new Set([...row.read_as_text, ...readAsText]).size;
   for (let round = 0; round < 10; round++) {
     const marked = row.item_ids.map((itemId) => ({ level: itemOf(row, itemId).level, correct: choices[itemId] === 0 }));
+    const evidence = { answered: Object.keys(choices).length, total: row.item_ids.length, asText };
+    // A learner may read their own row, so a level that isn't given isn't stored. Six questions are always too few for one.
+    const nclc = row.set_kind === "level" || noLevel(evidence) ? null : estimateShort(marked);
     const outcome: { closed: true } | { closed: false; choices: Choices } | null = await call("finish_attempt", {
       p_user: userId,
       p_attempt: id,
       p_answers: lastAnswers,
       p_now: now.toISOString(),
       p_scored: choices,
-      p_nclc: row.set_kind === "level" ? null : estimateShort(marked), // six questions are too few
+      p_nclc: nclc,
     });
     if (!outcome) throw new AttemptError("NOT_FOUND");
     if (outcome.closed) return toResult(await loadOrThrow(userId, id));

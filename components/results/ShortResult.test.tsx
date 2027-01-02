@@ -46,8 +46,8 @@ test.each([1, 12])("%i recordings read as text: practice with text, no level, an
   const html = shown(12, true, ids);
   expect(html).toContain("12 of 12");
   expect(html).toContain("Practice with text");
-  expect(html).toContain(`You had the text of ${ids.length} of 12 recordings.`);
-  expect(html.match(/You had the text of this one, not the recording\./g)).toHaveLength(ids.length);
+  expect(html).toContain(`${ids.length} of the 12 recordings didn’t play`);
+  expect(html.match(/This recording didn’t play, so you got its text\./g)).toHaveLength(ids.length);
   expect(html).not.toMatch(/NCLC|class="dial/);
   expect(html).not.toMatch(ADVICE);
 });

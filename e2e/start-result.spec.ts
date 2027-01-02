@@ -71,6 +71,8 @@ test("a part read as text or left blank shows its score without a level, and no 
   await page.getByRole("button", { name: "Start listening" }).click();
   await page.getByRole("button", { name: "Play the recording" }).click();
   await expect(page.getByText("Read the transcript instead.")).toBeVisible();
+  await expect(page.getByText("This test then gives no listening level")).toBeVisible();
+  await checkAccessibility(page, "a recording that failed");
   // The finish names no failed recording: the server knows by itself whose text it gave.
   await finishCheck(page, { listening: 6, reading: 0 });
   const expectResult = async (page: Page) => {
@@ -82,7 +84,7 @@ test("a part read as text or left blank shows its score without a level, and no 
     await expect(next(page)).toContainText("This test can’t say which of listening and reading to work on first.");
     await page.goto(`/results/${id}`);
     await expect(page.getByText("Practice with text", { exact: true })).toBeVisible();
-    await expect(main(page)).toContainText("You had the text of 1 of 6 recordings.");
+    await expect(main(page)).toContainText("1 of the 6 recordings didn’t play, so you got its text instead.");
     await expect(main(page)).not.toContainText("NCLC");
   };
   await expectResult(page);

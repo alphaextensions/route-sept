@@ -13,10 +13,10 @@ test.each([
   });
 });
 
-test.each([1, 12])("%i recordings read as text leave no level, however much was answered", (asText) => {
+test.each([[1, "1 of the 12 recordings didn’t play, so you got its text"], [12, "12 of the 12 recordings didn’t play, so you got their text"]])("%i recordings read as text leave no level, however much was answered", (asText, what) => {
   expect(noLevel({ total: 12, answered: 12, asText })).toEqual({
     label: "Practice with text",
-    reasons: [`You had the text of ${asText} of 12 recordings. What you read can’t show your listening level, so we give none.`],
+    reasons: [`${what} instead. Answers from a text can’t show a listening level, so this result gives none.`],
   });
 });
 

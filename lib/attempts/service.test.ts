@@ -385,6 +385,7 @@ test.each([[0, null], [5, null], [6, 5], [12, 10]] as const)("with %i of 12 answ
   const result = await finishAttempt(a, id, (await answersTo(id, true)).slice(0, answered), at(60));
   expect(result).toMatchObject({ correct: answered, answered, total: 12, nclc });
   expect((await listResults(a)).results).toMatchObject([{ id, correct: answered, answered, nclc }]);
+  expect((await stored(id)).nclc).toBe(nclc);
 });
 
 test("all wrong gives the lowest level, all blank none", async () => {
@@ -404,6 +405,38 @@ test("a recording whose text was handed out leaves no level, whatever is reporte
   expect(result.review.filter(({ asText }) => asText).map((item) => item.id)).toEqual(["l2"]);
   expect(await getAttempt(a, id)).toEqual(result);
   expect((await listResults(a)).results).toMatchObject([{ id, asText: 1, nclc: null }]);
+  expect((await stored(id)).nclc).toBeNull();
+});
+
+test("a level that isn't given isn't stored either, however late the test is scored", async () => {
+  const [waiting, old] = [await start(), await start()];
+  for (const { id } of [waiting, old]) await saveAnswers(a, id, (await answersTo(id, true)).slice(0, 2), 2, at(20));
+  await scoreExpired(a, waiting.id, at(DEADLINE + 1));
+  expect(await settleUnfinished(a, at(DEADLINE + DAY + 1))).toEqual([]);
+  const heard = await start();
+  await saveAnswers(a, heard.id, await answersTo(heard.id, true), 11, at(20));
+  await markHeard(a, heard.id, "l1", true);
+  await scoreExpired(a, heard.id, at(DEADLINE + 1));
+  for (const { id } of [waiting, old, heard]) {
+    const { finished_at, nclc } = await stored(id);
+    expect(finished_at).not.toBeNull();
+    expect(nclc).toBeNull();
+  }
+});
+
+test("a text handed out after the level was worked out still leaves none", async () => {
+  const { id } = await start();
+  await markHeard(a, id, "l1", true);
+  await db.rpc("finish_attempt", { p_user: a, p_attempt: id, p_answers: [], p_now: at(60).toISOString(), p_scored: {}, p_nclc: 10 }).throwOnError();
+  expect(await stored(id)).toMatchObject({ finished_at: expect.any(String), nclc: null });
+});
+
+test("a row from before, with a level that isn't given any more, is shown without it", async () => {
+  const { id } = await start();
+  await finishAttempt(a, id, [], at(60));
+  await db.from("attempts").update({ nclc: 3 }).eq("id", id).throwOnError();
+  expect(await getAttempt(a, id)).toMatchObject({ nclc: null });
+  expect((await listResults(a)).results).toMatchObject([{ id, nclc: null }]);
 });
 
 test("failures that come only with the finish count, once each, and not for a question of another test", async () => {

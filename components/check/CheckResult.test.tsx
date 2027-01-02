@@ -27,6 +27,8 @@ test.each([0, 2])("%i of 6 answered: the score and the count show, but no level 
   expect(text).toContain("Rough level: About NCLC 7 or above");
   expect(text).not.toMatch(/was the lower|came out level|closer look at your listening/);
   expect(text).toContain("This test can’t say which");
+  expect(text).toContain("For a level in both, answer at least half of the questions in each part next time.");
+  expect(text).not.toContain("recordings play");
 });
 
 test.each([[1, 3, "Below NCLC 5"], [0, 6, "Below NCLC 5"], [6, 6, "About NCLC 7 or above"]])("%i right of %i answered: %s", (correct, answered, level) => {
@@ -39,7 +41,9 @@ test.each([[1, 3, "Below NCLC 5"], [0, 6, "Below NCLC 5"], [6, 6, "About NCLC 7 
 test.each([1, 6])("%i recordings read as text: practice with text, no listening level or advice", (asText) => {
   const text = page(score(6, 6, asText), score(4, 6));
   expect(text).toContain("Listening|Practice with text|6 of 6 right|");
-  expect(text).toContain(`You had the text of ${asText} of 6 recordings.`);
+  expect(text).toContain(`${asText} of the 6 recordings didn’t play`);
+  expect(text).toContain("If the recordings play next time, taking the initial test again can show a listening level.");
+  expect(text).not.toMatch(/hear every recording|answer at least half/);
   expect(text).toContain("Rough level: About NCLC 5 to 6");
   expect(text).not.toMatch(/was the lower|closer look at your listening/);
 });
