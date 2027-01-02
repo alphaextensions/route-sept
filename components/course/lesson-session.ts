@@ -17,6 +17,8 @@ export type LessonState = {
   step: number;
   run: number;
   answers: Answers;
+  /** In a listening paper: the questions whose recording was read as text in this run. */
+  asText: string[];
   /** Typed steps where the learner had one free try to correct the accents, in this run. Kept on this device only. */
   slips: string[];
   /** Every step of this run was passed. */
@@ -57,6 +59,7 @@ export function mergeAnswers(one: Answers, two: Answers): Answers {
 const adds = (base: StepInput, extra: StepInput) =>
   extra.step > base.step ||
   (extra.done && !base.done) ||
+  !!extra.asText?.some((id) => !base.asText?.includes(id)) ||
   Object.entries(extra.answers).some(([id, answer]) => {
     const kept = better(base.answers[id], answer);
     return kept.right !== base.answers[id]?.right || kept.tries !== base.answers[id].tries;
@@ -66,6 +69,7 @@ const merge = (one: StepInput, two: StepInput): StepInput => ({
   step: Math.max(one.step, two.step),
   answers: mergeAnswers(one.answers, two.answers),
   done: one.done || two.done,
+  ...((one.asText || two.asText) && { asText: [...new Set([...(one.asText ?? []), ...(two.asText ?? [])])] }),
 });
 
 const reasonOf = (error: unknown): Notice =>
@@ -101,7 +105,12 @@ export function createLessonSession({
   /** The server drops answers to other steps, so they would never count as sent. */
   const known = (answers: Answers): Answers =>
     Object.fromEntries([...markedIds, ...taskIds].filter((id) => Object.hasOwn(answers, id)).map((id) => [id, answers[id]]));
-  const inputOf = ({ run, step, answers, runMarked }: Progress): StepInput => ({ run, step, answers: known(answers), done: runMarked !== null });
+  /** Nothing at all when there are none, as in what was saved before this was noted. */
+  const knownTexts = (ids?: string[]): Pick<StepInput, "asText"> => {
+    const asText = Array.isArray(ids) ? ids.filter((id) => markedIds.includes(id)) : [];
+    return asText.length ? { asText } : {};
+  };
+  const inputOf = ({ run, step, answers, runMarked, asText }: Progress): StepInput => ({ run, step, answers: known(answers), done: runMarked !== null, ...knownTexts(asText) });
   const bestOf = ({ firstRight, marked }: Progress): Result | null => (firstRight !== null && marked !== null ? { firstRight, marked } : null);
 
   let current: StepInput = saved ? inputOf(saved) : { run: 1, step: 0, answers: {}, done: false };
@@ -115,7 +124,7 @@ export function createLessonSession({
   function view() {
     const result = rightFirstTime(markedIds, current.answers);
     const { run, step, answers, done } = current;
-    return { run, step, answers, slips, done, result, best: done ? betterResult(best, result) : best, unsaved };
+    return { run, step, answers, asText: current.asText ?? [], slips, done, result, best: done ? betterResult(best, result) : best, unsaved };
   }
   let state: LessonState = {
     ...view(), started: false, position: place(), notice: null, restarting: false, restartNotice: null, startedElsewhere: false,
@@ -128,9 +137,9 @@ export function createLessonSession({
 
   type Stored = StepInput & { unsaved: boolean; slips: string[] };
   function read(): Stored | null {
-    const { run, step, answers, done, unsaved, slips } = readObject(storage, key) as Partial<Stored>;
+    const { run, step, answers, done, asText, unsaved, slips } = readObject(storage, key) as Partial<Stored>;
     if (typeof run !== "number" || typeof step !== "number" || !answers) return null;
-    return { run, step, answers: known(answers), done: !!done, unsaved: !!unsaved, slips: Array.isArray(slips) ? slips : [] };
+    return { run, step, answers: known(answers), done: !!done, ...knownTexts(asText), unsaved: !!unsaved, slips: Array.isArray(slips) ? slips : [] };
   }
   const store = () => storage.setItem(key, JSON.stringify({ ...current, unsaved, slips }));
 
@@ -250,9 +259,9 @@ export function createLessonSession({
       if (!did && current.answers[stepId]) return;
       this.answer(stepId, did);
     },
-    /** Ends a paper of a mock exam: all its answers come at once, because nothing is marked before. */
-    finish(answers: Answers) {
-      change({ answers: known(answers), step: steps, done: true }, { position: steps });
+    /** Ends a paper of a mock exam: all its answers come at once, because nothing is marked before. `asText`: the recordings that were read. */
+    finish(answers: Answers, asText?: string[]) {
+      change({ answers: known(answers), ...knownTexts(asText), step: steps, done: true }, { position: steps });
     },
     /** The first time that only the accents of a typed answer are wrong: it isn't recorded, and can be corrected. */
     slip(stepId: string) {

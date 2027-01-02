@@ -9,6 +9,7 @@ import outline from "@/content/course/course.json";
 import { skillModules } from "@/lib/course/mocks";
 import { MockPage } from "./MockPage";
 import { PaperPlayer } from "./PaperPlayer";
+import { NO_VOICE } from "./words";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({}) }));
 
@@ -16,7 +17,7 @@ const INVENTED = "are invented for practice and are not real facts or rules";
 const NO_LEVEL = "not an exam score or an NCLC level";
 const papers = { listening: 35, reading: 60, writing: 60, speaking: 12 } as const;
 type Skill = keyof typeof papers;
-function page(skill: Skill, answers: Answers | null = null, extra: 25 | null = null, level: LevelRange | null = null) {
+function page(skill: Skill, answers: Answers | null = null, extra: 25 | null = null, level: LevelRange | null = null, asText?: string[]) {
   const id = `x01-${skill}`;
   const marked = skill === "listening" || skill === "reading" ? 39 : 0;
   const right = Object.values(answers ?? {}).filter(({ right }) => right).length;
@@ -25,7 +26,7 @@ function page(skill: Skill, answers: Answers | null = null, extra: 25 | null = n
     <PaperPlayer
       userId="u" seed="s" texts={{ w1: { text: "Salut Nora", rev: 1, writer: null } }} extra={extra} modules={skillModules(outline.modules as Module[], skill)} withReplies={{ number: 17, lesson: "m18-l2" }} level={level && { run: 1, range: level }}
       paper={{ id, mockId: "x01", skill, title: "Mock exam 1", minutes: papers[skill], steps: testPaper(id).steps }}
-      saved={answers && { run: 1, step: 39, answers, runFirstRight: result, runMarked: marked, firstRight: result, marked, doneAt: "2026-03-01T00:00:00Z" }}
+      saved={answers && { run: 1, step: 39, answers, asText, runFirstRight: result, runMarked: marked, firstRight: result, marked, doneAt: "2026-03-01T00:00:00Z" }}
     />,
   );
 }
@@ -154,4 +155,23 @@ test("the start of a speaking paper says that task 2 has no replies, unless it h
   expect(html).not.toContain("nobody here can know");
   expect(start([{ text: "Oui ?", seconds: 20 }, { text: "Non ?", seconds: 20 }])).not.toContain("nobody here can know");
   expect(page("speaking")).toMatch(/To practise with an examiner who replies, do <a[^>]*href="\/learn\/m18-l2"[^>]*>module 17<\/a>/);
+});
+
+test("a listening paper with recordings read as text shows its score as practice with text, and no level or module of listening", () => {
+  const right = Object.fromEntries(Array.from({ length: 30 }, (_, i) => [`q${i + 1}`, { right: i < 20, tries: 1 }]));
+  // The server can't give a level here, but even one from an old page isn't shown.
+  for (const level of [null, { kind: "range", low: 9, high: null }] as const) {
+    const html = page("listening", right, null, level, ["q3", "q39"]);
+    expect(html).toContain("20 of 39 right");
+    expect(html).toContain("Practice with text");
+    expect(html).toContain("you read 2 of 39 recordings as text");
+    expect(html).not.toMatch(/NCLC|Your estimated level|To work on this|nothing to go over/);
+    expect(html).toContain('href="/practice/weak-spots"');
+    expect(html.match(/<details/g)).toHaveLength(39);
+  }
+  expect(page("listening", right, null, { kind: "range", low: 5, high: 6 }, [])).toContain("About NCLC 5 to 6");
+});
+
+test("without a voice, the start of the listening paper says that it gives no level", () => {
+  expect(NO_VOICE.listening).toContain("gives no listening level");
 });

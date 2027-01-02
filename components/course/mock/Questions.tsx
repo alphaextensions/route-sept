@@ -52,6 +52,7 @@ function Listening({ paper, seed, sitting, run, onEnd, step }: QuestionsProps & 
     played: run.played.includes(step.id),
     onPlay: () => sitting.play(step.id),
     onGiveBack: () => sitting.giveBack(step.id),
+    onText: () => sitting.showText(step.id),
   });
   const { open } = playing;
   const [finishing, setFinishing] = useState(false);
@@ -62,6 +63,7 @@ function Listening({ paper, seed, sitting, run, onEnd, step }: QuestionsProps & 
     <>
       <Heading position={run.position} count={paper.steps.length} />
       <PlayOnce {...playing} />
+      {playing.failed && !open && <p className="text-muted">If you go on with the text, this paper counts as practice with text and gives no listening level.</p>}
       <AskedQuestion {...playing} />
       <Choices step={step} labelledBy="question" seed={seed} run={run} onChoose={(option) => sitting.choose(step.id, option)} />
       {open && (

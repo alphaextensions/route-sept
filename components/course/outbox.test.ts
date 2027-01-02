@@ -99,6 +99,13 @@ test("a text written offline and left there is sent from any page of the course"
   expect(outbox.getState()).toEqual({ unsent: false, items: [] });
 });
 
+test("a listening paper that ended offline is sent with what was read as text", async () => {
+  storage.setItem("lesson:x01-listening", JSON.stringify({ run: 1, step: 39, answers: ANSWERS, done: true, asText: ["q2"], unsaved: true, slips: [] }));
+  open();
+  await settle();
+  expect(saves).toEqual([["x01-listening", { run: 1, step: 39, answers: ANSWERS, done: true, asText: ["q2"] }]]);
+});
+
 test("still offline, it says so, and sends it when the connection returns", async () => {
   await writeOffline("Bonjour Clara");
   storage.setItem("lesson:m01-l1", JSON.stringify(unsentProgress));

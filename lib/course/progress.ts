@@ -6,7 +6,7 @@ import type { DraftInput } from "@/lib/checks/types";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { lessonOrThrow } from "./access";
 import { getPaper } from "./content";
-import { BEFORE, restartPaper } from "./weak-spots-store";
+import { AS_TEXT, isReserved, restartPaper, type AsText } from "./weak-spots-store";
 import { readVersionId } from "./versions";
 
 // The admin client skips row level security, so every query and function call names the user.
@@ -17,13 +17,15 @@ import { readVersionId } from "./versions";
  */
 export type Answers = Record<string, { right: boolean; tries: number }>;
 /** What a device knows about the run it is in. */
-export type StepInput = { run: number; step: number; answers: Answers; done: boolean };
+export type StepInput = { run: number; step: number; answers: Answers; done: boolean; /** As in `Progress`. */ asText?: string[] };
 export type Progress = {
   /** Goes up each time the learner starts the lesson again. `step` and `answers` are of this run only. */
   run: number;
   /** The furthest position in the lesson's steps. Past the end when the lesson got shorter since, so keep it within. */
   step: number;
   answers: Answers;
+  /** In a listening paper of a mock exam: the questions whose recording was read as text in this run, if any. Papers saved before this was noted count as heard. */
+  asText?: string[];
   /** This run's result, to show when it ends: marked steps right first time, and all marked steps. Null until it is done. */
   runFirstRight: number | null;
   runMarked: number | null;
@@ -39,7 +41,7 @@ export type Work = { body: string; rev: number; writer: string };
 type Row = {
   run: number;
   step: number;
-  answers: Answers;
+  answers: Answers & { [AS_TEXT]?: AsText };
   run_first_right: number | null;
   run_marked: number | null;
   first_right: number | null;
@@ -48,12 +50,13 @@ type Row = {
 };
 const COLUMNS = "run, step, answers, run_first_right, run_marked, first_right, marked, done_at";
 
-/** Without what the drills keep beside the answers: see weak-spots-store.ts. */
-const plain = (answers: Answers): Answers => Object.fromEntries(Object.entries(answers).flatMap(([id, { right, tries }]) => (id === BEFORE ? [] : [[id, { right, tries }]])));
+/** Without what else is kept beside the answers: see weak-spots-store.ts. */
+const plain = (answers: Answers): Answers => Object.fromEntries(Object.entries(answers).flatMap(([id, { right, tries }]) => (isReserved(id) ? [] : [[id, { right, tries }]])));
 const progressOf = ({ run, step, answers, run_first_right, run_marked, first_right, marked, done_at }: Row): Progress => ({
   run,
   step,
   answers: plain(answers),
+  ...(answers[AS_TEXT] && { asText: answers[AS_TEXT].ids }),
   runFirstRight: run_first_right,
   runMarked: run_marked,
   firstRight: first_right,
@@ -93,19 +96,24 @@ export async function getLessonProgress(userId: string, lessonId: string): Promi
 export async function saveStep(
   userId: string,
   lessonId: string,
-  { run, step, answers, done }: StepInput,
+  { run, step, answers, done, asText = [] }: StepInput,
   today: string,
   now = new Date(),
 ): Promise<Progress> {
   const { steps, phrases } = await lessonOrThrow(userId, lessonId, now);
   const marked = steps.filter(isMarked).map(({ id }) => id);
   const kept = steps.filter((step) => isMarked(step) || isTask(step)).map(({ id }) => id);
+  const read = getPaper(lessonId) ? steps.filter(({ id, type }) => type === "listen" && asText.includes(id)).map(({ id }) => id) : [];
   const row: Row | null = await call("save_lesson", {
     p_user: userId,
     p_lesson: lessonId,
     p_run: run,
     p_step: Math.min(step, steps.length),
-    p_answers: Object.fromEntries(kept.filter((id) => Object.hasOwn(answers, id)).map((id) => [id, answers[id]])),
+    p_answers: {
+      ...Object.fromEntries(kept.filter((id) => Object.hasOwn(answers, id)).map((id) => [id, answers[id]])),
+      // The database takes only what looks like an answer, and of two wrong ones it keeps the one with more tries: here, with more texts.
+      ...(read.length > 0 && { [AS_TEXT]: { right: false, tries: read.length, ids: read } satisfies AsText }),
+    },
     p_done: done,
     p_marked: marked,
     p_phrases: phrases,

@@ -1,13 +1,13 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { questionLang, questionText, Script } from "./Script";
 import { useVoice } from "./SpeakButton";
 import { speaker, type Line } from "./speak-text";
 
 /**
  * One recording that plays once, as in the exam, with its question asked after it. `played`: it played before a reload, so it doesn't play
- * again. `onPlay` is called at the press, `onGiveBack` when the sound failed and so wasn't heard.
+ * again. `onPlay` is called at the press, `onGiveBack` when the sound failed and so wasn't heard, `onText` when its text is shown instead.
  */
-export function usePlayOnce({ script, question: asked }: { script: Line[]; question: string }, { played, onPlay, onGiveBack }: { played: boolean; onPlay: () => void; onGiveBack: () => void }) {
+export function usePlayOnce({ script, question: asked }: { script: Line[]; question: string }, { played, onPlay, onGiveBack, onText }: { played: boolean; onPlay: () => void; onGiveBack: () => void; onText?: () => void }) {
   const voice = useVoice();
   const [heard, setHeard] = useState(played);
   const [playing, setPlaying] = useState(false);
@@ -37,8 +37,13 @@ export function usePlayOnce({ script, question: asked }: { script: Line[]; quest
   useEffect(() => {
     if (reading) question.current?.focus();
   }, [reading]);
+  const asText = noVoice || reading;
+  const tellText = useEffectEvent(() => onText?.());
+  useEffect(() => {
+    if (asText) tellText();
+  }, [asText]);
 
-  const open = heard || noVoice || reading;
+  const open = heard || asText;
   return { script, asked, question, heard, playing, failed, noVoice, reading, open, play, showText: () => setReading(true) };
 }
 type Playing = ReturnType<typeof usePlayOnce>;

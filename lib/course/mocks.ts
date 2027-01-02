@@ -9,17 +9,20 @@ export type PaperRow = Mock["papers"][number] & {
   hasResult: boolean;
   /** The best run's result. Null in writing and speaking, which nobody marks. */
   result: Result | null;
+  /** In listening: that result is of a sitting with recordings read as text. Known only while that sitting is the latest. */
+  withText: boolean;
   /** Tasks done in the latest finished run, in writing and speaking. */
   tasks: number | null;
 };
 export type MockRow = Omit<Mock, "papers"> & { papers: PaperRow[]; done: number };
 
 function rowOf(paper: Mock["papers"][number], progress: Progress | undefined): PaperRow {
-  if (!progress?.doneAt) return { ...paper, done: false, hasResult: false, result: null, tasks: null };
-  const { firstRight, marked, answers, runMarked } = progress;
+  if (!progress?.doneAt) return { ...paper, done: false, hasResult: false, result: null, withText: false, tasks: null };
+  const { firstRight, marked, answers, runMarked, runFirstRight, asText } = progress;
   return {
     ...paper, done: true, hasResult: runMarked !== null,
     result: marked ? { firstRight: firstRight!, marked } : null,
+    withText: !!asText?.length && runMarked === marked && runFirstRight === firstRight,
     tasks: marked || runMarked === null ? null : Object.values(answers).filter(({ right }) => right).length,
   };
 }
@@ -46,8 +49,8 @@ export const mockToOffer = (planned: MockRow[], passed: Set<string>, daysLeft: n
   planned.find(({ done }) => done > 0) ?? planned.find(({ after }) => passed.has(after)) ?? (daysLeft !== null && daysLeft >= 0 && daysLeft <= DAYS_PER_MOCK * planned.length ? (planned[0] ?? null) : null);
 
 /** "31 of 39 right", "3 of 3 tasks done", "35 minutes". */
-export function paperStanding({ skill, done, result, tasks, minutes }: PaperRow): string {
-  if (result) return `Done: ${result.firstRight} of ${result.marked} right`;
+export function paperStanding({ skill, done, result, withText, tasks, minutes }: PaperRow): string {
+  if (result) return `Done: ${result.firstRight} of ${result.marked} right${withText ? ", practice with text" : ""}`;
   if (done) return tasks === null ? "Done" : `Done: ${tasks} of 3 tasks`;
   return skill === "speaking" ? `About ${minutes} minutes` : `${minutes} minutes`;
 }

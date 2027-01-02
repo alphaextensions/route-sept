@@ -120,3 +120,20 @@ test("the order of the options can't be worked out from what the browser knows",
   // And it is the same every time.
   expect(questionsOf(a, await getMistakes(a))).toEqual(questions);
 });
+
+test("what was read as text in a listening paper is kept through the drills, and is gone in a new sitting", async () => {
+  const paper = "x01-listening";
+  const ended = await saveStep(a, paper, { run: 1, step: 39, answers: { q1: wrong, q2: right }, done: true, asText: ["q1", "q5", "w1"] }, "2026-03-01", ENDED);
+  expect(ended).toMatchObject({ answers: { q1: wrong, q2: right }, asText: ["q1", "q5"], runFirstRight: 1, runMarked: 39 });
+  // A later save of another device changes nothing.
+  expect((await saveStep(a, paper, { run: 1, step: 39, answers: { q1: right }, done: true }, "2026-03-01", MONDAY)).asText).toEqual(["q1", "q5"]);
+  const [mistake, ...others] = await getMistakes(a);
+  expect([mistake.step, others]).toEqual(["q1", []]);
+  await answerDrill(a, { paper, step: "q1", position: 0 }, MONDAY);
+  expect(await getLessonProgress(a, paper)).toEqual(ended);
+  const again = await restartLesson(a, paper, 1, TUESDAY);
+  expect([again.answers, again.asText]).toEqual([{}, undefined]);
+  // Only listening papers have recordings to read.
+  expect((await finish({ q1: wrong })).asText).toBeUndefined();
+  expect((await saveStep(a, PAPER, { run: 1, step: 39, answers: {}, done: true, asText: ["q1"] }, "2026-03-01", ENDED)).asText).toBeUndefined();
+});

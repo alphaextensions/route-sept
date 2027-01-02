@@ -60,6 +60,22 @@ test("no answer counts as a wrong one", () => {
   expect(levelRange("listening", paper([13, 13, 3], null))).toEqual(levelRange("listening", paper([13, 13, 3])));
 });
 
+test("a listening paper with a recording read as text gives no level, however good the answers are", () => {
+  const all = paper([13, 13, 13]);
+  expect(levelRange("listening", all, 0)).toEqual({ kind: "range", low: 9, high: null });
+  expect(levelRange("listening", all, 1)).toEqual({ kind: "with-text", read: 1, questions: 39 });
+  expect(levelRange("listening", all, 39)).toEqual({ kind: "with-text", read: 39, questions: 39 });
+  // Also when there are too few answers for a level anyway.
+  expect(levelRange("listening", paper([1, 0, 0], null), 2)).toMatchObject({ kind: "with-text", read: 2 });
+  for (const read of [1, 39]) {
+    const text = rangeText(levelRange("listening", all, read));
+    expect(text).toContain(`you read ${read} of 39 recordings as text`);
+    expect(text).not.toMatch(/NCLC|point|score/i);
+  }
+  // A reading paper is read anyway.
+  expect(levelRange("reading", all, 5)).toMatchObject({ kind: "range" });
+});
+
 test("the words never give points", () => {
   for (let harder = 0; harder <= 13; harder++) expect(textOf([13, 13, harder], "reading")).not.toMatch(/699|point|score/i);
   expect(ESTIMATE).toBe("An estimate, not an official result.");

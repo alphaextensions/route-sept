@@ -18,7 +18,7 @@ test("a sitting outlives a reload: its clock, its place, its choices and what wa
   sitting.play("q1");
   sitting.goTo(1);
   const again = open(device, clock).sitting;
-  expect(again.getState()).toEqual({ run: 1, endsAt: 61_000, extra: 25, position: 1, choices: { q1: 0 }, played: ["q1"], ended: false, timeUp: false });
+  expect(again.getState()).toEqual({ run: 1, endsAt: 61_000, extra: 25, position: 1, choices: { q1: 0 }, played: ["q1"], asText: [], ended: false, timeUp: false });
   expect(again.isOver()).toBe(false);
   clock.now = 61_000;
   expect(again.isOver()).toBe(true);
@@ -32,6 +32,37 @@ test("a recording that failed can be played again, and speaking has no clock for
   expect(sitting.getState()!.played).toEqual([]);
   clock.now = 1e12;
   expect(sitting.isOver()).toBe(false);
+});
+
+test("a recording that was read as text is remembered over a reload, also when it was played later", () => {
+  const { sitting, device } = open();
+  sitting.begin(1, 60, null);
+  sitting.showText("q1");
+  sitting.showText("q1");
+  sitting.goTo(1);
+  const again = open(device).sitting;
+  expect(again.getState()!.asText).toEqual(["q1"]);
+  again.play("q1");
+  again.showText("q2");
+  expect(again.getState()).toMatchObject({ played: ["q1"], asText: ["q1", "q2"] });
+  again.begin(2, 60, null);
+  expect(again.getState()!.asText).toEqual([]);
+});
+
+test("a sound that failed and then played was not read as text", () => {
+  const { sitting } = open();
+  sitting.begin(1, 60, null);
+  sitting.play("q1");
+  sitting.giveBack("q1");
+  sitting.play("q1");
+  expect(sitting.getState()).toMatchObject({ played: ["q1"], asText: [] });
+});
+
+test("a sitting from before texts were noted still opens, as heard", () => {
+  const { sitting, device } = open();
+  device.setItem("mock:x01-listening", JSON.stringify({ run: 1, endsAt: 9_000, extra: null, position: 3, choices: { q1: 0 }, played: ["q1"], ended: false, timeUp: false }));
+  sitting.refresh();
+  expect(sitting.getState()).toMatchObject({ position: 3, played: ["q1"], asText: [] });
 });
 
 test("a new sitting starts empty, and what can't be read is no sitting", () => {

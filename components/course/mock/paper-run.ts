@@ -15,6 +15,8 @@ export type PaperRun = {
   choices: Record<string, number>;
   /** The recordings that were played. Each one plays once. */
   played: string[];
+  /** The recordings whose text was shown, by question: without a French voice, or after the sound failed. Hearing one later doesn't change that. */
+  asText: string[];
   /** It came to its end on this device. */
   ended: boolean;
   /** Because the time ran out. */
@@ -31,10 +33,10 @@ export function createPaperRun({ paper, steps, storage, now = Date.now }: {
   now?: () => number;
 }) {
   function read(): PaperRun | null {
-    const { run, endsAt = null, extra = null, position, choices, played, ended, timeUp } = readObject(storage, key(paper)) as Partial<PaperRun>;
+    const { run, endsAt = null, extra = null, position, choices, played, asText, ended, timeUp } = readObject(storage, key(paper)) as Partial<PaperRun>;
     if (typeof run !== "number" || typeof position !== "number" || !choices || !Array.isArray(played)) return null;
     // The paper may have changed since.
-    return { run, endsAt, extra, position: Math.max(0, Math.min(position, steps - 1)), choices, played, ended: !!ended, timeUp: !!timeUp };
+    return { run, endsAt, extra, position: Math.max(0, Math.min(position, steps - 1)), choices, played, asText: Array.isArray(asText) ? asText : [], ended: !!ended, timeUp: !!timeUp };
   }
   let state: PaperRun | null = null;
   const listeners = new Set<() => void>();
@@ -58,7 +60,7 @@ export function createPaperRun({ paper, steps, storage, now = Date.now }: {
     },
     /** `seconds`: the time for the paper; null when its tasks have their own. */
     begin(run: number, seconds: number | null, extra: ExtraTime) {
-      state = { run, endsAt: seconds === null ? null : now() + seconds * 1000, extra, position: 0, choices: {}, played: [], ended: false, timeUp: false };
+      state = { run, endsAt: seconds === null ? null : now() + seconds * 1000, extra, position: 0, choices: {}, played: [], asText: [], ended: false, timeUp: false };
       change({});
     },
     choose: (step: string, option: number) => change({ choices: { ...state?.choices, [step]: option } }),
@@ -67,6 +69,7 @@ export function createPaperRun({ paper, steps, storage, now = Date.now }: {
     play: (step: string) => change({ played: [...new Set([...(state?.played ?? []), step])] }),
     /** The sound failed, so it wasn't heard. */
     giveBack: (step: string) => change({ played: state?.played.filter((other) => other !== step) }),
+    showText: (step: string) => change({ asText: [...new Set([...(state?.asText ?? []), step])] }),
     end: (timeUp: boolean) => change({ ended: true, timeUp }),
     isOver: () => state?.endsAt != null && now() >= state.endsAt,
   };

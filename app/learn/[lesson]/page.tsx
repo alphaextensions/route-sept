@@ -92,7 +92,7 @@ async function MockExam({ userId, mock, paper }: { userId: string; mock: Mock; p
       extra={extraTime}
       modules={skillModules(course.modules, skill)}
       withReplies={withReplies}
-      level={saved && saved.runMarked !== null && (skill === "listening" || skill === "reading") ? { run: saved.run, range: levelRange(skill, steps.map(({ id }) => saved.answers[id]?.right ?? null)) } : null}
+      level={saved && saved.runMarked !== null && (skill === "listening" || skill === "reading") ? { run: saved.run, range: levelRange(skill, steps.map(({ id }) => saved.answers[id]?.right ?? null), saved.asText?.length) } : null}
     />
   );
 }

@@ -31,7 +31,7 @@ export const INVENTED =
   "The documents, people, studies and figures in this practice exam are invented for practice and are not real facts or rules.";
 /** What a device without a French voice does in the papers that speak. */
 export const NO_VOICE: Partial<Record<PaperSkill, string>> = {
-  listening: "Without a voice, this paper gives you the texts to read instead, so it is no practice of listening. Its clock runs all the same.",
+  listening: "Without a voice, this paper gives you the texts to read instead, so it is no practice of listening and gives no listening level. Its clock runs all the same.",
   speaking: "Without a voice, you read the examiner’s questions instead of hearing them.",
 };
 export const NO_LEVEL = "This is practice, not an exam score or an NCLC level: only the real exam gives one.";

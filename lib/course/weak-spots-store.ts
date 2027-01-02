@@ -20,8 +20,12 @@ import { kindOf, markAfter, TIMES_RIGHT, type DrillMark, type Mistake } from "./
 /** `at`: when the paper ended. Kept here from the first drill on, as the row's own time moves then. */
 type Stored = { right: boolean; tries: number; drill?: { day: string | null; right: number; at: string } };
 type Answers = Record<string, Stored>;
-/** No step can have this id. */
+/** No step can have an id like these. */
 export const BEFORE = "_before";
+/** In a listening paper: the questions of this sitting whose recording was read as text. A wrong answer there is still a mistake to practise. */
+export const AS_TEXT = "_as_text";
+export type AsText = { right: false; tries: number; ids: string[] };
+export const isReserved = (id: string) => id.startsWith("_");
 type Row = { lesson_id: string; run: number; run_marked: number | null; answers: Answers & { [BEFORE]?: Answers }; updated_at: string };
 const COLUMNS = "lesson_id, run, run_marked, answers, updated_at";
 /** The answers of the last finished sitting. */
@@ -68,7 +72,7 @@ async function change(userId: string, row: Row, now: Date, changes: object): Pro
 const wrongOf = (row: Row): Answers =>
   Object.fromEntries(
     Object.entries(lastOf(row)).flatMap(([id, { right, tries, drill }]) =>
-      right || id === BEFORE ? [] : [[id, { right, tries, drill: drill ?? { day: null, right: 0, at: row.updated_at } }]],
+      right || isReserved(id) ? [] : [[id, { right, tries, drill: drill ?? { day: null, right: 0, at: row.updated_at } }]],
     ),
   );
 

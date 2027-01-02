@@ -29,12 +29,12 @@ function server(row: Progress = progress()) {
         input.done || row.runMarked !== null
           ? { runFirstRight: right, runMarked: 2, firstRight: Math.max(right, row.firstRight ?? 0), marked: 2, doneAt: "x" }
           : {};
-      row = { ...row, step: Math.max(row.step, input.step), answers, ...result };
+      row = { ...row, step: Math.max(row.step, input.step), answers, ...(input.asText && { asText: input.asText }), ...result };
       return row;
     },
     async restart(run: number): Promise<Progress> {
       if (down) throw down;
-      if (run === row.run) row = { ...row, run: run + 1, step: 0, answers: {}, runFirstRight: null, runMarked: null };
+      if (run === row.run) row = { ...row, run: run + 1, step: 0, answers: {}, asText: undefined, runFirstRight: null, runMarked: null };
       return row;
     },
   };
@@ -339,4 +339,32 @@ test("a paper that was finished on another device first keeps that result, also 
   const again = paper(theirs, offline.device).session;
   expect(again.getState()).toMatchObject({ answers: { c1: FIRST }, unsaved: false, done: true });
   expect(again.getState().answers).not.toHaveProperty("c2");
+});
+
+test("a paper ends with the recordings that were read as text, and keeps them until the server has them", async () => {
+  const api = server();
+  const paper = (saved: Progress | null, device = memoryStorage()) => {
+    const session = createLessonSession({ lessonId: "x01-listening", steps, markedIds, saved, storage: learnerStorage("a", () => device), api, oneSitting: true });
+    session.start();
+    sessions.push(session);
+    return { session, device };
+  };
+  const { session, device } = paper(null);
+  expect(session.getState().asText).toEqual([]);
+  api.fail("unreachable");
+  session.finish({ c1: FIRST }, ["c2", "gone"]);
+  await settle();
+  expect(session.getState()).toMatchObject({ asText: ["c2"], unsaved: true });
+  session.stop();
+  api.fail(null);
+  const again = paper(null, device).session;
+  await settle();
+  expect(api.calls.at(-1)).toEqual({ run: 1, step: steps, answers: { c1: FIRST }, done: true, asText: ["c2"] });
+  expect(again.getState()).toMatchObject({ asText: ["c2"], unsaved: false });
+  // Another device has only what the server says.
+  expect(paper(api.row()).session.getState().asText).toEqual(["c2"]);
+  // A paper saved before this was noted counts as heard.
+  expect(paper(progress({ step: steps, answers: { c1: FIRST }, runFirstRight: 1, runMarked: 2, firstRight: 1, marked: 2, doneAt: "x" })).session.getState().asText).toEqual([]);
+  await again.restart();
+  expect(again.getState()).toMatchObject({ run: 2, asText: [] });
 });

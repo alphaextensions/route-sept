@@ -172,6 +172,100 @@ test("the listening paper plays each recording once and never goes back, also af
   await expect(page.getByRole("heading", { name: "1 of 39 right" })).toBeVisible();
 });
 
+/** Ends the paper on the screen before its last question. */
+async function finishNow(page: Page) {
+  await button(page, "Finish the paper now").click();
+  await page.getByRole("dialog").getByRole("button", { name: "Finish" }).click();
+}
+/** Answers so many questions right, hearing each recording. */
+async function hearAndAnswer(page: Page, from: number, to: number) {
+  const steps = questions("listening");
+  for (let number = from; number <= to; number++) {
+    await expect(question(page, number)).toBeVisible();
+    await button(page, "Play the recording").click();
+    await expect(button(page, "Next question")).toBeVisible();
+    await page.getByRole("radio", { name: steps[number - 1].options[0], exact: true }).check();
+    await button(page, "Next question").click();
+  }
+}
+/** Until this is turned off, every sound fails. Call after `useVoices`. */
+const breakSound = (page: Page) =>
+  page.addInitScript(() => {
+    const speak = speechSynthesis.speak.bind(speechSynthesis);
+    speechSynthesis.speak = (utterance) => {
+      if (sessionStorage.getItem("sound") === "off") setTimeout(() => utterance.onerror?.({ error: "synthesis-failed" } as SpeechSynthesisErrorEvent));
+      else speak(utterance);
+    };
+  });
+const sound = (page: Page, state: "on" | "off") => page.evaluate((state) => sessionStorage.setItem("sound", state), state);
+
+test("a listening paper read on a device without a French voice is practice with text, on any device, and gives no level", async ({ page, browser }) => {
+  await useVoices(page, ["en-US"]);
+  await premiumLearner(page, paper("listening"));
+  await button(page, "Start the paper").click();
+  const steps = questions("listening");
+  await expect(main(page)).toContainText("This device has no French voice, so here is the text to read instead.");
+  await page.getByRole("radio", { name: steps[0].options[1], exact: true }).check();
+  // In the middle of the paper, after a reload, what was read stays noted.
+  await page.reload();
+  await expect(main(page)).toContainText("here is the text to read instead");
+  for (let i = 1; i < 21; i++) {
+    await button(page, "Next question").click();
+    await expect(question(page, i + 1)).toBeVisible();
+    await page.getByRole("radio", { name: steps[i].options[0], exact: true }).check();
+  }
+  await finishNow(page);
+  const check = async (page: Page) => {
+    await expect(page.getByRole("heading", { name: "20 of 39 right" })).toBeVisible();
+    await expect(main(page)).toContainText("Practice with text");
+    await expect(main(page)).toContainText("you read 21 of 39 recordings as text");
+    await expect(main(page)).not.toContainText(/NCLC|To work on this, go over/);
+    await expect(main(page).locator("details")).toHaveCount(39);
+  };
+  await check(page);
+  await checkAccessibility(page, "the result of a listening paper read as text");
+  // Its mistake can be practised, and that doesn't turn the paper into one that was heard.
+  const drilled = await page.request.put("/api/weak-spots", { data: { paper: `${mock.id}-listening`, step: steps[0].id, position: 0 } });
+  expect(drilled.ok()).toBe(true);
+  const second = await onSecondDevice(browser, page, paper("listening"));
+  await check(second);
+  await second.goto(`/learn/${mock.id}`);
+  await expect(main(second)).toContainText("Done: 20 of 39 right, practice with text");
+  await second.context().close();
+});
+
+test("one recording read after the sound failed takes the level away, and one that played on the second try doesn't", async ({ page }) => {
+  await useVoices(page, ["fr-CA"]);
+  await breakSound(page);
+  await premiumLearner(page, paper("listening"));
+  await button(page, "Start the paper").click();
+  // It fails, and is then heard.
+  await sound(page, "off");
+  await button(page, "Play the recording").click();
+  await expect(main(page)).toContainText("this paper counts as practice with text and gives no listening level");
+  await sound(page, "on");
+  await hearAndAnswer(page, 1, 20);
+  await finishNow(page);
+  await expect(page.getByRole("heading", { name: "20 of 39 right" })).toBeVisible();
+  await expect(main(page)).toContainText(/NCLC \d/);
+  await expect(main(page)).toContainText("An estimate, not an official result.");
+
+  // Taken again, the first recording is read.
+  await button(page, "Take this paper again").click();
+  await button(page, "Start the paper").click();
+  await sound(page, "off");
+  await button(page, "Play the recording").click();
+  await button(page, "Show the text instead").click();
+  await expect(main(page)).toContainText("Here is the text, because the sound didn’t play.");
+  await sound(page, "on");
+  await button(page, "Next question").click();
+  await hearAndAnswer(page, 2, 21);
+  await finishNow(page);
+  await expect(page.getByRole("heading", { name: "20 of 39 right" })).toBeVisible();
+  await expect(main(page)).toContainText("you read 1 of 39 recordings as text");
+  await expect(main(page)).not.toContainText("NCLC");
+});
+
 test("the clock warns, and ends the paper with the answers given so far, with the learner's extra time", async ({ page }) => {
   await premiumLearner(page, "/account");
   await page.getByRole("radio", { name: /25/ }).check();
