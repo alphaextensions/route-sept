@@ -44,9 +44,9 @@ test("tells apart why a request failed", async () => {
 
 test("a result is only taken from a finished attempt", async () => {
   reply(200, { status: "finished", id: "t1" });
-  await expect(attemptApi.finish("t1", [])).resolves.toMatchObject({ id: "t1" });
+  await expect(attemptApi.finish("t1", [], [])).resolves.toMatchObject({ id: "t1" });
   reply(200, {});
-  await expect(attemptApi.finish("t1", [])).rejects.toMatchObject({ reason: "unreachable" });
+  await expect(attemptApi.finish("t1", [], [])).rejects.toMatchObject({ reason: "unreachable" });
 });
 
 test("a loaded attempt comes with the server's time, corrected for half the way there and back", async () => {

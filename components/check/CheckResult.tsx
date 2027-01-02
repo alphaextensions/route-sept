@@ -9,6 +9,8 @@ import { tipsForWriting, type TaskLimits } from "./tip-text";
 function NextStep({ check, task, modules }: { check: Check; task: TaskLimits; modules: ModuleOutline[] }) {
   const { reading, writing, speaking } = check;
   const skill = focusSkill(check);
+  /** Without a level in both, neither can be called the lower. */
+  const compared = check.listening.right !== null && reading.right !== null;
   const taught = skill ? modulesFor(modules, skill) : [];
   const tipped = [
     writing && tipsForWriting(writing.text, task).length > 0 && "writing",
@@ -27,24 +29,29 @@ function NextStep({ check, task, modules }: { check: Check; task: TaskLimits; mo
         </p>
       ) : (
         <p className="text-lg">
-          Listening and reading came out level. Start the course with module 1, which is free and shows how the exam works, then take the modules
-          in order. They work on all four skills.
+          {compared ? "Listening and reading came out level." : "This test can’t say which of listening and reading to work on first."}{" "}
+          Start the course with module 1, which is free and shows how the exam works, then take the modules in order. They work on all four
+          skills.
         </p>
       )}
       <Link href="/learn" prefetch={false} className="btn mt-1">
         Open the course
       </Link>
       {tipped.length > 0 && <p>For {tipped.join(" and ")}, start with the tips above.</p>}
-      <p>
-        {skill === "reading" ? "To see why each answer was right, open " : "For a closer look at your listening, take "}
-        <Link
-          href={skill === "reading" ? `/results/${reading.attemptId}` : "/practice/listening"}
-          className="inline-flex min-h-11 items-center font-bold text-spruce underline underline-offset-4"
-        >
-          {skill === "reading" ? "the reading explanations" : "the listening test"}
-        </Link>
-        {skill === "reading" ? "." : ": 12 questions, then an estimate of your level."}
-      </p>
+      {compared ? (
+        <p>
+          {skill === "reading" ? "To see why each answer was right, open " : "For a closer look at your listening, take "}
+          <Link
+            href={skill === "reading" ? `/results/${reading.attemptId}` : "/practice/listening"}
+            className="inline-flex min-h-11 items-center font-bold text-spruce underline underline-offset-4"
+          >
+            {skill === "reading" ? "the reading explanations" : "the listening test"}
+          </Link>
+          {skill === "reading" ? "." : ": 12 questions, then an estimate of your level."}
+        </p>
+      ) : (
+        <p>To get a level, take the initial test again: answer at least half of the questions in each part, and hear every recording.</p>
+      )}
     </section>
   );
 }

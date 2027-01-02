@@ -64,6 +64,34 @@ test('a skipped speaking part says "Skipped"', async ({ page }) => {
   await expect(next(page)).toContainText("For writing, start with the tips above.");
 });
 
+test("a part read as text or left blank shows its score without a level, and no skill to begin with", async ({ page, browser }) => {
+  await startCheck(page);
+  const id = await attemptIdOf(page, "listening");
+  await page.route("**/audio/*", (route) => route.abort());
+  await page.getByRole("button", { name: "Start listening" }).click();
+  await page.getByRole("button", { name: "Play the recording" }).click();
+  await expect(page.getByText("Read the transcript instead.")).toBeVisible();
+  // The finish names no failed recording: the server knows by itself whose text it gave.
+  await finishCheck(page, { listening: 6, reading: 0 });
+  const expectResult = async (page: Page) => {
+    await page.goto("/start");
+    await expect(row(page, "Listening")).toContainText("Practice with text");
+    await expect(row(page, "Listening")).toContainText("6 of 6 right");
+    await expect(row(page, "Listening")).not.toContainText("NCLC");
+    await expect(row(page, "Reading")).toContainText("Rough level: Below NCLC 5");
+    await expect(next(page)).toContainText("This test can’t say which of listening and reading to work on first.");
+    await page.goto(`/results/${id}`);
+    await expect(page.getByText("Practice with text", { exact: true })).toBeVisible();
+    await expect(main(page)).toContainText("You had the text of 1 of 6 recordings.");
+    await expect(main(page)).not.toContainText("NCLC");
+  };
+  await expectResult(page);
+  await checkAccessibility(page, "a listening part read as text");
+  const phone = await onSecondDevice(browser, page, "/start");
+  await expectResult(phone);
+  await phone.context().close();
+});
+
 test("the lower skill is the next step, and equal results offer the 12-question listening test", async ({ page }) => {
   test.slow();
   await startCheck(page);

@@ -3,13 +3,15 @@ import type { Band } from "@/lib/exam/gaps";
 import { firstGap } from "@/lib/exam/gaps";
 import { OpenQuestion } from "./OpenQuestion";
 
-/** The result by kind of listening, and where to begin. */
-export function NextStep({ bands }: { bands: Band[] }) {
+/** The result by kind of listening, and where to begin. `advise` false: too little was answered or heard to say where. */
+export function NextStep({ bands, advise }: { bands: Band[]; advise: boolean }) {
   const gap = firstGap(bands);
   const mistakes = bands.flatMap(({ missed }) => missed).sort((a, b) => a - b);
   return (
     <section aria-labelledby="next" className="panel grid gap-6 p-6 sm:p-8">
-      {gap ? (
+      {!advise ? (
+        <h2 id="next" className="text-2xl sm:text-3xl">Your answers by kind of question</h2>
+      ) : gap ? (
         <div className="grid justify-items-start gap-3">
           <h2 id="next" className="text-2xl sm:text-3xl">Work on this next: {gap.name.toLowerCase()}</h2>
           <p className="text-lg">{withFrench(gap.advice)}</p>

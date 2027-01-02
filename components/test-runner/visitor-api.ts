@@ -32,10 +32,10 @@ export function createVisitorApi(onResult: (result: AttemptResult) => void): Att
       if (typeof json.script !== "string") throw new ApiError("unreachable");
       return json.script;
     },
-    async finish(id, more) {
+    async finish(id, more, readAsText) {
       keep(more);
       const given = [...answers.values()].map(({ itemId, position }) => ({ itemId, position }));
-      const { json } = await send({ do: "finish", id, answers: given });
+      const { json } = await send({ do: "finish", id, answers: given, readAsText });
       if (json.status !== "finished") throw new ApiError("unreachable");
       const result = json as unknown as AttemptResult;
       onResult(result);

@@ -141,7 +141,7 @@ test("the initial test shows how many were right in listening and reading", asyn
   ]).throwOnError();
   const checks = { user_id: ben, listening_id: ids[0], reading_id: ids[1], speaking_skipped: true, started_at: later(-20).toISOString() };
   await db.from("checks").insert({ ...checks, finished_at: later(-20).toISOString() }).throwOnError();
-  expect((await getLearner(ben, NOW))?.initialTest).toEqual({ finishedAt: later(-20).toISOString(), listening: 1, reading: 0, outOf: 6 });
+  expect((await getLearner(ben, NOW))?.initialTest).toEqual({ finishedAt: later(-20).toISOString(), listening: { correct: 1, answered: 2, total: 2, asText: 0 }, reading: { correct: 0, answered: 0, total: 2, asText: 0 } });
 });
 
 /** Reads a list from its first page until `enough`, as other tests have rows in it too. */

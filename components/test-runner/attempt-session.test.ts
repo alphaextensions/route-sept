@@ -147,6 +147,18 @@ test("a failed recording brings its transcript, later if need be, and again afte
   expect(again.getState()).toMatchObject({ heard: { l1: "failed" }, transcripts: { l1: "Bonjour" } });
 });
 
+test("finishing names the recordings that failed, also when the server never got their reports", async () => {
+  api.heard.mockRejectedValue(unreachable());
+  const session = open();
+  session.recordingFailed();
+  session.next();
+  session.recordingStarted();
+  session.recordingEnded();
+  session.finish("done");
+  await settle();
+  expect(api.finish).toHaveBeenCalledWith("t1", [], ["l1"]);
+});
+
 test("a recording that breaks off while its start is being reported still gets its transcript", async () => {
   let arrive = () => {};
   api.heard.mockImplementationOnce(() => new Promise((resolve) => (arrive = () => resolve(undefined)))).mockResolvedValue("Bonjour");
@@ -215,7 +227,7 @@ test("finishing sends every unsent answer, then leaves nothing on the device", a
   session.finish("time");
   await settle();
   expect(api.finish).toHaveBeenCalledOnce();
-  expect(api.finish).toHaveBeenCalledWith("t1", [expect.objectContaining({ itemId: "l1", position: 2 })]);
+  expect(api.finish).toHaveBeenCalledWith("t1", [expect.objectContaining({ itemId: "l1", position: 2 })], []);
   expect(session.getState()).toMatchObject({ finishing: "done", finished: true, notice: null });
   for (const key of ["attempt", "answers:t1", "progress:t1"]) expect(storage.getItem(key)).toBeNull();
 });
@@ -237,7 +249,7 @@ test("a finish that doesn't get through keeps the answers and is repeated, also 
   const again = open(withFirst({ heard: true }));
   expect(again.getState().finishing).toBe("done");
   await settle();
-  expect(api.finish).toHaveBeenLastCalledWith("t1", [expect.objectContaining({ itemId: "l1", position: 2 })]);
+  expect(api.finish).toHaveBeenLastCalledWith("t1", [expect.objectContaining({ itemId: "l1", position: 2 })], []);
   expect(again.getState().finished).toBe(true);
 });
 
@@ -253,7 +265,7 @@ test("an answer after the end is not taken; the test ends instead", async () => 
   clock = DEADLINE + 1;
   session.answer(2);
   await settle();
-  expect(api.finish).toHaveBeenCalledWith("t1", []);
+  expect(api.finish).toHaveBeenCalledWith("t1", [], []);
   expect(session.getState()).toMatchObject({ finishing: "time", answers: { l1: null } });
 });
 

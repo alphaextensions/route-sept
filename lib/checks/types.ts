@@ -1,3 +1,4 @@
+import type { Score } from "@/lib/exam/evidence";
 import type { Speech } from "@/lib/exam/speech";
 
 /** The parts of the test, in order. */
@@ -31,9 +32,14 @@ export type Check = {
   running: boolean;
   /** That clock has run out, but the part hasn't been closed yet. */
   outOfTime: boolean;
-  /** `right` is null until that part is finished. */
+  /**
+   * `right` is for comparing the two skills: null until that part is finished, and for good when its score says nothing
+   * about the level (`noLevel`). What was scored all the same is in `scores`.
+   */
   listening: { attemptId: string; right: number | null };
   reading: { attemptId: string; right: number | null };
+  /** Null until that part is finished. */
+  scores: { listening: Score | null; reading: Score | null };
   /** The submitted text. Null before that, and when it was deleted later. */
   writing: { text: string } | null;
   speaking: SpeakingInput | null;

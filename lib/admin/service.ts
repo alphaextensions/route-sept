@@ -1,7 +1,7 @@
 import "server-only";
 import { call, databaseFault } from "@/lib/attempts/database";
 import { answersTo } from "@/lib/course/requests";
-import { itemIds } from "@/lib/exam/sets";
+import { scoreOf, type Score } from "@/lib/exam/evidence";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 // What the staff pages show. The admin client reads everybody's rows, so every page calls requireStaff() before anything here.
@@ -282,8 +282,8 @@ export type LearnerDetail = {
   premiumUntil: string | null;
   /** Every time the course was given, newest first. */
   access: { id: string; startsAt: string; expiresAt: string; revokedAt: string | null }[];
-  /** The last initial test that was finished: right answers of `outOf`. */
-  initialTest: { finishedAt: string; listening: number; reading: number; outOf: number } | null;
+  /** The last initial test that was finished. */
+  initialTest: { finishedAt: string; listening: Score; reading: Score } | null;
   request: { note: string | null; createdAt: string; handledAt: string | null } | null;
   reports: ReportRow[];
   audit: AuditEntry[];
@@ -364,19 +364,17 @@ async function initialTestOf(userId: string): Promise<LearnerDetail["initialTest
     .maybeSingle<{ listening_id: string; reading_id: string; finished_at: string }>();
   if (error) throw databaseFault(error);
   if (!check) return null;
-  const { data: right, error: rightError } = await db
-    .from("responses")
-    .select("attempt_id")
-    .in("attempt_id", [check.listening_id, check.reading_id])
-    .eq("correct", true)
-    .overrideTypes<{ attempt_id: string }[], { merge: false }>();
-  if (rightError) throw databaseFault(rightError);
-  const rightIn = (id: string) => right.filter(({ attempt_id }) => attempt_id === id).length;
+  const { data: attempts, error: attemptsError } = await db
+    .from("attempts")
+    .select("id, item_ids, read_as_text, responses(choice, correct)")
+    .in("id", [check.listening_id, check.reading_id])
+    .overrideTypes<(Parameters<typeof scoreOf>[0] & { id: string })[], { merge: false }>();
+  if (attemptsError) throw databaseFault(attemptsError);
+  const scoreIn = (id: string) => scoreOf(attempts.find((attempt) => attempt.id === id)!);
   return {
     finishedAt: iso(check.finished_at),
-    listening: rightIn(check.listening_id),
-    reading: rightIn(check.reading_id),
-    outOf: itemIds("L", "level").length,
+    listening: scoreIn(check.listening_id),
+    reading: scoreIn(check.reading_id),
   };
 }
 

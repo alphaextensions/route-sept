@@ -35,20 +35,20 @@ afterEach(async () => {
 const partOf = (check: Check, paper: Paper) => (paper === "L" ? check.listening : check.reading).attemptId;
 const start = (check: Check, paper: Paper, now = START) =>
   startAttempt(a, { id: partOf(check, paper), paper, setKind: "level" }, now);
-/** Starts a level part and finishes it with this many right answers and the rest blank. */
-async function doLevel(check: Check, paper: Paper, right = 0): Promise<AttemptResult> {
+/** Starts a level part and finishes it with this many right answers, this many wrong ones and the rest blank. */
+async function doLevel(check: Check, paper: Paper, right = 0, wrong = 0, readAsText: string[] = []): Promise<AttemptResult> {
   const { id, questions } = await start(check, paper);
   const { data, error } = await db.from("attempts").select("option_order").eq("id", id).single();
   if (error) throw error;
-  const answers = questions.slice(0, right).map(
-    (question): AnswerInput => ({
+  const answers = questions.slice(0, right + wrong).map(
+    (question, i): AnswerInput => ({
       itemId: question.id,
-      position: data.option_order[question.id].indexOf(0),
+      position: data.option_order[question.id].indexOf(i < right ? 0 : 1),
       answeredAt: at(10).toISOString(),
       rev: 1,
     }),
   );
-  return finishAttempt(a, id, answers, at(60));
+  return finishAttempt(a, id, answers, at(60), readAsText);
 }
 /** A new test of learner a whose current part is this one. */
 async function checkAt(part: "listening" | "reading" | "writing" | "speaking"): Promise<Check> {
@@ -104,6 +104,7 @@ test("a new test is at listening, with nothing running", async () => {
     outOfTime: false,
     listening: { attemptId: expect.any(String), right: null },
     reading: { attemptId: expect.any(String), right: null },
+    scores: { listening: null, reading: null },
     writing: null,
     speaking: null,
   });
@@ -111,11 +112,33 @@ test("a new test is at listening, with nothing running", async () => {
   expect(await latestFinishedCheck(a)).toBeNull();
 });
 
+test.each([[0, false], [2, false], [3, true], [6, true]])("with %i of 6 answered, a part can be compared with the other: %s", async (answered, compared) => {
+  const check = await beginCheck(a, START);
+  await doLevel(check, "L", answered);
+  const { current, listening, scores } = (await latestCheck(a))!;
+  expect(scores.listening).toEqual({ correct: answered, answered, total: 6, asText: 0 });
+  expect(listening.right).toBe(compared ? answered : null);
+  expect(current).toBe("reading");
+});
+
+test("all wrong is a score to compare, and a listening part with one text read is not; reading has no recordings", async () => {
+  const check = await beginCheck(a, START);
+  const { review } = await doLevel(check, "L", 6, 0, [(await start(check, "L")).questions[2].id]);
+  expect(review.map(({ asText }) => asText)).toEqual([false, false, true, false, false, false]);
+  await doLevel(check, "R", 0, 6, [(await start(check, "R")).questions[0].id]);
+  const { current, listening, reading, scores } = (await latestCheck(a))!;
+  expect([current, listening.right, reading.right]).toEqual(["writing", null, 0]);
+  expect(scores).toEqual({
+    listening: { correct: 6, answered: 6, total: 6, asText: 1 },
+    reading: { correct: 0, answered: 6, total: 6, asText: 0 },
+  });
+});
+
 test("the parts open in order: reading can't start before listening is finished", async () => {
   const check = await beginCheck(a, START);
   const now = async () => {
-    const { current, running, listening, reading } = (await latestCheck(a))!;
-    return [current, running, listening.right, reading.right];
+    const { current, running, scores } = (await latestCheck(a))!;
+    return [current, running, scores.listening?.correct ?? null, scores.reading?.correct ?? null];
   };
   await expect(start(check, "R")).rejects.toThrow("INVALID");
   const { id, questions } = await start(check, "L");

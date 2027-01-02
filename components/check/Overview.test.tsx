@@ -12,6 +12,7 @@ const atReading: Check = {
   outOfTime: false,
   listening: { attemptId: "a1", right: 3 },
   reading: { attemptId: "a2", right: null },
+  scores: { listening: { correct: 3, answered: 6, total: 6, asText: 0 }, reading: null },
   writing: null,
   speaking: null,
 };

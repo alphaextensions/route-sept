@@ -84,6 +84,9 @@ export async function readBody<T>(request: Request, schema: z.ZodType<T>): Promi
   return parsed.data;
 }
 
+/** Questions whose recording failed. A page from before this was asked for doesn’t send it. */
+export const readAsTextSchema = z.array(z.string()).max(39).default([]);
+
 export const answersSchema = z
   .array(
     z.object({

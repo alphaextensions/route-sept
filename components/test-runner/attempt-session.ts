@@ -192,7 +192,9 @@ export function createAttemptSession({
 
   const finishes = createRetrier(async () => {
     try {
-      await api.finish(view.id, queue.pending());
+      // Finishing stops the reports about recordings, so it says itself which ones failed.
+      const failures = Object.keys(progress.heard).filter((id) => progress.heard[id].failed);
+      await api.finish(view.id, queue.pending(), failures);
       close();
       return true;
     } catch (error) {

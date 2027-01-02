@@ -1,5 +1,6 @@
 import "server-only";
 import { databaseFault } from "@/lib/attempts/database";
+import { noLevel, scoreOf } from "@/lib/exam/evidence";
 import type { ExtraTime } from "@/lib/exam/extra-time";
 import { ServerFault } from "@/lib/attempts/errors";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -59,7 +60,7 @@ const tables = {
   review_cards: { owner: "user_id", columns: "card_id, fr, en, due, stage, answered_at, updated_at", order: ["card_id"] },
   attempts: {
     owner: "user_id",
-    columns: "id, exam, paper, set_kind, mode, item_ids, started_at, deadline_at, finished_at, points, nclc, responses(item_id, choice, correct, answered_at)",
+    columns: "id, exam, paper, set_kind, mode, item_ids, read_as_text, started_at, deadline_at, finished_at, points, nclc, responses(item_id, choice, correct, answered_at)",
     order: ["id"],
   },
   checks: { owner: "user_id", columns: "id, listening_id, reading_id, submission_id, speaking_skipped, speaking, started_at, finished_at", order: ["id"] },
@@ -92,7 +93,11 @@ export async function exportData(userId: string, email: string, now = new Date()
   const all = await Promise.all(exportedTables.map(async (table) => [table, await rowsOf(userId, table)] as const));
   const data = Object.fromEntries(all) as Record<Table, Record<string, unknown>[]>;
   // Until a test is finished nobody is told which answers are right, its own learner included.
-  data.attempts = data.attempts.map((attempt) => (attempt.finished_at ? attempt : { ...attempt, responses: null }));
+  // A level that the site doesn't show isn't here either.
+  data.attempts = data.attempts.map((attempt) => {
+    if (!attempt.finished_at) return { ...attempt, responses: null };
+    return noLevel(scoreOf(attempt as Parameters<typeof scoreOf>[0])) ? { ...attempt, nclc: null } : attempt;
+  });
   return { exportedAt: now.toISOString(), account: { id: userId, email }, data };
 }
 

@@ -2,6 +2,7 @@ import "server-only";
 import { z } from "zod";
 import { call, databaseFault, refuseUnlessOk } from "@/lib/attempts/database";
 import { AttemptError, ServerFault } from "@/lib/attempts/errors";
+import { noLevel, scoreOf, type Score } from "@/lib/exam/evidence";
 import type { Speech } from "@/lib/exam/speech";
 import type { Paper } from "@/lib/exam/types";
 import { countWords } from "@/lib/exam/words";
@@ -42,25 +43,27 @@ async function read(userId: string, query: ReturnType<typeof checksOf>, now = ne
 
   const { data: attempts, error: attemptsError } = await createAdminClient()
     .from("attempts")
-    .select("id, finished_at, deadline_at, responses(correct)")
+    .select("id, finished_at, deadline_at, item_ids, read_as_text, responses(choice, correct)")
     .eq("user_id", userId)
     .in("id", [row.listening_id, row.reading_id])
     .overrideTypes<
-      { id: string; finished_at: string | null; deadline_at: string; responses: { correct: boolean }[] }[],
+      (Parameters<typeof scoreOf>[0] & { id: string; finished_at: string | null; deadline_at: string })[],
       { merge: false }
     >();
   if (attemptsError) throw databaseFault(attemptsError);
   const attemptOf = (id: string) => attempts.find((attempt) => attempt.id === id);
-  const levelPart = (id: string) => {
+  const scoreIn = (id: string) => {
     const attempt = attemptOf(id);
-    return { attemptId: id, right: attempt?.finished_at ? attempt.responses.filter(({ correct }) => correct).length : null };
+    return attempt?.finished_at ? scoreOf(attempt) : null;
   };
+  const scores = { listening: scoreIn(row.listening_id), reading: scoreIn(row.reading_id) };
+  const rightIn = (score: Score | null) => (score && !noLevel(score) ? score.correct : null);
 
-  const listening = levelPart(row.listening_id);
-  const reading = levelPart(row.reading_id);
+  const listening = { attemptId: row.listening_id, right: rightIn(scores.listening) };
+  const reading = { attemptId: row.reading_id, right: rightIn(scores.reading) };
   const writing = row.submissions && { text: row.submissions.body };
   const speaking = speakingOf(row);
-  const done = { listening: listening.right !== null, reading: reading.right !== null, writing: !!writing, speaking: !!speaking };
+  const done = { listening: !!scores.listening, reading: !!scores.reading, writing: !!writing, speaking: !!speaking };
   const current = row.finished_at ? null : (PARTS.find((part) => !done[part]) ?? null);
   const attempt = current === "listening" || current === "reading" ? attemptOf({ listening, reading }[current].attemptId) : undefined;
   return {
@@ -72,6 +75,7 @@ async function read(userId: string, query: ReturnType<typeof checksOf>, now = ne
     outOfTime: !!attempt && now.getTime() > Date.parse(attempt.deadline_at),
     listening,
     reading,
+    scores,
     writing,
     speaking,
   };

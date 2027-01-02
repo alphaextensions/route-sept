@@ -110,6 +110,14 @@ test("the answers of a test that is still running aren't in the download", async
   }
 });
 
+test("the download gives the level of a test only where the site does", async () => {
+  await fill(a, "of-ann");
+  const level = async () => (await exportData(a, "ann@example.test")).data.attempts.find(({ finished_at }) => finished_at)!.nclc;
+  expect(await level()).toBe(6);
+  await db.from("attempts").update({ read_as_text: ["l1"] }).eq("user_id", a).throwOnError();
+  expect(await level()).toBeNull();
+});
+
 test("more rows than the database gives at once are all in the download", async () => {
   await db
     .from("review_cards")

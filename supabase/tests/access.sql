@@ -37,7 +37,7 @@ do $$ declare t text; begin
   assert use_quota('00000000-0000-0000-0000-00000000000a','writing',2) and use_quota('00000000-0000-0000-0000-00000000000a','writing',2), 'two uses allowed';
   assert not use_quota('00000000-0000-0000-0000-00000000000a','writing',2), 'third use refused';
   assert (select used from usage_daily where user_id = '00000000-0000-0000-0000-00000000000a') = 2, 'a refused use is not counted';
-  assert (select set_id = '1' and heard = '{}' and current_index = 0 from attempts where id = '10000000-0000-0000-0000-000000000001'), 'new attempt defaults';
+  assert (select set_id = '1' and heard = '{}' and read_as_text = '{}' and current_index = 0 from attempts where id = '10000000-0000-0000-0000-000000000001'), 'new attempt defaults';
 end $$;
 
 -- Still the server, as B, who is staff: nothing is done at a time that is missing, or for a missing yes or no.
@@ -118,7 +118,7 @@ do $$ declare t text; c text; begin
   assert chk.fails($q$insert into responses (attempt_id,item_id,choice,correct) values ('10000000-0000-0000-0000-000000000002','l2',0,true)$q$), 'cannot insert an answer';
   assert chk.fails($q$update responses set correct = true$q$), 'cannot change an answer';
   assert chk.fails($q$select save_answers('00000000-0000-0000-0000-00000000000b','10000000-0000-0000-0000-000000000001','[]',0)$q$), 'the owner cannot call save_answers';
-  assert chk.fails($q$select mark_heard('00000000-0000-0000-0000-00000000000b','10000000-0000-0000-0000-000000000001','l1')$q$), 'the owner cannot call mark_heard';
+  assert chk.fails($q$select mark_heard('00000000-0000-0000-0000-00000000000b','10000000-0000-0000-0000-000000000001','l1',false)$q$), 'the owner cannot call mark_heard';
   assert chk.fails($q$select finish_attempt('00000000-0000-0000-0000-00000000000b','10000000-0000-0000-0000-000000000001','[]',now(),'{}',10)$q$), 'the owner cannot call finish_attempt';
   assert chk.fails($q$select merge_answers('10000000-0000-0000-0000-000000000001','[]')$q$), 'the owner cannot call merge_answers';
   assert chk.fails($q$select submit_check_writing('00000000-0000-0000-0000-00000000000b','30000000-0000-0000-0000-000000000001','A1','x',1,now())$q$), 'the owner cannot call submit_check_writing';
@@ -156,7 +156,7 @@ do $$ declare t text; begin
     assert chk.fails(format('select * from public.%I', t)), 'signed-out visitors read nothing: ' || t;
   end loop;
   assert chk.fails($q$select save_answers('00000000-0000-0000-0000-00000000000b','10000000-0000-0000-0000-000000000001','[]',0)$q$), 'a signed-out visitor cannot call save_answers';
-  assert chk.fails($q$select mark_heard('00000000-0000-0000-0000-00000000000b','10000000-0000-0000-0000-000000000001','l1')$q$), 'a signed-out visitor cannot call mark_heard';
+  assert chk.fails($q$select mark_heard('00000000-0000-0000-0000-00000000000b','10000000-0000-0000-0000-000000000001','l1',false)$q$), 'a signed-out visitor cannot call mark_heard';
   assert chk.fails($q$select finish_attempt('00000000-0000-0000-0000-00000000000b','10000000-0000-0000-0000-000000000001','[]',now(),'{}',10)$q$), 'a signed-out visitor cannot call finish_attempt';
   assert chk.fails($q$select merge_answers('10000000-0000-0000-0000-000000000001','[]')$q$), 'a signed-out visitor cannot call merge_answers';
   assert chk.fails($q$select submit_check_writing('00000000-0000-0000-0000-00000000000b','30000000-0000-0000-0000-000000000001','A1','x',1,now())$q$), 'a signed-out visitor cannot call submit_check_writing';

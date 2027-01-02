@@ -6,6 +6,8 @@ import { Explanations, ShortResult, WithExtra } from "@/components/results/Short
 import { getAttempt } from "@/lib/attempts/service";
 import type { AttemptResult } from "@/lib/attempts/types";
 import { requireUser } from "@/lib/auth";
+import { noLevel } from "@/lib/exam/evidence";
+import { ESTIMATE } from "@/lib/exam/level-range-text";
 import { bandText, roughBand } from "@/lib/exam/rough-level";
 
 export const metadata: Metadata = { title: "Your result · Route Sept" };
@@ -35,6 +37,7 @@ export default async function ResultPage({ params, searchParams }: PageProps<"/r
 
 /** The listening or reading part of an initial test. */
 function LevelResult({ attempt }: { attempt: AttemptResult }) {
+  const without = noLevel(attempt);
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-5 py-10">
       <div className="panel p-6 sm:p-8">
@@ -43,8 +46,11 @@ function LevelResult({ attempt }: { attempt: AttemptResult }) {
           <span className="sr-only">Your result: </span>
           {attempt.correct} of {attempt.total}
         </h1>
-        <p className="mt-2 text-xl font-bold">Rough level: {bandText[roughBand(attempt.correct)]}</p>
-        <p className="mt-4 text-muted">Six questions give only a rough idea of your level.<WithExtra extra={attempt.extraTime} /></p>
+        <p className="mt-2 text-xl font-bold">{without ? without.label : `Rough level: ${bandText[roughBand(attempt.correct)]}`}</p>
+        <p className="mt-4 text-muted">
+          {without ? without.reasons.join(" ") : `${ESTIMATE} Six questions give only a rough idea of your level.`}
+          <WithExtra extra={attempt.extraTime} />
+        </p>
       </div>
       <Explanations review={attempt.review} />
       <div className="border-t border-line pt-8">

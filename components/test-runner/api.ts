@@ -92,8 +92,9 @@ export function createAttemptApi(userId: string) {
       if (failed && typeof json.script !== "string") throw new ApiError("unreachable");
       return json.script as string | undefined;
     },
-    async finish(id: string, answers: AnswerInput[]): Promise<AttemptResult> {
-      const { json } = await request("POST", `/api/attempts/${id}/finish`, { answers });
+    /** `readAsText`: the questions whose recording failed. */
+    async finish(id: string, answers: AnswerInput[], readAsText: string[]): Promise<AttemptResult> {
+      const { json } = await request("POST", `/api/attempts/${id}/finish`, { answers, readAsText });
       if (json.status !== "finished") throw new ApiError("unreachable");
       return json as unknown as AttemptResult;
     },

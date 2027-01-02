@@ -69,7 +69,7 @@ test("each route passes the signed-in user and the checked body to the service",
   expect(service.getAttempt.mock.calls).toEqual([["user-1", id]]);
   expect(service.saveAnswers.mock.calls).toEqual([["user-1", id, [answer], 1]]);
   expect(service.markHeard.mock.calls).toEqual([["user-1", id, "l1", false]]);
-  expect(service.finishAttempt.mock.calls).toEqual([["user-1", id, [answer]]]);
+  expect(service.finishAttempt.mock.calls).toEqual([["user-1", id, [answer], expect.any(Date), []]]);
 });
 
 test.each(names)("%s: 401 when signed out", async (name) => {
@@ -151,6 +151,7 @@ test.each([
   ["heard", { itemId: "l1", failed: "true" }],
   ["finish", {}],
   ["finish", { answers: manyAnswers }],
+  ["finish", { answers: [], readAsText: "l1" }],
 ] as [Name, unknown][])("%s: 400 for %j", async (name, body) => {
   await expectError(await routes[name].call(body), 400, "INVALID");
   expect(routes[name].service).not.toHaveBeenCalled();
@@ -158,5 +159,6 @@ test.each([
 
 test("a cleared answer and a full test's 39 answers are accepted", async () => {
   const answers = Array(39).fill({ ...answer, position: null });
-  expect((await routes.finish.call({ answers })).status).toBe(200);
+  expect((await routes.finish.call({ answers, readAsText: ["l1"] })).status).toBe(200);
+  expect(service.finishAttempt.mock.calls[0][4]).toEqual(["l1"]);
 });
